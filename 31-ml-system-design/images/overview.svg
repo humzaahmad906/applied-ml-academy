@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1020" width="1200" height="1020" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="ML Systems Architect: what this module covers">
+<rect width="1200" height="1020" rx="18" fill="#ffffff"/>
+<rect width="1200" height="194" rx="18" fill="#0f172a"/>
+<rect y="176" width="1200" height="18" fill="#0f172a"/>
+<rect x="48" y="40" width="74" height="30" rx="15" fill="#0ea5e9"/>
+<text x="85" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">31</text>
+<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">ML SYSTEMS &amp; CAREER  ·  20 LESSONS  ·  ~40 HOURS  ·  ADVANCED</text>
+<text x="48" y="112" font-size="34" font-weight="700" fill="#ffffff">ML Systems Architect</text>
+<text x="48" y="146" font-size="16" fill="#cbd5e1">Design ML systems the way a staff engineer does: data platforms, training and serving infra, RAG, agents, recsys, and</text>
+<text x="48" y="168" font-size="16" fill="#cbd5e1">the interview playbook. Learn to frame any &#x27;Design X&#x27; problem and defend the tradeoffs.</text>
+<text x="48" y="242" font-size="18" font-weight="700" fill="#0f172a">What we will cover</text>
+<rect x="48" y="250" width="40" height="3" fill="#0ea5e9"/>
+<rect x="48.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="264" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="68.0" y="292" font-size="13" font-weight="700" fill="#0ea5e9">00</text>
+<text x="68.0" y="314" font-size="14.5" fill="#1e293b">ML System Design — A</text>
+<text x="68.0" y="332" font-size="14.5" fill="#1e293b">2026 Course for Junior</text>
+<text x="68.0" y="350" font-size="14.5" fill="#1e293b">ML Engineers</text>
+<line x1="256.0" y1="320.0" x2="272.0" y2="320.0" stroke="#0ea5e9" stroke-width="2.5"/>
+<rect x="272.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="264" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="292.0" y="292" font-size="13" font-weight="700" fill="#0ea5e9">01</text>
+<text x="292.0" y="314" font-size="14.5" fill="#1e293b">Foundations &amp; the</text>
+<text x="292.0" y="332" font-size="14.5" fill="#1e293b">Interview Framework</text>
+<line x1="480.0" y1="320.0" x2="496.0" y2="320.0" stroke="#0ea5e9" stroke-width="2.5"/>
+<rect x="496.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="264" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="516.0" y="292" font-size="13" font-weight="700" fill="#0ea5e9">02</text>
+<text x="516.0" y="314" font-size="14.5" fill="#1e293b">Data Engineering &amp;</text>
+<text x="516.0" y="332" font-size="14.5" fill="#1e293b">Feature Platforms</text>
+<line x1="704.0" y1="320.0" x2="720.0" y2="320.0" stroke="#0ea5e9" stroke-width="2.5"/>
+<rect x="720.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="264" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="740.0" y="292" font-size="13" font-weight="700" fill="#0ea5e9">03</text>
+<text x="740.0" y="314" font-size="14.5" fill="#1e293b">Training &amp; Post-Training</text>
+<text x="740.0" y="332" font-size="14.5" fill="#1e293b">Infrastructure</text>
+<line x1="928.0" y1="320.0" x2="944.0" y2="320.0" stroke="#0ea5e9" stroke-width="2.5"/>
+<rect x="944.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="264" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="964.0" y="292" font-size="13" font-weight="700" fill="#0ea5e9">04</text>
+<text x="964.0" y="314" font-size="14.5" fill="#1e293b">Inference Optimization &amp;</text>
+<text x="964.0" y="332" font-size="14.5" fill="#1e293b">On-Device ML</text>
+<rect x="48.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="392" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="68.0" y="420" font-size="13" font-weight="700" fill="#0ea5e9">05</text>
+<text x="68.0" y="442" font-size="14.5" fill="#1e293b">LLM Serving Systems —</text>
+<text x="68.0" y="460" font-size="14.5" fill="#1e293b">Part 1 of 2: Core Engine</text>
+<text x="68.0" y="478" font-size="14.5" fill="#1e293b">Ideas, Disaggregation,</text>
+<text x="68.0" y="496" font-size="14.5" fill="#1e293b">and Capacity Planning</text>
+<line x1="256.0" y1="448.0" x2="272.0" y2="448.0" stroke="#0ea5e9" stroke-width="2.5"/>
+<rect x="272.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="392" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="292.0" y="420" font-size="13" font-weight="700" fill="#0ea5e9">05b</text>
+<text x="292.0" y="442" font-size="14.5" fill="#1e293b">LLM Serving Systems —</text>
+<text x="292.0" y="460" font-size="14.5" fill="#1e293b">Part 2 of 2: Tooling,</text>
+<text x="292.0" y="478" font-size="14.5" fill="#1e293b">Benchmarking, and</text>
+<text x="292.0" y="496" font-size="14.5" fill="#1e293b">Interview Prep</text>
+<line x1="480.0" y1="448.0" x2="496.0" y2="448.0" stroke="#0ea5e9" stroke-width="2.5"/>
+<rect x="496.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="392" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="516.0" y="420" font-size="13" font-weight="700" fill="#0ea5e9">06</text>
+<text x="516.0" y="442" font-size="14.5" fill="#1e293b">Retrieval &amp; RAG Systems</text>
+<line x1="704.0" y1="448.0" x2="720.0" y2="448.0" stroke="#0ea5e9" stroke-width="2.5"/>
+<rect x="720.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="392" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="740.0" y="420" font-size="13" font-weight="700" fill="#0ea5e9">07</text>
+<text x="740.0" y="442" font-size="14.5" fill="#1e293b">Agentic Systems in</text>
+<text x="740.0" y="460" font-size="14.5" fill="#1e293b">Production</text>
+<line x1="928.0" y1="448.0" x2="944.0" y2="448.0" stroke="#0ea5e9" stroke-width="2.5"/>
+<rect x="944.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="392" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="964.0" y="420" font-size="13" font-weight="700" fill="#0ea5e9">08</text>
+<text x="964.0" y="442" font-size="14.5" fill="#1e293b">Classic ML Systems:</text>
+<text x="964.0" y="460" font-size="14.5" fill="#1e293b">Recommendations, Search,</text>
+<text x="964.0" y="478" font-size="14.5" fill="#1e293b">Fraud</text>
+<rect x="48.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="520" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="68.0" y="548" font-size="13" font-weight="700" fill="#0ea5e9">09</text>
+<text x="68.0" y="570" font-size="14.5" fill="#1e293b">Evaluation,</text>
+<text x="68.0" y="588" font-size="14.5" fill="#1e293b">Observability &amp; MLOps</text>
+<line x1="256.0" y1="576.0" x2="272.0" y2="576.0" stroke="#0ea5e9" stroke-width="2.5"/>
+<rect x="272.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="520" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="292.0" y="548" font-size="13" font-weight="700" fill="#0ea5e9">10</text>
+<text x="292.0" y="570" font-size="14.5" fill="#1e293b">Capstones &amp; the</text>
+<text x="292.0" y="588" font-size="14.5" fill="#1e293b">Interview Playbook</text>
+<line x1="480.0" y1="576.0" x2="496.0" y2="576.0" stroke="#0ea5e9" stroke-width="2.5"/>
+<rect x="496.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="520" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="516.0" y="548" font-size="13" font-weight="700" fill="#0ea5e9">11</text>
+<text x="516.0" y="570" font-size="14.5" fill="#1e293b">Economics and Cost</text>
+<text x="516.0" y="588" font-size="14.5" fill="#1e293b">Modeling</text>
+<line x1="704.0" y1="576.0" x2="720.0" y2="576.0" stroke="#0ea5e9" stroke-width="2.5"/>
+<rect x="720.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="520" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="740.0" y="548" font-size="13" font-weight="700" fill="#0ea5e9">12</text>
+<text x="740.0" y="570" font-size="14.5" fill="#1e293b">DevOps and Deployment</text>
+<line x1="928.0" y1="576.0" x2="944.0" y2="576.0" stroke="#0ea5e9" stroke-width="2.5"/>
+<rect x="944.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="520" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="964.0" y="548" font-size="13" font-weight="700" fill="#0ea5e9">13</text>
+<text x="964.0" y="570" font-size="14.5" fill="#1e293b">End-to-End Case Studies</text>
+<text x="964.0" y="588" font-size="14.5" fill="#1e293b">— Part 1 of 2: Feed</text>
+<text x="964.0" y="606" font-size="14.5" fill="#1e293b">Ranking, Code-Completion</text>
+<text x="964.0" y="624" font-size="14.5" fill="#1e293b">Serving, and Production…</text>
+<rect x="48.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="648" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="68.0" y="676" font-size="13" font-weight="700" fill="#0ea5e9">13b</text>
+<text x="68.0" y="698" font-size="14.5" fill="#1e293b">End-to-End Case Studies</text>
+<text x="68.0" y="716" font-size="14.5" fill="#1e293b">— Part 2 of 2: Agentic</text>
+<text x="68.0" y="734" font-size="14.5" fill="#1e293b">Systems, Post-Training,</text>
+<text x="68.0" y="752" font-size="14.5" fill="#1e293b">and Reconstruction…</text>
+<line x1="256.0" y1="704.0" x2="272.0" y2="704.0" stroke="#0ea5e9" stroke-width="2.5"/>
+<rect x="272.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="648" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="292.0" y="676" font-size="13" font-weight="700" fill="#0ea5e9">14</text>
+<text x="292.0" y="698" font-size="14.5" fill="#1e293b">Domain Variations:</text>
+<text x="292.0" y="716" font-size="14.5" fill="#1e293b">Healthcare, Finance,</text>
+<text x="292.0" y="734" font-size="14.5" fill="#1e293b">Autonomous Systems &amp;</text>
+<text x="292.0" y="752" font-size="14.5" fill="#1e293b">Manufacturing</text>
+<line x1="480.0" y1="704.0" x2="496.0" y2="704.0" stroke="#0ea5e9" stroke-width="2.5"/>
+<rect x="496.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="648" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="516.0" y="676" font-size="13" font-weight="700" fill="#0ea5e9">15</text>
+<text x="516.0" y="698" font-size="14.5" fill="#1e293b">The End-to-End Capstone</text>
+<line x1="704.0" y1="704.0" x2="720.0" y2="704.0" stroke="#0ea5e9" stroke-width="2.5"/>
+<rect x="720.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="648" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="740.0" y="676" font-size="13" font-weight="700" fill="#0ea5e9">16</text>
+<text x="740.0" y="698" font-size="14.5" fill="#1e293b">Career, Portfolio &amp;</text>
+<text x="740.0" y="716" font-size="14.5" fill="#1e293b">Interview Strategy</text>
+<line x1="928.0" y1="704.0" x2="944.0" y2="704.0" stroke="#0ea5e9" stroke-width="2.5"/>
+<rect x="944.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="648" width="6" height="112" rx="3" fill="#0ea5e9"/>
+<text x="964.0" y="676" font-size="13" font-weight="700" fill="#0ea5e9">17</text>
+<text x="964.0" y="698" font-size="14.5" fill="#1e293b">Course Delivery &amp;</text>
+<text x="964.0" y="716" font-size="14.5" fill="#1e293b">Roadmap</text>
+<rect x="48" y="810" width="1104" height="180" rx="12" fill="#f1f5f9"/>
+<text x="72" y="846" font-size="18" font-weight="700" fill="#0f172a">By the end you will be able to</text>
+<circle cx="80" cy="873" r="5" fill="#0ea5e9"/>
+<text x="96" y="878" font-size="15.5" fill="#1e293b">Frame any ML system-design interview with a repeatable structure</text>
+<circle cx="80" cy="903" r="5" fill="#0ea5e9"/>
+<text x="96" y="908" font-size="15.5" fill="#1e293b">Design feature platforms and training/serving infrastructure</text>
+<circle cx="80" cy="933" r="5" fill="#0ea5e9"/>
+<text x="96" y="938" font-size="15.5" fill="#1e293b">Architect retrieval, agents, recsys, search, and fraud systems</text>
+<circle cx="80" cy="963" r="5" fill="#0ea5e9"/>
+<text x="96" y="968" font-size="15.5" fill="#1e293b">Handle evaluation, observability, and MLOps at scale</text>
+</svg>

@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1148" width="1200" height="1148" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="GenAI Engineer: what this module covers">
+<rect width="1200" height="1148" rx="18" fill="#ffffff"/>
+<rect width="1200" height="194" rx="18" fill="#0f172a"/>
+<rect y="176" width="1200" height="18" fill="#0f172a"/>
+<rect x="48" y="40" width="74" height="30" rx="15" fill="#8b5cf6"/>
+<text x="85" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">20</text>
+<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">LLMS &amp; NLP  ·  25 LESSONS  ·  ~36 HOURS  ·  FOUNDATIONS</text>
+<text x="48" y="112" font-size="34" font-weight="700" fill="#ffffff">GenAI Engineer</text>
+<text x="48" y="146" font-size="16" fill="#cbd5e1">Become a generative-AI engineer: attention, KV cache, RAG, and agents — and the tradeoffs behind each. Foundations</text>
+<text x="48" y="168" font-size="16" fill="#cbd5e1">through frontier, senior-level throughout. The vocabulary and mental models the rest build on.</text>
+<text x="48" y="242" font-size="18" font-weight="700" fill="#0f172a">What we will cover</text>
+<rect x="48" y="250" width="40" height="3" fill="#8b5cf6"/>
+<rect x="48.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="264" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="68.0" y="292" font-size="13" font-weight="700" fill="#8b5cf6">00</text>
+<text x="68.0" y="314" font-size="14.5" fill="#1e293b">The LLM / VLM / RAG /</text>
+<text x="68.0" y="332" font-size="14.5" fill="#1e293b">Agents Knowledge Map</text>
+<line x1="256.0" y1="320.0" x2="272.0" y2="320.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="272.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="264" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="292.0" y="292" font-size="13" font-weight="700" fill="#8b5cf6">01</text>
+<text x="292.0" y="314" font-size="14.5" fill="#1e293b">Foundations</text>
+<line x1="480.0" y1="320.0" x2="496.0" y2="320.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="496.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="264" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="516.0" y="292" font-size="13" font-weight="700" fill="#8b5cf6">02</text>
+<text x="516.0" y="314" font-size="14.5" fill="#1e293b">Large Language Models —</text>
+<text x="516.0" y="332" font-size="14.5" fill="#1e293b">Part 1 of 3:</text>
+<text x="516.0" y="350" font-size="14.5" fill="#1e293b">Architecture &amp; Variants</text>
+<line x1="704.0" y1="320.0" x2="720.0" y2="320.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="720.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="264" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="740.0" y="292" font-size="13" font-weight="700" fill="#8b5cf6">02b</text>
+<text x="740.0" y="314" font-size="14.5" fill="#1e293b">Large Language Models —</text>
+<text x="740.0" y="332" font-size="14.5" fill="#1e293b">Part 2 of 3: Pretraining</text>
+<text x="740.0" y="350" font-size="14.5" fill="#1e293b">&amp; Post-training</text>
+<line x1="928.0" y1="320.0" x2="944.0" y2="320.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="944.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="264" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="964.0" y="292" font-size="13" font-weight="700" fill="#8b5cf6">02c</text>
+<text x="964.0" y="314" font-size="14.5" fill="#1e293b">Large Language Models —</text>
+<text x="964.0" y="332" font-size="14.5" fill="#1e293b">Part 3 of 3: Reasoning,</text>
+<text x="964.0" y="350" font-size="14.5" fill="#1e293b">Decoding &amp; Long Context</text>
+<rect x="48.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="392" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="68.0" y="420" font-size="13" font-weight="700" fill="#8b5cf6">03</text>
+<text x="68.0" y="442" font-size="14.5" fill="#1e293b">Inference &amp; Efficiency</text>
+<line x1="256.0" y1="448.0" x2="272.0" y2="448.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="272.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="392" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="292.0" y="420" font-size="13" font-weight="700" fill="#8b5cf6">04</text>
+<text x="292.0" y="442" font-size="14.5" fill="#1e293b">Vision-Language Models</text>
+<text x="292.0" y="460" font-size="14.5" fill="#1e293b">(VLMs / Multimodal LLMs)</text>
+<line x1="480.0" y1="448.0" x2="496.0" y2="448.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="496.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="392" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="516.0" y="420" font-size="13" font-weight="700" fill="#8b5cf6">05</text>
+<text x="516.0" y="442" font-size="14.5" fill="#1e293b">Retrieval-Augmented</text>
+<text x="516.0" y="460" font-size="14.5" fill="#1e293b">Generation (RAG)</text>
+<line x1="704.0" y1="448.0" x2="720.0" y2="448.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="720.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="392" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="740.0" y="420" font-size="13" font-weight="700" fill="#8b5cf6">06</text>
+<text x="740.0" y="442" font-size="14.5" fill="#1e293b">Agentic Systems</text>
+<line x1="928.0" y1="448.0" x2="944.0" y2="448.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="944.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="392" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="964.0" y="420" font-size="13" font-weight="700" fill="#8b5cf6">06b</text>
+<text x="964.0" y="442" font-size="14.5" fill="#1e293b">Agent Safety and</text>
+<text x="964.0" y="460" font-size="14.5" fill="#1e293b">Guardrails</text>
+<rect x="48.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="520" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="68.0" y="548" font-size="13" font-weight="700" fill="#8b5cf6">06c</text>
+<text x="68.0" y="570" font-size="14.5" fill="#1e293b">Computer-Use and GUI</text>
+<text x="68.0" y="588" font-size="14.5" fill="#1e293b">Agents</text>
+<line x1="256.0" y1="576.0" x2="272.0" y2="576.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="272.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="520" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="292.0" y="548" font-size="13" font-weight="700" fill="#8b5cf6">07</text>
+<text x="292.0" y="570" font-size="14.5" fill="#1e293b">Reading Papers,</text>
+<text x="292.0" y="588" font-size="14.5" fill="#1e293b">Canonical List, Glossary</text>
+<text x="292.0" y="606" font-size="14.5" fill="#1e293b">&amp; Staying Current</text>
+<line x1="480.0" y1="576.0" x2="496.0" y2="576.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="496.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="520" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="516.0" y="548" font-size="13" font-weight="700" fill="#8b5cf6">08</text>
+<text x="516.0" y="570" font-size="14.5" fill="#1e293b">The Progression: A</text>
+<text x="516.0" y="588" font-size="14.5" fill="#1e293b">Chained Lineage (2017 →</text>
+<text x="516.0" y="606" font-size="14.5" fill="#1e293b">2026) — Part 1 of 2:</text>
+<text x="516.0" y="624" font-size="14.5" fill="#1e293b">Prehistory &amp; Main Spine</text>
+<line x1="704.0" y1="576.0" x2="720.0" y2="576.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="720.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="520" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="740.0" y="548" font-size="13" font-weight="700" fill="#8b5cf6">08</text>
+<text x="740.0" y="570" font-size="14.5" fill="#1e293b">The Progression,</text>
+<text x="740.0" y="588" font-size="14.5" fill="#1e293b">Explained for a Junior</text>
+<text x="740.0" y="606" font-size="14.5" fill="#1e293b">ML Engineer — Part 1 of</text>
+<text x="740.0" y="624" font-size="14.5" fill="#1e293b">2: Prehistory &amp; Main…</text>
+<line x1="928.0" y1="576.0" x2="944.0" y2="576.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="944.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="520" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="964.0" y="548" font-size="13" font-weight="700" fill="#8b5cf6">08b</text>
+<text x="964.0" y="570" font-size="14.5" fill="#1e293b">The Progression: A</text>
+<text x="964.0" y="588" font-size="14.5" fill="#1e293b">Chained Lineage (2017 →</text>
+<text x="964.0" y="606" font-size="14.5" fill="#1e293b">2026) — Part 2 of 2:</text>
+<text x="964.0" y="624" font-size="14.5" fill="#1e293b">Efficiency, Reasoni…</text>
+<rect x="48.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="648" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="68.0" y="676" font-size="13" font-weight="700" fill="#8b5cf6">08b</text>
+<text x="68.0" y="698" font-size="14.5" fill="#1e293b">The Progression,</text>
+<text x="68.0" y="716" font-size="14.5" fill="#1e293b">Explained for a Junior</text>
+<text x="68.0" y="734" font-size="14.5" fill="#1e293b">ML Engineer — Part 2 of</text>
+<text x="68.0" y="752" font-size="14.5" fill="#1e293b">2: Efficiency,…</text>
+<line x1="256.0" y1="704.0" x2="272.0" y2="704.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="272.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="648" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="292.0" y="676" font-size="13" font-weight="700" fill="#8b5cf6">09</text>
+<text x="292.0" y="698" font-size="14.5" fill="#1e293b">Interview Q&amp;A (the full</text>
+<text x="292.0" y="716" font-size="14.5" fill="#1e293b">bank) — Part 1 of 2:</text>
+<text x="292.0" y="734" font-size="14.5" fill="#1e293b">Foundations through RAG</text>
+<line x1="480.0" y1="704.0" x2="496.0" y2="704.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="496.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="648" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="516.0" y="676" font-size="13" font-weight="700" fill="#8b5cf6">09b</text>
+<text x="516.0" y="698" font-size="14.5" fill="#1e293b">Interview Q&amp;A (the full</text>
+<text x="516.0" y="716" font-size="14.5" fill="#1e293b">bank) — Part 2 of 2:</text>
+<text x="516.0" y="734" font-size="14.5" fill="#1e293b">VLMs, Agents, Deep-Dives</text>
+<text x="516.0" y="752" font-size="14.5" fill="#1e293b">&amp; System Design</text>
+<line x1="704.0" y1="704.0" x2="720.0" y2="704.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="720.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="648" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="740.0" y="676" font-size="13" font-weight="700" fill="#8b5cf6">10</text>
+<text x="740.0" y="698" font-size="14.5" fill="#1e293b">Build a Tokenizer,</text>
+<text x="740.0" y="716" font-size="14.5" fill="#1e293b">Attention, and a</text>
+<text x="740.0" y="734" font-size="14.5" fill="#1e293b">Transformer Block</text>
+<line x1="928.0" y1="704.0" x2="944.0" y2="704.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="944.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="648" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="964.0" y="676" font-size="13" font-weight="700" fill="#8b5cf6">11</text>
+<text x="964.0" y="698" font-size="14.5" fill="#1e293b">Decoding and LoRA Fine-</text>
+<text x="964.0" y="716" font-size="14.5" fill="#1e293b">Tuning</text>
+<rect x="48.0" y="776" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="776" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="68.0" y="804" font-size="13" font-weight="700" fill="#8b5cf6">12</text>
+<text x="68.0" y="826" font-size="14.5" fill="#1e293b">KV Cache, Quantization,</text>
+<text x="68.0" y="844" font-size="14.5" fill="#1e293b">and Benchmarking</text>
+<line x1="256.0" y1="832.0" x2="272.0" y2="832.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="272.0" y="776" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="776" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="292.0" y="804" font-size="13" font-weight="700" fill="#8b5cf6">13</text>
+<text x="292.0" y="826" font-size="14.5" fill="#1e293b">Vision-Language Models:</text>
+<text x="292.0" y="844" font-size="14.5" fill="#1e293b">CLIP Similarity and a</text>
+<text x="292.0" y="862" font-size="14.5" fill="#1e293b">Small VLM</text>
+<line x1="480.0" y1="832.0" x2="496.0" y2="832.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="496.0" y="776" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="776" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="516.0" y="804" font-size="13" font-weight="700" fill="#8b5cf6">14</text>
+<text x="516.0" y="826" font-size="14.5" fill="#1e293b">Build a RAG Pipeline End</text>
+<text x="516.0" y="844" font-size="14.5" fill="#1e293b">to End</text>
+<line x1="704.0" y1="832.0" x2="720.0" y2="832.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="720.0" y="776" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="776" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="740.0" y="804" font-size="13" font-weight="700" fill="#8b5cf6">15</text>
+<text x="740.0" y="826" font-size="14.5" fill="#1e293b">Build a ReAct Agent with</text>
+<text x="740.0" y="844" font-size="14.5" fill="#1e293b">Tool Use</text>
+<line x1="928.0" y1="832.0" x2="944.0" y2="832.0" stroke="#8b5cf6" stroke-width="2.5"/>
+<rect x="944.0" y="776" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="776" width="6" height="112" rx="3" fill="#8b5cf6"/>
+<text x="964.0" y="804" font-size="13" font-weight="700" fill="#8b5cf6">16</text>
+<text x="964.0" y="826" font-size="14.5" fill="#1e293b">Capstone: Serve a Local</text>
+<text x="964.0" y="844" font-size="14.5" fill="#1e293b">RAG Agent Behind an API</text>
+<rect x="48" y="938" width="1104" height="180" rx="12" fill="#f1f5f9"/>
+<text x="72" y="974" font-size="18" font-weight="700" fill="#0f172a">By the end you will be able to</text>
+<circle cx="80" cy="1001" r="5" fill="#8b5cf6"/>
+<text x="96" y="1006" font-size="15.5" fill="#1e293b">Explain attention, KV cache, and modern decoder design</text>
+<circle cx="80" cy="1031" r="5" fill="#8b5cf6"/>
+<text x="96" y="1036" font-size="15.5" fill="#1e293b">Design retrieval-augmented generation pipelines</text>
+<circle cx="80" cy="1061" r="5" fill="#8b5cf6"/>
+<text x="96" y="1066" font-size="15.5" fill="#1e293b">Build and reason about agentic systems</text>
+<circle cx="80" cy="1091" r="5" fill="#8b5cf6"/>
+<text x="96" y="1096" font-size="15.5" fill="#1e293b">Read papers and speak the vocabulary fluently</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Machine Learning Foundations: what this module covers">
+<rect width="1200" height="650" rx="18" fill="#ffffff"/>
+<rect width="1200" height="172" rx="18" fill="#0f172a"/>
+<rect y="154" width="1200" height="18" fill="#0f172a"/>
+<rect x="48" y="40" width="74" height="30" rx="15" fill="#ea580c"/>
+<text x="85" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">12</text>
+<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">MACHINE LEARNING  ·  11 LESSONS  ·  ~14 HOURS  ·  BEGINNER → INTERMEDIATE</text>
+<text x="48" y="112" font-size="34" font-weight="700" fill="#ffffff">Machine Learning Foundations</text>
+<text x="48" y="146" font-size="16" fill="#cbd5e1">Classical ML end to end: regression, trees, evaluation, and the traps that fool beginners.</text>
+<text x="48" y="220" font-size="18" font-weight="700" fill="#0f172a">What we will cover</text>
+<rect x="48" y="228" width="40" height="3" fill="#ea580c"/>
+<rect x="48.0" y="242" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="242" width="6" height="112" rx="3" fill="#ea580c"/>
+<text x="68.0" y="270" font-size="13" font-weight="700" fill="#ea580c">01</text>
+<text x="68.0" y="292" font-size="14.5" fill="#1e293b">What Machine Learning Is</text>
+<line x1="312.0" y1="298.0" x2="328.0" y2="298.0" stroke="#ea580c" stroke-width="2.5"/>
+<rect x="328.0" y="242" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="242" width="6" height="112" rx="3" fill="#ea580c"/>
+<text x="348.0" y="270" font-size="13" font-weight="700" fill="#ea580c">02</text>
+<text x="348.0" y="292" font-size="14.5" fill="#1e293b">Data Splits and Leakage</text>
+<line x1="592.0" y1="298.0" x2="608.0" y2="298.0" stroke="#ea580c" stroke-width="2.5"/>
+<rect x="608.0" y="242" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="608.0" y="242" width="6" height="112" rx="3" fill="#ea580c"/>
+<text x="628.0" y="270" font-size="13" font-weight="700" fill="#ea580c">02b</text>
+<text x="628.0" y="292" font-size="14.5" fill="#1e293b">Feature Engineering</text>
+<line x1="872.0" y1="298.0" x2="888.0" y2="298.0" stroke="#ea580c" stroke-width="2.5"/>
+<rect x="888.0" y="242" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="888.0" y="242" width="6" height="112" rx="3" fill="#ea580c"/>
+<text x="908.0" y="270" font-size="13" font-weight="700" fill="#ea580c">03</text>
+<text x="908.0" y="292" font-size="14.5" fill="#1e293b">Linear and Logistic Regression</text>
+<rect x="48.0" y="370" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="370" width="6" height="112" rx="3" fill="#ea580c"/>
+<text x="68.0" y="398" font-size="13" font-weight="700" fill="#ea580c">04</text>
+<text x="68.0" y="420" font-size="14.5" fill="#1e293b">Decision Trees and Ensembles</text>
+<line x1="312.0" y1="426.0" x2="328.0" y2="426.0" stroke="#ea580c" stroke-width="2.5"/>
+<rect x="328.0" y="370" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="370" width="6" height="112" rx="3" fill="#ea580c"/>
+<text x="348.0" y="398" font-size="13" font-weight="700" fill="#ea580c">05</text>
+<text x="348.0" y="420" font-size="14.5" fill="#1e293b">Evaluation Metrics</text>
+<line x1="592.0" y1="426.0" x2="608.0" y2="426.0" stroke="#ea580c" stroke-width="2.5"/>
+<rect x="608.0" y="370" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="608.0" y="370" width="6" height="112" rx="3" fill="#ea580c"/>
+<text x="628.0" y="398" font-size="13" font-weight="700" fill="#ea580c">05b</text>
+<text x="628.0" y="420" font-size="14.5" fill="#1e293b">Regression Metrics and Class</text>
+<text x="628.0" y="438" font-size="14.5" fill="#1e293b">Imbalance</text>
+<line x1="872.0" y1="426.0" x2="888.0" y2="426.0" stroke="#ea580c" stroke-width="2.5"/>
+<rect x="888.0" y="370" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="888.0" y="370" width="6" height="112" rx="3" fill="#ea580c"/>
+<text x="908.0" y="398" font-size="13" font-weight="700" fill="#ea580c">06</text>
+<text x="908.0" y="420" font-size="14.5" fill="#1e293b">Overfitting and Regularization</text>
+<rect x="48.0" y="498" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="498" width="6" height="112" rx="3" fill="#ea580c"/>
+<text x="68.0" y="526" font-size="13" font-weight="700" fill="#ea580c">07</text>
+<text x="68.0" y="548" font-size="14.5" fill="#1e293b">Cross-Validation</text>
+<line x1="312.0" y1="554.0" x2="328.0" y2="554.0" stroke="#ea580c" stroke-width="2.5"/>
+<rect x="328.0" y="498" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="498" width="6" height="112" rx="3" fill="#ea580c"/>
+<text x="348.0" y="526" font-size="13" font-weight="700" fill="#ea580c">07b</text>
+<text x="348.0" y="548" font-size="14.5" fill="#1e293b">Unsupervised Learning and k-NN</text>
+<line x1="592.0" y1="554.0" x2="608.0" y2="554.0" stroke="#ea580c" stroke-width="2.5"/>
+<rect x="608.0" y="498" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="608.0" y="498" width="6" height="112" rx="3" fill="#ea580c"/>
+<text x="628.0" y="526" font-size="13" font-weight="700" fill="#ea580c">08</text>
+<text x="628.0" y="548" font-size="14.5" fill="#1e293b">A First End-to-End Project</text>
+</svg>

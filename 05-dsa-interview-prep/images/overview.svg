@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 764" width="1200" height="764" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="DSA for ML Interviews: what this module covers">
+<rect width="1200" height="764" rx="18" fill="#ffffff"/>
+<rect width="1200" height="194" rx="18" fill="#0f172a"/>
+<rect y="176" width="1200" height="18" fill="#0f172a"/>
+<rect x="48" y="40" width="74" height="30" rx="15" fill="#e11d48"/>
+<text x="85" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">05</text>
+<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">PROGRAMMING &amp; TOOLS  ·  8 LESSONS  ·  ~16 HOURS  ·  BEGINNER → INTERMEDIATE</text>
+<text x="48" y="112" font-size="34" font-weight="700" fill="#ffffff">DSA for ML Interviews</text>
+<text x="48" y="146" font-size="16" fill="#cbd5e1">The coding-round prep the catalog was missing: data structures, algorithms, and the pattern playbook that turns O(n²)</text>
+<text x="48" y="168" font-size="16" fill="#cbd5e1">brute force into O(n) — Python-first, aimed at what ML-engineer coding interviews actually test.</text>
+<text x="48" y="242" font-size="18" font-weight="700" fill="#0f172a">What we will cover</text>
+<rect x="48" y="250" width="40" height="3" fill="#e11d48"/>
+<rect x="48.0" y="264" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="264" width="6" height="112" rx="3" fill="#e11d48"/>
+<text x="68.0" y="292" font-size="13" font-weight="700" fill="#e11d48">01</text>
+<text x="68.0" y="314" font-size="14.5" fill="#1e293b">Big-O and Complexity</text>
+<line x1="312.0" y1="320.0" x2="328.0" y2="320.0" stroke="#e11d48" stroke-width="2.5"/>
+<rect x="328.0" y="264" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="264" width="6" height="112" rx="3" fill="#e11d48"/>
+<text x="348.0" y="292" font-size="13" font-weight="700" fill="#e11d48">02</text>
+<text x="348.0" y="314" font-size="14.5" fill="#1e293b">Arrays and Strings</text>
+<line x1="592.0" y1="320.0" x2="608.0" y2="320.0" stroke="#e11d48" stroke-width="2.5"/>
+<rect x="608.0" y="264" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="608.0" y="264" width="6" height="112" rx="3" fill="#e11d48"/>
+<text x="628.0" y="292" font-size="13" font-weight="700" fill="#e11d48">03</text>
+<text x="628.0" y="314" font-size="14.5" fill="#1e293b">Hashing</text>
+<line x1="872.0" y1="320.0" x2="888.0" y2="320.0" stroke="#e11d48" stroke-width="2.5"/>
+<rect x="888.0" y="264" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="888.0" y="264" width="6" height="112" rx="3" fill="#e11d48"/>
+<text x="908.0" y="292" font-size="13" font-weight="700" fill="#e11d48">04</text>
+<text x="908.0" y="314" font-size="14.5" fill="#1e293b">Two Pointers and Sliding</text>
+<text x="908.0" y="332" font-size="14.5" fill="#1e293b">Window</text>
+<rect x="48.0" y="392" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="392" width="6" height="112" rx="3" fill="#e11d48"/>
+<text x="68.0" y="420" font-size="13" font-weight="700" fill="#e11d48">05</text>
+<text x="68.0" y="442" font-size="14.5" fill="#1e293b">Stacks, Queues, and Linked</text>
+<text x="68.0" y="460" font-size="14.5" fill="#1e293b">Lists</text>
+<line x1="312.0" y1="448.0" x2="328.0" y2="448.0" stroke="#e11d48" stroke-width="2.5"/>
+<rect x="328.0" y="392" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="392" width="6" height="112" rx="3" fill="#e11d48"/>
+<text x="348.0" y="420" font-size="13" font-weight="700" fill="#e11d48">06</text>
+<text x="348.0" y="442" font-size="14.5" fill="#1e293b">Trees and Graphs</text>
+<line x1="592.0" y1="448.0" x2="608.0" y2="448.0" stroke="#e11d48" stroke-width="2.5"/>
+<rect x="608.0" y="392" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="608.0" y="392" width="6" height="112" rx="3" fill="#e11d48"/>
+<text x="628.0" y="420" font-size="13" font-weight="700" fill="#e11d48">07</text>
+<text x="628.0" y="442" font-size="14.5" fill="#1e293b">Recursion and Dynamic</text>
+<text x="628.0" y="460" font-size="14.5" fill="#1e293b">Programming</text>
+<line x1="872.0" y1="448.0" x2="888.0" y2="448.0" stroke="#e11d48" stroke-width="2.5"/>
+<rect x="888.0" y="392" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="888.0" y="392" width="6" height="112" rx="3" fill="#e11d48"/>
+<text x="908.0" y="420" font-size="13" font-weight="700" fill="#e11d48">08</text>
+<text x="908.0" y="442" font-size="14.5" fill="#1e293b">Interview Strategy</text>
+<rect x="48" y="554" width="1104" height="180" rx="12" fill="#f1f5f9"/>
+<text x="72" y="590" font-size="18" font-weight="700" fill="#0f172a">By the end you will be able to</text>
+<circle cx="80" cy="617" r="5" fill="#e11d48"/>
+<text x="96" y="622" font-size="15.5" fill="#1e293b">Analyze time and space complexity of any loop or recursion, and state it on demand</text>
+<circle cx="80" cy="647" r="5" fill="#e11d48"/>
+<text x="96" y="652" font-size="15.5" fill="#1e293b">Recognize and apply the core patterns: hashing, two pointers, sliding window, BFS/DFS, and DP</text>
+<circle cx="80" cy="677" r="5" fill="#e11d48"/>
+<text x="96" y="682" font-size="15.5" fill="#1e293b">Write clean, idiomatic Python using deque, heapq, Counter, defaultdict, and lru_cache</text>
+<circle cx="80" cy="707" r="5" fill="#e11d48"/>
+<text x="96" y="712" font-size="15.5" fill="#1e293b">Run a coding round end to end with the UMPIRE method — clarify, plan, code, and test out loud</text>
+</svg>

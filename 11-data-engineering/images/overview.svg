@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1148" width="1200" height="1148" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Data Engineer: what this module covers">
+<rect width="1200" height="1148" rx="18" fill="#ffffff"/>
+<rect width="1200" height="194" rx="18" fill="#0f172a"/>
+<rect y="176" width="1200" height="18" fill="#0f172a"/>
+<rect x="48" y="40" width="74" height="30" rx="15" fill="#f59e0b"/>
+<text x="85" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">11</text>
+<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">DATA &amp; ANALYTICS  ·  23 LESSONS  ·  ~36 HOURS  ·  BEGINNER → ADVANCED</text>
+<text x="48" y="112" font-size="34" font-weight="700" fill="#ffffff">Data Engineer</text>
+<text x="48" y="146" font-size="16" fill="#cbd5e1">Build the data layer every model and system sits on top of: pipelines, warehouses, and the architecture behind them —</text>
+<text x="48" y="168" font-size="16" fill="#cbd5e1">from first principles to Fortune-100 scale and the data-architect track.</text>
+<text x="48" y="242" font-size="18" font-weight="700" fill="#0f172a">What we will cover</text>
+<rect x="48" y="250" width="40" height="3" fill="#f59e0b"/>
+<rect x="48.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="264" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="68.0" y="292" font-size="13" font-weight="700" fill="#f59e0b">00</text>
+<text x="68.0" y="314" font-size="14.5" fill="#1e293b">Overview and</text>
+<text x="68.0" y="332" font-size="14.5" fill="#1e293b">Prerequisites</text>
+<line x1="256.0" y1="320.0" x2="272.0" y2="320.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="272.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="264" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="292.0" y="292" font-size="13" font-weight="700" fill="#f59e0b">01</text>
+<text x="292.0" y="314" font-size="14.5" fill="#1e293b">Beginner Guide:</text>
+<text x="292.0" y="332" font-size="14.5" fill="#1e293b">Foundations and Your</text>
+<text x="292.0" y="350" font-size="14.5" fill="#1e293b">First Pipeline</text>
+<line x1="480.0" y1="320.0" x2="496.0" y2="320.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="496.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="264" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="516.0" y="292" font-size="13" font-weight="700" fill="#f59e0b">02</text>
+<text x="516.0" y="314" font-size="14.5" fill="#1e293b">Medium Guide:</text>
+<text x="516.0" y="332" font-size="14.5" fill="#1e293b">Warehousing, Analytics</text>
+<text x="516.0" y="350" font-size="14.5" fill="#1e293b">Engineering, Data</text>
+<text x="516.0" y="368" font-size="14.5" fill="#1e293b">Modeling</text>
+<line x1="704.0" y1="320.0" x2="720.0" y2="320.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="720.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="264" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="740.0" y="292" font-size="13" font-weight="700" fill="#f59e0b">03</text>
+<text x="740.0" y="314" font-size="14.5" fill="#1e293b">Advanced Guide:</text>
+<text x="740.0" y="332" font-size="14.5" fill="#1e293b">Distributed Processing,</text>
+<text x="740.0" y="350" font-size="14.5" fill="#1e293b">Streaming, and the</text>
+<text x="740.0" y="368" font-size="14.5" fill="#1e293b">Capstone — Part 1…</text>
+<line x1="928.0" y1="320.0" x2="944.0" y2="320.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="944.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="264" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="964.0" y="292" font-size="13" font-weight="700" fill="#f59e0b">03b</text>
+<text x="964.0" y="314" font-size="14.5" fill="#1e293b">Advanced Guide:</text>
+<text x="964.0" y="332" font-size="14.5" fill="#1e293b">Distributed Processing,</text>
+<text x="964.0" y="350" font-size="14.5" fill="#1e293b">Streaming, and the</text>
+<text x="964.0" y="368" font-size="14.5" fill="#1e293b">Capstone — Part 2…</text>
+<rect x="48.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="392" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="68.0" y="420" font-size="13" font-weight="700" fill="#f59e0b">03c</text>
+<text x="68.0" y="442" font-size="14.5" fill="#1e293b">Advanced Guide:</text>
+<text x="68.0" y="460" font-size="14.5" fill="#1e293b">Distributed Processing,</text>
+<text x="68.0" y="478" font-size="14.5" fill="#1e293b">Streaming, and the</text>
+<text x="68.0" y="496" font-size="14.5" fill="#1e293b">Capstone — Part 3…</text>
+<line x1="256.0" y1="448.0" x2="272.0" y2="448.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="272.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="392" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="292.0" y="420" font-size="13" font-weight="700" fill="#f59e0b">04</text>
+<text x="292.0" y="442" font-size="14.5" fill="#1e293b">Next Steps:</text>
+<text x="292.0" y="460" font-size="14.5" fill="#1e293b">Specialization for</text>
+<text x="292.0" y="478" font-size="14.5" fill="#1e293b">Fortune 100 Roles</text>
+<line x1="480.0" y1="448.0" x2="496.0" y2="448.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="496.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="392" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="516.0" y="420" font-size="13" font-weight="700" fill="#f59e0b">05</text>
+<text x="516.0" y="442" font-size="14.5" fill="#1e293b">Fortune 100 Portfolio</text>
+<text x="516.0" y="460" font-size="14.5" fill="#1e293b">Projects</text>
+<line x1="704.0" y1="448.0" x2="720.0" y2="448.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="720.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="392" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="740.0" y="420" font-size="13" font-weight="700" fill="#f59e0b">06</text>
+<text x="740.0" y="442" font-size="14.5" fill="#1e293b">Advanced Topics:</text>
+<text x="740.0" y="460" font-size="14.5" fill="#1e293b">Everything Else Worth</text>
+<text x="740.0" y="478" font-size="14.5" fill="#1e293b">Knowing — Part 1 of 5:</text>
+<text x="740.0" y="496" font-size="14.5" fill="#1e293b">Distributed Systems,…</text>
+<line x1="928.0" y1="448.0" x2="944.0" y2="448.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="944.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="392" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="964.0" y="420" font-size="13" font-weight="700" fill="#f59e0b">06b</text>
+<text x="964.0" y="442" font-size="14.5" fill="#1e293b">Advanced Topics:</text>
+<text x="964.0" y="460" font-size="14.5" fill="#1e293b">Everything Else Worth</text>
+<text x="964.0" y="478" font-size="14.5" fill="#1e293b">Knowing — Part 2 of 5:</text>
+<text x="964.0" y="496" font-size="14.5" fill="#1e293b">Streaming and Modern…</text>
+<rect x="48.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="520" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="68.0" y="548" font-size="13" font-weight="700" fill="#f59e0b">06c</text>
+<text x="68.0" y="570" font-size="14.5" fill="#1e293b">Advanced Topics:</text>
+<text x="68.0" y="588" font-size="14.5" fill="#1e293b">Everything Else Worth</text>
+<text x="68.0" y="606" font-size="14.5" fill="#1e293b">Knowing — Part 3 of 5:</text>
+<text x="68.0" y="624" font-size="14.5" fill="#1e293b">Federated Query,…</text>
+<line x1="256.0" y1="576.0" x2="272.0" y2="576.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="272.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="520" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="292.0" y="548" font-size="13" font-weight="700" fill="#f59e0b">06d</text>
+<text x="292.0" y="570" font-size="14.5" fill="#1e293b">Advanced Topics:</text>
+<text x="292.0" y="588" font-size="14.5" fill="#1e293b">Everything Else Worth</text>
+<text x="292.0" y="606" font-size="14.5" fill="#1e293b">Knowing — Part 4 of 5:</text>
+<text x="292.0" y="624" font-size="14.5" fill="#1e293b">Disaster Recovery,…</text>
+<line x1="480.0" y1="576.0" x2="496.0" y2="576.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="496.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="520" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="516.0" y="548" font-size="13" font-weight="700" fill="#f59e0b">06e</text>
+<text x="516.0" y="570" font-size="14.5" fill="#1e293b">Advanced Topics:</text>
+<text x="516.0" y="588" font-size="14.5" fill="#1e293b">Everything Else Worth</text>
+<text x="516.0" y="606" font-size="14.5" fill="#1e293b">Knowing — Part 5 of 5:</text>
+<text x="516.0" y="624" font-size="14.5" fill="#1e293b">The Bookshelf, Agenti…</text>
+<line x1="704.0" y1="576.0" x2="720.0" y2="576.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="720.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="520" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="740.0" y="548" font-size="13" font-weight="700" fill="#f59e0b">06f</text>
+<text x="740.0" y="570" font-size="14.5" fill="#1e293b">Advanced Topics: Real-</text>
+<text x="740.0" y="588" font-size="14.5" fill="#1e293b">Time ML Feature</text>
+<text x="740.0" y="606" font-size="14.5" fill="#1e293b">Pipelines — The Bridge</text>
+<text x="740.0" y="624" font-size="14.5" fill="#1e293b">to MLOps</text>
+<line x1="928.0" y1="576.0" x2="944.0" y2="576.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="944.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="520" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="964.0" y="548" font-size="13" font-weight="700" fill="#f59e0b">06g</text>
+<text x="964.0" y="570" font-size="14.5" fill="#1e293b">Advanced Topics: Data</text>
+<text x="964.0" y="588" font-size="14.5" fill="#1e293b">Quality and</text>
+<text x="964.0" y="606" font-size="14.5" fill="#1e293b">Observability — A Hands-</text>
+<text x="964.0" y="624" font-size="14.5" fill="#1e293b">On Lab</text>
+<rect x="48.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="648" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="68.0" y="676" font-size="13" font-weight="700" fill="#f59e0b">07</text>
+<text x="68.0" y="698" font-size="14.5" fill="#1e293b">The Data Architect Track</text>
+<text x="68.0" y="716" font-size="14.5" fill="#1e293b">— Part 1 of 4: Role,</text>
+<text x="68.0" y="734" font-size="14.5" fill="#1e293b">Mindset, and</text>
+<text x="68.0" y="752" font-size="14.5" fill="#1e293b">Foundational Frameworks</text>
+<line x1="256.0" y1="704.0" x2="272.0" y2="704.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="272.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="648" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="292.0" y="676" font-size="13" font-weight="700" fill="#f59e0b">07b</text>
+<text x="292.0" y="698" font-size="14.5" fill="#1e293b">The Data Architect Track</text>
+<text x="292.0" y="716" font-size="14.5" fill="#1e293b">— Part 2 of 4: Build vs</text>
+<text x="292.0" y="734" font-size="14.5" fill="#1e293b">Buy, Migration, Cost,</text>
+<text x="292.0" y="752" font-size="14.5" fill="#1e293b">and Data Strategy</text>
+<line x1="480.0" y1="704.0" x2="496.0" y2="704.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="496.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="648" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="516.0" y="676" font-size="13" font-weight="700" fill="#f59e0b">07c</text>
+<text x="516.0" y="698" font-size="14.5" fill="#1e293b">The Data Architect Track</text>
+<text x="516.0" y="716" font-size="14.5" fill="#1e293b">— Part 3 of 4:</text>
+<text x="516.0" y="734" font-size="14.5" fill="#1e293b">Stakeholders,</text>
+<text x="516.0" y="752" font-size="14.5" fill="#1e293b">Documentatio…</text>
+<line x1="704.0" y1="704.0" x2="720.0" y2="704.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="720.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="648" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="740.0" y="676" font-size="13" font-weight="700" fill="#f59e0b">07d</text>
+<text x="740.0" y="698" font-size="14.5" fill="#1e293b">The Data Architect Track</text>
+<text x="740.0" y="716" font-size="14.5" fill="#1e293b">— Part 4 of 4: Toolkit,</text>
+<text x="740.0" y="734" font-size="14.5" fill="#1e293b">Career Path, Failure</text>
+<text x="740.0" y="752" font-size="14.5" fill="#1e293b">Modes, and Intervie…</text>
+<line x1="928.0" y1="704.0" x2="944.0" y2="704.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="944.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="648" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="964.0" y="676" font-size="13" font-weight="700" fill="#f59e0b">08</text>
+<text x="964.0" y="698" font-size="14.5" fill="#1e293b">Use Cases and Mental</text>
+<text x="964.0" y="716" font-size="14.5" fill="#1e293b">Models: How Data</text>
+<text x="964.0" y="734" font-size="14.5" fill="#1e293b">Engineers and Data</text>
+<text x="964.0" y="752" font-size="14.5" fill="#1e293b">Architects Actual…</text>
+<rect x="48.0" y="776" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="776" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="68.0" y="804" font-size="13" font-weight="700" fill="#f59e0b">08b</text>
+<text x="68.0" y="826" font-size="14.5" fill="#1e293b">Use Cases and Mental</text>
+<text x="68.0" y="844" font-size="14.5" fill="#1e293b">Models: How Data</text>
+<text x="68.0" y="862" font-size="14.5" fill="#1e293b">Engineers and Data</text>
+<text x="68.0" y="880" font-size="14.5" fill="#1e293b">Architects Actual…</text>
+<line x1="256.0" y1="832.0" x2="272.0" y2="832.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="272.0" y="776" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="776" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="292.0" y="804" font-size="13" font-weight="700" fill="#f59e0b">08c</text>
+<text x="292.0" y="826" font-size="14.5" fill="#1e293b">Use Cases and Mental</text>
+<text x="292.0" y="844" font-size="14.5" fill="#1e293b">Models: How Data</text>
+<text x="292.0" y="862" font-size="14.5" fill="#1e293b">Engineers and Data</text>
+<text x="292.0" y="880" font-size="14.5" fill="#1e293b">Architects Actual…</text>
+<line x1="480.0" y1="832.0" x2="496.0" y2="832.0" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="496.0" y="776" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="776" width="6" height="112" rx="3" fill="#f59e0b"/>
+<text x="516.0" y="804" font-size="13" font-weight="700" fill="#f59e0b">08d</text>
+<text x="516.0" y="826" font-size="14.5" fill="#1e293b">Use Cases and Mental</text>
+<text x="516.0" y="844" font-size="14.5" fill="#1e293b">Models: How Data</text>
+<text x="516.0" y="862" font-size="14.5" fill="#1e293b">Engineers and Data</text>
+<text x="516.0" y="880" font-size="14.5" fill="#1e293b">Architects Actual…</text>
+<rect x="48" y="938" width="1104" height="180" rx="12" fill="#f1f5f9"/>
+<text x="72" y="974" font-size="18" font-weight="700" fill="#0f172a">By the end you will be able to</text>
+<circle cx="80" cy="1001" r="5" fill="#f59e0b"/>
+<text x="96" y="1006" font-size="15.5" fill="#1e293b">Build reliable batch and streaming data pipelines</text>
+<circle cx="80" cy="1031" r="5" fill="#f59e0b"/>
+<text x="96" y="1036" font-size="15.5" fill="#1e293b">Model data warehouses and lakehouses</text>
+<circle cx="80" cy="1061" r="5" fill="#f59e0b"/>
+<text x="96" y="1066" font-size="15.5" fill="#1e293b">Design data architecture at Fortune-100 scale</text>
+<circle cx="80" cy="1091" r="5" fill="#f59e0b"/>
+<text x="96" y="1096" font-size="15.5" fill="#1e293b">Follow the path to data architect</text>
+</svg>

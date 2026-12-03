@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 764" width="1200" height="764" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Time Series &amp; Forecasting: what this module covers">
+<rect width="1200" height="764" rx="18" fill="#ffffff"/>
+<rect width="1200" height="194" rx="18" fill="#0f172a"/>
+<rect y="176" width="1200" height="18" fill="#0f172a"/>
+<rect x="48" y="40" width="74" height="30" rx="15" fill="#0e7490"/>
+<text x="85" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">16</text>
+<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">MACHINE LEARNING  ·  7 LESSONS  ·  ~9 HOURS  ·  BEGINNER → INTERMEDIATE</text>
+<text x="48" y="112" font-size="34" font-weight="700" fill="#ffffff">Time Series &amp; Forecasting</text>
+<text x="48" y="146" font-size="16" fill="#cbd5e1">Forecast the future honestly: from ARIMA and exponential smoothing to gradient boosting, deep models, and TS foundation</text>
+<text x="48" y="168" font-size="16" fill="#cbd5e1">models — backtested the right way.</text>
+<text x="48" y="242" font-size="18" font-weight="700" fill="#0f172a">What we will cover</text>
+<rect x="48" y="250" width="40" height="3" fill="#0e7490"/>
+<rect x="48.0" y="264" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="264" width="6" height="112" rx="3" fill="#0e7490"/>
+<text x="68.0" y="292" font-size="13" font-weight="700" fill="#0e7490">01</text>
+<text x="68.0" y="314" font-size="14.5" fill="#1e293b">Time Series Fundamentals</text>
+<line x1="312.0" y1="320.0" x2="328.0" y2="320.0" stroke="#0e7490" stroke-width="2.5"/>
+<rect x="328.0" y="264" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="264" width="6" height="112" rx="3" fill="#0e7490"/>
+<text x="348.0" y="292" font-size="13" font-weight="700" fill="#0e7490">02</text>
+<text x="348.0" y="314" font-size="14.5" fill="#1e293b">Classical Methods</text>
+<line x1="592.0" y1="320.0" x2="608.0" y2="320.0" stroke="#0e7490" stroke-width="2.5"/>
+<rect x="608.0" y="264" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="608.0" y="264" width="6" height="112" rx="3" fill="#0e7490"/>
+<text x="628.0" y="292" font-size="13" font-weight="700" fill="#0e7490">03</text>
+<text x="628.0" y="314" font-size="14.5" fill="#1e293b">Feature Engineering for Time</text>
+<text x="628.0" y="332" font-size="14.5" fill="#1e293b">Series</text>
+<line x1="872.0" y1="320.0" x2="888.0" y2="320.0" stroke="#0e7490" stroke-width="2.5"/>
+<rect x="888.0" y="264" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="888.0" y="264" width="6" height="112" rx="3" fill="#0e7490"/>
+<text x="908.0" y="292" font-size="13" font-weight="700" fill="#0e7490">04</text>
+<text x="908.0" y="314" font-size="14.5" fill="#1e293b">Machine Learning for</text>
+<text x="908.0" y="332" font-size="14.5" fill="#1e293b">Forecasting</text>
+<rect x="48.0" y="392" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="392" width="6" height="112" rx="3" fill="#0e7490"/>
+<text x="68.0" y="420" font-size="13" font-weight="700" fill="#0e7490">05</text>
+<text x="68.0" y="442" font-size="14.5" fill="#1e293b">Deep Learning for Time Series</text>
+<line x1="312.0" y1="448.0" x2="328.0" y2="448.0" stroke="#0e7490" stroke-width="2.5"/>
+<rect x="328.0" y="392" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="392" width="6" height="112" rx="3" fill="#0e7490"/>
+<text x="348.0" y="420" font-size="13" font-weight="700" fill="#0e7490">06</text>
+<text x="348.0" y="442" font-size="14.5" fill="#1e293b">Evaluation and Backtesting</text>
+<line x1="592.0" y1="448.0" x2="608.0" y2="448.0" stroke="#0e7490" stroke-width="2.5"/>
+<rect x="608.0" y="392" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="608.0" y="392" width="6" height="112" rx="3" fill="#0e7490"/>
+<text x="628.0" y="420" font-size="13" font-weight="700" fill="#0e7490">07</text>
+<text x="628.0" y="442" font-size="14.5" fill="#1e293b">Project: Forecasting Retail</text>
+<text x="628.0" y="460" font-size="14.5" fill="#1e293b">Demand</text>
+<rect x="48" y="554" width="1104" height="180" rx="12" fill="#f1f5f9"/>
+<text x="72" y="590" font-size="18" font-weight="700" fill="#0f172a">By the end you will be able to</text>
+<circle cx="80" cy="617" r="5" fill="#0e7490"/>
+<text x="96" y="622" font-size="15.5" fill="#1e293b">Spot trend, seasonality, and stationarity, and split time series without leaking the future</text>
+<circle cx="80" cy="647" r="5" fill="#0e7490"/>
+<text x="96" y="652" font-size="15.5" fill="#1e293b">Forecast with classical (ETS/ARIMA), gradient-boosting, and modern deep/foundation models</text>
+<circle cx="80" cy="677" r="5" fill="#0e7490"/>
+<text x="96" y="682" font-size="15.5" fill="#1e293b">Engineer leak-free lag, rolling, and calendar features and reframe forecasting as regression</text>
+<circle cx="80" cy="707" r="5" fill="#0e7490"/>
+<text x="96" y="712" font-size="15.5" fill="#1e293b">Evaluate honestly with MASE and walk-forward backtesting, and ship calibrated intervals</text>
+</svg>

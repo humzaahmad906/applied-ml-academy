@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1148" width="1200" height="1148" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="AWS for ML Engineers: what this module covers">
+<rect width="1200" height="1148" rx="18" fill="#ffffff"/>
+<rect width="1200" height="194" rx="18" fill="#0f172a"/>
+<rect y="176" width="1200" height="18" fill="#0f172a"/>
+<rect x="48" y="40" width="74" height="30" rx="15" fill="#ff9900"/>
+<text x="85" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">27</text>
+<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">CLOUD &amp; INFRASTRUCTURE  ·  21 LESSONS  ·  ~34 HOURS  ·  BEGINNER → ADVANCED</text>
+<text x="48" y="112" font-size="34" font-weight="700" fill="#ffffff">AWS for ML Engineers</text>
+<text x="48" y="146" font-size="16" fill="#cbd5e1">Amazon Web Services from first principles to building and shipping ML systems — IAM, compute, storage, containers,</text>
+<text x="48" y="168" font-size="16" fill="#cbd5e1">SageMaker AI, and Bedrock.</text>
+<text x="48" y="242" font-size="18" font-weight="700" fill="#0f172a">What we will cover</text>
+<rect x="48" y="250" width="40" height="3" fill="#ff9900"/>
+<rect x="48.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="264" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="68.0" y="292" font-size="13" font-weight="700" fill="#ff9900">01</text>
+<text x="68.0" y="314" font-size="14.5" fill="#1e293b">AWS Overview, Console,</text>
+<text x="68.0" y="332" font-size="14.5" fill="#1e293b">and CLI</text>
+<line x1="256.0" y1="320.0" x2="272.0" y2="320.0" stroke="#ff9900" stroke-width="2.5"/>
+<rect x="272.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="264" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="292.0" y="292" font-size="13" font-weight="700" fill="#ff9900">02</text>
+<text x="292.0" y="314" font-size="14.5" fill="#1e293b">IAM and Security</text>
+<text x="292.0" y="332" font-size="14.5" fill="#1e293b">Foundations</text>
+<line x1="480.0" y1="320.0" x2="496.0" y2="320.0" stroke="#ff9900" stroke-width="2.5"/>
+<rect x="496.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="264" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="516.0" y="292" font-size="13" font-weight="700" fill="#ff9900">03</text>
+<text x="516.0" y="314" font-size="14.5" fill="#1e293b">Compute: EC2 for ML</text>
+<line x1="704.0" y1="320.0" x2="720.0" y2="320.0" stroke="#ff9900" stroke-width="2.5"/>
+<rect x="720.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="264" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="740.0" y="292" font-size="13" font-weight="700" fill="#ff9900">04</text>
+<text x="740.0" y="314" font-size="14.5" fill="#1e293b">Storage: S3 (and EBS)</text>
+<line x1="928.0" y1="320.0" x2="944.0" y2="320.0" stroke="#ff9900" stroke-width="2.5"/>
+<rect x="944.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="264" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="964.0" y="292" font-size="13" font-weight="700" fill="#ff9900">05</text>
+<text x="964.0" y="314" font-size="14.5" fill="#1e293b">Networking: VPC Basics</text>
+<rect x="48.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="392" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="68.0" y="420" font-size="13" font-weight="700" fill="#ff9900">06</text>
+<text x="68.0" y="442" font-size="14.5" fill="#1e293b">Containers: ECR, ECS,</text>
+<text x="68.0" y="460" font-size="14.5" fill="#1e293b">EKS, Fargate</text>
+<line x1="256.0" y1="448.0" x2="272.0" y2="448.0" stroke="#ff9900" stroke-width="2.5"/>
+<rect x="272.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="392" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="292.0" y="420" font-size="13" font-weight="700" fill="#ff9900">07</text>
+<text x="292.0" y="442" font-size="14.5" fill="#1e293b">Serverless: Lambda and</text>
+<text x="292.0" y="460" font-size="14.5" fill="#1e293b">API Gateway</text>
+<line x1="480.0" y1="448.0" x2="496.0" y2="448.0" stroke="#ff9900" stroke-width="2.5"/>
+<rect x="496.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="392" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="516.0" y="420" font-size="13" font-weight="700" fill="#ff9900">08</text>
+<text x="516.0" y="442" font-size="14.5" fill="#1e293b">Data Services</text>
+<line x1="704.0" y1="448.0" x2="720.0" y2="448.0" stroke="#ff9900" stroke-width="2.5"/>
+<rect x="720.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="392" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="740.0" y="420" font-size="13" font-weight="700" fill="#ff9900">08b</text>
+<text x="740.0" y="442" font-size="14.5" fill="#1e293b">Vector Search</text>
+<line x1="928.0" y1="448.0" x2="944.0" y2="448.0" stroke="#ff9900" stroke-width="2.5"/>
+<rect x="944.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="392" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="964.0" y="420" font-size="13" font-weight="700" fill="#ff9900">09</text>
+<text x="964.0" y="442" font-size="14.5" fill="#1e293b">SageMaker AI: Training</text>
+<text x="964.0" y="460" font-size="14.5" fill="#1e293b">and Experiments</text>
+<rect x="48.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="520" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="68.0" y="548" font-size="13" font-weight="700" fill="#ff9900">10</text>
+<text x="68.0" y="570" font-size="14.5" fill="#1e293b">SageMaker AI: Real-Time</text>
+<text x="68.0" y="588" font-size="14.5" fill="#1e293b">and Serverless Inference</text>
+<line x1="256.0" y1="576.0" x2="272.0" y2="576.0" stroke="#ff9900" stroke-width="2.5"/>
+<rect x="272.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="520" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="292.0" y="548" font-size="13" font-weight="700" fill="#ff9900">11</text>
+<text x="292.0" y="570" font-size="14.5" fill="#1e293b">Pipelines, Batch, and</text>
+<text x="292.0" y="588" font-size="14.5" fill="#1e293b">Orchestration</text>
+<line x1="480.0" y1="576.0" x2="496.0" y2="576.0" stroke="#ff9900" stroke-width="2.5"/>
+<rect x="496.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="520" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="516.0" y="548" font-size="13" font-weight="700" fill="#ff9900">12</text>
+<text x="516.0" y="570" font-size="14.5" fill="#1e293b">Building an End-to-End</text>
+<text x="516.0" y="588" font-size="14.5" fill="#1e293b">ML System on AWS</text>
+<line x1="704.0" y1="576.0" x2="720.0" y2="576.0" stroke="#ff9900" stroke-width="2.5"/>
+<rect x="720.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="520" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="740.0" y="548" font-size="13" font-weight="700" fill="#ff9900">12b</text>
+<text x="740.0" y="570" font-size="14.5" fill="#1e293b">Terraform for AWS</text>
+<line x1="928.0" y1="576.0" x2="944.0" y2="576.0" stroke="#ff9900" stroke-width="2.5"/>
+<rect x="944.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="520" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="964.0" y="548" font-size="13" font-weight="700" fill="#ff9900">13</text>
+<text x="964.0" y="570" font-size="14.5" fill="#1e293b">Cost, Monitoring, and</text>
+<text x="964.0" y="588" font-size="14.5" fill="#1e293b">the Well-Architected</text>
+<text x="964.0" y="606" font-size="14.5" fill="#1e293b">Mindset</text>
+<rect x="48.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="648" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="68.0" y="676" font-size="13" font-weight="700" fill="#ff9900">14</text>
+<text x="68.0" y="698" font-size="14.5" fill="#1e293b">Bedrock: Generative AI</text>
+<text x="68.0" y="716" font-size="14.5" fill="#1e293b">and Foundation Models</text>
+<line x1="256.0" y1="704.0" x2="272.0" y2="704.0" stroke="#ff9900" stroke-width="2.5"/>
+<rect x="272.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="648" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="292.0" y="676" font-size="13" font-weight="700" fill="#ff9900">15</text>
+<text x="292.0" y="698" font-size="14.5" fill="#1e293b">Secrets and Keys:</text>
+<text x="292.0" y="716" font-size="14.5" fill="#1e293b">Secrets Manager, KMS,</text>
+<text x="292.0" y="734" font-size="14.5" fill="#1e293b">Parameter Store</text>
+<line x1="480.0" y1="704.0" x2="496.0" y2="704.0" stroke="#ff9900" stroke-width="2.5"/>
+<rect x="496.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="648" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="516.0" y="676" font-size="13" font-weight="700" fill="#ff9900">16</text>
+<text x="516.0" y="698" font-size="14.5" fill="#1e293b">Observability for ML:</text>
+<text x="516.0" y="716" font-size="14.5" fill="#1e293b">CloudWatch, Logs, X-Ray</text>
+<line x1="704.0" y1="704.0" x2="720.0" y2="704.0" stroke="#ff9900" stroke-width="2.5"/>
+<rect x="720.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="648" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="740.0" y="676" font-size="13" font-weight="700" fill="#ff9900">17</text>
+<text x="740.0" y="698" font-size="14.5" fill="#1e293b">Messaging and Streaming</text>
+<text x="740.0" y="716" font-size="14.5" fill="#1e293b">for ML Data</text>
+<line x1="928.0" y1="704.0" x2="944.0" y2="704.0" stroke="#ff9900" stroke-width="2.5"/>
+<rect x="944.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="648" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="964.0" y="676" font-size="13" font-weight="700" fill="#ff9900">18</text>
+<text x="964.0" y="698" font-size="14.5" fill="#1e293b">SageMaker Feature Store,</text>
+<text x="964.0" y="716" font-size="14.5" fill="#1e293b">Model Registry, and</text>
+<text x="964.0" y="734" font-size="14.5" fill="#1e293b">Model Monitor</text>
+<rect x="48.0" y="776" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="776" width="6" height="112" rx="3" fill="#ff9900"/>
+<text x="68.0" y="804" font-size="13" font-weight="700" fill="#ff9900">18b</text>
+<text x="68.0" y="826" font-size="14.5" fill="#1e293b">GPU Capacity and</text>
+<text x="68.0" y="844" font-size="14.5" fill="#1e293b">Resilience</text>
+<rect x="48" y="938" width="1104" height="180" rx="12" fill="#f1f5f9"/>
+<text x="72" y="974" font-size="18" font-weight="700" fill="#0f172a">By the end you will be able to</text>
+<circle cx="80" cy="1001" r="5" fill="#ff9900"/>
+<text x="96" y="1006" font-size="15.5" fill="#1e293b">Navigate AWS core services (IAM, EC2, S3, VPC) confidently</text>
+<circle cx="80" cy="1031" r="5" fill="#ff9900"/>
+<text x="96" y="1036" font-size="15.5" fill="#1e293b">Train and deploy models with Amazon SageMaker AI</text>
+<circle cx="80" cy="1061" r="5" fill="#ff9900"/>
+<text x="96" y="1066" font-size="15.5" fill="#1e293b">Serve models with real-time, serverless, and batch inference</text>
+<circle cx="80" cy="1091" r="5" fill="#ff9900"/>
+<text x="96" y="1096" font-size="15.5" fill="#1e293b">Architect a production ML system on AWS end to end</text>
+</svg>

@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1404" width="1200" height="1404" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="MLOps Engineer: what this module covers">
+<rect width="1200" height="1404" rx="18" fill="#ffffff"/>
+<rect width="1200" height="194" rx="18" fill="#0f172a"/>
+<rect y="176" width="1200" height="18" fill="#0f172a"/>
+<rect x="48" y="40" width="74" height="30" rx="15" fill="#ec4899"/>
+<text x="85" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">30</text>
+<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">ML SYSTEMS &amp; CAREER  ·  35 LESSONS  ·  ~40 HOURS  ·  INTERMEDIATE → ADVANCED</text>
+<text x="48" y="112" font-size="34" font-weight="700" fill="#ffffff">MLOps Engineer</text>
+<text x="48" y="146" font-size="16" fill="#cbd5e1">Take models to production and keep them alive: serving, monitoring, CI/CD for models, and the failure modes nobody warns</text>
+<text x="48" y="168" font-size="16" fill="#cbd5e1">you about. Practitioner to architect track.</text>
+<text x="48" y="242" font-size="18" font-weight="700" fill="#0f172a">What we will cover</text>
+<rect x="48" y="250" width="40" height="3" fill="#ec4899"/>
+<rect x="48.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="264" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="68.0" y="292" font-size="13" font-weight="700" fill="#ec4899">00</text>
+<text x="68.0" y="314" font-size="14.5" fill="#1e293b">Overview and</text>
+<text x="68.0" y="332" font-size="14.5" fill="#1e293b">Prerequisites</text>
+<line x1="256.0" y1="320.0" x2="272.0" y2="320.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="272.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="264" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="292.0" y="292" font-size="13" font-weight="700" fill="#ec4899">01</text>
+<text x="292.0" y="314" font-size="14.5" fill="#1e293b">Beginner Guide:</text>
+<text x="292.0" y="332" font-size="14.5" fill="#1e293b">Foundations and Your</text>
+<text x="292.0" y="350" font-size="14.5" fill="#1e293b">First Production Model</text>
+<line x1="480.0" y1="320.0" x2="496.0" y2="320.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="496.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="264" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="516.0" y="292" font-size="13" font-weight="700" fill="#ec4899">02</text>
+<text x="516.0" y="314" font-size="14.5" fill="#1e293b">Medium Guide:</text>
+<text x="516.0" y="332" font-size="14.5" fill="#1e293b">Productionizing the ML</text>
+<text x="516.0" y="350" font-size="14.5" fill="#1e293b">Workflow — Part 1 of 2:</text>
+<text x="516.0" y="368" font-size="14.5" fill="#1e293b">Feature Pipelines,…</text>
+<line x1="704.0" y1="320.0" x2="720.0" y2="320.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="720.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="264" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="740.0" y="292" font-size="13" font-weight="700" fill="#ec4899">02b</text>
+<text x="740.0" y="314" font-size="14.5" fill="#1e293b">Medium Guide:</text>
+<text x="740.0" y="332" font-size="14.5" fill="#1e293b">Productionizing the ML</text>
+<text x="740.0" y="350" font-size="14.5" fill="#1e293b">Workflow — Part 2 of 2:</text>
+<text x="740.0" y="368" font-size="14.5" fill="#1e293b">Monitoring, Evaluation…</text>
+<line x1="928.0" y1="320.0" x2="944.0" y2="320.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="944.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="264" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="964.0" y="292" font-size="13" font-weight="700" fill="#ec4899">03</text>
+<text x="964.0" y="314" font-size="14.5" fill="#1e293b">Advanced Guide: Scaling,</text>
+<text x="964.0" y="332" font-size="14.5" fill="#1e293b">Distributed Training,</text>
+<text x="964.0" y="350" font-size="14.5" fill="#1e293b">and Production Serving —</text>
+<text x="964.0" y="368" font-size="14.5" fill="#1e293b">Part 1 of 2: GPU…</text>
+<rect x="48.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="392" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="68.0" y="420" font-size="13" font-weight="700" fill="#ec4899">03b</text>
+<text x="68.0" y="442" font-size="14.5" fill="#1e293b">Advanced Guide: Scaling,</text>
+<text x="68.0" y="460" font-size="14.5" fill="#1e293b">Distributed Training,</text>
+<text x="68.0" y="478" font-size="14.5" fill="#1e293b">and Production Serving —</text>
+<text x="68.0" y="496" font-size="14.5" fill="#1e293b">Part 2 of 2: Serving,…</text>
+<line x1="256.0" y1="448.0" x2="272.0" y2="448.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="272.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="392" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="292.0" y="420" font-size="13" font-weight="700" fill="#ec4899">04</text>
+<text x="292.0" y="442" font-size="14.5" fill="#1e293b">Next Steps:</text>
+<text x="292.0" y="460" font-size="14.5" fill="#1e293b">Specialization Beyond</text>
+<text x="292.0" y="478" font-size="14.5" fill="#1e293b">the Foundations — Part 1</text>
+<text x="292.0" y="496" font-size="14.5" fill="#1e293b">of 2: Cloud ML Platform…</text>
+<line x1="480.0" y1="448.0" x2="496.0" y2="448.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="496.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="392" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="516.0" y="420" font-size="13" font-weight="700" fill="#ec4899">04b</text>
+<text x="516.0" y="442" font-size="14.5" fill="#1e293b">Next Steps:</text>
+<text x="516.0" y="460" font-size="14.5" fill="#1e293b">Specialization Beyond</text>
+<text x="516.0" y="478" font-size="14.5" fill="#1e293b">the Foundations — Part 2</text>
+<text x="516.0" y="496" font-size="14.5" fill="#1e293b">of 2: Vector DBs,…</text>
+<line x1="704.0" y1="448.0" x2="720.0" y2="448.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="720.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="392" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="740.0" y="420" font-size="13" font-weight="700" fill="#ec4899">05</text>
+<text x="740.0" y="442" font-size="14.5" fill="#1e293b">Fortune 50 Portfolio</text>
+<text x="740.0" y="460" font-size="14.5" fill="#1e293b">Projects</text>
+<line x1="928.0" y1="448.0" x2="944.0" y2="448.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="944.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="392" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="964.0" y="420" font-size="13" font-weight="700" fill="#ec4899">06</text>
+<text x="964.0" y="442" font-size="14.5" fill="#1e293b">Advanced Topics:</text>
+<text x="964.0" y="460" font-size="14.5" fill="#1e293b">Everything Else Worth</text>
+<text x="964.0" y="478" font-size="14.5" fill="#1e293b">Knowing — Part 1 of 5:</text>
+<text x="964.0" y="496" font-size="14.5" fill="#1e293b">Distributed Systems,…</text>
+<rect x="48.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="520" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="68.0" y="548" font-size="13" font-weight="700" fill="#ec4899">06b</text>
+<text x="68.0" y="570" font-size="14.5" fill="#1e293b">Advanced Topics:</text>
+<text x="68.0" y="588" font-size="14.5" fill="#1e293b">Everything Else Worth</text>
+<text x="68.0" y="606" font-size="14.5" fill="#1e293b">Knowing — Part 2 of 5:</text>
+<text x="68.0" y="624" font-size="14.5" fill="#1e293b">Alignment, Agentic…</text>
+<line x1="256.0" y1="576.0" x2="272.0" y2="576.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="272.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="520" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="292.0" y="548" font-size="13" font-weight="700" fill="#ec4899">06c</text>
+<text x="292.0" y="570" font-size="14.5" fill="#1e293b">Advanced Topics:</text>
+<text x="292.0" y="588" font-size="14.5" fill="#1e293b">Everything Else Worth</text>
+<text x="292.0" y="606" font-size="14.5" fill="#1e293b">Knowing — Part 3 of 5:</text>
+<text x="292.0" y="624" font-size="14.5" fill="#1e293b">Streaming, Kubernetes…</text>
+<line x1="480.0" y1="576.0" x2="496.0" y2="576.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="496.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="520" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="516.0" y="548" font-size="13" font-weight="700" fill="#ec4899">06d</text>
+<text x="516.0" y="570" font-size="14.5" fill="#1e293b">Advanced Topics:</text>
+<text x="516.0" y="588" font-size="14.5" fill="#1e293b">Everything Else Worth</text>
+<text x="516.0" y="606" font-size="14.5" fill="#1e293b">Knowing — Part 4 of 5:</text>
+<text x="516.0" y="624" font-size="14.5" fill="#1e293b">Security, Governance,…</text>
+<line x1="704.0" y1="576.0" x2="720.0" y2="576.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="720.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="520" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="740.0" y="548" font-size="13" font-weight="700" fill="#ec4899">06e</text>
+<text x="740.0" y="570" font-size="14.5" fill="#1e293b">Advanced Topics:</text>
+<text x="740.0" y="588" font-size="14.5" fill="#1e293b">Everything Else Worth</text>
+<text x="740.0" y="606" font-size="14.5" fill="#1e293b">Knowing — Part 5 of 5:</text>
+<text x="740.0" y="624" font-size="14.5" fill="#1e293b">The Bookshelf and…</text>
+<line x1="928.0" y1="576.0" x2="944.0" y2="576.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="944.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="520" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="964.0" y="548" font-size="13" font-weight="700" fill="#ec4899">06f</text>
+<text x="964.0" y="570" font-size="14.5" fill="#1e293b">Prompt Management and</text>
+<text x="964.0" y="588" font-size="14.5" fill="#1e293b">LLM Evaluation Pipelines</text>
+<rect x="48.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="648" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="68.0" y="676" font-size="13" font-weight="700" fill="#ec4899">06g</text>
+<text x="68.0" y="698" font-size="14.5" fill="#1e293b">Shadow Deployments and</text>
+<text x="68.0" y="716" font-size="14.5" fill="#1e293b">Progressive Delivery</text>
+<line x1="256.0" y1="704.0" x2="272.0" y2="704.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="272.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="648" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="292.0" y="676" font-size="13" font-weight="700" fill="#ec4899">07</text>
+<text x="292.0" y="698" font-size="14.5" fill="#1e293b">The ML / AI Platform</text>
+<text x="292.0" y="716" font-size="14.5" fill="#1e293b">Architect Track — Part 1</text>
+<text x="292.0" y="734" font-size="14.5" fill="#1e293b">of 2: Role, Mindset,</text>
+<text x="292.0" y="752" font-size="14.5" fill="#1e293b">ADRs, Reference…</text>
+<line x1="480.0" y1="704.0" x2="496.0" y2="704.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="496.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="648" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="516.0" y="676" font-size="13" font-weight="700" fill="#ec4899">07b</text>
+<text x="516.0" y="698" font-size="14.5" fill="#1e293b">The ML / AI Platform</text>
+<text x="516.0" y="716" font-size="14.5" fill="#1e293b">Architect Track — Part 2</text>
+<text x="516.0" y="734" font-size="14.5" fill="#1e293b">of 2: Stakeholders,</text>
+<text x="516.0" y="752" font-size="14.5" fill="#1e293b">Documentation, Org…</text>
+<line x1="704.0" y1="704.0" x2="720.0" y2="704.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="720.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="648" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="740.0" y="676" font-size="13" font-weight="700" fill="#ec4899">08</text>
+<text x="740.0" y="698" font-size="14.5" fill="#1e293b">The ML / AI Solutions</text>
+<text x="740.0" y="716" font-size="14.5" fill="#1e293b">Architect Track — Part 1</text>
+<text x="740.0" y="734" font-size="14.5" fill="#1e293b">of 2: Role, Mindset,</text>
+<text x="740.0" y="752" font-size="14.5" fill="#1e293b">Reference Architect…</text>
+<line x1="928.0" y1="704.0" x2="944.0" y2="704.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="944.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="648" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="964.0" y="676" font-size="13" font-weight="700" fill="#ec4899">08b</text>
+<text x="964.0" y="698" font-size="14.5" fill="#1e293b">The ML / AI Solutions</text>
+<text x="964.0" y="716" font-size="14.5" fill="#1e293b">Architect Track — Part 2</text>
+<text x="964.0" y="734" font-size="14.5" fill="#1e293b">of 2: Pre-Sales,</text>
+<text x="964.0" y="752" font-size="14.5" fill="#1e293b">Internal and Co…</text>
+<rect x="48.0" y="776" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="776" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="68.0" y="804" font-size="13" font-weight="700" fill="#ec4899">09</text>
+<text x="68.0" y="826" font-size="14.5" fill="#1e293b">Use Cases and Mental</text>
+<text x="68.0" y="844" font-size="14.5" fill="#1e293b">Models: How MLOps and ML</text>
+<text x="68.0" y="862" font-size="14.5" fill="#1e293b">SAs Actually Think —</text>
+<text x="68.0" y="880" font-size="14.5" fill="#1e293b">Part 1 of 3: The Ba…</text>
+<line x1="256.0" y1="832.0" x2="272.0" y2="832.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="272.0" y="776" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="776" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="292.0" y="804" font-size="13" font-weight="700" fill="#ec4899">09b</text>
+<text x="292.0" y="826" font-size="14.5" fill="#1e293b">Use Cases and Mental</text>
+<text x="292.0" y="844" font-size="14.5" fill="#1e293b">Models: How MLOps and ML</text>
+<text x="292.0" y="862" font-size="14.5" fill="#1e293b">SAs Actually Think —</text>
+<text x="292.0" y="880" font-size="14.5" fill="#1e293b">Part 2 of 3: Health…</text>
+<line x1="480.0" y1="832.0" x2="496.0" y2="832.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="496.0" y="776" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="776" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="516.0" y="804" font-size="13" font-weight="700" fill="#ec4899">09c</text>
+<text x="516.0" y="826" font-size="14.5" fill="#1e293b">Use Cases and Mental</text>
+<text x="516.0" y="844" font-size="14.5" fill="#1e293b">Models: How MLOps and ML</text>
+<text x="516.0" y="862" font-size="14.5" fill="#1e293b">SAs Actually Think —</text>
+<text x="516.0" y="880" font-size="14.5" fill="#1e293b">Part 3 of 3: Multi-…</text>
+<line x1="704.0" y1="832.0" x2="720.0" y2="832.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="720.0" y="776" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="776" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="740.0" y="804" font-size="13" font-weight="700" fill="#ec4899">10</text>
+<text x="740.0" y="826" font-size="14.5" fill="#1e293b">Deep Learning Track: CV</text>
+<text x="740.0" y="844" font-size="14.5" fill="#1e293b">and NLP Adjustments</text>
+<line x1="928.0" y1="832.0" x2="944.0" y2="832.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="944.0" y="776" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="776" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="964.0" y="804" font-size="13" font-weight="700" fill="#ec4899">11</text>
+<text x="964.0" y="826" font-size="14.5" fill="#1e293b">Theory Primers and F500</text>
+<text x="964.0" y="844" font-size="14.5" fill="#1e293b">Interview Bank — Part 1</text>
+<text x="964.0" y="862" font-size="14.5" fill="#1e293b">of 2: Sections 1-9,</text>
+<text x="964.0" y="880" font-size="14.5" fill="#1e293b">Reproducibility th…</text>
+<rect x="48.0" y="904" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="904" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="68.0" y="932" font-size="13" font-weight="700" fill="#ec4899">11b</text>
+<text x="68.0" y="954" font-size="14.5" fill="#1e293b">Theory Primers and F500</text>
+<text x="68.0" y="972" font-size="14.5" fill="#1e293b">Interview Bank — Part 2</text>
+<text x="68.0" y="990" font-size="14.5" fill="#1e293b">of 2: Sections 10-20,</text>
+<text x="68.0" y="1008" font-size="14.5" fill="#1e293b">Distributed Training…</text>
+<line x1="256.0" y1="960.0" x2="272.0" y2="960.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="272.0" y="904" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="904" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="292.0" y="932" font-size="13" font-weight="700" fill="#ec4899">12</text>
+<text x="292.0" y="954" font-size="14.5" fill="#1e293b">Cloud from Basics to ML</text>
+<text x="292.0" y="972" font-size="14.5" fill="#1e293b">Expert (DL-Focused) —</text>
+<text x="292.0" y="990" font-size="14.5" fill="#1e293b">Part 1a: Cloud</text>
+<text x="292.0" y="1008" font-size="14.5" fill="#1e293b">Foundations I (A1–A6)</text>
+<line x1="480.0" y1="960.0" x2="496.0" y2="960.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="496.0" y="904" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="904" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="516.0" y="932" font-size="13" font-weight="700" fill="#ec4899">12a</text>
+<text x="516.0" y="954" font-size="14.5" fill="#1e293b">Cloud from Basics to ML</text>
+<text x="516.0" y="972" font-size="14.5" fill="#1e293b">Expert (DL-Focused) —</text>
+<text x="516.0" y="990" font-size="14.5" fill="#1e293b">Part 1b: Cloud</text>
+<text x="516.0" y="1008" font-size="14.5" fill="#1e293b">Foundations II (A7–A11)</text>
+<line x1="704.0" y1="960.0" x2="720.0" y2="960.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="720.0" y="904" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="904" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="740.0" y="932" font-size="13" font-weight="700" fill="#ec4899">12b</text>
+<text x="740.0" y="954" font-size="14.5" fill="#1e293b">Cloud from Basics to ML</text>
+<text x="740.0" y="972" font-size="14.5" fill="#1e293b">Expert (DL-Focused) —</text>
+<text x="740.0" y="990" font-size="14.5" fill="#1e293b">Part 2 of 8: AWS Account</text>
+<text x="740.0" y="1008" font-size="14.5" fill="#1e293b">Topology, IAM &amp; VPC…</text>
+<line x1="928.0" y1="960.0" x2="944.0" y2="960.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="944.0" y="904" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="904" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="964.0" y="932" font-size="13" font-weight="700" fill="#ec4899">12c</text>
+<text x="964.0" y="954" font-size="14.5" fill="#1e293b">Cloud from Basics to ML</text>
+<text x="964.0" y="972" font-size="14.5" fill="#1e293b">Expert (DL-Focused) —</text>
+<text x="964.0" y="990" font-size="14.5" fill="#1e293b">Part 3 of 8: EC2, S3 &amp;</text>
+<text x="964.0" y="1008" font-size="14.5" fill="#1e293b">EKS for ML (Part B,…</text>
+<rect x="48.0" y="1032" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="1032" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="68.0" y="1060" font-size="13" font-weight="700" fill="#ec4899">12d</text>
+<text x="68.0" y="1082" font-size="14.5" fill="#1e293b">Cloud from Basics to ML</text>
+<text x="68.0" y="1100" font-size="14.5" fill="#1e293b">Expert (DL-Focused) —</text>
+<text x="68.0" y="1118" font-size="14.5" fill="#1e293b">Part 4 of 8: SageMaker &amp;</text>
+<text x="68.0" y="1136" font-size="14.5" fill="#1e293b">Bedrock (Part B, B7–B8)</text>
+<line x1="256.0" y1="1088.0" x2="272.0" y2="1088.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="272.0" y="1032" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="1032" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="292.0" y="1060" font-size="13" font-weight="700" fill="#ec4899">12e</text>
+<text x="292.0" y="1082" font-size="14.5" fill="#1e293b">Cloud from Basics to ML</text>
+<text x="292.0" y="1100" font-size="14.5" fill="#1e293b">Expert (DL-Focused) —</text>
+<text x="292.0" y="1118" font-size="14.5" fill="#1e293b">Part 5 of 8: AWS Data</text>
+<text x="292.0" y="1136" font-size="14.5" fill="#1e293b">Services, Observabil…</text>
+<line x1="480.0" y1="1088.0" x2="496.0" y2="1088.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="496.0" y="1032" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="1032" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="516.0" y="1060" font-size="13" font-weight="700" fill="#ec4899">12f</text>
+<text x="516.0" y="1082" font-size="14.5" fill="#1e293b">Cloud from Basics to ML</text>
+<text x="516.0" y="1100" font-size="14.5" fill="#1e293b">Expert (DL-Focused) —</text>
+<text x="516.0" y="1118" font-size="14.5" fill="#1e293b">Part 6 of 8: GCP, Azure</text>
+<text x="516.0" y="1136" font-size="14.5" fill="#1e293b">&amp; Multi-Cloud Reality…</text>
+<line x1="704.0" y1="1088.0" x2="720.0" y2="1088.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="720.0" y="1032" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="1032" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="740.0" y="1060" font-size="13" font-weight="700" fill="#ec4899">12g</text>
+<text x="740.0" y="1082" font-size="14.5" fill="#1e293b">Cloud from Basics to ML</text>
+<text x="740.0" y="1100" font-size="14.5" fill="#1e293b">Expert (DL-Focused) —</text>
+<text x="740.0" y="1118" font-size="14.5" fill="#1e293b">Part 7 of 8: DL-Specific</text>
+<text x="740.0" y="1136" font-size="14.5" fill="#1e293b">Cloud Patterns (Part D)</text>
+<line x1="928.0" y1="1088.0" x2="944.0" y2="1088.0" stroke="#ec4899" stroke-width="2.5"/>
+<rect x="944.0" y="1032" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="1032" width="6" height="112" rx="3" fill="#ec4899"/>
+<text x="964.0" y="1060" font-size="13" font-weight="700" fill="#ec4899">12h</text>
+<text x="964.0" y="1082" font-size="14.5" fill="#1e293b">Cloud from Basics to ML</text>
+<text x="964.0" y="1100" font-size="14.5" fill="#1e293b">Expert (DL-Focused) —</text>
+<text x="964.0" y="1118" font-size="14.5" fill="#1e293b">Part 8 of 8: Capstone</text>
+<text x="964.0" y="1136" font-size="14.5" fill="#1e293b">Scenarios &amp; Intervie…</text>
+<rect x="48" y="1194" width="1104" height="180" rx="12" fill="#f1f5f9"/>
+<text x="72" y="1230" font-size="18" font-weight="700" fill="#0f172a">By the end you will be able to</text>
+<circle cx="80" cy="1257" r="5" fill="#ec4899"/>
+<text x="96" y="1262" font-size="15.5" fill="#1e293b">Serve, monitor, and version models in production</text>
+<circle cx="80" cy="1287" r="5" fill="#ec4899"/>
+<text x="96" y="1292" font-size="15.5" fill="#1e293b">Build CI/CD pipelines for ML</text>
+<circle cx="80" cy="1317" r="5" fill="#ec4899"/>
+<text x="96" y="1322" font-size="15.5" fill="#1e293b">Diagnose the failure modes that break deployed models</text>
+<circle cx="80" cy="1347" r="5" fill="#ec4899"/>
+<text x="96" y="1352" font-size="15.5" fill="#1e293b">Grow from practitioner to ML architect</text>
+</svg>

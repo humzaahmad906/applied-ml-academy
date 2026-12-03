@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="SQL &amp; Databases: what this module covers">
+<rect width="1200" height="650" rx="18" fill="#ffffff"/>
+<rect width="1200" height="172" rx="18" fill="#0f172a"/>
+<rect y="154" width="1200" height="18" fill="#0f172a"/>
+<rect x="48" y="40" width="74" height="30" rx="15" fill="#0891b2"/>
+<text x="85" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">09</text>
+<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">DATA &amp; ANALYTICS  ·  10 LESSONS  ·  ~10 HOURS  ·  BEGINNER</text>
+<text x="48" y="112" font-size="34" font-weight="700" fill="#ffffff">SQL &amp; Databases</text>
+<text x="48" y="146" font-size="16" fill="#cbd5e1">Query and model relational data — the backbone of data engineering and analytics.</text>
+<text x="48" y="220" font-size="18" font-weight="700" fill="#0f172a">What we will cover</text>
+<rect x="48" y="228" width="40" height="3" fill="#0891b2"/>
+<rect x="48.0" y="242" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="242" width="6" height="112" rx="3" fill="#0891b2"/>
+<text x="68.0" y="270" font-size="13" font-weight="700" fill="#0891b2">01</text>
+<text x="68.0" y="292" font-size="14.5" fill="#1e293b">The Relational Model</text>
+<line x1="312.0" y1="298.0" x2="328.0" y2="298.0" stroke="#0891b2" stroke-width="2.5"/>
+<rect x="328.0" y="242" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="242" width="6" height="112" rx="3" fill="#0891b2"/>
+<text x="348.0" y="270" font-size="13" font-weight="700" fill="#0891b2">02</text>
+<text x="348.0" y="292" font-size="14.5" fill="#1e293b">SELECT and Filtering</text>
+<line x1="592.0" y1="298.0" x2="608.0" y2="298.0" stroke="#0891b2" stroke-width="2.5"/>
+<rect x="608.0" y="242" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="608.0" y="242" width="6" height="112" rx="3" fill="#0891b2"/>
+<text x="628.0" y="270" font-size="13" font-weight="700" fill="#0891b2">02b</text>
+<text x="628.0" y="292" font-size="14.5" fill="#1e293b">CASE Expressions and Built-in</text>
+<text x="628.0" y="310" font-size="14.5" fill="#1e293b">Functions</text>
+<line x1="872.0" y1="298.0" x2="888.0" y2="298.0" stroke="#0891b2" stroke-width="2.5"/>
+<rect x="888.0" y="242" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="888.0" y="242" width="6" height="112" rx="3" fill="#0891b2"/>
+<text x="908.0" y="270" font-size="13" font-weight="700" fill="#0891b2">03</text>
+<text x="908.0" y="292" font-size="14.5" fill="#1e293b">Joins</text>
+<rect x="48.0" y="370" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="370" width="6" height="112" rx="3" fill="#0891b2"/>
+<text x="68.0" y="398" font-size="13" font-weight="700" fill="#0891b2">04</text>
+<text x="68.0" y="420" font-size="14.5" fill="#1e293b">Aggregation and GROUP BY</text>
+<line x1="312.0" y1="426.0" x2="328.0" y2="426.0" stroke="#0891b2" stroke-width="2.5"/>
+<rect x="328.0" y="370" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="370" width="6" height="112" rx="3" fill="#0891b2"/>
+<text x="348.0" y="398" font-size="13" font-weight="700" fill="#0891b2">04b</text>
+<text x="348.0" y="420" font-size="14.5" fill="#1e293b">Window Functions</text>
+<line x1="592.0" y1="426.0" x2="608.0" y2="426.0" stroke="#0891b2" stroke-width="2.5"/>
+<rect x="608.0" y="370" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="608.0" y="370" width="6" height="112" rx="3" fill="#0891b2"/>
+<text x="628.0" y="398" font-size="13" font-weight="700" fill="#0891b2">05</text>
+<text x="628.0" y="420" font-size="14.5" fill="#1e293b">Subqueries and CTEs</text>
+<line x1="872.0" y1="426.0" x2="888.0" y2="426.0" stroke="#0891b2" stroke-width="2.5"/>
+<rect x="888.0" y="370" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="888.0" y="370" width="6" height="112" rx="3" fill="#0891b2"/>
+<text x="908.0" y="398" font-size="13" font-weight="700" fill="#0891b2">05b</text>
+<text x="908.0" y="420" font-size="14.5" fill="#1e293b">Writing Data and Transactions</text>
+<rect x="48.0" y="498" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="498" width="6" height="112" rx="3" fill="#0891b2"/>
+<text x="68.0" y="526" font-size="13" font-weight="700" fill="#0891b2">06</text>
+<text x="68.0" y="548" font-size="14.5" fill="#1e293b">Indexing and Performance</text>
+<line x1="312.0" y1="554.0" x2="328.0" y2="554.0" stroke="#0891b2" stroke-width="2.5"/>
+<rect x="328.0" y="498" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="498" width="6" height="112" rx="3" fill="#0891b2"/>
+<text x="348.0" y="526" font-size="13" font-weight="700" fill="#0891b2">07</text>
+<text x="348.0" y="548" font-size="14.5" fill="#1e293b">Schema Design Basics</text>
+</svg>

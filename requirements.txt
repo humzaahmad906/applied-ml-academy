@@ -1,4 +1,0 @@
-Flask==3.0.3
-Markdown==3.7
-firebase-admin==6.6.0
-gunicorn==22.0.0

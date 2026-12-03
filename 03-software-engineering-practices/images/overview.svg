@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Software Engineering Practices: what this module covers">
+<rect width="1200" height="800" rx="18" fill="#ffffff"/>
+<rect width="1200" height="194" rx="18" fill="#0f172a"/>
+<rect y="176" width="1200" height="18" fill="#0f172a"/>
+<rect x="48" y="40" width="74" height="30" rx="15" fill="#57534e"/>
+<text x="85" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">03</text>
+<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">PROGRAMMING &amp; TOOLS  ·  13 LESSONS  ·  ~12 HOURS  ·  BEGINNER</text>
+<text x="48" y="112" font-size="34" font-weight="700" fill="#ffffff">Software Engineering Practices</text>
+<text x="48" y="146" font-size="16" fill="#cbd5e1">Write code a team can maintain, test, and ship: packaging, dependency management, testing, types, linting, logging,</text>
+<text x="48" y="168" font-size="16" fill="#cbd5e1">config, and CI. The practices every Nanodegree assumes but nobody else teaches.</text>
+<text x="48" y="242" font-size="18" font-weight="700" fill="#0f172a">What we will cover</text>
+<rect x="48" y="250" width="40" height="3" fill="#57534e"/>
+<rect x="48.0" y="264" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="264" width="6" height="112" rx="3" fill="#57534e"/>
+<text x="68.0" y="292" font-size="13" font-weight="700" fill="#57534e">01</text>
+<text x="68.0" y="314" font-size="14.5" fill="#1e293b">Project Structure and Python</text>
+<text x="68.0" y="332" font-size="14.5" fill="#1e293b">Packaging</text>
+<line x1="312.0" y1="320.0" x2="328.0" y2="320.0" stroke="#57534e" stroke-width="2.5"/>
+<rect x="328.0" y="264" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="264" width="6" height="112" rx="3" fill="#57534e"/>
+<text x="348.0" y="292" font-size="13" font-weight="700" fill="#57534e">02</text>
+<text x="348.0" y="314" font-size="14.5" fill="#1e293b">Virtual Environments and</text>
+<text x="348.0" y="332" font-size="14.5" fill="#1e293b">Dependency Management</text>
+<line x1="592.0" y1="320.0" x2="608.0" y2="320.0" stroke="#57534e" stroke-width="2.5"/>
+<rect x="608.0" y="264" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="608.0" y="264" width="6" height="112" rx="3" fill="#57534e"/>
+<text x="628.0" y="292" font-size="13" font-weight="700" fill="#57534e">03</text>
+<text x="628.0" y="314" font-size="14.5" fill="#1e293b">Testing with pytest: The</text>
+<text x="628.0" y="332" font-size="14.5" fill="#1e293b">Fundamentals</text>
+<line x1="872.0" y1="320.0" x2="888.0" y2="320.0" stroke="#57534e" stroke-width="2.5"/>
+<rect x="888.0" y="264" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="888.0" y="264" width="6" height="112" rx="3" fill="#57534e"/>
+<text x="908.0" y="292" font-size="13" font-weight="700" fill="#57534e">04</text>
+<text x="908.0" y="314" font-size="14.5" fill="#1e293b">Fixtures, Parametrize, and</text>
+<text x="908.0" y="332" font-size="14.5" fill="#1e293b">Test Organization</text>
+<rect x="48.0" y="392" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="392" width="6" height="112" rx="3" fill="#57534e"/>
+<text x="68.0" y="420" font-size="13" font-weight="700" fill="#57534e">04b</text>
+<text x="68.0" y="442" font-size="14.5" fill="#1e293b">Docstrings and Test Doubles</text>
+<line x1="312.0" y1="448.0" x2="328.0" y2="448.0" stroke="#57534e" stroke-width="2.5"/>
+<rect x="328.0" y="392" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="392" width="6" height="112" rx="3" fill="#57534e"/>
+<text x="348.0" y="420" font-size="13" font-weight="700" fill="#57534e">05</text>
+<text x="348.0" y="442" font-size="14.5" fill="#1e293b">Type Hints and Static Analysis</text>
+<line x1="592.0" y1="448.0" x2="608.0" y2="448.0" stroke="#57534e" stroke-width="2.5"/>
+<rect x="608.0" y="392" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="608.0" y="392" width="6" height="112" rx="3" fill="#57534e"/>
+<text x="628.0" y="420" font-size="13" font-weight="700" fill="#57534e">06</text>
+<text x="628.0" y="442" font-size="14.5" fill="#1e293b">Linting, Formatting, and Pre-</text>
+<text x="628.0" y="460" font-size="14.5" fill="#1e293b">commit Hooks</text>
+<line x1="872.0" y1="448.0" x2="888.0" y2="448.0" stroke="#57534e" stroke-width="2.5"/>
+<rect x="888.0" y="392" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="888.0" y="392" width="6" height="112" rx="3" fill="#57534e"/>
+<text x="908.0" y="420" font-size="13" font-weight="700" fill="#57534e">07</text>
+<text x="908.0" y="442" font-size="14.5" fill="#1e293b">Logging Done Right</text>
+<rect x="48.0" y="520" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="520" width="6" height="112" rx="3" fill="#57534e"/>
+<text x="68.0" y="548" font-size="13" font-weight="700" fill="#57534e">07b</text>
+<text x="68.0" y="570" font-size="14.5" fill="#1e293b">Debugging and Profiling</text>
+<line x1="312.0" y1="576.0" x2="328.0" y2="576.0" stroke="#57534e" stroke-width="2.5"/>
+<rect x="328.0" y="520" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="520" width="6" height="112" rx="3" fill="#57534e"/>
+<text x="348.0" y="548" font-size="13" font-weight="700" fill="#57534e">08</text>
+<text x="348.0" y="570" font-size="14.5" fill="#1e293b">Error Handling and Exceptions</text>
+<line x1="592.0" y1="576.0" x2="608.0" y2="576.0" stroke="#57534e" stroke-width="2.5"/>
+<rect x="608.0" y="520" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="608.0" y="520" width="6" height="112" rx="3" fill="#57534e"/>
+<text x="628.0" y="548" font-size="13" font-weight="700" fill="#57534e">09</text>
+<text x="628.0" y="570" font-size="14.5" fill="#1e293b">Configuration and Secrets</text>
+<text x="628.0" y="588" font-size="14.5" fill="#1e293b">Management</text>
+<line x1="872.0" y1="576.0" x2="888.0" y2="576.0" stroke="#57534e" stroke-width="2.5"/>
+<rect x="888.0" y="520" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="888.0" y="520" width="6" height="112" rx="3" fill="#57534e"/>
+<text x="908.0" y="548" font-size="13" font-weight="700" fill="#57534e">10</text>
+<text x="908.0" y="570" font-size="14.5" fill="#1e293b">Code Review and Pull-Request</text>
+<text x="908.0" y="588" font-size="14.5" fill="#1e293b">Discipline</text>
+<rect x="48.0" y="648" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="648" width="6" height="112" rx="3" fill="#57534e"/>
+<text x="68.0" y="676" font-size="13" font-weight="700" fill="#57534e">11</text>
+<text x="68.0" y="698" font-size="14.5" fill="#1e293b">CI/CD with GitHub Actions</text>
+</svg>

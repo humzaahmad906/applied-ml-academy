@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1072" width="1200" height="1072" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Computer Vision: CNNs to the Frontier: what this module covers">
+<rect width="1200" height="1072" rx="18" fill="#ffffff"/>
+<rect width="1200" height="216" rx="18" fill="#0f172a"/>
+<rect y="198" width="1200" height="18" fill="#0f172a"/>
+<rect x="48" y="40" width="74" height="30" rx="15" fill="#14b8a6"/>
+<text x="85" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">15</text>
+<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">MACHINE LEARNING  ·  16 LESSONS  ·  ~26 HOURS  ·  BEGINNER → ADVANCED</text>
+<text x="48" y="112" font-size="34" font-weight="700" fill="#ffffff">Computer Vision: CNNs to the Frontier</text>
+<text x="48" y="146" font-size="16" fill="#cbd5e1">How machines see, end to end: pixels, convolutions, and vision transformers, then the modern frontier — adversarial</text>
+<text x="48" y="168" font-size="16" fill="#cbd5e1">examples, video, self-supervised learning, VAEs and GANs, diffusion models, 3D vision, CLIP and vision-language, and</text>
+<text x="48" y="190" font-size="16" fill="#cbd5e1">training at scale.</text>
+<text x="48" y="264" font-size="18" font-weight="700" fill="#0f172a">What we will cover</text>
+<rect x="48" y="272" width="40" height="3" fill="#14b8a6"/>
+<rect x="48.0" y="286" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="286" width="6" height="112" rx="3" fill="#14b8a6"/>
+<text x="68.0" y="314" font-size="13" font-weight="700" fill="#14b8a6">01</text>
+<text x="68.0" y="336" font-size="14.5" fill="#1e293b">Images as Tensors</text>
+<line x1="312.0" y1="342.0" x2="328.0" y2="342.0" stroke="#14b8a6" stroke-width="2.5"/>
+<rect x="328.0" y="286" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="286" width="6" height="112" rx="3" fill="#14b8a6"/>
+<text x="348.0" y="314" font-size="13" font-weight="700" fill="#14b8a6">02</text>
+<text x="348.0" y="336" font-size="14.5" fill="#1e293b">The Convolution Operation</text>
+<line x1="592.0" y1="342.0" x2="608.0" y2="342.0" stroke="#14b8a6" stroke-width="2.5"/>
+<rect x="608.0" y="286" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="608.0" y="286" width="6" height="112" rx="3" fill="#14b8a6"/>
+<text x="628.0" y="314" font-size="13" font-weight="700" fill="#14b8a6">03</text>
+<text x="628.0" y="336" font-size="14.5" fill="#1e293b">Building a CNN</text>
+<line x1="872.0" y1="342.0" x2="888.0" y2="342.0" stroke="#14b8a6" stroke-width="2.5"/>
+<rect x="888.0" y="286" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="888.0" y="286" width="6" height="112" rx="3" fill="#14b8a6"/>
+<text x="908.0" y="314" font-size="13" font-weight="700" fill="#14b8a6">04</text>
+<text x="908.0" y="336" font-size="14.5" fill="#1e293b">Classic Architectures</text>
+<rect x="48.0" y="414" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="414" width="6" height="112" rx="3" fill="#14b8a6"/>
+<text x="68.0" y="442" font-size="13" font-weight="700" fill="#14b8a6">05</text>
+<text x="68.0" y="464" font-size="14.5" fill="#1e293b">Training and Transfer Learning</text>
+<line x1="312.0" y1="470.0" x2="328.0" y2="470.0" stroke="#14b8a6" stroke-width="2.5"/>
+<rect x="328.0" y="414" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="414" width="6" height="112" rx="3" fill="#14b8a6"/>
+<text x="348.0" y="442" font-size="13" font-weight="700" fill="#14b8a6">06</text>
+<text x="348.0" y="464" font-size="14.5" fill="#1e293b">Detection and Segmentation</text>
+<line x1="592.0" y1="470.0" x2="608.0" y2="470.0" stroke="#14b8a6" stroke-width="2.5"/>
+<rect x="608.0" y="414" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="608.0" y="414" width="6" height="112" rx="3" fill="#14b8a6"/>
+<text x="628.0" y="442" font-size="13" font-weight="700" fill="#14b8a6">07</text>
+<text x="628.0" y="464" font-size="14.5" fill="#1e293b">Vision Transformers</text>
+<line x1="872.0" y1="470.0" x2="888.0" y2="470.0" stroke="#14b8a6" stroke-width="2.5"/>
+<rect x="888.0" y="414" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="888.0" y="414" width="6" height="112" rx="3" fill="#14b8a6"/>
+<text x="908.0" y="442" font-size="13" font-weight="700" fill="#14b8a6">08</text>
+<text x="908.0" y="464" font-size="14.5" fill="#1e293b">Project: Build an Image</text>
+<text x="908.0" y="482" font-size="14.5" fill="#1e293b">Classifier</text>
+<rect x="48.0" y="542" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="542" width="6" height="112" rx="3" fill="#14b8a6"/>
+<text x="68.0" y="570" font-size="13" font-weight="700" fill="#14b8a6">09</text>
+<text x="68.0" y="592" font-size="14.5" fill="#1e293b">Visualizing and Attacking CNNs</text>
+<line x1="312.0" y1="598.0" x2="328.0" y2="598.0" stroke="#14b8a6" stroke-width="2.5"/>
+<rect x="328.0" y="542" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="542" width="6" height="112" rx="3" fill="#14b8a6"/>
+<text x="348.0" y="570" font-size="13" font-weight="700" fill="#14b8a6">10</text>
+<text x="348.0" y="592" font-size="14.5" fill="#1e293b">Video Understanding</text>
+<line x1="592.0" y1="598.0" x2="608.0" y2="598.0" stroke="#14b8a6" stroke-width="2.5"/>
+<rect x="608.0" y="542" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="608.0" y="542" width="6" height="112" rx="3" fill="#14b8a6"/>
+<text x="628.0" y="570" font-size="13" font-weight="700" fill="#14b8a6">11</text>
+<text x="628.0" y="592" font-size="14.5" fill="#1e293b">Self-Supervised Learning</text>
+<line x1="872.0" y1="598.0" x2="888.0" y2="598.0" stroke="#14b8a6" stroke-width="2.5"/>
+<rect x="888.0" y="542" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="888.0" y="542" width="6" height="112" rx="3" fill="#14b8a6"/>
+<text x="908.0" y="570" font-size="13" font-weight="700" fill="#14b8a6">12</text>
+<text x="908.0" y="592" font-size="14.5" fill="#1e293b">Generative Models: VAEs and</text>
+<text x="908.0" y="610" font-size="14.5" fill="#1e293b">GANs</text>
+<rect x="48.0" y="670" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="670" width="6" height="112" rx="3" fill="#14b8a6"/>
+<text x="68.0" y="698" font-size="13" font-weight="700" fill="#14b8a6">13</text>
+<text x="68.0" y="720" font-size="14.5" fill="#1e293b">Diffusion Models</text>
+<line x1="312.0" y1="726.0" x2="328.0" y2="726.0" stroke="#14b8a6" stroke-width="2.5"/>
+<rect x="328.0" y="670" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="328.0" y="670" width="6" height="112" rx="3" fill="#14b8a6"/>
+<text x="348.0" y="698" font-size="13" font-weight="700" fill="#14b8a6">14</text>
+<text x="348.0" y="720" font-size="14.5" fill="#1e293b">3D Vision</text>
+<line x1="592.0" y1="726.0" x2="608.0" y2="726.0" stroke="#14b8a6" stroke-width="2.5"/>
+<rect x="608.0" y="670" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="608.0" y="670" width="6" height="112" rx="3" fill="#14b8a6"/>
+<text x="628.0" y="698" font-size="13" font-weight="700" fill="#14b8a6">15</text>
+<text x="628.0" y="720" font-size="14.5" fill="#1e293b">Vision and Language</text>
+<line x1="872.0" y1="726.0" x2="888.0" y2="726.0" stroke="#14b8a6" stroke-width="2.5"/>
+<rect x="888.0" y="670" width="264.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="888.0" y="670" width="6" height="112" rx="3" fill="#14b8a6"/>
+<text x="908.0" y="698" font-size="13" font-weight="700" fill="#14b8a6">16</text>
+<text x="908.0" y="720" font-size="14.5" fill="#1e293b">Scale and Frontier</text>
+<rect x="48" y="832" width="1104" height="210" rx="12" fill="#f1f5f9"/>
+<text x="72" y="868" font-size="18" font-weight="700" fill="#0f172a">By the end you will be able to</text>
+<circle cx="80" cy="895" r="5" fill="#14b8a6"/>
+<text x="96" y="900" font-size="15.5" fill="#1e293b">Explain why CNNs beat MLPs on images and read any conv stack&#x27;s shapes and receptive fields</text>
+<circle cx="80" cy="925" r="5" fill="#14b8a6"/>
+<text x="96" y="930" font-size="15.5" fill="#1e293b">Build, train, and evaluate a CNN in PyTorch, then transfer-learn from a pretrained backbone</text>
+<circle cx="80" cy="955" r="5" fill="#14b8a6"/>
+<text x="96" y="960" font-size="15.5" fill="#1e293b">Understand detection, segmentation, ViTs, video models, and self-supervised backbones like DINOv2</text>
+<circle cx="80" cy="985" r="5" fill="#14b8a6"/>
+<text x="96" y="990" font-size="15.5" fill="#1e293b">Explain how VAEs, GANs, and diffusion models generate images — and how to evaluate them</text>
+<circle cx="80" cy="1015" r="5" fill="#14b8a6"/>
+<text x="96" y="1020" font-size="15.5" fill="#1e293b">Reason about 3D vision (NeRF, Gaussian splatting), CLIP, and scale — and bridge into the VLM course</text>
+</svg>
