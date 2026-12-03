@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" width="1280" height="480" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="AWS for ML Engineers">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0d9"/><stop offset="1" stop-color="#ffffff"/></linearGradient><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#ff9900" opacity="0.18"/></pattern></defs>
+<rect width="1280" height="480" rx="28" fill="url(#g)"/>
+<rect x="0" y="0" width="520" height="480" rx="28" fill="url(#dots)"/>
+<circle cx="250" cy="250" r="190" fill="#fff0d9"/>
+<g transform="translate(70 70)"><path d="M95 190 a55 55 0 0 1 20 -105 a75 75 0 0 1 140 15 a50 50 0 0 1 10 90 z" fill="#fff0d9" stroke="#ff9900" stroke-width="5"/>
+<rect x="90" y="215" width="180" height="34" rx="8" fill="#0f172a"/><rect x="90" y="257" width="180" height="34" rx="8" fill="#0f172a"/>
+<circle cx="112" cy="232" r="6" fill="#34d399"/><circle cx="112" cy="274" r="6" fill="#34d399"/>
+<rect x="132" y="228" width="110" height="8" rx="4" fill="#334155"/><rect x="132" y="270" width="80" height="8" rx="4" fill="#334155"/>
+<line x1="180" y1="190" x2="180" y2="215" stroke="#ff9900" stroke-width="5"/>
+<text x="180" y="160" text-anchor="middle" font-size="34" font-weight="700" fill="#ff9900" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">☁</text></g>
+<rect x="60" y="40" width="120" height="52" rx="26" fill="#ff9900"/>
+<text x="120" y="75" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">28</text>
+<text x="560" y="90" font-size="20" font-weight="700" letter-spacing="3" fill="#ff9900">APPLIED ML ACADEMY · CLOUD &amp; INFRASTRUCTURE</text>
+<text x="560" y="140" font-size="56" font-weight="800" fill="#0f172a">AWS for ML Engineers</text>
+<text x="560" y="192" font-size="24" fill="#334155">Amazon Web Services from first principles to</text>
+<text x="560" y="224" font-size="24" fill="#334155">building and shipping ML systems, IAM,</text>
+<text x="560" y="256" font-size="24" fill="#334155">compute, storage, containers, SageMaker…</text>
+<rect x="560" y="314" width="133" height="40" rx="20" fill="#fff" stroke="#ff9900" stroke-width="2"/>
+<text x="626" y="341" text-anchor="middle" font-size="18" font-weight="600" fill="#ff9900">21 lessons</text>
+<rect x="705.0" y="314" width="122" height="40" rx="20" fill="#fff" stroke="#ff9900" stroke-width="2"/>
+<text x="766" y="341" text-anchor="middle" font-size="18" font-weight="600" fill="#ff9900">~34 hours</text>
+<rect x="838.5" y="314" width="236" height="40" rx="20" fill="#fff" stroke="#ff9900" stroke-width="2"/>
+<text x="957" y="341" text-anchor="middle" font-size="18" font-weight="600" fill="#ff9900">Beginner → Advanced</text>
+<rect x="1087.0" y="314" width="64" height="40" rx="20" fill="#fff" stroke="#ff9900" stroke-width="2"/>
+<text x="1119" y="341" text-anchor="middle" font-size="18" font-weight="600" fill="#ff9900">Free</text>
+</svg>

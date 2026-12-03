@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" width="1280" height="480" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Python for Data &amp; ML">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e1eaf2"/><stop offset="1" stop-color="#ffffff"/></linearGradient><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#3776ab" opacity="0.18"/></pattern></defs>
+<rect width="1280" height="480" rx="28" fill="url(#g)"/>
+<rect x="0" y="0" width="520" height="480" rx="28" fill="url(#dots)"/>
+<circle cx="250" cy="250" r="190" fill="#e1eaf2"/>
+<g transform="translate(70 70)"><rect x="40" y="70" width="280" height="200" rx="18" fill="#0f172a"/>
+<rect x="40" y="70" width="280" height="36" rx="18" fill="#1e293b"/><rect x="40" y="88" width="280" height="18" fill="#1e293b"/>
+<circle cx="66" cy="88" r="7" fill="#f87171"/><circle cx="88" cy="88" r="7" fill="#fbbf24"/><circle cx="110" cy="88" r="7" fill="#34d399"/>
+<text x="62" y="150" font-size="26" font-weight="700" fill="#e1eaf2" font-family="Menlo, Consolas, monospace">&gt;&gt;&gt; _</text>
+<rect x="62" y="172" width="170" height="12" rx="6" fill="#3776ab"/><rect x="62" y="196" width="220" height="12" rx="6" fill="#334155"/>
+<rect x="62" y="220" width="130" height="12" rx="6" fill="#334155"/>
+<rect x="210" y="236" width="130" height="80" rx="14" fill="#3776ab"/><text x="275" y="287" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">{ }</text></g>
+<rect x="60" y="40" width="120" height="52" rx="26" fill="#3776ab"/>
+<text x="120" y="75" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">01</text>
+<text x="560" y="90" font-size="20" font-weight="700" letter-spacing="3" fill="#3776ab">APPLIED ML ACADEMY · PROGRAMMING &amp; TOOLS</text>
+<text x="560" y="140" font-size="56" font-weight="800" fill="#0f172a">Python for Data &amp; ML</text>
+<text x="560" y="192" font-size="24" fill="#334155">Start from zero: Python syntax through NumPy,</text>
+<text x="560" y="224" font-size="24" fill="#334155">the language every other course assumes.</text>
+<rect x="560" y="282" width="133" height="40" rx="20" fill="#fff" stroke="#3776ab" stroke-width="2"/>
+<text x="626" y="309" text-anchor="middle" font-size="18" font-weight="600" fill="#3776ab">10 lessons</text>
+<rect x="705.0" y="282" width="122" height="40" rx="20" fill="#fff" stroke="#3776ab" stroke-width="2"/>
+<text x="766" y="309" text-anchor="middle" font-size="18" font-weight="600" fill="#3776ab">~12 hours</text>
+<rect x="838.5" y="282" width="110" height="40" rx="20" fill="#fff" stroke="#3776ab" stroke-width="2"/>
+<text x="894" y="309" text-anchor="middle" font-size="18" font-weight="600" fill="#3776ab">Beginner</text>
+<rect x="960.5" y="282" width="64" height="40" rx="20" fill="#fff" stroke="#3776ab" stroke-width="2"/>
+<text x="992" y="309" text-anchor="middle" font-size="18" font-weight="600" fill="#3776ab">Free</text>
+</svg>

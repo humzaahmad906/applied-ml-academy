@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" width="1280" height="480" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Data Analysis with Pandas">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fadfeb"/><stop offset="1" stop-color="#ffffff"/></linearGradient><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#db2777" opacity="0.18"/></pattern></defs>
+<rect width="1280" height="480" rx="28" fill="url(#g)"/>
+<rect x="0" y="0" width="520" height="480" rx="28" fill="url(#dots)"/>
+<circle cx="250" cy="250" r="190" fill="#fadfeb"/>
+<g transform="translate(70 70)"><rect x="30" y="40" width="300" height="290" rx="24" fill="#fff"/><rect x="70" y="90" width="100" height="90" fill="#fadfeb" stroke="#db2777" stroke-width="4"/>
+<ellipse cx="120" cy="180" rx="50" ry="16" fill="#fadfeb" stroke="#db2777" stroke-width="4"/>
+<ellipse cx="120" cy="90" rx="50" ry="16" fill="#fff" stroke="#db2777" stroke-width="4"/>
+<path d="M70 130 q50 30 100 0" fill="none" stroke="#db2777" stroke-width="3"/><rect x="190" y="90" width="100" height="90" fill="#fadfeb" stroke="#db2777" stroke-width="4"/>
+<ellipse cx="240" cy="180" rx="50" ry="16" fill="#fadfeb" stroke="#db2777" stroke-width="4"/>
+<ellipse cx="240" cy="90" rx="50" ry="16" fill="#fff" stroke="#db2777" stroke-width="4"/>
+<path d="M190 130 q50 30 100 0" fill="none" stroke="#db2777" stroke-width="3"/><rect x="130" y="190" width="100" height="90" fill="#db2777" stroke="#db2777" stroke-width="4"/>
+<ellipse cx="180" cy="280" rx="50" ry="16" fill="#db2777" stroke="#db2777" stroke-width="4"/>
+<ellipse cx="180" cy="190" rx="50" ry="16" fill="#fff" stroke="#db2777" stroke-width="4"/>
+<path d="M130 230 q50 30 100 0" fill="none" stroke="#db2777" stroke-width="3"/><path d="M180 112 L 180 112" /></g>
+<rect x="60" y="40" width="120" height="52" rx="26" fill="#db2777"/>
+<text x="120" y="75" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">10</text>
+<text x="560" y="70" font-size="20" font-weight="700" letter-spacing="3" fill="#db2777">APPLIED ML ACADEMY · DATA &amp; ANALYTICS</text>
+<text x="560" y="120" font-size="56" font-weight="800" fill="#0f172a">Data Analysis with</text>
+<text x="560" y="182" font-size="56" font-weight="800" fill="#0f172a">Pandas</text>
+<text x="560" y="234" font-size="24" fill="#334155">Load, clean, and explore real data with</text>
+<text x="560" y="266" font-size="24" fill="#334155">DataFrames, the analyst&#x27;s core tool.</text>
+<rect x="560" y="324" width="122" height="40" rx="20" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="621" y="351" text-anchor="middle" font-size="18" font-weight="600" fill="#db2777">9 lessons</text>
+<rect x="693.5" y="324" width="122" height="40" rx="20" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="754" y="351" text-anchor="middle" font-size="18" font-weight="600" fill="#db2777">~10 hours</text>
+<rect x="827.0" y="324" width="110" height="40" rx="20" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="882" y="351" text-anchor="middle" font-size="18" font-weight="600" fill="#db2777">Beginner</text>
+<rect x="949.0" y="324" width="64" height="40" rx="20" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="981" y="351" text-anchor="middle" font-size="18" font-weight="600" fill="#db2777">Free</text>
+</svg>

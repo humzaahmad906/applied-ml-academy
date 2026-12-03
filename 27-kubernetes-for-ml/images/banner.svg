@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" width="1280" height="480" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Kubernetes for ML">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0e9fb"/><stop offset="1" stop-color="#ffffff"/></linearGradient><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#326ce5" opacity="0.18"/></pattern></defs>
+<rect width="1280" height="480" rx="28" fill="url(#g)"/>
+<rect x="0" y="0" width="520" height="480" rx="28" fill="url(#dots)"/>
+<circle cx="250" cy="250" r="190" fill="#e0e9fb"/>
+<g transform="translate(70 70)"><path d="M95 190 a55 55 0 0 1 20 -105 a75 75 0 0 1 140 15 a50 50 0 0 1 10 90 z" fill="#e0e9fb" stroke="#326ce5" stroke-width="5"/>
+<rect x="90" y="215" width="180" height="34" rx="8" fill="#0f172a"/><rect x="90" y="257" width="180" height="34" rx="8" fill="#0f172a"/>
+<circle cx="112" cy="232" r="6" fill="#34d399"/><circle cx="112" cy="274" r="6" fill="#34d399"/>
+<rect x="132" y="228" width="110" height="8" rx="4" fill="#334155"/><rect x="132" y="270" width="80" height="8" rx="4" fill="#334155"/>
+<line x1="180" y1="190" x2="180" y2="215" stroke="#326ce5" stroke-width="5"/>
+<text x="180" y="160" text-anchor="middle" font-size="34" font-weight="700" fill="#326ce5" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">☁</text></g>
+<rect x="60" y="40" width="120" height="52" rx="26" fill="#326ce5"/>
+<text x="120" y="75" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">27</text>
+<text x="560" y="90" font-size="20" font-weight="700" letter-spacing="3" fill="#326ce5">APPLIED ML ACADEMY · CLOUD &amp; INFRASTRUCTURE</text>
+<text x="560" y="140" font-size="56" font-weight="800" fill="#0f172a">Kubernetes for ML</text>
+<text x="560" y="192" font-size="24" fill="#334155">Run ML on Kubernetes end to end, GPUs and MIG,</text>
+<text x="560" y="224" font-size="24" fill="#334155">batch queues and gang scheduling, distributed</text>
+<text x="560" y="256" font-size="24" fill="#334155">training, and autoscaling GPU inference.</text>
+<rect x="560" y="314" width="122" height="40" rx="20" fill="#fff" stroke="#326ce5" stroke-width="2"/>
+<text x="621" y="341" text-anchor="middle" font-size="18" font-weight="600" fill="#326ce5">8 lessons</text>
+<rect x="693.5" y="314" width="122" height="40" rx="20" fill="#fff" stroke="#326ce5" stroke-width="2"/>
+<text x="754" y="341" text-anchor="middle" font-size="18" font-weight="600" fill="#326ce5">~16 hours</text>
+<rect x="827.0" y="314" width="282" height="40" rx="20" fill="#fff" stroke="#326ce5" stroke-width="2"/>
+<text x="968" y="341" text-anchor="middle" font-size="18" font-weight="600" fill="#326ce5">Intermediate → Advanced</text>
+<rect x="1121.5" y="314" width="64" height="40" rx="20" fill="#fff" stroke="#326ce5" stroke-width="2"/>
+<text x="1154" y="341" text-anchor="middle" font-size="18" font-weight="600" fill="#326ce5">Free</text>
+</svg>
