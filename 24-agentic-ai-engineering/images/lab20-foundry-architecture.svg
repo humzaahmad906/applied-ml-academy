@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="1400" height="860" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Lab 20 architecture: what you build on Microsoft Foundry"><defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f172a"/></marker></defs><rect width="1400" height="860" rx="20" fill="#ffffff"/><text x="40" y="52" font-size="26" font-weight="800" fill="#0f172a">Lab 20 architecture: what you build on Microsoft Foundry</text><text x="40" y="80" font-size="15" fill="#475569">Numbers match the lab steps. Blue = inside Foundry. Green = other Azure resources the project connects to.</text><rect x="40" y="130" width="250" height="150" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="56" y="160" font-size="17" font-weight="700" fill="#0f172a">Your app / you</text>
+<text x="56" y="184" font-size="13.5" fill="#334155">Python scripts in this lab</text>
+<text x="56" y="204" font-size="13.5" fill="#334155">Agent Framework SDK</text>
+<text x="56" y="224" font-size="13.5" fill="#334155">azure-ai-projects SDK</text>
+<text x="56" y="244" font-size="13.5" fill="#334155">az login (Entra ID)</text>
+<rect x="40" y="330" width="250" height="120" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="56" y="360" font-size="17" font-weight="700" fill="#0f172a">Your function tools</text>
+<text x="56" y="384" font-size="13.5" fill="#334155">get_order_status()</text>
+<text x="56" y="404" font-size="13.5" fill="#334155">runs on YOUR machine</text>
+<text x="56" y="424" font-size="13.5" fill="#334155">(step 1)</text>
+<circle cx="270" cy="352" r="14" fill="#64748b"/><text x="270" y="357" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">1</text>
+<rect x="340" y="110" width="1020" height="710" rx="18" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="360" y="138" font-size="15" font-weight="700" fill="#64748b">AZURE SUBSCRIPTION  ›  RESOURCE GROUP</text>
+<rect x="360" y="155" width="640" height="645" rx="16" fill="#eff6ff" stroke="#0078d4" stroke-width="2.5"/>
+<text x="380" y="185" font-size="18" font-weight="800" fill="#0078d4">Microsoft Foundry resource</text>
+<text x="380" y="207" font-size="13" fill="#334155">One Azure resource: security (Entra ID, RBAC), networking, policies, billing</text>
+<rect x="380" y="222" width="600" height="560" rx="14" fill="#ffffff" stroke="#0078d4" stroke-width="2"/>
+<text x="400" y="250" font-size="17" font-weight="800" fill="#0f172a">Foundry project  </text>
+<text x="560" y="250" font-size="13" fill="#475569">your workspace · has the project endpoint</text>
+<rect x="400" y="270" width="270" height="120" rx="14" fill="#eff6ff" stroke="#0078d4" stroke-width="2"/>
+<text x="416" y="300" font-size="17" font-weight="700" fill="#0f172a">Model deployments</text>
+<text x="416" y="324" font-size="13.5" fill="#334155">a model from the catalog,</text>
+<text x="416" y="344" font-size="13.5" fill="#334155">deployed under a name you pick</text>
+<text x="416" y="364" font-size="13.5" fill="#334155">e.g. gpt-5-mini → &quot;shop-model&quot;</text>
+<circle cx="650" cy="292" r="14" fill="#0078d4"/><text x="650" y="297" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">0</text>
+<rect x="690" y="270" width="270" height="120" rx="14" fill="#eff6ff" stroke="#0078d4" stroke-width="2"/>
+<text x="706" y="300" font-size="17" font-weight="700" fill="#0f172a">Agent Service</text>
+<text x="706" y="324" font-size="13.5" fill="#334155">prompt agents (saved, versioned)</text>
+<text x="706" y="344" font-size="13.5" fill="#334155">hosted agents (your code)</text>
+<text x="706" y="364" font-size="13.5" fill="#334155">conversations (chat memory)</text>
+<circle cx="940" cy="292" r="14" fill="#0078d4"/><text x="940" y="297" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">2</text>
+<rect x="400" y="410" width="270" height="110" rx="14" fill="#eff6ff" stroke="#0078d4" stroke-width="2"/>
+<text x="416" y="440" font-size="17" font-weight="700" fill="#0f172a">Tools</text>
+<text x="416" y="464" font-size="13.5" fill="#334155">function tools (yours)</text>
+<text x="416" y="484" font-size="13.5" fill="#334155">built-in: search, code, web</text>
+<text x="416" y="504" font-size="13.5" fill="#334155">MCP tools + approval</text>
+<circle cx="650" cy="432" r="14" fill="#0078d4"/><text x="650" y="437" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">3</text>
+<rect x="690" y="410" width="270" height="110" rx="14" fill="#eff6ff" stroke="#0078d4" stroke-width="2"/>
+<text x="706" y="440" font-size="17" font-weight="700" fill="#0f172a">Connections</text>
+<text x="706" y="464" font-size="13.5" fill="#334155">links to other resources:</text>
+<text x="706" y="484" font-size="13.5" fill="#334155">Azure AI Search, storage,</text>
+<text x="706" y="504" font-size="13.5" fill="#334155">App Insights, MCP servers</text>
+<circle cx="940" cy="432" r="14" fill="#0078d4"/><text x="940" y="437" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">4</text>
+<rect x="400" y="540" width="270" height="110" rx="14" fill="#eff6ff" stroke="#0078d4" stroke-width="2"/>
+<text x="416" y="570" font-size="17" font-weight="700" fill="#0f172a">Evaluations</text>
+<text x="416" y="594" font-size="13.5" fill="#334155">test datasets + evaluators</text>
+<text x="416" y="614" font-size="13.5" fill="#334155">task adherence, fluency,</text>
+<text x="416" y="634" font-size="13.5" fill="#334155">safety; reports per run</text>
+<circle cx="650" cy="562" r="14" fill="#0078d4"/><text x="650" y="567" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">5</text>
+<rect x="690" y="540" width="270" height="110" rx="14" fill="#eff6ff" stroke="#0078d4" stroke-width="2"/>
+<text x="706" y="570" font-size="17" font-weight="700" fill="#0f172a">Tracing &amp; monitoring</text>
+<text x="706" y="594" font-size="13.5" fill="#334155">every model call, tool call,</text>
+<text x="706" y="614" font-size="13.5" fill="#334155">token count and latency</text>
+<text x="706" y="634" font-size="13.5" fill="#334155">(via Application Insights)</text>
+<circle cx="940" cy="562" r="14" fill="#0078d4"/><text x="940" y="567" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">6</text>
+<rect x="400" y="670" width="560" height="95" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="416" y="700" font-size="17" font-weight="700" fill="#0f172a">Guardrails &amp; control plane</text>
+<text x="416" y="724" font-size="13.5" fill="#334155">content filters, Prompt Shields, Entra identity, RBAC, network isolation, Azure Policy</text>
+<text x="416" y="744" font-size="13.5" fill="#334155">applies to every model and agent call in the project</text>
+<rect x="1030" y="270" width="310" height="120" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="1046" y="300" font-size="17" font-weight="700" fill="#0f172a">Azure AI Search</text>
+<text x="1046" y="324" font-size="13.5" fill="#334155">your policy files, chunked,</text>
+<text x="1046" y="344" font-size="13.5" fill="#334155">embedded and indexed</text>
+<text x="1046" y="364" font-size="13.5" fill="#334155">(hybrid search)</text>
+<circle cx="1320" cy="292" r="14" fill="#16a34a"/><text x="1320" y="297" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">4</text>
+<rect x="1030" y="410" width="310" height="100" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="1046" y="440" font-size="17" font-weight="700" fill="#0f172a">Azure Blob Storage</text>
+<text x="1046" y="464" font-size="13.5" fill="#334155">refunds.md, shipping.md,</text>
+<text x="1046" y="484" font-size="13.5" fill="#334155">warranty.md</text>
+<rect x="1030" y="540" width="310" height="110" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="1046" y="570" font-size="17" font-weight="700" fill="#0f172a">Application Insights</text>
+<text x="1046" y="594" font-size="13.5" fill="#334155">stores traces and</text>
+<text x="1046" y="614" font-size="13.5" fill="#334155">telemetry for step 6</text>
+<circle cx="1320" cy="562" r="14" fill="#16a34a"/><text x="1320" y="567" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">6</text>
+<rect x="1030" y="670" width="310" height="95" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="1046" y="700" font-size="17" font-weight="700" fill="#0f172a">Remote MCP server</text>
+<text x="1046" y="724" font-size="13.5" fill="#334155">e.g. Microsoft Learn MCP</text>
+<text x="1046" y="744" font-size="13.5" fill="#334155">(step 3)</text>
+<circle cx="1320" cy="692" r="14" fill="#16a34a"/><text x="1320" y="697" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">3</text>
+<line x1="290" y1="200" x2="380" y2="250" stroke="#0f172a" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="200" y="305" font-size="12.5" fill="#475569"></text>
+<text x="296" y="300" font-size="12.5" fill="#475569" transform="rotate(0)">calls via</text><text x="296" y="316" font-size="12.5" fill="#475569">endpoint</text>
+<line x1="165" y1="280" x2="165" y2="330" stroke="#0f172a" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1030" y1="330" x2="960" y2="465" stroke="#0f172a" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1185" y1="410" x2="1185" y2="390" stroke="#0f172a" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1030" y1="595" x2="960" y2="595" stroke="#0f172a" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1030" y1="715" x2="960" y2="480" stroke="#0f172a" stroke-width="2.5" marker-end="url(#a)"/></svg>

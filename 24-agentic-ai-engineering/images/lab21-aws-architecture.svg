@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" width="1400" height="900" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Lab 21 architecture: what you build on AWS"><defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f172a"/></marker></defs><rect width="1400" height="900" rx="20" fill="#ffffff"/><text x="40" y="52" font-size="26" font-weight="800" fill="#0f172a">Lab 21 architecture: what you build on AWS</text><text x="40" y="80" font-size="15" fill="#475569">Numbers match the lab steps. Teal = Bedrock AgentCore (run and operate agents). Orange = Amazon Bedrock (models and AI building blocks).</text><rect x="40" y="130" width="250" height="150" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="56" y="160" font-size="17" font-weight="700" fill="#0f172a">Your app / you</text>
+<text x="56" y="184" font-size="13.5" fill="#334155">Python + boto3</text>
+<text x="56" y="204" font-size="13.5" fill="#334155">AgentCore CLI (npm)</text>
+<text x="56" y="224" font-size="13.5" fill="#334155">aws configure / SSO</text>
+<text x="56" y="244" font-size="13.5" fill="#334155">invoke_agent_runtime()</text>
+<rect x="40" y="330" width="250" height="150" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="56" y="360" font-size="17" font-weight="700" fill="#0f172a">Strands Agents (SDK)</text>
+<text x="56" y="384" font-size="13.5" fill="#334155">your agent code:</text>
+<text x="56" y="404" font-size="13.5" fill="#334155">model + system prompt</text>
+<text x="56" y="424" font-size="13.5" fill="#334155">+ @tool functions</text>
+<text x="56" y="444" font-size="13.5" fill="#334155">(steps 1 and 4)</text>
+<circle cx="270" cy="352" r="14" fill="#64748b"/><text x="270" y="357" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">1</text>
+<rect x="340" y="110" width="1020" height="760" rx="18" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="360" y="138" font-size="15" font-weight="700" fill="#64748b">AWS ACCOUNT  ›  REGION (e.g. us-east-1)  ›  IAM controls every arrow</text>
+<rect x="360" y="155" width="560" height="695" rx="16" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+<text x="380" y="185" font-size="18" font-weight="800" fill="#0d9488">Amazon Bedrock AgentCore</text>
+<text x="380" y="207" font-size="13" fill="#334155">Runs and operates agents built with any framework and any model</text>
+<rect x="380" y="225" width="520" height="125" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<text x="396" y="255" font-size="17" font-weight="700" fill="#0f172a">Runtime</text>
+<text x="396" y="279" font-size="13.5" fill="#334155">hosts your agent: POST /invocations, GET /ping</text>
+<text x="396" y="299" font-size="13.5" fill="#334155">serverless, one isolated session per user</text>
+<text x="396" y="319" font-size="13.5" fill="#334155">deployed with the AgentCore CLI</text>
+<circle cx="880" cy="247" r="14" fill="#0d9488"/><text x="880" y="252" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">5</text>
+<rect x="380" y="365" width="250" height="110" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<text x="396" y="395" font-size="17" font-weight="700" fill="#0f172a">Memory</text>
+<text x="396" y="419" font-size="13.5" fill="#334155">short-term events</text>
+<text x="396" y="439" font-size="13.5" fill="#334155">long-term strategies</text>
+<text x="396" y="459" font-size="13.5" fill="#334155">(user preferences)</text>
+<circle cx="610" cy="387" r="14" fill="#0d9488"/><text x="610" y="392" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">6</text>
+<rect x="650" y="365" width="250" height="110" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<text x="666" y="395" font-size="17" font-weight="700" fill="#0f172a">Observability</text>
+<text x="666" y="419" font-size="13.5" fill="#334155">OpenTelemetry traces</text>
+<text x="666" y="439" font-size="13.5" fill="#334155">shown in CloudWatch</text>
+<text x="666" y="459" font-size="13.5" fill="#334155">GenAI Observability</text>
+<circle cx="880" cy="387" r="14" fill="#0d9488"/><text x="880" y="392" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">7</text>
+<rect x="380" y="490" width="250" height="110" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="396" y="520" font-size="17" font-weight="700" fill="#0f172a">Identity</text>
+<text x="396" y="544" font-size="13.5" fill="#334155">who the agent acts as;</text>
+<text x="396" y="564" font-size="13.5" fill="#334155">credentials for tools</text>
+<text x="396" y="584" font-size="13.5" fill="#334155">(not used in this lab)</text>
+<rect x="650" y="490" width="250" height="110" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="666" y="520" font-size="17" font-weight="700" fill="#0f172a">Gateway</text>
+<text x="666" y="544" font-size="13.5" fill="#334155">turns APIs / Lambda</text>
+<text x="666" y="564" font-size="13.5" fill="#334155">into MCP tools</text>
+<text x="666" y="584" font-size="13.5" fill="#334155">(not used in this lab)</text>
+<rect x="380" y="615" width="250" height="105" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="396" y="645" font-size="17" font-weight="700" fill="#0f172a">Code Interpreter · Browser</text>
+<text x="396" y="669" font-size="13.5" fill="#334155">sandboxed code and</text>
+<text x="396" y="689" font-size="13.5" fill="#334155">a cloud web browser</text>
+<text x="396" y="709" font-size="13.5" fill="#334155">(not used in this lab)</text>
+<rect x="650" y="615" width="250" height="105" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="666" y="645" font-size="17" font-weight="700" fill="#0f172a">Evaluations · Policy</text>
+<text x="666" y="669" font-size="13.5" fill="#334155">score agent quality;</text>
+<text x="666" y="689" font-size="13.5" fill="#334155">rules on tool calls</text>
+<text x="666" y="709" font-size="13.5" fill="#334155">(not used in this lab)</text>
+<text x="380" y="750" font-size="13" fill="#475569">Grey boxes exist but this lab does not use them.</text>
+<text x="380" y="772" font-size="13" fill="#475569">Each service works on its own: use only what you need.</text>
+<rect x="940" y="155" width="400" height="695" rx="16" fill="#fff7ed" stroke="#ff9900" stroke-width="2.5"/>
+<text x="960" y="185" font-size="18" font-weight="800" fill="#c2410c">Amazon Bedrock</text>
+<text x="960" y="207" font-size="13" fill="#334155">Managed foundation models and AI building blocks</text>
+<rect x="960" y="225" width="360" height="125" rx="14" fill="#ffffff" stroke="#ff9900" stroke-width="2"/>
+<text x="976" y="255" font-size="17" font-weight="700" fill="#0f172a">Foundation models</text>
+<text x="976" y="279" font-size="13.5" fill="#334155">Claude, Nova, Llama, Mistral, ...</text>
+<text x="976" y="299" font-size="13.5" fill="#334155">called by model ID / inference</text>
+<text x="976" y="319" font-size="13.5" fill="#334155">profile, pay per token</text>
+<circle cx="1300" cy="247" r="14" fill="#ff9900"/><text x="1300" y="252" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">1</text>
+<rect x="960" y="365" width="360" height="125" rx="14" fill="#ffffff" stroke="#ff9900" stroke-width="2"/>
+<text x="976" y="395" font-size="17" font-weight="700" fill="#0f172a">Knowledge Bases</text>
+<text x="976" y="419" font-size="13.5" fill="#334155">S3 files → chunks → embeddings</text>
+<text x="976" y="439" font-size="13.5" fill="#334155">→ vector store (OpenSearch</text>
+<text x="976" y="459" font-size="13.5" fill="#334155">Serverless); retrieve() API</text>
+<circle cx="1300" cy="387" r="14" fill="#ff9900"/><text x="1300" y="392" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">2</text>
+<rect x="960" y="505" width="360" height="95" rx="14" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<text x="976" y="535" font-size="17" font-weight="700" fill="#0f172a">Amazon S3</text>
+<text x="976" y="559" font-size="13.5" fill="#334155">policy files: refunds.md, ...</text>
+<rect x="960" y="615" width="360" height="115" rx="14" fill="#ffffff" stroke="#ff9900" stroke-width="2"/>
+<text x="976" y="645" font-size="17" font-weight="700" fill="#0f172a">Guardrails</text>
+<text x="976" y="669" font-size="13.5" fill="#334155">prompt-attack filter, PII masking,</text>
+<text x="976" y="689" font-size="13.5" fill="#334155">denied topics; applied to</text>
+<text x="976" y="709" font-size="13.5" fill="#334155">every model call</text>
+<circle cx="1300" cy="637" r="14" fill="#ff9900"/><text x="1300" y="642" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">3</text>
+<rect x="960" y="745" width="360" height="90" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="976" y="775" font-size="17" font-weight="700" fill="#0f172a">Bedrock Agents (classic)</text>
+<text x="976" y="799" font-size="13.5" fill="#334155">older console-built agents;</text>
+<text x="976" y="819" font-size="13.5" fill="#334155">not used here</text>
+<line x1="290" y1="220" x2="380" y2="280" stroke="#0f172a" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="300" y="215" font-size="12.5" fill="#475569">invoke</text>
+<line x1="165" y1="280" x2="165" y2="330" stroke="#0f172a" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="290" y1="420" x2="380" y2="300" stroke="#0f172a" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="300" y="405" font-size="12.5" fill="#475569">deploy</text>
+<line x1="900" y1="260" x2="960" y2="270" stroke="#0f172a" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="900" y1="310" x2="960" y2="420" stroke="#0f172a" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1140" y1="505" x2="1140" y2="492" stroke="#0f172a" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="505" y1="350" x2="505" y2="365" stroke="#0f172a" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="775" y1="350" x2="775" y2="365" stroke="#0f172a" stroke-width="2.5" marker-end="url(#a)"/></svg>

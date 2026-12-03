@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 726" width="1400" height="726" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Same agent, two clouds"><defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f172a"/></marker></defs><rect width="1400" height="726" rx="20" fill="#ffffff"/><text x="40" y="52" font-size="26" font-weight="800" fill="#0f172a">Same agent, two clouds</text><text x="40" y="80" font-size="15" fill="#475569">Every agent needs these building blocks. Each cloud gives them different names.</text><rect x="40" y="110" width="300" height="44" rx="10" fill="#0f172a"/><text x="60" y="139" font-size="17" font-weight="700" fill="#fff">Agent building block</text>
+<rect x="360" y="110" width="490" height="44" rx="10" fill="#0078d4"/><text x="380" y="139" font-size="17" font-weight="700" fill="#fff">Azure · Microsoft Foundry</text>
+<rect x="870" y="110" width="490" height="44" rx="10" fill="#ff9900"/><text x="890" y="139" font-size="17" font-weight="700" fill="#fff">AWS · Bedrock + AgentCore</text>
+<rect x="40" y="166" width="1320" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="60" y="197" font-size="16" font-weight="700" fill="#0f172a">Models</text>
+<text x="380" y="197" font-size="16" fill="#1e3a8a">Foundry model catalog + deployments</text>
+<text x="890" y="197" font-size="16" fill="#9a3412">Bedrock foundation models</text>
+<rect x="40" y="220" width="1320" height="48" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="60" y="251" font-size="16" font-weight="700" fill="#0f172a">Agent SDK</text>
+<text x="380" y="251" font-size="16" fill="#1e3a8a">Microsoft Agent Framework</text>
+<text x="890" y="251" font-size="16" fill="#9a3412">Strands Agents</text>
+<rect x="40" y="274" width="1320" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="60" y="305" font-size="16" font-weight="700" fill="#0f172a">Agent hosting</text>
+<text x="380" y="305" font-size="16" fill="#1e3a8a">Foundry Agent Service</text>
+<text x="890" y="305" font-size="16" fill="#9a3412">AgentCore Runtime</text>
+<rect x="40" y="328" width="1320" height="48" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="60" y="359" font-size="16" font-weight="700" fill="#0f172a">Tools / MCP</text>
+<text x="380" y="359" font-size="16" fill="#1e3a8a">Foundry tools, MCP tools</text>
+<text x="890" y="359" font-size="16" fill="#9a3412">AgentCore Gateway</text>
+<rect x="40" y="382" width="1320" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="60" y="413" font-size="16" font-weight="700" fill="#0f172a">Memory</text>
+<text x="380" y="413" font-size="16" fill="#1e3a8a">Conversations (+ your store)</text>
+<text x="890" y="413" font-size="16" fill="#9a3412">AgentCore Memory</text>
+<rect x="40" y="436" width="1320" height="48" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="60" y="467" font-size="16" font-weight="700" fill="#0f172a">Retrieval</text>
+<text x="380" y="467" font-size="16" fill="#1e3a8a">Azure AI Search</text>
+<text x="890" y="467" font-size="16" fill="#9a3412">Bedrock Knowledge Bases</text>
+<rect x="40" y="490" width="1320" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="60" y="521" font-size="16" font-weight="700" fill="#0f172a">Safety</text>
+<text x="380" y="521" font-size="16" fill="#1e3a8a">Content filters, Prompt Shields</text>
+<text x="890" y="521" font-size="16" fill="#9a3412">Bedrock Guardrails, AgentCore Policy</text>
+<rect x="40" y="544" width="1320" height="48" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="60" y="575" font-size="16" font-weight="700" fill="#0f172a">Evaluation</text>
+<text x="380" y="575" font-size="16" fill="#1e3a8a">Foundry evaluations</text>
+<text x="890" y="575" font-size="16" fill="#9a3412">AgentCore Evaluations, Bedrock evaluations</text>
+<rect x="40" y="598" width="1320" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="60" y="629" font-size="16" font-weight="700" fill="#0f172a">Tracing</text>
+<text x="380" y="629" font-size="16" fill="#1e3a8a">Application Insights</text>
+<text x="890" y="629" font-size="16" fill="#9a3412">AgentCore Observability (CloudWatch)</text>
+<rect x="40" y="652" width="1320" height="48" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="60" y="683" font-size="16" font-weight="700" fill="#0f172a">Identity</text>
+<text x="380" y="683" font-size="16" fill="#1e3a8a">Microsoft Entra ID + RBAC</text>
+<text x="890" y="683" font-size="16" fill="#9a3412">IAM + AgentCore Identity</text></svg>

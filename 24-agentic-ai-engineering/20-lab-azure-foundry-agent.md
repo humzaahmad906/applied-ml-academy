@@ -18,7 +18,104 @@ This lab puts lessons 03, 04, 05, 07, 14 and 15 into practice on Azure.
 
 **Cost:** a few US dollars if you use a small model (for example a "mini" model) and delete resources at the end.
 
+## Part A: Understand Microsoft Foundry before you build
+
+Read this part first. If you know what each piece is, every step of the lab will make sense, and you will be able to debug it when something goes wrong.
+
+### What Microsoft Foundry is
+
+**Microsoft Foundry** is Azure's platform for building AI apps and agents. It puts in one place the things you would otherwise stitch together yourself: the **models**, a service that **runs agents**, **tools** the agents can use, **evaluation**, **tracing**, and **safety and security controls**.
+
+You may see older names in blog posts and tutorials. They mean the same platform:
+
+| Old name | Current name |
+|---|---|
+| Azure AI Studio, Azure AI Foundry | **Microsoft Foundry** |
+| Azure AI Services (Speech, Vision, Language, ...) | **Foundry Tools** |
+| Hub-based projects, "Foundry (classic)" portal | **Foundry projects** in the new Foundry portal |
+
+You work with Foundry in three ways: the **portal** at [ai.azure.com](https://ai.azure.com) (click around, try things in a playground), the **SDKs** (Python, C#, and others; this lab uses Python), and the **CLI** (`az` and `azd`).
+
+### How Foundry is organised
+
+Everything in Azure lives in a nesting of containers. For this lab, you need five levels:
+
+```text
+Azure subscription            ← the billing account
+ └─ Resource group            ← a folder for related resources; delete it to delete everything
+     ├─ Foundry resource      ← ONE Azure resource: security, networking, policies, billing
+     │   └─ Foundry project   ← your workspace; has the "project endpoint" your code calls
+     │       ├─ model deployments   (e.g. "shop-model" = gpt-5-mini)
+     │       ├─ agents              (prompt agents, hosted agents, their versions)
+     │       ├─ connections         (links to Search, Storage, App Insights, MCP servers)
+     │       └─ evaluations, traces
+     ├─ Azure AI Search       ← separate resources the project connects to
+     ├─ Storage account
+     └─ Application Insights
+```
+
+Why it matters:
+
+- **The project endpoint is your address.** Every SDK call in this lab goes to `https://<resource>.services.ai.azure.com/api/projects/<project>`. Wrong endpoint = nothing works.
+- **Permissions are set on the resource and project.** You sign in with `az login`, and Azure checks your **Microsoft Entra ID** identity against **role-based access control (RBAC)** roles. If a call returns "403 Forbidden", you are missing a role (for example "Azure AI User" on the project).
+- **Deleting the resource group deletes everything**, which is how you stop all costs at the end.
+
+### The components, one by one
+
+| Component | What it is | Plain-English analogy | Used in this lab |
+|---|---|---|---|
+| **Model catalog** | Thousands of models from OpenAI, Microsoft, Meta, Mistral, DeepSeek and others | A shop of brains | Step 0 (you pick one) |
+| **Model deployment** | A model made available in your project under a name you choose, with its own quota | Hiring one brain and giving it a desk and a name | Step 0, used by every step |
+| **Foundry Agent Service** | Runs agents: holds their instructions and tools, runs the tool-calling loop, stores conversations | The office where the agent works | Steps 2, 3, 4, 7 |
+| **Prompt agent** | An agent defined by configuration (model + instructions + tools), saved and **versioned** in the project | A job description, filed and numbered | Steps 2, 3, 4 |
+| **Hosted agent** | Your own agent code, packaged and run by Foundry behind the same API | Bringing your own trained employee | Step 7 (optional) |
+| **Ephemeral agent** | An agent defined in your code at run time, using Foundry models; nothing saved in Foundry | A temp worker for one job | Step 1 |
+| **Conversation** | Server-side message history for one chat, so you do not resend old messages | The agent's notebook for one customer | Step 2 |
+| **Tools** | Things an agent can call: your **function tools**, **built-in tools** (search, code interpreter, web search, file search), and **MCP tools** | The agent's apps and phone | Steps 1, 3, 4 |
+| **Connections** | Saved, secured links from the project to other resources (AI Search, storage, App Insights, external APIs) | The office's address book with keys | Steps 4, 6 |
+| **Evaluations** | Run a set of test inputs through an agent and score the answers with **evaluators** (task adherence, groundedness, fluency, safety) | Exam and marking scheme | Step 5 |
+| **Tracing / observability** | Records every model call, tool call, token count and timing, stored in Application Insights | A flight recorder | Step 6 |
+| **Guardrails and control plane** | Content filters, Prompt Shields, Entra identity, RBAC, network isolation, Azure Policy, applied across the project | Building security and house rules | Always on in the background |
+| **Microsoft Agent Framework** | Open-source SDK (Python, .NET) for writing agents and multi-agent workflows; works with Foundry models | The programming language for agents | Steps 1, 7 |
+| **`azure-ai-projects` SDK** | Python client for the project: agents, conversations, evaluations, connections | The remote control for your project | Steps 2 to 5 |
+
+Two services that are **not** part of Foundry but that this lab connects to:
+
+- **Azure AI Search:** a search engine for your own documents with keyword, vector and hybrid search. Foundry uses it for grounding (lesson 03).
+- **Application Insights:** Azure's monitoring store. Foundry writes traces there.
+
+### What you will build, and which parts each step uses
+
+![Lab 20 architecture](images/lab20-foundry-architecture.svg)
+
+| Step | You build | Foundry parts used | Course lesson |
+|---|---|---|---|
+| 0 | A project and a model deployment | Foundry resource, project, model catalog, deployment | 02 |
+| 1 | An agent with a function tool, running in your code | Model deployment, Agent Framework, function tool | 01, 04 |
+| 2 | A saved, versioned agent with chat memory | Agent Service, prompt agent, conversations | 05, 07 |
+| 3 | A remote tool that needs human approval | MCP tool, approval flow | 04, 15 |
+| 4 | Answers grounded in your documents | Azure AI Search, connection, search tool | 03 |
+| 5 | A scored test run | Evaluations, evaluators, agent versions | 14 |
+| 6 | A view of every step the agent took | Tracing, Application Insights | 05 |
+| 7 | Your own code running inside Foundry (optional) | Hosted agent, `azd` | 05 |
+
+### Who does what
+
+It helps to be clear about what Foundry does for you and what stays your job:
+
+| Foundry does | You still do |
+|---|---|
+| Hosts the model and scales it | Pick the model and watch cost per task |
+| Runs the tool-calling loop for prompt agents | Design good tools and instructions (lesson 04) |
+| Stores conversations and agent versions | Decide what the agent should remember (lesson 07) |
+| Runs evaluators | Choose test cases and check the evaluators agree with you (lesson 14) |
+| Applies content filters and RBAC | Decide which actions need human approval (lesson 15) |
+
+## Part B: The lab
+
 ## Step 0: Set up
+
+**Parts used:** Foundry resource, Foundry project, model catalog, model deployment
 
 You need:
 
@@ -45,6 +142,8 @@ EOF
 ```
 
 ## Step 1: An agent with a function tool (runs in your process)
+
+**Parts used:** Model deployment, Microsoft Agent Framework, function tool (runs on your machine)
 
 Microsoft Agent Framework turns a Python function into a tool. The model runs in Foundry. The tool runs on your machine.
 
@@ -96,6 +195,8 @@ Run it with `python step1_local_agent.py`. Check:
 
 ## Step 2: Save it as a prompt agent and chat in conversations
 
+**Parts used:** Foundry Agent Service, prompt agent (versioned), conversations, `azure-ai-projects` SDK
+
 An "ephemeral" agent like Step 1 lives only in your code. A **prompt agent** is saved in your Foundry project with a name and **version**, so other apps, the portal playground and evaluations can use it.
 
 ```python
@@ -134,6 +235,8 @@ Each `create_version` call makes a **new version**. That is how you change instr
 
 ## Step 3: Add a remote MCP tool with human approval
 
+**Parts used:** MCP tool, approval flow
+
 Give the agent a tool hosted somewhere else, through MCP (lesson 04). This example uses Microsoft Learn's public MCP server, so the agent can look up documentation. For your shop you would point it at your own MCP server.
 
 ```python
@@ -156,6 +259,8 @@ With `require_approval="always"`, the response will contain an **approval reques
 
 ## Step 4: Ground the agent in your documents with Azure AI Search
 
+**Parts used:** Azure Blob Storage, Azure AI Search, project connection, search tool
+
 Now fix the made-up refund policy from Step 1 (lesson 03).
 
 1. Write three short policy files: `refunds.md`, `shipping.md`, `warranty.md`. Put a specific fact in each ("Refunds within 30 days; electronics within 14 days").
@@ -168,6 +273,8 @@ Now fix the made-up refund policy from Step 1 (lesson 03).
 Write down: did it retrieve the right file? Did it cite it? Did it still answer correctly when you asked about something not in any file?
 
 ## Step 5: Evaluate in the cloud
+
+**Parts used:** Evaluations, built-in evaluators, agent versions
 
 Do not trust a few manual chats. Run a small evaluation set against your agent version with Foundry's built-in evaluators (lesson 14).
 
@@ -237,6 +344,8 @@ Open the report URL. For each question, read the agent's answer and each evaluat
 
 ## Step 6: Turn on tracing
 
+**Parts used:** Tracing, Application Insights connection
+
 1. In the Foundry portal, connect an **Application Insights** resource to the project (Tracing / Observability section).
 2. Run a few chats again.
 3. Open the traces. For one conversation, find: each model call and its token count, each tool call with arguments and result, and the total latency.
@@ -244,6 +353,8 @@ Open the report URL. For each question, read the agent's answer and each evaluat
 Use traces whenever an evaluation score drops: they show *where* it went wrong.
 
 ## Step 7 (optional): Deploy your own code as a hosted agent
+
+**Parts used:** Hosted agent, Azure Developer CLI (`azd`)
 
 A **hosted agent** runs your own Agent Framework code inside Foundry, behind the same Responses API. The quickest path is the Azure Developer CLI with Foundry extensions:
 
