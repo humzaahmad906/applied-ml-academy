@@ -1,6 +1,6 @@
-# Module 04: APIs & Web Services
+# Course 04: APIs & Web Services
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Build and consume HTTP services — the interface between your model and the world. HTTP, REST, and a full FastAPI app serving predictions. The prereq every MLOps, GenAI, and Systems track assumes.
 
@@ -29,4 +29,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [Software Engineering Practices](../03-software-engineering-practices/) · [Course home](../README.md) · Next: [DSA for ML Interviews](../05-dsa-interview-prep/) →
+← Previous: [Software Engineering Practices](../03-software-engineering-practices/) · [All courses](../README.md) · Next: [DSA for ML Interviews](../05-dsa-interview-prep/) →

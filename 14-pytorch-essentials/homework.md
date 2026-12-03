@@ -1,4 +1,4 @@
-# Homework: Module 14, PyTorch Essentials
+# Homework: Course 14, PyTorch Essentials
 
 One block per lesson. Read the lesson first, then do the task.
 

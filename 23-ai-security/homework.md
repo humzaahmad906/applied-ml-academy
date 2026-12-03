@@ -1,4 +1,4 @@
-# Homework: Module 23, AI Security & Guardrails
+# Homework: Course 23, AI Security & Guardrails
 
 One block per lesson. Read the lesson first, then do the task.
 

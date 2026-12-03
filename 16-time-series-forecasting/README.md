@@ -1,6 +1,6 @@
-# Module 16: Time Series & Forecasting
+# Course 16: Time Series & Forecasting
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Forecast the future honestly: from ARIMA and exponential smoothing to gradient boosting, deep models, and TS foundation models — backtested the right way.
 
@@ -8,7 +8,7 @@ Forecast the future honestly: from ARIMA and exponential smoothing to gradient b
 
 ## Before you start
 
-It helps to finish these modules first:
+It helps to finish these courses first:
 
 - [Machine Learning Foundations](../12-ml-foundations/)
 - [Data Analysis with Pandas](../10-pandas-analysis/)
@@ -38,4 +38,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [Computer Vision: CNNs to the Frontier](../15-computer-vision/) · [Course home](../README.md) · Next: [Experimentation & Causal Inference](../17-experimentation-causal/) →
+← Previous: [Computer Vision: CNNs to the Frontier](../15-computer-vision/) · [All courses](../README.md) · Next: [Experimentation & Causal Inference](../17-experimentation-causal/) →

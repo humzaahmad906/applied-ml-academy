@@ -1,4 +1,4 @@
-# Homework: Module 02, Command Line & Git
+# Homework: Course 02, Command Line & Git
 
 One block per lesson. Read the lesson first, then do the task.
 

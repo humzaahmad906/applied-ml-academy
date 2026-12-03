@@ -1,4 +1,4 @@
-# Homework: Module 01, Python for Data & ML
+# Homework: Course 01, Python for Data & ML
 
 One block per lesson. Read the lesson first, then do the task.
 

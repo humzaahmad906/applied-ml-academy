@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1178" width="1200" height="1178" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="LLM Foundation-Model Engineer: what this module covers">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1178" width="1200" height="1178" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="LLM Foundation-Model Engineer: what this course covers">
 <rect width="1200" height="1178" rx="18" fill="#ffffff"/>
 <rect width="1200" height="194" rx="18" fill="#0f172a"/>
 <rect y="176" width="1200" height="18" fill="#0f172a"/>
 <rect x="48" y="40" width="74" height="30" rx="15" fill="#c6a04e"/>
 <text x="85" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">22</text>
-<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">LLMS &amp; NLP  ·  24 LESSONS  ·  ~48 HOURS  ·  ADVANCED</text>
+<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">LLMS, AGENTS &amp; NLP  ·  24 LESSONS  ·  ~48 HOURS  ·  ADVANCED</text>
 <text x="48" y="112" font-size="34" font-weight="700" fill="#ffffff">LLM Foundation-Model Engineer</text>
 <text x="48" y="146" font-size="16" fill="#cbd5e1">Become the engineer who builds language models, not just calls them. Tokenizer, transformer, kernels, parallelism,</text>
 <text x="48" y="168" font-size="16" fill="#cbd5e1">scaling, inference, and alignment — a modern LLM end to end. The deepest track we offer.</text>
@@ -135,7 +135,7 @@
 <text x="68.0" y="826" font-size="14.5" fill="#1e293b">Interview Bank IV:</text>
 <text x="68.0" y="844" font-size="14.5" fill="#1e293b">Breadth &amp; Rapid-Fire —</text>
 <text x="68.0" y="862" font-size="14.5" fill="#1e293b">Part 1 of 4:</text>
-<text x="68.0" y="880" font-size="14.5" fill="#1e293b">Tokenizatio…</text>
+<text x="68.0" y="880" font-size="14.5" fill="#1e293b">Tokenization, Mo…</text>
 <line x1="256.0" y1="832.0" x2="272.0" y2="832.0" stroke="#c6a04e" stroke-width="2.5"/>
 <rect x="272.0" y="776" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="272.0" y="776" width="6" height="112" rx="3" fill="#c6a04e"/>
@@ -151,7 +151,7 @@
 <text x="516.0" y="826" font-size="14.5" fill="#1e293b">Interview Bank IV:</text>
 <text x="516.0" y="844" font-size="14.5" fill="#1e293b">Breadth &amp; Rapid-Fire —</text>
 <text x="516.0" y="862" font-size="14.5" fill="#1e293b">Part 3 of 4: Sampling,</text>
-<text x="516.0" y="880" font-size="14.5" fill="#1e293b">long context &amp; alignm…</text>
+<text x="516.0" y="880" font-size="14.5" fill="#1e293b">long context &amp; alignmen…</text>
 <line x1="704.0" y1="832.0" x2="720.0" y2="832.0" stroke="#c6a04e" stroke-width="2.5"/>
 <rect x="720.0" y="776" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="720.0" y="776" width="6" height="112" rx="3" fill="#c6a04e"/>

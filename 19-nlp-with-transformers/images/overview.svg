@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1306" width="1200" height="1306" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="NLP with Transformers: what this module covers">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1306" width="1200" height="1306" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="NLP with Transformers: what this course covers">
 <rect width="1200" height="1306" rx="18" fill="#ffffff"/>
 <rect width="1200" height="194" rx="18" fill="#0f172a"/>
 <rect y="176" width="1200" height="18" fill="#0f172a"/>
 <rect x="48" y="40" width="74" height="30" rx="15" fill="#0d9488"/>
 <text x="85" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">19</text>
-<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">LLMS &amp; NLP  ·  27 LESSONS  ·  ~40 HOURS  ·  INTERMEDIATE → ADVANCED</text>
+<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">LLMS, AGENTS &amp; NLP  ·  27 LESSONS  ·  ~40 HOURS  ·  INTERMEDIATE → ADVANCED</text>
 <text x="48" y="112" font-size="34" font-weight="700" fill="#ffffff">NLP with Transformers</text>
 <text x="48" y="146" font-size="16" fill="#cbd5e1">Modern NLP from word vectors to reasoning models: tokenization, the transformer, pretraining and post-training, PEFT,</text>
 <text x="48" y="168" font-size="16" fill="#cbd5e1">RAG, evaluation, and interpretability — with six Colab labs, three interview banks, and a portfolio capstone.</text>

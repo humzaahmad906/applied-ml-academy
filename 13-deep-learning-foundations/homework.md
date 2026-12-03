@@ -1,4 +1,4 @@
-# Homework: Module 13, Deep Learning & Neural Nets
+# Homework: Course 13, Deep Learning & Neural Nets
 
 One block per lesson. Read the lesson first, then do the task.
 

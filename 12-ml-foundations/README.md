@@ -1,6 +1,6 @@
-# Module 12: Machine Learning Foundations
+# Course 12: Machine Learning Foundations
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Classical ML end to end: regression, trees, evaluation, and the traps that fool beginners.
 
@@ -28,4 +28,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [Data Engineer](../11-data-engineering/) · [Course home](../README.md) · Next: [Deep Learning & Neural Nets](../13-deep-learning-foundations/) →
+← Previous: [Data Engineer](../11-data-engineering/) · [All courses](../README.md) · Next: [Deep Learning & Neural Nets](../13-deep-learning-foundations/) →

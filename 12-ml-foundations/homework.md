@@ -1,4 +1,4 @@
-# Homework: Module 12, Machine Learning Foundations
+# Homework: Course 12, Machine Learning Foundations
 
 One block per lesson. Read the lesson first, then do the task.
 

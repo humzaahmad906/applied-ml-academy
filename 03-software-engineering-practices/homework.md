@@ -1,4 +1,4 @@
-# Homework: Module 03, Software Engineering Practices
+# Homework: Course 03, Software Engineering Practices
 
 One block per lesson. Read the lesson first, then do the task.
 

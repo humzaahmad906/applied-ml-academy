@@ -1,14 +1,14 @@
-# Module 19: NLP with Transformers
+# Course 19: NLP with Transformers
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Modern NLP from word vectors to reasoning models: tokenization, the transformer, pretraining and post-training, PEFT, RAG, evaluation, and interpretability — with six Colab labs, three interview banks, and a portfolio capstone.
 
-**Track:** LLMs & NLP · **Lessons:** 27 · **Time:** about 40 hours · **Level:** Intermediate → Advanced
+**Track:** LLMs, Agents & NLP · **Lessons:** 27 · **Time:** about 40 hours · **Level:** Intermediate → Advanced
 
 ## Before you start
 
-It helps to finish these modules first:
+It helps to finish these courses first:
 
 - [PyTorch Essentials](../14-pytorch-essentials/)
 - [Deep Learning & Neural Nets](../13-deep-learning-foundations/)
@@ -59,4 +59,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [Reinforcement Learning Foundations](../18-reinforcement-learning/) · [Course home](../README.md) · Next: [GenAI Engineer](../20-vlm-guide/) →
+← Previous: [Reinforcement Learning Foundations](../18-reinforcement-learning/) · [All courses](../README.md) · Next: [GenAI Engineer](../20-vlm-guide/) →

@@ -1,4 +1,4 @@
-# Homework: Module 16, Time Series & Forecasting
+# Homework: Course 16, Time Series & Forecasting
 
 One block per lesson. Read the lesson first, then do the task.
 

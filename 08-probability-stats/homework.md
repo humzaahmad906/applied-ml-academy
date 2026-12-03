@@ -1,4 +1,4 @@
-# Homework: Module 08, Probability & Statistics for ML
+# Homework: Course 08, Probability & Statistics for ML
 
 One block per lesson. Read the lesson first, then do the task.
 

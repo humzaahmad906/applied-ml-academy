@@ -1,4 +1,4 @@
-# Homework: Module 09, SQL & Databases
+# Homework: Course 09, SQL & Databases
 
 One block per lesson. Read the lesson first, then do the task.
 

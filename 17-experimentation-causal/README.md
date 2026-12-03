@@ -1,6 +1,6 @@
-# Module 17: Experimentation & Causal Inference
+# Course 17: Experimentation & Causal Inference
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 From p-values to product decisions: design and analyze A/B tests, dodge the pitfalls that fake wins, and estimate causal effects when you can't randomize.
 
@@ -8,7 +8,7 @@ From p-values to product decisions: design and analyze A/B tests, dodge the pitf
 
 ## Before you start
 
-It helps to finish these modules first:
+It helps to finish these courses first:
 
 - [Probability & Statistics for ML](../08-probability-stats/)
 - [Machine Learning Foundations](../12-ml-foundations/)
@@ -38,4 +38,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [Time Series & Forecasting](../16-time-series-forecasting/) · [Course home](../README.md) · Next: [Reinforcement Learning Foundations](../18-reinforcement-learning/) →
+← Previous: [Time Series & Forecasting](../16-time-series-forecasting/) · [All courses](../README.md) · Next: [Reinforcement Learning Foundations](../18-reinforcement-learning/) →

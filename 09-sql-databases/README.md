@@ -1,6 +1,6 @@
-# Module 09: SQL & Databases
+# Course 09: SQL & Databases
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Query and model relational data — the backbone of data engineering and analytics.
 
@@ -27,4 +27,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [Probability & Statistics for ML](../08-probability-stats/) · [Course home](../README.md) · Next: [Data Analysis with Pandas](../10-pandas-analysis/) →
+← Previous: [Probability & Statistics for ML](../08-probability-stats/) · [All courses](../README.md) · Next: [Data Analysis with Pandas](../10-pandas-analysis/) →

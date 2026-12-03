@@ -1,6 +1,6 @@
-# Module 10: Data Analysis with Pandas
+# Course 10: Data Analysis with Pandas
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Load, clean, and explore real data with DataFrames — the analyst's core tool.
 
@@ -26,4 +26,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [SQL & Databases](../09-sql-databases/) · [Course home](../README.md) · Next: [Data Engineer](../11-data-engineering/) →
+← Previous: [SQL & Databases](../09-sql-databases/) · [All courses](../README.md) · Next: [Data Engineer](../11-data-engineering/) →

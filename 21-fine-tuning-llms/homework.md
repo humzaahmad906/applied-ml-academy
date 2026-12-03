@@ -1,4 +1,4 @@
-# Homework: Module 21, Fine-Tuning LLMs in Practice
+# Homework: Course 21, Fine-Tuning LLMs in Practice
 
 One block per lesson. Read the lesson first, then do the task.
 

@@ -1,4 +1,4 @@
-# Homework: Module 15, Computer Vision: CNNs to the Frontier
+# Homework: Course 15, Computer Vision: CNNs to the Frontier
 
 One block per lesson. Read the lesson first, then do the task.
 

@@ -1,4 +1,4 @@
-# Homework: Module 19, NLP with Transformers
+# Homework: Course 19, NLP with Transformers
 
 One block per lesson. Read the lesson first, then do the task.
 

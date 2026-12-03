@@ -1,4 +1,4 @@
-# Homework: Module 10, Data Analysis with Pandas
+# Homework: Course 10, Data Analysis with Pandas
 
 One block per lesson. Read the lesson first, then do the task.
 

@@ -1,4 +1,4 @@
-# Homework: Module 07, Calculus & Gradients
+# Homework: Course 07, Calculus & Gradients
 
 One block per lesson. Read the lesson first, then do the task.
 

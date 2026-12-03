@@ -1,6 +1,6 @@
-# Module 05: DSA for ML Interviews
+# Course 05: DSA for ML Interviews
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 The coding-round prep the catalog was missing: data structures, algorithms, and the pattern playbook that turns O(n²) brute force into O(n) — Python-first, aimed at what ML-engineer coding interviews actually test.
 
@@ -8,7 +8,7 @@ The coding-round prep the catalog was missing: data structures, algorithms, and 
 
 ## Before you start
 
-It helps to finish these modules first:
+It helps to finish these courses first:
 
 - [Python for Data & ML](../01-python-foundations/)
 
@@ -38,4 +38,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [APIs & Web Services](../04-apis-web-services/) · [Course home](../README.md) · Next: [Linear Algebra for ML](../06-linear-algebra/) →
+← Previous: [APIs & Web Services](../04-apis-web-services/) · [All courses](../README.md) · Next: [Linear Algebra for ML](../06-linear-algebra/) →

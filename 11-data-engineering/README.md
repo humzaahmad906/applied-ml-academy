@@ -1,6 +1,6 @@
-# Module 11: Data Engineer
+# Course 11: Data Engineer
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Build the data layer every model and system sits on top of: pipelines, warehouses, and the architecture behind them — from first principles to Fortune-100 scale and the data-architect track.
 
@@ -8,7 +8,7 @@ Build the data layer every model and system sits on top of: pipelines, warehouse
 
 ## Before you start
 
-It helps to finish these modules first:
+It helps to finish these courses first:
 
 - [Python for Data & ML](../01-python-foundations/)
 - [SQL & Databases](../09-sql-databases/)
@@ -56,4 +56,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [Data Analysis with Pandas](../10-pandas-analysis/) · [Course home](../README.md) · Next: [Machine Learning Foundations](../12-ml-foundations/) →
+← Previous: [Data Analysis with Pandas](../10-pandas-analysis/) · [All courses](../README.md) · Next: [Machine Learning Foundations](../12-ml-foundations/) →

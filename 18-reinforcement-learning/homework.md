@@ -1,4 +1,4 @@
-# Homework: Module 18, Reinforcement Learning Foundations
+# Homework: Course 18, Reinforcement Learning Foundations
 
 One block per lesson. Read the lesson first, then do the task.
 

@@ -1,6 +1,6 @@
 # Projects
 
-Each project is a full build that pulls lessons from several modules together. Pick one after you finish the modules it uses. Zoomcamp style: a midterm-sized project first, then a capstone.
+Each project is a full build that pulls lessons from several courses together. Pick one after you finish the courses it uses. Zoomcamp style: a midterm-sized project first, then a capstone.
 
 | Project | Topic | Time | Level |
 |---|---|---|---|
@@ -17,6 +17,7 @@ Each project is a full build that pulls lessons from several modules together. P
 | [How to ship a model to production](#ship-model-to-production) | MLOps | ~12 h | Intermediate |
 | [How to teach an AI to play games](#game-playing-ai) | RL | ~9 h | Intermediate |
 | [How to hack (and defend) an AI chatbot](#hack-and-defend-llms) | Security | ~8 h | Intermediate |
+| [Build and evaluate your own AI agent](#build-your-own-agent) | Agents | ~30 h | Advanced |
 
 <a id="build-your-own-chatgpt"></a>
 ## How to build your own ChatGPT
@@ -146,7 +147,7 @@ Search that understands meaning, not just keywords. The same stack behind modern
 1. [02 — Word Vectors: The Representation That Started It All](../19-nlp-with-transformers/02-word-vectors.md): Embeddings: how meaning becomes geometry.
 2. [06 — Transfer Learning: The Applied-NLP Workhorse](../19-nlp-with-transformers/06-transfer-learning-tasks.md): Bi-encoders vs cross-encoders — retrieval vs reranking.
 3. [17 — Lab 1: Embeddings and Tokenizers](../19-nlp-with-transformers/17-lab-embeddings-tokenizers.md): Train embeddings yourself to demystify them.
-4. [Module 06 — Retrieval & RAG Systems](../31-ml-system-design/06_retrieval_and_rag_systems.md): Retrieval as a production system: indexes, hybrid search, latency.
+4. [Module 06 — Retrieval & RAG Systems](../32-ml-system-design/06_retrieval_and_rag_systems.md): Retrieval as a production system: indexes, hybrid search, latency.
 5. [21 — Lab 5: RAG with a Real Eval Harness](../19-nlp-with-transformers/21-lab-rag-eval.md): Measure it: hit@k, MRR, and a regression harness.
 
 **Capstone task:** A search engine over 10k+ real documents (Wikipedia subset, product catalog, or your docs): BM25 + dense retrieval + cross-encoder reranking, evaluated on a 50-query golden set with hit@k/MRR, plus an A/B comparison table of lexical vs hybrid vs reranked.
@@ -165,8 +166,8 @@ Fraud is where classic ML still earns its keep: extreme class imbalance, adversa
 3. [04 — Decision Trees and Ensembles](../12-ml-foundations/04-trees-and-ensembles.md): Gradient-boosted trees: still the fraud workhorse.
 4. [05b — Regression Metrics and Class Imbalance](../12-ml-foundations/05b-regression-metrics-and-class-imbalance.md): 1-in-1000 positives changes everything about evaluation.
 5. [05 — Evaluation Metrics](../12-ml-foundations/05-evaluation-metrics.md): Precision/recall tradeoffs as business decisions.
-6. [Module 08 — Classic ML Systems: Recommendations, Search, Fraud](../31-ml-system-design/08_classic_ml_systems_recsys_search_fraud.md): Fraud as a production system: features, latency, feedback loops.
-7. [01 — Beginner Guide: Foundations and Your First Production Model](../30-mlops/01-beginner-guide.md): Ship it: monitoring, retraining, and drift.
+6. [Module 08 — Classic ML Systems: Recommendations, Search, Fraud](../32-ml-system-design/08_classic_ml_systems_recsys_search_fraud.md): Fraud as a production system: features, latency, feedback loops.
+7. [01 — Beginner Guide: Foundations and Your First Production Model](../31-mlops/01-beginner-guide.md): Ship it: monitoring, retraining, and drift.
 
 **Capstone task:** A fraud detector on a public transactions dataset (IEEE-CIS or PaySim): engineered behavioral features, gradient-boosted model, PR-AUC evaluation, a threshold chosen from an explicit cost matrix, and a one-page monitoring plan (drift signals, retrain triggers).
 
@@ -200,8 +201,8 @@ Recommenders drive most of what you watch, buy, and read. Build the two-stage ar
 
 1. [07b — Unsupervised Learning and k-NN](../12-ml-foundations/07b-unsupervised-and-knn.md): Similarity and neighbors — the seed of collaborative filtering.
 2. [02 — Word Vectors: The Representation That Started It All](../19-nlp-with-transformers/02-word-vectors.md): Embeddings: items as vectors (the same math as word2vec).
-3. [Module 08 — Classic ML Systems: Recommendations, Search, Fraud](../31-ml-system-design/08_classic_ml_systems_recsys_search_fraud.md): The two-stage retrieval + ranking architecture.
-4. [Module 02 — Data Engineering & Feature Platforms](../31-ml-system-design/02_data_engineering_and_feature_platforms.md): Features and training data without leakage.
+3. [Module 08 — Classic ML Systems: Recommendations, Search, Fraud](../32-ml-system-design/08_classic_ml_systems_recsys_search_fraud.md): The two-stage retrieval + ranking architecture.
+4. [Module 02 — Data Engineering & Feature Platforms](../32-ml-system-design/02_data_engineering_and_feature_platforms.md): Features and training data without leakage.
 5. [02 — Designing an A/B Test](../17-experimentation-causal/02-designing-an-ab-test.md): The only metric that counts is the online one.
 
 **Capstone task:** A MovieLens recommender: matrix-factorization or item2vec embeddings for candidate retrieval, a GBM ranker with user/item features on top, offline recall@k and NDCG, and a written A/B test design for how you would ship and measure it.
@@ -216,11 +217,11 @@ A model in a notebook earns nothing. Learn the serving, packaging, and monitorin
 **Steps:**
 
 1. [07 — Serving an ML Model Behind an Endpoint](../04-apis-web-services/07-serving-an-ml-model.md): Put the model behind a real endpoint.
-2. [06 — Packaging an ML Model](../25-docker-containers/06-packaging-an-ml-model.md): Package it so it runs anywhere.
+2. [06 — Packaging an ML Model](../26-docker-containers/06-packaging-an-ml-model.md): Package it so it runs anywhere.
 3. [11 — CI/CD with GitHub Actions](../03-software-engineering-practices/11-ci-cd-github-actions.md): Tests and deploys on every push.
-4. [01 — Beginner Guide: Foundations and Your First Production Model](../30-mlops/01-beginner-guide.md): The production loop: versioning, monitoring, retraining.
-5. [06 — Serving Models](../26-kubernetes-for-ml/06-serving-models.md): Scale it: autoscaling GPU inference and canary rollouts.
-6. [06g — Shadow Deployments and Progressive Delivery](../30-mlops/06g-shadow-and-progressive-delivery.md): Shadow deploys and progressive delivery.
+4. [01 — Beginner Guide: Foundations and Your First Production Model](../31-mlops/01-beginner-guide.md): The production loop: versioning, monitoring, retraining.
+5. [06 — Serving Models](../27-kubernetes-for-ml/06-serving-models.md): Scale it: autoscaling GPU inference and canary rollouts.
+6. [06g — Shadow Deployments and Progressive Delivery](../31-mlops/06g-shadow-and-progressive-delivery.md): Shadow deploys and progressive delivery.
 
 **Capstone task:** Take any model you've built in another track and ship it: FastAPI service, Docker image, GitHub Actions CI/CD, latency/error dashboards, and a documented canary rollout with an explicit rollback trigger. The repo is the certificate.
 
@@ -259,3 +260,26 @@ Prompt injection is the new SQL injection. Learn to break LLM apps the way attac
 6. [07 — Red-Teaming and Governance](../23-ai-security/07-red-teaming-and-governance.md): Red-team like a professional: PyRIT, garak, and reporting.
 
 **Capstone task:** Take an LLM app (build a tiny one or use an open example): red-team it for direct and indirect prompt injection, jailbreaks, and data leakage; then add a layered guardrail stack (input/output filters, least-privilege tools) and re-run your attacks to prove what now holds. Deliver the red-team report with reproductions and a before/after defense summary.
+
+<a id="build-your-own-agent"></a>
+## Build and evaluate your own AI agent
+
+Build an agent for a real task you care about, then prove it works with your own benchmark. This is the final project of Stanford CS 329Z, adapted.
+
+**What you will have at the end:** a working agent, a small benchmark of your own tasks with verifiers, and a report with honest numbers.
+
+**Steps:**
+
+1. [What an AI agent is](../24-agentic-ai-engineering/01-what-agents-are.md): decide if your task needs an agent or a workflow.
+2. [Tool use and MCP](../24-agentic-ai-engineering/04-tool-use-and-mcp.md): design a small, well-described tool set.
+3. [Retrieval for agents](../24-agentic-ai-engineering/03-rag-for-agents.md): add search over your data if the task needs it.
+4. [Design patterns and context](../24-agentic-ai-engineering/06-design-patterns-and-context.md): pick your patterns and a context strategy.
+5. [Lab 1: build an agent harness](../24-agentic-ai-engineering/18-lab-build-an-agent-harness.md): build the loop yourself, with limits and error handling.
+6. [Memory](../24-agentic-ai-engineering/07-memory.md): add memory only if sessions need it.
+7. [Lab 2: build an eval task](../24-agentic-ai-engineering/19-lab-build-an-eval-task.md): write 10 to 20 tasks with verifiers in the Harbor format.
+8. [Graders and pass@k](../24-agentic-ai-engineering/14-graders-and-pass-k.md): score each version and report pass@k and pass^k.
+9. [Optimization](../24-agentic-ai-engineering/09-optimization.md): improve one part (prompts or tools) and measure again.
+10. [Safety](../24-agentic-ai-engineering/15-safety.md): threat-model it and test one prompt-injection attack.
+
+**Capstone task:** Ship an agent that does one real job (for example triaging your GitHub issues, or answering questions over your team's docs). Deliverables: the repo, a benchmark of at least 10 verified tasks, results for a simple baseline and your agent with pass@k and pass^k over at least 5 trials, one prompt-injection test with the defense you added, and a 5-minute demo video.
+

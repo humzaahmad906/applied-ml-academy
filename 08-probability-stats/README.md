@@ -1,6 +1,6 @@
-# Module 08: Probability & Statistics for ML
+# Course 08: Probability & Statistics for ML
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Distributions, Bayes, and estimation — the reasoning under every metric and loss.
 
@@ -26,4 +26,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [Calculus & Gradients](../07-calculus-gradients/) · [Course home](../README.md) · Next: [SQL & Databases](../09-sql-databases/) →
+← Previous: [Calculus & Gradients](../07-calculus-gradients/) · [All courses](../README.md) · Next: [SQL & Databases](../09-sql-databases/) →

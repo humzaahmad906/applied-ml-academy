@@ -1,6 +1,6 @@
-# Module 02: Command Line & Git
+# Course 02: Command Line & Git
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 The terminal, shell, and version control — the daily workflow of every engineer.
 
@@ -25,4 +25,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [Python for Data & ML](../01-python-foundations/) · [Course home](../README.md) · Next: [Software Engineering Practices](../03-software-engineering-practices/) →
+← Previous: [Python for Data & ML](../01-python-foundations/) · [All courses](../README.md) · Next: [Software Engineering Practices](../03-software-engineering-practices/) →

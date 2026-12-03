@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1020" width="1200" height="1020" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Azure for ML Engineers: what this course covers">
+<rect width="1200" height="1020" rx="18" fill="#ffffff"/>
+<rect width="1200" height="194" rx="18" fill="#0f172a"/>
+<rect y="176" width="1200" height="18" fill="#0f172a"/>
+<rect x="48" y="40" width="74" height="30" rx="15" fill="#0078d4"/>
+<text x="85" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">29</text>
+<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">CLOUD &amp; INFRASTRUCTURE  ·  18 LESSONS  ·  ~34 HOURS  ·  BEGINNER → ADVANCED</text>
+<text x="48" y="112" font-size="34" font-weight="700" fill="#ffffff">Azure for ML Engineers</text>
+<text x="48" y="146" font-size="16" fill="#cbd5e1">Microsoft Azure end to end for ML — Entra ID, compute, storage, AKS, Azure Machine Learning, and Azure AI Foundry /</text>
+<text x="48" y="168" font-size="16" fill="#cbd5e1">OpenAI.</text>
+<text x="48" y="242" font-size="18" font-weight="700" fill="#0f172a">What we will cover</text>
+<rect x="48" y="250" width="40" height="3" fill="#0078d4"/>
+<rect x="48.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="264" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="68.0" y="292" font-size="13" font-weight="700" fill="#0078d4">01</text>
+<text x="68.0" y="314" font-size="14.5" fill="#1e293b">Azure Overview, Portal,</text>
+<text x="68.0" y="332" font-size="14.5" fill="#1e293b">and CLI</text>
+<line x1="256.0" y1="320.0" x2="272.0" y2="320.0" stroke="#0078d4" stroke-width="2.5"/>
+<rect x="272.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="264" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="292.0" y="292" font-size="13" font-weight="700" fill="#0078d4">02</text>
+<text x="292.0" y="314" font-size="14.5" fill="#1e293b">Identity and RBAC (Entra</text>
+<text x="292.0" y="332" font-size="14.5" fill="#1e293b">ID)</text>
+<line x1="480.0" y1="320.0" x2="496.0" y2="320.0" stroke="#0078d4" stroke-width="2.5"/>
+<rect x="496.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="264" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="516.0" y="292" font-size="13" font-weight="700" fill="#0078d4">03</text>
+<text x="516.0" y="314" font-size="14.5" fill="#1e293b">Compute: VMs and Scale</text>
+<text x="516.0" y="332" font-size="14.5" fill="#1e293b">Sets</text>
+<line x1="704.0" y1="320.0" x2="720.0" y2="320.0" stroke="#0078d4" stroke-width="2.5"/>
+<rect x="720.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="264" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="740.0" y="292" font-size="13" font-weight="700" fill="#0078d4">04</text>
+<text x="740.0" y="314" font-size="14.5" fill="#1e293b">Storage: Blob and Data</text>
+<text x="740.0" y="332" font-size="14.5" fill="#1e293b">Lake</text>
+<line x1="928.0" y1="320.0" x2="944.0" y2="320.0" stroke="#0078d4" stroke-width="2.5"/>
+<rect x="944.0" y="264" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="264" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="964.0" y="292" font-size="13" font-weight="700" fill="#0078d4">05</text>
+<text x="964.0" y="314" font-size="14.5" fill="#1e293b">Networking: VNet Basics</text>
+<rect x="48.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="392" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="68.0" y="420" font-size="13" font-weight="700" fill="#0078d4">06</text>
+<text x="68.0" y="442" font-size="14.5" fill="#1e293b">Containers: ACR, ACI,</text>
+<text x="68.0" y="460" font-size="14.5" fill="#1e293b">AKS</text>
+<line x1="256.0" y1="448.0" x2="272.0" y2="448.0" stroke="#0078d4" stroke-width="2.5"/>
+<rect x="272.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="392" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="292.0" y="420" font-size="13" font-weight="700" fill="#0078d4">07</text>
+<text x="292.0" y="442" font-size="14.5" fill="#1e293b">Serverless: Azure</text>
+<text x="292.0" y="460" font-size="14.5" fill="#1e293b">Functions</text>
+<line x1="480.0" y1="448.0" x2="496.0" y2="448.0" stroke="#0078d4" stroke-width="2.5"/>
+<rect x="496.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="392" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="516.0" y="420" font-size="13" font-weight="700" fill="#0078d4">08</text>
+<text x="516.0" y="442" font-size="14.5" fill="#1e293b">Data Services</text>
+<line x1="704.0" y1="448.0" x2="720.0" y2="448.0" stroke="#0078d4" stroke-width="2.5"/>
+<rect x="720.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="392" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="740.0" y="420" font-size="13" font-weight="700" fill="#0078d4">09</text>
+<text x="740.0" y="442" font-size="14.5" fill="#1e293b">Azure Machine Learning:</text>
+<text x="740.0" y="460" font-size="14.5" fill="#1e293b">Training</text>
+<line x1="928.0" y1="448.0" x2="944.0" y2="448.0" stroke="#0078d4" stroke-width="2.5"/>
+<rect x="944.0" y="392" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="392" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="964.0" y="420" font-size="13" font-weight="700" fill="#0078d4">10</text>
+<text x="964.0" y="442" font-size="14.5" fill="#1e293b">Azure Machine Learning:</text>
+<text x="964.0" y="460" font-size="14.5" fill="#1e293b">Deployment</text>
+<rect x="48.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="520" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="68.0" y="548" font-size="13" font-weight="700" fill="#0078d4">11</text>
+<text x="68.0" y="570" font-size="14.5" fill="#1e293b">Azure AI Foundry,</text>
+<text x="68.0" y="588" font-size="14.5" fill="#1e293b">OpenAI, and AI Services</text>
+<line x1="256.0" y1="576.0" x2="272.0" y2="576.0" stroke="#0078d4" stroke-width="2.5"/>
+<rect x="272.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="520" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="292.0" y="548" font-size="13" font-weight="700" fill="#0078d4">12</text>
+<text x="292.0" y="570" font-size="14.5" fill="#1e293b">Building an End-to-End</text>
+<text x="292.0" y="588" font-size="14.5" fill="#1e293b">ML System on Azure</text>
+<line x1="480.0" y1="576.0" x2="496.0" y2="576.0" stroke="#0078d4" stroke-width="2.5"/>
+<rect x="496.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="520" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="516.0" y="548" font-size="13" font-weight="700" fill="#0078d4">13</text>
+<text x="516.0" y="570" font-size="14.5" fill="#1e293b">Cost, Monitoring, and</text>
+<text x="516.0" y="588" font-size="14.5" fill="#1e293b">Governance</text>
+<line x1="704.0" y1="576.0" x2="720.0" y2="576.0" stroke="#0078d4" stroke-width="2.5"/>
+<rect x="720.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="720.0" y="520" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="740.0" y="548" font-size="13" font-weight="700" fill="#0078d4">14</text>
+<text x="740.0" y="570" font-size="14.5" fill="#1e293b">Secrets: Key Vault and</text>
+<text x="740.0" y="588" font-size="14.5" fill="#1e293b">Managed Identities</text>
+<line x1="928.0" y1="576.0" x2="944.0" y2="576.0" stroke="#0078d4" stroke-width="2.5"/>
+<rect x="944.0" y="520" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="944.0" y="520" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="964.0" y="548" font-size="13" font-weight="700" fill="#0078d4">15</text>
+<text x="964.0" y="570" font-size="14.5" fill="#1e293b">Observability: Azure</text>
+<text x="964.0" y="588" font-size="14.5" fill="#1e293b">Monitor, Log Analytics,</text>
+<text x="964.0" y="606" font-size="14.5" fill="#1e293b">Application Insights</text>
+<rect x="48.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48.0" y="648" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="68.0" y="676" font-size="13" font-weight="700" fill="#0078d4">16</text>
+<text x="68.0" y="698" font-size="14.5" fill="#1e293b">Messaging and Streaming:</text>
+<text x="68.0" y="716" font-size="14.5" fill="#1e293b">Event Hubs, Service Bus,</text>
+<text x="68.0" y="734" font-size="14.5" fill="#1e293b">Event Grid</text>
+<line x1="256.0" y1="704.0" x2="272.0" y2="704.0" stroke="#0078d4" stroke-width="2.5"/>
+<rect x="272.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="272.0" y="648" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="292.0" y="676" font-size="13" font-weight="700" fill="#0078d4">17</text>
+<text x="292.0" y="698" font-size="14.5" fill="#1e293b">Azure ML Feature Store,</text>
+<text x="292.0" y="716" font-size="14.5" fill="#1e293b">Registry, and Data</text>
+<text x="292.0" y="734" font-size="14.5" fill="#1e293b">Assets</text>
+<line x1="480.0" y1="704.0" x2="496.0" y2="704.0" stroke="#0078d4" stroke-width="2.5"/>
+<rect x="496.0" y="648" width="208.0" height="112" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="496.0" y="648" width="6" height="112" rx="3" fill="#0078d4"/>
+<text x="516.0" y="676" font-size="13" font-weight="700" fill="#0078d4">17b</text>
+<text x="516.0" y="698" font-size="14.5" fill="#1e293b">GPU Capacity and</text>
+<text x="516.0" y="716" font-size="14.5" fill="#1e293b">Resilience</text>
+<rect x="48" y="810" width="1104" height="180" rx="12" fill="#f1f5f9"/>
+<text x="72" y="846" font-size="18" font-weight="700" fill="#0f172a">By the end you will be able to</text>
+<circle cx="80" cy="873" r="5" fill="#0078d4"/>
+<text x="96" y="878" font-size="15.5" fill="#1e293b">Work with Azure core services and Entra ID securely</text>
+<circle cx="80" cy="903" r="5" fill="#0078d4"/>
+<text x="96" y="908" font-size="15.5" fill="#1e293b">Train and deploy with Azure Machine Learning</text>
+<circle cx="80" cy="933" r="5" fill="#0078d4"/>
+<text x="96" y="938" font-size="15.5" fill="#1e293b">Use Azure AI Foundry and Azure OpenAI for GenAI systems</text>
+<circle cx="80" cy="963" r="5" fill="#0078d4"/>
+<text x="96" y="968" font-size="15.5" fill="#1e293b">Architect a production ML system on Azure end to end</text>
+</svg>

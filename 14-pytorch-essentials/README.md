@@ -1,6 +1,6 @@
-# Module 14: PyTorch Essentials
+# Course 14: PyTorch Essentials
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 The framework the deep courses assume: tensors, autograd, modules, and a real training loop.
 
@@ -27,4 +27,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [Deep Learning & Neural Nets](../13-deep-learning-foundations/) · [Course home](../README.md) · Next: [Computer Vision: CNNs to the Frontier](../15-computer-vision/) →
+← Previous: [Deep Learning & Neural Nets](../13-deep-learning-foundations/) · [All courses](../README.md) · Next: [Computer Vision: CNNs to the Frontier](../15-computer-vision/) →

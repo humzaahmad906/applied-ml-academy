@@ -1,14 +1,14 @@
-# Module 22: LLM Foundation-Model Engineer
+# Course 22: LLM Foundation-Model Engineer
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Become the engineer who builds language models, not just calls them. Tokenizer, transformer, kernels, parallelism, scaling, inference, and alignment — a modern LLM end to end. The deepest track we offer.
 
-**Track:** LLMs & NLP · **Lessons:** 24 · **Time:** about 48 hours · **Level:** Advanced
+**Track:** LLMs, Agents & NLP · **Lessons:** 24 · **Time:** about 48 hours · **Level:** Advanced
 
 ## Before you start
 
-It helps to finish these modules first:
+It helps to finish these courses first:
 
 - [Linear Algebra for ML](../06-linear-algebra/)
 - [Calculus & Gradients](../07-calculus-gradients/)
@@ -59,4 +59,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [Fine-Tuning LLMs in Practice](../21-fine-tuning-llms/) · [Course home](../README.md) · Next: [AI Security & Guardrails](../23-ai-security/) →
+← Previous: [Fine-Tuning LLMs in Practice](../21-fine-tuning-llms/) · [All courses](../README.md) · Next: [AI Security & Guardrails](../23-ai-security/) →

@@ -1,6 +1,6 @@
-# Module 15: Computer Vision: CNNs to the Frontier
+# Course 15: Computer Vision: CNNs to the Frontier
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 How machines see, end to end: pixels, convolutions, and vision transformers, then the modern frontier — adversarial examples, video, self-supervised learning, VAEs and GANs, diffusion models, 3D vision, CLIP and vision-language, and training at scale.
 
@@ -8,7 +8,7 @@ How machines see, end to end: pixels, convolutions, and vision transformers, the
 
 ## Before you start
 
-It helps to finish these modules first:
+It helps to finish these courses first:
 
 - [Deep Learning & Neural Nets](../13-deep-learning-foundations/)
 - [PyTorch Essentials](../14-pytorch-essentials/)
@@ -48,4 +48,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [PyTorch Essentials](../14-pytorch-essentials/) · [Course home](../README.md) · Next: [Time Series & Forecasting](../16-time-series-forecasting/) →
+← Previous: [PyTorch Essentials](../14-pytorch-essentials/) · [All courses](../README.md) · Next: [Time Series & Forecasting](../16-time-series-forecasting/) →

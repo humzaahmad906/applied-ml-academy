@@ -1,6 +1,6 @@
-# Module 03: Software Engineering Practices
+# Course 03: Software Engineering Practices
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Write code a team can maintain, test, and ship: packaging, dependency management, testing, types, linting, logging, config, and CI. The practices every Nanodegree assumes but nobody else teaches.
 
@@ -30,4 +30,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [Command Line & Git](../02-cli-git/) · [Course home](../README.md) · Next: [APIs & Web Services](../04-apis-web-services/) →
+← Previous: [Command Line & Git](../02-cli-git/) · [All courses](../README.md) · Next: [APIs & Web Services](../04-apis-web-services/) →

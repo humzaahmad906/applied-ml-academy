@@ -1,4 +1,4 @@
-# Homework: Module 06, Linear Algebra for ML
+# Homework: Course 06, Linear Algebra for ML
 
 One block per lesson. Read the lesson first, then do the task.
 

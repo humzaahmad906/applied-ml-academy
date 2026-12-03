@@ -1,14 +1,14 @@
-# Module 23: AI Security & Guardrails
+# Course 23: AI Security & Guardrails
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Secure the ML systems everyone else just ships. Prompt injection, jailbreaks, data poisoning, model-file RCE, guardrail models, agent least-privilege, and red-teaming — the adversarial layer the flagship GenAI tracks leave out.
 
-**Track:** LLMs & NLP · **Lessons:** 7 · **Time:** about 10 hours · **Level:** Intermediate → Advanced
+**Track:** LLMs, Agents & NLP · **Lessons:** 7 · **Time:** about 10 hours · **Level:** Intermediate → Advanced
 
 ## Before you start
 
-It helps to finish these modules first:
+It helps to finish these courses first:
 
 - [GenAI Engineer](../20-vlm-guide/)
 - [APIs & Web Services](../04-apis-web-services/)
@@ -38,4 +38,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [LLM Foundation-Model Engineer](../22-language-modeling/) · [Course home](../README.md) · Next: [Cloud & Linux Fundamentals](../24-cloud-linux/) →
+← Previous: [LLM Foundation-Model Engineer](../22-language-modeling/) · [All courses](../README.md) · Next: [Agentic AI Engineering](../24-agentic-ai-engineering/) →

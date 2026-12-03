@@ -1,4 +1,4 @@
-# Homework: Module 20, GenAI Engineer
+# Homework: Course 20, GenAI Engineer
 
 One block per lesson. Read the lesson first, then do the task.
 

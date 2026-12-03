@@ -1,6 +1,6 @@
-# Module 01: Python for Data & ML
+# Course 01: Python for Data & ML
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Start from zero: Python syntax through NumPy, the language every other course assumes.
 
@@ -27,4 +27,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-[Course home](../README.md) · Next: [Command Line & Git](../02-cli-git/) →
+[All courses](../README.md) · Next: [Command Line & Git](../02-cli-git/) →

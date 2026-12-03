@@ -1,6 +1,6 @@
-# Module 06: Linear Algebra for ML
+# Course 06: Linear Algebra for ML
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Vectors, matrices, and matrix multiplication — the language tensors are written in.
 
@@ -26,4 +26,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [DSA for ML Interviews](../05-dsa-interview-prep/) · [Course home](../README.md) · Next: [Calculus & Gradients](../07-calculus-gradients/) →
+← Previous: [DSA for ML Interviews](../05-dsa-interview-prep/) · [All courses](../README.md) · Next: [Calculus & Gradients](../07-calculus-gradients/) →

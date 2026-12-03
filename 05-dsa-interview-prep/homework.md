@@ -1,4 +1,4 @@
-# Homework: Module 05, DSA for ML Interviews
+# Homework: Course 05, DSA for ML Interviews
 
 One block per lesson. Read the lesson first, then do the task.
 

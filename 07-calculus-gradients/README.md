@@ -1,6 +1,6 @@
-# Module 07: Calculus & Gradients
+# Course 07: Calculus & Gradients
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Derivatives, the chain rule, and gradient descent — how models actually learn.
 
@@ -24,4 +24,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [Linear Algebra for ML](../06-linear-algebra/) · [Course home](../README.md) · Next: [Probability & Statistics for ML](../08-probability-stats/) →
+← Previous: [Linear Algebra for ML](../06-linear-algebra/) · [All courses](../README.md) · Next: [Probability & Statistics for ML](../08-probability-stats/) →

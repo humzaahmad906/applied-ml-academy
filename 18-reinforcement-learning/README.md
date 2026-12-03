@@ -1,6 +1,6 @@
-# Module 18: Reinforcement Learning Foundations
+# Course 18: Reinforcement Learning Foundations
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Agents, rewards, and policies from the MDP up to PPO — the RL grounding that RLHF and GRPO assume but never teach. The bridge from deep learning to how LLMs are aligned.
 
@@ -8,7 +8,7 @@ Agents, rewards, and policies from the MDP up to PPO — the RL grounding that R
 
 ## Before you start
 
-It helps to finish these modules first:
+It helps to finish these courses first:
 
 - [Deep Learning & Neural Nets](../13-deep-learning-foundations/)
 - [PyTorch Essentials](../14-pytorch-essentials/)
@@ -38,4 +38,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [Experimentation & Causal Inference](../17-experimentation-causal/) · [Course home](../README.md) · Next: [NLP with Transformers](../19-nlp-with-transformers/) →
+← Previous: [Experimentation & Causal Inference](../17-experimentation-causal/) · [All courses](../README.md) · Next: [NLP with Transformers](../19-nlp-with-transformers/) →

@@ -1,6 +1,6 @@
-# Module 13: Deep Learning & Neural Nets
+# Course 13: Deep Learning & Neural Nets
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 From a single neuron to a trained network: forward pass, backprop, and optimization.
 
@@ -27,4 +27,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [Machine Learning Foundations](../12-ml-foundations/) · [Course home](../README.md) · Next: [PyTorch Essentials](../14-pytorch-essentials/) →
+← Previous: [Machine Learning Foundations](../12-ml-foundations/) · [All courses](../README.md) · Next: [PyTorch Essentials](../14-pytorch-essentials/) →

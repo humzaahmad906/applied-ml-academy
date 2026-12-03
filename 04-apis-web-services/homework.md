@@ -1,4 +1,4 @@
-# Homework: Module 04, APIs & Web Services
+# Homework: Course 04, APIs & Web Services
 
 One block per lesson. Read the lesson first, then do the task.
 

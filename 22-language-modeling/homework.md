@@ -1,4 +1,4 @@
-# Homework: Module 22, LLM Foundation-Model Engineer
+# Homework: Course 22, LLM Foundation-Model Engineer
 
 One block per lesson. Read the lesson first, then do the task.
 

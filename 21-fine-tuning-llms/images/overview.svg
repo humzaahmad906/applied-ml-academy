@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 764" width="1200" height="764" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Fine-Tuning LLMs in Practice: what this module covers">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 764" width="1200" height="764" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Fine-Tuning LLMs in Practice: what this course covers">
 <rect width="1200" height="764" rx="18" fill="#ffffff"/>
 <rect width="1200" height="194" rx="18" fill="#0f172a"/>
 <rect y="176" width="1200" height="18" fill="#0f172a"/>
 <rect x="48" y="40" width="74" height="30" rx="15" fill="#a855f7"/>
 <text x="85" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">21</text>
-<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">LLMS &amp; NLP  ·  7 LESSONS  ·  ~12 HOURS  ·  INTERMEDIATE → ADVANCED</text>
+<text x="138" y="61" font-size="15" fill="#94a3b8" letter-spacing="1">LLMS, AGENTS &amp; NLP  ·  7 LESSONS  ·  ~12 HOURS  ·  INTERMEDIATE → ADVANCED</text>
 <text x="48" y="112" font-size="34" font-weight="700" fill="#ffffff">Fine-Tuning LLMs in Practice</text>
 <text x="48" y="146" font-size="16" fill="#cbd5e1">Adapt open LLMs to your task, hands-on: LoRA/QLoRA on one GPU, a real TRL SFT run, DPO preference tuning, honest</text>
 <text x="48" y="168" font-size="16" fill="#cbd5e1">evaluation, and serving adapters with vLLM — decision to deployment.</text>

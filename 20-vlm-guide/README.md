@@ -1,14 +1,14 @@
-# Module 20: GenAI Engineer
+# Course 20: GenAI Engineer
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Become a generative-AI engineer: attention, KV cache, RAG, and agents — and the tradeoffs behind each. Foundations through frontier, senior-level throughout. The vocabulary and mental models the rest build on.
 
-**Track:** LLMs & NLP · **Lessons:** 25 · **Time:** about 36 hours · **Level:** Foundations
+**Track:** LLMs, Agents & NLP · **Lessons:** 25 · **Time:** about 36 hours · **Level:** Foundations
 
 ## Before you start
 
-It helps to finish these modules first:
+It helps to finish these courses first:
 
 - [Python for Data & ML](../01-python-foundations/)
 - [Machine Learning Foundations](../12-ml-foundations/)
@@ -59,4 +59,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [NLP with Transformers](../19-nlp-with-transformers/) · [Course home](../README.md) · Next: [Fine-Tuning LLMs in Practice](../21-fine-tuning-llms/) →
+← Previous: [NLP with Transformers](../19-nlp-with-transformers/) · [All courses](../README.md) · Next: [Fine-Tuning LLMs in Practice](../21-fine-tuning-llms/) →

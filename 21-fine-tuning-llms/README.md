@@ -1,14 +1,14 @@
-# Module 21: Fine-Tuning LLMs in Practice
+# Course 21: Fine-Tuning LLMs in Practice
 
-![What this module covers](images/overview.svg)
+![What this course covers](images/overview.svg)
 
 Adapt open LLMs to your task, hands-on: LoRA/QLoRA on one GPU, a real TRL SFT run, DPO preference tuning, honest evaluation, and serving adapters with vLLM — decision to deployment.
 
-**Track:** LLMs & NLP · **Lessons:** 7 · **Time:** about 12 hours · **Level:** Intermediate → Advanced
+**Track:** LLMs, Agents & NLP · **Lessons:** 7 · **Time:** about 12 hours · **Level:** Intermediate → Advanced
 
 ## Before you start
 
-It helps to finish these modules first:
+It helps to finish these courses first:
 
 - [PyTorch Essentials](../14-pytorch-essentials/)
 - [GenAI Engineer](../20-vlm-guide/)
@@ -38,4 +38,4 @@ Practice tasks for every lesson are collected in [homework.md](homework.md). Do 
 
 ## Navigation
 
-← Previous: [GenAI Engineer](../20-vlm-guide/) · [Course home](../README.md) · Next: [LLM Foundation-Model Engineer](../22-language-modeling/) →
+← Previous: [GenAI Engineer](../20-vlm-guide/) · [All courses](../README.md) · Next: [LLM Foundation-Model Engineer](../22-language-modeling/) →

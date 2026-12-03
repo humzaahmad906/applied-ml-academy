@@ -1,4 +1,4 @@
-# Homework: Module 17, Experimentation & Causal Inference
+# Homework: Course 17, Experimentation & Causal Inference
 
 One block per lesson. Read the lesson first, then do the task.
 
