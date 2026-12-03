@@ -4,11 +4,11 @@
 
 <h1 align="center">Applied ML Academy: A Free Series of Courses on ML Engineering</h1>
 
-<p align="center">33 self-paced courses and 454+ lessons that take you from Python and maths to LLMs, AI agents, the cloud, MLOps and principal-level system design. Every course is free, open source and hands-on.</p>
+<p align="center">33 self-paced courses and 456+ lessons that take you from Python and maths to LLMs, AI agents, the cloud, MLOps and principal-level system design. Every course is free, open source and hands-on.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Courses-33-7c3aed?style=for-the-badge" alt="">
-  <img src="https://img.shields.io/badge/Lessons-454%2B-0f172a?style=for-the-badge" alt="">
+  <img src="https://img.shields.io/badge/Lessons-456%2B-0f172a?style=for-the-badge" alt="">
   <img src="https://img.shields.io/badge/Price-Free-brightgreen?style=for-the-badge" alt="">
   <a href="https://github.com/humzaahmad906/applied-ml-academy/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge" alt="PRs welcome"></a>
 </p>
@@ -33,7 +33,7 @@ Applied ML Academy is not one course. It is a **series of courses**, built like 
 
 The series is strongest where the industry is moving fastest:
 
-- **LLMs and AI agents:** transformers, RAG, fine-tuning, building an LLM from scratch, AI security, and a new Agentic AI Engineering course based on Stanford CS 329Z.
+- **LLMs and AI agents:** transformers, RAG, fine-tuning, building an LLM from scratch, AI security, and a new Agentic AI Engineering course based on Stanford CS 329Z, with hands-on labs on Microsoft Foundry (Azure) and Bedrock AgentCore (AWS).
 - **Cloud:** Linux, Docker and Kubernetes, plus three full cloud courses for ML on **AWS, Azure and GCP**.
 - **Production:** MLOps from first deploy to architect level, ML system design, and the senior-to-principal playbook.
 
@@ -112,7 +112,7 @@ Move left to right. You do not need every box. Pick the tracks that match your g
 <tr>
 <td width="33%" valign="top"><a href="22-language-modeling/"><img src="22-language-modeling/images/banner.svg" alt="LLM Foundation-Model Engineer"></a><br><b><a href="22-language-modeling/">22. LLM Foundation-Model Engineer</a></b><br><sub>24 lessons · ~48 h</sub><br><sub>Become the engineer who builds language models, not just calls them.</sub></td>
 <td width="33%" valign="top"><a href="23-ai-security/"><img src="23-ai-security/images/banner.svg" alt="AI Security &amp; Guardrails"></a><br><b><a href="23-ai-security/">23. AI Security &amp; Guardrails</a></b><br><sub>7 lessons · ~10 h</sub><br><sub>Secure the ML systems everyone else just ships.</sub></td>
-<td width="33%" valign="top"><a href="24-agentic-ai-engineering/"><img src="24-agentic-ai-engineering/images/banner.svg" alt="Agentic AI Engineering"></a><br><b><a href="24-agentic-ai-engineering/">24. Agentic AI Engineering</a></b><br><sub>20 lessons · ~45 h</sub><br><sub>Build AI agents that work outside a demo: tools, RAG, memory, multi-agent systems, optimization, agent data, evals, safety, coding agents and proactive agents.</sub></td>
+<td width="33%" valign="top"><a href="24-agentic-ai-engineering/"><img src="24-agentic-ai-engineering/images/banner.svg" alt="Agentic AI Engineering"></a><br><b><a href="24-agentic-ai-engineering/">24. Agentic AI Engineering</a></b><br><sub>22 lessons · ~60 h</sub><br><sub>Build AI agents that work outside a demo: tools, RAG, memory, multi-agent systems, optimization, agent data, evals, safety, coding agents and proactive agents, with hands-on labs on Microsoft Foundry and AWS Bedrock AgentCore.</sub></td>
 </tr>
 </table>
 

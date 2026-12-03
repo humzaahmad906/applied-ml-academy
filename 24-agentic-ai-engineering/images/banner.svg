@@ -18,9 +18,9 @@
 <text x="560" y="224" font-size="24" fill="#334155">tools, RAG, memory, multi-agent systems,</text>
 <text x="560" y="256" font-size="24" fill="#334155">optimization, agent data, evals…</text>
 <rect x="560" y="314" width="133" height="40" rx="20" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
-<text x="626" y="341" text-anchor="middle" font-size="18" font-weight="600" fill="#7c3aed">20 lessons</text>
+<text x="626" y="341" text-anchor="middle" font-size="18" font-weight="600" fill="#7c3aed">22 lessons</text>
 <rect x="705.0" y="314" width="122" height="40" rx="20" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
-<text x="766" y="341" text-anchor="middle" font-size="18" font-weight="600" fill="#7c3aed">~45 hours</text>
+<text x="766" y="341" text-anchor="middle" font-size="18" font-weight="600" fill="#7c3aed">~60 hours</text>
 <rect x="838.5" y="314" width="282" height="40" rx="20" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
 <text x="980" y="341" text-anchor="middle" font-size="18" font-weight="600" fill="#7c3aed">Intermediate → Advanced</text>
 <rect x="1133.0" y="314" width="64" height="40" rx="20" fill="#fff" stroke="#7c3aed" stroke-width="2"/>

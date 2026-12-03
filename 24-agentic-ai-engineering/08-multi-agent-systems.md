@@ -4,68 +4,226 @@ Stanford slides: [Lecture 8, Multi-Agent Systems](https://web.stanford.edu/class
 
 ## Why this matters
 
-Splitting work across several agents sounds powerful, and sometimes it is. But it adds cost, handoff losses and new ways to fail. Often a single good agent wins. This lesson helps you decide.
+"Use a team of agents" sounds powerful: a researcher, a coder, a reviewer, each an expert. Sometimes it is. But every extra agent adds cost, latency, handoff losses and new ways to fail. Several careful studies found that a **single well-built agent often matches or beats a multi-agent system** on the same task. This lesson helps you decide when multiple agents are worth it, and how to build them so they work.
 
-## Single agent or many?
+## 1. Single agent or many?
 
-A multi-agent system (MAS) is a group of agents working on a shared task. You must design **orchestration** (who decides), **communication** (who talks to whom, how) and **coordination** (who owns which task, shared memory, conflicts).
+A **multi-agent system (MAS)** is a group of agents working toward a shared goal. Building one means designing three things:
 
-**Benefits:** parallel work, specialists, smaller focused contexts, broader exploration.
+- **Orchestration:** who decides what happens next?
+- **Communication:** who talks to whom, and in what format?
+- **Coordination:** who owns which task, what is shared, and how are conflicts resolved?
 
-**Costs:** coordination overhead, information lost at handoffs, conflicting actions, errors spreading, more engineering.
+**Potential benefits**
 
-Research shows single agents often match or beat MAS. The rule:
+- **Parallelism:** independent subtasks run at the same time, so the work finishes sooner.
+- **Specialisation:** each agent has a focused prompt and only the tools it needs.
+- **Context isolation:** each agent has its own context window, so none of them drowns (lesson 06).
+- **Diversity:** different agents explore different approaches.
 
-- Use **one agent** when steps depend tightly on each other.
-- Try **many agents** only when subtasks really are separable *and* you have measured a bottleneck.
-- Always start with a strong single-agent baseline.
+**Real costs**
 
-## Orchestration patterns
+- **Coordination overhead:** messages between agents cost tokens and time.
+- **Information loss at handoffs:** each summary passed between agents drops detail.
+- **Conflicting actions:** two agents edit the same file, or promise the customer different things.
+- **Error propagation:** one agent's mistake becomes another's "fact".
+- **Engineering complexity:** harder to debug, test and trace.
+
+**The rule:**
+
+1. Always build a strong **single-agent baseline** first.
+2. Move to multiple agents only when subtasks are **truly separable** and you have **measured** a bottleneck (context overflow, latency, or quality on a specific subtask).
+3. Compare on the same tasks, at the same cost budget.
+
+A quick cost sanity check:
+
+```python
+def mas_cost(n_workers, tokens_per_worker, orchestrator_tokens, price_per_1k):
+    return (n_workers * tokens_per_worker + orchestrator_tokens) / 1000 * price_per_1k
+
+single = 120_000 / 1000 * 0.005                      # one agent, 120k tokens
+multi  = mas_cost(4, 60_000, 30_000, 0.005)          # 4 workers + orchestrator
+print(f"single ${single:.2f} vs multi ${multi:.2f}") # single $0.60 vs multi $1.35
+```
+
+Multi-agent systems commonly use several times more tokens than a single agent. Anthropic reported that its multi-agent research system used about 15 times more tokens than a normal chat, and was worth it only because research tasks are valuable and highly parallel.
+
+## 2. Orchestration patterns
 
 | Pattern | How it works | Good for | Watch out for |
 |---|---|---|---|
-| Independent | Agents work alone, an aggregator merges | Voting, broad search | No mid-course correction |
-| Centralized | One orchestrator assigns and decides | Most business tasks | Orchestrator is a bottleneck |
-| Decentralized (swarm) | Agents talk all-to-all on a shared channel | Large exploration | Highest cost, chaos |
-| Hybrid | Orchestrator plus peer chat | Complex projects | Needs clear rules |
+| **Independent** | Agents work alone, then an aggregator merges results | Voting, brainstorming, broad search | No correction mid-way. Duplicated work |
+| **Centralised** | One orchestrator assigns tasks and makes decisions | Most business workflows | The orchestrator is a bottleneck and a single point of failure |
+| **Decentralised (swarm)** | Agents talk to each other on a shared channel and hand off freely | Open-ended exploration | Highest cost. Can become chaotic or loop |
+| **Hybrid** | An orchestrator plus limited peer-to-peer chat | Large, complex projects | Needs clear rules about who decides what |
 
-Cost order: single < orchestrated < swarm. DyLAN shows a smart middle ground: score each agent's usefulness, drop weak ones, and stop early when two thirds agree.
+Cost usually grows: single < centralised < swarm.
 
-## Communication
+**DyLAN** (Dynamic LLM-Agent Network) shows a smarter middle ground. It scores how useful each agent's contributions are, drops agents that contribute little, and **stops early** when a large majority (for example two thirds) agree. You get most of the benefit of a team at a lower cost.
 
-- **Handoff:** control moves to a specialist, who now owns the conversation.
-- **Agent as a tool:** the caller keeps control and gets a bounded result back. Usually easier to reason about.
-- **Message boards:** agents post to a shared space (MetaGPT, OpenAI Swarm).
-- **A2A (Agent2Agent) protocol:** a standard like MCP, but between agents. Each agent publishes an **Agent Card** describing its skills, inputs and outputs. Agents discover each other, send tasks, track progress and exchange artifacts.
+## 3. Communication
 
-## Coordination infrastructure
+### Handoff vs. agent-as-a-tool
 
-- **Task ledger:** one shared list of plans, owners, dependencies and blockers. Magentic-One's orchestrator keeps one. An issue tracker works well too.
-- **Shared memory:** G-Memory keeps three graphs: general lessons, how tasks relate, and exact interaction logs.
-- **Worktree isolation:** for coding, give each agent its own git worktree and branch, then merge with tests. The price is merge work later.
+There are two basic ways for agents to work together, and the choice matters a lot:
 
-## How MAS fail
+- **Handoff:** control moves to another agent, who now owns the conversation. "Transferring you to the billing specialist." Good when the specialist must talk to the user directly.
+- **Agent as a tool:** the main agent calls another agent like a function and gets a result back. The main agent stays in control. Easier to reason about, test and trace. Usually the better default.
 
-- **Curse of coordination:** in CooperBench, one agent doing collaborative coding tasks alone beat two agents working together.
-- **Behavioral failures:** agents copy each other's idea (conformity), resolve goal clashes by force, lose diversity, or argue.
-- **Common categories:** bad system design, poor communication between agents, weak verification, broken expectations or commitments.
+```python
+from strands import Agent, tool
 
-## Case study: a swarm that wrote a C compiler
+research_agent = Agent(system_prompt="You research a topic and return 5 key facts with sources.",
+                       tools=[web_search])
+writer_agent = Agent(system_prompt="You write clear, short summaries from given facts.")
 
-A 2026 experiment ran many coding agents in a loop to build a C compiler. What made it work:
+@tool
+def research(topic: str) -> str:
+    """Research a topic and return key facts with sources."""
+    return str(research_agent(topic))
 
-- A strong test suite guided everything.
-- Agents picked their own tasks from a git-synced folder, each in its own worktree.
-- Coordination rules were written down, and knowledge was saved across sessions.
-- Agents had complementary goals rather than all doing the same thing.
+@tool
+def write_summary(facts: str) -> str:
+    """Turn a list of facts into a short summary."""
+    return str(writer_agent(facts))
+
+orchestrator = Agent(
+    system_prompt="Answer research questions. First call research, then write_summary.",
+    tools=[research, write_summary],
+)
+orchestrator("Compare pgvector and Qdrant for a small RAG app.")
+```
+
+Each worker has its own context. The orchestrator only sees their short outputs.
+
+### Shared message boards
+
+In **MetaGPT**, agents with software-company roles (product manager, architect, engineer) publish structured documents (requirements, designs) to a shared pool and **subscribe** to the kinds of messages they care about. Structured documents lose less information than free-form chat.
+
+### Agent2Agent (A2A) protocol
+
+MCP (lesson 04) standardises how an agent talks to **tools**. **A2A**, started by Google in 2025 and now a Linux Foundation project, standardises how an agent talks to **another agent**, even one built by a different company on a different framework.
+
+- Each agent publishes an **Agent Card**: a JSON document describing its name, skills, inputs, outputs, endpoint and authentication.
+- A client agent discovers the card, sends a **task**, and tracks its status (submitted, working, input-required, completed).
+- Results come back as **artifacts** (text, files, structured data). Long tasks can stream updates.
+
+```json
+{
+  "name": "invoice-checker",
+  "description": "Checks supplier invoices against purchase orders.",
+  "url": "https://agents.example.com/invoice-checker",
+  "skills": [{"id": "check_invoice", "description": "Compare an invoice PDF to its PO and list mismatches."}],
+  "defaultInputModes": ["application/pdf", "text/plain"],
+  "defaultOutputModes": ["application/json"]
+}
+```
+
+Use MCP when the other side is a tool you call with clear inputs. Use A2A when the other side is an autonomous agent that may take time, ask questions, or do multi-step work.
+
+## 4. Coordination infrastructure
+
+- **Task ledger:** one shared list of tasks, owners, dependencies, status and blockers. **Magentic-One** (Microsoft, 2024) has its orchestrator keep two ledgers: a **task ledger** (facts and the plan) and a **progress ledger** (what is done, who is next, whether the team is stuck). An ordinary issue tracker works well as a ledger for coding agents.
+- **Shared memory:** **G-Memory** stores team experience at three levels: general insights, how past tasks relate to each other, and the detailed interaction logs.
+- **Isolation for parallel coding:** give each coding agent its own **git worktree and branch**. They cannot overwrite each other's files. You merge later, with tests as the judge. The cost is merge conflicts.
+
+```bash
+git worktree add ../agent-a -b agent-a/fix-auth
+git worktree add ../agent-b -b agent-b/add-tests
+# run one agent in each folder, then merge the branches with CI as the gate
+```
+
+## 5. How multi-agent systems fail
+
+**The curse of coordination.** In **CooperBench**, a benchmark of collaborative coding tasks, two agents working together did *worse* than a single agent doing all the work alone. Coordination costs outweighed the benefits.
+
+**Behavioural failures** borrowed from human group dynamics:
+
+- **Conformity:** agents quickly agree with the first confident answer, even a wrong one.
+- **Loss of diversity:** a "team" of copies of the same model with similar prompts brings little new.
+- **Goal clashes:** two agents with competing goals resolve conflicts badly, sometimes by overriding each other.
+- **Endless discussion:** debate without a rule for when to stop.
+
+**Common failure categories.** A study of many multi-agent traces (the MAST taxonomy, 2025) grouped failures into: **system design** issues (bad role definitions, missing stop conditions), **inter-agent misalignment** (ignoring or withholding information, derailing the task), and **weak verification** (no one checks the result properly, or checks stop too early).
+
+Defences:
+
+- Give every agent a **clear role, inputs, outputs and stopping rule**.
+- Pass **structured** messages (lists, JSON, documents), not chatty paragraphs.
+- Make one agent (or a test suite) responsible for **verification**.
+- Add **diversity on purpose**: different models, or different instructions.
+- Cap rounds and total tokens.
+
+## 6. Case study: a swarm that built a C compiler
+
+In early 2026, Anthropic described running many Claude coding agents in parallel over a long period to write a C compiler from scratch that could build real software. What made it work was mostly not clever agent design:
+
+- **A strong test suite** defined "done" and caught regressions. Tests were the coordinator.
+- **Agents picked their own tasks** from a shared, git-synced task folder, each in its own worktree.
+- **Coordination rules were written down** in files every agent read: how to claim a task, how to merge, what not to touch.
+- **Knowledge was saved across sessions** in notes files, so new agents did not repeat old mistakes.
+- **Complementary roles** (for example, some agents fixing failing tests, others improving code quality) instead of everyone doing the same thing.
+
+The lesson: in a successful multi-agent system, the **environment** (tests, task ledger, written rules, isolation) does most of the coordination.
+
+## 7. On the cloud: multi-agent services
+
+### AWS
+
+- **Strands Agents** supports **agents as tools** (the example above), **swarm** (agents hand off to each other with shared context), **graph** (explicit workflow between agents) and **A2A**.
+- **Amazon Bedrock Agents multi-agent collaboration** lets you set up a **supervisor** agent that delegates to **collaborator** agents, in the console or the API.
+- **Bedrock AgentCore Runtime** can host agents that speak **A2A** as well as MCP, so agents built by different teams can call each other.
+
+```python
+from strands import Agent
+from strands.multiagent import Swarm
+
+researcher = Agent(name="researcher", system_prompt="Find facts. Hand off to writer when done.")
+writer = Agent(name="writer", system_prompt="Write the answer. Hand off to reviewer.")
+reviewer = Agent(name="reviewer", system_prompt="Check facts and tone. Return the final text.")
+
+swarm = Swarm([researcher, writer, reviewer], max_handoffs=10)
+result = swarm("Write a short brief on carbon pricing in the EU.")
+```
+
+### Azure
+
+- **Microsoft Agent Framework** has built-in orchestrations: **sequential**, **concurrent**, **handoff**, **group chat** and **Magentic** (inspired by Magentic-One, with a task and progress ledger). They support checkpoints and human approval steps.
+- **Foundry Agent Service** lets agents call other agents as tools and supports **A2A**, and Foundry's **workflows** let you chain agents with branching logic, visually or in code.
+
+Whichever cloud you use, the advice from section 1 holds: build and measure a single-agent baseline first.
+
+## Common mistakes
+
+- Starting with five agents because it looks impressive in a diagram.
+- Letting agents chat in free text with no structure or stopping rule.
+- Nobody owning verification, so a confident wrong answer passes through.
+- Two agents writing to the same files or the same customer with no ownership rules.
+- Comparing a multi-agent system against a weak single agent, or at a different cost budget.
 
 ## Key takeaways
 
-- Every extra agent must earn its cost. Start with one.
-- Pick orchestration, communication and coordination to fit the task.
-- Use a task ledger, shared memory and isolation.
-- Plan for error spread, conformity and goal clashes.
+- Every extra agent must earn its cost. Start with one strong agent.
+- Choose orchestration (independent, centralised, swarm, hybrid) to fit the task. Agent-as-a-tool is usually the safest default.
+- MCP connects agents to tools. A2A connects agents to agents.
+- Coordinate through the environment: a task ledger, shared memory, isolation and tests.
+- Plan for conformity, error propagation and weak verification.
+
+## Further reading
+
+- Hong et al., [MetaGPT](https://arxiv.org/abs/2308.00352) (2023)
+- Fourney et al., [Magentic-One](https://arxiv.org/abs/2411.04468) (2024)
+- Liu et al., [Dynamic LLM-Agent Network (DyLAN)](https://arxiv.org/abs/2310.02170) (2023)
+- Cemri et al., [Why Do Multi-Agent LLM Systems Fail? (MAST)](https://arxiv.org/abs/2503.13657) (2025)
+- Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) (2025)
+- [Agent2Agent (A2A) protocol](https://a2a-protocol.org/) · [Strands multi-agent](https://strandsagents.com/) · [Agent Framework orchestrations](https://learn.microsoft.com/agent-framework/)
 
 ## Try it
 
-Build a two-version research assistant for "compare three vector databases". Version A: one agent with a search tool. Version B: an orchestrator that sends one worker per database, then merges. Run each three times. Compare quality (your own 1 to 5 score), tokens used and time. Was B worth it?
+Build a two-version research assistant for "compare three vector databases":
+
+1. **Version A:** one agent with a web search tool.
+2. **Version B:** an orchestrator that sends one worker per database (agent as a tool), then merges the answers.
+3. Run each version three times. Record quality (your own 1 to 5 score against a checklist of facts you decided in advance), total tokens and wall-clock time.
+4. Was version B worth it? Under what conditions would it be?
+5. Bonus: rebuild version B with Strands `Swarm` or an Agent Framework concurrent orchestration, and compare token use with your hand-built version.

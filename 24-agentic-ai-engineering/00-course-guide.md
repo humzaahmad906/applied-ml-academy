@@ -6,6 +6,8 @@ This course teaches you how to build AI agents that work in the real world, not 
 
 The course follows the structure of Stanford **CS 329Z: Engineering AI Agents** (Fall 2026), taught by Diyi Yang, Michael Ryan and John Yang. Their slides are public on the [course site](https://cs329z.stanford.edu/) and their code is MIT licensed on [GitHub](https://github.com/cs329z).
 
+The lessons go well beyond the slides: each one explains the ideas in full, with runnable code, worked examples, common mistakes and further reading. The Azure and AWS sections and labs 20 and 21 are additions for this repo, not part of the Stanford course.
+
 The lessons here are written fresh for this repo, in plain words. They do not copy the slides. Each lesson links the matching Stanford slide deck so you can read the original. The two labs use Stanford's open starter code directly.
 
 ## The one idea that ties it together
@@ -22,7 +24,8 @@ If one of these is missing, you are guessing. Most of this course is about makin
 
 - Read the lessons in order. Each one builds on the one before.
 - Do the "Try it" task at the end of each lesson. They are collected in `homework.md`.
-- Lessons 18 and 19 are the labs. They take the most time and teach the most. Do not skip them.
+- Lessons 18 to 21 are the labs. They take the most time and teach the most. Do not skip them.
+- Most lessons (01 and 03 to 17) end with an **"On the cloud"** section showing how to build the same thing on **Microsoft Foundry (Azure)** and **Amazon Bedrock AgentCore (AWS)**. Labs 20 and 21 build a full agent on each cloud.
 - Budget: the labs call real models through OpenRouter. Each lab run costs a few dollars at most. The lecture 5 notebook costs about one cent.
 
 ## What you need
@@ -30,7 +33,8 @@ If one of these is missing, you are guessing. Most of this course is about makin
 - Python and the command line (courses 01 and 02 in this repo).
 - Basic LLM ideas: tokens, prompts, embeddings (course 19 or 20 in this repo).
 - Docker for lab 2.
-- An OpenRouter API key.
+- An OpenRouter API key for labs 1 and 2.
+- An Azure subscription for lab 3 and an AWS account for lab 4 (free tiers are enough to start; each lab costs a few dollars).
 
 ## Lesson map
 
@@ -42,4 +46,4 @@ If one of these is missing, you are guessing. Most of this course is about makin
 | Making it better | 09 Optimization, 11 Agent data, 12 Data selection |
 | Measuring it | 10 Eval-driven development, 13 Benchmarks, 14 Graders and pass@k |
 | Real-world agents | 15 Safety, 16 Coding agents, 17 Proactive agents |
-| Labs | 18 Build an agent harness, 19 Build an eval task |
+| Labs | 18 Build an agent harness, 19 Build an eval task, 20 Agent on Microsoft Foundry (Azure), 21 Agent on Bedrock AgentCore (AWS) |
