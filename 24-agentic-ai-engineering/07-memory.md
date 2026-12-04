@@ -10,6 +10,9 @@ Memory turns a stateless tool into a collaborator that learns. It also creates n
 
 ## 1. Four kinds of memory
 
+<p align="center"><img src="images/fig-07-memory.svg" alt="Four kinds of agent memory" width="100%"></p>
+<p align="center"><em>Figure 7.1: Working memory is the context window. The other three live outside it and are pulled in when needed: what happened (episodic), what is true (semantic) and how to do things (procedural).</em></p>
+
 The **CoALA** framework (Cognitive Architectures for Language Agents, 2023) borrowed names from human psychology. They are useful because each kind is stored and used differently.
 
 | Kind | What it holds | Example | Typical storage |
@@ -123,6 +126,9 @@ def memory_score(m, query_vec, now=None, w=(1.0, 1.0, 1.0), half_life_h=24):
 ```
 
 ### Pattern 4: Background maintenance
+
+<p align="center"><img src="images/fig-07-consolidate.svg" alt="Memory consolidation decides add, update, delete or nothing" width="100%"></p>
+<p align="center"><em>Figure 7.2: Background consolidation. Each new fact is compared with similar stored facts, and one of four actions keeps memory correct instead of letting contradictions pile up.</em></p>
 
 Instead of only adding, keep memory clean. **Mem0** runs a step after each conversation that compares each new fact with similar existing ones and chooses one action:
 

@@ -8,6 +8,9 @@ Change a few words in a prompt and accuracy can move by several points. Reorder 
 
 ## 1. The three pillars
 
+<p align="center"><img src="images/fig-09-pillars.svg" alt="Optimization needs data, a system and a metric" width="100%"></p>
+<p align="center"><em>Figure 9.1: Optimization needs all three pillars. The optimizer then changes either what goes into the prompt (context) or the model itself (weights).</em></p>
+
 You can only optimize when you have all three:
 
 1. **Data:** example inputs for your task, ideally with expected outputs. Even 20 to 50 good examples is enough to start prompt optimization.
@@ -107,6 +110,9 @@ A trajectory for SFT is just the conversation, with loss computed only on the ag
 The model learns to produce the assistant turns. The user and tool turns are context only.
 
 ### Reinforcement learning (RL)
+
+<p align="center"><img src="images/fig-09-grpo.svg" alt="GRPO scores each answer against its group" width="100%"></p>
+<p align="center"><em>Figure 9.2: GRPO samples a group of answers for the same prompt and scores each one against the group average. If every answer gets the same reward, every advantage is zero and nothing is learned.</em></p>
 
 In RL the student **acts on its own**, and a checker scores the outcome. It learns from its own successes and failures, including ones no teacher showed it.
 

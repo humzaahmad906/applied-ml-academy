@@ -50,6 +50,9 @@ Most serious agent training leans on tests where possible, and uses rubrics or j
 
 ## 3. Five sources of agent data
 
+<p align="center"><img src="images/fig-11-sources.svg" alt="Trade-offs between agent data sources" width="100%"></p>
+<p align="center"><em>Figure 11.1: Where agent data comes from, placed roughly by how much you can get and how realistic it is. Positions are illustrative, not measured.</em></p>
+
 Judge every source on three axes: **cost**, **realism** (does it look like real use?) and **scale** (how much can you get?).
 
 ### Source 1: Human demonstrations

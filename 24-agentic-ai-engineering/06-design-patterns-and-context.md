@@ -23,6 +23,9 @@ In practice many systems are **workflows with agentic steps inside**: a fixed pi
 
 ## 2. Five workflow patterns
 
+<p align="center"><img src="images/fig-06-patterns.svg" alt="The five workflow patterns" width="100%"></p>
+<p align="center"><em>Figure 6.1: The five workflow patterns side by side. Yellow boxes are LLM calls; real systems combine several patterns.</em></p>
+
 These come from Anthropic's *Building effective agents* guide and are now standard vocabulary. Each example below uses a simple `llm(prompt) -> str` helper so you can see the shape without framework noise.
 
 ### Pattern 1: Prompt chaining
@@ -119,6 +122,9 @@ The trade-off: running model-written code needs a **sandbox** (lesson 15).
 - **LLMCompiler:** plan, find which steps are independent, **run them in parallel**, and replan if needed. Most APIs now support **parallel tool calls**, which is a simple form of this.
 
 ## 4. Context management
+
+<p align="center"><img src="images/fig-06-context.svg" alt="Context management keeps the window focused" width="100%"></p>
+<p align="center"><em>Figure 6.2: What the context window holds after 30 tool calls, with no management and with three common techniques. Old tool outputs are usually the biggest and least useful part.</em></p>
 
 The context window is the agent's **working memory**. It is small (relative to a long task), expensive, and quality drops as it fills (lesson 02). Two principles:
 

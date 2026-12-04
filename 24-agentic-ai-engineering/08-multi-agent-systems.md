@@ -50,6 +50,9 @@ Multi-agent systems commonly use several times more tokens than a single agent. 
 
 ## 2. Orchestration patterns
 
+<p align="center"><img src="images/fig-08-orchestration.svg" alt="Three ways to organise several agents" width="100%"></p>
+<p align="center"><em>Figure 8.1: Three orchestration patterns. More connections means more coordination: cost usually grows from independent to centralised to swarm.</em></p>
+
 | Pattern | How it works | Good for | Watch out for |
 |---|---|---|---|
 | **Independent** | Agents work alone, then an aggregator merges results | Voting, brainstorming, broad search | No correction mid-way. Duplicated work |
@@ -64,6 +67,9 @@ Cost usually grows: single < centralised < swarm.
 ## 3. Communication
 
 ### Handoff vs. agent-as-a-tool
+
+<p align="center"><img src="images/fig-08-handoff.svg" alt="Handoff versus agent as a tool" width="100%"></p>
+<p align="center"><em>Figure 8.2: With a handoff, control and the conversation move to the specialist. With agent-as-a-tool, the main agent stays in charge and only gets a short result back, which is easier to test and trace.</em></p>
 
 There are two basic ways for agents to work together, and the choice matters a lot:
 

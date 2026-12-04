@@ -47,6 +47,9 @@ The core idea: act only when the probability that the user really has this need,
 
 ## 3. The four-stage loop
 
+<p align="center"><img src="images/fig-17-loop.svg" alt="Perceive, model, predict, act" width="100%"></p>
+<p align="center"><em>Figure 17.1: The proactive agent loop, with the interrupt gate between prediction and action. Feedback from the user updates the user model.</em></p>
+
 1. **Perceive:** observe messages, screen activity, open apps, calendar, files.
 2. **Model:** infer preferences, knowledge, goals and habits.
 3. **Predict:** anticipate what the user will do or need next.
@@ -83,6 +86,9 @@ The components of a proactive agent:
 Example from the research: the system noticed a user was procrastinating on talk slides while messaging a student, and drafted a helpful message to the student that also moved the slides forward.
 
 ## 5. When to interrupt: expected utility
+
+<p align="center"><img src="images/fig-17-threshold.svg" alt="How sure the agent must be before it interrupts" width="100%"></p>
+<p align="center"><em>Figure 17.2: The confidence needed before suggesting, p* = C_fa / (B + C_miss + C_fa). The more an interruption costs, the surer the agent must be; the more a missed need costs, the earlier it should speak.</em></p>
 
 **GUMBO**, built on GUM, decides whether to show a suggestion by comparing expected value:
 

@@ -10,6 +10,9 @@ The same skills apply to building evals: a benchmark full of broken or trivial t
 
 ## 1. The funnel
 
+<p align="center"><img src="images/fig-12-funnel.svg" alt="The data selection funnel" width="100%"></p>
+<p align="center"><em>Figure 12.1: A good data pipeline throws most candidates away on purpose. Counts here are illustrative.</em></p>
+
 ```text
 candidate tasks ─► valid tasks ─► learnable tasks ─► rollouts ─► kept trajectories ─► training mix
    (thousands)     (runs, fair)    (sometimes solved)             (clean successes,
@@ -65,6 +68,9 @@ def validate_task(task, runs: int = 3) -> bool:
 Validation is worth its cost. The **CodeMidas** work reported that a filtered set of about 3,000 validated tasks trained a better model than an unfiltered set of about 8,000.
 
 ### Step 3: Keep the "sometimes solved" tasks
+
+<p align="center"><img src="images/fig-12-learnable.svg" alt="Keep tasks that are sometimes solved" width="100%"></p>
+<p align="center"><em>Figure 12.2: Run the current model 4 times per task. Tasks it always fails or always passes give no learning signal in GRPO-style training; keep the ones in between.</em></p>
 
 Recall GRPO from lesson 09: each prompt gets a group of attempts, and each attempt's advantage is its reward minus the group average. If all attempts get the **same** reward, every advantage is zero, and the task contributes nothing except cost.
 

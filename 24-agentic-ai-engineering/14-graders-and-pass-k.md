@@ -122,6 +122,9 @@ A judge that agrees with your labels about as well as your labellers agree with 
 
 ## 5. Randomness: pass@k vs. pass^k
 
+<p align="center"><img src="images/fig-14-passk.svg" alt="pass@k and pass^k move in opposite directions" width="100%"></p>
+<p align="center"><em>Figure 14.1: Two agents, both 50% on average. A is consistent (always solves the same half); B is a coin flip on every task. As k grows, pass@k rewards B and pass^k punishes it.</em></p>
+
 Agents give different results on different runs. An average success rate hides a crucial difference: is the agent **reliably** good on some tasks, or **randomly** good on all of them?
 
 - **pass@k:** the probability that **at least one** of k attempts succeeds. Use it when you can retry and something reliable picks the winner. Example: generate 5 candidate patches, run the tests, keep one that passes.

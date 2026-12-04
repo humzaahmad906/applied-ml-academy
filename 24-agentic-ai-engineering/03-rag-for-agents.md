@@ -111,6 +111,9 @@ print(BM25(docs).search("why did I get ERR_4012"))   # [1]
 
 ### Dense retrieval: embeddings
 
+<p align="center"><img src="images/fig-03-vectors.svg" alt="Embeddings place similar meanings close together" width="100%"></p>
+<p align="center"><em>Figure 3.1: In an embedding space, a question and a passage with the same meaning point in nearly the same direction, even with no shared words. Cosine similarity measures the angle between them.</em></p>
+
 An **embedding model** turns text into a vector so that texts with similar meaning land close together. "How do I get my money back?" and "Refunds take 5 to 7 days" share no words but have close vectors. You compare vectors with **cosine similarity**.
 
 ```python
@@ -140,6 +143,9 @@ print(rrf([[3, 1, 7], [1, 9, 3]]))   # [1, 3, 9, 7]: 1 and 3 appear in both list
 ```
 
 ### Reranking
+
+<p align="center"><img src="images/fig-03-pipeline.svg" alt="A hybrid retrieval pipeline" width="100%"></p>
+<p align="center"><em>Figure 3.2: A strong default: run keyword (BM25) and dense search, fuse their rankings with reciprocal rank fusion, rerank the top candidates with a cross-encoder, and give only the best few passages to the model.</em></p>
 
 A first-stage retriever is fast but rough. A **cross-encoder reranker** reads the question and one passage *together* and outputs a relevance score. It is much more accurate, and much slower, so you run it only on the top 20 to 100 candidates and keep the best 5. **ColBERT** sits in between: it stores one vector per token and matches each query token to its best document token ("MaxSim").
 

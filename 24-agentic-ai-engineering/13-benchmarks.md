@@ -115,6 +115,9 @@ Report:
 
 ### How big is the noise? A quick calculation
 
+<p align="center"><img src="images/fig-13-ci.svg" alt="Confidence intervals for benchmark scores" width="100%"></p>
+<p align="center"><em>Figure 13.1: 95% confidence intervals. On 100 tasks, 70% and 67% overlap almost completely, so the gap means very little. On 500 tasks the bands are narrower.</em></p>
+
 For a benchmark with n tasks and a success rate p, the **standard error** of the success rate is about √(p(1−p)/n). A 95% confidence interval is roughly ±1.96 standard errors.
 
 ```python

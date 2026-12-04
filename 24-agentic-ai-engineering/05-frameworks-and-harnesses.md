@@ -10,6 +10,9 @@ But every framework also **hides** something. When an agent misbehaves, you need
 
 ## 1. The agency spectrum
 
+<p align="center"><img src="images/fig-05-spectrum.svg" alt="From a single model call to a full agent" width="100%"></p>
+<p align="center"><em>Figure 5.1: The agency spectrum. Moving right gives the model more control over the flow: more flexible, less predictable, and usually more expensive.</em></p>
+
 Before picking a framework, decide how much control the model gets.
 
 ```text
@@ -147,6 +150,9 @@ When you read or build a harness, ask five questions:
 Lab 1 (lesson 18) has you build a harness from scratch and answer these yourself.
 
 ## 5. Orchestration: surviving failure with Temporal
+
+<p align="center"><img src="images/fig-05-temporal.svg" alt="Durable execution resumes after a crash" width="100%"></p>
+<p align="center"><em>Figure 5.2: Durable execution: each finished activity is recorded. When a worker crashes, a new one replays the history and continues from the next activity instead of starting over.</em></p>
 
 Long-running agents hit flaky APIs, rate limits, timeouts and crashed machines. If an agent is 40 minutes into a task and the process dies, you do not want to start over.
 

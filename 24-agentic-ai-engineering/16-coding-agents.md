@@ -8,6 +8,9 @@ Coding agents are the most widely used agents today: Claude Code, Codex, Cursor,
 
 ## 1. What a coding agent is
 
+<p align="center"><img src="images/fig-16-terminal.svg" alt="A coding agent works in a terminal loop" width="100%"></p>
+<p align="center"><em>Figure 16.1: A coding agent is the agent loop with bash as the action. Running the tests is how it checks its own work.</em></p>
+
 A clean definition: **a coding agent is a ReAct agent (lesson 01) whose environment is a computer and whose actions are terminal commands.**
 
 - The agent **writes code** or commands.
@@ -117,6 +120,9 @@ def coding_agent(llm, task: str, max_steps: int = 50) -> list[dict]:
 That is essentially the whole idea of mini-SWE-agent. Everything else (better tools, context management, sandboxing, parallel attempts) is refinement.
 
 ## 5. Agents and evals improve together
+
+<p align="center"><img src="images/fig-16-cycle.svg" alt="Agents and evals improve in a cycle" width="100%"></p>
+<p align="center"><em>Figure 16.2: Progress in coding agents comes from a cycle: hard evals expose failures, builders make similar training environments, models improve, and the eval saturates.</em></p>
 
 A cycle drives progress:
 

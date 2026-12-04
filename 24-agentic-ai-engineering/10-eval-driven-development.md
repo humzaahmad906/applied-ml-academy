@@ -29,6 +29,9 @@ Almost anything you can do on a computer, you can do from a terminal: write code
 
 ## 3. The anatomy of a task
 
+<p align="center"><img src="images/fig-10-task.svg" alt="The parts of a Harbor task" width="100%"></p>
+<p align="center"><em>Figure 10.1: A Harbor / Terminal-Bench task. The agent only sees the instruction and the environment; the tests run separately afterwards, and the oracle solution proves the task can be solved.</em></p>
+
 A Terminal-Bench / Harbor task is a small folder:
 
 ```text
@@ -139,6 +142,9 @@ Good tasks are **agent-agnostic** (any harness can attempt them), **easy to defi
 - **Keep the tests out of the agent's container.** The agent must not be able to read or edit them.
 
 ## 7. Writing verifiers you can trust
+
+<p align="center"><img src="images/fig-10-confusion.svg" alt="Verifier errors as a confusion matrix" width="100%"></p>
+<p align="center"><em>Figure 10.2: Verifier errors in both directions. False positives inflate scores and teach shortcuts; false negatives punish valid solutions.</em></p>
 
 **Check outcomes, not steps.** Verify the final state of the machine: the output file, the database rows, the server's response. Do not check that the agent ran a specific command, because there are many valid ways to solve a task.
 

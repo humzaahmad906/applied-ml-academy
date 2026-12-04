@@ -41,6 +41,9 @@ APIs were designed for human developers who read documentation. A model can call
 
 ### Generation 2: Function calling
 
+<p align="center"><img src="images/fig-04-roundtrip.svg" alt="A function call round trip" width="100%"></p>
+<p align="center"><em>Figure 4.1: The model never runs code. It asks for a tool by name with arguments; your harness checks the request, runs the function, and sends the result back.</em></p>
+
 You give the model a list of **tool schemas**. The model returns a function name and JSON arguments. Your harness validates and runs it.
 
 ```json
@@ -62,6 +65,9 @@ You give the model a list of **tool schemas**. The model returns a function name
 The weakness: every app writes its own schemas for every tool. If ten apps need GitHub, GitHub's tools get written ten times.
 
 ### Generation 3: MCP (Model Context Protocol)
+
+<p align="center"><img src="images/fig-04-mcp.svg" alt="MCP connects many clients to many servers" width="100%"></p>
+<p align="center"><em>Figure 4.2: Without MCP every app writes its own wrapper for every tool. With MCP a tool is written once as a server, and any MCP client can discover and call it.</em></p>
 
 **MCP** is an open protocol (introduced by Anthropic in late 2024 and now supported by OpenAI, Microsoft, Google, AWS and most agent frameworks). It splits the world into:
 

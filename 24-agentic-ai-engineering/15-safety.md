@@ -47,6 +47,9 @@ Defences: clear instructions, narrow permissions, tests that the agent cannot ed
 
 ## 3. Attacks: prompt injection
 
+<p align="center"><img src="images/fig-15-trifecta.svg" alt="The lethal trifecta" width="100%"></p>
+<p align="center"><em>Figure 15.1: An agent with private data, exposure to untrusted content and a way to send data out can be tricked into leaking. Remove one of the three, or put a human approval in front of it.</em></p>
+
 **Prompt injection** is untrusted text that redirects the agent away from what its user wants. **Direct** injection comes from the user. **Indirect** injection hides in content the agent reads, and is the bigger danger for agents, because the user never sees it.
 
 Where it hides:
@@ -99,6 +102,9 @@ The model only chooses from a fixed menu of safe, pre-written actions ("send tem
 Have the model fix its **plan and tool list before** reading any untrusted content. Injected text in a later tool result can change the *values* the plan works on, but cannot add new actions.
 
 ### Dual LLM
+
+<p align="center"><img src="images/fig-15-dual.svg" alt="The dual LLM pattern" width="100%"></p>
+<p align="center"><em>Figure 15.2: Dual LLM: the model with tools never reads untrusted text. A quarantined model reads it but has no tools, and passes back only named values that the privileged model uses without reading.</em></p>
 
 - A **privileged** model plans and calls tools, and **never sees untrusted text**.
 - A **quarantined** model reads untrusted text (emails, web pages) but **has no tools**. It returns only structured values (for example "sender = x, date = y") into variables the privileged model refers to by name, without reading them.

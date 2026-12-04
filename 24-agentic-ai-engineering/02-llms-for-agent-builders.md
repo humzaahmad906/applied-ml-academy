@@ -18,6 +18,9 @@ Multiplying many small numbers quickly gives a number too small for a computer t
 
 ### Sampling: how text is produced
 
+<p align="center"><img src="images/fig-02-temperature.svg" alt="Temperature reshapes next-token probabilities" width="100%"></p>
+<p align="center"><em>Figure 2.1: The same four scores turned into probabilities at three temperatures. Low temperature makes the top token almost certain; high temperature spreads the chances out.</em></p>
+
 Because the model outputs a probability distribution, you choose how to pick from it. This choice matters a lot for agents.
 
 - **Greedy:** always pick the most likely token. Repeatable, but can loop or get stuck on a dull answer.
@@ -85,6 +88,9 @@ Generating an answer has two phases:
 So **output tokens are slower and usually more expensive than input tokens**. An agent that writes long reasoning before every tool call pays for it in time.
 
 ### Prompt caching and the "append only" rule
+
+<p align="center"><img src="images/fig-02-cache.svg" alt="Prompt caching rewards a stable prefix" width="100%"></p>
+<p align="center"><em>Figure 2.2: Prompt caching reuses work for an identical start of the prompt. Appending keeps the cache; editing early text throws away everything after the edit.</em></p>
 
 The KV cache can be reused across calls. If two calls start with the same exact text, the provider can skip recomputing that shared start. Most providers (OpenAI, Anthropic, Google, Azure, Bedrock) offer this as **prompt caching**, with cached input tokens billed at a large discount.
 

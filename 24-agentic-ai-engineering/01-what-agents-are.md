@@ -24,6 +24,9 @@ The idea of a program that acts on its own is about 50 years old. Knowing the hi
 
 ## The core loop: think, act, observe
 
+<p align="center"><img src="images/fig-01-loop.svg" alt="The think, act, observe loop" width="100%"></p>
+<p align="center"><em>Figure 1.1: The agent loop. The model thinks, calls a tool, reads the result, and goes round again until it answers without a tool call.</em></p>
+
 Almost every LLM agent you will meet runs a version of the ReAct loop.
 
 1. **Think.** The model writes a short piece of reasoning: "The user wants last month's sales. I should query the database."
@@ -159,6 +162,9 @@ A practical rule: **start with the simplest thing that works.** Try one LLM call
 ## Why agents are hard
 
 ### 1. Reliability compounds
+
+<p align="center"><img src="images/fig-01-compound.svg" alt="Task success falls as steps add up" width="100%"></p>
+<p align="center"><em>Figure 1.2: If each step works with probability p, a task of n steps works with probability p to the power n. At 95% per step, 20 steps succeed only 36% of the time.</em></p>
 
 If each step works 95% of the time and a task needs 20 steps, the chance that every step works is 0.95^20 ≈ 0.36. Your "95% accurate" agent finishes the task about a third of the time. This is why small per-step improvements matter so much, and why agents need ways to notice and recover from errors (retries, tests, checks) rather than just being "more accurate".
 
