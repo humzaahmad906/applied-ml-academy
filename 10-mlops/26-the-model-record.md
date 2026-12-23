@@ -220,6 +220,28 @@ A customer asks about a call on 3 October. The prediction log (10.19) gives the 
 
 Keep a record as long as anyone may ask about a decision the model made, even after the model is gone. Never put customers' names or ids in it, so that a request to delete a person's data does not touch it.
 
+### When a customer asks why
+
+"Why did you call me?" The log line holds the features and the chance. Lesson [4.11b](../04-machine-learning/11b-explanations-and-fairness.md) shows how to split a chance into parts, one for each feature, and how to turn them into a sentence. Here we need only what the *record* must hold, so that two people give the same answer.
+
+**By hand.** The model gave this customer 0.30. The parts of such an explanation always add up to the difference from a comparison group. So which group?
+
+| Compared with | Their average chance | The parts add up to |
+|---|---|---|
+| All customers that Monday | 0.50 | $0.30 - 0.50 = -0.20$ |
+| Customers just above the list | 0.33 | $0.30 - 0.33 = -0.03$ |
+
+(Example numbers.) The first explains why this customer is unusual. The second explains why they are on the list and their neighbour is not. The largest reason can differ between the two. If nobody wrote down the group, one colleague says "you have not ordered for a while" and another says "you returned a parcel", and both used the same model.
+
+So for a model that decides about people, add four lines to the statement:
+
+- **the method**, with its version
+- **the comparison group**, as a data key (lesson [10.4](04-data-versions.md)), not as a description
+- **who may answer** a customer, and in which words. Raw feature names are not an answer
+- **what it does not say**: the parts describe the model, not why the customer stopped buying
+
+Then explain with the model version from the *log line*, never with the one that is live today. And test the path once before you need it: take one old line, load that version, and check that it gives the logged chance again. If it does not, any explanation is about another model.
+
 ## 6. The tools, and the law
 
 ### In the registry you already have
