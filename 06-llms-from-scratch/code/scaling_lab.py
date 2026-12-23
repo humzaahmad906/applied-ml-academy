@@ -219,7 +219,7 @@ def run(args):
 
     data = Path(args.data)
     train_ids = token_ids(data / "TinyStories-train.txt", args.tokenizer, need, data / "scaling_train_ids.npy")
-    val_ids = token_ids(data / "tinystories-valid.txt", args.tokenizer, args.val_tokens,
+    val_ids = token_ids(data / "TinyStories-valid.txt", args.tokenizer, args.val_tokens,
                         data / "scaling_val_ids.npy")
     out = Path(args.out)
     runs = json.loads(out.read_text()) if out.exists() else []
