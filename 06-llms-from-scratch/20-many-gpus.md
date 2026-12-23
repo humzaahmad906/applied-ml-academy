@@ -8,7 +8,7 @@ $$
 
 before we store a single activation. It does not fit, however small the batch is.
 
-So we must use several GPUs. That brings a second problem: when each GPU holds a part of the model, `torch.save` on one GPU no longer saves the model.
+So we must use several GPUs. Then a second problem appears: when each GPU holds only a part, `torch.save` on one GPU no longer saves the model.
 
 By the end you will be able to:
 
@@ -119,7 +119,7 @@ One token got half of the vote. The fix: all-reduce the token count first, and l
 The lab trains the same small model three ways on the same batches of random tokens: one process with the whole batch, the averaging function above, and DDP. It prints three differences:
 
 - **Gradient against one process, first step.** Expect rounding error, about $10^{-7}$ of the size of the numbers, because the sums are done in another order. Much more means wrong data parts or a missing division.
-- **Weights against one process, after 20 steps.** Rounding differences may grow a little with each step.
+- **Weights against one process, after 20 steps.** Rounding may grow a little with each step.
 - **Weights between ranks.** This should be exactly zero. If not, you are training two different models.
 
 We use plain SGD on purpose. AdamW divides each gradient by its own typical size, so where a gradient is almost zero, a rounding error can become a visible step.
@@ -156,7 +156,7 @@ The optimiser is 12 of the 16 bytes, so stage 1 saves the most. Only stage 3 let
 - Stages 1 and 2: a reduce-scatter of the gradients, and an all-gather of the updated weights. Again 2.
 - Stage 3: an all-gather going forward, another going backward, and a reduce-scatter. 3 passes.
 
-So stage 3 sends $3/2 = 1.5$ times as much as DDP, as the paper also finds. In our example: 5.25 GB per step and not 3.5.
+So stage 3 sends $3/2 = 1.5$ times as much as DDP, as the paper also finds.
 
 ZeRO does not shrink **activations**. If memory runs out at stage 3, use a smaller batch per GPU or activation checkpointing (lesson 6.7).
 
@@ -270,7 +270,7 @@ $$
 
 **By columns.** GPU 0 takes column $[1, 2]$ and gets $1 + 4 = 5$. GPU 1 takes column $[0, 1]$ and gets $0 + 2 = 2$. Each has a finished part of the answer.
 
-**By rows.** GPU 0 takes $x_1 = 1$ and row $[1, 0]$, and gets $[1, 0]$. GPU 1 takes $x_2 = 2$ and row $[2, 1]$, and gets $[4, 2]$. The answer is the sum, so it needs an all-reduce.
+**By rows.** GPU 0 takes $x_1 = 1$ and row $[1, 0]$, and gets $[1, 0]$. GPU 1 takes $x_2 = 2$ and row $[2, 1]$, and gets $[4, 2]$. The answer is the sum: an all-reduce.
 
 [Megatron-LM](https://arxiv.org/abs/1909.08053) puts the two in a chain. In the feed-forward part, the first matrix is cut by columns and the second by rows. The parts from the first are exactly the inputs that the second needs, so there is only one all-reduce, at the end. Attention, split by heads, needs one more. That makes two all-reduces per layer going forward and two going backward.
 
@@ -306,7 +306,7 @@ One rule is behind the whole list: **put the heaviest traffic on the fastest lin
 
 ## 11. Where it breaks
 
-**The loss is printed by rank 0 only.** It is the mean of rank 0's part, not of the batch. All-reduce it before you log it.
+**Rank 0 prints its own loss.** That is not the loss of the batch. All-reduce it first.
 
 **Gradient clipping by hand.** Each rank sees the norm of its own shards. The right norm is the root of the sum of squares over *all* ranks. `torch.nn.utils.clip_grad_norm_` handles FSDP2's DTensors.
 
@@ -336,7 +336,6 @@ The rest of the state: Adam's averages, the step number that sets the learning r
 - The training state is about 16 bytes per parameter. ZeRO stage 3 divides it by the number of GPUs and sends 1.5 times as much.
 - With FSDP2: shard each block, then the model, then create the optimiser.
 - Save a sharded model with DCP. Each rank writes its part, and any number of ranks can load it. Test the reload.
-- Use the simplest method that fits, and keep heavy traffic on fast links.
 
 **Next: [6.21 Quantised inference](21-quantised-inference.md).** We make the weights smaller and see what that costs.
 
