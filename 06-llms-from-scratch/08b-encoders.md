@@ -263,7 +263,7 @@ trainer.train()
 **Two traps before you train a tagger:**
 
 - **Capitals.** An "uncased" model turns "Apple" into "apple" and throws away a strong hint for names. Take a "cased" one.
-- **The lost space.** Byte-level tokenizers, such as ModernBERT's, treat " Berlin" and "Berlin" as different text. In running text, words come with the space. If you hand over a *list of words*, the spaces are gone, and the model sees forms it rarely met in training. No error appears. A [fix](https://huggingface.co/answerdotai/ModernBERT-base/discussions/48) was added to ModernBERT-base and [undone minutes later](https://huggingface.co/answerdotai/ModernBERT-base/commits/main). So put the space back yourself, as `with_spaces` in our script does, and print the pieces of one sentence before you train.
+- **The lost space.** Byte-level tokenizers, such as ModernBERT's, treat " Berlin" and "Berlin" as different text. In running text, words come with the space. If you hand over a *list of words*, the spaces are gone, and the model sees forms it rarely met in training. No error appears. A [fix](https://huggingface.co/answerdotai/ModernBERT-base/discussions/48) was added to ModernBERT-base and [undone minutes later](https://huggingface.co/answerdotai/ModernBERT-base/commits/main). On 23 December 2026 its [tokenizer file](https://huggingface.co/answerdotai/ModernBERT-base/blob/main/tokenizer.json) still said `add_prefix_space: false`. So put the space back yourself, as `with_spaces` in our script does, and print the pieces of one sentence before you train.
 
 ## 9. The labs
 
