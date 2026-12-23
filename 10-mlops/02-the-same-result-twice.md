@@ -163,6 +163,31 @@ Two warnings:
 
 **Do not raise the tolerance until the check is green.** If two runs differ by 0.01, writing 0.02 into the test repairs nothing.
 
+### On a GPU
+
+Our shop model trains on the CPU. A neural network on a GPU adds two more reasons for a changed last digit, and in training a last digit grows: it changes a weight, which changes the next gradient, and so on for thousands of steps.
+
+**Parts finish in any order.** A GPU adds with thousands of threads. In some operations each thread adds its part to the sum when it happens to be ready. That is the sum of 100, 0.4 and 0.4 again, in another order each time. The library may also *time* several algorithms and take the one that is fastest today.
+
+You can ask PyTorch for fixed choices:
+
+```python
+import torch
+
+torch.manual_seed(seed)
+torch.use_deterministic_algorithms(True)
+torch.backends.cudnn.benchmark = False
+order = torch.Generator().manual_seed(seed)        # give this to DataLoader(generator=order)
+```
+
+Start the program with `CUBLAS_WORKSPACE_CONFIG=:4096:8` in front of the command. [NVIDIA's page](https://docs.nvidia.com/cuda/cublas/index.html) names this setting for repeatable matrix products when several streams share one handle.
+
+The second line does something useful: if an operation has no repeatable version, it **stops with an error** and names it. PyTorch's [own page](https://docs.pytorch.org/docs/2.16/generated/torch.use_deterministic_algorithms.html) adds that this setting alone is not always enough. If your data loader uses several workers and random augmentation, seed the workers too, as its [notes on randomness](https://docs.pytorch.org/docs/2.16/notes/randomness.html) show. (Pages read on 23 December 2026. The code was tried on a CPU only.)
+
+**The neighbours in the batch matter.** Many GPU programs split a sum differently for a batch of 1 and a batch of 32. So the same row can get another last digit because of the rows next to it. For a language model, one digit can decide which word wins, and all later words follow from it. [He and others](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) (2025) sent one prompt 1,000 times to a large model, with the random choice of words switched off, and got 80 different answers. Their explanation is that the batch size changed with the load on the server. If you rent a model, you cannot fix this. Test it with repeated calls (lesson 7.3, [Build the Test First](../07-llm-applications/03-build-the-test-first.md)).
+
+**When is it worth it?** Switch the fixed choices on to search for a bug, or for a small test that must give the same numbers every night. For the long run, accept the last digits, and compare several seeds as in section 10.
+
 ## 7. Compare predictions, not scores
 
 Most people compare two runs by their score. Here is why that is too weak.
