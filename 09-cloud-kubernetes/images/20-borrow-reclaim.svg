@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#22303c" role="img" aria-labelledby="t d">
+  <title id="t">Borrowing and reclaiming between two teams</title>
+  <desc id="d">Two teams own eight GPUs each. Team A runs three jobs of four GPUs, so one job uses borrowed GPUs. When team B asks for six, the borrowed job stops and B starts.</desc>
+  <rect width="760" height="290" fill="#ffffff"/>
+  <text x="20" y="40" font-weight="bold">Before: B is quiet, so A borrows</text>
+  <text x="190" y="64" text-anchor="middle" font-size="12" fill="#55626e">owned by A (8)</text>
+  <text x="560" y="64" text-anchor="middle" font-size="12" fill="#55626e">owned by B (8)</text>
+  <rect x="20" y="74" width="176" height="46" rx="6" fill="#cfe0f0" stroke="#2f6fa8"/>
+  <text x="108" y="102" text-anchor="middle">A1</text>
+  <rect x="200" y="74" width="176" height="46" rx="6" fill="#cfe0f0" stroke="#2f6fa8"/>
+  <text x="288" y="102" text-anchor="middle">A2</text>
+  <rect x="390" y="74" width="176" height="46" rx="6" fill="#fde7cf" stroke="#c8761a"/>
+  <text x="478" y="102" text-anchor="middle">A3, borrowed</text>
+  <rect x="570" y="74" width="176" height="46" rx="6" fill="#ffffff" stroke="#55626e" stroke-dasharray="5 4"/>
+  <text x="658" y="102" text-anchor="middle">free</text>
+  <text x="20" y="160" font-weight="bold">After: B asks for 6, so A3 stops and waits again</text>
+  <text x="190" y="184" text-anchor="middle" font-size="12" fill="#55626e">owned by A (8)</text>
+  <text x="560" y="184" text-anchor="middle" font-size="12" fill="#55626e">owned by B (8)</text>
+  <rect x="20" y="194" width="176" height="46" rx="6" fill="#cfe0f0" stroke="#2f6fa8"/>
+  <text x="108" y="222" text-anchor="middle">A1</text>
+  <rect x="200" y="194" width="176" height="46" rx="6" fill="#cfe0f0" stroke="#2f6fa8"/>
+  <text x="288" y="222" text-anchor="middle">A2</text>
+  <rect x="390" y="194" width="266" height="46" rx="6" fill="#d9ead5" stroke="#4c7a45"/>
+  <text x="523" y="222" text-anchor="middle">job of B</text>
+  <rect x="660" y="194" width="86" height="46" rx="6" fill="#ffffff" stroke="#55626e" stroke-dasharray="5 4"/>
+  <text x="703" y="222" text-anchor="middle">free</text>
+  <text x="380" y="274" text-anchor="middle" font-size="12" fill="#55626e">counted GPUs, not places: a quota does not say on which machine a job runs</text>
+</svg>

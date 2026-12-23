@@ -1,0 +1,30 @@
+# Lab for lesson 9.20. Parsed as YAML only; not applied to a cluster yet.
+# Use `kubectl create`, not `apply`: every call makes a new Job with its own name.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: train-
+  labels: {kueue.x-k8s.io/queue-name: team-a}
+spec:
+  backoffLimit: 3
+  podReplacementPolicy: Failed
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: train
+          image: model-service:dev
+          imagePullPolicy: Never
+          command: ["python", "model.py", "--epochs", "200"]
+          env:
+            - name: RUN
+              valueFrom:
+                fieldRef: {fieldPath: "metadata.labels['batch.kubernetes.io/job-name']"}
+            - {name: CHECKPOINT_DIR, value: /work/$(RUN)}
+            - {name: MODEL_PATH, value: /work/$(RUN)/model.json}
+            - {name: EPOCH_SECONDS, value: "2"}
+          resources: {requests: {cpu: 400m}}
+          volumeMounts: [{name: work, mountPath: /work}]
+      volumes:
+        - name: work
+          persistentVolumeClaim: {claimName: work}

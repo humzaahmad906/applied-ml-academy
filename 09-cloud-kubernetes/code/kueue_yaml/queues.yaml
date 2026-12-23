@@ -1,0 +1,48 @@
+# Lab for lesson 9.20. Parsed as YAML only; not applied to a cluster yet.
+# 100m of CPU stands for one GPU: each team owns 800m.
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ResourceFlavor
+metadata: {name: laptop}
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata: {name: team-a}
+spec:
+  cohortName: everyone
+  namespaceSelector: {}
+  preemption: {reclaimWithinCohort: Any}
+  resourceGroups:
+    - coveredResources: ["cpu"]
+      flavors:
+        - name: laptop
+          resources: [{name: cpu, nominalQuota: 800m}]
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata: {name: team-b}
+spec:
+  cohortName: everyone
+  namespaceSelector: {}
+  preemption: {reclaimWithinCohort: Any}
+  resourceGroups:
+    - coveredResources: ["cpu"]
+      flavors:
+        - name: laptop
+          resources: [{name: cpu, nominalQuota: 800m}]
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: LocalQueue
+metadata: {name: team-a, namespace: default}
+spec: {clusterQueue: team-a}
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: LocalQueue
+metadata: {name: team-b, namespace: default}
+spec: {clusterQueue: team-b}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: work}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 100Mi}}
