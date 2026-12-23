@@ -220,7 +220,7 @@ The first five are false and the last is unknown. False OR unknown is unknown, a
 
 So **a single NULL in the list makes `NOT IN` return nothing at all**, in every database that follows the SQL rules. [PostgreSQL's manual](https://www.postgresql.org/docs/current/functions-subquery.html) describes the same behaviour (checked December 2026). Plain `IN` is safer, because one true comparison is enough.
 
-There are two good ways:
+Two good ways:
 
 ```sql
 -- 1. NOT EXISTS
@@ -291,13 +291,13 @@ A row count alone is a weak check. Suppose 8 item lines are joined to a damaged 
 
 > Run it yourself: `python joins_lab.py` (from the `code/` folder)
 
-The script first compares the prediction, our own join and SQLite for inner, left and full joins, and stops if they differ. Then it starts from `order_items` and checks five joins on three shops: the tiny one, a correct one with 5,000 orders, and the same one with planted faults (orders stored twice, and items whose order is missing).
+The script first compares the prediction, our own join and SQLite for inner, left and full joins, and stops if they differ. It then starts from `order_items`, checking five joins on three shops: the tiny one, a correct one with 5,000 orders, and the same one with planted faults (orders stored twice, and items whose order is missing).
 
 How to read each line:
 
 - **Items to payments.** Expect trouble in every shop. For the tiny one, compare with your table in section 1: one key lost (order 103), 9 - 7 = 2 extra rows, and a total of 14500 in place of 12800, since the starting table includes the cancelled order.
 - **Items to payments per order.** Nothing may be lost or repeated, in any shop. If something is, the repair in section 5 is wrong.
-- **Items to orders.** This is safe in the correct shops, because `order_id` is unique in `orders`. In the damaged shop it is not. The same query, correct on Monday, is wrong on Tuesday because of the data. That is the reason to run the check on every load and not only when you write the query.
+- **Items to orders.** This is safe in the correct shops, because `order_id` is unique in `orders`. In the damaged shop it is not. The same query, correct on Monday, is wrong on Tuesday because of the data. So run the check on every load.
 - **On to customers, inner and left.** The inner version loses the guests. In the damaged shop, the left version cures the losses but **not** the repeats. No type of join protects you from a key that is not unique.
 - **Never ordered.** Three queries, one question. If `NOT IN` differs from the other two, look for a NULL in the list.
 
