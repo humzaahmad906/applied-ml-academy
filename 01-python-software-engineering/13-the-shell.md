@@ -93,7 +93,7 @@ printf '[%s]\n' mv export*.csv archive/
 
 Nothing is moved. You see the exact list. Do this before you delete or move many files.
 
-A pattern such as `export*.csv` is called a **glob**. `*` stands for any run of characters, also none, and `?` stands for exactly one. If nothing matches, bash hands over the pattern itself, star included, so you get a strange error about a file called `*.csv`. In zsh the command does not start at all. That is the first difference.
+A pattern such as `export*.csv` is called a **glob**. `*` stands for any run of characters, also none, and `?` stands for exactly one. If nothing matches, bash hands over the pattern itself, star included. In zsh the command does not start at all. That is the first difference.
 
 ### Quotes decide what is one word
 
@@ -125,7 +125,7 @@ ls notes.txt
 echo $?
 ```
 
-There are many ways to fail, so the other numbers can say which. Your Spendlog script stops with exit code 1 at a bad line.
+Your Spendlog script stops with exit code 1 at a bad line.
 
 `a && b` runs `b` only if `a` succeeded. `a || b` runs `b` only if `a` failed. So `mkdir -p archive && mv -n export*.csv archive/` moves nothing when `archive` cannot be made. Do not run it yet: the lab needs the files.
 
@@ -364,8 +364,6 @@ ls
 - **The second count is lower.** Some files were not moved. Look at what is left.
 - **The first count is 1, although you expected many.** Nothing matched, and you counted the pattern itself. Check with `pwd`.
 
-Use a loop only when each file needs something different, such as a new name.
-
 ## 9. Where the shell breaks
 
 **Text with structure.** `cut` knows nothing about quotes. Ask for field 4 of our file and the fifth line gives `"bread`, because the comma inside the quotes counts as a border. Our script works only because the category comes **before** any quoted field. For real CSV use Python's `csv` module (lesson 1.8), and for JSON use `json`.
@@ -378,7 +376,7 @@ When a script needs a dictionary or a test, write it in Python. For scripts that
 
 **1. Words.** A folder holds `a.csv`, `b.csv` and `my c.csv`. How many words does `ls` receive from each line, not counting `ls` itself: `ls *.csv`, `ls "*.csv"`, `ls $(ls *.csv)`? (Answer: 3, 1 and 4. In the last line `my c.csv` is split into 2, so 2 + 2 = 4.)
 
-**2. Permissions.** Write `rwxr-x--x` as a number. (Answer: 7, 4 + 1 = 5, and 1, so 751.)
+**2. Permissions.** Write `rwxr-x--x` as a number. (Answer: 751.)
 
 **3. Another count.** Count the entries per **day**, by changing one character in the pipe from section 6. Which day comes first, and how many lines do you get? (Answer: `-f1`. 2 March comes first with 2. There are 7 lines, because 8 entries fall on 7 different days.)
 
