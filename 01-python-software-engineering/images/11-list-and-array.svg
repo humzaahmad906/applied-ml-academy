@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="A list holds references to separate number objects. An array holds the numbers themselves in one block.">
+  <rect width="720" height="330" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#555555"/></marker></defs>
+  <text x="20" y="28" font-size="16" font-weight="bold" fill="#222222">A list: a row of references, and the numbers live elsewhere</text>
+  <g fill="#e8eef8" stroke="#3b5b92"><rect x="20" y="45" width="80" height="34"/><rect x="100" y="45" width="80" height="34"/><rect x="180" y="45" width="80" height="34"/></g>
+  <g text-anchor="middle" fill="#222222"><text x="60" y="67">ref</text><text x="140" y="67">ref</text><text x="220" y="67">ref</text></g>
+  <g stroke="#555555" fill="none" marker-end="url(#a)"><path d="M60 79 L410 122"/><path d="M140 79 L105 122"/><path d="M220 79 L262 122"/></g>
+  <g fill="#fdf1dc" stroke="#a8701a"><rect x="30" y="125" width="150" height="56"/><rect x="190" y="125" width="150" height="56"/><rect x="350" y="125" width="150" height="56"/></g>
+  <g text-anchor="middle" fill="#222222"><text x="105" y="146" font-size="12">count, type</text><text x="105" y="169">300</text><text x="265" y="146" font-size="12">count, type</text><text x="265" y="169">480</text><text x="425" y="146" font-size="12">count, type</text><text x="425" y="169">1250</text></g>
+  <text x="520" y="150" font-size="13" fill="#444444">each number is</text><text x="520" y="168" font-size="13" fill="#444444">a whole object</text>
+  <text x="20" y="225" font-size="16" font-weight="bold" fill="#222222">An array: one label, then the numbers side by side</text>
+  <rect x="20" y="242" width="190" height="50" fill="#e8eef8" stroke="#3b5b92"/>
+  <text x="115" y="263" text-anchor="middle" font-size="12" fill="#222222">dtype int64, shape (3,)</text><text x="115" y="281" text-anchor="middle" font-size="12" fill="#222222">strides (8,)</text>
+  <path d="M210 267 L257 267" stroke="#555555" fill="none" marker-end="url(#a)"/>
+  <g fill="#dff1e4" stroke="#2f7d4a"><rect x="260" y="242" width="90" height="50"/><rect x="350" y="242" width="90" height="50"/><rect x="440" y="242" width="90" height="50"/></g>
+  <g text-anchor="middle" fill="#222222"><text x="305" y="272">1250</text><text x="395" y="272">300</text><text x="485" y="272">480</text></g>
+  <g font-size="12" fill="#444444"><text x="260" y="311">byte 0</text><text x="350" y="311">byte 8</text><text x="440" y="311">byte 16</text></g>
+</svg>
