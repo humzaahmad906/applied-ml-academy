@@ -1,6 +1,6 @@
-"""Lesson 10.18: a canary with a stop rule. The experiment has not been run for the lesson.
+"""Lesson 10.18: a canary with a stop rule.
 
-Only the small functions were tried, on toy input.
+Tried briefly to see that it works. The lesson quotes no results of the experiment.
 
     python canary_lab.py rules        three stop rules, on simulated requests
     python canary_lab.py clustered    the same, when failures come in groups
