@@ -62,7 +62,7 @@ The numbers belong to the example, but the shape is general: an option with a hi
 
 **Moving costs work.** A team with a running system must move it over. Put those weeks into your sum, and offer to do the work for the first teams.
 
-The sum also leaves out some value: fewer mistakes, one place for security fixes, less waste of machines. Name it, but do not use it to rescue a plan that fails by a factor of five.
+The sum also leaves out some value: fewer mistakes, one place for security fixes, less waste of machines. Name it, but do not let it rescue a plan that fails by a factor of five.
 
 ## 2. The smallest useful platform
 
@@ -267,11 +267,11 @@ Back to a request. "We have 8 product teams and 100 GPUs in three separate clust
 | A borrowed job is stopped again and again | its owner sees no progress | after three stops it waits for its own quota |
 | The template has a security hole | a list of all copies, because every service is registered | the engineer who owns the template |
 
-The last row shows the weak side of templates: a copy does not update itself. You can visit 8 teams. You cannot visit 50, and that is a reason for a central platform that the sum in section 1 did not show.
+The last row shows the weak side of templates: a copy does not update itself. You can visit 8 teams. You cannot visit 50, and section 1 left out that reason for a central platform.
 
 ## 8. Where it breaks
 
-**Success is counted in features.** "We shipped 14 components" says nothing. Count the live models that went through the platform, and the time from a new project to its first release. Ask the teams that left.
+**Success counted in features.** "We shipped 14 components" says nothing. Count the live models that went through the platform, and the time from a new project to its first release.
 
 **Required too early.** An order from above gives you 100% use on paper, and copies in secret. First win two teams that choose it freely.
 
@@ -310,7 +310,7 @@ A team that had to wait for its own GPUs will keep them busy with useless jobs. 
 - With whole jobs, use quotas, borrowing and take-back. Take-back costs half a save interval plus a restart, so only jobs that save may borrow.
 - Sharing pays when teams are busy at different times. Check that before you promise it.
 
-**Next: [11.20 Moving a live system](20-migrations.md).** The new platform is ready and the old one is still running. We plan the move, with a point at which we would stop.
+**Next: [11.20 Moving a live system](20-migrations.md).** The new platform is ready and the old one is still running.
 
 ## Further reading
 
