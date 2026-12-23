@@ -15,7 +15,7 @@ By the end you will be able to:
 
 The code is in [`code/prediction_log_lab.py`](code/prediction_log_lab.py). It was tried on small made-up tables and on the invented shop in `shop_lab.py`. It has not been run on the real workbook, so no results from it appear here.
 
-This lesson opens Part 4. The model is live, and the ten live Mondays from lesson 10.1 begin.
+This opens Part 4. The model is live, and the ten live Mondays from lesson 10.1 begin.
 
 ## 1. Why you cannot recompute it later
 
@@ -107,7 +107,7 @@ So use it as a pointer for a colleague who investigates, and do not send it to a
 
 ## 5. What the log costs, and what must stay out
 
-**Size, by hand.** Suppose a line is 400 bytes and the shop has 4,000 active customers (example values). One list a week for a year is $4{,}000 \times 52 \times 400 = 83$ MB. Keep all of it. A service at 8 requests a second writes $8 \times 86{,}400 \times 400 = 276$ MB a day, about 101 GB a year. Nobody will search that as one text file. Write one file per day, and turn old days into Parquet (lesson 3.16, Inside a column file).
+**Size, by hand.** Suppose a line is 400 bytes and the shop has 4,000 active customers (example values). One list a week for a year is $4{,}000 \times 52 \times 400 = 83$ MB. A service at 8 requests a second writes $8 \times 86{,}400 \times 400 = 276$ MB a day, about 101 GB a year. Nobody will search that as one text file. Write one file per day, and turn old days into Parquet (lesson 3.16, Inside a column file).
 
 Do not keep only every tenth line: nine times out of ten, the line behind a complaint is gone. If you must save space, keep every line that led to an action and a random sample of the rest.
 
@@ -254,7 +254,7 @@ How to read it:
 
 **The log is written after the answer.** The service answers, then crashes before it writes. The missing lines are not a random sample: they come from the time of the trouble. Compare the number of answers with the number of lines every day.
 
-**The log blocks the answer.** The disk is full, and customers get an error because of a *log*. Decide this in advance. For a call list, stop: no log, no list. For a live answer, usually answer and count the missing line.
+**The log blocks the answer.** The disk is full, and customers get an error because of a *log*. For a call list, stop: no log, no list. For a live answer, usually answer and count the missing line.
 
 **A half-written line.** The job dies in the middle of writing. The next run adds its first line directly behind the broken half, and now two are unreadable. `log_predictions` writes everything in one go, which makes this rare, not impossible. The write-then-rename method of lesson 10.8, with one file per Monday, is safer.
 

@@ -1,6 +1,6 @@
-"""Not run yet on the real data. PSI, KS and a permutation test, then ten live weeks with injected faults.
+"""Not run yet on the real workbook. PSI, KS and a permutation test, then ten live weeks with injected faults.
 
-The functions were tried on small made-up tables. The experiment on the shop data was not run.
+Tried on small made-up tables and on the invented shop of shop_lab.toy_orders, to see that the code works.
 
 pip install pandas numpy pyarrow openpyxl scikit-learn
 python drift_lab.py noise     # a simulation: PSI when nothing has changed; only numpy
