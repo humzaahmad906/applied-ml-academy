@@ -4,7 +4,7 @@ Since project 1 you have read about RMSNorm, RoPE, SwiGLU, grouped-query attenti
 
 In this project you change the project 1 model **one idea at a time**, with the same tokens and nearly the same number of parameters, three seeds per step. For each step you report loss, speed, memory and cache size, and you say plainly when a change is inside the noise.
 
-**You need:** [project 1](11-project-story-model.md), and lessons [6.5](05-heads-and-rope.md), [6.6](06-transformer-block.md), [6.12](12-fast-attention.md) and [6.13](13-smaller-attention.md). **Time:** about two days, mostly training.
+**You need:** [project 1](11-project-story-model.md), and lessons [6.5](05-heads-and-rope.md), [6.6](06-transformer-block.md), [6.12](12-fast-attention.md) and [6.13](13-smaller-attention.md). **Time:** about two days.
 
 The code is in [`code/project_modern_model/modern_model.py`](code/project_modern_model/modern_model.py). It reuses the token files, the scoring function and the settings of project 1. **It has not been run yet**, so this lesson shows no scores.
 
@@ -22,7 +22,7 @@ Each rung changes one idea from the rung above it.
 | F | fused attention (`scaled_dot_product_attention`) | speed and memory; loss not at all |
 | G | `torch.compile` on top | speed; loss not at all |
 
-The last column is your prediction. Write it in your report before you train, in your own words. Rungs F and G are different in kind: they change **how** the same numbers are computed, not **what** is computed. So for them, a loss change is not a gain. It is a sign of a bug.
+The last column is a prediction. Write your own in the report before you train. Rungs F and G are different in kind: they change **how** the same numbers are computed, not **what** is computed. So for them, a loss change is not a gain. It is a sign of a bug.
 
 ### Why not change everything at once?
 
@@ -30,7 +30,7 @@ If the full modern model beats project 1, you know the bundle helps, but not whi
 
 ## 2. Fix the rules first
 
-Write these down and commit them before the first run.
+Commit these before the first run.
 
 1. **Same tokens.** Every run sees the same 16,384,000 training tokens of project 1, for the same 2,000 steps, with the same batch, learning rate and schedule.
 2. **Same size.** Every rung has a total parameter count within 1% of rung A's 5,836,032.
