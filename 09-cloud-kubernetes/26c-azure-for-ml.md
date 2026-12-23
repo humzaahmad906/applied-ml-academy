@@ -74,7 +74,7 @@ az consumption budget create-with-rg --budget-name tour --resource-group $GROUP 
   --notifications '{"half":{"enabled":"true","operator":"GreaterThanOrEqualTo","threshold":50.0,"contact-emails":["you@example.com"]}}'
 ```
 
-Start on the first day of the current month. The command is a preview: if it fails, use *Cost Management* in the portal. The alarm is [8 to 24 hours behind, and stops nothing](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets).
+Keep this terminal open until the end: all later commands, also the ones that delete, use its variables. In the budget, start on the first day of the current month. The command is a preview: if it fails, use *Cost Management* in the portal. The alarm is [8 to 24 hours behind, and stops nothing](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets).
 
 ## 2. The map
 
@@ -326,7 +326,7 @@ grant "Cognitive Services OpenAI User" $FOUNDRY_ID $WHO ServicePrincipal
 grant "Azure Service Bus Data Owner" $QUEUE_ID $WHO ServicePrincipal
 ```
 
-Each right sits on one container, one table or one queue. The last one is too wide: the worker only needs to *receive*. But the part that watches the queue and starts the job uses the same identity, and Microsoft's example gives that part [the Owner role](https://learn.microsoft.com/en-us/azure/aks/keda-workload-identity). For real use, take a second identity for the watcher, and [hide it from the container](https://learn.microsoft.com/en-us/azure/container-apps/managed-identity).
+Each right sits on one container, one table or one queue. The last one is too wide: the worker only needs to *receive*. But the part that watches the queue and starts the job uses the same identity, which needs the right to [*manage* the queue](https://keda.sh/docs/2.18/scalers/azure-service-bus/). Microsoft's example gives that part [the Owner role](https://learn.microsoft.com/en-us/azure/aks/keda-workload-identity), too. For real use, take a second identity for the watcher, and [hide it from the container](https://learn.microsoft.com/en-us/azure/container-apps/managed-identity).
 
 ### Step 5. The job
 
@@ -389,7 +389,7 @@ What a container prints goes to a table in Log Analytics. You ask it in **KQL** 
 
 ```kusto
 ContainerAppConsoleLogs_CL
-| where TimeGenerated > ago(1d) and ContainerJobName_s == "triage"
+| where TimeGenerated > ago(1d)
 | extend e = parse_json(Log_s)
 | where tostring(e.event) == "labelled"
 | summarize files = count(), rows = sum(toint(e.rows)), new = sum(toint(e.new)),
@@ -402,6 +402,7 @@ ContainerAppConsoleLogs_CL
 `extend` adds a column, `summarize` is SQL's `GROUP BY`, and `bin` cuts time into hours. Save it as `cost.kql`:
 
 ```bash
+az extension add --name log-analytics
 az monitor log-analytics query --workspace $LOGS --analytics-query "$(cat cost.kql)" --output table
 ```
 
@@ -467,7 +468,7 @@ rm -rf data cost.kql
 
 az group exists --name $GROUP   # must say false
 az cognitiveservices account list-deleted --query "[].name" -o tsv   # must not show your resource
-az keyvault list-deleted --query "[].name" -o tsv   # a vault from section 5?
+az keyvault list-deleted --query "[].name" -o tsv   # a vault from section 5? Then: az keyvault purge --name NAME
 ```
 
 Why not only `az group delete`? It only *hides* some things: a Foundry resource for [48 hours](https://learn.microsoft.com/en-us/azure/ai-services/recover-purge-resources), a log workspace for [14 days](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/delete-workspace), a key vault for up to 90. Their names stay taken. Look at the bill again in two days.

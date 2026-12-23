@@ -76,6 +76,7 @@ def test_bad_files(text):
 
 def test_file_name():
     assert file_name(json.dumps({"subject": INPUT_PREFIX + "day1.jsonl"})) == "day1.jsonl"
+    assert file_name(json.dumps([{"subject": INPUT_PREFIX + "day1.jsonl"}])) == "day1.jsonl"
     for body in ["x", "[]", "{}", json.dumps({"subject": INPUT_PREFIX + "a/b.jsonl"}),
                  json.dumps({"subject": INPUT_PREFIX.replace("incoming", "private") + "a.jsonl"})]:
         with pytest.raises(BadInput):

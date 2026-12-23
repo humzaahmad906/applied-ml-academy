@@ -52,7 +52,10 @@ class BadInput(ValueError):
 def file_name(body):
     """The name of the new file, from the body of an Event Grid event."""
     try:
-        subject = json.loads(body)["subject"]
+        event = json.loads(body)
+        if isinstance(event, list) and len(event) == 1:     # Event Grid may wrap one event in a list
+            event = event[0]
+        subject = event["subject"]
     except (ValueError, KeyError, TypeError) as error:
         raise BadInput("not an event") from error
     if not isinstance(subject, str) or not subject.startswith(INPUT_PREFIX):
