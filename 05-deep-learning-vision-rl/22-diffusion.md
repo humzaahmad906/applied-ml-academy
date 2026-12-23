@@ -38,6 +38,31 @@ A **GAN** ([Goodfellow and others, 2014](https://arxiv.org/abs/1406.2661)) train
 
 **It may draw only a few things.** The generator is paid for fooling the discriminator, not for covering the data. If one boot works, it can draw that boot every time. This is **mode collapse**.
 
+### The GAN family
+
+One round of training has two halves. `g` is the generator, `d` returns $z$, and `softplus(-z)` is $-\ln D$:
+
+```python
+fake = g(torch.randn(batch, 2))
+loss_d = (F.softplus(-d(real)) + F.softplus(d(fake.detach()))).mean()     # real up, fake down
+opt_d.zero_grad(); loss_d.backward(); opt_d.step()
+
+loss_g = F.softplus(-d(fake)).mean()                                      # now raise D on the fakes
+opt_g.zero_grad(); loss_g.backward(); opt_g.step()
+```
+
+The `detach()` keeps the first half away from the generator: no slopes flow into `g`, and the graph of `fake` is still there for the second half. The second half does leave slopes in `d`, and the next `opt_d.zero_grad()` clears them.
+
+Most later GANs answer one of three questions.
+
+**How do we keep the balance?** [DCGAN](https://arxiv.org/abs/1511.06434) (2015) found convolutional designs that train more steadily. [Wasserstein GAN](https://arxiv.org/abs/1701.07875) (2017) changed the question put to the second network. Say all real data sits at 0, and the fakes at 3. A perfect classifier says "fake" with full certainty. Move the fakes to 2, and it says exactly the same, so the generator does not learn that 2 is better. Now ask for the *distance* the fakes must travel: it falls from 3 to 2. WGAN trains a **critic**, a network whose output may not change faster than its input. The best critic here is $f(x) = -x$. Its gap between real and fake is $0 - (-3) = 3$, then 2, and its slope is $-1$ at 3 and at 2 alike, so the generator always knows which way to go.
+
+**How do we say what we want?** Give both networks a condition. [pix2pix](https://arxiv.org/abs/1611.07004) takes a picture as the condition, such as an outline, and learns from pairs to return a photo. Often there are no pairs: nobody has the same field in summer and winter from the same spot. [CycleGAN](https://arxiv.org/abs/1703.10593) trains one generator for each direction and demands that going there and back returns the first picture. Without this demand, the winter generator could turn every photo into the same good winter scene.
+
+**How do we control the details?** [StyleGAN](https://arxiv.org/abs/1812.04948) (2018) feeds the random code into every layer, not only the first. Codes at the coarse layers steer things like the pose, and codes at the fine layers steer small details.
+
+GANs are not gone. A [2025 paper](https://arxiv.org/abs/2501.05441) reports that a better loss and a modern network make them far easier to train. More often you meet the discriminator as a *helper*: it sharpens the decoder in [lesson 5.23](23-latent-diffusion.md), and it helps to cut a diffusion model down to a few steps ([one example](https://arxiv.org/abs/2403.12015), and [lesson 5.23b](23b-image-and-video-generation.md)).
+
 Diffusion keeps one network and one plain loss, and pays with many passes per picture.
 
 ## 2. Adding noise is the easy direction
@@ -271,6 +296,10 @@ It trains three networks with different seeds and draws with 1, 10, 50 and 1,000
 - **50 and 1,000 steps differ less than the seeds do:** you cannot show that the extra 950 steps bought anything.
 - **Close is high but least visited is low:** quality without variety.
 - **All rows are poor:** the network is the problem. The sampler passed its test in section 6.
+
+> Run it yourself: `python diffusion_lab.py gan`
+
+This trains the GAN of section 1 on the same points, with the same three seeds, and prints both scores several times *during* training. A least visited share near 0 while close is high is mode collapse. Scores that jump up and down between prints show the missing balance. If both scores stay in the middle, many points lie *between* the spots: a smooth network turns neighbouring random numbers into neighbouring points, so it finds it hard to jump from one spot to the next. If all eight spots are covered in every seed, this small task was easy enough for a GAN, and it did it in one pass.
 
 ### Part 2: Fashion-MNIST
 

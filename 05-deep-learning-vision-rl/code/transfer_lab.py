@@ -3,10 +3,11 @@
     python transfer_lab.py --check     # parameter counts, frozen layers, the weights' own transforms
     python transfer_lab.py --quick     # a few steps, to see that everything is connected
     python transfer_lab.py             # the whole lab
+    python transfer_lab.py --picture 12   # a picture that channel 12 likes, next to one from random weights
 
 Needs: torch, torchvision, numpy, pillow. The first run downloads the Oxford-IIIT Pet photos
 (about 800 MB) to data/ and the ResNet-18 weights to the PyTorch cache.
-Importing this file downloads nothing.
+Importing this file downloads nothing. picture_for_channel was tried with random weights and a few steps only.
 """
 import argparse
 import json
@@ -180,16 +181,49 @@ def check(root):
           (ours - WEIGHTS.transforms()(photo)).abs().max().item())
 
 
-# ---------- 5. The lab ----------
+# ---------- 5. A picture that one channel likes ----------
+def picture_for_channel(model, channel, blocks=7, steps=200, lr=0.02, size=224, seed=0):
+    """Change a grey picture until one feature map is as active as possible. Returns (3, size, size), 0 to 1."""
+    model.eval()
+    part = model.backbone[:blocks]                                      # 7: up to the third of four block groups
+    generator = torch.Generator().manual_seed(seed)
+    image = (0.5 + 0.05 * torch.randn(1, 3, size, size, generator=generator)).clamp(0, 1).requires_grad_(True)
+    optimizer = torch.optim.Adam([image], lr=lr)
+    for _ in range(steps):
+        shift = torch.randint(-8, 9, (2,), generator=generator).tolist()
+        moved = image.roll(shift, dims=(2, 3))
+        maps = part((moved - model.mean) / model.std)
+        loss = -maps[0, channel].mean()
+        image.grad, = torch.autograd.grad(loss, image)
+        optimizer.step()
+        with torch.no_grad():
+            image.clamp_(0, 1)
+    return image.detach()[0]
+
+
+def save_pictures(channel):
+    set_seed(0)
+    pictures = [picture_for_channel(BreedNet(mode), channel) for mode in ("frozen", "scratch")]
+    out = Path("runs") / f"channel_{channel}.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    pixels = (torch.cat(pictures, dim=2).permute(1, 2, 0) * 255).round().to(torch.uint8).numpy()
+    Image.fromarray(pixels).save(out)
+    print("wrote", out, "(left: ImageNet weights, right: random weights)")
+
+
+# ---------- 6. The lab ----------
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--quick", action="store_true")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--picture", type=int, metavar="CHANNEL", help="0 to 255")
     parser.add_argument("--root", default="data")
     parser.add_argument("--batch-size", type=int, default=32)
     args = parser.parse_args()
     if args.check:
         return check(args.root)
+    if args.picture is not None:
+        return save_pictures(args.picture)
     args.steps, args.rounds = (5, 2) if args.quick else (100, 10)       # every run: steps x rounds updates
     seeds = [0] if args.quick else [0, 1, 2]
     sizes = [5] if args.quick else [5, 20, None]

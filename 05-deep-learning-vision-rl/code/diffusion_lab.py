@@ -1,8 +1,10 @@
-"""Lesson 5.22: diffusion from scratch. This script has not been run yet.
+"""Lesson 5.22: diffusion from scratch. This script has not been run yet,
+except for a short check of the gan command on the CPU.
 
     python diffusion_lab.py hand              # sums from the lesson, no downloads
     python diffusion_lab.py library           # our sampler against diffusers, no downloads
     python diffusion_lab.py points            # 2D points, no downloads
+    python diffusion_lab.py gan               # a GAN on the same points, no downloads
     python diffusion_lab.py images            # Fashion-MNIST, scored on validation images
     python diffusion_lab.py images --final    # the same on test images, once, at the end
 
@@ -375,9 +377,44 @@ def images(quick, final):
         report(f"seed {seed} DDPM", draw(model, start, ab, 5 if quick else 1000, ddpm=True))
 
 
+def train_gan(data, steps, report, batch=256, lr=2e-4):
+    """Two small networks against each other. Calls report(step, generator) ten times."""
+    def network(outputs):
+        return nn.Sequential(nn.Linear(2, 128), nn.SiLU(), nn.Linear(128, 128), nn.SiLU(), nn.Linear(128, outputs))
+
+    g, d = network(2), network(1)                              # random numbers -> point, point -> z
+    opt_g, opt_d = (torch.optim.Adam(net.parameters(), lr=lr, betas=(0.5, 0.999)) for net in (g, d))
+    for step in range(1, steps + 1):
+        real = data[torch.randint(len(data), (batch,))]
+        fake = g(torch.randn(batch, 2))
+        loss_d = (F.softplus(-d(real)) + F.softplus(d(fake.detach()))).mean()
+        opt_d.zero_grad()
+        loss_d.backward()
+        opt_d.step()
+        loss_g = F.softplus(-d(fake)).mean()
+        opt_g.zero_grad()
+        loss_g.backward()
+        opt_g.step()
+        if step % (steps // 10) == 0:
+            report(step, g)
+    return g
+
+
+def gan(quick):
+    print("real points: close, least visited", spot_scores(eight_spots(4000)))
+    for seed in range(1 if quick else 3):
+        set_seed(seed)
+
+        def report(step, g):
+            with torch.no_grad():
+                print(f"seed {seed} step {step}: close, least visited", spot_scores(g(torch.randn(4000, 2))))
+
+        train_gan(eight_spots(50000), 200 if quick else 20000, report)
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["hand", "library", "points", "images"])
+    parser.add_argument("command", choices=["hand", "library", "points", "gan", "images"])
     parser.add_argument("--quick", action="store_true")
     parser.add_argument("--final", action="store_true", help="score on test images")
     args = parser.parse_args()
@@ -387,6 +424,8 @@ def main():
         library()
     elif args.command == "points":
         points(args.quick)
+    elif args.command == "gan":
+        gan(args.quick)
     else:
         images(args.quick, args.final)
 
