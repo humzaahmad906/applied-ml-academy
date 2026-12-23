@@ -84,7 +84,7 @@ Rows four and five both have $p > 0.05$, so "not significant" covers both. They 
 
 We could have seen this coming. In lesson 4.22, seeing a move from 10% to 11% needed 14,749 people per group. This test had 5,000.
 
-The standard error shrinks with $\sqrt n$. Suppose we had 20,000 people per group, four times as many, and saw the same two rates. The standard error halves to 0.305 points, and the range becomes $0.80 \pm 0.60$, or +0.20 to +1.40. Now it is row two: a real gain, perhaps smaller than useful.
+The standard error shrinks with $\sqrt n$. Suppose we had 20,000 people per group, four times as many, and saw the same two rates. The standard error halves to 0.305 points, and the range becomes $0.80 \pm 0.60$, or +0.20 to +1.40. Now it is row two: real, perhaps too small.
 
 The p-value mixes the size of the effect with the amount of data. The range keeps them apart.
 
