@@ -1,4 +1,4 @@
-"""Lab for lesson 3.1. It has not been run yet at full size, only on a toy shop.
+"""Lab for lesson 3.1. Run at full size on 23 December 2026; the lesson quotes no results.
 
 Part 1 builds WHERE with True, False and unknown, and checks it against SQLite.
 Part 2 counts cities in a dirty export. Part 3 pages through orders with and

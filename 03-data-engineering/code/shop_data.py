@@ -1,4 +1,4 @@
-"""Data for Mossgate Plants, the invented shop of course 3. Tested on small inputs only.
+"""Data for Mossgate Plants, the invented shop of course 3. Used by every lab.
 
 TINY is the hand-sized shop. make_shop builds a larger correct one, make_dirty
 plants faults in a copy, and make_events makes delivery scans.

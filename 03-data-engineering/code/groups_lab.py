@@ -1,4 +1,4 @@
-"""Lab for lesson 3.3. It has not been run yet at full size, only on a toy shop.
+"""Lab for lesson 3.3. Run at full size on 23 December 2026; the lesson quotes no results.
 
 It groups rows with a dictionary, builds a calendar with a recursive query, and
 writes a monthly report whose parts are checked against a separate total.
@@ -95,7 +95,7 @@ SELECT SUM(i.qty * i.unit_price_pence)
 FROM orders AS o
 JOIN customers AS c ON c.customer_id = o.customer_id
 JOIN order_items AS i ON i.order_id = o.order_id
-WHERE o.status = 'paid' AND c.city IS NOT NULL
+WHERE o.status = 'paid'
 """
 
 # The control total takes another road: no customers, no calendar, no repeated orders.
