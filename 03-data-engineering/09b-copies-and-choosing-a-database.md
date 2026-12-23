@@ -122,7 +122,7 @@ There is no third way, because neither side can know what the other did. That is
 
 ### PACELC: the other days
 
-Cables are fine on most days. But section 1 showed a choice on every write: wait for the copy, or answer fast. [Daniel Abadi put both into one phrase](https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf) in 2012: if there is a **P**artition, choose **A**vailability or **C**onsistency, **E**lse choose **L**atency or **C**onsistency. In short: PACELC.
+Cables are fine on most days. But section 1 showed a choice on every write: wait for the copy, or answer fast. [Daniel Abadi put both into one phrase](https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf) in 2012: if there is a **P**artition, choose **A**vailability or **C**onsistency, **E**lse choose **L**atency or **C**onsistency.
 
 You can often choose per request. In DynamoDB, [reads may be old by default](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html), and a strongly consistent read costs twice as much. So be careful with labels such as "Postgres is CP". They depend on the settings.
 
@@ -173,7 +173,7 @@ Each kind of database was built because one sort of question was slow somewhere 
 
 Then ask what each kind keeps *next to each other* on the disk. That decides what is cheap.
 
-**Relational** (Postgres, MySQL, SQLite). Rows in tables, with joins, constraints and transactions. It can answer questions that you did not plan. It is the default.
+**Relational** (Postgres, MySQL, SQLite). Rows in tables, with joins, constraints and transactions. It can answer questions that you did not plan, so it is the default.
 
 **Key-value** (Redis, DynamoDB). You know the exact key, and you get the value. Good for sessions, baskets and caches. "All baskets that contain a fern" may mean reading everything.
 
@@ -248,8 +248,6 @@ So federate to explore, or for a small table that must be fresh. For a daily rep
 **A copy is not a backup.** A `DELETE` without `WHERE` reaches every follower within moments. See lesson [3.23b](23b-access-and-backups.md).
 
 **Nobody watches the lag.** A follower that stopped two days ago still answers, with old data. Raise an alarm on lag in seconds.
-
-**A new database for one slow query.** Look at the plan first. A missing index costs one line.
 
 ## Exercises
 
