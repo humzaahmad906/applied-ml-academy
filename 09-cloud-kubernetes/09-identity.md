@@ -159,6 +159,33 @@ $$
 
 The thief's window is 2,160 times shorter, and nobody had to remember to change a key. On AWS a session lasts between 15 minutes and 12 hours, with one hour as the usual default ([AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html)). Short sessions do not replace small permissions, though: half an hour is enough to delete a bucket.
 
+### People: a second proof at the login
+
+Roles solve the problem for programs. A person still logs in, and a password can be guessed, reused or typed into a false page. **Multi-factor authentication** (MFA) asks for a second proof of another kind: something you *have*, such as a phone or a security key, or something you *are*, such as a fingerprint.
+
+The kinds are not equally strong:
+
+- **A six-digit code** from an app stops a thief who has only your password. But if you type both into a false login page, that page can pass them on to the real one at once. For this reason the US standards office NIST does [not count typed codes as phishing-resistant](https://pages.nist.gov/800-63-4/sp800-63b/authenticators/).
+- **A passkey or security key** signs a message that is tied to the real site's name. On a false page the signature is worth nothing, and there is no code to steal. Take this where you can, and register two, so that a lost one does not lock you out.
+
+Start with the root user, or whoever owns the account. AWS now [requires MFA for every root user](https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html). Azure [requires it for people](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication) who change anything, also from the command line. Google Cloud is [phasing it in](https://docs.cloud.google.com/docs/authentication/mfa-requirement) for its console. All of these rules are for people. A program cannot touch a key, so if a rule stops your nightly job, the job was using a person's login. Give it a role.
+
+A policy can ask for MFA too. In the trust policy of an administrator role, add this to the allow:
+
+```json
+"Condition": {"Bool": {"aws:MultiFactorAuthPresent": "true"}}
+```
+
+Compare it with the version many people write, a deny when the value is `"false"`:
+
+| Request | Key in the context | Allow if `"true"` | Deny if `"false"` |
+|---|---|---|---|
+| login with MFA | true | applies | does not apply |
+| console login without MFA | false | does not apply | applies |
+| long-lived access key | missing | does not apply | **does not apply** |
+
+The last cell is the hole. A positive test fails when the key is missing (section 3), so the deny never stops a stolen access key. AWS itself [warns about it](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html). Use the allow, or `BoolIfExists` in the deny, which also applies when the key is missing.
+
 ## 6. Build the evaluator
 
 The rules fit in a page of Python. The core of [`code/iam_lab.py`](code/iam_lab.py) is this loop:
@@ -432,6 +459,7 @@ Who is asking, with `aws sts get-caller-identity` in both places. Then whether t
 - A request has a principal, an action, a resource and a context. A matching deny wins, otherwise a matching allow is needed, otherwise the answer is no.
 - Limits cap and never grant. Inside one account one grant is normally enough. Across accounts both sides must agree.
 - Programs get roles, not keys. Credentials that expire shrink a thief's window without anyone remembering to change a key.
+- People need a second proof at the login, best a passkey. Programs need a role instead.
 - Test the refusals, not only the successes. A policy that is far too wide passes every "does it work?" test.
 
 **Next: [9.10 Private networks](10-private-networks.md).** The job may now read the bucket. In a private subnet its first download still hangs, because permission is not the same as a path.
