@@ -1,0 +1,189 @@
+$ python answers_lab.py dev-v2.0.json --device cpu --parts refuse --per-kind 60
+SQuAD 2.0 dev: 35 articles, 1204 paragraphs, 1204 questions kept (one per paragraph), 614 answerable
+model Qwen/Qwen2.5-0.5B-Instruct on cpu
+
+=== Experiment 1: wrong answers against needless refusals ===
+tune: 60 questions, 11 articles; test: 120 questions, 24 articles; half have no answer
+
+Price 4:1. 84 options tried on the tuning articles, best: 'sure' at inf, cost 0.500. On the test articles:
+  not allowed to refuse    average cost 2.800
+  told it may refuse       average cost 2.283
+  tuned cut-off            average cost 0.500
+  always refuse            average cost 0.500
+  may refuse - not allowed   -0.517  (95% range -0.825 to -0.217)
+  cut-off - may refuse       -1.783  (95% range -2.167 to -1.400)
+  cut-off - always refuse    +0.000  (95% range +0.000 to +0.000)
+
+Price 1:1. 84 options tried on the tuning articles, best: 'yes' at 3.974, cost 0.350. On the test articles:
+  not allowed to refuse    average cost 0.700
+  told it may refuse       average cost 0.633
+  tuned cut-off            average cost 0.392
+  always refuse            average cost 0.500
+  may refuse - not allowed   -0.067  (95% range -0.150 to +0.017)
+  cut-off - may refuse       -0.242  (95% range -0.350 to -0.133)
+  cut-off - always refuse    -0.108  (95% range -0.192 to -0.025)
+
+not allowed to refuse              right  60.0% (47 to 71)  wrong  40.0% (29 to 53)  needless refusal   0.0% (0 to 6) | made up 100.0% (94 to 100)
+told it may refuse                 right  48.3% (36 to 61)  wrong  35.0% (24 to 48)  needless refusal  16.7% (9 to 28) | made up  75.0% (63 to 84)
+cut-off tuned at 1:1               right  33.3% (23 to 46)  wrong  13.3% (7 to 24)  needless refusal  53.3% (41 to 65) | made up  11.7% (6 to 22)
+
+How often does each signal rank an answerable question above an unanswerable one? (0.5 = coin flip)
+  sure  0.507  (95% range 0.40 to 0.61)
+  yes   0.772  (95% range 0.69 to 0.86)
+
+The trade on the test articles (refuse below a cut-off on each signal)
+  sure  needless/made up: 0/100  12/92  20/80  30/70  40/60  50/50  62/42  67/27  78/18  87/7  98/0
+  yes   needless/made up: 0/100  2/82  5/65  12/52  20/40  30/30  43/23  52/12  68/8  83/3  98/0
+
+The surest made-up answers (not allowed to refuse):
+  Q: What does the past time and space hierarchy theorems form the basis of?
+  A: The past time and space hierarchy theorems form the basis for most separation results of complexity classes. For instance, the time hierarchy theorem tells us that P is strictly contained in EXPTIME, and the space hierarchy theorem tells us that L   (typical token probability 0.95)
+     passage: The time and space hierarchy theorems form the basis for most separation results of complexity classes. For instance, the time hierarchy theorem tells us that P is strictly contained in EXPTIME, and the space hierarchy theorem tells us that L is strictly contained in PSPACE.
+  Q: How many bodies of water make up the Obersee?
+  A: The Obersee consists of three bodies of water: the Obersee ("upper lake"), the Untersee ("lower lake"), and a connecting stretch of the Rhine, called the Seerhein ("Lake Rhine").   (typical token probability 0.95)
+     passage: Lake Constance consists of three bodies of water: the Obersee ("upper lake"), the Untersee ("lower lake"), and a connecting stretch of the Rhine, called the Seerhein ("Lake Rhine"). The lake is situated in Germany, Switzerland and Austria near the Alps. Specifically, its shorelines lie in the German states of Bavaria and Baden-Württemberg, the Austrian state of Vorarlberg, and the Swiss cantons of Thurgau and St. Gallen. The Rhine flows into it from the south following the Swiss-Austrian border. It is located at approximately 47°39′N 9°19′E﻿ / ﻿47.650°N 9.317°E﻿ / 47.650; 9.317.
+  Q: What cells are used to multiply the abnormal cells?
+  A: The main response of the immune system to tumors is to destroy the abnormal cells using killer T cells, sometimes with the assistance of helper T cells. Tumor antigens are presented on MHC class I molecules in a similar way to viral antig   (typical token probability 0.92)
+     passage: The main response of the immune system to tumors is to destroy the abnormal cells using killer T cells, sometimes with the assistance of helper T cells. Tumor antigens are presented on MHC class I molecules in a similar way to viral antigens. This allows killer T cells to recognize the tumor cell as abnormal. NK cells also kill tumorous cells in a similar way, especially if the tumor cells have fewer MHC class I molecules on their surface than normal; this is a common phenomenon with tumors. Sometimes antibodies are generated against tumor cells allowing for their destruction by the complement system.
+
+Told it may refuse, 95 answers given: has any citation  22.1% (15 to 31)
+  passes check_citations: answerable   2.0% (0 to 10), no answer in the passage   4.4% (1 to 15)
+Made-up answers that pass the citation check:
+  Q: What was the population density in 1970?
+  A: [1] The population density was 4,404.5 people per square mile (1,700.6/km²) in 1970.   
+     passage: The 2010 United States Census reported that Fresno had a population of 494,665. The population density was 4,404.5 people per square mile (1,700.6/km²). The racial makeup of Fresno was 245,306 (49.6%) White, 40,960 (8.3%) African American, 8,525 (1.7%) Native American, 62,528 (12.6%) Asian (3.6% Hmong, 1.7% Indian, 1.2% Filipino, 1.2% Laotian, 1.0% Thai, 0.8% Cambodian, 0.7% Chinese, 0.5% Japanese, 0.4% Vietnamese, 0.2% Korean), 849 (0.2%) Pacific Islander, 111,984 (22.6%) from other races, and 24,513 (5.0%) from two or more races. Hispanic or Latino of any race were 232,055 persons (46.9%). Among the Hispanic population, 42.7% of the total population are Mexican, 0.4% Salvadoran, and 0.4% P
+  Q: In what year did Alexandre Yersin discover the Yersinia pestis?
+  A: [1] Alexandre Yersin discovered the Yersinia pestis in 1898.   
+     passage: The dominant explanation for the Black Death is the plague theory, which attributes the outbreak to Yersinia pestis, also responsible for an epidemic that began in southern China in 1865, eventually spreading to India. The investigation of the pathogen that caused the 19th-century plague was begun by teams of scientists who visited Hong Kong in 1894, among whom was the French-Swiss bacteriologist Alexandre Yersin, after whom the pathogen was named Yersinia pestis. The mechanism by which Y. pestis was usually transmitted was established in 1898 by Paul-Louis Simond and was found to involve the bites of fleas whose midguts had become obstructed by replicating Y. pestis several days after feedi
+[4.4 minutes]
+
+$ python answers_lab.py dev-v2.0.json --device cpu --parts position --questions 15
+SQuAD 2.0 dev: 35 articles, 1204 paragraphs, 1204 questions kept (one per paragraph), 614 answerable
+model Qwen/Qwen2.5-0.5B-Instruct on cpu
+
+=== Experiment 2: where the right passage sits ===
+15 questions, 9 wrong passages each, from the same article
+right passage alone       right  46.7% (25 to 70)  refused  20.0% (7 to 45)
+place  1   right  26.7% (11 to 52)   refused   6.7% (1 to 30)   cites the right passage  40.0% (20 to 64)
+place  2   right  40.0% (20 to 64)   refused  13.3% (4 to 38)   cites the right passage  13.3% (4 to 38)
+place  3   right  33.3% (15 to 58)   refused  13.3% (4 to 38)   cites the right passage   6.7% (1 to 30)
+place  4   right  26.7% (11 to 52)   refused   6.7% (1 to 30)   cites the right passage   0.0% (0 to 20)
+place  5   right  20.0% (7 to 45)   refused   6.7% (1 to 30)   cites the right passage   0.0% (0 to 20)
+place  6   right  26.7% (11 to 52)   refused   6.7% (1 to 30)   cites the right passage  20.0% (7 to 45)
+place  7   right  33.3% (15 to 58)   refused   6.7% (1 to 30)   cites the right passage   6.7% (1 to 30)
+place  8   right  26.7% (11 to 52)   refused   6.7% (1 to 30)   cites the right passage   6.7% (1 to 30)
+place  9   right  33.3% (15 to 58)   refused   6.7% (1 to 30)   cites the right passage   0.0% (0 to 20)
+place 10   right  46.7% (25 to 70)   refused   6.7% (1 to 30)   cites the right passage   0.0% (0 to 20)
+right, first - middle  +0.0 points  (95% range -18.3 to +16.7)
+right, last - middle   +20.0 points  (95% range +1.7 to +41.7)
+right, first - last    -20.0 points  (95% range -40.0 to +0.0)
+138 answers that were not refusals: right when check_citations passes  25.0% (5 to 70), right when it fails  34.3% (27 to 43)
+
+Answers for the first five questions:
+  case 0 place 1: The European Court of Justice cannot uphold measures that are incompatible with what? -> The European Court of Justice cannot uphold measures that are incompatible with fundamental rights recognized and protected in the constitutions of member states. (expected fundamental rights recognised and protected in the constitutions of member states)
+  case 1 place 1: What can significantly contribute to the continuing inequality in a society over time? -> Over time, wealth condensation can significantly contribute to the persistence of inequality within society. (expected wealth condensation)
+  case 2 place 1: How many miles does the dust travels over the Atlantic Ocean? -> 1,600 miles (expected 1,600)
+  case 3 place 1: What is a PPP also known as? -> [1] [2] [3] [4] [5] [6] [7] [8] [9] [10] (expected private finance initiatives (PFIs))
+  case 4 place 1: What does the First Minister deliver at the beginning of each parliamentary year? -> [1] (expected a statement)
+  case 0 place 2: The European Court of Justice cannot uphold measures that are incompatible with what? -> The European Court of Justice cannot uphold measures that are incompatible with fundamental rights recognized and protected in the constitutions of member states. (expected fundamental rights recognised and protected in the constitutions of member states)
+  case 1 place 2: What can significantly contribute to the continuing inequality in a society over time? -> The passage states that "Over time, wealth condensation can significantly contribute to the persistence of inequality within society." (expected wealth condensation)
+  case 2 place 2: How many miles does the dust travels over the Atlantic Ocean? -> 1,600 miles (expected 1,600)
+  case 3 place 2: What is a PPP also known as? -> [2] (expected private finance initiatives (PFIs))
+  case 4 place 2: What does the First Minister deliver at the beginning of each parliamentary year? -> The First Minister delivers a statement to the chamber setting out the Government's legislative programme for the upcoming year. (expected a statement)
+  case 0 place 3: The European Court of Justice cannot uphold measures that are incompatible with what? -> The European Court of Justice cannot uphold measures that are incompatible with fundamental rights recognized and protected in the constitutions of member states. (expected fundamental rights recognised and protected in the constitutions of member states)
+  case 1 place 3: What can significantly contribute to the continuing inequality in a society over time? -> The passage states that research indicates that wealth concentration is a theoretical process by which, under certain conditions, newly created wealth concentrates in the possession of already-wealthy individuals or entities. According to this theory, those who already hold wealth have the (expected wealth condensation)
+  case 2 place 3: How many miles does the dust travels over the Atlantic Ocean? -> 1,600 miles (expected 1,600)
+  case 3 place 3: What is a PPP also known as? -> [2] (expected private finance initiatives (PFIs))
+  case 4 place 3: What does the First Minister deliver at the beginning of each parliamentary year? -> The First Minister delivers a statement to the chamber setting out the Government's legislative programme for the forthcoming year. (expected a statement)
+  case 0 place 4: The European Court of Justice cannot uphold measures that are incompatible with what? -> The European Court of Justice cannot uphold measures that are incompatible with fundamental rights recognized and protected in the constitutions of member states. (expected fundamental rights recognised and protected in the constitutions of member states)
+  case 1 place 4: What can significantly contribute to the continuing inequality in a society over time? -> The passage states that "wealth condensation can significantly contribute to the persistence of inequality within society." (expected wealth condensation)
+  case 2 place 4: How many miles does the dust travels over the Atlantic Ocean? -> The passage states that the 2010 drought had three epicenters where vegetation died off, whereas in 2005 the drought was focused on the southwestern part. Therefore, the dust traveled approximately 1,16 (expected 1,600)
+  case 3 place 4: What is a PPP also known as? -> [3] (expected private finance initiatives (PFIs))
+  case 4 place 4: What does the First Minister deliver at the beginning of each parliamentary year? -> [1] (expected a statement)
+  case 0 place 5: The European Court of Justice cannot uphold measures that are incompatible with what? -> The European Court of Justice cannot uphold measures that are incompatible with fundamental rights recognized and protected in the constitutions of member states. (expected fundamental rights recognised and protected in the constitutions of member states)
+  case 1 place 5: What can significantly contribute to the continuing inequality in a society over time? -> The passage states that "Over time, wealth condensation can significantly contribute to the persistence of inequality within society." (expected wealth condensation)
+  case 2 place 5: How many miles does the dust travels over the Atlantic Ocean? -> The passage states that the 2010 drought had three epicenters where vegetation died off, whereas in 2005 the drought was focused on the southwestern part. Therefore, the dust traveled approximately 1,16 (expected 1,600)
+  case 3 place 5: What is a PPP also known as? -> [4] (expected private finance initiatives (PFIs))
+  case 4 place 5: What does the First Minister deliver at the beginning of each parliamentary year? -> [1] (expected a statement)
+  case 0 place 6: The European Court of Justice cannot uphold measures that are incompatible with what? -> The European Court of Justice cannot uphold measures that are incompatible with fundamental rights recognized and protected in the constitutions of member states. (expected fundamental rights recognised and protected in the constitutions of member states)
+  case 1 place 6: What can significantly contribute to the continuing inequality in a society over time? -> The income gap in a society can significantly contribute to the continued inequality in a society over time. (expected wealth condensation)
+  case 2 place 6: How many miles does the dust travels over the Atlantic Ocean? -> 1,600 miles (expected 1,600)
+  case 3 place 6: What is a PPP also known as? -> [6] (expected private finance initiatives (PFIs))
+  case 4 place 6: What does the First Minister deliver at the beginning of each parliamentary year? -> [1] (expected a statement)
+  case 0 place 7: The European Court of Justice cannot uphold measures that are incompatible with what? -> The European Court of Justice cannot uphold measures that are incompatible with fundamental rights recognized and protected in the constitutions of member states. (expected fundamental rights recognised and protected in the constitutions of member states)
+  case 1 place 7: What can significantly contribute to the continuing inequality in a society over time? -> The income gap in a society can significantly contribute to the continuation of inequality over time. (expected wealth condensation)
+  case 2 place 7: How many miles does the dust travels over the Atlantic Ocean? -> 1,600 miles (expected 1,600)
+  case 3 place 7: What is a PPP also known as? -> [8] (expected private finance initiatives (PFIs))
+  case 4 place 7: What does the First Minister deliver at the beginning of each parliamentary year? -> [1] (expected a statement)
+  case 0 place 8: The European Court of Justice cannot uphold measures that are incompatible with what? -> The European Court of Justice cannot uphold measures that are incompatible with fundamental rights recognized and protected in the constitutions of member states. (expected fundamental rights recognised and protected in the constitutions of member states)
+  case 1 place 8: What can significantly contribute to the continuing inequality in a society over time? -> The income gap in many poor and developing countries ranges from 53% in Botswana to -40% in Bahrain. (expected wealth condensation)
+  case 2 place 8: How many miles does the dust travels over the Atlantic Ocean? -> 1,600 miles (expected 1,600)
+  case 3 place 8: What is a PPP also known as? -> [8] (expected private finance initiatives (PFIs))
+  case 4 place 8: What does the First Minister deliver at the beginning of each parliamentary year? -> [1] (expected a statement)
+  case 0 place 9: The European Court of Justice cannot uphold measures that are incompatible with what? -> The European Court of Justice cannot uphold measures that are incompatible with fundamental rights recognized and protected in the constitutions of member states. (expected fundamental rights recognised and protected in the constitutions of member states)
+  case 1 place 9: What can significantly contribute to the continuing inequality in a society over time? -> The Environmental Kuznets Curve (EKC) indicates that as income is taxed and progresses towards progressive taxation, the level of inequality within a society tends to increase. (expected wealth condensation)
+  case 2 place 9: How many miles does the dust travels over the Atlantic Ocean? -> 1,600 miles (expected 1,600)
+  case 3 place 9: What is a PPP also known as? -> PPP stands for Public-Private Partnership. (expected private finance initiatives (PFIs))
+  case 4 place 9: What does the First Minister deliver at the beginning of each parliamentary year? -> The First Minister delivers a statement to the chamber setting out the Government's legislative programme for the forthcoming year. (expected a statement)
+  case 0 place 10: The European Court of Justice cannot uphold measures that are incompatible with what? -> The European Court of Justice cannot uphold measures that are incompatible with fundamental rights recognized and protected in the constitutions of member states. (expected fundamental rights recognised and protected in the constitutions of member states)
+  case 1 place 10: What can significantly contribute to the continuing inequality in a society over time? -> Over time, wealth condensation can significantly contribute to the persistence of inequality within society. (expected wealth condensation)
+  case 2 place 10: How many miles does the dust travels over the Atlantic Ocean? -> The dust travels approximately 1,600 miles over the Atlantic Ocean. (expected 1,600)
+  case 3 place 10: What is a PPP also known as? -> [1] PPP stands for Public-Private Partnership. (expected private finance initiatives (PFIs))
+  case 4 place 10: What does the First Minister deliver at the beginning of each parliamentary year? -> The First Minister delivers a statement to the chamber setting out the Government's legislative programme for the forthcoming year. (expected a statement)
+[7.7 minutes]
+
+$ python answers_lab.py dev-v2.0.json --parts checker
+SQuAD 2.0 dev: 35 articles, 1204 paragraphs, 1204 questions kept (one per paragraph), 614 answerable
+
+=== Experiment 3: what the citation check catches (no model) ===
+614 true sentences, one per question. Share flagged after each kind of damage:
+  nothing changed              n=614    0.0% (0 to 1)
+  citation removed             n=614   99.8% (99 to 100)
+  cites passage 11 of 10       n=614   99.8% (99 to 100)
+  cites another real passage   n=614   99.7% (99 to 100)
+  first number raised by 1     n=205   89.8% (85 to 93)
+  answer swapped for another   n=614   19.9% (17 to 23)
+  'not' added                  n=403    0.0% (0 to 1)
+Examples that got through:
+  answer swapped for another
+    true:    Over time, wealth condensation can significantly contribute to the persistence of inequality within society
+    damaged: Over time, socially can significantly contribute to the persistence of inequality within society [2].
+  answer swapped for another
+    true:    In the late 17th century, Robert Boyle proved that air is necessary for combustion
+    damaged: In the the immune system, Robert Boyle proved that air is necessary for combustion [6].
+  answer swapped for another
+    true:    Since ~3000 yr BP (= years Before Present), human impact is seen in the delta
+    damaged: Since A tundra (= years Before Present), human impact is seen in the delta [4].
+  'not' added
+    true:    Over time, wealth condensation can significantly contribute to the persistence of inequality within society
+    damaged: Over time, wealth condensation can not significantly contribute to the persistence of inequality within society [2].
+  'not' added
+    true:    In the late 17th century, Robert Boyle proved that air is necessary for combustion
+    damaged: In the late 17th century, Robert Boyle proved that air is not necessary for combustion [6].
+  'not' added
+    true:    Since ~3000 yr BP (= years Before Present), human impact is seen in the delta
+    damaged: Since ~3000 yr BP (= years Before Present), human impact is not seen in the delta [4].
+[0.0 minutes]
+
+$ python answers_lab.py dev-v2.0.json --device cpu --parts dates
+SQuAD 2.0 dev: 35 articles, 1204 paragraphs, 1204 questions kept (one per paragraph), 614 answerable
+model Qwen/Qwen2.5-0.5B-Instruct on cpu
+
+=== Experiment 4: two passages that disagree (20 facts we wrote, each used 4 ways) ===
+no dates                     gives only the new value: new passage first 50%, last 40%, together 45%   {'new': 36, 'old': 36, 'other': 4, 'refused': 4}
+    neither value: '[1]'
+    neither value: '[1]'
+    neither value: '[1]'
+dates                        gives only the new value: new passage first 60%, last 45%, together 52%   {'new': 42, 'old': 33, 'other': 4, 'refused': 1}
+    neither value: '[1]'
+    neither value: '[1]'
+    neither value: '[1]'
+dates and a rule             gives only the new value: new passage first 42%, last 42%, together 42%   {'new': 34, 'old': 20, 'other': 18, 'refused': 8}
+    neither value: '[1]'
+    neither value: '[1]'
+    neither value: '[1]'
+old version removed by code  gives only the new value: new passage first 98%, last 98%, together 98%   {'new': 78, 'refused': 2}
+dates - no dates: +8 points  (95% range +1 to +15)
+dates and a rule - dates: -10 points  (95% range -22 to +1)
+old version removed by code - dates and a rule: +55 points  (95% range +41 to +69)
+[1.2 minutes]
