@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Four example ranges compared with zero and a margin of minus one point" font-family="Helvetica, Arial, sans-serif">
+<rect width="640" height="280" fill="#ffffff"/>
+<text x="320" y="24" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Four places where the range can land</text>
+<line x1="330" y1="44" x2="330" y2="226" stroke="#222" stroke-width="2"/>
+<line x1="270" y1="44" x2="270" y2="226" stroke="#888" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="330" y="246" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">0</text>
+<text x="270" y="246" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">-1</text>
+<text x="320" y="268" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">accuracy of B minus accuracy of A, in points (drawing, not results)</text>
+<line x1="354.0" y1="66" x2="486.0" y2="66" stroke="#2b6cb0" stroke-width="4"/>
+<circle cx="420.0" cy="66" r="6" fill="#2b6cb0"/>
+<text x="500.0" y="70" font-size="13" text-anchor="start" fill="#2b6cb0" font-weight="normal">better</text>
+<line x1="162.0" y1="112" x2="300.0" y2="112" stroke="#c0392b" stroke-width="4"/>
+<circle cx="231.0" cy="112" r="6" fill="#c0392b"/>
+<text x="148.0" y="116" font-size="13" text-anchor="end" fill="#c0392b" font-weight="normal">worse</text>
+<line x1="288.0" y1="158" x2="420.0" y2="158" stroke="#2f855a" stroke-width="4"/>
+<circle cx="354.0" cy="158" r="6" fill="#2f855a"/>
+<text x="434.0" y="162" font-size="13" text-anchor="start" fill="#2f855a" font-weight="normal">not worse by more than 1 point</text>
+<line x1="216.0" y1="204" x2="426.0" y2="204" stroke="#b7791f" stroke-width="4"/>
+<circle cx="321.0" cy="204" r="6" fill="#b7791f"/>
+<text x="440.0" y="208" font-size="13" text-anchor="start" fill="#b7791f" font-weight="normal">cannot tell</text>
+</svg>
