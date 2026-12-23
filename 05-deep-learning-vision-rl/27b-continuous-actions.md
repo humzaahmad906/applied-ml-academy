@@ -33,7 +33,7 @@ and we allow only -1, 0 and 1. The best bin is 0, with value 0.91. The best torq
 - **Bins multiply.** One joint with 11 levels needs 11 outputs. Seven joints together need $11^7 = 19{,}487{,}171$.
 - **Bins do not know their neighbours.** Torque 0.2 and 0.3 do nearly the same, yet the network learns them as separate outputs.
 
-For one or two joints, bins are a fair choice.
+For one or two joints, bins are fine.
 
 ## 2. Climb the critic
 
@@ -261,7 +261,7 @@ The **value gap** is the critic's prediction for the starting states, minus the 
 - **The gap falls with twin critics, and the score rises:** too much optimism was hurting, and the minimum helped.
 - **The gap falls, and the score stays:** the critic was wrong, but the order of the actions was still good enough.
 - **Entropy helps only on some seeds:** look at the five scores. The gain can be fewer failures, not better successes.
-- **PPO is behind at equal steps and level at ten times the steps:** that is the trade of section 9. If PPO also needs fewer seconds, SAC won only because we counted steps.
+- **PPO is behind at equal steps and level at ten times the steps:** that is the trade of section 9. Compare the seconds too.
 
 Six agents give several comparisons, so do not celebrate a single p-value of 0.04.
 
@@ -298,7 +298,7 @@ The border is moving. [FastTD3](https://arxiv.org/abs/2505.22642) (2025) runs TD
 
 **3. Another temperature.** For $Q_1 = 1$ and $Q_2 = 0$, which $\alpha$ gives $p = 0.9$? (Answer: $\ln(0.9/0.1) = 2.197$, so $\alpha = 1/2.197 = 0.455$.)
 
-**4. Find the bug.** A colleague stores the log-density with each step and uses it in the critic's target. Why is that wrong? (Answer: the target needs the entropy of the *current* policy at $s'$, with a fresh action. The stored number belongs to an old policy, and to the action at $s$.)
+**4. Find the bug.** A colleague stores each step's log-density and uses it in the critic's target. Why is that wrong? (Answer: the target needs a fresh action of the *current* policy at $s'$. The stored number belongs to an old policy and to $s$.)
 
 **5. In code.** Remove the correction from `SquashedActor` and run `one`. Before you do, write down what the printed entropy should do.
 
@@ -308,12 +308,6 @@ The border is moving. [FastTD3](https://arxiv.org/abs/2505.22642) (2025) runs TD
 <summary>Why may SAC reuse old steps when PPO may not?</summary>
 
 A stored step says what the world did after an action. SAC's critic asks what the current policy would do next and draws that action fresh. PPO's gradient needs actions drawn from the current policy, or one close to it.
-</details>
-
-<details>
-<summary>Is the smaller of two critics an unbiased estimate?</summary>
-
-No. It tends to be too low. The actor runs toward values that are too high and spreads them, and avoids those that are too low.
 </details>
 
 ## Summary
