@@ -1,6 +1,6 @@
-"""Not run yet on the real data. Scores with closed labels only, an early label, and an estimate without labels.
+"""Not run yet on the real workbook. Scores with closed labels only, an early label, and an estimate without labels.
 
-The functions were tried on small made-up tables. The replay of the live weeks was not run.
+Tried on small made-up tables and on the invented shop of shop_lab.toy_orders, to see that the code works.
 
 pip install pandas numpy pyarrow openpyxl scikit-learn
 python late_labels_lab.py            # the real live weeks; needs the workbook from lesson 10.1
@@ -21,7 +21,7 @@ def closed(log, now, days=30):
 def add_labels(log, orders, days=30):
     """Adds `label`: 1 if the customer has an uncancelled purchase in [as_of, as_of + days), else 0.
 
-    It cannot know whether the window is over. Call `closed` first, with the same `days`.
+    It cannot know whether the window is over. Call `closed` first, with at least as many days.
     """
     buys = orders[~orders["cancelled"] & orders["customer"].notna()]
     times = {c: np.sort(t.to_numpy()) for c, t in buys.groupby("customer")["time"]}
@@ -92,7 +92,14 @@ def replay(change=None):
         orders = leavers(orders, pd.Timestamp("2011-10-10"))
         print("INJECTED: half of the customers stop buying on 10 October\n")
     past_days = [d for s in ("valid", "test") for d in pd.date_range(*SPLITS[s], freq="7D")]
-    history = add_labels(score(past_days), orders, days=7)          # what the old weeks looked like after 7 days
+    past = score(past_days)
+    history = add_labels(past, orders, days=7)                      # what the old weeks looked like after 7 days
+    print("Before launch: can we trust the estimate? All of these labels are closed")
+    for as_of, week in add_labels(past, orders).groupby("as_of"):
+        loss = loss_per_row(week["label"], week["p"])
+        low, high = mean_range(loss)
+        print(f"   {as_of.date()}  estimate {expected_log_loss(week['p']):.4f}  true {loss.mean():.4f} ({low:.4f} to {high:.4f})")
+    print()
     live = pd.date_range(*SPLITS["live"], freq="7D")
     log = score(live)
 

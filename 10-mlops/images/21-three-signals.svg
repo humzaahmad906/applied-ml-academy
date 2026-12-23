@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 260" width="780" height="260" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A time line for one list. On day 0 there is an estimate without labels, which is blind to a changed relation. On day 7 an early label, which answers a different question. On day 30 the true score, which is honest and late."><rect width="780" height="260" fill="#ffffff"/>
+<path d="M60 180 H740" stroke="#666666" stroke-width="1.5"/><path d="M739 175 L739 185 L748 180 Z" fill="#666666"/>
+<path d="M100 122 V174 M264 122 V174 M650 122 V174" stroke="#666666" stroke-width="1.5"/>
+<circle cx="100" cy="180" r="6" fill="#257de0"/><circle cx="264" cy="180" r="6" fill="#f47230"/><circle cx="650" cy="180" r="6" fill="#00b894"/>
+<text x="100" y="208" font-size="13" fill="#191919" text-anchor="middle">day 0</text>
+<text x="264" y="208" font-size="13" fill="#191919" text-anchor="middle">day 7</text>
+<text x="650" y="208" font-size="13" fill="#191919" text-anchor="middle">day 30</text>
+<text x="457" y="172" font-size="12" fill="#666666" text-anchor="middle">labels still open: leave the chart empty</text>
+<rect x="20" y="36" width="160" height="86" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="100" y="60" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Estimate</text>
+<text x="100" y="82" font-size="12" fill="#191919" text-anchor="middle">needs no label</text>
+<text x="100" y="102" font-size="12" fill="#191919" text-anchor="middle">trusts the model</text>
+<rect x="196" y="36" width="180" height="86" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="286" y="60" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Early label</text>
+<text x="286" y="82" font-size="12" fill="#191919" text-anchor="middle">a different question</text>
+<text x="286" y="102" font-size="12" fill="#191919" text-anchor="middle">trusts the old timing</text>
+<rect x="560" y="36" width="180" height="86" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/>
+<text x="650" y="60" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">True score</text>
+<text x="650" y="82" font-size="12" fill="#191919" text-anchor="middle">closed labels only</text>
+<text x="650" y="102" font-size="12" fill="#191919" text-anchor="middle">honest and late</text>
+<text x="100" y="236" font-size="12" fill="#666666" text-anchor="middle">the list goes out</text>
+</svg>
