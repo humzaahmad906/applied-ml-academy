@@ -9,7 +9,7 @@ By the end you will be able to:
 - show on paper that two linear layers in a row are one layer
 - use the determinant to say whether a 2×2 map can be undone
 
-**You need:** linear combinations (lesson 2.1) and the dot product (lesson 2.2). **Time:** about 2 hours with the lab.
+**You need:** linear combinations ([lesson 2.1](01-vectors.md)) and the dot product ([lesson 2.2](02-dot-products.md)). **Time:** about 2 hours with the lab.
 
 The code is in [`code/matrix_maps_lab.py`](code/matrix_maps_lab.py). It uses only NumPy.
 
@@ -55,7 +55,7 @@ A **map** is a rule that takes a vector in and gives a vector out. We write $T(x
 1. **It keeps sums.** $T(u + v) = T(u) + T(v)$. Add first and then map, or map first and then add: same result.
 2. **It keeps scaling.** $T(c\,u) = c\,T(u)$. An arrow three times as long lands three times as far out.
 
-These look modest, but they are strict. Three rules that break them:
+Three rules that break them:
 
 - **A shift**, $T(x) = x + 1$ on single numbers. $T(1) + T(1) = 4$, but $T(1 + 1) = 3$.
 - **Squaring**, $T(x) = x^2$. $T(2) = 4$, but $2\,T(1) = 2$.
@@ -107,7 +107,7 @@ $$
 
 You did this sum in lesson 2.1. A matrix times a vector is a linear combination of the columns.
 
-![A square grid before and after the map A. The unit square becomes a slanted parallelogram, and the point (1,2) moves to (4,7).](images/matrix-map-grid.svg)
+![A square grid before and after the map A. The unit square becomes a slanted parallelogram.](images/matrix-map-grid.svg)
 
 Before the map, the point $[1,2]$ is one step along the first arrow and two along the second. After it, the same is true of the new arrows.
 
@@ -152,15 +152,15 @@ $$
 e_1 = \tfrac12\big([1,1] + [1,-1]\big), \qquad e_2 = \tfrac12\big([1,1] - [1,-1]\big)
 $$
 
-Because the map is linear, the same recipe works on the outputs:
+The map is linear, so the same recipe works on the outputs:
 
 $$
 T(e_1) = \tfrac12\big([3,4] + [1,-2]\big) = [2,1], \qquad T(e_2) = \tfrac12\big([3,4] - [1,-2]\big) = [1,3]
 $$
 
-The columns are $[2,1]$ and $[1,3]$. It is our matrix $A$ again.
+The columns are $[2,1]$ and $[1,3]$. It is $A$ again.
 
-This works for any two arrows that do not lie on one line. If they do, no mix of them reaches the other directions, and you cannot know what the map does there (lesson 2.5).
+This works for any two arrows that do not lie on one line. If they do, no mix of them reaches the other directions, and you cannot know what the map does there ([lesson 2.5](05-rank.md)).
 
 ## 5. One map after another
 
@@ -411,12 +411,6 @@ For positive numbers ReLU changes nothing, so on that data the network is one af
 <summary>In ABx, which map is done first, and why must the inner sizes agree?</summary>
 
 $B$ first, as it is next to $x$. Its outputs are $A$'s inputs, so $A$ must have as many columns as $B$ has rows.
-</details>
-
-<details>
-<summary>Your deep model has no activation functions. What do you know about it?</summary>
-
-It can compute only what one linear layer can. If a middle layer is narrow, it may be able to compute less.
 </details>
 
 ## Summary
