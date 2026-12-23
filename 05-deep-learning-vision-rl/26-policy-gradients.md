@@ -84,7 +84,7 @@ $$
 
 The unknown world still matters, because it decides which episodes we see and what they pay. But we never need its formula.
 
-**Read it as an instruction.** $\nabla \ln \pi_\theta(a_t \mid s_t)$ is the direction that makes the chosen action more likely. Multiply it by the score of the episode. A high score gives a strong push, a low score a weak one, a negative score pushes the other way.
+**Read it as an instruction.** $\nabla \ln \pi_\theta(a_t \mid s_t)$ is the direction that makes the chosen action more likely. Multiply it by the score of the episode. A high score gives a strong push, a negative one pushes the other way.
 
 One warning. This looks like the classifier loss from lesson 5.3, with the taken action as the label. But the "labels" were drawn from the model itself, so the formula only holds for episodes played by the **current** policy. After one update, the old episodes come from another policy. That is why each batch is used once and thrown away. Lesson 5.27 is about getting around this.
 
@@ -122,7 +122,7 @@ $$
 = r\, \nabla 1 = 0
 $$
 
-The first step uses the trick backwards. The last one holds because chances always add up to 1. Remember this line. **The slope of the log-chance averages to zero in every state.** We need it again in a moment.
+The first step uses the trick backwards. The last one holds because chances always add up to 1. **The slope of the log-chance averages to zero in every state.** We need this again soon.
 
 So each action only gets the rewards that follow it, called the **reward-to-go**. That is the return $G_t$ from lesson 5.24:
 
@@ -144,7 +144,7 @@ $$
 
 **Proof that the mean stays the same.** We subtracted $\nabla \ln \pi(a_t \mid s_t)\, b(s_t)$. In a given state, $b(s_t)$ is a fixed number, exactly like the old reward $r$ above. The same line gives $b(s_t) \times \nabla 1 = 0$.
 
-The proof puts no condition on $b$ except that the action does not enter it. **Even a bad baseline is unbiased.** It can only be useless or noisy, never wrong on average.
+The proof only needs that the action does not enter $b$. **Even a bad baseline is unbiased.** It can be noisy, never wrong on average.
 
 **By hand.** Use $b = 2$, the average reward. An episode now gives
 
@@ -202,7 +202,7 @@ for t, (s, a, _) in enumerate(steps):
 
 > Run it yourself: `python pg_lab.py exact`
 
-It compares the mean of the estimate with the gradient from autograd for three weights: the whole reward, the reward-to-go, and the reward-to-go minus the value. The proofs say that all three errors must be at the level of rounding. If one is not, there is a bug in the code or in the proof. Then compare the three variances.
+It compares the mean of the estimate with the gradient from autograd for three weights: the whole reward, the reward-to-go, and the reward-to-go minus the value. The proofs say that all three errors must be at the level of rounding. If one is not, there is a bug. Then compare the three variances.
 
 ### Then CartPole
 
@@ -252,7 +252,7 @@ For an untrained and a part-trained policy, it plays 100 batches of 8 episodes. 
 - The baselines were fitted on 100 other episodes and then frozen.
 - The discount is 1. With a smaller one, the whole reward and the reward-to-go would aim at different gradients.
 
-The script prints the total variance over all weights, and the squared length of the mean gradient. Read the two together. The measured mean still contains noise of about the variance divided by 100, so if its squared length is not clearly larger than that, the true gradient is lost in the noise.
+The script prints the total variance over all weights, and the squared length of the mean gradient. If that length is not clearly larger than the variance divided by 100 (the noise left in the mean), the true gradient is lost in the noise.
 
 If the learned baseline has a clearly lower variance than the single mean, it knows something about the state. If any baseline is *worse* than none, think of the table in section 6, and check the fit.
 
@@ -279,7 +279,7 @@ How to read it:
 
 ## 9. Where it breaks
 
-**Scaling the returns inside each episode.** You will see this line in many tutorials: subtract the episode's mean return and divide by its spread. Take a poor episode with reward-to-go 3, 2, 1 and a great one with 30, 20, 10. The first has mean 2 and spread 1, the second mean 20 and spread 10. After scaling, **both are 1, 0, -1.** The information about which episode was good is gone. Every episode, even a perfect one, now punishes its last actions. If a value network also learns these numbers as targets, the same state gets a different target in each episode.
+**Scaling the returns inside each episode.** You will see this line in many tutorials: subtract the episode's mean return and divide by its spread. Take a poor episode with reward-to-go 3, 2, 1 and a great one with 30, 20, 10. The first has mean 2 and spread 1, the second mean 20 and spread 10. After scaling, **both are 1, 0, -1.** The information about which episode was good is gone. Every episode, even a perfect one, now punishes its last actions. A value network trained on these numbers gets a different target for the same state in each episode.
 
 If you want to scale, do it over a whole batch of many episodes. All six numbers together have mean 11 and spread 11.7. The poor episode becomes about -0.68, -0.77, -0.85 and the great one 1.62, 0.77, -0.09. The difference between them survives.
 
@@ -327,7 +327,7 @@ Not as a baseline, if it was fitted on other data and the full return is used. I
 - Reward-to-go and a state baseline leave the mean unchanged, because the slope of the log-chance averages to zero.
 - A baseline usually lowers the variance a lot, but not always. Measure it at a fixed policy.
 - Scale returns over a batch, never inside one episode.
-- Compare methods with equal steps, equal tuning and several seeds, and show every seed.
+- Compare methods with equal steps, equal tuning and several seeds.
 
 **Next: [5.27 Actor-critic and PPO](27-ppo.md).** We stop waiting for the end of the episode, and learn how to take many steps on one batch without breaking the policy.
 
