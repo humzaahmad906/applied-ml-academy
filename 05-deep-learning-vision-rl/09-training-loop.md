@@ -9,7 +9,7 @@ for images, labels in loader:
     optimizer.step()
 ```
 
-It runs. No error, no warning. The loss may even fall for a while. But nobody clears the gradients, so every step uses the sum of all gradients since the start.
+It runs without a warning. The loss may even fall for a while. But nobody clears the gradients, so every step uses the sum of all gradients since the start.
 
 A training loop is about ten lines long, and most mistakes in it are silent like this one. So we build each piece ourselves, and end up with a small file that the rest of the course imports.
 
@@ -84,7 +84,7 @@ def mlp_model(hidden=256):
     return nn.Sequential(nn.Flatten(), Linear(784, hidden), nn.ReLU(), Linear(hidden, 10))
 ```
 
-**Count the weights by hand** before you trust any model. Layer one has $784 \times 256 + 256 = 200{,}960$. The second has $256 \times 10 + 10 = 2{,}570$. Together 203,530. A plain linear model has $784 \times 10 + 10 = 7{,}850$, about 26 times fewer. If `sum(p.numel() for p in model.parameters())` disagrees with your paper, find out why before training.
+**Count the weights by hand** before you trust any model. Layer one has $784 \times 256 + 256 = 200{,}960$. The second has $256 \times 10 + 10 = 2{,}570$. Together 203,530. A plain linear model has $784 \times 10 + 10 = 7{,}850$, about 26 times fewer. Compare with `sum(p.numel() for p in model.parameters())`.
 
 ### The layer that nobody trains
 
@@ -197,7 +197,7 @@ for epoch in range(epochs):
         seen += len(targets)
 ```
 
-Easy to miss:
+Details:
 
 - **`model.train()` is inside the epoch loop.** Validation switches the model to its other mode.
 - **`loss.item()`, not `loss`.** `loss` is a tensor that holds on to its whole graph. Adding it up as a tensor would keep the graphs of all 430 batches alive. `.item()` gives a plain number.
