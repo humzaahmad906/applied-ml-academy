@@ -1,11 +1,11 @@
 """Lesson 6.23: speculative decoding. The lab in this file has not been run on trained models yet.
 
     python speculative_lab.py check
-    python speculative_lab.py lab --target TARGET.pt --draft DRAFT.pt --tokenizer ../data/tokenizer.json \
-        --valid ../data/TinyStories-valid.txt
+    python speculative_lab.py train --layers 2 --out ../runs/draft.pt      # the draft
+    python speculative_lab.py train --layers 6 --out ../runs/target.pt     # only if you have no target
+    python speculative_lab.py lab --target ../runs/target.pt --draft ../runs/draft.pt
 
-A model file is a dictionary saved with torch.save:
-    {"config": the fields of block_lab.Config as a dictionary, "model": model.state_dict()}
+The data and the tokenizer of lessons 6.2 and 6.8 are read from ../data.
 
 Other lessons import speculative_generate from here.
 """
@@ -149,12 +149,25 @@ def speedup(alpha, k, c):
 
 # ---------------------------------------------------------------------------- the lab
 
+def train_model(args):
+    from block_lab import Config, TinyLM
+    from train_lab import load_ids, save_model, train
+    train_ids, val_ids = load_ids(args.data_dir, "train", 50), load_ids(args.data_dir, "valid", 5)
+    torch.manual_seed(0)
+    model = TinyLM(Config(n_layers=args.layers, norm="rms", ffn="swiglu", pos="rope"))
+    result = train(model, train_ids, val_ids, args.steps, 32, 1e-3, warmup=100)
+    log.info("%d layers, validation loss at the end: %.3f", args.layers, result["val_loss"][-1][1])
+    save_model(args.out, model)
+
+
 def lab(args):
-    from eval_lab import load_encoder, load_model, read_stories
+    from eval_lab import load_encoder, read_stories
+    from train_lab import load_model
     device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     target, draft = load_model(args.target, device), load_model(args.draft, device)
-    encode = load_encoder(args.tokenizer)
-    prompts = [encode(END + "\n" + s)[:args.prompt] for s in read_stories(args.valid, 4 * args.stories)]
+    encode = load_encoder(f"{args.data_dir}/tokenizer.json")
+    stories = read_stories(f"{args.data_dir}/TinyStories-valid.txt", 4 * args.stories)
+    prompts = [encode(END + "\n" + s)[:args.prompt] for s in stories]
     prompts = [p for p in prompts if len(p) == args.prompt][:args.stories]
     speculative_generate(target, draft, prompts[0], 4, args.new)               # warm up
 
@@ -247,17 +260,21 @@ def check():
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["check", "lab"])
+    parser.add_argument("command", choices=["check", "train", "lab"])
     parser.add_argument("--target")
     parser.add_argument("--draft")
-    parser.add_argument("--tokenizer", default="../data/tokenizer.json")
-    parser.add_argument("--valid", default="../data/TinyStories-valid.txt")
+    parser.add_argument("--data-dir", default="../data")
+    parser.add_argument("--layers", type=int, default=2)
+    parser.add_argument("--steps", type=int, default=3000)
+    parser.add_argument("--out", default="../runs/draft.pt")
     parser.add_argument("--stories", type=int, default=50)
     parser.add_argument("--prompt", type=int, default=32, help="prompt length in tokens")
     parser.add_argument("--new", type=int, default=128)
     args = parser.parse_args()
     if args.command == "check":
         check()
+    elif args.command == "train":
+        train_model(args)
     elif not (args.target and args.draft):
         parser.error("lab needs --target and --draft")
     else:
