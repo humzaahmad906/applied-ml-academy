@@ -1,4 +1,4 @@
-# 4.5 Preparing features
+# 4.5 Preparing Features
 
 A model does arithmetic. It cannot multiply "Lahore" by a weight, and it cannot add a missing value. So every table has to be turned into numbers first. Each choice you make here tells the model something about the world, and some of those statements are false.
 
@@ -26,7 +26,7 @@ $$
 
 The predictions are 0.35, 0.30 and 0.25. City B, by far the best, is predicted as average.
 
-Now a colleague numbers them differently: C = 1, A = 2, B = 3. The slope becomes $(0.6 - 0.1)/2 = 0.25$ and the predictions are 0.05 for C, 0.30 for A and 0.55 for B. Same customers, same model, very different answers.
+Now a colleague numbers them differently: C = 1, A = 2, B = 3. The slope becomes $(0.6 - 0.1)/2 = 0.25$ and the predictions are 0.05 for C, 0.30 for A and 0.55 for B. Same customers, same model.
 
 In the first numbering, the code 3 told the line that C is "three times A" and that B lies exactly between them. We never meant to say that.
 
@@ -98,7 +98,7 @@ $$
 
 The four normal values are squeezed into a strip 0.08 wide.
 
-`RobustScaler` uses the median (3) and the distance between the quarter points (4 - 2 = 2) instead. That gives -1, -0.5, 0, 0.5 and 48.5. The normal values keep their spread, but the outlier is still there. First find out whether 100 is a typing mistake or a very good customer.
+`RobustScaler` uses the median (3) and the distance between the quarter points (4 - 2 = 2) instead. That gives -1, -0.5, 0, 0.5 and 48.5. The outlier is still there, so first find out whether 100 is a typing mistake or a very good customer.
 
 ## 4. A missing value is information
 
@@ -162,7 +162,7 @@ This is called **smoothing**. With many real rows, the $m$ pretend rows hardly c
 
 ### The leak inside it
 
-Look at C again. Its only row was positive, and that made the encoding high. We then hand this number to the model as a *feature* for that same row. The model is looking at a blurred copy of the answer.
+Look at C again. Its only row was positive, and that made the encoding high. Now this number becomes a *feature* for that same row. The model is looking at a blurred copy of the answer.
 
 How strong is the copy? Changing a row's own label from 0 to 1 raises the encoding by
 
