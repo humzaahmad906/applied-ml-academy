@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 290" width="780" height="290" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Rules, question and handbook page are joined into one text for the model. The model proposes an action and code outside the model decides."><rect width="780" height="290" fill="#ffffff"/>
+<rect x="20" y="40" width="170" height="54" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="105.0" y="63.0" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Your rules</text>
+<text x="105.0" y="81.0" font-size="13" font-weight="normal" fill="#191919" text-anchor="middle">you wrote them</text>
+<rect x="20" y="116" width="170" height="54" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="105.0" y="139.0" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">The question</text>
+<text x="105.0" y="157.0" font-size="13" font-weight="normal" fill="#191919" text-anchor="middle">the customer wrote it</text>
+<rect x="20" y="192" width="170" height="54" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="105.0" y="215.0" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">A page from search</text>
+<text x="105.0" y="233.0" font-size="13" font-weight="normal" fill="#191919" text-anchor="middle">anyone may have written it</text>
+<rect x="238" y="108" width="140" height="70" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="308.0" y="139.0" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">One text</text>
+<text x="308.0" y="157.0" font-size="13" font-weight="normal" fill="#191919" text-anchor="middle">no borders inside</text>
+<rect x="426" y="108" width="130" height="70" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="491.0" y="139.0" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">The model</text>
+<text x="491.0" y="157.0" font-size="13" font-weight="normal" fill="#191919" text-anchor="middle">proposes</text>
+<rect x="604" y="108" width="156" height="70" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/>
+<text x="682.0" y="139.0" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Your code</text>
+<text x="682.0" y="157.0" font-size="13" font-weight="normal" fill="#191919" text-anchor="middle">decides</text>
+<path d="M190 67 H214.0 V143 H230" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M229 138 L229 148 L238 143 Z" fill="#666666"/>
+<path d="M190 143 H214.0 V143 H230" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M229 138 L229 148 L238 143 Z" fill="#666666"/>
+<path d="M190 219 H214.0 V143 H230" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M229 138 L229 148 L238 143 Z" fill="#666666"/>
+<path d="M378 143 H402.0 V143 H418" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M417 138 L417 148 L426 143 Z" fill="#666666"/>
+<path d="M556 143 H580.0 V143 H596" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M595 138 L595 148 L604 143 Z" fill="#666666"/>
+<text x="682" y="204" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">checks the action</text>
+<text x="682" y="221" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">against trusted data</text>
+<text x="308" y="204" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">the model cannot tell</text>
+<text x="308" y="221" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">who wrote which part</text>
+</svg>
