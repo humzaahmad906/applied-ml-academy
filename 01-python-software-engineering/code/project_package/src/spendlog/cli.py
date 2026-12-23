@@ -49,7 +49,7 @@ def limit_lines(summary: dict[str, int], limits: dict[str, int]) -> list[str]:
     ]
 
 
-def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = None) -> int:
+def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None) -> int:
     """Run the command. Return 0 if it worked, 1 if the file or a setting is bad."""
     parser = argparse.ArgumentParser(prog="spendlog", description="Add up spending per category.")
     parser.add_argument("file", type=Path, help="a CSV file: date,category,amount,note")
@@ -57,7 +57,7 @@ def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = 
     args = parser.parse_args(argv)
 
     try:
-        settings = Settings.from_env(os.environ if environ is None else environ)
+        settings = Settings.from_env(os.environ if env is None else env)
     except ValueError as error:
         print(f"spendlog: {error}", file=sys.stderr)
         return 1

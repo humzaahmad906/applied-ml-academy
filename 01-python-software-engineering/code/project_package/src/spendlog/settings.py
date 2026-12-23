@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 
 from spendlog.core import parse_amount
 
-LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR")
+LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")
 
 
 def parse_limits(text: str) -> dict[str, int]:
@@ -30,13 +30,19 @@ class Settings:
     log_level: str = "WARNING"
 
     @classmethod
-    def from_env(cls, environ: Mapping[str, str]) -> "Settings":
-        """Build the settings. Raise ValueError, naming the variable, if a value is bad."""
-        level = environ.get("SPENDLOG_LOG_LEVEL", "WARNING").upper()
+    def from_env(
+        cls, env: Mapping[str, str], file_values: Mapping[str, str] | None = None
+    ) -> "Settings":
+        """Build the settings. The environment wins over the file, as in lesson 1.21.
+
+        Raise ValueError, naming the variable, if a value is bad.
+        """
+        raw = {**(file_values or {}), **env}
+        level = raw.get("SPENDLOG_LOG_LEVEL", "WARNING").upper()
         if level not in LOG_LEVELS:
             raise ValueError(f"SPENDLOG_LOG_LEVEL must be one of {', '.join(LOG_LEVELS)}")
         try:
-            limits = parse_limits(environ.get("SPENDLOG_LIMITS", ""))
+            limits = parse_limits(raw.get("SPENDLOG_LIMITS", ""))
         except ValueError as error:
             raise ValueError(f"SPENDLOG_LIMITS: {error}") from error
         return cls(limits=limits, log_level=level)

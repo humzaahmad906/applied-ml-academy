@@ -10,8 +10,14 @@ def test_defaults() -> None:
 
 
 def test_values_are_cleaned() -> None:
-    environ = {"SPENDLOG_LIMITS": " Food = 40.00, fun=20 ,", "SPENDLOG_LOG_LEVEL": "info"}
-    assert Settings.from_env(environ) == Settings({"food": 4000, "fun": 2000}, "INFO")
+    env = {"SPENDLOG_LIMITS": " Food = 40.00, fun=20 ,", "SPENDLOG_LOG_LEVEL": "info"}
+    assert Settings.from_env(env) == Settings({"food": 4000, "fun": 2000}, "INFO")
+
+
+def test_the_environment_wins_over_the_file() -> None:
+    file_values = {"SPENDLOG_LOG_LEVEL": "DEBUG", "SPENDLOG_LIMITS": "food=40"}
+    settings = Settings.from_env({"SPENDLOG_LOG_LEVEL": "ERROR"}, file_values)
+    assert settings == Settings({"food": 4000}, "ERROR")
 
 
 @pytest.mark.parametrize(

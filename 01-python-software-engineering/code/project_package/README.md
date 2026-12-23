@@ -14,7 +14,7 @@ One purchase per line: `date,category,amount,note`. The note may be left out.
 | Setting | Meaning | Default |
 |---|---|---|
 | `SPENDLOG_LIMITS` | monthly limits, such as `food=40.00,fun=20.00` | none |
-| `SPENDLOG_LOG_LEVEL` | `DEBUG`, `INFO`, `WARNING` or `ERROR` | `WARNING` |
+| `SPENDLOG_LOG_LEVEL` | `DEBUG`, `INFO`, `WARNING`, `ERROR` or `CRITICAL` | `WARNING` |
 
 The program does not read `.env` by itself. Use `uv run --env-file .env spendlog spending.csv`.
 

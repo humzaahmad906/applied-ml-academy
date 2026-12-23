@@ -1,6 +1,6 @@
 # 1.22 Project 2: Spendlog, the Package
 
-The script from [lesson 1.9](09-project-spendlog-script.md) works on your machine. Now a colleague wants it too. They want one command to install it, one command to test it, and a promise that your next change will not break their report. In this project you turn the script into a package that can keep that promise.
+The script from [lesson 1.9](09-project-spendlog-script.md) works on your machine. Now a colleague wants it too. They want one command to install it, one command to test it, and a promise that your next change will not break their report.
 
 By the end you will be able to:
 
@@ -61,7 +61,7 @@ def test_the_full_report(spending, capsys):
 
 `REPORT` is the expected text, letter for letter. Build it from your hand sums and the layout: the name in 10 places, the amount in 8. Do not run the script and paste its output, or you would also fix its mistakes in place.
 
-Copy the script into a new folder, start a git repository there, and write one test for each of the ten cases. Put `test_cli.py` next to the script for now, with `from spendlog import main` at the top.
+Copy the script into a new folder with its own git repository, and write one test for each of the ten cases. Put `test_cli.py` next to the script for now, with `from spendlog import main` at the top.
 
 > Run it yourself: `uv run --no-project --with pytest pytest test_cli.py`
 
@@ -122,20 +122,20 @@ class Entry:
 
 `entry[0]` becomes `entry.day`. Everything inside changes, and the tests from step 1 should not notice.
 
-Then test the rules directly in `test_core.py`, as in [lesson 1.19](19-tests.md). Do you need this when the command is tested already? Section 4 gives the answer.
+Then test the rules directly in `test_core.py`, as in [lesson 1.19](19-tests.md). Section 4 shows why you need both kinds.
 
 ### Step 4: settings and logs
 
-`settings.py` reads the environment once, at the start, and either returns a complete `Settings` object or refuses. At this point it holds only the log level. A bad value names the variable:
+`settings.py` keeps `Settings.from_env(env, file_values)` from [lesson 1.21](21-settings-secrets-logs.md). It either returns a complete `Settings` object or refuses. At this point it holds only the log level. A bad value names the variable:
 
 ```python
 if level not in LOG_LEVELS:
     raise ValueError(f"SPENDLOG_LOG_LEVEL must be one of {', '.join(LOG_LEVELS)}")
 ```
 
-`main` takes a second argument, `environ=None`, which works like `argv=None`. With `None` it reads the real environment. A test hands it a dict.
+`main` takes a second argument, `env=None`, which works like `argv=None`. With `None` it reads the real environment. A test hands it a dict.
 
-The report goes to standard output and log messages go to standard error, as in [lesson 1.21](21-settings-secrets-logs.md). The default level is `WARNING`, so a normal run logs nothing and the tests of step 1 stay green. We log the file name and the month, never the notes. A note such as "doctor" is private, and logs get copied to places you do not control.
+The report goes to standard output and log messages go to standard error. The default level is `WARNING`, so a normal run logs nothing and the tests of step 1 stay green. We log the file name and the month, never the notes. A note such as "doctor" is private, and logs get copied to places you do not control.
 
 One trap: your own terminal may have `SPENDLOG_LIMITS` set, and then the tests pass for everybody except you. A fixture with `autouse=True` removes the variables before each test.
 
@@ -188,7 +188,7 @@ Write the tests first, open a pull request, and describe the four decisions in i
 
 > Run it yourself: `SPENDLOG_LIMITS=food=40.00,fun=15.00 uv run spendlog spending.csv --month 2026-03`
 
-Compare the lines under the report with the table above. Fun must not be mentioned. If it is, look at the comparison sign. In PowerShell, set the variable first with `$env:SPENDLOG_LIMITS = "food=40.00,fun=15.00"`.
+Compare the lines under the report with the table above. Fun must not be mentioned. If it is, look at the comparison sign.
 
 ## 4. Test your tests
 
@@ -212,7 +212,7 @@ If your code differs from ours, a patch may not apply. Then make the same change
 **Patch 3** returns 0 after a bad line. The message still appears, so a person sees nothing wrong. Only a test that checks the exit code notices.
 </details>
 
-Now the answer to the question from step 3. Patch 1 breaks the most basic rule of the program, and yet **every test in `test_cli.py` stays green**. All eight amounts of our shared file, among them 12.50, 4.80 and 21.30, happen to survive the trip through `float`. The tests from the outside show that the parts fit together. They cover few values. The tests of single functions are cheap, so they can cover many. You need both.
+Patch 1 breaks the most basic rule of the program, and yet **every test in `test_cli.py` stays green**. All eight amounts of our shared file, among them 12.50, 4.80 and 21.30, happen to survive the trip through `float`. The tests from the outside show that the parts fit together. They cover few values. The tests of single functions are cheap, so they can cover many.
 
 If a patch leaves all your tests green, ask which *kind* of case you forgot: an edge, an exit code, an awkward number. Then look for the same gap elsewhere.
 

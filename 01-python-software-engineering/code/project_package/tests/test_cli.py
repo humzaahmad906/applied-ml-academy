@@ -111,8 +111,8 @@ def test_a_wrong_month_ends_with_code_2(spending: Path) -> None:
 
 
 def test_limits_follow_the_report(spending: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    environ = {"SPENDLOG_LIMITS": "food=40.00,fun=15.00"}
-    assert main([str(spending), "--month", "2026-03"], environ) == 0
+    env = {"SPENDLOG_LIMITS": "food=40.00,fun=15.00"}
+    assert main([str(spending), "--month", "2026-03"], env) == 0
     assert capsys.readouterr().out == REPORT + "over limit: food by 5.00 (limit 40.00)\n"
 
 
