@@ -1,0 +1,263 @@
+$ python sft_data_lab.py tokens
+--- Right template, one turn
+pos      id  token             label  counts?
+  0       1  '<|im_start|>'     -100  
+  1    9690  'system'           -100  
+  2     198  '\n'               -100  
+  3   19161  'Write'            -100  
+  4   15142  ' SQL'             -100  
+  5      30  '.'                -100  
+  6       2  '<|im_end|>'       -100  
+  7     198  '\n'               -100  
+  8       1  '<|im_start|>'     -100  
+  9    4093  'user'             -100  
+ 10     198  '\n'               -100  
+ 11    2020  'How'              -100  
+ 12     800  ' many'            -100  
+ 13    3629  ' users'           -100  
+ 14      47  '?'                -100  
+ 15       2  '<|im_end|>'       -100  
+ 16     198  '\n'               -100  
+ 17       1  '<|im_start|>'     -100  
+ 18     520  'ass'              -100  
+ 19    9531  'istant'           -100  
+ 20     198  '\n'               -100  
+ 21   23428  'SELECT'          23428  yes
+ 22    3214  ' CO'              3214  yes
+ 23   23330  'UNT'             23330  yes
+ 24   12905  '(*'              12905  yes
+ 25      25  ')'                  25  yes
+ 26   18451  ' FROM'           18451  yes
+ 27    3629  ' users'           3629  yes
+ 28       2  '<|im_end|>'          2  yes
+ 29     198  '\n'               -100  
+8 of 30 tokens count
+
+--- Wrong template, one turn (it has no end token)
+pos      id  token             label  counts?
+  0    3757  '###'              -100  
+  1   15232  ' Question'        -100  
+  2      42  ':'                -100  
+  3     198  '\n'               -100  
+  4    2020  'How'              -100  
+  5     800  ' many'            -100  
+  6    3629  ' users'           -100  
+  7      47  '?'                -100  
+  8     198  '\n'               -100  
+  9     198  '\n'               -100  
+ 10    3757  '###'              -100  
+ 11   19842  ' Answer'          -100  
+ 12      42  ':'                -100  
+ 13     198  '\n'               -100  
+ 14   23428  'SELECT'          23428  yes
+ 15    3214  ' CO'              3214  yes
+ 16   23330  'UNT'             23330  yes
+ 17   12905  '(*'              12905  yes
+ 18      25  ')'                  25  yes
+ 19   18451  ' FROM'           18451  yes
+ 20    3629  ' users'           3629  yes
+ 21    1116  '\n\n'             -100  
+7 of 22 tokens count
+
+--- Right template, two turns
+pos      id  token             label  counts?
+  0       1  '<|im_start|>'     -100  
+  1    9690  'system'           -100  
+  2     198  '\n'               -100  
+  3   19161  'Write'            -100  
+  4   15142  ' SQL'             -100  
+  5      30  '.'                -100  
+  6       2  '<|im_end|>'       -100  
+  7     198  '\n'               -100  
+  8       1  '<|im_start|>'     -100  
+  9    4093  'user'             -100  
+ 10     198  '\n'               -100  
+ 11    2020  'How'              -100  
+ 12     800  ' many'            -100  
+ 13    3629  ' users'           -100  
+ 14      47  '?'                -100  
+ 15       2  '<|im_end|>'       -100  
+ 16     198  '\n'               -100  
+ 17       1  '<|im_start|>'     -100  
+ 18     520  'ass'              -100  
+ 19    9531  'istant'           -100  
+ 20     198  '\n'               -100  
+ 21   23428  'SELECT'          23428  yes
+ 22    3214  ' CO'              3214  yes
+ 23   23330  'UNT'             23330  yes
+ 24   12905  '(*'              12905  yes
+ 25      25  ')'                  25  yes
+ 26   18451  ' FROM'           18451  yes
+ 27    3629  ' users'           3629  yes
+ 28       2  '<|im_end|>'          2  yes
+ 29     198  '\n'               -100  
+ 30       1  '<|im_start|>'     -100  
+ 31    4093  'user'             -100  
+ 32     198  '\n'               -100  
+ 33   15017  'Only'             -100  
+ 34    5940  ' paid'            -100  
+ 35      30  '.'                -100  
+ 36       2  '<|im_end|>'       -100  
+ 37     198  '\n'               -100  
+ 38       1  '<|im_start|>'     -100  
+ 39     520  'ass'              -100  
+ 40    9531  'istant'           -100  
+ 41     198  '\n'               -100  
+ 42   23428  'SELECT'          23428  yes
+ 43    3214  ' CO'              3214  yes
+ 44   23330  'UNT'             23330  yes
+ 45   12905  '(*'              12905  yes
+ 46      25  ')'                  25  yes
+ 47   18451  ' FROM'           18451  yes
+ 48    3629  ' users'           3629  yes
+ 49   28531  ' WHERE'          28531  yes
+ 50    5940  ' paid'            5940  yes
+ 51     446  ' ='                446  yes
+ 52     216  ' '                 216  yes
+ 53      33  '1'                  33  yes
+ 54       2  '<|im_end|>'          2  yes
+ 55     198  '\n'               -100  
+21 of 56 tokens count
+
+--- Special tokens
+end token '<|im_end|>' id 2; padding token '<|im_end|>' id 2
+transformers' DataCollatorForLanguageModeling, no padding needed: labels removed at positions [6, 15, 28]
+
+--- Check encode() against TRL's own template with {% generation %} marks
+401 chats: 0 identical, 401 differ only in the line break after the end token
+
+--- A template that rewrites earlier turns (Qwen3)
+'<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nHello<|im_end|>\n'
+  encode: fine
+'<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\nHello<|im_end|>\n<|im_start|>user\nBye<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nCiao<|im_end|>\n'
+  encode: this template rewrites earlier turns, so prefixes cannot be used to find the answer
+
+--- The loss worked by hand, checked with PyTorch
+no mask               by hand 0.975, PyTorch 0.975
+prompt masked         by hand 0.415, PyTorch 0.415
+end token masked too  by hand 0.164, PyTorch 0.164
+share of the push that goes to the prompt without a mask: 71%
+
+$ python sft_data_lab.py data
+--- b-mc2/sql-create-context: 78577 rows
+exact copies of a whole row: 0
+rows whose question, ignoring case and punctuation, appears more than once: 651
+rows that share their exact column names with another row: 55269 (70%)
+largest group: 817 rows with columns ('id',)
+    How many farms are there? -> SELECT COUNT(*) FROM farm
+    How many books are there? -> SELECT COUNT(*) FROM book
+    How many actors are there? -> SELECT COUNT(*) FROM actor
+random 90/10 split: 70% of test rows have a row with the same columns in training
+
+--- Do the answers run?
+1667 of 78577 fail (2.1%)
+questions with a number like 25,000: 1733; answers where it became '25 OFFSET 000': 568
+    What is the average week on November 7, 1976 with an attendance less than 46,735? -> SELECT AVG(week) FROM table_name_94 WHERE date = "november 7, 1976" AND attendance < 46 OFFSET 735
+answers that run, but turned a score such as 71-68-76 into a subtraction: 379
+    What is the number of "to par" in Mexico with a winning score of 67-67-69-70=273? -> SELECT to_par FROM table_13388681_1 WHERE country = "Mexico" AND winning_score = 67 - 67 - 69 - 70 = 273
+quoted values found in the question with a capital letter somewhere: 36112; the answer lowercases 61% of them
+
+--- The rows we train and test on
+train 1500, test 300
+test rows with the same columns in training: clean 0 leaky 300
+right template: 102 tokens per row (longest 215), 27 count (27%)
+wrong template: 81 tokens per row (longest 194), 26 count (32%)
+
+$ python sft_data_lab.py report
+--- HuggingFaceTB/SmolLM2-135M-Instruct: 1500 rows, 2 passes, 300 test questions
+trained      asked with  correct  starts right  stopped   runs  tokens   correct, by seed
+untuned      right          0.0%          0.0%    55.0%   0.0%    52.4   0.0%
+right+mask   right         63.8%         63.9%   100.0%  98.8%    26.5   63.0% 65.3% 63.0%
+right+all    right         61.1%         61.3%   100.0%  98.4%    26.7   62.0% 61.7% 59.7%
+wrong+mask   right          0.4%         60.9%     4.2%  20.9%    78.0   0.7% 0.7% 0.0%
+wrong+mask   wrong          0.0%         63.3%     0.1%  21.4%    80.0   0.0% 0.0% 0.0%
+wrong+all    right          0.0%         40.0%    12.0%   0.3%    74.5   0.0%
+wrong+all    wrong          0.0%         63.0%     0.0%   0.3%    80.0   0.0%
+no-end       right          0.0%         61.3%     1.0%  14.3%    79.7   0.0%
+leaky        right         64.7%         64.7%   100.0%  98.0%    26.5   64.7%
+
+--- Differences on the same seeds, 95% range over test questions (not over training runs)
+mask against no mask, correct                        +0.027  (-0.003 to +0.057)  seeds used: 3
+mask against no mask (wrong template), starts right  +0.203  (+0.147 to +0.263)  seeds used: 1
+right against wrong template, correct                +0.633  (+0.586 to +0.681)  seeds used: 3
+right against wrong template, starts right           +0.030  (+0.008 to +0.052)  seeds used: 3
+end token kept against lost, correct                 +0.630  (+0.573 to +0.683)  seeds used: 1
+end token kept against lost, starts right            +0.017  (-0.017 to +0.050)  seeds used: 1
+leaky against clean training rows, correct           +0.017  (-0.030 to +0.063)  seeds used: 1
+
+--- Runs is not the same as right (asked with the right template)
+untuned: 0 of 300 outputs run; 0 of those match the reference
+right+mask: 889 of 900 outputs run; 574 of those match the reference
+
+--- Training loss, first 10 steps and last 10 steps, seed 0; training seconds by seed
+right+mask   0.52 -> 0.03   194 196 192
+right+all    2.02 -> 0.58   192 193 195
+wrong+mask   0.48 -> 0.03   172 170 170
+wrong+all    2.08 -> 0.72   170
+no-end       0.48 -> 0.03   194
+leaky        0.51 -> 0.03   200
+
+--- The same questions, seed 0
+
+[0] CREATE TABLE company (main_industry VARCHAR, market_value INTEGER)
+    List the main industry with highest total market value and its number of companies.
+    reference: SELECT main_industry, COUNT(*) FROM company GROUP BY main_industry ORDER BY SUM(market_value) DESC LIMIT 1
+    untuned     (cut off, 80 tokens) 'Here are the main industries with the highest total market value and their corresponding number of companies:\n\n- **Electronics**: 10\n- **Telecommunications**: 10\n- **Finance**: 10\n- **Healthcare**: 10\n- **Finance**: 10\n- **Technology**: 10\n- **Finance**: 1'
+    right+mask  (stopped, 27 tokens) 'SELECT MAX(main_industry) FROM company GROUP BY main_industry ORDER BY COUNT(*) DESC LIMIT 1'
+    right+all   (stopped, 27 tokens) 'SELECT MAX(main_industry) FROM company GROUP BY main_industry ORDER BY COUNT(*) DESC LIMIT 1'
+    wrong+mask  (cut off, 80 tokens) 'SELECT main_industry FROM company GROUP BY main_industry ORDER BY COUNT(*) DESC LIMIT 1 LIMIT 1 * 100000000000000000000000000000000000000000000000000'
+    wrong+all   (cut off, 80 tokens) 'SELECT COUNT(main_industry) FROM company WHERE market_value > (SELECT MAX(main_industry) FROM company GROUP BY main_industry)\n\n1. Main industry with highest total market value and its number of companies: 10\n\n\n### Answer:\nSELECT COUNT(main_industry) FROM company WHERE market_value > (SELECT MAX(main_industry)'
+    no-end      (cut off, 80 tokens) 'SELECT MAX(main_industry) FROM company GROUP BY main_industry ORDER BY market_value DESC LIMIT 1 AND COUNT(*) = 1 AND COUNT(*) > 0 AND main_industry = "Highest total market value" AND market_value > 1000 AND COUNT(*) = 1 AND COUNT(*) > 0'
+    leaky       (stopped, 34 tokens) 'SELECT main_industry FROM company GROUP BY main_industry ORDER BY COUNT(main_industry) DESC LIMIT 1 AND market_value > 1'
+    wrong+mask, asked with the wrong template: 'SELECT main_industry FROM company GROUP BY main_industry ORDER BY COUNT(*) DESC LIMIT 1 LIMIT 1 LIMIT 1 LIMIT 1 LIMIT 1 LIMIT 1 LIMIT 1 LIMIT 1 LIMIT 1 LIMIT 1 LIMIT 1 LIMIT 1 LIMIT 1 LIMIT 1 LIMIT 1 LIMIT 1 LIMIT 1 LIMIT 1 LIMIT 1 LIMIT '
+
+[1] CREATE TABLE table_name_41 (shoulder VARCHAR, neck VARCHAR)
+    Which shoulder has a Neck of 7.3 (.288)?
+    reference: SELECT shoulder FROM table_name_41 WHERE neck = "7.3 (.288)"
+    untuned     (stopped, 27 tokens) 'Based on the table structure, the shoulder with a Neck of 7.3 (.288) is shoulder VARCHAR.'
+    right+mask  (stopped, 21 tokens) 'SELECT shoulder FROM table_name_41 WHERE neck = "7.3 (.288)"'
+    right+all   (stopped, 21 tokens) 'SELECT shoulder FROM table_name_41 WHERE neck = "7.3 (.288)"'
+    wrong+mask  (cut off, 80 tokens) 'SELECT shoulder FROM table_name_41 WHERE neck = "7.3 (.288)" AND neck = "7.3 (.288" AND neck = "7.3 (.288" AND neck = "7.3 (.288" AND neck = "7.3 (.288" AND neck = "7.3 (.288'
+    wrong+all   (cut off, 80 tokens) 'SELECT shoulder FROM table_name_41 WHERE neck = "7.3 (.288)"\n\n\n### Answer:\nSELECT shoulder FROM table_name_41 WHERE neck = "7.3 (.288)"\n\n\n### Answer:\nSELECT shoulder FROM table_name_41 WHERE neck = "7.3 (.288)"\n\n\n### Answer:'
+    no-end      (cut off, 80 tokens) 'SELECT shoulder FROM table_name_41 WHERE neck = "7.3 (.288)" AND neck = "7.3 (.288)" AND "neck" = "7.3 (.288)" AND "neck" = "7.3 (.288)" AND "neck" = "7.3 (.288)" AND "neck" ='
+    leaky       (stopped, 21 tokens) 'SELECT shoulder FROM table_name_41 WHERE neck = "7.3 (.288)"'
+    wrong+mask, asked with the wrong template: 'SELECT shoulder FROM table_name_41 WHERE neck = "7.3 (.288)" AND neck = "7.3 (.288)" AND neck = "7.3 (.288)" AND neck = "7.3 (.288)" AND neck = "7.3 (.288)" AND neck = "7.3 (.288'
+
+[29] CREATE TABLE table_29471472_1 (season VARCHAR, position VARCHAR)
+    How many seasons are there for the 3rd position?
+    reference: SELECT COUNT(season) FROM table_29471472_1 WHERE position = "3rd"
+    untuned     (stopped, 14 tokens) 'The table has 3 columns: season, position, and season.'
+    right+mask  (stopped, 26 tokens) 'SELECT COUNT(season) FROM table_29471472_1 WHERE position = "3rd"'
+    right+all   (stopped, 26 tokens) 'SELECT COUNT(season) FROM table_29471472_1 WHERE position = "3rd"'
+    wrong+mask  (cut off, 80 tokens) 'SELECT COUNT(season) FROM table_29471472_1 WHERE position = "3rd" AND position = "3" AND position = "2" AND position = "1" AND position = "1" AND position = "2" AND position = "1" AND position = "3" AND position = "2" AND position = "3"'
+    wrong+all   (cut off, 80 tokens) 'SELECT COUNT(season) FROM table_29471472_1 WHERE position = "3rd"\n\n\n### Answer:\nSELECT COUNT(season) FROM table_29471472_1\n\n\n### Answer:\nSELECT COUNT(season) FROM table_29471472_1 WHERE position = "'
+    no-end      (cut off, 80 tokens) 'SELECT COUNT(season) FROM table_29471472_1 WHERE position = "3rd" AND position = "3rd" AND position = "3rd" AND position = "3rd" AND position = "3rd" AND position = "3rd" AND position = "3rd" AND position = "3rd" AND position = "3'
+    leaky       (stopped, 26 tokens) 'SELECT COUNT(season) FROM table_29471472_1 WHERE position = "3rd"'
+    wrong+mask, asked with the wrong template: 'SELECT COUNT(season) FROM table_29471472_1 WHERE position = "3rd" AND position = "3" AND position = "2" AND position = "1" AND position = "1" AND position = "2" AND position = "1" AND position = "3" AND position = "2" AND position = "3"'
+
+--- Runs, but does not match the reference (right+mask, seed 0)
+    List the main industry with highest total market value and its number of companies.
+        reference SELECT main_industry, COUNT(*) FROM company GROUP BY main_industry ORDER BY SUM(market_value) DESC LIMIT 1
+        model     SELECT MAX(main_industry) FROM company GROUP BY main_industry ORDER BY COUNT(*) DESC LIMIT 1
+    What is the number of public that was there when the vote percentage was 22.9%?
+        reference SELECT COUNT(public) FROM table_26375386_23 WHERE vote_percentage = "22.9%"
+        model     SELECT public FROM table_26375386_23 WHERE vote_percentage = "22.9%"
+    What music is in the film before 1962?
+        reference SELECT music FROM table_name_23 WHERE year = 1962
+        model     SELECT music FROM table_name_23 WHERE year < 1962
+    The semifinal score of vergeer ( ned ) l 0-6, 1-6 follows a round of 16 result of what?
+        reference SELECT round_of_16 FROM table_18602462_22 WHERE semifinals = "Vergeer ( NED ) L 0-6, 1-6"
+        model     SELECT round_of_16 FROM table_18602462_22 WHERE semifinals = "Valleer (Ned)"
+    What is the overall total for players drafted from notre dame?
+        reference SELECT SUM(overall) FROM table_name_25 WHERE college = "notre dame"
+        model     SELECT SUM(overall) FROM table_name_25 WHERE college = "nre Dame"
+    What is the average round of the s position player from the college of Mississippi and has an overall less than 214?
+        reference SELECT AVG(round) FROM table_name_79 WHERE position = "s" AND college = "mississippi" AND overall < 214
+        model     SELECT AVG(round) FROM table_name_79 WHERE college = "mississippi" AND overall < 214 AND position = "s"
+    Which Car # has a Driver of ryan newman, and a Position larger than 10?
+        reference SELECT MIN(car__number) FROM table_name_39 WHERE driver = "ryan newman" AND pos > 10
+        model     SELECT MAX(car__number) FROM table_name_39 WHERE driver = "ryan newman" AND pos > 10
+    What was the province with an election date of 5 cannot handle non-empty timestamp argument! 1861?
+        reference SELECT province FROM table_27592654_2 WHERE election_date = "5 Cannot handle non-empty timestamp argument! 1861"
+        model     SELECT province FROM table_27592654_2 WHERE election_date = "5 cannot handle non-empty timestamp argument!"
+
