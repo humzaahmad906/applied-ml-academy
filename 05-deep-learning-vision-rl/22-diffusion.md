@@ -51,11 +51,11 @@ loss_g = F.softplus(-d(fake)).mean()                                      # now 
 opt_g.zero_grad(); loss_g.backward(); opt_g.step()
 ```
 
-The `detach()` stops the first half from changing the generator. The second half does leave slopes in `d`, and the next `opt_d.zero_grad()` clears them.
+The `detach()` keeps the first half away from the generator: no slopes flow into `g`, and the graph of `fake` is still there for the second half. The second half does leave slopes in `d`, and the next `opt_d.zero_grad()` clears them.
 
 Most later GANs answer one of three questions.
 
-**How do we keep the balance?** [DCGAN](https://arxiv.org/abs/1511.06434) (2015) found convolutional designs that train more steadily. [Wasserstein GAN](https://arxiv.org/abs/1701.07875) (2017) changed the question put to the second network. Say all real data sits at 0, and the fakes at 3. A perfect classifier says "fake" with full certainty. Move the fakes to 2, and it says exactly the same, so the generator does not learn that 2 is better. Now ask for the *distance* the fakes must travel: it falls from 3 to 2. WGAN trains a **critic**, a network whose output may not change faster than its input. The best critic here is $f(x) = -x$. Its gap between real and fake is $0 - (-3) = 3$, then 2, and its slope points to the data from everywhere.
+**How do we keep the balance?** [DCGAN](https://arxiv.org/abs/1511.06434) (2015) found convolutional designs that train more steadily. [Wasserstein GAN](https://arxiv.org/abs/1701.07875) (2017) changed the question put to the second network. Say all real data sits at 0, and the fakes at 3. A perfect classifier says "fake" with full certainty. Move the fakes to 2, and it says exactly the same, so the generator does not learn that 2 is better. Now ask for the *distance* the fakes must travel: it falls from 3 to 2. WGAN trains a **critic**, a network whose output may not change faster than its input. The best critic here is $f(x) = -x$. Its gap between real and fake is $0 - (-3) = 3$, then 2, and its slope is $-1$ at 3 and at 2 alike, so the generator always knows which way to go.
 
 **How do we say what we want?** Give both networks a condition. [pix2pix](https://arxiv.org/abs/1611.07004) takes a picture as the condition, such as an outline, and learns from pairs to return a photo. Often there are no pairs: nobody has the same field in summer and winter from the same spot. [CycleGAN](https://arxiv.org/abs/1703.10593) trains one generator for each direction and demands that going there and back returns the first picture. Without this demand, the winter generator could turn every photo into the same good winter scene.
 

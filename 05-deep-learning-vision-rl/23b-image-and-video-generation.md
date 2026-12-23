@@ -85,7 +85,7 @@ $$
 
 ## 2. The network: a diffusion transformer
 
-The U-Net of lesson 5.23 mixes convolution, attention and skips. The **diffusion transformer**, or **DiT** ([Peebles and Xie](https://arxiv.org/abs/2212.09748)), is the ViT of lesson 5.20 with noise as its input and speed as its output. The paper found that more computing gave steadily better scores, by making the model larger or the patches smaller.
+The U-Net of lesson 5.23 mixes convolution, attention and skips. The **diffusion transformer**, or **DiT** ([Peebles and Xie](https://arxiv.org/abs/2212.09748)), is the ViT of lesson 5.20 with a noisy latent as its input and the noise as its output. Flow models use the same network and let it answer with the speed. The paper found that more computing gave steadily better scores, by making the model larger or the patches smaller.
 
 **Count the tokens.** A picture of 1024 x 1024 gives a latent of 128 x 128. Patches of 2 x 2 give $64\times64 = 4{,}096$ tokens. Attention compares $4{,}096^2 \approx 16.8$ million pairs in each block.
 
@@ -120,7 +120,7 @@ Keep the curved walk, but predict where it goes. Let $u(x, t, r)$ be the **avera
 
 ### Match the crowd, not the walk
 
-Copying each walk is stricter than needed. We only want pictures that look like the teacher's as a group. [Distribution matching distillation](https://arxiv.org/abs/2311.18828) keeps two noise guessers: one knows real pictures, the other is trained all the time on the student's pictures. Noise a student picture and ask both. The difference says which way is "more real and less like the student", and the student moves there. [Its second version](https://arxiv.org/abs/2405.14867) adds a discriminator, as in the GAN of lesson 5.22, because it punishes blur.
+Copying each walk is stricter than needed. We only want pictures that look like the teacher's as a group. [Distribution matching distillation](https://arxiv.org/abs/2311.18828) keeps two noise guessers: one knows real pictures, the other is trained all the time on the student's pictures. Noise a student picture and ask both. The difference says which way is "more real and less like the student", and the student moves there. [Its second version](https://arxiv.org/abs/2405.14867) adds a discriminator, as in the GAN of lesson 5.22. It compares the student with *real* pictures, so the student is no longer bound to every mistake of its teacher.
 
 **What it costs.** The authors of that second version report slightly less variety than the teacher. That fits: a student that never draws a rare picture is hardly punished. Always count variety after distillation.
 
@@ -193,7 +193,7 @@ That is 8 times the tokens of our 1024 x 1024 picture, and $8^2 = 64$ times the 
 
 **Sound.** Newer open models such as [LTX-2](https://arxiv.org/abs/2601.03233) draw video and audio together, in two streams that look at each other.
 
-**A video that looks right is not a simulation.** The loss asks for likely pixels. Nothing in it keeps a glass from filling itself. Lesson 5.27d (World Models and Robot Policies) takes up what such models can and cannot predict.
+**A video that looks right is not a simulation.** The loss asks for likely pixels. Nothing in it keeps a glass from filling itself. Lesson [5.27d](27d-world-models-and-robots.md) takes up what such models can and cannot predict.
 
 ## 7. How to score a generator
 
@@ -221,9 +221,9 @@ Three methods, and each fails alone.
 - **Invisible watermarks** in the pixels, such as [SynthID](https://arxiv.org/abs/2510.09263), are built to survive common changes. [Research](https://arxiv.org/abs/2306.01953) shows that pixel-level marks can be removed by adding noise and redrawing.
 - **Detectors** guess from the look. *By hand:* of 10,000 photos, 500 are generated. A detector finds 90% of them, 450, and wrongly flags 2% of the 9,500 real ones, 190. Of 640 flagged photos, 30% are real.
 
-So a mark can show that something *was* generated. **No mark proves nothing.** Never accuse a person on a detector's word.
+So a mark can show that something *was* generated. **A missing mark proves nothing.** Never accuse a person on a detector's word.
 
-In the EU, Article 50 of the AI Act asks providers for machine-readable marks and some users for visible labels, from 2 August 2026. Systems already on the market have until 2 December 2026, says the [Commission's page](https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content) (checked 2026-12-23). This is not legal advice. Whatever the law: no real person's face or voice without their consent, and no generated product picture that promises what the customer will not get.
+In the EU, Article 50 of the AI Act asks providers for machine-readable marks and some users for visible labels, from 2 August 2026. Systems that were already on the market had until 2 December 2026, says the [Commission's page](https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content) (checked 2026-12-23). This is not legal advice. Whatever the law: no real person's face or voice without their consent, and no generated product picture that promises what the customer will not get.
 
 ## 9. Lab: how few steps?
 
@@ -269,7 +269,7 @@ Many lines cross at one place, and the network learns their mean speed. The mean
 <details>
 <summary>What does reflow change?</summary>
 
-Only the pairs. Each noise is paired with the end that the teacher's walk reaches, so lines no longer cross.
+Only the pairs. Each noise is paired with the end that the teacher's walk reaches, so far fewer lines cross. In our world of two points, none do.
 </details>
 
 <details>

@@ -75,8 +75,8 @@ def nt_xent(z1, z2, tau=0.5):
     n = len(z1)
     z = F.normalize(torch.cat([z1, z2]), dim=1)      # 2n vectors of length 1
     scores = z @ z.T / tau                           # every view against every view
-    scores = scores.masked_fill(torch.eye(2 * n, dtype=torch.bool), float("-inf"))
-    partner = (torch.arange(2 * n) + n) % (2 * n)
+    scores = scores.masked_fill(torch.eye(2 * n, dtype=torch.bool, device=z.device), float("-inf"))
+    partner = (torch.arange(2 * n, device=z.device) + n) % (2 * n)
     return F.cross_entropy(scores, partner)
 ```
 
@@ -173,7 +173,7 @@ Collapse can now happen in two ways: all pictures land in one group, or all get 
 *By hand.* Two groups. The teacher's scores are (3, 1) for picture 1 and (3, 2) for picture 2.
 
 - **Sharpen only**, which means dividing by a small temperature of 0.1. Picture 1 has a gap of $2/0.1 = 20$, and picture 2 a gap of $1/0.1 = 10$. Both get more than 0.9999 for group 1. All pictures are in one group.
-- **Centre only.** Subtract the mean score of each group over the batch, here (3, 1.5). The scores become (0, -0.5) and (0, 0.5). At a temperature of 1, the shares of group 1 are 0.622 and 0.378. No group leads any more, but the answers are vague, and training can slide towards 0.5 for everything.
+- **Centre only.** Subtract the mean score of each group, here (3, 1.5). (DINO uses a running mean over many batches.) The scores become (0, -0.5) and (0, 0.5). At a temperature of 1, the shares of group 1 are 0.622 and 0.378. No group leads any more, but the answers are vague, and training can slide towards 0.5 for everything.
 - **Both.** The gaps of 0.5 become 5, and the shares of group 1 are 0.993 and 0.007.
 
 The paper shows that training collapses if either is missing. It also reports a side effect: in a ViT trained this way, the attention of the class token follows the outline of the main object, though nobody showed it one.
@@ -196,8 +196,8 @@ Lesson 5.20 introduced the **masked autoencoder** ([MAE](https://arxiv.org/abs/2
 def random_masking(tokens, hidden_share=0.75):
     b, n, d = tokens.shape
     keep = int(n * (1 - hidden_share))
-    visible = torch.rand(b, n).argsort(dim=1)[:, :keep]      # a random choice per picture
-    mask = torch.ones(b, n, dtype=torch.bool)
+    visible = torch.rand(b, n, device=tokens.device).argsort(dim=1)[:, :keep]   # a random choice per picture
+    mask = torch.ones(b, n, dtype=torch.bool, device=tokens.device)
     mask.scatter_(1, visible, False)                         # True where hidden
     return tokens.gather(1, visible[:, :, None].expand(-1, -1, d)), mask
 ```
@@ -229,7 +229,7 @@ The MAE numbers above show that the tests can disagree about who is best. Choose
 
 ## 9. What you do at work
 
-You will rarely start from zero. Load a finished model, freeze it and probe it:
+You will rarely start from zero. Load a finished model, freeze it and probe it (this snippet follows the documentation and was not run with the real weights):
 
 ```python
 from transformers import AutoImageProcessor, AutoModel

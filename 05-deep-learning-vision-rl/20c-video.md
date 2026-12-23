@@ -51,7 +51,7 @@ A clip is a tensor with one more axis. PyTorch's 3D layers want `(B, C, T, H, W)
 
 **Spread over the video.** Cut the video into $n$ equal parts and take one frame from each. This is the idea of [temporal segment networks](https://arxiv.org/abs/1608.00859). For 10 seconds and 4 frames, the middles of the parts are 1.25, 3.75, 6.25 and 8.75 seconds. It shows the whole story and misses fast movements.
 
-**Close together.** Take 16 frames from half a second. It shows the movement and misses the story. A long video then needs several clips.
+**Close together.** Take 16 frames from one second. It shows the movement and misses the story. A long video then needs several clips.
 
 How long an event must last to be caught is worked out in lesson 7.22b. Two more traps:
 
@@ -111,6 +111,7 @@ The formula also shows where flow fails:
 `window_flow` in the script solves the formula for a small window in two directions by least squares, and returns `None` for the first two cases. Real networks do much better. With [RAFT](https://arxiv.org/abs/2003.12039) from [`torchvision`](https://docs.pytorch.org/vision/stable/models/raft.html):
 
 ```python
+# tried with random weights only
 from torchvision.models.optical_flow import raft_small, Raft_Small_Weights
 
 weights = Raft_Small_Weights.DEFAULT
@@ -169,7 +170,7 @@ The simple method joins the boxes with the largest IoU. *By hand:* a parcel is 4
 Two repairs:
 
 1. **More frames per second.** At twice the rate the shift is 15, and the IoU is $25/55 = 0.45$. For tracking, frames are worth more than large pictures.
-2. **Guess first.** The parcel moved 30 pixels last time, so expect it 30 pixels further and compare with that guess. For steady motion the IoU is then 1. It helps from the third frame on, because the first two must be joined without a known speed.
+2. **Guess first.** The parcel moved 30 pixels last time, so expect it 30 pixels further and compare with that guess. For steady motion the IoU is then 1. It helps from the third frame on, because the first two must be joined without a known speed. At 0.14 our parcel fails that first join, so here the guess helps only together with more frames.
 
 [SORT](https://arxiv.org/abs/1602.00763) is this idea with a Kalman filter for the guess and an optimal matching. `track` in our script is a small version that always joins the best pair first. It has the two settings that matter in every tracker: the smallest IoU, and the **patience**, which is how many frames a lost object is remembered. Little patience splits one person into two. Much patience gives an old number to somebody new.
 
@@ -192,6 +193,7 @@ One camera at 25 frames per second makes $25 \times 86{,}400 = 2{,}160{,}000$ fr
 `torchvision` now [sends you to TorchCodec](https://docs.pytorch.org/vision/stable/io.html) for video. (Checked 2026-12-23.) It can read by time, which fits section 2:
 
 ```python
+# written from the TorchCodec documentation, not run
 from torchcodec.decoders import VideoDecoder
 
 video = VideoDecoder("door.mp4")                                 # frames come as (T, C, H, W)
