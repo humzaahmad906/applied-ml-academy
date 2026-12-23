@@ -181,7 +181,42 @@ Research has met the same problem. Duan and others tested membership attacks on 
 
 This does not make you safe. Those models read an enormous text very few times. Your tuned model reads a few thousand rows several times, which is an easier target.
 
-## 6. A promise you can prove: differential privacy
+## 6. Two more leaks: the vector and the model itself
+
+### The vector
+
+Section 1 said that an embedding can be turned back into text. So a copied index is a copied mailbox. A newer method does it [without training a new model for each embedding model](https://arxiv.org/abs/2504.00147) (2025), so do not count on an unusual embedding model to protect you.
+
+**Measure it.** Embed one invented mail with a planted code. Then embed the same mail with 1,000 other codes, and rank all of them by how close they are to the stored vector. The exposure formula of section 3 gives the score. If the planted code ranks first, the vector still holds it.
+
+**Reduce it**, strongest first:
+
+1. Replace names and numbers *before* you embed. What is not in the text cannot come out of the vector.
+2. Give the index the same access rights, encryption and deletion as the mails.
+3. Return document ids or text from your search service, never vectors.
+4. Add a little random noise to stored vectors. In the paper of section 1, a small amount made exact recovery much worse and hardly hurt the search. But that attacker had not trained on noisy vectors, and too much noise ruins the search. Treat it as an extra.
+
+### The model
+
+A model that answers questions can be copied by asking questions. Suppose Oddwell has a secret risk score: $3 \times \text{days late} + 20 \times \text{earlier damage} + 5$. Three questions reveal it:
+
+| Days late | Earlier damage | Score | What it gives away |
+|---|---|---|---|
+| 0 | 0 | 5 | the fixed part, 5 |
+| 1 | 0 | 8 | the first weight, $8 - 5 = 3$ |
+| 0 | 1 | 25 | the second weight, $25 - 5 = 20$ |
+
+A yes or no ("deposit needed?") reveals far less per question. Still, it only slows the copying. Tramèr and others showed both effects in 2016 ([paper](https://arxiv.org/abs/1609.02943)). In 2024, others recovered the last layer of commercial language models from their public interface, for some of them for under 20 dollars ([paper](https://arxiv.org/abs/2403.06634)). That is one layer and not the whole model.
+
+Why care? A copy can be studied in private, for example to find out which bookings pass the check. And it carries what the original learned from private rows.
+
+**Reduce it:** return the decision and not the score. Round what you must return. Give log-probabilities only to those who need them. Set limits per account, and look for accounts whose questions do not resemble normal use. Above all, do not let safety depend on the score staying secret.
+
+**Measure it** on your own toy model: train a copy from $n$ answers, and count how often both decide alike on *fresh* cases. Part 4 of the lab does this.
+
+(All pages in this section checked 23 December 2026.)
+
+## 7. A promise you can prove: differential privacy
 
 Every repair so far lowers the leak by an unknown amount. **Differential privacy** gives a limit that holds against any attacker, including one who already knows everybody else's data. You can do it with coins.
 
@@ -244,7 +279,7 @@ Two questions to ask when somebody says "trained with differential privacy":
 
 **Should Oddwell use it?** Not first. Replacing personal details costs less. Differential privacy is worth its price when the private part cannot be cut out, for example when the whole text is a patient's story.
 
-## 7. The lab
+## 8. The lab
 
 > Run it yourself: `python privacy_lab.py`
 
@@ -263,9 +298,15 @@ Two questions to ask when somebody says "trained with differential privacy":
 
 **Part 3, the coins.** For three group sizes it shows the middle 95% of the estimates, with honest answers and with coins. Compare the ratio of the widths with the 2.1 from the sums above ($3.10/1.45$).
 
+**Part 4, the copy.** An invented score is copied from 5, 20 and 80 answers, given as exact scores, rounded to one decimal, or as yes or no. Each number is the share of fresh cases where the copy decides like the original.
+
+- A copy that only guesses agrees in roughly half of the cases, so a value near 0.5 means that little was learned.
+- Compare the three kinds of answer at the same number of questions. The gap is what hiding the score gains you.
+- Then follow the yes or no lines downwards. If they climb with more questions, hiding the score only buys time, and you need the limit per account as well.
+
 The model in parts 1 and 2 is a table of counts, so this lab teaches the *measurements*. To learn how much your own tuned model remembers, plant canaries in your own tuning rows.
 
-## 8. Where it breaks
+## 9. Where it breaks
 
 **Canaries test only their own form.** A low exposure for four-digit codes does not clear street addresses. Plant one for each kind of private item.
 
@@ -307,6 +348,7 @@ Without the cut, one unusual row could move the sum by any amount, and no fixed 
 - Repeated text is remembered far more strongly, and exact matching misses many copies.
 - Plant invented secrets and rank them. Exposure shows a leak before the model says it aloud.
 - A membership test needs a low rate of false alarms, and non-members of the same kind as the members.
+- Protect vectors like the text they came from. Return decisions, not exact scores, and limit the questions per account.
 - Differential privacy bounds what one row can reveal, and you pay with accuracy.
 - The strongest step comes first: keep the private data out.
 
