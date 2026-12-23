@@ -397,11 +397,9 @@ The trap: the default network of a project may already have a rule that opens SS
 
 **1. Quota.** Your G quota is 64 vCPUs. A `g6.xlarge` has 4 vCPUs and one GPU. A `g6.48xlarge` has 192 and eight. How many GPUs can you get? (Answer: 16, from sixteen `g6.xlarge`. The large type does not fit at all.)
 
-**2. By hand.** Use the job from section 5 with 15-minute intervals. (Answer: $600 + 40 \times 2 + 5 \times (6 + 7.5) = 747.5$ minutes, 12.5 hours.)
+**2. A slower save.** A save takes 8 minutes, and a stop comes every 4 hours on average. What does Young's rule say? (Answer: $\sqrt{2 \times 8 \times 240} = 62$ minutes.)
 
-**3. A slower save.** A save takes 8 minutes, and a stop comes every 4 hours on average. What does Young's rule say? (Answer: $\sqrt{2 \times 8 \times 240} = 62$ minutes.)
-
-**4. Harder.** Add a two-minute warning to `simulate`: if the save fits into the warning, only the restart is lost. Compare it with saving on a clock alone. (Answer: put this first in the `else` branch. `begun = clock + starting; warned = next_stop - 2`, then `if save <= 2 and warned > begun: done += min(piece, warned - begun)`. With a 2-minute save, long intervals no longer hurt. With an 8-minute save, nothing changes.)
+**3. Harder.** Add a two-minute warning to `simulate`: if the save fits into the warning, only the restart is lost. Compare it with saving on a clock alone. (Answer: put this first in the `else` branch. `begun = clock + starting; warned = next_stop - 2`, then `if save <= 2 and warned > begun: done += min(piece, warned - begun)`. With a 2-minute save, long intervals no longer hurt. With an 8-minute save, nothing changes.)
 
 ## Check yourself
 
@@ -411,19 +409,13 @@ The trap: the default network of a project may already have a rule that opens SS
 It lowers the price and holds no machine. For certainty, reserve capacity.
 </details>
 
-<details>
-<summary>You terminated the machine. Why is there still a charge?</summary>
-
-Disks that were not set to be deleted, snapshots, reserved addresses or a reservation can live longer than the machine. List them, in every region you used.
-</details>
-
 ## Summary
 
 - A refusal has a cause: quota (you may not), capacity (there is none), or price (you will not pay it). Read the error first.
 - Check GPU memory, normal memory and network on the specification page. Compare cost per job, not per hour.
 - On-demand buys freedom, spot buys a discount, reservations buy certainty. A commitment is a discount, not a machine.
 - On spot, save every $\sqrt{2CM}$ minutes, to storage that outlives the machine. Without checkpoints a long job may never finish.
-- Stopping is not deleting. Look for what is left.
+- Stopping is not deleting. Disks, snapshots, reserved addresses and reservations can outlive the machine. List them in every region you used.
 
 **Next: [9.9 Who may do what](09-identity.md).** The machine runs, and its first request to storage is denied. We find out who the machine is.
 
