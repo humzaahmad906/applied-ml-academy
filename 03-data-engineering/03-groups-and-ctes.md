@@ -250,6 +250,36 @@ Is an empty day really zero? Only if the shop was open and the data arrived. If 
 
 The same recursion walks through trees, such as categories inside categories. There, a loop in the data can keep the query running forever. `UNION` instead of `UNION ALL` drops rows it has already seen, which stops it, [at the price of remembering every row](https://www.sqlite.org/lang_with.html) (checked December 2026).
 
+### A list inside one column: JSON
+
+Web shops often store an event as **JSON**, a text with named values and lists. Say a table `baskets` has one row per basket, and the column `body` holds:
+
+| basket_id | body |
+|---|---|
+| 1 | `{"channel": "app", "items": [{"product_id": 12, "qty": 1}, {"product_id": 13, "qty": 2}]}` |
+| 2 | `{"channel": "web", "items": [{"product_id": 11, "qty": 3}]}` |
+| 3 | `{"items": []}` |
+
+Two operators reach inside. `body ->> 'channel'` gives a plain value, `app`. `body -> 'items'` gives a piece of JSON, so that you can go on from there. To count products, the list must become rows. In SQLite, `json_each` does that:
+
+```sql
+SELECT b.basket_id, b.body ->> 'channel' AS channel,
+       i.value ->> 'product_id' AS product_id, i.value ->> 'qty' AS qty
+FROM baskets AS b
+JOIN json_each(b.body, '$.items') AS i;
+```
+
+The grain is now one row per item, and the old traps are back. By hand:
+
+- Basket 1 has two items and gives two rows. `COUNT(*)` per channel says 2 for the app, where there is one basket. This is the fan-out of lesson 3.2, so use `COUNT(DISTINCT b.basket_id)`.
+- Basket 3 has an empty list and gives no row. It is gone. `LEFT JOIN json_each(b.body, '$.items') AS i ON true` keeps it, with NULL for the item.
+
+A third trap is new. Basket 3 has no `channel`, so you get NULL. If you type `'chanel'`, you get NULL for **every** row, and no error. A normal column with a wrong name would stop the query.
+
+PostgreSQL has [the same two operators](https://www.postgresql.org/docs/current/functions-json.html), and `jsonb_array_elements(body -> 'items')` for the list. There `->>` always returns text, and as text `'10'` is smaller than `'9'`. So write `(value ->> 'qty')::int`. Choose the type `jsonb`, which [can be indexed](https://www.postgresql.org/docs/current/datatype-json.html), and not `json`, which keeps the text as it was typed. In SQLite the operators need [version 3.38 or newer](https://www.sqlite.org/json1.html) (all checked December 2026).
+
+**When to keep JSON.** Store the raw event as it came, since its shape may change without notice. But whatever you filter, join or add up often belongs in a real column, with a type and a `NOT NULL`. Pull it out once, in one place.
+
 ## 8. Build GROUP BY with a dictionary
 
 ```python
@@ -318,6 +348,8 @@ If the report disagrees, do not adjust it until it fits. Find the rows: list pai
 **4. Write it.** Which customers have more than one paid order? (Answer: `SELECT customer_id, COUNT(*) FROM orders WHERE status = 'paid' AND customer_id IS NOT NULL GROUP BY customer_id HAVING COUNT(*) > 1;` Only Ada. Without the test for NULL, all guest orders would form one group and look like one loyal customer.)
 
 **5. Harder.** Add a column "share of the year" to the monthly report. Which number do you divide by, and what should the twelve shares add up to? How would you catch a mistake? (Answer: divide each month by a subquery that adds up all months, with `1.0 *` in front. The shares must add up to 1. That still passes if a month is missing from both sums, so keep the control total as well.)
+
+**6. By hand.** How many pieces are in the three baskets of section 7, and how many baskets came from each channel? What does a plain join to `json_each` get wrong? (Answer: 1 + 2 + 3 = 6 pieces. App 1, web 1, unknown 1. The join loses the unknown basket and counts the app twice if you use `COUNT(*)`.)
 
 ## Check yourself
 
