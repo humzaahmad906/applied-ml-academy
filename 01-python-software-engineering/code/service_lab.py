@@ -1,9 +1,9 @@
 """Spendlog behind a web API, for lesson 1.25. The service has not been run yet; only its small functions were tried.
 
-Start the server:   python service_lab.py
-Run the tests:      pytest service_lab.py
+Start the server:   uv run --with "fastapi[standard]" --with pytest service_lab.py
+Run the tests:      uv run --with "fastapi[standard]" --with pytest pytest service_lab.py
 
-Needs Python 3.12 or newer, "fastapi[standard]" and, for the tests, pytest.
+Needs Python 3.12 or newer, "fastapi[standard]" and pytest. The tests are in this file, so pytest is always needed.
 The data file is a copy of the course's eight lines in your temporary folder.
 """
 

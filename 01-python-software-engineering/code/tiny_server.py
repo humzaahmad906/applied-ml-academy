@@ -2,8 +2,8 @@
 
 For learning only. It answers one connection at a time, on your own machine, and then stops.
 
-    python tiny_server.py        # answer one request, then stop
-    python tiny_server.py 5      # answer five requests, one after the other
+    uv run tiny_server.py        # answer one request, then stop
+    uv run tiny_server.py 5      # answer five requests, one after the other
 """
 
 import json

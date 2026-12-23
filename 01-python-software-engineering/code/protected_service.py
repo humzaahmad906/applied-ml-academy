@@ -1,10 +1,10 @@
 """Spendlog with keys, limits and safe errors, for lesson 1.26. The service has not been run yet; only its small functions were tried.
 
-Make a key:         python protected_service.py key ana write
-Start the server:   SPENDLOG_KEYS="ana:write:<hash>" python protected_service.py
-Run the tests:      pytest protected_service.py
+Make a key:         uv run --with "fastapi[standard]" --with pytest protected_service.py key ana write
+Start the server:   SPENDLOG_KEYS="ana:write:<hash>" uv run --with "fastapi[standard]" --with pytest protected_service.py
+Run the tests:      uv run --with "fastapi[standard]" --with pytest pytest protected_service.py
 
-Needs Python 3.12 or newer, "fastapi[standard]" and, for the tests, pytest.
+Needs Python 3.12 or newer, "fastapi[standard]" and pytest. The tests are in this file, so pytest is always needed.
 """
 
 import base64
@@ -351,7 +351,7 @@ def test_anyone_can_read_a_token() -> None:
 def main() -> None:
     if sys.argv[1:2] == ["key"]:
         if len(sys.argv) != 4 or sys.argv[3] not in ("read", "write"):
-            sys.exit("use: python protected_service.py key <owner> read|write")
+            sys.exit("use: protected_service.py key <owner> read|write")
         new = make_key()
         print(f"Give this to {sys.argv[2]}, it is shown only once: {new}")
         print(f"Keep this on the server: {sys.argv[2]}:{sys.argv[3]}:{hash_key(new)}")

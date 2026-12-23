@@ -293,7 +293,7 @@ The comparison is honest only in one direction. It shows that seven mistakes are
 
 Now start the real server:
 
-> Run it yourself: `uv run --with "fastapi[standard]" service_lab.py`, then open `http://127.0.0.1:8000/docs`
+> Run it yourself: `uv run --with "fastapi[standard]" --with pytest service_lab.py`, then open `http://127.0.0.1:8000/docs`
 
 FastAPI wrote that page from your type hints. It can send requests, so try one good and one bad body and look at the status of each. The address `127.0.0.1` means that only your own computer can reach the service. Keep it so: nothing checks who is calling yet.
 

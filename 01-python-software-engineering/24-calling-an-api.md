@@ -253,7 +253,7 @@ Our own function is about 40 lines and does exactly what we can explain. For one
 
 ## 10. Lab: a server that fails on plan
 
-Start the server in one terminal, in the `code` folder: `python flaky_server.py`. Then, in a second one:
+Start the server in one terminal, in the `code` folder: `uv run flaky_server.py`. Then, in a second one:
 
 > Run it yourself: `uv run --with httpx python client_lab.py recovers`, then the same with `busy`, `down`, `missing`, `slow`, `drip`, `pages` and `repeat`.
 

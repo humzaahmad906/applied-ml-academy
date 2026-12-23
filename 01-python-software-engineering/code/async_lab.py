@@ -1,9 +1,9 @@
 """Waiting, computing and streaming, for lesson 1.27. The server lab has not been run yet; only the small functions were tried.
 
-    python async_lab.py loop     the toy event loop, on a pretend clock
-    python async_lab.py waits    real waits, one after the other and together
-    python async_lab.py server   start a local server and watch /health while other routes are busy
-    python async_lab.py stream   start the server and read its two streams
+    uv run --with "fastapi[standard]" async_lab.py loop     the toy event loop, on a pretend clock
+    uv run --with "fastapi[standard]" async_lab.py waits    real waits, one after the other and together
+    uv run --with "fastapi[standard]" async_lab.py server   start a local server and watch /health while other routes are busy
+    uv run --with "fastapi[standard]" async_lab.py stream   start the server and read its two streams
 
 Needs Python 3.12 or newer and "fastapi[standard]" 0.135 or newer.
 """
@@ -280,7 +280,7 @@ def main() -> None:
                 else:
                     read_streams()
     else:
-        sys.exit("use: python async_lab.py loop | waits | server | stream")
+        sys.exit("use: async_lab.py loop | waits | server | stream")
 
 
 if __name__ == "__main__":
