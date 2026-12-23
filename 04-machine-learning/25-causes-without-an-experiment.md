@@ -59,6 +59,21 @@ $$
 
 The same goes for $Y_0$. Averaging over $z$ gives the average effect. All of it rests on that one sentence, often called **no unmeasured confounding**.
 
+### Seeing and doing
+
+There is a short way to write this difference, from Judea Pearl. $P(Y \mid T = 1)$ is the chance among people we **saw** with the treatment. $P(Y \mid do(T = 1))$ is the chance if we **gave** it to everybody. For the hospital:
+
+- Seeing: $P(\text{death} \mid \text{drug}) = 0.8 \times 0.40 + 0.2 \times 0.05 = 0.33$
+- Doing: $P(\text{death} \mid do(\text{drug})) = 0.5 \times 0.40 + 0.5 \times 0.05 = 0.225$
+
+The death rates are the same in both lines. Only the weights differ. Seeing uses the mix of patients who *got* the drug, $P(z \mid T = 1)$. Doing uses the mix of *all* patients, $P(z)$:
+
+$$
+P(Y \mid do(T = t)) = \sum_z P(Y \mid T = t, Z = z)\,P(Z = z)
+$$
+
+This is called the **back-door formula**. It holds only if $Z$ is the right set of columns, which is the subject of section 4. In a randomised test, seeing and doing are the same, because the coin gives both groups the same mix.
+
 ### Whose effect?
 
 "The effect" depends on who you average over:
@@ -105,6 +120,25 @@ Rosenbaum and Rubin proved in 1983 that people with the same propensity score ha
 In practice you estimate the chance, usually with logistic regression: the label is "was treated", and the features are the confounders. The outcome plays no part. So build and check the weights before you look at any result, and you cannot adjust the model until you like the answer.
 
 A propensity model with a very high AUC is **not** good news. It means that few treated people have a fair match among the untreated.
+
+### Matching: find each person a partner
+
+The score has a second use. For each treated person, find the untreated person with the closest score, and compare the two. This is **propensity score matching**. An example with made-up numbers:
+
+| Treated: score, outcome | Closest untreated: score, outcome | Gap |
+|---|---|---|
+| 0.80, 12 | 0.78, 10 | 2 |
+| 0.60, 9 | 0.55, 8 | 1 |
+| 0.30, 7 | 0.33, 4 | 3 |
+
+The mean gap is 2. A fourth untreated person, with score 0.10 and outcome 2, is nobody's partner and drops out. The raw gap would have been $28/3 - 24/4 = 3.33$.
+
+- **Whose effect?** We looked for partners of the *treated*, so this is the effect on those who got it.
+- **Set a largest distance.** A treated person without a close partner is left out, and your answer is then about the rest. Say how many you lost.
+- **Check balance afterwards** (section 5). Equal scores promise a similar mix on average, not in each pair. King and Nielsen [argue](https://www.cambridge.org/core/journals/political-analysis/article/abs/why-propensity-scores-should-not-be-used-for-matching/94DDE7ED8E2A796B693096EB714BE68B) that matching on the score can even make balance worse, and advise matching on the columns themselves.
+- **Do not use the plain bootstrap** for its range. It is [not valid in general](https://www.econometricsociety.org/publications/econometrica/2008/11/01/On-the-Failure-of-the-Bootstrap-for-Matching-Estimators) for matching.
+
+Pairs are easy to explain and to look at. Weighting uses everybody, and we use it from here on.
 
 ## 4. Which columns?
 
@@ -278,6 +312,8 @@ $$
 $$
 
 The feature adds 4 for the people who respond to the invitation. It says nothing about the others.
+
+**Two-stage least squares** (2SLS) is the same idea as two regressions. Stage 1 predicts the treatment from the instrument: 0.70 for invited customers, 0.20 for the rest. Stage 2 regresses spending on that *prediction*. Spending rises by 2 while the prediction rises by 0.5, so the slope is again 4. You need this form when there are confounders to add (put them in both stages) or several instruments. Let a library do it, such as `IV2SLS` in [linearmodels](https://bashtage.github.io/linearmodels/iv/examples/using-formulas.html): the ranges from a second regression done by hand are wrong, because it treats the prediction as the real treatment.
 
 An instrument needs four things:
 
