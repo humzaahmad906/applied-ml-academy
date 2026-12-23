@@ -195,7 +195,7 @@ def choose_threshold(confidence, right, limit=ERROR_LIMIT):
     return float(thresholds[allowed[-1]]) if len(allowed) else math.inf     # inf: never answer
 
 
-# ---------- 5. Grad-CAM ----------
+# ---------- 5. Grad-CAM and saliency ----------
 def grad_cam(model, image, target=None):
     """Heatmap (H, W) from 0 to 1 for one image (3, H, W), and the class it explains."""
     model.eval()
@@ -209,6 +209,16 @@ def grad_cam(model, image, target=None):
     heat = F.relu((weights * maps).sum(1, keepdim=True)).detach()
     heat = F.interpolate(heat, size=image.shape[-2:], mode="bilinear", align_corners=False)[0, 0]
     return heat / heat.max().clamp_min(1e-8), target
+
+
+def pixel_saliency(model, image, target, copies=16, spread=0.1, seed=0):
+    """Size of the slope of the class score for every pixel (H, W), averaged over noisy copies, 0 to 1."""
+    model.eval()
+    noise = torch.randn(copies, *image.shape, generator=torch.Generator().manual_seed(seed)).to(image.device)
+    noisy = (image + spread * noise).requires_grad_(True)
+    slope, = torch.autograd.grad(model(noisy)[:, target].sum(), noisy)
+    heat = slope.mean(0).abs().amax(0)                          # average, then the strongest colour
+    return heat / heat.max().clamp_min(1e-8)
 
 
 # ---------- 6. Commands ----------
@@ -266,7 +276,7 @@ def test(chosen, args, device, items):
 
 
 def errors(chosen, val, args, device, classes, count=30):
-    """A random sample of validation mistakes: photo, predicted outline and heatmap side by side."""
+    """A random sample of validation mistakes: photo with predicted outline, Grad-CAM and saliency side by side."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -282,17 +292,20 @@ def errors(chosen, val, args, device, classes, count=30):
     wrong = np.random.default_rng(0).permutation(np.flatnonzero(p.argmax(1) != breeds))[:count]
     if len(wrong) == 0:
         raise SystemExit("no mistakes on these photos")
-    figure, axes = plt.subplots(len(wrong), 2, figsize=(5, 2.6 * len(wrong)), squeeze=False)
+    figure, axes = plt.subplots(len(wrong), 3, figsize=(7.5, 2.6 * len(wrong)), squeeze=False)
     with form.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["photo", "label", "guess", "probability", "heat on pet", "pet share of photo", f"cause: {CAUSES}"])
-        for (left, right), i in zip(axes, wrong):
+        for (left, right, fine), i in zip(axes, wrong):
             image, mask, breed = scenes[int(i)]
             image = image.to(device)
             with torch.no_grad():
                 predicted = models["mask"](image[None]).argmax(1)[0]
             seen = cut_out(image, predicted) if settings["system"] == "predicted" else image
-            heat, guess = grad_cam(models[SYSTEMS[settings["system"]][0]], seen)
+            breed_model = models[SYSTEMS[settings["system"]][0]]
+            heat, guess = grad_cam(breed_model, seen)
+            fine.imshow(pixel_saliency(breed_model, seen, guess).cpu(), cmap="gray", vmin=0, vmax=1)
+            fine.set_title("saliency", fontsize=7)
             heat, pet = heat.cpu(), mask != 0
             on_pet = (heat[pet].sum() / heat.sum().clamp_min(1e-8)).item()
             writer.writerow([scenes.names[i], classes[breed], classes[guess], f"{p[i].max():.2f}", f"{on_pet:.2f}",
@@ -305,6 +318,7 @@ def errors(chosen, val, args, device, classes, count=30):
             right.set_title(f"guess {classes[guess]} {p[i].max():.2f}", fontsize=7)
             left.axis("off")
             right.axis("off")
+            fine.axis("off")
     figure.tight_layout()
     figure.savefig(args.out / "errors.png", dpi=110)
     plt.close(figure)

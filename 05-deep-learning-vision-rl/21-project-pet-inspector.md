@@ -19,7 +19,7 @@ The code is in [`code/project_pets/inspector.py`](code/project_pets/inspector.py
 | `UNet`, `mask_scores` | [5.19](19-segmentation.md) | draw the mask and score it |
 | `BreedNet`, `breed_split` | [5.16](16-transfer-learning.md) | name the breed, split the photos |
 | `fit`, checkpoints | [5.9](09-training-loop.md) | train |
-| `risk_and_share`, `choose_threshold`, `grad_cam` | new | "not sure", and looking at errors |
+| `risk_and_share`, `choose_threshold`, `grad_cam`, `pixel_saliency` | new | "not sure", and looking at errors |
 
 The data is the Oxford-IIIT Pet set again: 37 breeds, with a mask for each photo.
 
@@ -108,7 +108,7 @@ A confidence of 0.9 does not have to mean "right 9 times in 10". That is the sub
 
 > Run it yourself: `python project_pets/inspector.py errors`
 
-You get a picture and a form for 30 random mistakes on the validation photos. Next to each photo is a **heatmap** of where the breed model found its evidence. The method is **Grad-CAM**.
+You get a picture and a form for 30 random mistakes on the validation photos. Next to each photo is a **heatmap** of where the breed model found its evidence. The main method is **Grad-CAM**.
 
 ### How Grad-CAM works
 
@@ -127,9 +127,25 @@ By hand, with two maps and weights 2 and $-1$. In one cell the maps have the val
 
 For our network the weights have a simple form. The score is a linear layer on the average of each map, so one cell of map $k$ changes the score by $w_k / 49$, where $w_k$ is the head's weight for this class. Grad-CAM only needs the slope, so it also works for other networks.
 
+### A finer map: the slope of every pixel
+
+You can also go all the way back to the photo. Take the slope of the class score with respect to each pixel, and show its size. A bright pixel is one where a small change would move the score a lot. This is a **saliency map** ([Simonyan and others, 2013](https://arxiv.org/abs/1312.6034)). It has one value per pixel, so it can point at an eye. It is also speckled, and a small sum shows why.
+
+Take the score $s = 4 \times \text{ReLU}(x_1 - 0.5) + x_2$. At $x_1 = 0.51$ the slopes are $(4, 1)$. At $x_1 = 0.49$ they are $(0, 1)$. The two photos look the same to you, but the first pixel went from most important to not important. A network has many thousands of such switches.
+
+A simple repair is **SmoothGrad** ([Smilkov and others, 2017](https://arxiv.org/abs/1706.03825)): add a little noise to the photo several times and average the slopes. If half of the copies land on each side of the switch, the average is $(2, 1)$, which is a fairer picture of the neighbourhood.
+
+```python
+noisy = (image + spread * noise).requires_grad_(True)              # (copies, 3, H, W)
+slope, = torch.autograd.grad(model(noisy)[:, target].sum(), noisy)
+heat = slope.mean(0).abs().amax(0)                                 # average, then the strongest colour
+```
+
+The `errors` command draws this map as the third picture. Read the two maps together: Grad-CAM for the region, saliency for the detail inside it. And read the slope for what it is. It says what *would change* the score, not what the score is made of.
+
 ### What a heatmap does not tell you
 
-The map has 7 by 7 cells, stretched to 224 by 224 pixels. It cannot point at an eye. And a map that covers the animal is **not proof** that the model used the animal correctly. A study of such methods found that some of them give much the same picture whatever the model has learned, so that judging by eye can mislead ([Adebayo and others, 2018](https://arxiv.org/abs/1810.03292)).
+The Grad-CAM map has 7 by 7 cells, stretched to 224 by 224 pixels. It cannot point at an eye. And a map that covers the animal is **not proof** that the model used the animal correctly. A study of such methods found that some of them give much the same picture whatever the model has learned, so that judging by eye can mislead ([Adebayo and others, 2018](https://arxiv.org/abs/1810.03292)). Plain slopes and Grad-CAM passed their checks, and a popular method called Guided Backprop did not. You can copy the test: draw the map again with random weights. If it hardly changes, it shows the photo and not the model.
 
 The form helps with two numbers: the share of the heat that lies on the pet, and the share of the photo that is pet. If a cat fills 60% of the photo and 60% of the heat is on the cat, the heat is no better aimed than chance.
 
@@ -210,6 +226,41 @@ Now try photos **without** a pet: a sofa, a street, a person. The breed model ha
 
 Collect 50 such photos and count how many get a breed. If it is more than you can accept, add photos without pets to the training of the U-Net, with an empty mask.
 
+## Whose photos are these?
+
+### One average can hide a group
+
+The pet photos were collected by somebody, somewhere, with some camera. The shelter's photos will differ. So will parts of your own test set, and one accuracy hides that.
+
+An example with made-up counts: 740 photos, of which 700 were taken in good light and 40 in a dark kennel. The model gets 658 of the bright ones right (94%) and 24 of the dark ones (60%). Together that is $682/740 = 92.2\%$, which sounds fine. For the animals in the kennel it is not.
+
+The same thing happens with people, and then it does real harm. [Buolamwini and Gebru (2018)](https://proceedings.mlr.press/v81/buolamwini18a.html) tested three commercial systems that guess gender from a face. The largest error for lighter-skinned men was 0.8%. For darker-skinned women it reached 34.7%. In two well-known face sets that they examined, about 80% and 86% of the people had lighter skin.
+
+What to do:
+
+1. **Name the groups before you look at scores.** Here: light, coat colour, age of the animal, phone or camera. If you search through many groups afterwards, some will look bad by chance.
+2. **Report each group with its count and its range.** For 24 of 40 the range is $\pm 1.96\sqrt{0.6 \times 0.4/40} = \pm 15$ points. That is too wide to say how bad it is, but enough to see a problem. For $\pm 5$ points you need about 370 dark photos.
+3. **Report "not sure" for each group too.** One threshold can leave most dark photos without an answer while the total looks good.
+4. **Repair the data first.** Collect more photos of the weak group, for training *and* for the test. Extra weight on 40 photos cannot replace variety that is not there.
+5. **Write it down.** Where the photos come from, who is missing, and what the set is not fit for. [Datasheets for Datasets](https://arxiv.org/abs/1803.09010) has a list of questions.
+
+### People in the picture
+
+Shelter photos show more than pets: a child with a puppy, a name badge, a number plate. A phone photo can also carry the place where it was taken, in its hidden EXIF data. Nobody agreed to be in your training set.
+
+- **Do not keep what you do not need.** For the breed you need the animal. Store the crop, not the whole scene. If a fixed camera only has to count dogs, store the count and drop the frames.
+- **Blur faces before the photos are stored or labelled.** This may cost little: a [study on ImageNet](https://arxiv.org/abs/2103.06191) blurred the faces in all photos and lost at most about 1 point of accuracy. But a face finder misses some faces, and clothes or a house can still give a person away. Check a sample by eye.
+- **Drop the hidden data.** Copy only the pixels into a new picture, after applying the turn that phones store there:
+
+```python
+upright = ImageOps.exif_transpose(photo).convert("RGB")
+clean = Image.fromarray(np.asarray(upright))            # pixels only: no place, no time, no camera
+```
+
+- **Be able to delete.** If a person asks, you must find the photo, its crops and its saved features. Keep a list of what came from which upload, and set a date on which originals go.
+
+**Finding** a face to blur it is one thing. **Recognising** who it is is another. In the EU, data that identifies a person by the body is a [special category](https://gdpr-info.eu/art-9-gdpr/) that may not be processed without one of a few listed reasons, such as explicit consent. The [AI Act](https://artificialintelligenceact.eu/article/5/) also bans building face recognition databases by untargeted scraping of pictures. (Both checked 2026-12-23.) Other countries have other rules, so ask a lawyer before you build anything that recognises people. And ask first whether it should be built. "The model is accurate" does not answer that.
+
 ## Where it breaks
 
 - **Two animals.** The mask covers both, and one breed is named.
@@ -239,6 +290,7 @@ Collect 50 such photos and count how many get a breed. If it is more than you ca
 - A ceiling system with perfect masks tells you whether the idea or the mask is the problem.
 - "Not sure" is a threshold on confidence, chosen on validation, and its own error has a range.
 - Grad-CAM shows where the evidence for a class was found. It gives ideas. Comparisons test them.
+- Report every group with its count and range, and keep people out of photos that are about pets.
 - A classifier without a "none of these" output will name a breed for a sofa.
 
 **Next: [5.22 Diffusion from scratch](22-diffusion.md).** Until now our models read images. Now they start to draw them.
