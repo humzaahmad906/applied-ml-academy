@@ -299,7 +299,7 @@ A rented machine can disappear at any time. The settings above save every 25 ste
 trainer.train(resume_from_checkpoint=True)      # the newest checkpoint in output_dir
 ```
 
-This loads the weights, Adam's averages, the place in the learning rate schedule and the place in the data. [Lesson 5.9](../05-deep-learning-vision-rl/09-training-loop.md) shows why each one matters. Here is what happens if you load only the weights and call `train()` again. Say the run stopped at step 200 of 325. The rate should be $(325 - 200)/325 = 38\%$ of the full rate. A new schedule starts with the warm-up and climbs back to 97%. Adam's averages are empty as well, so the first step moves every weight by the full rate of that moment (section 3). The loss may jump, and the total number of steps is wrong.
+This loads the weights, Adam's averages, the place in the learning rate schedule and the place in the data. [Lesson 5.9](../05-deep-learning-vision-rl/09-training-loop.md) shows why each one matters. Here is what happens if you load only the weights and call `train()` again. Say the run stopped at step 200 of 325. The linear schedule of Transformers falls from the end of the warm-up to zero, so the rate should be $(325 - 200)/(325 - 10) = 40\%$ of the full rate. A new schedule starts with the warm-up and climbs back to 100%. Adam's averages are empty as well, so the first step moves every weight by the full rate of that moment (section 3). The loss may jump, and the total number of steps is wrong.
 
 Three settings can spoil it ([Transformers settings](https://huggingface.co/docs/transformers/main_classes/trainer), checked 23 December 2026):
 
@@ -309,7 +309,7 @@ Three settings can spoil it ([Transformers settings](https://huggingface.co/docs
 
 With LoRA, a checkpoint holds the adapter and not the base model, so keep the exact name and version of the base. And copy checkpoints off the machine. A checkpoint on the disk that vanished helps nobody.
 
-**Test it before you need it.** Run 20 steps in one go. Then run 10, stop, resume, and run to 20 with the same settings. The two loss curves should agree closely after step 10. If there is a jump, something was not restored.
+**Test it before you need it.** Run 20 steps in one go, with `max_steps=20` and `save_steps=10`. Then start the same run again, stop it by hand after step 10, and resume. Do not set `max_steps=10` for the first half, because that also changes the learning rate schedule. The two loss curves should agree closely after step 10. If there is a jump, something was not restored.
 
 ### Five checks the curve cannot do
 
