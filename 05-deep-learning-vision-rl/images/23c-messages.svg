@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+<title id="t">One round of messages on a graph with four accounts</title>
+<desc id="d">Left, accounts A, B, C and D hold 2, 4, 0 and 6. A, B and C are all joined, and D is joined to C only. Middle, C receives 2, 4 and 6 from its neighbours and keeps its own 0. Right, after the mean A holds 2, B holds 2, C holds 3 and D holds 3.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b4533c"/></marker></defs>
+<rect width="760" height="300" fill="#fff"/>
+<g text-anchor="middle" fill="#111" font-size="15"><text x="125" y="28">Before</text><text x="380" y="28">Messages to C</text><text x="635" y="28">After one round</text></g>
+<g stroke="#888" stroke-width="2"><path d="M60 85L60 195M60 85L140 140M60 195L140 140M140 140L215 140"/><path d="M570 85L570 195M570 85L650 140M570 195L650 140M650 140L725 140"/></g>
+<g stroke="#b4533c" stroke-width="2.5" fill="none" marker-end="url(#a)"><path d="M334 97L376 126"/><path d="M334 183L376 154"/><path d="M448 140L418 140"/></g>
+<g fill="#e8f1ec" stroke="#2f7d5b" stroke-width="2"><circle cx="60" cy="85" r="22"/><circle cx="60" cy="195" r="22"/><circle cx="140" cy="140" r="22"/><circle cx="215" cy="140" r="22"/><circle cx="315" cy="85" r="22"/><circle cx="315" cy="195" r="22"/><circle cx="395" cy="140" r="22"/><circle cx="470" cy="140" r="22"/><circle cx="570" cy="85" r="22"/><circle cx="570" cy="195" r="22"/><circle cx="650" cy="140" r="22"/><circle cx="725" cy="140" r="22"/></g>
+<g text-anchor="middle" fill="#111" font-weight="bold"><text x="60" y="90">2</text><text x="60" y="200">4</text><text x="140" y="145">0</text><text x="215" y="145">6</text><text x="315" y="90">2</text><text x="315" y="200">4</text><text x="395" y="145">0</text><text x="470" y="145">6</text><text x="570" y="90">2</text><text x="570" y="200">2</text><text x="650" y="145">3</text><text x="725" y="145">3</text></g>
+<g text-anchor="middle" fill="#444"><text x="60" y="56">A</text><text x="60" y="234">B</text><text x="140" y="110">C</text><text x="215" y="110">D</text><text x="315" y="56">A</text><text x="315" y="234">B</text><text x="395" y="110">C</text><text x="470" y="110">D</text><text x="570" y="56">A</text><text x="570" y="234">B</text><text x="650" y="110">C</text><text x="725" y="110">D</text></g>
+<text x="380" y="275" text-anchor="middle" fill="#111">C: (0 + 2 + 4 + 6) / 4 = 3. Every node does the same sum at the same time.</text>
+</svg>
