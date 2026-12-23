@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Five customers placed on a line by their score, with two possible thresholds">
+<rect width="760" height="230" fill="#ffffff"/>
+<path d="M60 130H700" stroke="#555555" stroke-width="1.5"/>
+<g stroke="#c2571a" stroke-width="2" stroke-dasharray="5 4"><path d="M284 50V170"/><path d="M508 50V170"/></g>
+<g fill="#1f5fa8" stroke="#1f5fa8" stroke-width="2"><circle cx="316" cy="130" r="11"/><circle cx="636" cy="130" r="11"/></g>
+<g fill="#ffffff" stroke="#1f5fa8" stroke-width="2"><circle cx="124" cy="130" r="11"/><circle cx="252" cy="130" r="11"/><circle cx="444" cy="130" r="11"/></g>
+<g font-size="13" fill="#222222" text-anchor="middle">
+<text x="124" y="162">0.1</text><text x="252" y="162">0.3</text><text x="324" y="162">0.4</text><text x="444" y="162">0.6</text><text x="636" y="162">0.9</text>
+<text x="284" y="24" fill="#c2571a" font-weight="bold">Low threshold</text><text x="284" y="41" fill="#c2571a">catches both, one false alarm</text>
+<text x="528" y="24" fill="#c2571a" font-weight="bold">High threshold</text><text x="528" y="41" fill="#c2571a">no false alarm, one miss</text>
+</g>
+<g font-size="13" fill="#222222"><circle cx="210" cy="203" r="8" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="2"/><text x="226" y="208">really leaves</text>
+<circle cx="350" cy="203" r="8" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/><text x="366" y="208">stays</text>
+<text x="440" y="208">flagged = right of the threshold</text></g>
+</svg>
