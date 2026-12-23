@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#333">
+  <rect width="760" height="270" fill="#ffffff"/>
+  <rect x="40" y="40" width="160" height="160" fill="#e4e6e9" stroke="#9aa1a8"/>
+  <text x="120" y="116" text-anchor="middle" font-size="22">W</text>
+  <text x="120" y="138" text-anchor="middle" fill="#666">frozen</text>
+  <text x="120" y="222" text-anchor="middle">576 x 576</text>
+  <text x="120" y="242" text-anchor="middle" fill="#666">331,776 numbers</text>
+  <text x="245" y="128" text-anchor="middle" font-size="28">+</text>
+  <text x="313" y="125" text-anchor="middle" font-size="18">alpha / r</text>
+  <text x="370" y="126" text-anchor="middle" font-size="18">x</text>
+  <rect x="400" y="40" width="16" height="160" fill="#c0504d"/>
+  <text x="408" y="30" text-anchor="middle" font-size="18">B</text>
+  <text x="408" y="222" text-anchor="middle">576 x 4</text>
+  <text x="408" y="242" text-anchor="middle" fill="#666">starts at zero</text>
+  <text x="460" y="126" text-anchor="middle" font-size="18">x</text>
+  <rect x="510" y="112" width="160" height="16" fill="#2f6f9f"/>
+  <text x="590" y="102" text-anchor="middle" font-size="18">A</text>
+  <text x="590" y="150" text-anchor="middle">4 x 576</text>
+  <text x="590" y="170" text-anchor="middle" fill="#666">starts random</text>
+  <text x="540" y="222" text-anchor="start">B and A together: 4,608 numbers</text>
+</svg>
