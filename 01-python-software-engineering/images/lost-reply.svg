@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Two failures that look the same to the client. On the left the request is lost and nothing is stored. On the right the entry is stored and the reply is lost.">
+  <rect width="720" height="270" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#555555"/></marker></defs>
+  <g font-weight="bold" fill="#222222" text-anchor="middle"><text x="180" y="26">The request is lost</text><text x="540" y="26">The reply is lost</text></g>
+  <g fill="#444444" font-size="12" text-anchor="middle"><text x="60" y="54">client</text><text x="300" y="54">server</text><text x="420" y="54">client</text><text x="660" y="54">server</text></g>
+  <g stroke="#999999"><path d="M60 62 V215"/><path d="M300 62 V215"/><path d="M420 62 V215"/><path d="M660 62 V215"/></g>
+  <g stroke="#555555" fill="none"><path d="M60 80 L175 98"/><path d="M420 80 L658 117" marker-end="url(#a)"/><path d="M660 150 L545 168"/></g>
+  <g stroke="#b03a2e" stroke-width="3"><path d="M175 91 l14 14 m0 -14 l-14 14"/><path d="M531 161 l14 14 m0 -14 l-14 14"/></g>
+  <g font-size="12" fill="#222222"><text x="80" y="76">POST /entries</text><text x="440" y="76">POST /entries</text><text x="585" y="185">201 Created</text></g>
+  <rect x="604" y="122" width="112" height="24" fill="#dff1e4" stroke="#2f7d4a"/><text x="660" y="139" text-anchor="middle" font-size="12" fill="#222222">entry stored</text>
+  <g font-size="12" fill="#b03a2e"><text x="68" y="208">no answer</text><text x="428" y="208">no answer</text></g>
+  <g text-anchor="middle" fill="#222222"><text x="180" y="248">Repeat it: one entry</text><text x="540" y="248">Repeat it: two entries</text></g>
+  <path d="M360 15 V255" stroke="#dddddd"/>
+</svg>
