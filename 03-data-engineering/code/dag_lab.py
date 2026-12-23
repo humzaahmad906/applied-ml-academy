@@ -1,4 +1,4 @@
-"""Lesson 3.22: a small task runner, and writes that survive a second run. Tried briefly, results not recorded.
+"""Lesson 3.22: a small task runner, and writes that survive a second run. Run at full size on 23 December 2026; the lesson quotes no results.
 
 Run from the code/ folder:  python dag_lab.py
 """

@@ -1,4 +1,4 @@
-"""Lesson 3.23: data checks and contracts. The full lab has not been run yet.
+"""Lesson 3.23: data checks and contracts. Run at full size on 23 December 2026; the lesson quotes no results.
 
 split_rows is the row check that projects import. The lab plants one fault at a
 time in the daily batches of a shop and counts what the checks notice.

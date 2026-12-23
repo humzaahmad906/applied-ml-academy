@@ -1,4 +1,4 @@
-"""Lesson 3.21: loading only what changed. The full lab has not been run yet.
+"""Lesson 3.21: loading only what changed. Run at full size on 23 December 2026; the lesson quotes no results.
 
 upsert_newer is the safe write that projects import. The lab plays a day of
 changes in a shop database and keeps a copy of it in four ways.

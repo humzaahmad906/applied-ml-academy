@@ -15,7 +15,7 @@ By the end you will be able to:
 
 **You need:** lessons [3.11](11-look-then-clean.md) and [3.22](22-orchestration-and-backfills.md). **Time:** about 2 hours with the lab.
 
-The code is in [`code/quality_lab.py`](code/quality_lab.py). The lab has not been run yet, so this lesson shows how to read its scores and does not predict them.
+The code is in [`code/quality_lab.py`](code/quality_lab.py). This lesson shows how to read the scores of the lab and does not quote them.
 
 ## 1. Checks on one row
 
@@ -273,7 +273,7 @@ How to read it:
 - **Read the false alarms first.** If the late days have many more than the early days, the shop has changed and the limit has gone out of date.
 - **Go through the faults one by one.** Before you look, write down which check should catch each. Where you were wrong, find out why.
 - **Look for a fault that the baseline catches just as well.** There, the extra check earns nothing.
-- **Look at the lost tenth.** Compare it with the lost half. If it is mostly missed, section 4 explains it, and the repair is a control total.
+- **Look at the lost tenth.** Compare it with the lost half. If it is mostly missed, section 4 explains it, and the repair is a control total. If even the lost half gets through on many days, look at how much the clean days differ among themselves.
 - **Do not add up the ten scores.** We chose the faults, so an average says nothing about real life. It only shows what each check can see.
 
 ## 9. The tools people use
@@ -295,7 +295,7 @@ models:
                 severity: warn
 ```
 
-Each test is a query for bad rows, and it fails if any come back. [Severity](https://docs.getdbt.com/reference/resource-configs/severity) is `error` unless you set `warn`. `dbt freshness` checks the [age of the newest row](https://docs.getdbt.com/reference/resource-properties/freshness). A dbt [model contract](https://docs.getdbt.com/docs/mesh/govern/model-contracts) is narrower than ours: it checks column names and types when a model is built, and not the meaning. The `arguments` key needs dbt 1.10.5 or later ([docs](https://docs.getdbt.com/docs/build/data-tests), read on 23 December 2026).
+Each test is a query for bad rows, and it fails if any come back. [Severity](https://docs.getdbt.com/reference/resource-configs/severity) is `error` unless you set `warn`. `dbt freshness` checks the [age of the newest row](https://docs.getdbt.com/reference/resource-configs/freshness). It needs dbt 2. In version 1 the command is `dbt source freshness`. A dbt [model contract](https://docs.getdbt.com/docs/mesh/govern/model-contracts) is narrower than ours: it checks column names and types when a model is built, and not the meaning. The `arguments` key needs dbt 1.10.5 or later ([docs](https://docs.getdbt.com/docs/build/data-tests), read on 23 December 2026).
 
 **[Great Expectations](https://docs.greatexpectations.io/docs/core/introduction/try_gx/)** fits if your data is in Python before it reaches a database:
 
@@ -317,7 +317,7 @@ Both bring ready rules and reports. Neither knows that an order must be held as 
 
 ## 10. Where it breaks
 
-**The rule is wrong, not the data.** The shop starts selling gift cards, and the "known status" rule holds every one of them. Look at the held orders every day. A quarantine that nobody opens is a slow way to delete data.
+**The rule is wrong, not the data.** The shop starts to pay money back, and the "known status" rule holds every order marked `refunded`. Look at the held orders every day. A quarantine that nobody opens is a slow way to delete data.
 
 **The history learns the fault.** Half the customers are missing for a month and nobody reacts. Now this is "usual", and the alarm goes quiet. Only accepted days should enter the history.
 

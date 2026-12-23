@@ -13,7 +13,7 @@ By the end you will be able to:
 
 **You need:** transactions and upserts ([lesson 3.5](05-writing-and-transactions.md)) and the write-ahead log ([lesson 3.6](06-write-ahead-log-and-isolation.md)). **Time:** about 2 hours with the lab.
 
-The code is in [`code/loading_lab.py`](code/loading_lab.py). The lab has not been run yet, so this lesson tells you how to read its scores and does not predict them.
+The code is in [`code/loading_lab.py`](code/loading_lab.py). This lesson tells you how to read the scores of the lab and does not quote them.
 
 ## 1. The job that loses orders
 
