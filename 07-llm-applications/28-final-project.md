@@ -17,7 +17,7 @@ cd 07-llm-applications/code/final_project
 curl -LO https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json
 ```
 
-[`product.py`](code/final_project/product.py) holds the product, the bar and the rules. [`project.py`](code/final_project/project.py) runs one step at a time. The rest is imported from the labs.
+[`product.py`](code/final_project/product.py) holds the product, the bar and the rules. [`project.py`](code/final_project/project.py) runs one step at a time. [`api.py`](code/final_project/api.py) serves the product at the end. The rest is imported from the labs.
 
 Search returns 5 paragraphs. The model writes one sentence with a citation, or refuses. Then code checks the citation, and if the check fails, the user sees "I don't know". Last, one line goes in the log.
 
@@ -250,6 +250,33 @@ python project.py dev-v2.0.json ask --search bm25 --question "Your question"
 
 Here code has the last word: an answer whose citation fails is replaced by "I don't know". The tests above mark the raw answer.
 
+### Put it behind a web API
+
+`ask` loads the model again for every question. A real product stays running, and other programs call it. [`api.py`](code/final_project/api.py) does this with FastAPI. Install `fastapi` and `uvicorn`, keep `LOG_SECRET` set, and start it:
+
+```bash
+DATA=dev-v2.0.json SEARCH=bm25 uvicorn api:app
+```
+
+Set `MODEL=path/to/merged` too if you kept a tuned model. Then, in a second terminal:
+
+```bash
+curl -X POST http://127.0.0.1:8000/ask -H "Content-Type: application/json" -d '{"question": "Your question"}'
+```
+
+The choices behind it:
+
+- **Load once.** The search and the model load at the start. A missing file stops the start, not a user's question.
+- **Limit the question.** Empty questions, and those over 500 characters, are rejected before they cost anything.
+- **Do not block the server.** The model call is slow. `/ask` is a plain `def`, so FastAPI runs it in a thread, and `/health` can still reply. A lock lets one question at a time use the model. Others wait, and that wait is not in the logged time.
+- **Code has the last word.** The rule is the same function that `ask` uses. The reply includes the passages, so a user can check `[1]`.
+- **Fail clearly.** If the model breaks, the user gets status 503 and a short message. The details stay in the server's own output.
+- **Log every question that is accepted,** also when the model fails.
+
+`/health` says that the server is up. It does not test the model. There is also no login and no limit on requests per user, so keep it on your own machine until you add both.
+
+### The monitoring plan
+
 Copy this plan into your report and fill in the last column.
 
 | Watch | How often | Act when | Who, and what they do |
@@ -285,7 +312,7 @@ Give one point for each line that you can **show**, not only claim.
 **Search and answers**
 
 4. The report compares at least two searches, with ranges.
-5. Every reply has a citation that was checked by code, or is a refusal.
+5. Every reply, also through the API, has a citation that was checked by code, or is a refusal.
 6. Wrong answers and needless refusals are counted separately.
 
 **Tune or not**

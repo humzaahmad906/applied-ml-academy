@@ -130,17 +130,29 @@ def step_test(data, a):
     print("RELEASE" if all(checks.values()) else "DO NOT RELEASE")
 
 
-def step_ask(data, a):
-    docs = data[0]
+def last_word(row):
+    """What the user sees: code replaces an answer whose citation fails."""
+    return row["answer"] if row["refused"] or row["cited"] else REFUSAL
+
+
+def write_log(user, question, reply, **facts):
     secret = os.environ["LOG_SECRET"].encode()                  # a key kept outside the log, see lesson 7.27
-    row = answer(a.question, make_searches(docs, [a.search])[a.search], docs, Reader(name=a.model), EXTRA)
-    shown = row["answer"] if row["refused"] or row["cited"] else REFUSAL      # code has the last word
-    print(shown)
     RESULTS.mkdir(exist_ok=True)
     with open(RESULTS / "log.jsonl", "a") as f:
-        f.write(log_record(a.user, a.question, shown, secret, version=VERSION, model=a.model, search=a.search,
-                           pages=row["found"], refused=row["refused"], cited=row["cited"], read=row["read"],
-                           written=row["written"], seconds=round(row["seconds"], 3)) + "\n")
+        f.write(log_record(user, question, reply, secret, version=VERSION, **facts) + "\n")
+
+
+def log_answer(user, row, shown, model, search):
+    write_log(user, row["question"], shown, model=model, search=search, pages=row["found"], refused=row["refused"],
+              cited=row["cited"], read=row["read"], written=row["written"], seconds=round(row["seconds"], 3))
+
+
+def step_ask(data, a):
+    docs = data[0]
+    row = answer(a.question, make_searches(docs, [a.search])[a.search], docs, Reader(name=a.model), EXTRA)
+    shown = last_word(row)
+    print(shown)
+    log_answer(a.user, row, shown, a.model, a.search)
 
 
 if __name__ == "__main__":
