@@ -2,7 +2,7 @@
 
 Picture a news site that sorts its page with a model. Every night the model trains on yesterday's clicks. After three months it predicts clicks better than ever, and the team is proud.
 
-Then somebody looks at the page. The same few articles sit at the top day after day. Good articles further down never rise. The model has become very good at one thing: predicting its own choices.
+Then somebody looks at the page. The same few articles sit at the top day after day. Good articles further down never rise. The model has become very good at predicting its own choices.
 
 Article A is at the top because an old rule put it there. People see it, so it gets clicks. The model learns that A is good and keeps it there. Article B sits in third place. Few people get that far, so it gets few clicks, and the model learns that B is bad.
 
@@ -91,7 +91,7 @@ So the number is calm, and always too low for articles at the bottom. With few v
 
 So far somebody handed us 1.0 and 0.25. They must be measured, and the ordinary log cannot do it. The first place has many clicks. Is that because people look there, or because the best articles are there? The log mixes both.
 
-The way out is to break the link between place and quality on purpose. For a small share of page views, put the articles in random order. Now every place gets a fair mix of articles, with the same average quality $\bar r$:
+The way out is to break the link between place and quality. For a small share of page views, put the articles in random order. Now every place gets a fair mix of articles, with the same average quality $\bar r$:
 
 $$
 \text{click rate at place } k = \theta_k \cdot \bar r
@@ -163,8 +163,8 @@ The score is the expected number of clicks per page, worked out from the true qu
 
 How to read the lines:
 
-- **Old order, nothing learned.** The baseline. A method below this line does harm.
-- **Raw clicks.** It can beat the old order, because a very bad article at the top does get few clicks. See whether it keeps improving with more views. If it stops short of 1.0, more data does not help it. The error is in the method.
+- **Old order, nothing learned.** A method below this baseline does harm.
+- **Raw clicks.** It can beat the old order, because a very bad article at the top does get few clicks. See whether it keeps improving with more views. If it stops short of 1.0, the error is in the method.
 - **Corrected with the true chances.** With many views it should come close to 1.0, by the proof in section 2. With few views it may lose to raw clicks. That is the noise from section 3.
 - **With a floor.** Compare it with the line above at few and at many views. The winner may change.
 - **Corrected with chances that are too steep or too flat.** This shows what a wrong guess costs, and in which direction.
@@ -220,7 +220,7 @@ Watch time has its own trap: long is not the same as good.
 
 In 2019, [Obermeyer and colleagues](https://www.ftc.gov/system/files/documents/public_events/1548288/privacycon-2020-ziad_obermeyer.pdf) studied an algorithm used in US health care to find patients who needed extra help (copy read on 23 December 2026). It was meant to rank people by how ill they were. It was trained to predict how much their care would **cost**.
 
-That sounds close enough. But less money was spent on Black patients than on White patients who were equally ill: \$1,801 a year less with the same number of chronic illnesses. So the model scored them as healthier. At the score where patients were picked for the program automatically, Black patients had 4.8 chronic conditions on average, and White patients 3.8.
+But less money was spent on Black patients than on White patients who were equally ill: \$1,801 a year less with the same number of chronic illnesses. So the model scored them as healthier. At the score where patients were picked for the program automatically, Black patients had 4.8 chronic conditions on average, and White patients 3.8.
 
 The authors estimate that removing this gap would raise the share of Black patients picked at that point from 17.7% to 46.5%. The algorithm did not use race as an input. And it was not bad at its task: it predicted cost quite well. The task was wrong. When the authors and the maker tried a label that combined health with cost, the excess of illness among Black patients at the same score fell by 84%.
 
