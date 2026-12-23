@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Loading time of 100 GB on paper: as files of 100 KB, 312.5 seconds of waiting and 100 seconds of transfer; as shards of 100 MB, 0.3 seconds of waiting and 100 seconds of transfer">
+  <rect width="760" height="230" fill="#ffffff"/>
+  <text x="380" y="26" text-anchor="middle" font-size="15" fill="#222">The same 100 GB, on paper: 20 ms per request, 64 at a time, 1 GB/s</text>
+  <text x="20" y="70" fill="#222">1,000,000 files of 100 KB</text>
+  <rect x="20" y="80" width="500" height="36" fill="#b5473c"/>
+  <rect x="520" y="80" width="160" height="36" fill="#4a6fa5"/>
+  <text x="270" y="103" text-anchor="middle" fill="#fff">waiting 312.5 s</text>
+  <text x="600" y="103" text-anchor="middle" fill="#fff">transfer 100 s</text>
+  <text x="20" y="150" fill="#222">1,000 shards of 100 MB</text>
+  <rect x="20" y="160" width="1" height="36" fill="#b5473c"/>
+  <rect x="21" y="160" width="160" height="36" fill="#4a6fa5"/>
+  <text x="101" y="183" text-anchor="middle" fill="#fff">transfer 100 s</text>
+  <text x="192" y="183" fill="#b5473c">waiting 0.3 s</text>
+</svg>
