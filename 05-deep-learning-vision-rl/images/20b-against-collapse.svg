@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+<title id="t">Three ways to learn from pictures without labels</title>
+<desc id="d">Left: contrastive learning. Two views of one picture are pulled together and views of other pictures are pushed away. Middle: teacher and student. The student, with a small extra network, must match the output of a slow copy of itself, and no gradient flows into the copy. Right: masking. The network sees a few patches and must rebuild the hidden ones.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<rect width="780" height="330" fill="#fff"/>
+<g fill="#111" text-anchor="middle" font-size="14" font-weight="bold"><text x="130" y="30">push others away</text><text x="390" y="30">follow a slow teacher</text><text x="650" y="30">rebuild what is hidden</text></g>
+<g stroke="#ccc"><path d="M260 15V315M520 15V315"/></g>
+<circle cx="130" cy="150" r="88" fill="none" stroke="#bbb" stroke-dasharray="4 4"/>
+<g stroke="#2b6ca3" stroke-width="1.5" fill="#d9e6f2"><circle cx="85" cy="75" r="9"/><circle cx="175" cy="75" r="9"/></g>
+<g stroke="#b5651d" stroke-width="1.5" fill="#f2c9a0"><circle cx="205" cy="195" r="9"/><circle cx="130" cy="238" r="9"/><circle cx="55" cy="195" r="9"/></g>
+<g stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M98 75H122"/><path d="M162 75H138"/><path d="M190 168L198 182"/><path d="M130 205V225"/><path d="M70 168L62 182"/></g>
+<g fill="#111" text-anchor="middle" font-size="12"><text x="130" y="112">two views of</text><text x="130" y="127">one picture</text><text x="130" y="176">other pictures</text></g>
+<g stroke-width="1.5"><rect x="285" y="70" width="90" height="34" fill="#d9e6f2" stroke="#2b6ca3"/><rect x="285" y="130" width="90" height="34" fill="#d9e6f2" stroke="#2b6ca3"/><rect x="405" y="70" width="90" height="34" fill="#dcebd9" stroke="#3f8a3a"/></g>
+<g fill="#111" text-anchor="middle" font-size="12"><text x="330" y="91">student</text><text x="330" y="151">predictor</text><text x="450" y="91">slow copy</text><text x="330" y="60">view 1</text><text x="450" y="60">view 2</text><text x="390" y="226">match</text><text x="450" y="135">no gradient</text><text x="450" y="150">into the copy</text></g>
+<ellipse cx="390" cy="222" rx="42" ry="18" fill="none" stroke="#444"/>
+<g stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M330 104V127"/><path d="M330 164L362 206"/><path d="M450 158L418 206"/></g><path d="M450 104V120" stroke="#444" stroke-width="1.5"/>
+<g stroke="#888" fill="#e8e8e8"><rect x="555" y="70" width="80" height="80"/></g>
+<g stroke="#2b6ca3" fill="#d9e6f2"><rect x="575" y="70" width="20" height="20"/><rect x="555" y="110" width="20" height="20"/><rect x="615" y="110" width="20" height="20"/><rect x="595" y="130" width="20" height="20"/><rect x="665" y="170" width="80" height="80"/></g>
+<g stroke="#888" stroke-width="0.7"><path d="M575 70V150M595 70V150M615 70V150M555 90H635M555 110H635M555 130H635"/><path d="M685 170V250M705 170V250M725 170V250M665 190H745M665 210H745M665 230H745"/></g>
+<path d="M600 156L658 208" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<g fill="#111" text-anchor="middle" font-size="12"><text x="690" y="100">4 of 16 patches</text><text x="690" y="115">are visible</text><text x="595" y="225">the full picture</text><text x="595" y="240">is the answer</text></g>
+<g fill="#444" text-anchor="middle" font-size="12"><text x="130" y="285">Why not all the same?</text><text x="130" y="302">The push forbids it.</text><text x="390" y="285">Why not all the same?</text><text x="390" y="302">The two sides are not equal.</text><text x="650" y="285">Why not all the same?</text><text x="650" y="302">Each picture has its own answer.</text></g>
+</svg>
