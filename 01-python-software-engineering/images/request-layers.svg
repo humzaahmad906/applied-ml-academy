@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>The layers a request passes, and what each one can refuse</title>
+  <desc>A request goes down through uvicorn, the router, the JSON reader, the model and your function. Each layer can stop it and answer with its own status code.</desc>
+  <rect width="760" height="400" fill="#ffffff"/>
+  <defs><marker id="d" markerWidth="9" markerHeight="9" refX="4" refY="7" orient="0"><path d="M0,0 L8,0 L4,8 z" fill="#33475b"/></marker><marker id="r" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="0"><path d="M0,0 L8,4 L0,8 z" fill="#b3402a"/></marker></defs>
+  <g fill="#1d2b38" font-weight="bold"><text x="40" y="28">Layer</text><text x="450" y="28">Refuses</text><text x="670" y="28">Status</text></g>
+  <g stroke="#33475b" stroke-width="1.5" fill="#eef2f6">
+    <rect x="40" y="42" width="330" height="48"/><rect x="40" y="112" width="330" height="48"/><rect x="40" y="182" width="330" height="48"/><rect x="40" y="252" width="330" height="48"/><rect x="40" y="322" width="330" height="48" fill="#dcefe0"/>
+  </g>
+  <g stroke="#33475b" stroke-width="1.5" marker-end="url(#d)"><path d="M205,90 V108"/><path d="M205,160 V178"/><path d="M205,230 V248"/><path d="M205,300 V318"/></g>
+  <g stroke="#b3402a" stroke-width="1.5" marker-end="url(#r)"><path d="M370,66 H440"/><path d="M370,136 H440"/><path d="M370,206 H440"/><path d="M370,276 H440"/><path d="M370,346 H440"/></g>
+  <g fill="#1d2b38">
+    <text x="55" y="62" font-weight="bold">uvicorn</text><text x="55" y="80">bytes to method, path, headers</text>
+    <text x="55" y="132" font-weight="bold">router</text><text x="55" y="150">method and path to one function</text>
+    <text x="55" y="202" font-weight="bold">JSON reader</text><text x="55" y="220">body bytes to dict, str, int, float</text>
+    <text x="55" y="272" font-weight="bold">Pydantic model</text><text x="55" y="290">dict to a checked EntryIn</text>
+    <text x="55" y="342" font-weight="bold">your function</text><text x="55" y="360">checked values to a result</text>
+    <text x="450" y="71">bytes that are not HTTP</text><text x="670" y="71">400</text>
+    <text x="450" y="141">unknown path, wrong method</text><text x="670" y="141">404, 405</text>
+    <text x="450" y="211">a body that is not JSON</text><text x="670" y="211">422</text>
+    <text x="450" y="281">wrong field, type or value</text><text x="670" y="281">422</text>
+    <text x="450" y="351">what only it can know</text><text x="670" y="351">404, 409</text>
+  </g>
+</svg>
