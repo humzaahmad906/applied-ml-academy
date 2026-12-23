@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" role="img" aria-label="Four words laid end to end on a line from 0 to 1, with the point 0.62 landing on the second word">
+  <rect width="720" height="220" fill="#ffffff"/>
+  <g stroke="#475569" stroke-width="1.5">
+    <rect x="40" y="90" width="320" height="50" fill="#f8fafc"/>
+    <rect x="360" y="90" width="128" height="50" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>
+    <rect x="488" y="90" width="128" height="50" fill="#f8fafc"/>
+    <rect x="616" y="90" width="64" height="50" fill="#f8fafc"/>
+  </g>
+  <g fill="#0f172a">
+    <text x="200" y="120">mat</text>
+    <text x="424" y="120">sofa</text>
+    <text x="552" y="120">floor</text>
+    <text x="648" y="120">roof</text>
+    <text x="40" y="164">0</text>
+    <text x="360" y="164">0.5</text>
+    <text x="488" y="164">0.7</text>
+    <text x="616" y="164">0.9</text>
+    <text x="680" y="164">1</text>
+    <text x="360" y="202">Each word gets a stretch as long as its probability</text>
+  </g>
+  <path d="M436.8 46 V84 M430.8 74 L436.8 86 L442.8 74" stroke="#c2410c" stroke-width="2.5" fill="none"/>
+  <text x="436.8" y="36" fill="#c2410c">u = 0.62</text>
+</svg>
