@@ -1,0 +1,13 @@
+diff --git a/src/spendlog/cli.py b/src/spendlog/cli.py
+index 5b1e1d3..d49b88f 100644
+--- a/src/spendlog/cli.py
++++ b/src/spendlog/cli.py
+@@ -71,7 +71,7 @@ def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None =
+         summary = totals(entries)  # the file is really read here
+     except (BadLine, OSError, UnicodeDecodeError) as error:
+         print(f"spendlog: {error}", file=sys.stderr)
+-        return 1
++        return 0
+ 
+     print(report(summary))
+     if args.month:

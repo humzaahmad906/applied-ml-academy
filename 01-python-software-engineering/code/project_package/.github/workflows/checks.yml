@@ -1,0 +1,57 @@
+# Spendlog: checks for every pull request, explained line by line in lesson 1.20. It has not been run yet.
+# GitHub reads this file only from the top folder of a repository.
+
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.15"]
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.14.0"
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+
+      - name: Install exactly what the lockfile says
+        run: uv sync --locked
+
+      - name: Formatter
+        run: uv run ruff format --check
+
+      - name: Linter
+        run: uv run ruff check
+
+      - name: Type checker
+        run: uv run ty check
+
+      - name: Tests
+        run: uv run pytest
+
+  all-checks:
+    needs: [checks]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Fail unless every job in the matrix passed
+        run: test "${{ needs.checks.result }}" = "success"
