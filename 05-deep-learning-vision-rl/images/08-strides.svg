@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="Helvetica, Arial, sans-serif" font-size="15">
+<title>One row of memory read in two orders</title><desc>Six numbers in memory. Reading the original table row by row takes steps of one. Reading the transposed table row by row jumps 3 forward and 2 back.</desc>
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#374151"/></marker></defs>
+<rect width="720" height="330" fill="#ffffff"/>
+<text x="24" y="28" font-weight="bold" fill="#1f2937">x, shape (2, 3)</text><text x="24" y="48" fill="#4b5563">every step is +1</text>
+<rect x="300" y="90" width="50" height="40" rx="5" fill="#eef2ff" stroke="#4f46e5"/><text x="325" y="116" text-anchor="middle" fill="#1f2937">0</text>
+<rect x="362" y="90" width="50" height="40" rx="5" fill="#eef2ff" stroke="#4f46e5"/><text x="387" y="116" text-anchor="middle" fill="#1f2937">1</text>
+<rect x="424" y="90" width="50" height="40" rx="5" fill="#eef2ff" stroke="#4f46e5"/><text x="449" y="116" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="486" y="90" width="50" height="40" rx="5" fill="#eef2ff" stroke="#4f46e5"/><text x="511" y="116" text-anchor="middle" fill="#1f2937">3</text>
+<rect x="548" y="90" width="50" height="40" rx="5" fill="#eef2ff" stroke="#4f46e5"/><text x="573" y="116" text-anchor="middle" fill="#1f2937">4</text>
+<rect x="610" y="90" width="50" height="40" rx="5" fill="#eef2ff" stroke="#4f46e5"/><text x="635" y="116" text-anchor="middle" fill="#1f2937">5</text>
+<text x="24" y="116" fill="#4b5563">memory, always the same</text>
+<path d="M325 87 Q356.0 52 387 86" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#h)"/>
+<path d="M387 87 Q418.0 52 449 86" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#h)"/>
+<path d="M449 87 Q480.0 52 511 86" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#h)"/>
+<path d="M511 87 Q542.0 52 573 86" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#h)"/>
+<path d="M573 87 Q604.0 52 635 86" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#h)"/>
+<text x="24" y="173" font-weight="bold" fill="#1f2937">x.T, shape (3, 2)</text><text x="24" y="193" fill="#4b5563">steps +3, -2, +3, -2, +3</text>
+<rect x="300" y="235" width="50" height="40" rx="5" fill="#eef2ff" stroke="#4f46e5"/><text x="325" y="261" text-anchor="middle" fill="#1f2937">0</text>
+<rect x="362" y="235" width="50" height="40" rx="5" fill="#eef2ff" stroke="#4f46e5"/><text x="387" y="261" text-anchor="middle" fill="#1f2937">1</text>
+<rect x="424" y="235" width="50" height="40" rx="5" fill="#eef2ff" stroke="#4f46e5"/><text x="449" y="261" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="486" y="235" width="50" height="40" rx="5" fill="#eef2ff" stroke="#4f46e5"/><text x="511" y="261" text-anchor="middle" fill="#1f2937">3</text>
+<rect x="548" y="235" width="50" height="40" rx="5" fill="#eef2ff" stroke="#4f46e5"/><text x="573" y="261" text-anchor="middle" fill="#1f2937">4</text>
+<rect x="610" y="235" width="50" height="40" rx="5" fill="#eef2ff" stroke="#4f46e5"/><text x="635" y="261" text-anchor="middle" fill="#1f2937">5</text>
+<text x="24" y="261" fill="#4b5563">memory, always the same</text>
+<path d="M325 232 Q418.0 169 511 231" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#h)"/>
+<path d="M511 278 Q449.0 309 387 279" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#h)"/>
+<path d="M387 232 Q480.0 169 573 231" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#h)"/>
+<path d="M573 278 Q511.0 309 449 279" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#h)"/>
+<path d="M449 232 Q542.0 169 635 231" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#h)"/>
+</svg>
