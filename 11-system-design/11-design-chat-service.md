@@ -112,7 +112,7 @@ $$
 
 So writing uses 49% of the paper limit and reading uses $1.7 / 22 = 8\%$. Together, **the plan holds if a real server reaches about 57% of the paper speed**. That turns "we need 22 GPUs" into a test that can fail.
 
-If the server is faster than promised, answers finish sooner and fewer requests are in progress. If the shared 2,400 tokens are stored once, a request adds only 900 tokens. In both cases memory matters less, and speed decides: $11.5 / 0.7 = 16.5$, so 17 GPUs on paper. The honest answer to the client is a range: **17 if everything goes well, 22 to plan with, and a load test before we sign for a year.**
+If the server is faster than promised, answers finish sooner and fewer requests are in progress. If the shared 2,400 tokens are stored once, a request adds only 900 tokens. In both cases memory matters less, and speed decides: $11.5 / 0.7 = 16.5$, so 17 GPUs on paper. The answer to the client is a range: **17 if everything goes well, 22 to plan with, and a load test before we sign for a year.**
 
 ### Money and storage
 
@@ -122,9 +122,7 @@ $$
 24 \times 5.49 \times 730 = \$96{,}185 \text{ a month}
 $$
 
-There are $5 \text{ million} \times 730 / 24 = 152$ million messages a month, so \$0.00063 each.
-
-Now the sum that the client's rule forbids. At the price of Claude Haiku 5.5 in 7.26, one message costs $600 \times 0.10 + 2{,}400 \times 0.01 + 300 \times 0.50 = 234$ dollars per million messages, or \$35,588 a month. Our own GPUs cost more than twice that, because we buy them for the peak, and the average load is a third of it.
+That is \$0.00063 for each of 152 million messages a month. Now the sum that the client's rule forbids. At the price of Claude Haiku 5.5 in 7.26, one message costs $600 \times 0.10 + 2{,}400 \times 0.01 + 300 \times 0.50 = 234$ dollars per million messages, or \$35,588 a month. Our own GPUs cost more than twice that, because we buy them for the peak, and the average load is a third of it.
 
 The two models must first be compared on the client's own test. But show the number anyway: the rule about messages costs about \$60,000 a month, and the person who made it should know. Lesson [11.17](17-unit-cost.md) does this comparison properly.
 
@@ -151,15 +149,13 @@ Five times the hardware for the same visible answer, and the first useful word c
 
 ## 5. Two options, and a third
 
-In a **shared pool**, every GPU does both. When a new prompt is read, everybody else on that GPU waits.
-
-For our short prompts this is mild: 600 tokens take 10 ms. But say the client later adds "discuss this article with me", with prompts of 30,000 tokens. After the shared 2,400, there are 27,600 to read. That takes 0.46 seconds on paper, and everybody else's text freezes.
+In a **shared pool**, every GPU reads and writes. While it reads a new prompt, everybody else on it waits. For our short prompts this is mild: 600 tokens take 10 ms. But say the client later adds "discuss this article with me", with prompts of 30,000 tokens. After the shared 2,400, there are 27,600 to read. That takes 0.46 seconds on paper, and everybody else's text freezes.
 
 ![A shared pool, separate reading and writing pools, and a pool for long prompts](images/11-pools.svg)
 
 **A. Shared pool, reading in pieces.** The long prompt is cut into pieces, and each step reads one piece and writes one token for everybody. How big may a piece be? A step may take $1/30 = 33.3$ ms. Writing for a full group takes 21.4. That leaves 11.9 ms, and at 0.01655 ms a token this is about 718 tokens, on paper. On a slower real server, the pieces must be smaller.
 
-Take 512. The prompt needs $27{,}600 / 512 = 54$ steps of 29.9 ms, so its owner waits 1.6 seconds for the first word. The others notice nothing. This idea is called **chunked prefill**, and the [Sarathi-Serve](https://arxiv.org/abs/2403.02310) paper describes it. In [vLLM](https://docs.vllm.ai/en/latest/configuration/optimization/) it is on by default, and `max_num_batched_tokens` sets how much one step may process. Smaller values give smoother writing, larger ones a faster first token.
+With 512, the prompt needs $27{,}600 / 512 = 54$ steps of 29.9 ms. Its owner waits 1.6 seconds for the first word, and the others notice nothing. This idea is called **chunked prefill**, and the [Sarathi-Serve](https://arxiv.org/abs/2403.02310) paper describes it. In [vLLM](https://docs.vllm.ai/en/latest/configuration/optimization/) it is on by default, and `max_num_batched_tokens` sets how much one step may process. Smaller values give smoother writing, larger ones a faster first token.
 
 **B. Reading pool and writing pool.** Some GPUs only read. Then the keys and values travel to a GPU that only writes. Nobody is interrupted. The price is the journey. For our 3,000 tokens, $3{,}000 \times 147{,}456 = 0.44$ GB must move for every request. At the peak that is 77 GB a second in total. On an example link of 10 GB a second, one move takes 44 ms.
 
@@ -193,7 +189,7 @@ Without a plan, more than 4,000 are in line after a minute. They press the butto
 
 1. **Shorter answers.** Limit answers to 150 tokens and add "be brief" to the prompt. Each request stays 5 seconds and not 10, so the number in progress halves. At 347 a second, 1,736 are in progress again.
 2. **Stop the work nobody waits for,** such as summaries for the next lesson.
-3. **A short line, then a clear no.** When a GPU is full, one place opens for each finished answer. With 114 requests of 10 seconds, about 11 finish each second. So a line of 11 for each GPU is about one second of waiting, which is our promise. Request number 12 gets "We are busy, try again in a minute" at once.
+3. **A short line, then a clear no.** When a GPU is full, one place opens for each finished answer. With 114 requests of 10 seconds, about 11 finish each second. So a line of 11 for each GPU is about one second of waiting, which is our promise. Number 12 gets "We are busy, try again in a minute" at once.
 
 A quick refusal protects everybody else. The people behind the Kimi assistant [describe](https://arxiv.org/abs/2407.00079) rejecting requests early, based on a prediction of the load, for the same reason: a request that will miss its promise wastes the work.
 
