@@ -133,7 +133,7 @@ In the words of lesson 4.6, a deep tree has low bias and high variance. A shorte
 
 ### Bagging: many trees from one dataset
 
-With 100 separate training sets we could grow 100 trees and average them. We have one, so we imitate new datasets with the **bootstrap** from lesson 2.25 (Confidence intervals and the bootstrap): draw $n$ rows from the $n$ we have, with replacement. Grow a deep tree on each such sample and average the predictions. This is **bagging**, short for *bootstrap aggregating*.
+With 100 separate training sets we could grow 100 trees and average them. We have one, so we imitate new datasets with the **bootstrap** from lesson 2.25 (Confidence intervals and the bootstrap): draw $n$ rows from the $n$ we have, with replacement. Grow a deep tree on each such sample and average the predictions. This is **bagging** (*bootstrap aggregating*).
 
 ### How much does averaging help?
 
@@ -213,7 +213,7 @@ The cut depends only on the *order* of the values. So trees do not need scaled c
 
 `grow` calls this search on each group until the depth runs out, the group is pure, or no cut has a positive gain. For the forest, `grow_forest` draws rows with replacement, grows a tree on them, and adds its predictions for the rows it did not see to the out-of-bag total. The random columns are drawn inside `grow`, once per split. Drawing them once per tree is a different and weaker method.
 
-The script checks our code against scikit-learn in two ways. A single tree has no randomness, so our leaves and theirs should agree to rounding. If they do not, suspect ties first: two programs may pick different cuts when both are equally good. The forests use different random draws, so there we compare the size of the error, not the single predictions.
+The script checks our code against scikit-learn. A single tree has no randomness, so the leaves should agree to rounding. If they do not, suspect ties first: two programs may pick different cuts when both are equally good. The forests use different random draws, so there we compare the size of the error, not the single predictions.
 
 ## 9. Which columns matter?
 
@@ -269,7 +269,7 @@ Then read the importance table. Compare `visits` shuffled alone, `page_views` al
 | People must follow the rules by hand | One shallow tree | It fits on a page |
 | You want a good result today with little tuning | Random forest | More trees do not cause overfitting, and the defaults are reasonable |
 | The effects are close to linear, or rows are few | Linear or logistic model | A tree draws a slope as a staircase, which takes more data |
-| You have time to tune, and accuracy is worth money | Gradient boosting (lesson 4.9) | It lowers bias, but it can overfit |
+| You have time to tune | Gradient boosting (lesson 4.9) | It lowers bias, but it can overfit |
 
 More trees do not cause overfitting because $B$ only appears in a term that shrinks. The *depth* of the trees can still be wrong.
 
