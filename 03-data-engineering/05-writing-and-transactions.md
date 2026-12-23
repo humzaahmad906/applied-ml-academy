@@ -381,7 +381,7 @@ When an older version arrives after a newer one, for example when you load last 
 
 ## Further reading
 
-- [SQLite: Transaction](https://sqlite.org/lang_transaction.html). What BEGIN, COMMIT and the kinds of BEGIN do.
-- [SQLite: UPSERT](https://sqlite.org/lang_upsert.html). Short, with an example of the version check.
-- [PostgreSQL: Transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html). A friendly introduction that includes savepoints.
-- [Python: sqlite3](https://docs.python.org/3/library/sqlite3.html). Read the part on transaction control before you use the module at work.
+- [SQLite: Transaction](https://sqlite.org/lang_transaction.html).
+- [SQLite: UPSERT](https://sqlite.org/lang_upsert.html).
+- [PostgreSQL: Transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html).
+- [Python: sqlite3](https://docs.python.org/3/library/sqlite3.html).
