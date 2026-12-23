@@ -16,7 +16,7 @@
 <text x="200" y="82" font-size="12">+ noise</text>
 <text x="200" y="110" font-size="12">one formula</text>
 <text x="455" y="82" font-size="12">and level t</text>
-<text x="770" y="140" font-size="12">compare with the noise we added</text>
+<text x="750" y="140" font-size="12">compare with the noise we added</text>
 </g>
 <g stroke="#445" stroke-width="2" marker-end="url(#a)">
 <line x1="142" y1="91" x2="256" y2="91"/><line x1="412" y1="91" x2="496" y2="91"/><line x1="622" y1="91" x2="706" y2="91"/>
