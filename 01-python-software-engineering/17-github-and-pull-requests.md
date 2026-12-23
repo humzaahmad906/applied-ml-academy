@@ -59,7 +59,7 @@ People miss the middle row. `origin/main` is a note on your own disk. It changes
 
 ## 3. Why the server refuses a push
 
-An ordinary push must be a fast-forward, a word from lesson 1.15: your new commit must have the server's present commit in its past. Then the server only has to move a name forward.
+An ordinary push must be a fast-forward, a word from lesson 1.15: your new commit must have the server's present commit in its past. Then the server only moves a name forward.
 
 Say the server's `main` is at A. You and Ben both clone it.
 
@@ -215,7 +215,7 @@ With an `https://` address, git needs a token instead of a password. The easy wa
 gh auth login
 ```
 
-It opens a browser, you sign in, and it stores a token on your computer ([manual](https://cli.github.com/manual/gh_auth_login)). You can also make a **personal access token** on the website and paste it when git asks for a password. Choose the fine-grained kind, only the repositories you need, and an end date. Treat a token like a password: whoever has it can use it.
+It opens a browser, you sign in, and it stores a token on your computer ([manual](https://cli.github.com/manual/gh_auth_login)). You can also make a **personal access token** on the website and paste it when git asks for a password. Choose the fine-grained kind, only the repositories you need, and an end date. Treat it like a password.
 
 **Which one?** If a company network blocks SSH, take HTTPS. If you do not want to handle key files, take `gh`. With several git servers, SSH works the same way for all of them.
 
@@ -231,7 +231,7 @@ git switch -c monthly-limit
 git push -u origin monthly-limit
 ```
 
-Then open the pull request on the website, or with `gh pr create`. If the reviewer asks for changes, commit on the same branch and push again. The page updates itself.
+Then open the pull request on the website, or with `gh pr create`. If the reviewer asks for changes, commit on the same branch and push again.
 
 The page shows the change from the merge base to your branch. You can see the same thing before anyone else does:
 
@@ -266,7 +266,7 @@ As the reviewer, read the description, then the whole diff once, and only then c
 4. **Does it do more than it says?**
 5. **Will the next reader understand it?** Names, tests, structure.
 
-Leave spaces and quotes to a tool ([lesson 1.20](20-automatic-checks.md)). Ask about the code, not the person: "What happens to a line with a note?" is better than "You forgot notes". Mark small wishes with "Nit:", so that the author knows they do not block the merge.
+Leave spaces and quotes to a tool ([lesson 1.20](20-automatic-checks.md)). Ask about the code, not the person: "What happens to a line with a note?" is better than "You forgot notes". Mark small wishes with "Nit:", which means that they do not block the merge.
 
 ### The three merge buttons
 
