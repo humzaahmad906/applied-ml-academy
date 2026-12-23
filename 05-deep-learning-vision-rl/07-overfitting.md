@@ -246,14 +246,14 @@ One choice favours the larger data set. It also gets four times as many updates,
 
 > Run it yourself: `python overfitting_lab.py`
 
-Start with `--quick`, which only shows that everything works. The full comparison trains 96 networks. Then read it like this:
+Start with `--quick`, which only shows that it works. The full comparison trains 96 networks. Then read it like this:
 
 1. **The "nothing" row.** Compare training loss with test loss. If the training loss is not close to zero, there is little overfitting to repair, and the rest of the table means little.
 2. **Each gain with its range.** A range completely above zero means that the remedy helped here. A range that contains zero means you cannot tell. A range below zero means it did harm.
 3. **Loss next to accuracy.** A remedy can lower the test loss and leave accuracy where it was. Then it repaired overconfidence, not the answers (section 2).
 4. **Each remedy against the data row.** Divide the gain of a remedy by the gain of four times the data. That share tells you how much of the value of 3,000 new labels you got for free. If it is small, spend your next week on labels.
 
-In the paper from section 1, weight decay moved the test accuracy of that 512-unit network from 50.51% to 50.39%. For a convolutional network, Inception, random cropping moved it from 85.75% to 89.31%. Your data may behave differently, so test a penalty before you trust it.
+In the paper from section 1, weight decay moved the test accuracy of that 512-unit network from 50.51% to 50.39%. For a convolutional network, Inception, random cropping moved it from 85.75% to 89.31%. So test a penalty before you trust it.
 
 To see the memorising, shuffle the 1,000 training labels and train the same network. Compare its accuracy on the shuffled labels, and on the test images, with 10%.
 
