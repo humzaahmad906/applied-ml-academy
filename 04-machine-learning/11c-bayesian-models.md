@@ -243,21 +243,24 @@ model = GaussianProcessRegressor(RBF() + WhiteKernel(), normalize_y=True, n_rest
 mean, sd = model.fit(X, y).predict(X_new, return_std=True)
 ```
 
-Its default noise is almost zero, so without that kernel the curve is forced through every noisy point.
+Its default noise is almost zero, so without that kernel the curve is forced through every noisy point. With it, `sd` includes the learned noise: it is the spread of a new *measurement*, wider than our belief about the curve itself.
 
 For everything else, use a language for such models, for example PyMC. You write the story of the data, and it does the sampling:
 
 ```python
+import arviz as az
+import pymc as pm
+
 with pm.Model():
     mean = pm.Deterministic("mean", pm.math.sigmoid(pm.Normal("m", -1.5, 1)))
     strength = pm.Deterministic("strength", pm.math.exp(pm.Normal("log_s", 3, 1)))
     rate = pm.Beta("rate", alpha=mean * strength, beta=(1 - mean) * strength, shape=len(n))
     pm.Binomial("bought", n=n, p=rate, observed=yes)
     idata = pm.sample(chains=4, random_seed=0)
-az.summary(idata)
+az.summary(idata, ci_prob=0.95)
 ```
 
-`observed` marks the data. The table shows mean, range, R-hat and effective size for each unknown. (Written for PyMC 6 and ArviZ 1, [current on 23 December 2026](https://pypi.org/project/pymc/). We have not run this block.)
+`observed` marks the data. The table shows mean, 95% range, R-hat and effective size for each unknown. (Written for PyMC 6 and ArviZ 1, [current on 23 December 2026](https://pypi.org/project/pymc/). We have not run this block.)
 
 PyMC does not walk blindly. Its sampler, NUTS, uses the slope of the log height to make long moves that are still accepted, so it copes with hundreds of unknowns. It also warns about **divergences**: places where the belief is too sharply curved to follow. Do not ignore them. In models with levels, a typical cause is that the spread between groups may be near zero. The [PyMC guide](https://www.pymc.io/projects/examples/en/latest/diagnostics_and_criticism/Diagnosing_biased_Inference_with_Divergences.html) shows the usual repair, which writes each group as "mean plus spread times a standard normal".
 

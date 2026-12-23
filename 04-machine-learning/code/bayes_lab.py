@@ -234,7 +234,7 @@ def with_pymc(yes, n):
         rate = pm.Beta("rate", alpha=mean * strength, beta=(1 - mean) * strength, shape=len(n))
         pm.Binomial("bought", n=n, p=rate, observed=yes)
         idata = pm.sample(chains=4, random_seed=SEED)
-    print(az.summary(idata, var_names=["mean", "strength", "rate"]))
+    print(az.summary(idata, var_names=["mean", "strength", "rate"], ci_prob=0.95))
     return idata
 
 
