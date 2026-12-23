@@ -53,7 +53,7 @@ $$
 \text{PMI}(c, o) = \ln \frac{\text{seen}}{\text{expected}} = \ln \frac{20}{5} = \ln 4 = 1.386
 $$
 
-Zero means chance. Positive means that the words attract each other. To shorten the rows, squeeze the table of PMI values with SVD ([lesson 2.8](../02-maths-for-ml/08-svd.md)). This is a good method, and it is the rival to beat.
+Zero means chance. Positive means that the words attract each other. A pair never seen has $\ln 0$, which is minus infinity, so in practice every negative value is set to 0. To shorten the rows, squeeze this table with SVD ([lesson 2.8](../02-maths-for-ml/08-svd.md)). This is a good method, and it is the rival to beat.
 
 ## 2. Predict instead of count
 
@@ -162,7 +162,7 @@ $$
 
 The two $b$ terms absorb how common each word is. The weight $f$ keeps rare, noisy counts quiet: a pair seen once gets $0.01^{3/4} = 0.032$, a pair seen 100 times gets 1.
 
-It is linear regression on log counts, with one row per pair of words.
+It is weighted least squares on log counts, with one row per pair of words. But both vectors are learned, so it is not plain linear regression. Pairs never seen have weight 0 and are skipped.
 
 ### fastText: words made of pieces
 
@@ -263,7 +263,7 @@ model = Word2Vec(sentences, vector_size=100, window=5, sg=1, negative=5, sample=
 model.wv.most_similar("cat", topn=5)
 ```
 
-`sentences` is a list of lists of words. Watch `sg=1`. The default is 0, which is **CBOW**, the mirror image of skip-gram: it predicts the centre word from the average of its neighbours. Gensim's newest release was 4.4.0 on 23 December 2026. Facebook's own fastText repository has been read-only since March 2024, but gensim has a `FastText` class.
+`sentences` is a list of lists of words. Watch `sg=1`. The default is 0, which is **CBOW**, the mirror image of skip-gram: it predicts the centre word from the average of its neighbours. On 23 December 2026, the newest gensim was 4.4.0. Facebook's own fastText repository has been read-only since March 2024, but gensim has a `FastText` class.
 
 ## 8. The lab: counts against prediction
 
