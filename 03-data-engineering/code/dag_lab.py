@@ -1,4 +1,4 @@
-"""Lesson 3.22: a small task runner, and writes that survive a second run. Not run yet by the authors.
+"""Lesson 3.22: a small task runner, and writes that survive a second run. Tried briefly, results not recorded.
 
 Run from the code/ folder:  python dag_lab.py
 """

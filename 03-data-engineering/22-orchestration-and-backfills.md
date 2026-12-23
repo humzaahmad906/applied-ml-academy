@@ -113,7 +113,7 @@ You repair the source and run the same day again. `load_orders` and `load_custom
 
 ![First run with one failed task and two blocked ones, then the second run after the repair](images/dag-failed-then-repaired.svg)
 
-Because "blocked" is not "failed", you see one red task in the morning, not three. You know where to look.
+Because "blocked" is not "failed", you see one red task in the morning, not three.
 
 ### Ordering by counting inputs
 
@@ -318,7 +318,7 @@ airflow backfill create --dag-id daily_sales \
 
 Airflow does **not** make your tasks idempotent. Its own [best practices](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html) tell you to avoid a plain INSERT on a rerun, to read and write a specific partition, and never to use the current time for important work. Those are sections 2 and 3 of this lesson.
 
-**Which one?** Take cron plus a small runner for a few jobs with one owner. Take Airflow when several teams share pipelines, when backfills are common, or when people need to see each task and day on a screen. It is a service of its own, and somebody has to look after it.
+**Which one?** Take cron plus a small runner for a few jobs with one owner. Take Airflow when several teams share pipelines, when backfills are common, or when people need to see each task and day on a screen. Somebody has to look after it.
 
 ## Exercises
 
