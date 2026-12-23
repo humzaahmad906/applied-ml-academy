@@ -9,6 +9,7 @@ that must start together. It does not know memory, priorities or pods that end.
 
 import argparse
 import random
+import statistics
 
 
 def refusal(pod, node, free):
@@ -139,7 +140,10 @@ def main():
 
     pairs = compare(args.trials, args.nodes)
     pack, spread = (sum(column) / len(pairs) for column in zip(*pairs))
+    gains = [s - p for p, s in pairs]
+    middle, margin = statistics.mean(gains), 1.96 * statistics.stdev(gains) / len(gains) ** 0.5
     print(f"\nmean idle GPUs of {args.nodes * 4}: pack {pack:.2f}, spread {spread:.2f}")
+    print(f"GPUs saved by packing, 95% range: {middle - margin:.2f} to {middle + margin:.2f}")
     print("trials where pack is better, equal, worse:",
           sum(p < s for p, s in pairs), sum(p == s for p, s in pairs), sum(p > s for p, s in pairs))
 
