@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="sans-serif" font-size="14" role="img" aria-label="A miss of 8 pixels in the picture becomes 16 pixels on the screen and lands on the button below.">
+  <rect width="760" height="330" fill="#ffffff"/>
+  <text x="140" y="30" text-anchor="middle" font-weight="bold" fill="#22303f">Picture the model sees</text>
+  <text x="140" y="49" text-anchor="middle" font-size="12" fill="#22303f">1280 x 800</text>
+  <text x="540" y="30" text-anchor="middle" font-weight="bold" fill="#22303f">Real screen</text>
+  <text x="540" y="49" text-anchor="middle" font-size="12" fill="#22303f">2560 x 1600</text>
+  <g stroke="#5b6b7f">
+    <rect x="50" y="110" width="180" height="48" fill="#dcebdc"/>
+    <rect x="50" y="166" width="180" height="48" fill="#f6d9d5"/>
+    <rect x="370" y="76" width="300" height="96" fill="#dcebdc"/>
+    <rect x="370" y="188" width="300" height="96" fill="#f6d9d5"/>
+  </g>
+  <g fill="#22303f" font-size="12">
+    <text x="58" y="139">Extend by a day</text><text x="58" y="195">Cancel booking</text>
+    <text x="380" y="128" font-size="14">Extend by a day</text><text x="380" y="250" font-size="14">Cancel booking</text>
+  </g>
+  <g stroke="#22303f" stroke-width="2">
+    <path d="M174 134 h12 M180 128 v12"/><path d="M554 124 h12 M560 118 v12"/>
+  </g>
+  <circle cx="180" cy="166" r="5" fill="#b3261e"/><circle cx="560" cy="188" r="5" fill="#b3261e"/>
+  <g stroke="#b3261e" stroke-width="2"><path d="M180 142 V160"/><path d="M560 132 V182"/></g>
+  <text x="190" y="155" font-size="12" fill="#b3261e">8</text>
+  <text x="572" y="160" font-size="14" fill="#b3261e">16 pixels</text>
+  <path d="M250 160 H345" stroke="#22303f" stroke-width="2"/><path d="M353 160 l-10 -5 v10z" fill="#22303f"/>
+  <text x="298" y="150" text-anchor="middle" font-size="12" fill="#22303f">times 2</text>
+  <text x="380" y="308" font-size="12" text-anchor="middle" fill="#22303f">Cross: where it aimed. Dot: where it clicked. Buttons are drawn larger than in reality.</text>
+</svg>
