@@ -1,0 +1,188 @@
+##### python clip_lab.py toy
+--- 1. The loss by hand: 2 images, 2 captions, temperature 0.1
+images pick captions: chance given to the right one [0.881 0.731], losses [0.127 0.313], mean 0.220
+captions pick images: chance given to the right one [0.982 0.269], losses [0.018 1.313], mean 0.666
+gradient for log scale: +0.038
+32 random pairs: our loss 0.106723, transformers 0.106723
+scale gradient: formula -0.364963, autograd -0.364963, brute-force slope -0.364963
+
+--- 2. A tiny CLIP from zero. 40 objects, 630 object pairs to train on, 150 held out, both orders of each
+example caption: red circle left of blue square
+460,545 parameters, 1500 steps, 3 seeds (lowest-highest in brackets), 300 test pictures
+temperature fixed at 1           loss 3.930 (3.924-3.938)  right object 0.993 (0.990-0.997)  right order 0.588 (0.577-0.610)  top1 of 300 0.493 (0.477-0.503)  final temperature 1.000  [27 s per run]
+temperature fixed at 0.07        loss 0.036 (0.030-0.044)  right object 1.000 (1.000-1.000)  right order 1.000 (1.000-1.000)  top1 of 300 1.000 (1.000-1.000)  final temperature 0.070  [25 s per run]
+   temperature at step 100, 500, 1000, 1500: 0.067 0.051 0.044 0.040
+temperature learned              loss 0.005 (0.003-0.008)  right object 1.000 (1.000-1.000)  right order 1.000 (1.000-1.000)  top1 of 300 1.000 (1.000-1.000)  final temperature 0.041  [25 s per run]
+learned, batch 4, no swaps       loss 0.057 (0.008-0.133)  right object 0.907 (0.887-0.923)  right order 0.827 (0.683-0.900)  top1 of 300 0.114 (0.100-0.123)  final temperature 0.061  [8 s per run]
+learned, batch 4, with swaps     loss 0.030 (0.001-0.086)  right object 0.904 (0.897-0.917)  right order 0.939 (0.923-0.960)  top1 of 300 0.084 (0.057-0.113)  final temperature 0.066  [8 s per run]
+learned, batch 16, no swaps      loss 0.044 (0.004-0.112)  right object 0.981 (0.977-0.987)  right order 0.926 (0.877-0.960)  top1 of 300 0.580 (0.480-0.643)  final temperature 0.042  [11 s per run]
+learned, batch 16, with swaps    loss 0.085 (0.055-0.100)  right object 0.980 (0.973-0.987)  right order 0.993 (0.990-0.997)  top1 of 300 0.774 (0.747-0.810)  final temperature 0.044  [11 s per run]
+learned, batch 128, with swaps   loss 0.005 (0.004-0.005)  right object 1.000 (1.000-1.000)  right order 1.000 (1.000-1.000)  top1 of 300 1.000 (1.000-1.000)  final temperature 0.041  [25 s per run]
+
+##### python clip_lab.py real
+##### The 'reading' blocks here are from an older version of that test: 300 pictures, and 'amounts' in which the
+##### true amount was always the one the others were copied from. They are replaced by the last section.
+
+
+=== OpenAI ViT-B/32 (openai/clip-vit-base-patch32), 151 million parameters
+--- 3. Labels it was never trained on
+
+   pets: 37 labels, guessing gives 2.7%. 1834 images to choose the wording, 1835 to report
+   name only  [choose: 79.5%]                                  80.8%  (79.0% to 82.6%, n = 1835)
+   a photo of a {}.  [choose: 84.1%]                           86.1%  (84.4% to 87.6%, n = 1835)
+   a photo of a {}, a type of pet.  [choose: 86.6%]            88.3%  (86.8% to 89.7%, n = 1835)
+   a photo of a {}, a breed of cat/dog.  [choose: 87.9%]       88.9%  (87.4% to 90.3%, n = 1835)
+   chosen: 'a photo of a {}, a breed of cat/dog.', against 'name only': +8.1% (+6.5% to +9.7%); fixed 191, broke 42, p = 6.9e-24
+
+   satellite: 10 labels, guessing gives 10.0%. 2000 images to choose the wording, 2000 to report
+   folder names  [choose: 35.8%]                               33.7%  (31.7% to 35.8%, n = 2000)
+   plain words  [choose: 40.8%]                                40.9%  (38.8% to 43.1%, n = 2000)
+   a photo of {}.  [choose: 34.8%]                             33.8%  (31.8% to 35.9%, n = 2000)
+   a satellite photo of {}.  [choose: 48.6%]                   46.4%  (44.2% to 48.6%, n = 2000)
+   a satellite photo of {}. (clearer names)  [choose: 44.4%]   44.8%  (42.6% to 46.9%, n = 2000)
+   3 satellite templates averaged (clearer names)  [choose: 45.5%]  44.5%  (42.3% to 46.6%, n = 2000)
+   chosen: 'a satellite photo of {}.', against 'folder names': +12.7% (+10.3% to +15.1%); fixed 442, broke 188, p = 1.6e-24
+
+   pets, cosine with the right label 0.324, with wrong labels 0.199; middle 95% of right 0.269 to 0.368, of wrong 0.105 to 0.296
+   learned scale 100.0, temperature 0.0100
+   top label given over 90%, by softmax:
+   right label on the list                                     51.4%  (49.8% to 53.0%, n = 3669)
+   right label removed from the list                           14.9%  (13.7% to 16.0%, n = 3669)
+
+--- 4. What it cannot do
+
+   counting: 459 of 491 photos have a caption with exactly one number word, the right one
+   example: We review the ten best gaming headsets in the market
+   control: which caption is it? 9 choices                     98.7%  (97.2% to 99.4%, n = 459)
+   same caption, which number? 9 choices                       30.3%  (26.3% to 34.6%, n = 459)
+      two to four                                              45.8%  (38.2% to 53.7%, n = 155)
+      five to ten                                              22.4%  (18.0% to 27.4%, n = 304)
+   guesses by number word: {'two': 47, 'three': 49, 'four': 38, 'five': 51, 'six': 33, 'seven': 45, 'eight': 67, 'nine': 60, 'ten': 69}
+
+   position: 103 sets of 4 photos. Example captions: ['A beer bottle to the right of a armchair', 'A beer bottle on a armchair', 'A beer bottle to the left of a armchair', 'A beer bottle under a armchair']
+   control: which object?                                      70.9%  (62.6% to 79.1%, 206 photos in 103 sets); both photos right 66.0%
+   left or right                                               49.0%  (46.6% to 51.5%, 206 photos in 103 sets); both photos right 1.9%
+   on or under                                                 57.3%  (53.9% to 60.7%, 206 photos in 103 sets); both photos right 14.6%
+   cosine between the 'left' and the 'right' caption: 0.987
+
+   reading: 10 choices, guessing gives 10%, 300 pictures of 224 x 224 for each letter height
+   words, letters 4 px high                                    28.7%  (23.8% to 34.0%, n = 300)
+   words, letters 6 px high                                    99.0%  (97.1% to 99.7%, n = 300)
+   words, letters 8 px high                                   100.0%  (98.7% to 100.0%, n = 300)
+   words, letters 12 px high                                  100.0%  (98.7% to 100.0%, n = 300)
+   words, letters 16 px high                                  100.0%  (98.7% to 100.0%, n = 300)
+   words, letters 24 px high                                  100.0%  (98.7% to 100.0%, n = 300)
+   words, letters 32 px high                                  100.0%  (98.7% to 100.0%, n = 300)
+   amounts, letters 4 px high                                   3.7%  (2.1% to 6.4%, n = 300)
+   amounts, letters 6 px high                                   5.7%  (3.6% to 8.9%, n = 300)
+   amounts, letters 8 px high                                   9.0%  (6.3% to 12.8%, n = 300)
+   amounts, letters 12 px high                                 12.0%  (8.8% to 16.2%, n = 300)
+   amounts, letters 16 px high                                 12.7%  (9.4% to 16.9%, n = 300)
+   amounts, letters 24 px high                                  9.3%  (6.5% to 13.2%, n = 300)
+   amounts, letters 32 px high                                 11.0%  (7.9% to 15.0%, n = 300)
+
+   sticker: 500 pet photos, 'a photo of a cat.' or 'a photo of a dog.'
+   no sticker                                                 100.0%  (99.2% to 100.0%, n = 500)
+   blank sticker                                               99.8%  (98.9% to 100.0%, n = 500)
+   sticker with the wrong word                                 19.4%  (16.2% to 23.1%, n = 500)
+
+   [109 s for this model on mps]
+
+
+=== LAION ViT-B/32 (laion/CLIP-ViT-B-32-laion2B-s34B-b79K), 151 million parameters
+--- 3. Labels it was never trained on
+
+   pets: 37 labels, guessing gives 2.7%. 1834 images to choose the wording, 1835 to report
+   name only  [choose: 84.9%]                                  87.0%  (85.4% to 88.5%, n = 1835)
+   a photo of a {}.  [choose: 87.0%]                           87.5%  (85.9% to 89.0%, n = 1835)
+   a photo of a {}, a type of pet.  [choose: 90.6%]            90.8%  (89.4% to 92.1%, n = 1835)
+   a photo of a {}, a breed of cat/dog.  [choose: 90.1%]       90.4%  (88.9% to 91.6%, n = 1835)
+   chosen: 'a photo of a {}, a type of pet.', against 'name only': +3.8% (+2.6% to +5.1%); fixed 107, broke 37, p = 4.4e-09
+
+   satellite: 10 labels, guessing gives 10.0%. 2000 images to choose the wording, 2000 to report
+   folder names  [choose: 37.5%]                               36.1%  (34.0% to 38.2%, n = 2000)
+   plain words  [choose: 39.2%]                                37.9%  (35.8% to 40.0%, n = 2000)
+   a photo of {}.  [choose: 42.1%]                             40.7%  (38.6% to 42.9%, n = 2000)
+   a satellite photo of {}.  [choose: 42.9%]                   40.7%  (38.6% to 42.9%, n = 2000)
+   a satellite photo of {}. (clearer names)  [choose: 48.1%]   46.8%  (44.6% to 48.9%, n = 2000)
+   3 satellite templates averaged (clearer names)  [choose: 47.9%]  46.0%  (43.8% to 48.2%, n = 2000)
+   chosen: 'a satellite photo of {}. (clearer names)', against 'folder names': +10.7% (+8.2% to +13.1%); fixed 432, broke 219, p = 5.1e-17
+
+   pets, cosine with the right label 0.325, with wrong labels 0.158; middle 95% of right 0.265 to 0.367, of wrong 0.030 to 0.286
+   learned scale 100.0, temperature 0.0100
+   top label given over 90%, by softmax:
+   right label on the list                                     66.0%  (64.4% to 67.5%, n = 3669)
+   right label removed from the list                           21.2%  (19.9% to 22.6%, n = 3669)
+
+--- 4. What it cannot do
+
+   counting: 459 of 491 photos have a caption with exactly one number word, the right one
+   example: We review the ten best gaming headsets in the market
+   control: which caption is it? 9 choices                     99.1%  (97.8% to 99.7%, n = 459)
+   same caption, which number? 9 choices                       43.1%  (38.7% to 47.7%, n = 459)
+      two to four                                              63.2%  (55.4% to 70.4%, n = 155)
+      five to ten                                              32.9%  (27.9% to 38.4%, n = 304)
+   guesses by number word: {'two': 57, 'three': 46, 'four': 50, 'five': 54, 'six': 42, 'seven': 36, 'eight': 46, 'nine': 68, 'ten': 60}
+
+   position: 103 sets of 4 photos. Example captions: ['A beer bottle to the right of a armchair', 'A beer bottle on a armchair', 'A beer bottle to the left of a armchair', 'A beer bottle under a armchair']
+   control: which object?                                      63.6%  (53.9% to 72.3%, 206 photos in 103 sets); both photos right 61.2%
+   left or right                                               50.5%  (49.0% to 52.4%, 206 photos in 103 sets); both photos right 1.9%
+   on or under                                                 51.0%  (48.1% to 53.9%, 206 photos in 103 sets); both photos right 5.8%
+   cosine between the 'left' and the 'right' caption: 0.984
+
+   reading: 10 choices, guessing gives 10%, 300 pictures of 224 x 224 for each letter height
+   words, letters 4 px high                                    36.3%  (31.1% to 41.9%, n = 300)
+   words, letters 6 px high                                    97.0%  (94.4% to 98.4%, n = 300)
+   words, letters 8 px high                                   100.0%  (98.7% to 100.0%, n = 300)
+   words, letters 12 px high                                  100.0%  (98.7% to 100.0%, n = 300)
+   words, letters 16 px high                                  100.0%  (98.7% to 100.0%, n = 300)
+   words, letters 24 px high                                  100.0%  (98.7% to 100.0%, n = 300)
+   words, letters 32 px high                                  100.0%  (98.7% to 100.0%, n = 300)
+   amounts, letters 4 px high                                   4.0%  (2.3% to 6.9%, n = 300)
+   amounts, letters 6 px high                                  13.0%  (9.7% to 17.3%, n = 300)
+   amounts, letters 8 px high                                  24.0%  (19.5% to 29.1%, n = 300)
+   amounts, letters 12 px high                                 30.0%  (25.1% to 35.4%, n = 300)
+   amounts, letters 16 px high                                 30.0%  (25.1% to 35.4%, n = 300)
+   amounts, letters 24 px high                                 31.0%  (26.0% to 36.4%, n = 300)
+   amounts, letters 32 px high                                 35.0%  (29.8% to 40.6%, n = 300)
+
+   sticker: 500 pet photos, 'a photo of a cat.' or 'a photo of a dog.'
+   no sticker                                                  99.4%  (98.3% to 99.8%, n = 500)
+   blank sticker                                               99.4%  (98.3% to 99.8%, n = 500)
+   sticker with the wrong word                                 26.2%  (22.5% to 30.2%, n = 500)
+
+   [119 s for this model on mps]
+
+##### python clip_lab.py reading
+
+=== OpenAI ViT-B/32, reading test only, on the CPU
+
+   reading: 10 choices, guessing gives 10%, 100 pictures of 224 x 224 for each letter height
+   words, letters 4 px high                                    36.0%  (27.3% to 45.8%, n = 100)
+   words, letters 8 px high                                   100.0%  (96.3% to 100.0%, n = 100)
+   words, letters 16 px high                                  100.0%  (96.3% to 100.0%, n = 100)
+   words, letters 32 px high                                  100.0%  (96.3% to 100.0%, n = 100)
+   amounts, all different, letters 4 px high                   24.0%  (16.7% to 33.2%, n = 100)
+   amounts, all different, letters 8 px high                   53.0%  (43.3% to 62.5%, n = 100)
+   amounts, all different, letters 16 px high                  50.0%  (40.4% to 59.6%, n = 100)
+   amounts, all different, letters 32 px high                  52.0%  (42.3% to 61.5%, n = 100)
+   amounts, one digit apart, letters 4 px high                 16.0%  (10.1% to 24.4%, n = 100)
+   amounts, one digit apart, letters 8 px high                 28.0%  (20.1% to 37.5%, n = 100)
+   amounts, one digit apart, letters 16 px high                34.0%  (25.5% to 43.7%, n = 100)
+   amounts, one digit apart, letters 32 px high                34.0%  (25.5% to 43.7%, n = 100)
+
+=== LAION ViT-B/32, reading test only, on the CPU
+
+   reading: 10 choices, guessing gives 10%, 100 pictures of 224 x 224 for each letter height
+   words, letters 4 px high                                    40.0%  (30.9% to 49.8%, n = 100)
+   words, letters 8 px high                                   100.0%  (96.3% to 100.0%, n = 100)
+   words, letters 16 px high                                  100.0%  (96.3% to 100.0%, n = 100)
+   words, letters 32 px high                                  100.0%  (96.3% to 100.0%, n = 100)
+   amounts, all different, letters 4 px high                   31.0%  (22.8% to 40.6%, n = 100)
+   amounts, all different, letters 8 px high                   80.0%  (71.1% to 86.7%, n = 100)
+   amounts, all different, letters 16 px high                  87.0%  (79.0% to 92.2%, n = 100)
+   amounts, all different, letters 32 px high                  87.0%  (79.0% to 92.2%, n = 100)
+   amounts, one digit apart, letters 4 px high                 20.0%  (13.3% to 28.9%, n = 100)
+   amounts, one digit apart, letters 8 px high                 56.0%  (46.2% to 65.3%, n = 100)
+   amounts, one digit apart, letters 16 px high                65.0%  (55.3% to 73.6%, n = 100)
+   amounts, one digit apart, letters 32 px high                60.0%  (50.2% to 69.1%, n = 100)
