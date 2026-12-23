@@ -192,9 +192,11 @@ The first term says: keep the information. The second says: use little of the co
 
 An SAE always gives you directions, and people are good at finding a meaning in a list of texts. So we need baselines.
 
-Korznikov et al. ([2026](https://arxiv.org/abs/2602.14111)) ran two checks. On made-up data with known features, three of four kinds of SAE rebuilt about 71% of the variance but found only 7 to 9% of the true features. The fourth found nearly all. On real models, they froze the directions at *random* values and trained only the rest. On common scores these came close to fully trained ones: 0.87 against 0.90 for how well features can be explained. So a good score does not make the features real.
+Korznikov et al. ([2026](https://arxiv.org/abs/2602.14111)) ran two checks. On made-up data with known features, three of four kinds of SAE rebuilt about 71% of the variance but found only 7 to 9% of the true features. The fourth found nearly all. On real models, they held the directions at or near *random* values, or fixed at random what switches a feature on, and trained the rest. On common scores these came close to fully trained ones: 0.87 against 0.90 for how well features can be explained. So a good score does not make the features real.
 
 SAE codes as the input of probes did not consistently beat simple baselines either (Kantamneni et al., [2025](https://arxiv.org/abs/2502.16681)). SAEs are still good at suggesting ideas you did not have. The test of the idea must come from somewhere else, for example from patching.
+
+You can also add a feature's direction to the stream to change what the model writes. This is **steering**. In [one benchmark](https://arxiv.org/abs/2501.17148), simply asking in the prompt worked better.
 
 ## 8. From scratch: patch one head
 
@@ -230,7 +232,7 @@ bridge = TransformerBridge.boot_transformers("gpt2", device="cpu")
 logits, activations = bridge.run_with_cache("Hello World")
 ```
 
-This follows its page for version 4. It downloads the model the first time. We have not run it. [nnsight](https://nnsight.net/) also reads and changes activations, [SAELens](https://github.com/decoderesearch/SAELens) trains and loads SAEs, and [circuit-tracer](https://github.com/decoderesearch/circuit-tracer) builds attribution graphs.
+This follows its page for version 4. We have not run it. [nnsight](https://nnsight.net/) also reads and changes activations, [SAELens](https://github.com/decoderesearch/SAELens) trains and loads SAEs, and [circuit-tracer](https://github.com/decoderesearch/circuit-tracer) builds attribution graphs.
 
 [Gemma Scope 2](https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior/) offers trained SAEs and transcoders for every layer of the Gemma 3 models.
 
