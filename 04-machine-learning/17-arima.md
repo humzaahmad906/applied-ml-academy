@@ -290,7 +290,7 @@ The table shows MAE, bias, MASE, the ratio to seasonal naive, and a 95% range fo
 - **$d = 0$ and $d = 1$ differ at 28 days.** Look at the bias column. The first model lets much of a recent change fade. The second carries it forward. Which is better depends on whether changes in this series last.
 - **Seasonal naive wins.** Report that, and ship it.
 
-Do not hide warnings that a fit did not converge. Such a model often has more terms than the data can support, so try a smaller order.
+Do not hide warnings that a fit did not converge. Such a model often has more terms than the data can support, so try a smaller order. Also distrust an AICc that is far below all the others: the optimiser may have broken down. This happened to us on made-up data with values in the thousands, so the script fits in thousands of rentals and multiplies back.
 
 We bring two ARIMA models to the test. Quoting only the better one is choosing on the test set, a leak from [lesson 4.2](02-splits-and-leakage.md). Report both.
 

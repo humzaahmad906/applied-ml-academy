@@ -138,12 +138,15 @@ def run_generated():
 
 
 # ---------- 6. Lab two: Bike Sharing ----------
+UNIT = 1000        # fit in thousands of rentals: with raw counts the optimiser can fail and return nonsense
+
+
 def choose_order(history, d, season=7):
     """Lowest AICc over p and q, with d and the seasonal part fixed."""
     scores = {}
     for p in range(3):
         for q in range(3):
-            model = ARIMA(history, order=(p, d, q), seasonal_order=(0, 1, 1, season))
+            model = ARIMA(history / UNIT, order=(p, d, q), seasonal_order=(0, 1, 1, season))
             scores[(p, d, q)] = model.fit().aicc
     for order, score in sorted(scores.items(), key=lambda item: item[1]):
         print(f"  {order}  {score:.1f}")
@@ -152,8 +155,8 @@ def choose_order(history, d, season=7):
 
 def arima_forecaster(order, season=7):
     def forecast(history, horizon):
-        model = ARIMA(history, order=order, seasonal_order=(0, 1, 1, season))
-        return model.fit().forecast(horizon)
+        model = ARIMA(history / UNIT, order=order, seasonal_order=(0, 1, 1, season))
+        return model.fit().forecast(horizon) * UNIT
     return forecast
 
 
@@ -175,7 +178,7 @@ def run_bikes(path):
         print(f"\nAICc with d = {d}")
         order = choose_order(first_year, d)
         methods[f"ARIMA{order}".replace(" ", "")] = arima_forecaster(order)
-        fitted = ARIMA(first_year, order=order, seasonal_order=(0, 1, 1, 7)).fit()
+        fitted = ARIMA(first_year / UNIT, order=order, seasonal_order=(0, 1, 1, 7)).fit()
         rest = fitted.resid[8:]                 # the first values only start the model
         print("  leftover autocorrelation, lags 1 to 7:",
               [round(autocorrelation(rest, k), 3) for k in range(1, 8)])
