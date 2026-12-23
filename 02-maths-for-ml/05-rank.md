@@ -204,6 +204,12 @@ The rank is 2, so each $b$ has exactly one solution. For $b = [2, 2.001]$ it is 
 
 One target moved by 0.001, and the weights went from "both matter equally" to "only the second matters".
 
+### Its name in statistics
+
+When the columns are the features of a linear model, this is called **multicollinearity**: one feature is nearly a combination of the others. You will meet the word in papers and in the warnings of statistics programs. It is not a new problem. The data hardly says how to split an effect between the columns, so a small change in the targets can move the single weights a lot. The predictions on similar rows can still be good.
+
+A quick first look is the table of correlations between all pairs of columns, in [lesson 2.19](19-expectation-and-variance.md). But section 2 already showed its limit: a check in pairs can miss a relation between three columns.
+
 ### Measuring the danger
 
 As a map, $A$ stretches some directions a lot and others very little. Try two:
