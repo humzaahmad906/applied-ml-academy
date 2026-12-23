@@ -1,0 +1,25 @@
+# Copy to .github/workflows/image.yaml in your repository. Never run yet.
+# It logs in without a stored key, and may do one thing: push images.
+name: image
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  id-token: write
+env:
+  REPOSITORY: us-central1-docker.pkg.dev/YOUR_PROJECT/ama-final   # terraform output repository
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: google-github-actions/auth@v3
+        with:
+          project_id: YOUR_PROJECT
+          workload_identity_provider: YOUR_PROVIDER   # terraform output ci_provider
+      - uses: google-github-actions/setup-gcloud@v3
+      - run: gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+      - run: |
+          docker build -t "$REPOSITORY/model-service:$GITHUB_SHA" 09-cloud-kubernetes/code/model_service
+          docker push "$REPOSITORY/model-service:$GITHUB_SHA"

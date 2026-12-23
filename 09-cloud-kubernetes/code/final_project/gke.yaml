@@ -1,0 +1,90 @@
+# The service on GKE Autopilot. run.py fills in $image and $bucket. Never applied yet.
+apiVersion: v1
+kind: Namespace
+metadata: {name: model}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: model, namespace: model}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: model, namespace: model}
+spec:
+  selector: {matchLabels: {app: model}}
+  strategy: {rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
+  template:
+    metadata:
+      labels: {app: model}
+      annotations:
+        # GKE adds a second container that reads the bucket. It bills too, so size it.
+        gke-gcsfuse/volumes: "true"
+        gke-gcsfuse/cpu-request: 100m
+        gke-gcsfuse/memory-request: 128Mi
+        gke-gcsfuse/ephemeral-storage-request: 1Gi
+    spec:
+      serviceAccountName: model
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: model
+          image: $image
+          ports: [{containerPort: 8080}]
+          env:
+            - {name: MODEL_PATH, value: /model/v1/model.json}
+            - {name: WORK_MS, value: "50"}
+            - {name: DRAIN_SECONDS, value: "10"}
+          resources:
+            requests: {cpu: 500m, memory: 512Mi, ephemeral-storage: 1Gi}
+          startupProbe:
+            httpGet: {path: /ready, port: 8080}
+            periodSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /ready, port: 8080}
+            periodSeconds: 2
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet: {path: /live, port: 8080}
+            timeoutSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: models, mountPath: /model, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: models
+          csi:
+            driver: gcsfuse.csi.storage.gke.io
+            readOnly: true
+            volumeAttributes: {bucketName: $bucket, mountOptions: implicit-dirs}
+        - name: tmp
+          emptyDir: {}
+---
+# No public address: only programs inside the cluster can call it.
+apiVersion: v1
+kind: Service
+metadata: {name: model, namespace: model}
+spec:
+  selector: {app: model}
+  ports: [{port: 80, targetPort: 8080}]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: model, namespace: model}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: model}
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    # Only our container counts, not the one that reads the bucket.
+    - type: ContainerResource
+      containerResource:
+        name: cpu
+        container: model
+        target: {type: Utilization, averageUtilization: 60}
