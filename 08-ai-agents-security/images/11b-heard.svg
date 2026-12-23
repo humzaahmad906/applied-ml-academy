@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="sans-serif" font-size="14" role="img" aria-label="The model has written 24 words and the program has made 8 seconds of sound, but the caller interrupts after 5 seconds and has heard 15 words.">
+<rect width="760" height="300" fill="#fff"/>
+<text x="30" y="26" font-weight="bold" fill="#222">One reply, cut off after 5 seconds (example)</text>
+<text x="150" y="73" text-anchor="end" fill="#444">Written</text>
+<rect x="165" y="52" width="560" height="34" fill="#e8f0fa" stroke="#336"/>
+<text x="180" y="74" fill="#222">24 words, finished almost at once</text>
+<text x="150" y="123" text-anchor="end" fill="#444">Made into sound</text>
+<rect x="165" y="102" width="560" height="34" fill="#e8f0fa" stroke="#336"/>
+<text x="180" y="124" fill="#222">8 seconds</text>
+<text x="150" y="173" text-anchor="end" fill="#444">Heard</text>
+<rect x="165" y="152" width="350" height="34" fill="#dcebdc" stroke="#363"/>
+<text x="180" y="174" fill="#222">15 words: "... come to 135. You must"</text>
+<rect x="515" y="152" width="210" height="34" fill="#fff" stroke="#999" stroke-dasharray="5 4"/>
+<text x="620" y="174" text-anchor="middle" fill="#666">never heard: 9 words</text>
+<path d="M515 42V206" stroke="#c0392b" stroke-width="2"/>
+<text x="515" y="224" text-anchor="middle" fill="#c0392b">"No wait"</text>
+<text x="165" y="224" text-anchor="middle" fill="#444">0 s</text>
+<text x="725" y="224" text-anchor="middle" fill="#444">8 s</text>
+<text x="30" y="258" fill="#222">Stop the sound, throw away the rest, and keep only the green part in the history.</text>
+<text x="30" y="280" fill="#222">If the blue text stays, the agent believes that it explained the cancellation rule.</text>
+</svg>
