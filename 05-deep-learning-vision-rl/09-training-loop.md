@@ -16,7 +16,7 @@ A training loop is about ten lines long, and most mistakes in it are silent like
 By the end you will be able to:
 
 - write a layer, and explain how PyTorch finds its weights
-- write a data set, and predict how many batches a loader gives
+- predict how many batches a loader gives
 - write the training and validation loop from memory, and say what breaks if a line goes missing
 - save a model, load it safely, and continue a stopped run
 
@@ -84,7 +84,7 @@ def mlp_model(hidden=256):
     return nn.Sequential(nn.Flatten(), Linear(784, hidden), nn.ReLU(), Linear(hidden, 10))
 ```
 
-**Count the weights by hand** before you trust any model. The first layer has $784 \times 256 + 256 = 200{,}960$. The second has $256 \times 10 + 10 = 2{,}570$. Together 203,530. A plain linear model has $784 \times 10 + 10 = 7{,}850$, about 26 times fewer. If `sum(p.numel() for p in model.parameters())` disagrees with your paper, find out why before training.
+**Count the weights by hand** before you trust any model. Layer one has $784 \times 256 + 256 = 200{,}960$. The second has $256 \times 10 + 10 = 2{,}570$. Together 203,530. A plain linear model has $784 \times 10 + 10 = 7{,}850$, about 26 times fewer. If `sum(p.numel() for p in model.parameters())` disagrees with your paper, find out why before training.
 
 ### The layer that nobody trains
 
@@ -159,7 +159,7 @@ That short last batch causes a quiet error. Take five images, in a batch of 4 wi
 
 The single image counted four times as much as it should. Our validation set has the same problem: 5,000 images give 39 full batches and a last one with 8 images. Each of those 8 images would count $128/8 = 16$ times as much as any other.
 
-The repair is to multiply each batch mean by its size, add up, and divide by the number of images. It works for any score that is a mean over images. It does *not* work for scores such as F1 or IoU, which are ratios of totals. For those, add up the counts first and divide once at the end.
+The repair is to multiply each batch mean by its size, add up, and divide by the number of images. It works for any score that is a mean over images. It does *not* work for scores such as F1 or IoU, which are ratios of totals. For those, add up the counts and divide once.
 
 ### A split that stays put
 
@@ -308,7 +308,7 @@ optimizer = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
 history = fit(model, train, val, nn.CrossEntropyLoss(), optimizer, epochs=10, device=device)
 ```
 
-At work you will also meet PyTorch Lightning, or the `Trainer` class in Hugging Face Transformers. They hide this loop, and add logging, restarts and training on several GPUs. Use them when you need those things. When a run goes wrong, you will still be debugging the five steps underneath.
+At work you will also meet PyTorch Lightning, or the `Trainer` class in Hugging Face Transformers. They hide this loop, and add logging, restarts and training on several GPUs. Use them when you need those things. When a run goes wrong, you still debug these five steps.
 
 ## 8. The lab: does a hidden layer earn its place?
 
@@ -332,7 +332,7 @@ At work you will also meet PyTorch Lightning, or the `Trainer` class in Hugging 
 - **The range is above zero, and every MLP seed beats every linear seed.** The hidden layer helps on this task.
 - **The range includes zero, or the seeds overlap.** You have not shown a gain. Compare the training losses. If the MLP's training loss is clearly lower but its validation loss is not, it is memorising (5.7). If its training loss is no lower, it was not trained well: more epochs, or another rate.
 - **The chosen rate is the largest or smallest of the three.** The best rate may lie outside your list. Widen it for *both* models.
-- **The best epoch is the last one.** Ten epochs were too few.
+- **The best epoch is the last one.** Train longer.
 - **Accuracy near 10%.** That is guessing. Go to [5.10](10-broken-training.md).
 
 The last lines save the MLP, load it into a *new* model with other random weights, and print the validation loss of both. They should agree up to tiny rounding. If not, something the model needs is not in the file, usually a tensor that should have been a buffer.
@@ -347,7 +347,7 @@ The last lines save the MLP, load it into a *new* model with other random weight
 | `eval()` forgotten | scores change when you ask twice | evaluate twice and compare |
 | Continuing without the optimiser state | the loss jumps after a restart | compare with a run that never stopped |
 
-About the third row: the optimiser holds references to the tensors it was given. If you then write `model[3] = Linear(256, 5)`, the optimiser still updates the old layer, which no longer belongs to the model.
+About the third row: the optimiser holds references to the tensors it was given. After `model[3] = Linear(256, 5)` it still updates the old layer.
 
 ## Exercises
 
