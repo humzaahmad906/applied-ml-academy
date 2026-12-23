@@ -212,7 +212,7 @@ On the slow network you pay for four machines and get the work of 1.2.
 
 This is a rough sum, not a forecast. It ignores the delay of each message, which makes it too kind. It also ignores that frameworks can send while they compute, which makes it too strict. Use it to throw out hopeless plans, then measure samples per second with 1, 2 and 4 workers.
 
-What can you change? Use fewer and larger machines, because GPUs inside one machine have a much faster connection. Or compute more per exchange, with bigger batches.
+The repair: use fewer and larger machines, because GPUs inside one machine have a much faster connection. Or compute more per exchange, with bigger batches.
 
 A fast network card does not help if the pod does not use it. Special cards need a device plugin and a request in the pod, like a GPU. NCCL is NVIDIA's library that does the exchange. Set [`NCCL_DEBUG=INFO`](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html) for one run and read in the log which connection it chose.
 
@@ -262,11 +262,11 @@ volumeMounts: [{name: shm, mountPath: /dev/shm}]
 volumes: [{name: shm, emptyDir: {medium: Memory, sizeLimit: 4Gi}}]
 ```
 
-It is real memory, and it [counts against the container's memory limit](https://kubernetes.io/docs/reference/storage/volume-types/#emptydir). Raise that limit too, or you change one crash into another.
+It [counts against the container's memory limit](https://kubernetes.io/docs/reference/storage/volume-types/#emptydir), so raise that limit too.
 
 ## 7. The lab: borrow, reclaim, resume
 
-You repeat the example of section 3 on a real cluster, without GPUs. We count CPU in place of GPUs: 100m (a tenth of a core) stands for one GPU. So each team owns 800m, A's jobs need 400m, and B's job needs 600m.
+You repeat the example of section 3 on a real cluster, without GPUs. Here 100m of CPU (a tenth of a core) stands for one GPU. So each team owns 800m, A's jobs need 400m, and B's job needs 600m.
 
 ```bash
 kind create cluster --name queue
@@ -328,7 +328,7 @@ kubectl delete pod POD_NAME
 kubectl logs -f -l batch.kubernetes.io/job-name=JOB_NAME
 ```
 
-The log of the new pod should contain "resuming after epoch". Compare that number with the last checkpoint in the old log. At most about 10 epochs are repeated. If the new pod starts at the beginning, the folder name changed or the volume is not mounted.
+The log of the new pod should contain "resuming after epoch". Compare that number with the last checkpoint in the old log. At most about 10 epochs are repeated. If it starts at the beginning, check the folder name and the volume.
 
 Then repeat it with `CHECKPOINT_DIR` removed. That is the baseline.
 
@@ -343,10 +343,10 @@ The second command must not list `queue`.
 
 ## 8. Where it breaks
 
-- **A quota is not a machine.** Kueue counts numbers that you typed. If the quota says 16 GPUs and one machine with 8 is broken, jobs are admitted that cannot start. Kueue notices: since version 0.19, a job whose pods are not all ready in time, by default [30 minutes](https://kueue.sigs.k8s.io/docs/tasks/manage/setup_wait_for_pods_ready/), is put back in the queue. For half an hour it still blocks quota for others.
+- **A quota is not a machine.** Kueue counts numbers that you typed. If the quota says 16 GPUs and one machine with 8 is broken, jobs are admitted that cannot start. Kueue notices: since version 0.19, a job whose pods are not all ready in time, by default [30 minutes](https://kueue.sigs.k8s.io/docs/tasks/manage/setup_wait_for_pods_ready/), is put back in the queue. Until then it blocks quota for others.
 - **Enough GPUs, but in pieces.** 8 free GPUs on 8 machines satisfy the quota, but not one pod that asks for 8.
 - **Jobs without the label.** By default, a Job without a queue name goes past Kueue and takes what it finds. One such user breaks the promise for all. The setting `manageJobsWithoutQueueName` closes the gap. Its page warns that it may also stop system jobs.
-- **Retries that hide a bug.** Count retries per week, not only failed jobs. A job that "always works" on the third try is broken.
+- **Retries that hide a bug.** Count retries, not only failed jobs. A job that "always works" on the third try is broken.
 - **Grace shorter than the save.** If a checkpoint takes 60 seconds to write and the grace is 30, the last one is never finished. A temporary name keeps the one before it safe.
 
 ## Exercises
