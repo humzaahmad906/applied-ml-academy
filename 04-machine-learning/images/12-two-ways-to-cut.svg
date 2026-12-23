@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Two long strips. k-means cuts both strips in the middle. The real groups are the upper strip and the lower strip.">
+  <rect width="640" height="250" fill="#ffffff"/>
+  <text x="155" y="28" text-anchor="middle" font-weight="bold" fill="#222">What k-means prefers</text>
+  <text x="485" y="28" text-anchor="middle" font-weight="bold" fill="#222">The real groups</text>
+  <g>
+    <rect x="30" y="70" width="125" height="24" fill="#4c78a8"/><rect x="155" y="70" width="125" height="24" fill="#f58518"/>
+    <rect x="30" y="140" width="125" height="24" fill="#4c78a8"/><rect x="155" y="140" width="125" height="24" fill="#f58518"/>
+    <line x1="155" y1="50" x2="155" y2="184" stroke="#222" stroke-width="2" stroke-dasharray="6 4"/>
+    <circle cx="92" cy="117" r="6" fill="#4c78a8" stroke="#222"/><circle cx="218" cy="117" r="6" fill="#f58518" stroke="#222"/>
+  </g>
+  <g>
+    <rect x="360" y="70" width="250" height="24" fill="#4c78a8"/><rect x="360" y="140" width="250" height="24" fill="#f58518"/>
+    <line x1="345" y1="117" x2="625" y2="117" stroke="#222" stroke-width="2" stroke-dasharray="6 4"/>
+    <circle cx="485" cy="82" r="6" fill="#4c78a8" stroke="#222"/><circle cx="485" cy="152" r="6" fill="#f58518" stroke="#222"/>
+  </g>
+  <text x="155" y="212" text-anchor="middle" fill="#222">short distances to the centres,</text>
+  <text x="155" y="231" text-anchor="middle" fill="#222">and both centres lie in empty space</text>
+  <text x="485" y="212" text-anchor="middle" fill="#222">long distances to the centres,</text>
+  <text x="485" y="231" text-anchor="middle" fill="#222">so k-means rejects this cut</text>
+</svg>
