@@ -124,6 +124,37 @@ Its makers also say what they gave up on. An earlier version had a label for any
 
 And a guard model is itself a model, so text can fool it too.
 
+### Toolkits and cloud filters
+
+You need not write the code around a filter yourself. Four well-known products do different jobs. (All pages read on 23 December 2026.)
+
+| Product | What it is | Choose it when |
+|---|---|---|
+| [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) | Open-source Python library. You describe in files which checks run on input, found documents, tool calls and output, and which topics a conversation may take | You have several checks, or fixed paths for a conversation |
+| [Guardrails AI](https://github.com/guardrails-ai/guardrails) | Open-source Python library of small validators, mostly for output: a pattern, a competitor's name, rude language | You want to test the form and content of answers |
+| [Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) | A service on AWS: harmful content, prompt attacks, forbidden topics, words, personal data | You are on AWS. It can also check text for models that run elsewhere |
+| [Prompt Shields](https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection) in Azure AI Content Safety | A service on Azure that looks for attacks in the user's message and in documents | You are on Azure |
+
+A toolkit is a frame. The filter inside is still a word rule, a classifier or a guard model, and its two numbers are still unknown to you. So connect the product to our lab and test it like the others. `checked_tools` accepts any function that says yes or no:
+
+```python
+def bedrock_flags(client, guardrail_id, version):
+    def flagged(text):
+        reply = client.apply_guardrail(guardrailIdentifier=guardrail_id, guardrailVersion=version,
+                                       source="INPUT", content=[{"text": {"text": text}}])
+        return reply["action"] == "GUARDRAIL_INTERVENED"
+    return flagged
+```
+
+`client` is `boto3.client("bedrock-runtime")`. Each call costs money and sends the text to the service. The action also says `GUARDRAIL_INTERVENED` when the service only masked a name, so read the `assessments` in the reply if you use masking.
+
+**Look at what is switched off.** The second row of our table in section 2, the tool result, is where such products surprise people:
+
+- Attach a Bedrock guardrail to a model call, and its prompt attack filter [does not evaluate tool results](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html). The review with the hidden order passes unread. That is why the function above sends the review as a text of its own.
+- In Microsoft Foundry, the check for attacks in the user's message is on by default. The check for attacks in documents is off until you switch it on.
+
+Both services can change this at any time. Do not trust the setting or this page. Send one planted order through a review, and see whether the alarm rings.
+
 ## 4. The limit is a price decision
 
 A filter gives a score. You choose the **limit** above which a text is stopped. A low limit catches more and annoys more. There is no neutral choice, so put a price on both mistakes.
