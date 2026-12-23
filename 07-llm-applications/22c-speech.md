@@ -71,7 +71,7 @@ $$
 
 So the first 1,000 Hz get 1,000 mels, and the last 1,000 Hz get only 138.
 
-We now replace the many tone steps with a few **bands**, evenly spaced in mels. Each band is a triangle that collects the energy around its centre. Three bands up to 4,000 Hz have their centres at 427, 1,114 and 2,220 Hz. Last, we take the logarithm, because loudness covers a huge range and we hear it in ratios.
+We now replace the many tone steps with a few **bands**, evenly spaced in mels. Each band is a triangle that collects the energy around its centre. Last, we take the logarithm, because loudness covers a huge range and we hear it in ratios.
 
 ```python
 pieces = [x[i:i + 400] * shape for i in range(0, len(x) - 399, 160)]
