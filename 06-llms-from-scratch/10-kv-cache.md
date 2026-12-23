@@ -252,6 +252,8 @@ The repair is to reserve the full length once and write into it:
 ```python
 def update(self, k, v):
     end = self.used + k.shape[2]
+    if end > self.k.shape[2]:
+        raise ValueError("the cache is full")
     self.k[:, :, self.used:end] = k
     self.v[:, :, self.used:end] = v
     self.used = end

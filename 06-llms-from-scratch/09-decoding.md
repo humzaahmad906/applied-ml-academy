@@ -245,7 +245,7 @@ def filtered_probs(logits, temperature=1.0, top_k=None, top_p=None, min_p=None,
 
 **Compared.** Greedy, greedy with a penalty of 1.2, a beam of 4, plain sampling at temperature 1, top-p 0.9 and min-p 0.1. The model is the one you trained in lesson 6.8.
 
-**Prompts.** The first 32 tokens of 50 validation stories. Each decoder continues each prompt by up to 96 tokens, with the same seed per prompt. The seventh row is the **real story**, the only fair target we have.
+**Prompts.** The first 32 tokens of 50 validation stories. Each decoder continues each prompt by up to 96 tokens, with the same seed per prompt. One more row, printed first, is the **real story**, the only fair target we have.
 
 **Scores.**
 

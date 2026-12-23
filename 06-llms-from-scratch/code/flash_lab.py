@@ -165,7 +165,7 @@ def sync(device):
 
 
 def measure(fn, q, k, v, device, repeats):
-    """Peak extra memory in bytes (None on CPU) and median seconds for forward plus backward."""
+    """Peak extra memory in bytes (None if not tracked) and median seconds for forward plus backward."""
     def step():
         out = fn(q, k, v)
         out.sum().backward()
@@ -175,11 +175,15 @@ def measure(fn, q, k, v, device, repeats):
     sync(device)
     peak = None
     if device != "cpu":
-        base = torch.accelerator.memory.memory_allocated()
-        torch.accelerator.memory.reset_peak_memory_stats()
-        step()
-        sync(device)
-        peak = torch.accelerator.memory.max_memory_allocated() - base
+        try:
+            base = torch.accelerator.memory.memory_allocated()
+            torch.accelerator.memory.reset_peak_memory_stats()
+            step()
+            sync(device)
+            peak = torch.accelerator.memory.max_memory_allocated() - base
+        except RuntimeError as error:                       # PyTorch 2.11 has no such counter for MPS
+            if isinstance(error, torch.OutOfMemoryError):
+                raise
     times = []
     for _ in range(repeats):
         sync(device)
@@ -212,7 +216,7 @@ def memory_lab(lengths, heads, d_head, batch, repeats, use_compile):
             except torch.OutOfMemoryError:
                 row.append(f"{name}: out of memory")
                 continue
-            peak_text = "peak not tracked on CPU" if peak is None else f"peak {peak / 2**20:9.1f} MiB"
+            peak_text = "peak not tracked" if peak is None else f"peak {peak / 2**20:9.1f} MiB"
             row.append(f"{name}: {peak_text}, {seconds * 1e3:8.2f} ms")
         log.info(" | ".join(row))
 

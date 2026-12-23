@@ -236,14 +236,14 @@ We wire the same layers five ways and see which can learn the XOR task of sectio
 
 The model has $d = 64$, 4 heads, rows of 32 bits, RMSNorm, RoPE and SwiGLU. Each wiring trains for 500 steps of 64 random rows with AdamW at $10^{-3}$, with 2 blocks and with 12. **How it stays fair:** for a given seed every wiring starts from the same weights, sees the same rows and uses the same steps and rate. The test set is 512 rows drawn once with its own seed. The score is accuracy on the 31 positions that have a label; guessing gives 0.5. Three seeds, each printed, so you see the spread and not one lucky number.
 
-> Run it yourself: `python block_lab.py signal`. No training. For a 12-block stack it prints the gradient size at the input of each block, before the first step. For "pre" the numbers should stay about level from block 12 down to block 1. A wiring whose numbers shrink by orders of magnitude towards block 1 has lost the straight path.
+> Run it yourself: `python block_lab.py signal`. No training. For a 12-block stack it prints the gradient size at the input of each block, before the first step. For "pre" the numbers should stay about level from block 12 down to block 1. A wiring whose numbers shrink by orders of magnitude towards block 1 has lost the straight path. (A jump at block 1 alone, as in "post", is only a change of scale: the embedding starts small, and the first norm makes it large.) Zeros everywhere mean something worse: the signal died on the way *up*. Without a residual, each block passes on a smaller vector than it got, until $\varepsilon$ outweighs it in the norm and nothing reaches the output.
 
 > Run it yourself: `python block_lab.py`. It trains 30 small models on the processor and prints one line per depth and wiring, with three accuracies.
 
 | You see | It means |
 |---|---|
 | "pre" near 1.0 at both depths | The block works; compare the rest with it |
-| "no residual" near 0.5 at 12 blocks, better at 2 | Depth without a straight path starves the early blocks |
+| "no residual" near 0.5 at 12 blocks, better at 2 | Without a straight path the signal dies with depth. `signal` shows where |
 | "post" fine at 2, worse or spread out at 12 | Post-norm needs care at depth. Try a warm-up and see if it recovers |
 | "post" as good as "pre" at 12 | At this size and rate post-norm is fine. Xiong's warning concerns deeper models and larger rates; one toy cannot settle it |
 | "no ffn" near 0.5 | Mixing alone does not compute XOR, as section 1 proved |
@@ -255,7 +255,7 @@ The model has $d = 64$, 4 heads, rows of 32 bits, RMSNorm, RoPE and SwiGLU. Each
 
 **1. The norm in the wrong place.** `x = self.attn_norm(x + moved)` instead of `x = x + moved` makes a post-norm model. It runs and trains at 6 blocks, and behaves differently only at depth. Read the block line by line against the formula.
 
-**2. No final norm.** The output scores grow with depth, and the starting loss sits well above $\ln V$. The starting-loss test catches it.
+**2. No final norm.** The size of the scores then depends on how large the stream has grown, which changes with depth and during training. The starting-loss test does *not* catch it: with our small starting weights the stream starts small, so the loss still starts near $\ln V$. Compare with a known model, as `to_llama` does.
 
 **3. A different epsilon or different RoPE pairs** when moving weights between code bases. Both give small differences that look like noise. Compare scores on one input before you trust a loaded model.
 

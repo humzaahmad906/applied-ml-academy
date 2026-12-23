@@ -140,7 +140,7 @@ Take $d = 1{,}600$, 48 layers, a context of 1,024, a vocabulary of 50,257 and a 
 | FFN, three matrices | $2 \cdot T \cdot 3 d\, d_{ff} = 6 T d\, d_{ff}$ | $4.215 \times 10^{10}$ |
 | Scores and weighted sum | $4T^2 d$ | $6.71 \times 10^{9}$ |
 
-Over 48 layers that is $48 \times 6.983 \times 10^{10} = 3.352 \times 10^{12}$. The output layer adds $2 \times 1{,}024 \times 1{,}600 \times 50{,}257 = 1.647 \times 10^{11}$. The forward pass for one row is about $3.52 \times 10^{12}$ FLOPs. (An older version of this course had $3.36 \times 10^{10}$ for the projections; that is $8Td^2$ with the wrong number, and it pushed the total to $4.12 \times 10^{12}$.)
+Over 48 layers that is $48 \times 6.983 \times 10^{10} = 3.352 \times 10^{12}$. The output layer adds $2 \times 1{,}024 \times 1{,}600 \times 50{,}257 = 1.647 \times 10^{11}$. The forward pass for one row is about $3.52 \times 10^{12}$ FLOPs.
 
 **Where is the crossover?** Set the two per-token terms equal and solve for $T$:
 
@@ -166,7 +166,7 @@ $$
 \text{seconds} = \frac{\text{total FLOPs}}{\text{peak} \times \text{MFU}}
 $$
 
-**Use the right peak.** NVIDIA's H100 page lists 1,979 TFLOP/s for bf16, marked "with sparsity", a special case where half the weights are zero (checked 23 December 2026). For ordinary dense matrices the number is half: about 989.5 TFLOP/s. An older version of this course mixed this with a figure for another number format; use the dense bf16 number.
+**Use the right peak.** NVIDIA's H100 page lists 1,979 TFLOP/s for bf16, marked "with sparsity", a special case where half the weights are zero (checked 23 December 2026). For ordinary dense matrices the number is half: about 989.5 TFLOP/s. Use the dense bf16 number.
 
 **An example.** At an MFU of 0.3 (an example value, not a measurement) on one H100, our run takes $1.197 \times 10^{16} / (989.5 \times 10^{12} \times 0.3) = 40$ seconds. Treat that as a warning: with $d = 256$ the matrices are small, and a fast GPU spends much of its time waiting for the next small task, so the MFU will be far below what large models reach. It is unknown until you measure it.
 
@@ -194,7 +194,7 @@ Training keeps four things per weight. In plain float32 with AdamW:
 
 For our model: $5{,}868{,}800 \times 16 = 93{,}900{,}800$ bytes, or **93.9 MB**. (Here every weight counts, the embedding too, because each one has a gradient and two averages.) A model with 1 billion weights needs 16 GB before a single activation; 7 billion need 112 GB, more than one 80 GB GPU holds. [Lesson 6.20](20-many-gpus.md) splits that across GPUs.
 
-**With 16-bit training the total does not halve.** A float32 copy of the weights stays, because small updates to a 16-bit weight are rounded away ([lesson 7.15](../07-llm-applications/15-qlora-and-memory.md) shows how), and the two averages stay in float32 too. Two layouts are common, and old notes often mix them:
+**With 16-bit training the total does not halve.** A float32 copy of the weights stays, because small updates to a 16-bit weight are rounded away ([lesson 7.15](../07-llm-applications/15-qlora-and-memory.md) shows how), and the two averages stay in float32 too. Two layouts are common, and they are easy to mix up:
 
 - **The ZeRO paper's layout**: 16-bit weights (2) and gradients (2), plus a float32 copy of the weights, the first average and the second average ($4 + 4 + 4$). Total **16 bytes**, the same as plain float32.
 - **A 16-bit working copy with float32 gradients**: $2 + 4 + 4 + 4 + 4 = $ **18 bytes**.

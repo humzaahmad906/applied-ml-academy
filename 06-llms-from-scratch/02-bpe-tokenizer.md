@@ -128,6 +128,8 @@ Our stories are joined by a marker, `<|endoftext|>`. It must always be one token
 
 ```python
 def split_special(text, special_tokens):
+    if not special_tokens:
+        return [text]
     names = sorted(special_tokens, key=len, reverse=True)
     return regex.split("(" + "|".join(regex.escape(n) for n in names) + ")", text)
 ```

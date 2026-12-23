@@ -29,7 +29,7 @@ logits, _ = model(x)
 loss = F.cross_entropy(logits.flatten(0, 1), x.flatten())      # wrong
 ```
 
-It trains beautifully. The loss starts near $\ln 4096 = 8.318$ and falls towards zero.
+It trains beautifully. The loss starts at $\ln 4096 = 8.318$ or below (our tied model leans towards repeating its input from the start) and falls towards zero.
 
 Look at the target. At position $t$ the model reads token $t$, and we ask it for token $t$. It only has to copy its input.
 
@@ -276,7 +276,7 @@ $$
 
 Divide by what your device really does per second. If that is more time than you have, lower `--steps`.
 
-**Honest test.** Both models are scored on the same predictions, in up to 1,024 back-to-back windows. Both learn from the same text. The transformer is trained with three seeds, and we report the lowest and the highest loss.
+**Honest test.** Both models are scored on the same predictions, in up to 1,024 back-to-back windows. Both learn from the same text. The bigram's $\alpha$ is chosen on the last 5% of the training ids, because beating an untuned table proves little (lesson 6.1). The transformer is trained with three seeds, and we report the lowest and the highest loss.
 
 Download `TinyStories-train.txt` and `TinyStories-valid.txt` from the [dataset page](https://huggingface.co/datasets/roneneldan/TinyStories) into `data/`, next to `code/`. (Licence CDLA-Sharing-1.0, checked 23 December 2026.)
 

@@ -93,7 +93,9 @@ $$
 Run one batch through a new model before you train it. The loss should be close to 8.318.
 
 - **Much higher** means the logits start large and spread out, so the model starts out sure and wrong. The usual cause is weights that start too large. Training will spend its first steps undoing that, or may never recover.
-- **Much lower** means the model can see the answer. The most common cause is a target that was not shifted by one, so the model is asked to predict the token it was given.
+- **Much lower** cannot be skill, because random weights know nothing. Either the number is computed wrongly (for example, a sum divided by too many tokens), or the weights are not new. One special case: a tied model that starts out favouring a repeat (section 7) starts below $\ln V$ if the target was not shifted.
+
+Other models with an unshifted target still *start* near 8.318, because they have not yet learned to copy. That bug shows a little later, as a loss that falls much too fast (exercise 4).
 
 A small check of the first case. If logits are drawn at random with standard deviation $s$, the expected starting loss grows with $s$, roughly as $\ln V + s^2/2$ for small $s$. With $s = 1$ that is about half a nat above $\ln V$, and with $s = 2$ about two. That is why our models start their weights small, with standard deviation 0.02 or less.
 
@@ -288,7 +290,7 @@ A table with one learned vector per token, read by looking up the token's row.
 <details>
 <summary>A new model with V = 4,096 starts at a loss of 0.5. What is wrong?</summary>
 
-It can see the answer. Almost always the target was not shifted by one, so the model is asked for a token that is in its input.
+Not a leak alone: random weights cannot use an answer they are shown. Check how the loss is averaged, and whether trained weights were loaded. If the model is tied and strongly favours repeating its input, check the shift too.
 </details>
 
 <details>
@@ -307,7 +309,7 @@ With nothing in between the scores are e_j · e_i, which is symmetric and favour
 
 - An embedding is a row lookup. Logits are one score per next token, and softmax turns them into probabilities.
 - The next-token loss is cross-entropy, the same NLL as lesson 6.1, so the trained number is the reported number.
-- A new model should start at a loss of $\ln V = 8.318$. Far above means a bad start; far below means a leak.
+- A new model should start at a loss of $\ln V = 8.318$. Far above means a bad start; far below means a wrong sum or weights that are not new. A leak shows as a loss that falls too fast.
 - A table trained by gradient descent finds the counts. Vectors and a network make the model small, let tokens share, and let it see further back.
 - Tying the input and output vectors saves 1,048,576 parameters here, but only works with a function in between.
 

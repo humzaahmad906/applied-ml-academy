@@ -243,7 +243,7 @@ The order at work: call SDPA, compile the model, profile, and only then consider
 
 **On what data.** Random $Q$, $K$, $V$ shaped like our model (batch 4, 8 heads of 32) at $T$ = 256 to 4,096, doubling. Attention's speed and memory do not depend on what the numbers mean, so random inputs are fair.
 
-**How it stays honest.** All methods get the same tensors from a fixed seed. The code first prints the largest gap between plain and SDPA outputs; if they disagree, the timings mean nothing. An untimed warm-up step comes first. GPU calls return before the work is done, so the clock starts and stops after `torch.accelerator.synchronize()`. It reports the median of several repeats. Peak memory comes from `torch.accelerator.memory.max_memory_allocated()`, reset before each method, minus what was already allocated. A CPU has no such counter, so there it prints times only.
+**How it stays honest.** All methods get the same tensors from a fixed seed. The code first prints the largest gap between plain and SDPA outputs; if they disagree, the timings mean nothing. An untimed warm-up step comes first. GPU calls return before the work is done, so the clock starts and stops after `torch.accelerator.synchronize()`. It reports the median of several repeats. Peak memory comes from `torch.accelerator.memory.max_memory_allocated()`, reset before each method, minus what was already allocated. A CPU has no such counter, and neither does Apple's MPS in PyTorch 2.11, so there it prints times only.
 
 > Run it yourself: `python code/flash_lab.py memory --compile`
 
@@ -275,7 +275,7 @@ The order at work: call SDPA, compile the model, profile, and only then consider
 
 **4. Merge two halves.** Write `merge(a, b)` for two partial results $(m_1, l_1, \tilde{o}_1)$ and $(m_2, l_2, \tilde{o}_2)$ over disjoint keys. Test it on the hand example's blocks, $(3, 1.1353, 21.3534)$ and $(2, 1.1353, 35.4134)$. (Answer: $m = \max(m_1, m_2)$, $l = l_1 e^{m_1 - m} + l_2 e^{m_2 - m}$, same for $\tilde{o}$. Here $l = 1.1353 + 1.1353 \times 0.3679 = 1.5530$, $\tilde{o} = 21.3534 + 35.4134 \times 0.3679 = 34.3812$, answer 22.1386.)
 
-**5. Harder.** Add a `window` argument to `tiled_attention_np` so query $i$ sees only keys $i - w + 1$ to $i$, skipping whole key blocks outside the window. Check against plain attention with a banded mask. How many key blocks does each query block visit? (Answer: about $w / B_c + 1$ whatever $T$ is, so work per query becomes constant. Lesson 6.13 uses this.)
+**5. Harder.** Add a `window` argument to `tiled_attention_np` so query $i$ sees only keys $i - w + 1$ to $i$, skipping whole key blocks outside the window. Check against plain attention with a banded mask. How many key blocks does each query block visit? (Answer: its rows together need $w + B_r - 1$ keys, so about $(w + B_r) / B_c$ blocks, whatever $T$ is. Work per query becomes constant. Mind the rows that see no key in the first block: there $m$ is still $-\infty$. Lesson 6.13 uses this.)
 
 ## Check yourself
 

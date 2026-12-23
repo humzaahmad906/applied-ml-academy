@@ -210,7 +210,7 @@ def main():
     if args.mode == "check":
         return check()
 
-    from bigram_lab import bigram_perplexity
+    from bigram_lab import ALPHAS, bigram_perplexity
     from block_lab import Config, TinyLM
     vocab, _ = load_tokenizer(args.data_dir)
     train_ids = load_ids(args.data_dir, "train", args.train_mb)
@@ -220,7 +220,9 @@ def main():
 
     windows = min(1024, (len(val_ids) - 1) // 256)
     same = val_ids[:windows * 256 + 1].tolist()        # the tokens the model is scored on
-    print(f"bigram loss {math.log(bigram_perplexity(train_ids.tolist(), same, len(vocab))):.3f}")
+    ids, cut = train_ids.tolist(), int(0.95 * len(train_ids))
+    alpha = min(ALPHAS, key=lambda a: bigram_perplexity(ids[:cut], ids[cut:], len(vocab), a))
+    print(f"bigram loss {math.log(bigram_perplexity(ids, same, len(vocab), alpha)):.3f}, alpha {alpha}")
 
     finals = []
     for seed in range(args.seeds):
