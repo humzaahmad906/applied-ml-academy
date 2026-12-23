@@ -282,7 +282,7 @@ The number $\alpha$ is the **Lagrange multiplier**. Most books write $\lambda$, 
 
 **What $\alpha$ tells you.** It is the price of the constraint: how fast the best $f$ grows when the limit is raised. For 13 parcels the best loads are $26/3$ and $13/3$, and $f = 112.67$. That is 16.67 more, close to the 16 that $\alpha$ promised for a small change.
 
-**You have seen this before.** PCA asks for the largest $v^TCv$ with $v^Tv = 1$. The gradients are $2Cv$ and $2v$, so $Cv = \alpha v$. That is the eigenvector equation of [lesson 2.9](09-pca.md), in one line. Support vector machines use the same tool in lesson [4.9b](../04-machine-learning/09b-support-vector-machines.md).
+**You have seen this before.** PCA asks for the largest $v^TCv$ with $v^Tv = 1$. The gradients are $2Cv$ and $2v$, so $Cv = \alpha v$. That is the eigenvector equation of [lesson 2.9](09-pca.md), in one line. In lesson [4.9b](../04-machine-learning/09b-support-vector-machines.md), each training row of a support vector machine gets a number $\alpha_i$. Those are multipliers too, one for each constraint.
 
 **Two cautions.** The condition finds candidates, and a highest point on the line passes it too, so compare the values of $f$. And for a limit such as $x + y \le 12$, first check whether the free lowest point is already allowed. If it is, the constraint does nothing and $\alpha = 0$.
 
