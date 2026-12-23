@@ -110,8 +110,8 @@ The simple way is to load all 200 models at the start. At an example size of 500
 
 The repair is a cache. The request names its model. If the model is in memory, the answer comes at once. If not, the machine loads it from storage and throws out one that was not used for some time. Say a load takes 4 seconds. Two kinds of traffic:
 
-- **All clinics ask equally, in random order.** The chance that the model is in memory is $12 / 200 = 6\%$. Of 100 requests, 94 wait for a load. Three machines, each with its own 12 models, raise this to 18%.
-- **Ten clinics send 90% of the requests.** Their models mostly stay in memory, so close to 90 of 100 are quick.
+- **All clinics ask equally, in random order.** The chance that the model is in memory is $12 / 200 = 6\%$. Of 100 requests, 94 wait for a load. Three machines with 12 different models each raise this to 18%, but only if each request goes to the machine that holds its model. SageMaker AI [does that](https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html).
+- **Ten clinics send 90% of the requests.** Their models mostly stay in memory, so most answers are quick. It is less than 90 of 100, because a rare model sometimes pushes out a busy one.
 
 So before you share, count how many *different* models are asked for within an hour, not how many you have.
 

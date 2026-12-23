@@ -90,7 +90,7 @@ You want the data near GPUs in a second region, or safe if the first one fails (
 **Replication.** A rule on the bucket copies each new object by itself. [Both buckets need versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html). Four things surprise people:
 
 - **Old objects are not copied.** The rule starts with the next upload. For the rest you start a [Batch Replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html) job, or one `sync`.
-- **It is not immediate.** With an extra paid option, AWS aims at 99.99% of new objects within 15 minutes.
+- **It is not immediate.** With an extra paid option, AWS [promises 99.9%](https://aws.amazon.com/s3/sla-rtc/) of new objects within 15 minutes.
 - **The files of one model arrive one by one.** The pointer object may be there before the weights. So a reader in region B checks that all files are present before it switches.
 - **Deletes are treated differently.** A delete marker is [not copied by default](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-what-is-isnot-replicated.html), and the deletion of one exact version never is. That is good against mistakes. But if a person asks you to delete their data, delete it in both places.
 
