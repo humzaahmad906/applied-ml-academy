@@ -182,6 +182,8 @@ python evaluate.py dev-v2.0.json test
 
 The script uses the saved model and cut-off. It scores both systems on 100 questions of each kind (fewer if you removed some in step 2), and prints each line of the pass mark. If `results/test.json` already exists, it refuses to run.
 
+This test is not brand new. The split is the same as in lessons 7.10 and 7.11, so some of these test articles, and some of the questions, were already used there. Do not use results from those lessons to choose settings here.
+
 > NEEDS RUN: `python evaluate.py dev-v2.0.json audit && python evaluate.py dev-v2.0.json dev && python evaluate.py dev-v2.0.json test` (from `code/project_assistant/`, best on a GPU; a person fills in the audit file between the first and second command)
 
 What if it fails? Report the failure. You may go back to the development questions and improve, but these test questions are now used. For the next honest score you need new ones. You can delete the file and run again, but the number will no longer mean what your report says.
