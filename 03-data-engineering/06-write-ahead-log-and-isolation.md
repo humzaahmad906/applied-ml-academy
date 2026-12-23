@@ -39,7 +39,7 @@ A database does this with a **write-ahead log**, or WAL, a file that only grows 
 3. Force the log to disk. Only now tell the user "saved".
 4. Change the real data pages later, when it suits.
 
-The old data is never at risk, because step 1 to 3 do not touch it. And the commit record answers "was it finished?" with one small record: it is there, or it is not.
+The old data is never at risk, because steps 1 to 3 do not touch it. And "was it finished?" has a simple answer: the commit record is there, or it is not.
 
 After a crash, the database reads the log from the start and repeats the changes of every transaction that has a commit record. This is called **redo**. Changes without a commit are ignored.
 
@@ -75,7 +75,7 @@ When Python runs `f.write(data)`, the data is probably not on the disk. It passe
 | The operating system's memory | `os.fsync(f.fileno())` | no | yes |
 | The disk | | no | no |
 
-Python's documentation [asks for both calls, in this order](https://docs.python.org/3/library/os.html#os.fsync). A log without `fsync` passes every test in which you kill the program, and loses "saved" orders in a real power cut.
+Python's documentation [asks for both calls, in this order](https://docs.python.org/3/library/os.html#os.fsync). A log without `fsync` passes every test in which you kill the program, and can lose "saved" orders in a real power cut.
 
 `fsync` is slow compared with writing to memory, because it has to wait for the device. That is why loading rows in batches is quicker than committing each one. When many small transactions run together, Postgres can [cover several of them with one fsync](https://www.postgresql.org/docs/current/wal-intro.html).
 
@@ -127,7 +127,7 @@ def recover(data, start=None):
 
 Changes sit in `waiting` until we meet the commit. Everything after `safe_end`, the end of the last commit, is unfinished or torn.
 
-When the store opens, it recovers and then **cuts the log at `safe_end`**. This step is easy to forget. Suppose we left the torn bytes there and added new transactions behind them. At the next start the reader would stop at the old torn record and never reach the new commits, although they are on disk.
+When the store opens, it recovers and then **cuts the log at `safe_end`**. Suppose we left the torn bytes there and added new transactions behind them. At the next start the reader would stop at the old torn record and never reach the new commits, although they are on disk.
 
 ### Commit
 
@@ -182,7 +182,7 @@ Now nobody crashes. Two buyers simply arrive together. There are 10 ferns. Ada b
 
 The stock says 7. If Ben writes first, it says 8. It never says 5. One sale has disappeared, which is why this is called a **lost update**. No error appears, and it needs two people close together in time, so ordinary tests miss it.
 
-**Isolation** is the promise about what transactions see of each other. The perfect version is called **serializable**: the result is the same as if the transactions had run one after another, in some order. Ada then Ben gives 5, and Ben then Ada gives 5. Since 7 and 8 match no order, this result is not serializable.
+**Isolation** is the promise about what transactions see of each other. The perfect version is called **serializable**: the result is the same as if the transactions had run one after another, in some order. Either order gives 5. Since 7 and 8 match no order, this result is not serializable.
 
 Perfect isolation costs waiting or repeated work, so databases also offer weaker levels, and often a weaker one is the default.
 
@@ -353,6 +353,6 @@ Both transactions read the same old state and then write different rows. No row 
 ## Further reading
 
 - [SQLite: Write-Ahead Logging](https://sqlite.org/wal.html).
-- [SQLite: Atomic Commit](https://sqlite.org/atomiccommit.html). The rollback journal, step by step, with every point where the power can fail.
+- [SQLite: Atomic Commit](https://sqlite.org/atomiccommit.html). The rollback journal, step by step.
 - [PostgreSQL: Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html).
-- [Berenson and others, *A Critique of ANSI SQL Isolation Levels*](https://arxiv.org/abs/cs/0701157) (1995). The paper that describes snapshot isolation and write skew.
+- [Berenson and others, *A Critique of ANSI SQL Isolation Levels*](https://arxiv.org/abs/cs/0701157) (1995).
