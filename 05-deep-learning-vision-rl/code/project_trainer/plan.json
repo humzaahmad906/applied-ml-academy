@@ -1,0 +1,10 @@
+{
+  "models": ["linear", "mlp", "cnn"],
+  "rates": [0.0003, 0.001, 0.003, 0.01],
+  "seeds": [0, 1, 2],
+  "epochs": 15,
+  "batch_size": 128,
+  "weight_decay": 0.01,
+  "split_seed": 0,
+  "copy_similarity": 0.99
+}
