@@ -129,7 +129,7 @@ The third choice is a list that the owner reads once a day at 17:00. One more li
 
 Where are the borders? The list beats silence when $10p > 0.5$, so above 5%. Now beats the list when $40p - 4 > 10p - 0.5$, which is $p > 3.5/30 = 11.7\%$.
 
-Now take another case. The ladder is late, but nobody has booked it. This evening the owner can do just as much as now, so $d = 1$. Then the list is worth $40p - 0.5$ and an interruption $40p - 4$. The list wins for **every** $p$, even at 100%. **Being sure is not a reason to interrupt. Losing something by waiting is.**
+Now take another case. The ladder is late, but nobody has booked it. This evening the owner can do just as much as now, so $d = 1$. Then the list is worth $40p - 0.5$ and an interruption $40p - 4$. The list wins for **every** $p$, even at 100%. **Being sure is not a reason to interrupt. Losing something by waiting is.** (The script uses $d = 0.9$ for this case, since a little is always lost. Then only a $p$ above $3.5/4 = 87.5\%$ would justify an interruption.)
 
 ### Where does p come from?
 
@@ -141,7 +141,7 @@ The counts have a hole. When the agent stays silent, nobody tells you that it sh
 
 You could skip all this and prompt: "Decide whether this is worth a message." [ProAgentBench](https://arxiv.org/html/2602.04482v2) (2026) tested when to offer help, on recorded computer work. One of the small models, GPT-4o-mini with a plain prompt, reached a recall of 96.2% and a precision of 52.7%, with 54.9% of all answers right.
 
-Take 100 moments, and suppose that 50 needed help. The model speaks in $0.962 \times 50 = 48.1$ of those. With a precision of 52.7% it speaks $48.1 / 0.527 = 91.3$ times in all, so $43.2$ times for nothing. It is rightly silent only $50 - 43.2 = 6.8$ times. Check: $48.1 + 6.8 = 54.9$ right answers, which is the reported number. So this split fits, and the model spoke in 86% of the moments when it should have been silent.
+Take 100 moments, and suppose that 50 needed help. The model speaks in $0.962 \times 50 = 48.1$ of those. With a precision of 52.7% it speaks $48.1 / 0.527 = 91.3$ times in all, so $43.2$ times for nothing. It is rightly silent only $50 - 43.2 = 6.8$ times. Check: $48.1 + 6.8 = 54.9$ right answers, which is the reported number. So this split fits the three published scores (we worked it out from them, the paper does not state it), and the model spoke in 86% of the moments when it should have been silent.
 
 In real life, far fewer moments need help. Say 5 in 100. The same model then speaks usefully 4.8 times and uselessly $0.864 \times 95 = 82.1$ times. Of its messages, $4.8/86.9 = 5.5\%$ are worth reading.
 
@@ -151,7 +151,7 @@ Other models in the table did somewhat better, and newer ones may too. But when 
 
 In a chat, a person sees every answer. Here nobody does. So the limits go into code, after the choice, where the model cannot argue with them. In the lab this is the function `limit`:
 
-- **Quiet hours.** At night, nothing is sent and nothing is written down, so the question is asked again at each wake. At 8:00 it is answered with fresh facts. Moving night messages to the evening list would be a mistake: a ladder due at 20:00 and booked for 9:00 would be reported eight hours too late.
+- **Quiet hours.** At night, an urgent message is not sent and the decision is not written down, so the question is asked again at each wake. At 8:00 it is answered with fresh facts. Moving night messages to the evening list would be a mistake: a ladder due at 20:00 and booked for 9:00 would be reported eight hours too late.
 - **Messages per day.** After three, the rest goes to the list. If that happens often, find out which kind fills it.
 - **Once per subject and kind.** The table's primary key does this. "B13 is late" is said once. If its kind changes, that is news.
 - **Model calls.** Each goal has its own budget.
