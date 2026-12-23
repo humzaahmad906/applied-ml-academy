@@ -1,4 +1,7 @@
-"""Lab for lesson 3.8, not run yet: three joins with step counters, then real query plans."""
+"""Lab for lesson 3.8: three joins with step counters, then real query plans.
+
+Run at full size on 23 December 2026 without the DuckDB part, which has never been run.
+"""
 import importlib.util
 import random
 import sqlite3

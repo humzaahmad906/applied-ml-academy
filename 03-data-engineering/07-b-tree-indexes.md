@@ -264,7 +264,7 @@ SQLite warns that the [wording of plans can change](https://www.sqlite.org/eqp.h
 
 ## 9. What an index costs
 
-Every insert must add an entry to every index. With 5 indexes, one new order changes at least 6 pages: 1 in the table and 5 leaves. An update touches the indexes that contain the changed column. A delete touches them all.
+Every insert must add an entry to every index. With 5 indexes, one new order changes at least 6 pages: 1 in the table and 5 leaves. A delete touches them all. An update in SQLite touches only the indexes that contain the changed column. Postgres writes a new version of the row, so it often has to add an entry to [every index](https://www.postgresql.org/docs/current/storage-hot.html), even when no indexed column changed.
 
 The place matters too. If the key always grows, like an order number, new entries go to the last leaf, which is already in memory. If the key is random, like a random UUID, inserts land on leaves all over the tree. Once the index is larger than memory, many inserts must first read a page from disk.
 

@@ -1,4 +1,4 @@
-"""Lab for lesson 3.7, not run yet: a B+ tree that counts the pages it visits."""
+"""Lab for lesson 3.7: a B+ tree that counts the pages it visits. Run at full size on 23 December 2026; the lesson quotes no results."""
 import random
 import statistics
 import time
