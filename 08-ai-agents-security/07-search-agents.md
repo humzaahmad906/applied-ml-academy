@@ -6,7 +6,7 @@ Three questions reach the counter of Oddwell Tool Hire.
 2. "How much is the deposit for a floor sander?"
 3. "From whom do we buy the oil for the pressure washer?"
 
-The first needs no search. It is a sum. The second needs one. The third needs three: the page about the pressure washer names its engine, the page about that engine names the oil, and the page about the oil names the supplier.
+The first needs no search. It is a sum. The second needs one. The third needs three: the handbook page about the pressure washer names its engine, the page about that engine names the oil, and the page about the oil names the supplier.
 
 Lesson [7.9](../07-llm-applications/09-hard-questions.md) built a search in two rounds: search, read, search again. It *always* did two. For question 1 that is two too many, for question 3 one too few. No fixed number is right for all three.
 
