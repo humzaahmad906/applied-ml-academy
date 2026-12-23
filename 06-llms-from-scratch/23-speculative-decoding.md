@@ -240,7 +240,23 @@ The last one needs no model, so $c$ is almost 0, and it pays even at a low accep
 
 One warning. Some tools offer a looser accept rule, such as Medusa's "typical acceptance", which keeps guesses that are likely *enough*. That is faster, but no longer the same distribution. Ask which rule is switched on.
 
-## 8. The tools at work
+## 8. Another road: fill in the blanks
+
+Everything so far writes from left to right. A **diffusion language model** does not. It is trained to repair a text in which some tokens were covered.
+
+**Training.** Pick a share between 0 and 1 at random, cover that share of the tokens with `[MASK]`, and predict the covered ones. Attention may look both ways. **Writing** starts with blanks only. The model guesses all of them at once, keeps the surest guesses, covers the rest again, and repeats. [LLaDA](https://arxiv.org/abs/2502.09992) trained a model of 8 billion parameters like this from scratch.
+
+Why not keep all guesses in the first pass? Say two blanks follow "I live in", and the truth is "New York" with chance 0.6 and "San Francisco" with 0.4. Each blank gets its own list: New 0.6, San 0.4, and York 0.6, Francisco 0.4. Fill both at once, and the halves do not match in $0.6 \times 0.4 + 0.4 \times 0.6 = 48\%$ of cases. Fill one, look again, then fill the other, and they always match. It is the "New Francisco" problem of section 6. **More tokens per pass means more clashes. More passes means less speed.**
+
+**Blocks.** Newer models write one block of blanks at a time, from left to right ([block diffusion](https://arxiv.org/abs/2503.09573)). Finished blocks go into a KV cache, and the text can have any length.
+
+[DiffusionGemma](https://arxiv.org/abs/2608.00146) (July 2026) was made from a finished left-to-right model, Gemma 4 26B A4B. It works on blocks of 256 tokens. It starts from *random* tokens in place of masks, so a word can still change until its block is done. Its report gives about 20 tokens per pass, and a pass that takes 3.2 times as long on the GPU as a pass for one token. So expect a gain of about $20 / 3.2 \approx 6$ over plain decoding. For one user on one H100 it reports 1,479 tokens per second, against 303 for the starting model with MTP.
+
+The same table shows the price. On the maths test AIME 2026 it scores 69.1, the starting model 88.3. On LiveCodeBench it is 69.1 against 77.1. And from around 32 users at once, the left-to-right model has the higher total throughput, for the reason in section 11.
+
+So keep the difference in mind. Speculative decoding gives you the *same* model, faster. A diffusion model is *another* model, and needs its own quality test. Try one when a single user is waiting and speed matters more than the last points of quality.
+
+## 9. The tools at work
 
 In Transformers, you pass the draft to `generate`:
 
@@ -267,7 +283,7 @@ vllm serve XiaomiMiMo/MiMo-7B-Base \
 
 (Both pages checked 23 December 2026.)
 
-## 9. The lab
+## 10. The lab
 
 **What is compared.** Plain decoding (`k = 0`) against `k` = 1, 2, 4 and 8, with a 6-layer target and a 2-layer draft. Both are trained on the same tokens. Plain decoding runs through the same loop, to be fair.
 
@@ -295,7 +311,7 @@ First look at the texts that differ. It should be none, or very few. One run ove
 
 The reported acceptance rate is accepted divided by *proposed*, so the $\alpha$ of the formula is the one at `k = 1`.
 
-## 10. Where it breaks
+## 11. Where it breaks
 
 **1. A busy server.** The method spends spare arithmetic to save reading. With many users in a batch, one read of the weights already serves many tokens, and there is little spare arithmetic. Then rejected guesses take time away from other users. Measure at your real load.
 
@@ -341,6 +357,7 @@ The cost ratio is too high, k is too large, or the batch is so big that arithmet
 - Accept with chance $\min(1, p/q)$, and replace from $\max(0, p - q)$. The output then follows the target exactly, whatever the draft.
 - A round gives $(1 - \alpha^{k+1})/(1 - \alpha)$ tokens for a cost of $1 + kc$. It can only pay if $\alpha > c$.
 - Multi-token prediction trains one more block to guess the token after next. It adds a training signal and gives the model its own draft.
+- Diffusion models fill many blanks per pass and repair them over several passes. They can be faster, but there is no promise of equal text.
 - Test greedy text for equality *and* sampled text by counting.
 
 **Next: [6.24 From base model to assistant](24-post-training-theory.md).** Our model can continue a story. It cannot yet follow a request.
