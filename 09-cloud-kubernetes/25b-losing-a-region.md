@@ -129,7 +129,7 @@ Nobody can tell you how often a region fails. So turn the question around: how e
 Active in both costs $12 \times 2{,}350 = 28{,}200$ dollars a year. Compared with backup and restore, it saves $322.5 - 2.5 = 320$ minutes, or 5.33 hours, per event. If you expect one event in five years, it pays when an hour of outage costs more than
 
 $$
-\frac{5 \times 28{,}200}{5.33} \approx 26{,}400 \text{ dollars}
+\frac{5 \times 28{,}200}{5.33} \approx 26{,}450 \text{ dollars}
 $$
 
 For the warm standby, count 290 minutes saved, 4.83 hours, and 7,050 dollars a year: about 7,300 dollars an hour, *if a quarter of the capacity is enough* for the requests that matter.
