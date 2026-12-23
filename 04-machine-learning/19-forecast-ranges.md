@@ -92,7 +92,7 @@ Any model that can minimise this loss can forecast a quantile. Gradient boosting
 
 Train one model for the 0.1 quantile and one for the 0.9 quantile. Between them lies an **80% range**: 10% of truths should fall below it and 10% above.
 
-The width can change from row to row. If Saturdays are harder to forecast than Tuesdays, the model can learn a wider range for Saturdays. But nothing guarantees the 80%. A flexible model follows its **training** rows too closely ([lesson 4.6](06-overfitting-and-regularization.md)), and then its ranges are too narrow for new ones.
+The width can change from row to row: wider on Saturdays, say, if they are harder to forecast. But nothing guarantees the 80%. A flexible model follows its **training** rows too closely ([lesson 4.6](06-overfitting-and-regularization.md)), and then its ranges are too narrow for new ones.
 
 ## 3. The range that ARIMA gives you
 
@@ -267,7 +267,7 @@ The boosting models predict the **distance from the last 7-day mean**, because t
 
 > Run it yourself: `python intervals_lab.py check`, then `python intervals_lab.py data/day.csv` (from `code/`)
 
-The first command checks the hand sums and needs no data.
+The first command checks the hand sums, without data.
 
 ### How to read it
 
