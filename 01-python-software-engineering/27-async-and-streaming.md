@@ -35,7 +35,7 @@ The computer was not busy: `time.sleep` uses no processor. The problem is where 
 
 ## 2. Waiting and computing
 
-Look at what a program does during a slow step:
+A slow step does one of two things:
 
 - **Waiting.** The program has asked for something and cannot go on until it comes: an answer from the network, a query, a timer. The processor is free.
 - **Computing.** The processor works the whole time: adding numbers, reading a large JSON text, resizing a picture.
@@ -193,7 +193,7 @@ Take four computations of 2 seconds each, on a machine with at least four free c
 
 Threads keep the service alive but do not save time. In fact three of the four users wait longer than in the first row, because the work is cut into small slices. The health check is slower than usual, because the event loop needs the GIL too.
 
-To use several cores, use several **processes**. Each has its own Python, its own memory and its own GIL. A `ProcessPoolExecutor` sends single computations to other processes. Arguments and results are copied between them, so it pays only for longer work. For work of minutes, do not answer in the same request at all: accept the job, answer 202 ("accepted"), and let the client ask later.
+To use several cores, use several **processes**. Each has its own Python, its own memory and its own GIL. A `ProcessPoolExecutor` sends single computations to other processes. Arguments and results are copied between them, so it pays only for longer work. For work of minutes, accept the job, answer 202 ("accepted"), and let the client ask later.
 
 There is also a build of Python without the GIL, called [free-threaded](https://docs.python.org/3/howto/free-threading-python.html). On 23 December 2026 it was still a separate build. Packages with compiled parts must support it, or the GIL comes back.
 
