@@ -306,7 +306,7 @@ A unit can also die during training. Suppose it has weights $(1, 1)$ and bias 0,
 
 **4. Harder.** Prove that a network with *one* hidden ReLU unit cannot solve XOR. (Answer: the output is $v\,\text{ReLU}(t) + c$ with $t = \mathbf{w} \cdot \mathbf{x} + b$. As $t$ grows, this never goes down if $v > 0$, and never goes up if $v < 0$. So the output is above zero on one side of some value of $t$, and a fixed value of $t$ is a straight line. We are back in section 1.)
 
-**5. In code.** Change `network` to use GELU and run the `starts` lab again. Before you run it, write down what you expect for two units, and why.
+**5. In code.** Change `network` to use GELU and run the `starts` lab again. First write down what you expect.
 
 ## Check yourself
 
