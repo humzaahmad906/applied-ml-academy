@@ -106,7 +106,7 @@ Do not add a tool that changes data until you have seen an approval request arri
 
 **Step 5: a search index.** The agent should answer from the rental rules and not from memory. Azure AI Search now also carries the name Foundry IQ.
 
-1. Create a storage account and a search service in the group. Upload three invented rule files to a blob container.
+1. Create a storage account and a search service in the group. The guide linked in the next step asks for the Basic tier or higher, so the hourly bill starts here. Upload three invented rule files to a blob container.
 2. In the portal page of the search service, choose [**Import data**, then **RAG**](https://learn.microsoft.com/en-us/azure/search/search-get-started-portal-import-vectors). The wizard cuts the files into pieces, embeds them and fills an index.
 3. Connect the service to your Foundry project, and give the agent the [Azure AI Search tool](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/ai-search) with the name of the index. That page lists the roles that the project's identity needs.
 4. Ask one question that a file answers, and one that no file answers. The second is the important one: the agent should say that it does not know.
@@ -170,7 +170,7 @@ def search_rules(question, knowledge_base_id):
 
 Call it by hand with your two questions before you give it to the agent. The passages are text from outside, so treat them as data ([8.19](19-prompt-injection.md)). A Bedrock guardrail [does not check them](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html).
 
-**Step 2: tracing.** Switch on **Transaction Search** in CloudWatch [once per account](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html). Then deploy, ask your questions, wait a few minutes and read:
+**Step 2: tracing.** Traces need **Transaction Search** in CloudWatch, a setting for the whole account. `agentcore deploy` [switches it on for you](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html), unless you ran `agentcore config transactionSearch false` before. Ask your questions, wait about ten minutes and read:
 
 ```bash
 agentcore traces runtime list --since 30m
@@ -238,7 +238,7 @@ aws s3 rb "s3://oddwell-test-${ACCOUNT}" --force
 aws logs describe-log-groups --log-group-name-prefix /aws/bedrock-agentcore
 ```
 
-Delete the log groups of this test with `aws logs delete-log-group --log-group-name <name>`. If you chose a vector store of your own instead of the managed one, it [is not deleted with the knowledge base](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-delete.html). Delete it separately. Transaction Search stays on for the whole account until you switch it off.
+Delete the log groups of this test with `aws logs delete-log-group --log-group-name <name>`. If you chose a vector store of your own instead of the managed one, it [is not deleted with the knowledge base](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-delete.html). Delete it separately. Transaction Search, which `deploy` switched on, stays on for the whole account until you switch it off in CloudWatch.
 
 Then open the console in the same region and look at AgentCore, CloudWatch logs and CloudFormation for anything left over. Resources that you created by hand are not part of the project, so delete those by hand.
 

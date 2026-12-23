@@ -70,7 +70,7 @@ Planted faults are the easiest to start with, because the check already exists. 
 
 **A planted fault is not always a task.** Take the mixer again, 30 per day and 15 for delivery. Raise the day price by 3 and lower the fee by 12. The sheet is wrong, but the check asks for 4 days, and $4 \times 33 + 3 = 135$ is what it expects. The check passes before anybody has done anything, and every agent "succeeds". So the first test for a planted fault is: *does the check fail now?* If not, throw the task away, or write a better check. This is common. In SWE-smith, only about half of the candidates broke a test, and the rest were dropped.
 
-**Count kinds, not tasks.** Four items and four kinds of fault give 16 jobs, and other numbers in the same places can turn them into 16,000. There are still only four things to learn. Keep real requests out of the training set and use them as the test. If the agent improves on planted faults and not on real requests, you have trained it for your own generator.
+**Count kinds, not tasks.** The six items and four kinds of fault in our lab give 24 jobs, and other numbers in the same places can turn them into 24,000. There are still only four things to learn. Keep real requests out of the training set and use them as the test. If the agent improves on planted faults and not on real requests, you have trained it for your own generator.
 
 ## 3. The funnel
 
