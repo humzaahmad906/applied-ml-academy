@@ -98,7 +98,7 @@ With $k = 4$ guesses:
 
 There is a ceiling. Even with endless guessing, $\alpha = 0.8$ gives $1/(1 - 0.8) = 5$ tokens per round.
 
-Real text is not this even. The formula is for planning. The lab counts.
+Real text is not this even. The formula is for planning.
 
 ## 4. Is it faster?
 
