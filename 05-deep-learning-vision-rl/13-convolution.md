@@ -27,7 +27,7 @@ $$
 150{,}528 \times 1{,}000 = 150{,}528{,}000
 $$
 
-weights. At 4 bytes each, that is about 602 MB for one layer, before the network has done anything clever.
+weights. At 4 bytes each, that is about 602 MB for one layer.
 
 Size is only the first problem. Two others are worse:
 
