@@ -1,6 +1,6 @@
 # 9.17 Kubernetes Is a Loop
 
-Delete a running container on your laptop and it is gone. Delete one in a Kubernetes cluster and a new one takes its place seconds later, although nobody asked for it. This lesson explains who did that. Answer that question for every change in a cluster, and you understand most of Kubernetes.
+Delete a running container on your laptop and it is gone. Delete one in a Kubernetes cluster and a new one takes its place, although nobody asked for it. This lesson explains who did that. Answer that question for every change in a cluster, and you understand most of Kubernetes.
 
 By the end you will be able to:
 
@@ -48,7 +48,7 @@ A **cluster** is a group of machines, called **nodes**, plus a **control plane**
 
 ![Every part talks only to the API server](images/17-control-loop.svg)
 
-Look at what is missing from the picture: arrows between the parts. The Deployment controller never calls the scheduler. The scheduler never calls a kubelet. Each one reads the store, does one small thing, and writes the result back. The next one sees that something changed.
+Arrows between the parts are missing from the picture. The scheduler never calls a kubelet. Each part reads the store, does one small thing, and writes the result back. The next one sees that something changed.
 
 This looks like a detour, but it buys a lot. If the scheduler is down for a minute, new pods wait in the store without a node, and it finds them there when it returns.
 
@@ -125,7 +125,7 @@ If you set nothing, both are [25%](https://kubernetes.io/docs/concepts/workloads
 
 The same waiting protects you. If v2 crashes at the start, the update stops at 4 old pods and 1 broken new one. Customers still get v1.
 
-But do not expect a rescue. After [`progressDeadlineSeconds`](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) (600 by default) the Deployment gets a note in its status that progress has stopped, and that is all. Going back is your decision: `kubectl rollout undo`.
+But nobody rescues it. After [`progressDeadlineSeconds`](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) (600 by default) the Deployment gets a note in its status that progress has stopped, and that is all. Going back is your decision: `kubectl rollout undo`.
 
 It protects you only if "ready" means something. Without a readiness check, a pod counts as ready once its containers run, and a service that answers only errors would replace all four good pods.
 
@@ -179,7 +179,7 @@ You can use the idea elsewhere. A nightly job that scores "all rows without a pr
 
 > Run it yourself: `python code/reconcile_lab.py`
 
-It prints three parts:
+Three parts:
 
 1. **One deleted pod**, with the name of the actor for each change. Compare it with section 4.
 2. **An update under four settings.** Predict the most pods and the fewest ready pods for each before you look. Setting three has no free slot, like the GPU case.
@@ -303,7 +303,7 @@ Kubernetes makes this fight less likely. Each pod carries an [owner reference](h
 
 The Service knows nothing about owners. It selects `app: model` and gets all 5 pods. If traffic is spread evenly, model B answers 2 of 5 requests meant for A. No error appears, only wrong predictions. Give each Deployment its own label value.
 
-**A pod without a parent.** `kubectl run` and a bare `kind: Pod` create a pod that no controller wants. When its node dies, nobody replaces it.
+**A pod without a parent.** `kubectl run` creates a pod that no controller wants. When its node dies, nobody replaces it.
 
 **Changed settings that do not arrive.** You edit the ConfigMap, and the pods keep the old value. Environment variables are [read only at the start](https://kubernetes.io/docs/concepts/configuration/configmap/), and an edited ConfigMap is not a change of the pod template, so no update starts. Use `kubectl rollout restart deployment/model`.
 
@@ -341,7 +341,7 @@ A control loop pays off when many things change without you: many services, mach
 2. First case: one at a time, $6 \times 2 = 12$ minutes. Second case: the total may be 7 and at least 5 must be available. At the start, one new pod can be added and one old pod removed at once, which makes room for a second new one. So two load at a time: three rounds, $3 \times 2 = 6$ minutes. During that time only 5 pods serve.
 3. (a) The scheduler. `kubectl describe pod` shows its reason. (b) The ReplicaSet controller could not create a pod, for example because a quota forbids it. Look at the events of the ReplicaSet. (c) The Service: its selector does not match the labels, or `targetPort` is wrong.
 4. No part has the job to compare pods with nodes, so nobody sees the gap. The new controller reads all node names and deletes each pod whose node is not among them. The ReplicaSet controller then does the rest. You do not need to create pods yourself.
-5. An endless exchange: one side creates and the other deletes, and the number of pods never settles. Each controller is correct on its own terms. (In our toy store, the second one is told only at the regular look every 10 ticks, so the exchange is slow.)
+5. An endless exchange: one side creates and the other deletes, and the number of pods never settles. (In our toy store, the second one is told only at the regular look every 10 ticks, so the exchange is slow.)
 </details>
 
 ## Check yourself
@@ -372,5 +372,5 @@ Probably not. With `maxUnavailable: 0`, it may not remove an old pod before the 
 
 All pages opened on 2026-12-23.
 
-- Kubernetes, [Controllers](https://kubernetes.io/docs/concepts/architecture/controller/). Short, and the best first page of the documentation.
-- Kubernetes, [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/). Read "Rolling Update Deployment" and "Failed Deployment".
+- Kubernetes, [Controllers](https://kubernetes.io/docs/concepts/architecture/controller/).
+- Kubernetes, [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/).
