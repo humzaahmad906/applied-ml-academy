@@ -18,7 +18,7 @@ The code is in [`code/model_service/`](code/model_service/). Later lessons use t
 
 A shop runs two copies of its model service behind a **router**, a program that spreads requests over the copies. A new version is ready. The deploy stops copy one, starts the new one, then does the same with copy two.
 
-Every health check is green before, during and after. Still, some customers get an error each time.
+Every health check is green before, during and after. Still, some customers get errors.
 
 Look at one second of it:
 
@@ -223,7 +223,7 @@ With a limit of 6 GB, four workers do not fit. The kernel kills a process when t
 docker compose exec one cat /sys/fs/cgroup/memory.events
 ```
 
-Look at the line `oom_kill`. It must be 0. (This path is for cgroups v2, lesson 9.4.)
+The line `oom_kill` must be 0. (This path is for cgroups v2, lesson 9.4.)
 
 Set a limit in any case. Without one, a container [has no limit at all](https://docs.docker.com/engine/containers/resource_constraints/), and one leak can take the machine down. We set `memswap_limit` to the same value, because otherwise the container may use as much swap again.
 
@@ -328,7 +328,7 @@ You are done when you can put every lost request into one row of the table. Clea
 <summary>Answers</summary>
 
 1. Inside: $40 \times 0.5 = 20$. The router may need $5 + 1 = 6$ seconds to notice, so drain a little longer, for example 7. The grace must be above $7 + 0.5 = 7.5$ seconds. The default of 10 is enough.
-2. $3 \times 2.2 + 0.6 = 7.2$ GB fits, $4 \times 2.2 + 0.6 = 9.4$ does not. One worker does $1/0.08 = 12.5$ per second, three do 37.5. That is enough for 30, at 80% busy.
+2. $3 \times 2.2 + 0.6 = 7.2$ GB fits, $4 \times 2.2 + 0.6 = 9.4$ does not. One worker does $1/0.08 = 12.5$ per second, three do 37.5. Enough for 30, at 80% busy.
 3. Setting A. The port closes before the router knows. Drain for longer than the router needs to notice.
 4. Copy one answers everything until copy two has loaded. If `/ready` always said 200, half of the requests would go to copy two and get 503 for 20 seconds.
 5. "Not alive" means "restart me". A supervisor could kill the container in the middle of its drain, and the requests inside would be lost.
