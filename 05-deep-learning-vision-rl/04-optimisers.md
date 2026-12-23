@@ -37,7 +37,7 @@ There is a second problem. We use a **mini-batch**, a small random sample of the
 
 ## 2. Momentum: remember where you were going
 
-**Momentum** keeps a running sum $v$ of past gradients, and lets old ones fade:
+**Momentum** keeps a running sum $v$ of past gradients that fades:
 
 $$
 v \leftarrow \beta v + g \qquad\qquad w \leftarrow w - \eta v
