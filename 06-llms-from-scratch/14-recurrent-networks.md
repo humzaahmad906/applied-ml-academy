@@ -12,7 +12,7 @@ By the end you will be able to:
 - work out one step of the original attention by hand
 - say why transformers dropped recurrence, and what that cost them
 
-**You need:** the chain rule with matrices (lesson 2.14, The chain rule with matrices), a training loop ([lesson 6.8](08-training-loop.md)) and attention ([lesson 6.4](04-attention-by-hand.md)). **Time:** about 2.5 hours, plus training time.
+**You need:** lesson 2.14 (The chain rule with matrices), a training loop ([lesson 6.8](08-training-loop.md)) and attention ([lesson 6.4](04-attention-by-hand.md)). **Time:** about 2.5 hours, plus training time.
 
 The code is in [`code/rnn_lab.py`](code/rnn_lab.py). One command checks the hand sums. The experiments have not been run yet, so this lesson reports no scores.
 
@@ -120,7 +120,7 @@ $$
 \frac{\partial h_k}{\partial h_{k-1}} = \operatorname{diag}(1 - h_k^2)\; W
 $$
 
-The diagonal part stretches a vector by at most 1. $W$ stretches it by at most its largest singular value $\sigma$ (lesson 2.8, SVD from scratch). So $n$ steps stretch by at most $\sigma^n$:
+The diagonal part stretches a vector by at most 1. $W$ stretches it by at most its largest singular value $\sigma$, from lesson 2.8 (SVD from scratch). So $n$ steps stretch by at most $\sigma^n$:
 
 - If $\sigma < 1$, the gradient **must** vanish.
 - If $\sigma > 1$, it **may** explode. It does not have to, as $w = 1.2$ just showed.
