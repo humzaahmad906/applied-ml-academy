@@ -1,4 +1,4 @@
-"""Lab for lesson 9.13. Checked on toy queues only; it has not been run against a cloud queue.
+"""Lab for lesson 9.13. The simulation was tried on a laptop. It never spoke to a real cloud queue.
 
 A small message queue with visible time, and workers that crash on purpose.
 
