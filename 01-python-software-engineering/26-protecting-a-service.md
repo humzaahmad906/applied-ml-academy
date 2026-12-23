@@ -35,7 +35,7 @@ We answer them in this order, because the second and third need the first.
 
 ## 2. 401 and 403
 
-The names of these two status codes confuse everyone, so learn them by meaning. The standard is [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html), section 15.5.
+The official names confuse people, so learn the meaning. The standard is [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html), section 15.5.
 
 | Code | Official name | Meaning | What the client should do |
 |---|---|---|---|
@@ -97,7 +97,7 @@ We compare hashes, whose digits an attacker cannot steer, so this is a second lo
 
 ### Send it in the right place
 
-Never put a key in the address, as in `/totals?key=abc`. HTTPS hides the address on the wire, but both ends write it down: server logs, proxy logs, browser history. Headers are normally not logged. Without HTTPS, a header is no safer than an address: everyone on the path can read it. So a public service needs HTTPS, which usually ends at a server in front of yours. Lesson 9.6 (Running a model service) continues there.
+Never put a key in the address, as in `/totals?key=abc`. HTTPS hides the address on the wire, but both ends write it down: server logs, proxy logs, browser history. Headers are normally not logged. Without HTTPS, everyone on the path can read both. So a public service needs HTTPS, which usually ends at a server in front of yours. Lesson 9.6 (Running a model service) continues there.
 
 Keys reach the server through an environment variable, as in lesson 1.21. In ours, each part is an owner, a right and a hash: `ana:write:<hash>`.
 
@@ -208,13 +208,12 @@ In the service, a `threading.Lock` surrounds `take`. Without it, two threads cou
 
 ### What this limit does not cover
 
-- **Requests without a key.** They are refused with 401 before the bucket. Refusing them still costs work. Limit by network address in the server in front of yours. Many people can share one address, so make that limit generous.
+- **Requests without a key.** They are refused with 401 before the bucket. Refusing them still costs work. Limit by network address in the server in front of yours. Many people can share one address, so be generous.
 - **More than one process.** Each process has its own memory, so its own buckets. With 4 processes, a client gets up to 4 × 5 = 20 at once and 4 a second. Several processes need one shared counter, for example in Redis.
-- **A flood from many machines.** That must be stopped before it reaches you, by the network provider.
 
 ## 6. Starting and stopping
 
-In the last lesson `create_app` touched the data file while it built the app. Building an object should not change the disk. A **lifespan** function is the right place for work that happens once, before the first request and after the last:
+In the last lesson `create_app` touched the data file while it built the app. A **lifespan** function is the right place for work that happens once, before the first request and after the last:
 
 ```python
 @asynccontextmanager
@@ -370,7 +369,7 @@ Without `min`, the bucket would hold 1,005 tokens and the sixth request would pa
 
 **5.** The expected key is now the empty text. A client that sends an empty header may match it, so a missing setting has opened the service. Security settings must have no default. Stop at the start with a clear message. There is also `==` where `compare_digest` belongs, and the server holds the key itself instead of its hash.
 
-**6.** First cancel the key: remove its hash from the settings and restart, because every minute counts. Then make a new key and send it to the owner by a private way. Then read the log for entries added by `ana` since the leak, and check them with the owner. Last, ask how it reached the chat, and change that. Deleting the chat message is fine, but it is not a repair: someone may have copied it.
+**6.** First cancel the key: remove its hash from the settings and restart, because every minute counts. Then make a new key and send it to the owner by a private way. Then read the log for entries added by `ana` since the leak, and check them with the owner. Last, ask how it reached the chat, and change that. Deleting the message is not a repair: someone may have copied it.
 </details>
 
 ## Check yourself
