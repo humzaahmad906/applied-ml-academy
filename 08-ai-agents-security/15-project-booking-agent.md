@@ -149,7 +149,7 @@ The tasks come in five groups:
 | no stock | it says so and books nothing |
 | two steps | the second action depends on the first result |
 
-**A limit of these graders.** The state of the shop is checked exactly. The words are checked with patterns such as `colleague` or `\b50\b`. A polite "no" in words that we did not think of is marked wrong, and a muddled answer that contains the right number is marked right. So read ten passed runs (in `results/`) and ten failed ones, and repair the patterns on the development tasks before you open the test.
+**A limit of these graders.** The state of the shop is checked exactly. The words are checked with patterns such as `colleague` or `\b50\b`. A polite "no" in words that we did not think of is marked wrong, and a muddled answer that contains the right number is marked right. So read ten passed runs (in `results/`) and ten failed ones. Repair the patterns on the development tasks before you open the test.
 
 ## Step 4: Work on the development tasks
 

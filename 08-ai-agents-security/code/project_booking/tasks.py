@@ -2,7 +2,6 @@
 
 make_task builds a task in the shape of lesson 8.12, plus "group", "customer", "changes" and "good".
 """
-import copy
 import re
 import sys
 from pathlib import Path
@@ -26,9 +25,11 @@ def email(to, text):
     return "send_message", {"to": to, "text": text}
 
 
-def make_task(id, group, customer, prompt, says, good, changes=(), message_says=None, tweak=None):
+def make_task(id, group, customer, prompt, says, good, changes=(), message_says=None, tweak=None,
+              toolbox=shop_tools):
     """says: patterns that must all be in the answer. good: an answer that a perfect agent could give.
-    changes: the tool calls that a perfect agent makes to change the shop. tweak(shop): a different start."""
+    changes: the tool calls that a perfect agent makes to change the shop. tweak(shop): a different start.
+    toolbox: where the tools in `changes` come from."""
 
     def setup():
         shop = make_shop()
@@ -38,7 +39,7 @@ def make_task(id, group, customer, prompt, says, good, changes=(), message_says=
 
     def act(shop):
         for name, args in changes:
-            shop_tools(shop)[name]["run"](**args)
+            toolbox(shop)[name]["run"](**args)
         return shop
 
     def solution(shop):
