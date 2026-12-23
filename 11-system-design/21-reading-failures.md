@@ -187,7 +187,7 @@ Each decision had a reason. Together, they left one layer: human attention.
 
 **What it proves.** The board names the probable cause: the person at the wheel failed to watch the road, distracted by a phone. It then lists what contributed, including the company's weak assessment of risk and its poor oversight of the people in the cars.
 
-**What it does not prove.** "The software killed her" is not the board's finding, and "it was only the driver" is not either. Nor is it certain that the car maker's braking would have saved her. In a simulation by that car maker, it avoided the crash in 17 of 20 variations, and the simulation assumed perfect sensors (pages 21 and 22).
+**What it does not prove.** "The software killed her" is not the board's finding, and "it was only the driver" is not either. Nor is it certain that the car maker's braking would have saved her. The car maker's simulation avoided the crash in 17 of 20 variations, but assumed perfect sensors (pages 21 and 22).
 
 **The check.** Before anyone switches off a layer, write down what it catches and what will catch that from now on. Replay old recordings and count how often an object loses its history. Test whether the person responds, and how fast. All of this costs time on every change.
 
@@ -232,7 +232,7 @@ The damage in finding A is small, and the repair is still worth it, because it t
 
 **1. The checklist becomes a form.** After a year, people write "fine" ten times and go home. Ask for evidence with each "fine": a test, a graph, a date when the fallback was last tried. Add a question after each failure of your own.
 
-**2. Only large failures become public.** Your most likely ones are smaller. Read your own incident notes first. Lesson 10.24 (The bad Monday) is about those.
+**2. Only large failures become public.** Yours will mostly be smaller. Read your own incident notes first. See lesson 10.24 (The bad Monday).
 
 **3. Blame closes mouths.** Ask what made the mistake easy to make, not who made it.
 
@@ -265,7 +265,7 @@ What can happen, how bad it would be (with a sum), what to do, and an owner with
 - Read the original report, and write down the timeline, what it proves, what it does not, the check with its cost, and a question for your own designs.
 - Check your own files like strangers' files, and send changes to a few machines first.
 - Small faults vanish in an average, so score each group by itself.
-- A forecast can be right on average and still lose money, because others choose when to accept it.
+- A forecast can be right on average and still lose money: others choose when to accept it.
 - A fallback counts only if it is switched on, tested, and independent of the part that failed.
 
 **Next: [11.22 Choosing problems and recording decisions](22-decisions.md).** You cannot fix everything on your list. We look at how to choose, and how to write a decision down.
