@@ -28,7 +28,7 @@ The code is in [`code/training_lab.py`](code/training_lab.py).
 
 Take the smallest model there is: one weight $w$, with loss $(w-3)^2$. The best value is 3. The slope is $2(w-3)$. Start at 0 with a learning rate of 0.1.
 
-PyTorch **adds** each new gradient to what is already stored in `.grad`. It has to: if a weight is used twice in a network, its two gradients must be summed (5.2). The price is that you must clear the store yourself.
+PyTorch **adds** each new gradient to what is already stored in `.grad`. It has to: if a weight is used twice, its two gradients must be summed (5.2). So you must clear the store yourself.
 
 | Step | Cleared: gradient | Cleared: $w$ after | Not cleared: stored sum | Not cleared: $w$ after |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ $$
 
 where $\eta$ is the learning rate. To solve it, try $e_t = r^t$, which gives $r^2 - (2-2\eta)r + 1 = 0$. The two solutions multiply to 1, the last term. For a small $\eta$ they are a complex pair, so each has size exactly 1. The error swings back and forth for ever and never shrinks. With $\beta = 0.9$ the last term is 0.9, the sizes are below 1, and the swing dies out.
 
-It is an optimiser with no brakes. Remember the sign: **fast early progress, then a loss that will not settle.**
+It is an optimiser with no brakes. The sign: **fast early progress, then a loss that will not settle.**
 
 ## 2. A module: a box that knows its weights
 
@@ -308,7 +308,7 @@ optimizer = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
 history = fit(model, train, val, nn.CrossEntropyLoss(), optimizer, epochs=10, device=device)
 ```
 
-At work you will also meet PyTorch Lightning, or the `Trainer` class in Hugging Face Transformers. They hide this loop, and add logging, restarts and training on several GPUs. Use them when you need those things. When a run goes wrong, you still debug these five steps.
+At work you will also meet PyTorch Lightning, or the `Trainer` class in Hugging Face Transformers. They hide this loop, and add logging, restarts and training on several GPUs. When a run goes wrong, you still debug these five steps.
 
 ## 8. The lab: does a hidden layer earn its place?
 
