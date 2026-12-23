@@ -4,7 +4,8 @@ python agent_lab.py                          # the loop's own tests, with a scri
 python agent_lab.py --real NAME              # ten shop requests with a real model: costs money on a paid service
 python agent_lab.py --real NAME --base-url http://localhost:11434/v1    # the same with a local server
 
-A real model needs `pip install openai`. The key is read from OPENAI_API_KEY.
+A real model needs `pip install openai`. The key is read from OPENAI_API_KEY. Extra request settings
+go in AGENT_OPTIONS as JSON, for example AGENT_OPTIONS='{"reasoning_effort": "none"}'.
 
 A message is {"role": "system"|"user"|"assistant"|"tool", "content": str}.
 An assistant message may add "calls": [{"id": str, "name": str, "args": dict}].
@@ -118,9 +119,10 @@ def real_model(name=None, base_url=None):
     base_url = base_url or os.environ.get("OPENAI_BASE_URL")
     key = os.environ.get("OPENAI_API_KEY") or ("not-needed" if base_url else None)
     client = OpenAI(api_key=key, base_url=base_url)
+    extra = json.loads(os.environ.get("AGENT_OPTIONS", "{}"))
 
     def model(messages, tools):
-        request = {"model": name, "messages": [to_provider(m) for m in messages]}
+        request = {"model": name, "messages": [to_provider(m) for m in messages], **extra}
         if tools:
             request["tools"] = [{"type": "function", "function": {
                 "name": n, "description": t["description"], "parameters": t["parameters"]}} for n, t in tools.items()]
@@ -215,6 +217,9 @@ def compare(model):
             good = right(shop, result, pattern, changes)
             totals[way] += good
             print(f"  {way:8}  {'right' if good else 'WRONG':5}  {result['status']}, {result['steps']} calls: {result['answer']}")
+            if way == "loop" and not good:                 # find the first wrong step here
+                for message in result["messages"][2:]:
+                    print(f"      {message['role']}: {message.get('calls') or message['content']}")
     print(f"\nRight out of {len(REQUESTS)}: {totals}")
 
 

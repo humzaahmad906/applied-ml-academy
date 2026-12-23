@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The message list goes to the model. The model either asks for a tool or answers. Code checks and runs the tool and adds the result to the message list.">
+<rect width="780" height="330" fill="#ffffff"/>
+<rect x="30" y="60" width="190" height="64" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="125.0" y="89.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Message list</text>
+<text x="125.0" y="107.0" font-size="12" fill="#191919" text-anchor="middle">grows on every step</text>
+<rect x="320" y="60" width="170" height="64" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="405.0" y="89.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Model (think)</text>
+<text x="405.0" y="107.0" font-size="12" fill="#191919" text-anchor="middle">writes text, nothing else</text>
+<rect x="590" y="60" width="160" height="64" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="670.0" y="89.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Final answer</text>
+<text x="670.0" y="107.0" font-size="12" fill="#191919" text-anchor="middle">no tool asked for</text>
+<rect x="320" y="206" width="170" height="64" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/>
+<text x="405.0" y="235.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Your code (act)</text>
+<text x="405.0" y="253.0" font-size="12" fill="#191919" text-anchor="middle">checks, then runs it</text>
+<rect x="590" y="206" width="160" height="64" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="670.0" y="235.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">The shop</text>
+<text x="670.0" y="253.0" font-size="12" fill="#191919" text-anchor="middle">stock, prices, bookings</text>
+<path d="M220 92 H312" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M311 87 L311 97 L320 92 Z" fill="#666666"/>
+<path d="M490 92 H582" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M581 87 L581 97 L590 92 Z" fill="#666666"/>
+<path d="M405 124 V198" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M400 197 L410 197 L405 206 Z" fill="#666666"/>
+<path d="M320 238 H125 V132" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M120 133 L130 133 L125 124 Z" fill="#666666"/>
+<path d="M498 238 H582" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M581 233 L581 243 L590 238 Z" fill="#666666"/>
+<path d="M499 233 L499 243 L490 238 Z" fill="#666666"/>
+<text x="415" y="168" font-size="12" font-weight="normal" fill="#666666" text-anchor="start">asks for a tool</text>
+<text x="222" y="229" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">observe: result or error</text>
+<text x="266" y="83" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">read it all</text>
+<text x="536" y="83" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">done</text>
+<path d="M20 300 H760" stroke="#cccccc" stroke-width="1"/>
+<text x="390" y="320" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">Your code also counts the steps, and stops the loop when the limit is reached.</text>
+</svg>
