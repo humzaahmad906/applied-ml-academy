@@ -2,7 +2,7 @@
 
 python queue_lab.py            # all four experiments, plain Python, no packages
 
-Only the small functions were tried, on toy inputs of a few requests. The experiments were not run.
+Only toy checks were made: the functions on a few requests, and the experiments on one minute of traffic.
 Other lessons import poisson_arrivals, simulate_queue and percentile. All times are in seconds.
 """
 import heapq
@@ -130,7 +130,9 @@ def experiment_busy():
 
 def experiment_servers():
     show("2. Same load for each server, one shared line, 90% busy", [
-        (f"{n} server(s)", 0.9, n, "random") for n in (1, 2, 10)])
+        ("1 server (formula 900)", 0.9, 1, "random"),
+        ("2 servers (formula 426)", 0.9, 2, "random"),
+        ("10 servers", 0.9, 10, "random")])
 
 
 def experiment_work():

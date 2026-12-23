@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Five requests that each take two seconds. Arriving every three seconds, none waits. Arriving at 0, 1, 2, 3 and 12, three of them wait 1, 2 and 3 seconds.">
+<rect width="780" height="400" fill="#ffffff"/>
+<text x="20" y="26" font-size="14" font-weight="bold" fill="#191919" text-anchor="start">Evenly spaced: arrivals at 0, 3, 6, 9, 12</text>
+<text x="20" y="55" font-size="12.5" font-weight="normal" fill="#666666" text-anchor="start">Request 1</text>
+<rect x="120" y="40" width="88" height="20" fill="#257de0" fill-opacity="0.2" stroke="#257de0" stroke-width="1.5"/>
+<text x="164" y="54.5" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">work</text>
+<text x="20" y="81" font-size="12.5" font-weight="normal" fill="#666666" text-anchor="start">Request 2</text>
+<rect x="252" y="66" width="88" height="20" fill="#257de0" fill-opacity="0.2" stroke="#257de0" stroke-width="1.5"/>
+<text x="296" y="80.5" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">work</text>
+<text x="20" y="107" font-size="12.5" font-weight="normal" fill="#666666" text-anchor="start">Request 3</text>
+<rect x="384" y="92" width="88" height="20" fill="#257de0" fill-opacity="0.2" stroke="#257de0" stroke-width="1.5"/>
+<text x="428" y="106.5" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">work</text>
+<text x="20" y="133" font-size="12.5" font-weight="normal" fill="#666666" text-anchor="start">Request 4</text>
+<rect x="516" y="118" width="88" height="20" fill="#257de0" fill-opacity="0.2" stroke="#257de0" stroke-width="1.5"/>
+<text x="560" y="132.5" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">work</text>
+<text x="20" y="159" font-size="12.5" font-weight="normal" fill="#666666" text-anchor="start">Request 5</text>
+<rect x="648" y="144" width="88" height="20" fill="#257de0" fill-opacity="0.2" stroke="#257de0" stroke-width="1.5"/>
+<text x="692" y="158.5" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">work</text>
+<path d="M120 172 H736" stroke="#666666" stroke-width="1"/>
+<path d="M120 172 v5" stroke="#666666" stroke-width="1"/>
+<text x="120" y="190" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">0</text>
+<path d="M208 172 v5" stroke="#666666" stroke-width="1"/>
+<text x="208" y="190" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">2</text>
+<path d="M296 172 v5" stroke="#666666" stroke-width="1"/>
+<text x="296" y="190" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">4</text>
+<path d="M384 172 v5" stroke="#666666" stroke-width="1"/>
+<text x="384" y="190" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">6</text>
+<path d="M472 172 v5" stroke="#666666" stroke-width="1"/>
+<text x="472" y="190" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">8</text>
+<path d="M560 172 v5" stroke="#666666" stroke-width="1"/>
+<text x="560" y="190" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">10</text>
+<path d="M648 172 v5" stroke="#666666" stroke-width="1"/>
+<text x="648" y="190" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">12</text>
+<path d="M736 172 v5" stroke="#666666" stroke-width="1"/>
+<text x="736" y="190" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">14</text>
+<text x="20" y="214" font-size="14" font-weight="bold" fill="#191919" text-anchor="start">Bunched: arrivals at 0, 1, 2, 3, 12</text>
+<text x="20" y="243" font-size="12.5" font-weight="normal" fill="#666666" text-anchor="start">Request 1</text>
+<rect x="120" y="228" width="88" height="20" fill="#257de0" fill-opacity="0.2" stroke="#257de0" stroke-width="1.5"/>
+<text x="164" y="242.5" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">work</text>
+<text x="20" y="269" font-size="12.5" font-weight="normal" fill="#666666" text-anchor="start">Request 2</text>
+<rect x="164" y="254" width="44" height="20" fill="#ffffff" stroke="#f47230" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="186" y="268.5" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">1</text>
+<rect x="208" y="254" width="88" height="20" fill="#257de0" fill-opacity="0.2" stroke="#257de0" stroke-width="1.5"/>
+<text x="252" y="268.5" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">work</text>
+<text x="20" y="295" font-size="12.5" font-weight="normal" fill="#666666" text-anchor="start">Request 3</text>
+<rect x="208" y="280" width="88" height="20" fill="#ffffff" stroke="#f47230" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="252" y="294.5" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">waits 2</text>
+<rect x="296" y="280" width="88" height="20" fill="#257de0" fill-opacity="0.2" stroke="#257de0" stroke-width="1.5"/>
+<text x="340" y="294.5" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">work</text>
+<text x="20" y="321" font-size="12.5" font-weight="normal" fill="#666666" text-anchor="start">Request 4</text>
+<rect x="252" y="306" width="132" height="20" fill="#ffffff" stroke="#f47230" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="318" y="320.5" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">waits 3</text>
+<rect x="384" y="306" width="88" height="20" fill="#257de0" fill-opacity="0.2" stroke="#257de0" stroke-width="1.5"/>
+<text x="428" y="320.5" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">work</text>
+<text x="20" y="347" font-size="12.5" font-weight="normal" fill="#666666" text-anchor="start">Request 5</text>
+<rect x="648" y="332" width="88" height="20" fill="#257de0" fill-opacity="0.2" stroke="#257de0" stroke-width="1.5"/>
+<text x="692" y="346.5" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">work</text>
+<path d="M120 360 H736" stroke="#666666" stroke-width="1"/>
+<path d="M120 360 v5" stroke="#666666" stroke-width="1"/>
+<text x="120" y="378" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">0</text>
+<path d="M208 360 v5" stroke="#666666" stroke-width="1"/>
+<text x="208" y="378" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">2</text>
+<path d="M296 360 v5" stroke="#666666" stroke-width="1"/>
+<text x="296" y="378" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">4</text>
+<path d="M384 360 v5" stroke="#666666" stroke-width="1"/>
+<text x="384" y="378" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">6</text>
+<path d="M472 360 v5" stroke="#666666" stroke-width="1"/>
+<text x="472" y="378" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">8</text>
+<path d="M560 360 v5" stroke="#666666" stroke-width="1"/>
+<text x="560" y="378" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">10</text>
+<path d="M648 360 v5" stroke="#666666" stroke-width="1"/>
+<text x="648" y="378" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">12</text>
+<path d="M736 360 v5" stroke="#666666" stroke-width="1"/>
+<text x="736" y="378" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">14</text>
+<text x="428" y="394" font-size="12.5" font-weight="normal" fill="#666666" text-anchor="middle">Seconds. One server, 2 seconds of work each.</text>
+</svg>
