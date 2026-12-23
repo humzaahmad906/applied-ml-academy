@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Five demand values on a number line. The median, 3, has as many points on its left as on its right. The mean, 6, is pulled towards the value 18.">
+  <rect width="720" height="210" fill="#ffffff"/>
+  <line x1="40" y1="130" x2="690" y2="130" stroke="#444444" stroke-width="1.5"/>
+  <!-- x = 40 + 34 * value -->
+  <g fill="#2b6cb0">
+    <circle cx="108" cy="120" r="8"/>
+    <circle cx="142" cy="120" r="8"/>
+    <circle cx="142" cy="102" r="8"/>
+    <circle cx="176" cy="120" r="8"/>
+    <circle cx="652" cy="120" r="8"/>
+  </g>
+  <g fill="#444444" text-anchor="middle">
+    <text x="108" y="152">2</text>
+    <text x="142" y="152">3</text>
+    <text x="176" y="152">4</text>
+    <text x="244" y="152">6</text>
+    <text x="652" y="152">18</text>
+  </g>
+  <line x1="142" y1="50" x2="142" y2="90" stroke="#2f855a" stroke-width="2"/>
+  <text x="142" y="40" text-anchor="middle" fill="#2f855a" font-weight="bold">median 3</text>
+  <line x1="244" y1="50" x2="244" y2="130" stroke="#c05621" stroke-width="2"/>
+  <text x="250" y="40" text-anchor="middle" fill="#c05621" font-weight="bold">mean 6</text>
+  <line x1="640" y1="85" x2="262" y2="85" stroke="#c05621" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M262 85 l9 -5 v10 z" fill="#c05621"/>
+  <text x="450" y="76" text-anchor="middle" fill="#c05621">one far value holds the mean out here</text>
+  <text x="360" y="190" text-anchor="middle" fill="#444444">The median counts points on each side. The mean balances distances.</text>
+</svg>
