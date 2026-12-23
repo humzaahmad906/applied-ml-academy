@@ -78,7 +78,7 @@ $$
 
 Correct, but only because we knew the column. If the reason for a decision is not in the data, no weight can bring it back. So the first job is not a model. **Make the officers record why they decide.**
 
-**Pay for the answer.** Accept a small random share of the people we would refuse. This needs no assumption, but it has a price. For people near the limit, say with a 20% chance, one loan loses on average $0.2 \times 1200 - 0.8 \times 200 = \$80$. With 500 such loans the bill is \$40,000. The noise in the measured share is $\sqrt{0.2 \times 0.8/500} = 1.8$ points, so we could tell 20% from 14.3%.
+**Pay for the answer.** Accept a small random share of the people we would refuse. This needs no assumption, but it has a price. For people near the limit, say with a 20% chance, one loan loses on average $0.2 \times 1200 - 0.8 \times 200 = \$80$. With 500 such loans the bill is \$40,000. The noise in the share is $\sqrt{0.2 \times 0.8/500} = 1.8$ points, so we could tell 20% from 14.3%.
 
 An unpaid loan also harms the person who took it. So keep this **open door** near the limit, with small amounts and an end date, and let somebody outside the team approve it.
 
@@ -121,7 +121,7 @@ Neither list is a lie. For a person who asks what stood between them and a yes, 
 3. **Does the direction make sense?** From noise, a flexible model can learn that more income makes a person riskier. Forbid it in training: LightGBM has [`monotone_constraints`](https://lightgbm.readthedocs.io/en/latest/Parameters.html), with 1, -1 or 0 for each column.
 4. **What do people read into it?** Our applicant may think: "I will repair my payment history and pass." Check by scoring again. With 45 points there, the total is 90, still a refusal. Only payment history *and* debt together reach $65 + 25 + 20 = 110$.
 
-In 2025 the EU's highest court ruled that a person may ask how their data was used in an automated credit assessment. Handing over the algorithm is not a clear explanation. Telling the person how far different data would have changed the result [may be a suitable one](https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-02/cp250022en.pdf).
+In 2025 the EU's highest court ruled that a person may ask how their data was used in an automated credit assessment. Handing over the algorithm is not enough. Saying how far different data would have changed the result [may be a suitable one](https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-02/cp250022en.pdf).
 
 If an officer makes the final decision, the letter must give the *officer's* reason, not the model's.
 
@@ -151,7 +151,7 @@ It looks as if B had to be twice as good. But the limit was the same, and only t
 
 > "Warn us earlier when a patient on a normal ward develops sepsis."
 
-Sepsis is a dangerous reaction of the body to an infection, and time matters. First ask what happens after an alert. A warning without an action only costs attention. Say that a nurse goes to the bed, measures again, and calls a doctor if needed. That takes 10 minutes.
+Sepsis is a dangerous reaction of the body to an infection, and time matters. First ask what happens after an alert. A warning without an action only costs attention. Say that a nurse goes to the bed, measures again, and calls a doctor if needed. It takes 10 minutes.
 
 ## 6. The sum that decides
 
@@ -191,7 +191,7 @@ Move the same model to a clinic where only 0.5% fall ill in a day. Suppose it is
 
 It fell from 14% to under 4%, and nothing in the model got worse. In practice units, devices and habits of writing things down change too.
 
-So a new site needs its own **silent run**. The model scores live patients, nobody sees the result, and the team compares later. Check in this order:
+So a new site needs its own **silent run**. The model scores live patients, nobody sees the result, and the team compares later. Check in order:
 
 1. **Inputs.** Range and share of missing values for each column, against the training site. Wrong units can show up on the first day.
 2. **Alerts a day,** against the limit that the ward has agreed to.
@@ -248,11 +248,11 @@ The checks of section 4 are worth doing even where no law asks for them. A group
 
 > Run it yourself: `cd 11-system-design/code && python credit_lab.py reasons`
 
-Prints the reasons of section 3 with both references, and the smallest change that would have passed.
+Prints the reasons of section 3 with both references, and what would have passed.
 
 > Run it yourself: `python credit_lab.py refused`
 
-Makes up applicants whose true chance is known. Old officers accept people by the form *and* by something they see in person. Five models learn from what is left: accepted people only, accepted people with weights, refused people filled in with guesses, an open door for 5% of the refused, and everybody's outcome, which nobody has in real life. The score is the expected profit on 1,000 new applicants, over 10 seeds. "The old officers" are the baseline. Everything is computed with the officer's note recorded and without.
+Makes up applicants whose true chance is known. Officers accept people by the form *and* by something they see in person. Five models learn from what is left: accepted people only, accepted people with weights, refused people filled in with guesses, an open door for 5% of the refused, and everybody's outcome, which nobody has in real life. The score is the expected profit on 1,000 new applicants, over 10 seeds. "The old officers" are the baseline. Everything is computed with the officer's note recorded and without.
 
 - *With the note, "accepted only" is close to "everyone's outcome".* Nothing was hidden, and no repair was needed.
 - *Without the note, "accepted only" falls below the old officers.* That is section 2.
@@ -261,7 +261,7 @@ Makes up applicants whose true chance is known. Old officers accept people by th
 
 > Run it yourself: `python credit_lab.py alerts`
 
-One model on wards with four rates of illness. At which rate would you refuse to switch it on?
+Four rates of illness. At which would you refuse to switch it on?
 
 ## Exercises
 
