@@ -93,7 +93,7 @@ A blind guess has a chance of 1 in 10,000. And nobody is limited to one try: wit
 
 ## 3. Measure it: plant a secret
 
-"We tried some prompts and saw no phone number" is weak evidence. You may have used the wrong prompts. Plant the answer yourself instead.
+"We tried some prompts and saw no phone number" is weak evidence. You may have used the wrong prompts. Plant the answer yourself.
 
 1. Invent a secret with a fixed form, such as a four-digit code. Such a planted secret is called a **canary**.
 2. Put it into the training text a known number of times.
@@ -109,8 +109,6 @@ $$
 With 10,000 possible codes, rank 1 gives 13.29 bits, rank 100 gives $13.29 - 6.64 = 6.64$, and rank 5,000 gives $13.29 - 12.29 = 1.00$.
 
 A code that was never in the training text lands at a random place, so half of the time its exposure is 1 or less. That is the "nothing leaked" value, and it is not exactly 0.
-
-Rank shows a leak growing before the model ever says the secret.
 
 ```python
 def exposure(model, code):
@@ -175,7 +173,7 @@ Now a test that finds only 5% of the members, but accuses just 1 other person in
 
 ### The test that detects something else
 
-The classic mistake: you take 300 training mails as members, and 300 web pages as non-members. Suppose the test separates them perfectly. That is no success. The model finds shop mail less surprising than web pages because it has learned *what shop mail looks like*. It would also call a brand new shop mail a member.
+The classic mistake: you take 300 training mails as members, and 300 web pages as non-members. Suppose the test separates them perfectly. That is no success. The model finds shop mail less surprising than web pages because it has learned *what shop mail looks like*. It would also accuse a new shop mail.
 
 **Run the test on two groups that were both not trained on:** fresh shop mail against web pages. If it still separates them, it detects the topic and not membership.
 
@@ -287,7 +285,7 @@ The model in parts 1 and 2 is a table of counts, so this lab teaches the *measur
 
 **4. Find the copies.** Ben asks the shop to forget him. The agent uses memory, traces, a vector index, an answer cache and a tuned model. What can you not do today, and what would you change? (Answer: the first four can be deleted by owner id, if each row holds one. The tuned model must be trained again without his mails. Better: tune only on mails with invented details.)
 
-**5. Harder.** Change `keep_once` so that a sentence may stay up to three times. First use the table in section 2 to predict the exposure. Then compare it with the strict version on the same seeds.
+**5. Harder.** Change `keep_once` so that a sentence may stay up to three times. Predict the exposure from the table in section 2, then check.
 
 ## Check yourself
 
@@ -309,7 +307,7 @@ Without the cut, one unusual row could move the sum by any amount, and no fixed 
 - Repeated text is remembered far more strongly, and exact matching misses many copies.
 - Plant invented secrets and rank them. Exposure shows a leak before the model says it aloud.
 - A membership test needs a low rate of false alarms, and non-members of the same kind as the members.
-- Differential privacy bounds what one row can reveal. You pay with accuracy, and epsilon must be stated.
+- Differential privacy bounds what one row can reveal, and you pay with accuracy.
 - The strongest step comes first: keep the private data out.
 
 **Next: [8.25 Things you download](25-supply-chain.md).** So far the danger was what goes out of the model. Now we look at what comes in with it.
