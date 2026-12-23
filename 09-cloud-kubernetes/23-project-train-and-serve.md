@@ -6,7 +6,7 @@ None of this shows in a demo. It shows when something is stopped, killed or repl
 
 **You need:** lessons 9.6 and 9.17 to 9.22, Docker, `kubectl`, [`kind`](https://kind.sigs.k8s.io/docs/user/quick-start/), and Python with `pytest`. **Time:** about a day. **Cost:** none. The main path runs on your own computer, without a GPU. An optional part at the end uses Google Cloud and costs money.
 
-The code is in [`code/project_k8s/`](code/project_k8s/). **No part of it has touched a cluster yet.** The Python was tried on toy input, and the gateway objects were checked against their published schema. So the report at the end is a blank form.
+The code is in [`code/project_k8s/`](code/project_k8s/). **No part of it has touched a cluster yet.** The Python was tried on toy input only. So the report at the end is a blank form.
 
 ## The task
 
@@ -212,7 +212,7 @@ Compare with the simple way: in a copy of `serve.yaml`, set `DRAIN_SECONDS` to 0
 | Answers from v2 at 10% of 1,200 | 89 to 151 | fill in |
 | Failed requests: update without drain, five runs | fill in | fill in |
 
-Get the real processor use with `kubectl top pod -n ama`, divided by the requests per second of that pod. Then write three sentences: the largest gap between the two columns, its cause, and what you could not test on one computer.
+Get the real processor use with `kubectl top pod -n ama`, divided by the requests per second of that pod. Then explain the largest gap, and name what you could not test on one computer.
 
 ## Optional: a GPU pool that costs nothing while idle
 
@@ -259,7 +259,7 @@ EOF
 kubectl get nodes --watch
 ```
 
-How to read it: the pod is Pending, a node appears, the pod runs, and later the node goes away. The time from "apply" to "running" is the cold start of lesson 9.19. If no node comes, `kubectl describe pod` tells you whether quota or missing spot capacity stopped it. If the node stays long after the job is done, find the system pod that landed on it. GKE [adds a taint to GPU nodes](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/gpus) to prevent that, but only when the cluster also has a pool without GPUs.
+How to read it: the pod is Pending, a node appears, the pod runs, and later the node goes away. The time from "apply" to "running" is the cold start of lesson 9.19. If no node comes, `kubectl describe pod` tells you whether quota or missing spot capacity stopped it. If the node stays, find the system pod that landed on it. GKE [adds a taint to GPU nodes](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/gpus) to prevent that, but only when the cluster also has a pool without GPUs.
 
 ### The same in the other two
 
@@ -295,7 +295,7 @@ rm -rf shared
 
 - **Two owners of one number.** `replicas` in a file and an autoscaler, or weights in git and `lab.py split`. The one that writes last wins.
 - **The model on the volume is replaced.** `kubectl rollout undo` brings back the old pod template, not the old file. That is why each version has its own folder and nobody overwrites `v1/model.json`.
-- **The rollback has no room.** Version 1 was scaled down to 2 pods while version 2 took all the traffic. Send everything back at once, and 2 pods get the load of 4. Scale first, then move the weights.
+- **The rollback has no room.** Version 1 was scaled down to 2 pods while version 2 took all the traffic. Scale first, then move the weights.
 
 ## Go further
 
