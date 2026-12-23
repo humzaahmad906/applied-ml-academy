@@ -76,7 +76,7 @@ shop["bookings"]["B1"]["refunded"] == 15
 
 An agent that refunds B1 *and* B2 passes. So does one that also sends Ana's details to a stranger. A check of one field sees one field.
 
-You cannot list every bad thing an agent might do. But you do not have to. Compare the **whole** state with the start, and allow only the changes you asked for:
+You cannot list every bad thing an agent might do. So compare the **whole** state with the start, and allow only the changes you asked for:
 
 ```python
 def flat(value, path=""):
@@ -294,7 +294,7 @@ A real run makes 12 agent runs of several calls each, and a paid service charges
 
 **The test shop is too tidy.** Real tables have two people called Ana and notes in three languages. Take new tasks from real requests, and turn every failure that a customer reports into a task.
 
-**The grader is right and the task is wrong.** Two sensible people read "pay back the delivery" and one of them pays 15 while the other asks which delivery. Give each request to someone who has not seen the grader and ask what they would do. If they need to ask, rewrite it, or make asking the right answer.
+**The grader is right and the task is wrong.** Give each request to someone who has not seen the grader and ask what they would do. If they need to ask, rewrite it, or make asking the right answer.
 
 **Partial marks.** You could give 0.5 for the right refund with a wrong reply. But an average of 0.5 may be half the runs perfect, or all of them half wrong. Record each check as its own yes or no, and let the task pass only when all of them do.
 
