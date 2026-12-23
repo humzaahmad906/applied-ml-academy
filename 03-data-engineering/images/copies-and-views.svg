@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="Three drawings of memory: a filter copies the rows, a slice shares them, and a write to a shared column copies that column first">
+<rect width="760" height="330" fill="#ffffff"/>
+<g fill="#222222" font-weight="bold" font-size="14">
+<text x="20" y="28">1. Filter: a copy</text><text x="275" y="28">2. Slice: shared memory</text><text x="530" y="28">3. Write: copy first</text>
+</g>
+<g stroke="#d0d0d0"><line x1="255" y1="15" x2="255" y2="315"/><line x1="510" y1="15" x2="510" y2="315"/></g>
+<g fill="#222222">
+<text x="20" y="62">orders</text><text x="150" y="62">paid</text>
+<text x="275" y="62">orders</text><text x="410" y="62">first</text>
+<text x="530" y="62">orders</text><text x="665" y="62">first</text>
+</g>
+<g fill="#cfe3f5" stroke="#2b6ca3">
+<rect x="20" y="75" width="70" height="30"/><rect x="20" y="105" width="70" height="30"/><rect x="20" y="135" width="70" height="30"/><rect x="20" y="165" width="70" height="30"/>
+<rect x="275" y="75" width="70" height="30"/><rect x="275" y="105" width="70" height="30"/><rect x="275" y="135" width="70" height="30"/><rect x="275" y="165" width="70" height="30"/>
+<rect x="530" y="75" width="70" height="30"/><rect x="530" y="105" width="70" height="30"/><rect x="530" y="135" width="70" height="30"/><rect x="530" y="165" width="70" height="30"/>
+</g>
+<g fill="#fbe3c8" stroke="#b86a14">
+<rect x="150" y="75" width="70" height="30"/><rect x="150" y="105" width="70" height="30"/><rect x="150" y="135" width="70" height="30"/>
+<rect x="665" y="75" width="70" height="30"/><rect x="665" y="105" width="70" height="30"/>
+</g>
+<g fill="#222222" text-anchor="middle">
+<text x="55" y="95">2900</text><text x="55" y="125">800</text><text x="55" y="155">1200</text><text x="55" y="185">3000</text>
+<text x="185" y="95">2900</text><text x="185" y="125">800</text><text x="185" y="155">3000</text>
+<text x="310" y="95">2900</text><text x="310" y="125">800</text><text x="310" y="155">1200</text><text x="310" y="185">3000</text>
+<text x="565" y="95">2900</text><text x="565" y="125">800</text><text x="565" y="155">1200</text><text x="565" y="185">3000</text>
+<text x="700" y="95" font-weight="bold">0</text><text x="700" y="125">800</text>
+</g>
+<g stroke="#b86a14" fill="none" stroke-width="2"><path d="M410 75 h-45 M410 135 h-45 M410 75 v60"/></g>
+<text x="418" y="101" fill="#222222">points at</text><text x="418" y="118" fill="#222222">rows 0 and 1</text>
+<g fill="#444444">
+<text x="20" y="228">The kept rows are scattered,</text><text x="20" y="246">so NumPy must build a new</text><text x="20" y="264">array. An edit to paid cannot</text><text x="20" y="282">reach orders.</text>
+<text x="275" y="228">The rows lie side by side, so</text><text x="275" y="246">no copy is needed yet. The</text><text x="275" y="264">shared memory is only read.</text>
+<text x="530" y="228">Before the first edit, pandas</text><text x="530" y="246">gives first its own memory.</text><text x="530" y="264">orders keeps 2900.</text>
+</g>
+</svg>
