@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<rect width="640" height="270" fill="#ffffff"/>
+<text x="20" y="28" fill="#222">A window of 6 tokens gives 5 inputs and 5 targets</text>
+<g text-anchor="middle">
+<g fill="#e8eef7" stroke="#4a6fa5"><rect x="110" y="50" width="76" height="34"/><rect x="190" y="50" width="76" height="34"/><rect x="270" y="50" width="76" height="34"/><rect x="350" y="50" width="76" height="34"/><rect x="430" y="50" width="76" height="34"/><rect x="510" y="50" width="76" height="34"/></g>
+<g fill="#222"><text x="148" y="72">Lily</text><text x="228" y="72">saw</text><text x="308" y="72">a</text><text x="388" y="72">red</text><text x="468" y="72">ball</text><text x="548" y="72">.</text></g>
+<g fill="#eaf5ea" stroke="#4d8b57"><rect x="110" y="120" width="76" height="34"/><rect x="190" y="120" width="76" height="34"/><rect x="270" y="120" width="76" height="34"/><rect x="350" y="120" width="76" height="34"/><rect x="430" y="120" width="76" height="34"/></g>
+<g fill="#222"><text x="148" y="142">Lily</text><text x="228" y="142">saw</text><text x="308" y="142">a</text><text x="388" y="142">red</text><text x="468" y="142">ball</text></g>
+<g stroke="#888" stroke-width="1.5"><path d="M148 156V198M228 156V198M308 156V198M388 156V198M468 156V198"/></g>
+<g fill="#888"><path d="M143 196h10l-5 8zM223 196h10l-5 8zM303 196h10l-5 8zM383 196h10l-5 8zM463 196h10l-5 8z"/></g>
+<g fill="#fbeee0" stroke="#c07a2c"><rect x="110" y="206" width="76" height="34"/><rect x="190" y="206" width="76" height="34"/><rect x="270" y="206" width="76" height="34"/><rect x="350" y="206" width="76" height="34"/><rect x="430" y="206" width="76" height="34"/></g>
+<g fill="#222"><text x="148" y="228">saw</text><text x="228" y="228">a</text><text x="308" y="228">red</text><text x="388" y="228">ball</text><text x="468" y="228">.</text></g>
+</g>
+<g fill="#222"><text x="20" y="72">window</text><text x="20" y="142">inputs x</text><text x="20" y="228">targets y</text></g>
+<text x="20" y="262" fill="#555" font-size="12">Each arrow is one prediction. It may use its own input and everything to the left of it.</text>
+</svg>

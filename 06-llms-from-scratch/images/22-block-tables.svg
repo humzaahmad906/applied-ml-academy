@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Block tables of two requests. Both point to blocks 0 and 1, which hold the shared system prompt. Each also points to two blocks of its own. Two blocks are free."><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666666"/></marker></defs><rect width="720" height="400" fill="#ffffff"/>
+<text x="20" y="28" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">Two requests begin with the same 40-token system prompt. Blocks hold 16 tokens.</text>
+<text x="20" y="62" font-size="13" fill="#191919" text-anchor="start" font-weight="bold">Block table of request A</text>
+<rect x="20" y="72" width="215" height="28" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="30" y="91" font-size="12" fill="#191919" text-anchor="start">tokens 1 to 16</text>
+<rect x="20" y="106" width="215" height="28" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="30" y="125" font-size="12" fill="#191919" text-anchor="start">tokens 17 to 32</text>
+<rect x="20" y="140" width="215" height="28" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="30" y="159" font-size="12" fill="#191919" text-anchor="start">tokens 33 to 48</text>
+<rect x="20" y="174" width="215" height="28" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="30" y="193" font-size="12" fill="#191919" text-anchor="start">tokens 49 to 50</text>
+<text x="20" y="232" font-size="13" fill="#191919" text-anchor="start" font-weight="bold">Block table of request B</text>
+<rect x="20" y="242" width="215" height="28" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="30" y="261" font-size="12" fill="#191919" text-anchor="start">tokens 1 to 16</text>
+<rect x="20" y="276" width="215" height="28" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="30" y="295" font-size="12" fill="#191919" text-anchor="start">tokens 17 to 32</text>
+<rect x="20" y="310" width="215" height="28" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="30" y="329" font-size="12" fill="#191919" text-anchor="start">tokens 33 to 48</text>
+<rect x="20" y="344" width="215" height="28" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="30" y="363" font-size="12" fill="#191919" text-anchor="start">tokens 49 to 50</text>
+<text x="430" y="62" font-size="13" fill="#191919" text-anchor="start" font-weight="bold">Blocks in GPU memory</text>
+<rect x="430" y="72" width="270" height="30" rx="5" fill="#00b894" fill-opacity="0.18" stroke="#00b894" stroke-width="1.5"/>
+<text x="442" y="92" font-size="12" fill="#191919" text-anchor="start">block 0: system prompt, used by 2</text>
+<rect x="430" y="110" width="270" height="30" rx="5" fill="#00b894" fill-opacity="0.18" stroke="#00b894" stroke-width="1.5"/>
+<text x="442" y="130" font-size="12" fill="#191919" text-anchor="start">block 1: system prompt, used by 2</text>
+<rect x="430" y="148" width="270" height="30" rx="5" fill="#c2c2c2" fill-opacity="0" stroke="#c2c2c2" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="442" y="168" font-size="12" fill="#767676" text-anchor="start">block 2: free</text>
+<rect x="430" y="186" width="270" height="30" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="442" y="206" font-size="12" fill="#191919" text-anchor="start">block 3: end of prompt + A's text</text>
+<rect x="430" y="224" width="270" height="30" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="442" y="244" font-size="12" fill="#191919" text-anchor="start">block 4: end of prompt + B's text</text>
+<rect x="430" y="262" width="270" height="30" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="442" y="282" font-size="12" fill="#191919" text-anchor="start">block 5: A's text, 2 of 16 filled</text>
+<rect x="430" y="300" width="270" height="30" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="442" y="320" font-size="12" fill="#191919" text-anchor="start">block 6: B's text, 2 of 16 filled</text>
+<rect x="430" y="338" width="270" height="30" rx="5" fill="#c2c2c2" fill-opacity="0" stroke="#c2c2c2" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="442" y="358" font-size="12" fill="#767676" text-anchor="start">block 7: free</text>
+<line x1="237" y1="86" x2="427" y2="83" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="237" y1="120" x2="427" y2="121" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="237" y1="154" x2="427" y2="201" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="237" y1="188" x2="427" y2="277" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="237" y1="256" x2="427" y2="91" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="237" y1="290" x2="427" y2="129" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="237" y1="324" x2="427" y2="239" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="237" y1="358" x2="427" y2="315" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>

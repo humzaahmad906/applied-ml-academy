@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#333">
+  <rect width="760" height="340" fill="#ffffff"/>
+  <ellipse cx="257" cy="183" rx="163.5" ry="54.5" transform="rotate(45 257 183)" fill="#f3f5f7" stroke="#9aa1a8" stroke-width="2"/>
+  <ellipse cx="257" cy="183" rx="110.5" ry="36.8" transform="rotate(45 257 183)" fill="#dbe8f1" stroke="#2f6f9f" stroke-width="2"/>
+  <g fill="#c3c9cf">
+    <circle cx="103" cy="106" r="4"/><circle cx="103" cy="216" r="4"/><circle cx="323" cy="106" r="4"/>
+  </g>
+  <line x1="250" y1="180" x2="217" y2="154" stroke="#2f6f9f" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="213" y1="148" x2="213" y2="115" stroke="#2f6f9f" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="213" cy="148" r="4" fill="#ffffff" stroke="#2f6f9f" stroke-width="2"/>
+  <circle cx="257" cy="183" r="6" fill="#333"/>
+  <circle cx="213" cy="216" r="6" fill="#b5533c"/>
+  <circle cx="213" cy="106" r="6" fill="#2f6f9f"/>
+  <circle cx="323" cy="216" r="6" fill="#3f8f5f"/>
+  <text x="103" y="324" text-anchor="middle">w1 = 0</text>
+  <text x="213" y="324" text-anchor="middle">w1 = 1</text>
+  <text x="323" y="324" text-anchor="middle">w1 = 2</text>
+  <text x="20" y="111">w2 = 1</text>
+  <text x="20" y="221">w2 = 0</text>
+  <circle cx="450" cy="70" r="6" fill="#333"/><text x="466" y="75">the trained weights (1.4, 0.3)</text>
+  <circle cx="450" cy="110" r="6" fill="#b5533c"/><text x="466" y="115">round each one alone: (1, 0), loss 0.442</text>
+  <circle cx="450" cy="150" r="6" fill="#2f6f9f"/><text x="466" y="155">round w1, repair w2, round: (1, 1), loss 0.202</text>
+  <circle cx="450" cy="190" r="6" fill="#3f8f5f"/><text x="466" y="195">best point of the grid: (2, 0), loss 0.162</text>
+  <text x="444" y="240" fill="#666">All points on one oval have the same loss.</text>
+  <text x="444" y="260" fill="#666">Moving along the valley is cheap, across it is costly.</text>
+</svg>

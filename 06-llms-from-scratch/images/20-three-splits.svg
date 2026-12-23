@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 336" width="770" height="336" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three ways to split a four-layer model over two GPUs. By data: both hold all layers and see different parts of the batch. Inside each layer: each holds half of every layer. By depth: one holds layers 1 and 2, the other layers 3 and 4."><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666666"/></marker></defs><rect width="770" height="336" fill="#ffffff"/>
+<text x="20" y="28" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">By data</text>
+<text x="280" y="28" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">Inside each layer</text>
+<text x="540" y="28" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">By depth</text>
+<text x="20" y="48" font-size="12" fill="#666666" text-anchor="start">each GPU has every layer</text>
+<text x="280" y="48" font-size="12" fill="#666666" text-anchor="start">each GPU has half of every layer</text>
+<text x="540" y="48" font-size="12" fill="#666666" text-anchor="start">each GPU has half of the layers</text>
+<rect x="20" y="70" width="95" height="32" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="67" y="91" font-size="12.5" fill="#191919" text-anchor="middle">layer 4</text>
+<rect x="125" y="70" width="95" height="32" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="172" y="91" font-size="12.5" fill="#191919" text-anchor="middle">layer 4</text>
+<rect x="280" y="70" width="100" height="32" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="330" y="91" font-size="11.5" fill="#191919" text-anchor="middle">layer 4, part 1</text>
+<rect x="380" y="70" width="100" height="32" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="430" y="91" font-size="11.5" fill="#191919" text-anchor="middle">layer 4, part 2</text>
+<rect x="540" y="70" width="200" height="32" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="640" y="91" font-size="12.5" fill="#191919" text-anchor="middle">layer 4</text>
+<rect x="20" y="112" width="95" height="32" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="67" y="133" font-size="12.5" fill="#191919" text-anchor="middle">layer 3</text>
+<rect x="125" y="112" width="95" height="32" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="172" y="133" font-size="12.5" fill="#191919" text-anchor="middle">layer 3</text>
+<rect x="280" y="112" width="100" height="32" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="330" y="133" font-size="11.5" fill="#191919" text-anchor="middle">layer 3, part 1</text>
+<rect x="380" y="112" width="100" height="32" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="430" y="133" font-size="11.5" fill="#191919" text-anchor="middle">layer 3, part 2</text>
+<rect x="540" y="112" width="200" height="32" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="640" y="133" font-size="12.5" fill="#191919" text-anchor="middle">layer 3</text>
+<rect x="20" y="154" width="95" height="32" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="67" y="175" font-size="12.5" fill="#191919" text-anchor="middle">layer 2</text>
+<rect x="125" y="154" width="95" height="32" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="172" y="175" font-size="12.5" fill="#191919" text-anchor="middle">layer 2</text>
+<rect x="280" y="154" width="100" height="32" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="330" y="175" font-size="11.5" fill="#191919" text-anchor="middle">layer 2, part 1</text>
+<rect x="380" y="154" width="100" height="32" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="430" y="175" font-size="11.5" fill="#191919" text-anchor="middle">layer 2, part 2</text>
+<rect x="540" y="154" width="200" height="32" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="640" y="175" font-size="12.5" fill="#191919" text-anchor="middle">layer 2</text>
+<rect x="20" y="196" width="95" height="32" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="67" y="217" font-size="12.5" fill="#191919" text-anchor="middle">layer 1</text>
+<rect x="125" y="196" width="95" height="32" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="172" y="217" font-size="12.5" fill="#191919" text-anchor="middle">layer 1</text>
+<rect x="280" y="196" width="100" height="32" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="330" y="217" font-size="11.5" fill="#191919" text-anchor="middle">layer 1, part 1</text>
+<rect x="380" y="196" width="100" height="32" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="430" y="217" font-size="11.5" fill="#191919" text-anchor="middle">layer 1, part 2</text>
+<rect x="540" y="196" width="200" height="32" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="640" y="217" font-size="12.5" fill="#191919" text-anchor="middle">layer 1</text>
+<text x="67" y="262" font-size="12" fill="#191919" text-anchor="middle">batch, part 1</text>
+<text x="172" y="262" font-size="12" fill="#191919" text-anchor="middle">batch, part 2</text>
+<text x="380" y="262" font-size="12" fill="#191919" text-anchor="middle">the same batch on both</text>
+<text x="640" y="262" font-size="12" fill="#191919" text-anchor="middle">small pieces of the batch, in turn</text>
+<line x1="67" y1="248" x2="67" y2="240" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="172" y1="248" x2="172" y2="240" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="380" y1="248" x2="380" y2="240" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="640" y1="248" x2="640" y2="240" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="20" y="292" font-size="12" fill="#191919" text-anchor="start">Sent: gradients, once per step</text>
+<text x="280" y="292" font-size="12" fill="#191919" text-anchor="start">Sent: activations, in every layer</text>
+<text x="540" y="292" font-size="12" fill="#191919" text-anchor="start">Sent: activations, at the border</text>
+<rect x="20" y="310" width="16" height="14" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="42" y="322" font-size="12" fill="#191919" text-anchor="start">on GPU 0</text>
+<rect x="120" y="310" width="16" height="14" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/>
+<text x="142" y="322" font-size="12" fill="#191919" text-anchor="start">on GPU 1</text>
+</svg>

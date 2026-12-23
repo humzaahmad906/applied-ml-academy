@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" width="780" height="420" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Tiled attention: one block of queries stays on chip while blocks of keys and values stream past; only one tile of scores exists at a time">
+<rect width="780" height="420" fill="#ffffff"/>
+<text x="390" y="28" font-size="16" font-weight="bold" fill="#191919" text-anchor="middle">Tiled attention: the full score matrix never exists</text>
+<!-- key blocks along the top -->
+<text x="330" y="62" font-size="13" fill="#666666" text-anchor="middle">blocks of K and V, read one after another</text>
+<rect x="170" y="72" width="70" height="28" rx="4" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<rect x="250" y="72" width="70" height="28" rx="4" fill="#257de0" fill-opacity="0.35" stroke="#257de0" stroke-width="2"/>
+<rect x="330" y="72" width="70" height="28" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<rect x="410" y="72" width="70" height="28" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<text x="205" y="91" font-size="13" fill="#191919" text-anchor="middle">K1 V1</text>
+<text x="285" y="91" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">K2 V2</text>
+<text x="365" y="91" font-size="13" fill="#191919" text-anchor="middle">K3 V3</text>
+<text x="445" y="91" font-size="13" fill="#191919" text-anchor="middle">K4 V4</text>
+<!-- query blocks down the side -->
+<text x="70" y="62" font-size="13" fill="#666666" text-anchor="middle">query blocks</text>
+<rect x="40" y="112" width="60" height="60" rx="4" fill="#ffffff" stroke="#f47230" stroke-width="1.5"/>
+<rect x="40" y="182" width="60" height="60" rx="4" fill="#f47230" fill-opacity="0.3" stroke="#f47230" stroke-width="2"/>
+<rect x="40" y="252" width="60" height="60" rx="4" fill="#ffffff" stroke="#f47230" stroke-width="1.5"/>
+<rect x="40" y="322" width="60" height="60" rx="4" fill="#ffffff" stroke="#f47230" stroke-width="1.5"/>
+<text x="70" y="147" font-size="13" fill="#191919" text-anchor="middle">Q1</text>
+<text x="70" y="217" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Q2</text>
+<text x="70" y="287" font-size="13" fill="#191919" text-anchor="middle">Q3</text>
+<text x="70" y="357" font-size="13" fill="#191919" text-anchor="middle">Q4</text>
+<!-- score grid: dashed tiles are never stored -->
+<g fill="none" stroke="#bbbbbb" stroke-width="1" stroke-dasharray="4 3">
+<rect x="170" y="112" width="70" height="60"/><rect x="250" y="112" width="70" height="60"/><rect x="330" y="112" width="70" height="60"/><rect x="410" y="112" width="70" height="60"/>
+<rect x="170" y="182" width="70" height="60"/><rect x="330" y="182" width="70" height="60"/><rect x="410" y="182" width="70" height="60"/>
+<rect x="170" y="252" width="70" height="60"/><rect x="250" y="252" width="70" height="60"/><rect x="330" y="252" width="70" height="60"/><rect x="410" y="252" width="70" height="60"/>
+<rect x="170" y="322" width="70" height="60"/><rect x="250" y="322" width="70" height="60"/><rect x="330" y="322" width="70" height="60"/><rect x="410" y="322" width="70" height="60"/>
+</g>
+<rect x="250" y="182" width="70" height="60" fill="#00b894" fill-opacity="0.25" stroke="#00b894" stroke-width="2.5"/>
+<text x="285" y="208" font-size="12" fill="#191919" text-anchor="middle">scores of</text>
+<text x="285" y="224" font-size="12" fill="#191919" text-anchor="middle">Q2 and K2</text>
+<path d="M100 212 H170" stroke="#f47230" stroke-width="1.5" fill="none"/>
+<path d="M285 100 V182" stroke="#257de0" stroke-width="1.5" fill="none"/>
+<text x="325" y="404" font-size="12.5" fill="#666666" text-anchor="middle">dashed tiles: worked out at some moment, then thrown away</text>
+<!-- on-chip state -->
+<rect x="530" y="150" width="225" height="130" rx="6" fill="#efefef" stroke="#666666" stroke-width="1.5"/>
+<text x="642" y="176" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">On chip, for Q2 only</text>
+<text x="548" y="204" font-size="13" fill="#191919">m: largest score so far</text>
+<text x="548" y="228" font-size="13" fill="#191919">l: sum of exp(score - m)</text>
+<text x="548" y="252" font-size="13" fill="#191919">o: weighted sum of values</text>
+<path d="M320 212 H522" stroke="#00b894" stroke-width="1.5" fill="none"/>
+<path d="M516 207 L526 212 L516 217 Z" fill="#00b894"/>
+<text x="642" y="306" font-size="12.5" fill="#666666" text-anchor="middle">after the last block:</text>
+<text x="642" y="324" font-size="12.5" fill="#666666" text-anchor="middle">write o / l and m + ln l</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#333">
+  <rect width="760" height="270" fill="#ffffff"/>
+  <g text-anchor="middle">
+    <text x="130" y="30" font-size="16">1. scores / sqrt(2)</text>
+    <text x="380" y="30" font-size="16">2. hide the future</text>
+    <text x="630" y="30" font-size="16">3. softmax each row</text>
+    <g fill="#666"><text x="70" y="54">key 1</text><text x="130" y="54">key 2</text><text x="190" y="54">key 3</text>
+    <text x="320" y="54">key 1</text><text x="380" y="54">key 2</text><text x="440" y="54">key 3</text>
+    <text x="570" y="54">key 1</text><text x="630" y="54">key 2</text><text x="690" y="54">key 3</text></g>
+  </g>
+  <g fill="#dbe7f1" stroke="#ffffff" stroke-width="2">
+    <rect x="40" y="62" width="60" height="50"/><rect x="100" y="62" width="60" height="50"/><rect x="160" y="62" width="60" height="50"/>
+    <rect x="40" y="112" width="60" height="50"/><rect x="100" y="112" width="60" height="50"/><rect x="160" y="112" width="60" height="50"/>
+    <rect x="40" y="162" width="60" height="50"/><rect x="100" y="162" width="60" height="50"/><rect x="160" y="162" width="60" height="50"/>
+    <rect x="290" y="62" width="60" height="50"/><rect x="290" y="112" width="60" height="50"/><rect x="350" y="112" width="60" height="50"/>
+    <rect x="290" y="162" width="60" height="50"/><rect x="350" y="162" width="60" height="50"/><rect x="410" y="162" width="60" height="50"/>
+  </g>
+  <g fill="#e4e6e9" stroke="#ffffff" stroke-width="2">
+    <rect x="350" y="62" width="60" height="50"/><rect x="410" y="62" width="60" height="50"/><rect x="410" y="112" width="60" height="50"/>
+    <rect x="600" y="62" width="60" height="50"/><rect x="660" y="62" width="60" height="50"/><rect x="660" y="112" width="60" height="50"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="2">
+    <rect x="540" y="62" width="60" height="50" fill="#5b93bd"/>
+    <rect x="540" y="112" width="60" height="50" fill="#c3d8e8"/><rect x="600" y="112" width="60" height="50" fill="#8db5d2"/>
+    <rect x="540" y="162" width="60" height="50" fill="#d3e2ee"/><rect x="600" y="162" width="60" height="50" fill="#d3e2ee"/><rect x="660" y="162" width="60" height="50" fill="#a7c6dc"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="70" y="92">0.71</text><text x="130" y="92">0</text><text x="190" y="92">0.71</text>
+    <text x="70" y="142">0</text><text x="130" y="142">0.71</text><text x="190" y="142">0.71</text>
+    <text x="70" y="192">0.71</text><text x="130" y="192">0.71</text><text x="190" y="192">1.41</text>
+    <text x="320" y="92">0.71</text><text x="380" y="92">-inf</text><text x="440" y="92">-inf</text>
+    <text x="320" y="142">0</text><text x="380" y="142">0.71</text><text x="440" y="142">-inf</text>
+    <text x="320" y="192">0.71</text><text x="380" y="192">0.71</text><text x="440" y="192">1.41</text>
+    <text x="570" y="92">1</text><text x="630" y="92">0</text><text x="690" y="92">0</text>
+    <text x="570" y="142">0.33</text><text x="630" y="142">0.67</text><text x="690" y="142">0</text>
+    <text x="570" y="192">0.25</text><text x="630" y="192">0.25</text><text x="690" y="192">0.50</text>
+    <text x="380" y="245" fill="#666">One row per query. Each row of the last grid adds up to 1.</text>
+  </g>
+</svg>

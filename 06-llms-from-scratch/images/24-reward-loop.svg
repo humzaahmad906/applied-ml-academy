@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="The policy writes an answer. The reward model scores it, the frozen reference says how far the policy has moved, and the score minus the price of moving updates the policy">
+<rect width="760" height="330" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect x="15" y="125" width="130" height="70" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<rect x="205" y="135" width="110" height="50" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="375" y="45" width="165" height="70" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="375" y="205" width="165" height="70" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+<rect x="605" y="125" width="140" height="70" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+<g fill="#0f172a" text-anchor="middle">
+<text x="80" y="155" font-weight="bold">Policy</text><text x="80" y="177">learns</text>
+<text x="260" y="165">one answer</text>
+<text x="457" y="75" font-weight="bold">Reward model</text><text x="457" y="97">frozen: gives r</text>
+<text x="457" y="235" font-weight="bold">Reference</text><text x="457" y="257">frozen: how far moved?</text>
+<text x="675" y="155" font-weight="bold">Score</text><text x="675" y="177">r - beta x distance</text>
+</g>
+<g stroke="#475569" fill="none">
+<path d="M145 160H203" marker-end="url(#a)"/><path d="M315 150L373 90" marker-end="url(#a)"/><path d="M315 170L373 230" marker-end="url(#a)"/>
+<path d="M540 80L603 142" marker-end="url(#a)"/><path d="M540 240L603 178" marker-end="url(#a)"/>
+<path d="M675 125V20H80V123" marker-end="url(#a)"/>
+</g>
+<text x="260" y="38" text-anchor="middle" fill="#475569">better than expected: more likely</text>
+<text x="380" y="312" text-anchor="middle" fill="#475569">Only the policy changes. People made the reward model earlier, by choosing between pairs.</text>
+</svg>
