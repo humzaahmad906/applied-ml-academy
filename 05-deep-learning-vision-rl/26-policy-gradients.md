@@ -48,7 +48,7 @@ We cannot simply backpropagate through the reward. It is a number from a simulat
 
 ## 3. The derivation
 
-Take it one line at a time. Only $P_\theta(\tau)$ depends on the weights. $R(\tau)$ is a fixed number for a given episode. So the gradient goes inside the sum:
+Only $P_\theta(\tau)$ depends on the weights. $R(\tau)$ is a fixed number for a given episode. So:
 
 $$
 \nabla J = \sum_\tau \nabla P_\theta(\tau)\, R(\tau)
@@ -82,7 +82,7 @@ $$
 \nabla J = \mathbb{E}_\tau\left[\sum_t \nabla \ln \pi_\theta(a_t \mid s_t)\, R(\tau)\right]
 $$
 
-The unknown world still matters, because it decides which episodes we see and what they pay. But we never need its formula.
+The world still decides which episodes we see. But we never need its formula.
 
 **Read it as an instruction.** $\nabla \ln \pi_\theta(a_t \mid s_t)$ is the direction that makes the chosen action more likely. Multiply it by the score of the episode. A high score gives a strong push, a negative one pushes the other way.
 
@@ -298,8 +298,6 @@ If you want to scale, do it over a whole batch of many episodes. All six numbers
 **3. The best constant.** Let $g$ be the slope and $R$ the reward. Find the $b$ that gives the lowest variance, and check it against the 1.2 in section 6. (Answer: the mean does not depend on $b$, so minimise $\mathbb{E}[g^2 (R-b)^2]$. Setting its slope to zero gives $b = \mathbb{E}[g^2 R] / \mathbb{E}[g^2]$. With chances 0.9 and 0.1: $(0.9 \times 0.01 \times 3 + 0.1 \times 0.81 \times 1) / (0.9 \times 0.01 + 0.1 \times 0.81) = 0.108 / 0.09 = 1.2$.)
 
 **4. Continuous actions.** The policy draws $a$ from a bell curve with mean $\mu$ and spread $\sigma$. Show that $\nabla_\mu \ln \pi = (a - \mu)/\sigma^2$. Work out the update for $\mu = 0$, $a = 0.5$, weight 2, with $\sigma = 1$ and with $\sigma = 0.5$. (Answer: only $-(a-\mu)^2 / 2\sigma^2$ depends on $\mu$, and its slope is $(a-\mu)/\sigma^2$. The updates are 1 and 4. As the policy becomes more certain, its gradients grow.)
-
-**5. In code.** Add an option to `train` that scales the reward-to-go inside each episode. Write down what you expect, then test it with the same rates and seeds as the others.
 
 ## Check yourself
 
