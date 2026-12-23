@@ -313,7 +313,7 @@ No. The current snapshot still uses the old data file and only skips the row. Re
 - Copy-on-write makes writing expensive. Merge-on-read makes reading expensive, until you compact.
 - A deleted row stays on disk until its file is rewritten, the old snapshots have expired and the old file is removed.
 
-**Next: 3.25 Project 2: a daily pipeline that survives failure.** You will use this table on two weeks of exports that go wrong in several ways.
+**Next: [3.25 Project 2: a daily pipeline that survives failure](25-project-daily-pipeline.md).** You will use this table on two weeks of exports that go wrong in several ways.
 
 ## Further reading
 

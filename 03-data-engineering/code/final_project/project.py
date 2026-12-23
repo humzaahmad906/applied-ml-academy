@@ -1,4 +1,4 @@
-"""Final project: one step at a time. This has not been run yet with the finished labs.
+"""Final project: one step at a time. Run from start to end on 23 December 2026.
 
     python final_project/project.py make
     python final_project/project.py run

@@ -1,4 +1,4 @@
-"""Lab for lesson 3.27: windows over late events. Checked on small inputs only.
+"""Lab for lesson 3.27: windows over late events. Run at full size on 23 December 2026; the lesson quotes no results.
 
 tumbling is the function that projects import. The lab chooses a waiting time,
 crashes a job between two checkpoints, and counts recent events for a model.

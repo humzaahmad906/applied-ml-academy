@@ -1,4 +1,4 @@
-"""Lab for lesson 3.26: a partitioned log, and a consumer that crashes. Checked on small inputs only.
+"""Lab for lesson 3.26: a partitioned log, and a consumer that crashes. Run at full size on 23 December 2026.
 
 The lesson quotes no result of it. Standard library only.
 

@@ -1,4 +1,4 @@
-"""Not run yet at full size, tested on small inputs only. A daily pipeline: land, check, load, history, facts, report.
+"""A daily pipeline: land, check, load, history, facts, report.
 
 Each task may be stopped at any point and run again. check.py tests that.
 """

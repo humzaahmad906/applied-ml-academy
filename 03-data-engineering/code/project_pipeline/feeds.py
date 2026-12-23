@@ -1,4 +1,4 @@
-"""Not run yet at full size, tested on small inputs only. Fourteen daily exports of the plant shop, with planted trouble.
+"""Fourteen daily exports of the plant shop, with planted trouble.
 
 Used by check.py. pipeline.py never imports this file, because it also knows the right answers.
 """
@@ -15,6 +15,12 @@ from shop_data import CITIES, make_shop, write_csv  # noqa: E402
 DAYS = [(date(2026, 3, 2) + timedelta(days=i)).isoformat() for i in range(14)]
 MISSING, TWICE, BAD_ROW, RENAMED, IN_POUNDS = (DAYS[n - 1] for n in (4, 6, 8, 9, 11))
 ITEM_COLUMNS = ["order_id", "line_no", "product_id", "qty", "unit_price_pence"]
+
+
+def first(rows):
+    for row in rows:
+        return row
+    raise ValueError("too few orders to plant all the trouble: use more, for example --orders 20000")
 
 
 def make_batches(n_orders=20000, seed=7):
@@ -53,9 +59,9 @@ def make_batches(n_orders=20000, seed=7):
     def cancel(day, order):
         send(day, {**order, "status": "cancelled", "updated_at": f"{day}T12:00:00Z"})
 
-    held = by_day[BAD_ROW][0]
+    held = first(by_day[BAD_ROW])
     lines[held["order_id"]][0]["qty"] = 0
-    first_paid = next(o for o in by_day[MISSING] if o["status"] == "paid")
+    first_paid = first(o for o in by_day[MISSING] if o["status"] == "paid")
     for n, day in enumerate(DAYS):
         for order in by_day[day]:
             if order is held:
@@ -76,8 +82,8 @@ def make_batches(n_orders=20000, seed=7):
     for change in shop["customer_changes"]:
         if DAYS[0] <= change["changed_on"] <= DAYS[-1]:
             batches[change["changed_on"]]["customer_changes"].append(change)
-    mover = next(o["customer_id"] for day in DAYS[6:] for o in by_day[day]
-                 if o["customer_id"] and o["customer_id"] not in movers and o["status"] == "paid" and o is not held)
+    mover = first(o["customer_id"] for day in DAYS[6:] for o in by_day[day]
+                  if o["customer_id"] and o["customer_id"] not in movers and o["status"] == "paid" and o is not held)
     batches[MISSING]["customer_changes"].append({
         "change_id": 900001, "customer_id": mover, "changed_on": MISSING,
         "city": next(c for c in CITIES if c != cities[mover])})

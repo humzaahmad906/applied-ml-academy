@@ -1,4 +1,4 @@
-"""Not run yet at full size, tested on small inputs only. Plays 14 days, repairs them, crashes everywhere, compares.
+"""Plays 14 days, repairs them, crashes everywhere, compares.
 
 python check.py               # days, repair, backfill, nightly rebuild
 python check.py crash         # stop at every pause and run again

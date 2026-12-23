@@ -4,7 +4,7 @@ This is the last lesson of the course. You will build a daily warehouse that peo
 
 **You need:** [3.18](18-star-schemas.md), [3.19](19-history-and-as-of.md), [3.22](22-orchestration-and-backfills.md), [3.23](23-data-quality-and-contracts.md), [3.24](24-table-formats.md) and [3.27](27-windows-and-late-events.md). **Time:** two to three days.
 
-> **Status:** the code in [`code/final_project/`](code/final_project/) has not been run with the finished labs yet, so this lesson reports no results.
+> **Status:** the code is in [`code/final_project/`](code/final_project/). It was run once from start to end on 23 December 2026. This lesson reports no results, because they belong in your report. It needs macOS or Linux, like the table of lesson 3.24.
 
 ## 1. The job
 

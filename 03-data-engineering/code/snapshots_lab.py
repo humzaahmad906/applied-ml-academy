@@ -1,4 +1,4 @@
-"""The full lab has not been run yet; only the small functions were checked on toy input.
+"""Run at full size on 23 December 2026; the lesson quotes no results.
 
 Lesson 3.24. A small table format: data files that never change, a metadata file
 for each version, and one pointer that says which version is current.

@@ -1,4 +1,4 @@
-"""Tasks for the final project. This has not been run yet with the finished labs.
+"""Tasks for the final project. Run from start to end on 23 December 2026.
 
 One event log feeds two paths. The slow path lands each day's scans, builds a
 warehouse and writes one row per order. The fast path counts scans per hour in

@@ -13,7 +13,7 @@ By the end you will be able to:
 
 **You need:** lessons [3.19](19-history-and-as-of.md), [3.21](21-incremental-loading-and-cdc.md), [3.22](22-orchestration-and-backfills.md), [3.23](23-data-quality-and-contracts.md) and [3.24](24-table-formats.md). **Time:** one to two days.
 
-The code is in [`code/project_pipeline/`](code/project_pipeline/). `feeds.py` plays the sender, `pipeline.py` is the product, and `check.py` is the test. **It has not been run at full size yet**, so this lesson gives no results. It needs macOS or Linux, because of a file lock in lesson 3.24.
+The code is in [`code/project_pipeline/`](code/project_pipeline/). `feeds.py` plays the sender, `pipeline.py` is the product, and `check.py` is the test. This lesson gives no results: you fill in the form in section 8. The code needs macOS or Linux, because of a file lock in lesson 3.24.
 
 ## 1. The task
 
