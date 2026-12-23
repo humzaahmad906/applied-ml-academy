@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+<title id="t">Search, fuse, rerank</title>
+<desc id="d">A question goes to keyword search and to vector search. Their two lists are fused into one shortlist. A cross-encoder reads the shortlist and returns the best few. A paper that neither search found never reaches the cross-encoder.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<rect width="760" height="300" fill="#fff"/>
+<g fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)">
+<path d="M100 120L143 82"/><path d="M100 140L143 178"/>
+<path d="M280 75L333 115"/><path d="M280 185L333 145"/>
+<path d="M455 130L503 130"/><path d="M640 130L678 130"/>
+</g>
+<g stroke-width="1.5">
+<rect x="10" y="105" width="90" height="50" rx="6" fill="#f2f2f2" stroke="#777"/>
+<rect x="145" y="45" width="135" height="60" rx="6" fill="#dceaf7" stroke="#2b6ca3"/>
+<rect x="145" y="155" width="135" height="60" rx="6" fill="#dceaf7" stroke="#2b6ca3"/>
+<rect x="335" y="100" width="120" height="60" rx="6" fill="#e3f1e1" stroke="#3f8a3a"/>
+<rect x="505" y="100" width="135" height="60" rx="6" fill="#fbe6d2" stroke="#b8641c"/>
+<rect x="680" y="105" width="70" height="50" rx="6" fill="#f2f2f2" stroke="#777"/>
+<rect x="145" y="245" width="135" height="36" rx="6" fill="#fff" stroke="#b03030" stroke-dasharray="5 4"/>
+</g>
+<g text-anchor="middle" fill="#111">
+<text x="55" y="135">Question</text>
+<text x="212" y="71">Keyword search</text><text x="212" y="91" font-size="12">top 100</text>
+<text x="212" y="181">Vector search</text><text x="212" y="201" font-size="12">top 100</text>
+<text x="395" y="126">Fusion</text><text x="395" y="146" font-size="12">one shortlist</text>
+<text x="572" y="126">Cross-encoder</text><text x="572" y="146" font-size="12">reads each pair</text>
+<text x="715" y="135">Top 10</text>
+<text x="212" y="268" fill="#b03030">Missed by both</text>
+</g>
+<g font-size="12" fill="#444">
+<text x="145" y="30">Fast: reads an index</text><text x="505" y="85">Slow: runs a model per passage</text>
+<text x="292" y="268" fill="#b03030">No later step can bring this paper back.</text>
+</g>
+</svg>

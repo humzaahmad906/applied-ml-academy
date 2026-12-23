@@ -1,0 +1,170 @@
+--- 1. A table cut in half (made-up guide)
+What does a 5 kg parcel to Norway cost?
+
+== fixed, size 100: best piece
+to 10 kg | 10 to 30 kg | Days |
+|---|---|---|---|---|
+| Austria | 7 | 11 | 19 | 3 |
+| Belgium | 6 | 9 | 16 | 2 |
+| Bulgaria | 10 | 16 | 29 | 6 |
+| Croatia | 9 | 15 | 27 | 5 |
+| Cyprus | 13 | 24 | 46 | 8 |
+| Czechia | 7 | 12 | 20 | 3 |
+| Denmark
+
+== fixed, size 100: the piece with Norway is number 4
+8 | 13 | 22 | 4 |
+| Latvia | 10 | 16 | 29 | 5 |
+| Lithuania | 9 | 16 | 28 | 5 |
+| Luxembourg | 6 | 9 | 16 | 2 |
+| Malta | 13 | 25 | 47 | 8 |
+| Norway | 12 | 21 | 39 | 5 |
+| Poland | 7 | 11 | 20 | 3 |
+| Portugal | 9 | 15 | 26 | 5 |
+| Romania | 10 | 16 | 28 | 6 |
+
+## If something
+
+== chunk(), size 100: best piece
+## Prices by country
+
+| Country | Up to 2 kg | 2 to 10 kg | 10 to 30 kg | Days |
+|---|---|---|---|---|
+| Hungary | 8 | 13 | 23 | 4 |
+| Iceland | 15 | 28 | 54 | 8 |
+| Ireland | 9 | 15 | 26 | 4 |
+| Italy | 8 | 13 | 22 | 4 |
+| Latvia | 10 | 16 | 29 | 5 |
+| Lithuania | 9 | 16 | 28 | 5 |
+| Luxembourg | 6 | 9 | 16 | 2 |
+| Malta | 13 | 25 | 47 | 8 |
+| Norway | 12 | 21 | 39 | 5 |
+
+== chunk(), size 100: the piece with Norway is number 1
+## Prices by country
+
+| Country | Up to 2 kg | 2 to 10 kg | 10 to 30 kg | Days |
+|---|---|---|---|---|
+| Hungary | 8 | 13 | 23 | 4 |
+| Iceland | 15 | 28 | 54 | 8 |
+| Ireland | 9 | 15 | 26 | 4 |
+| Italy | 8 | 13 | 22 | 4 |
+| Latvia | 10 | 16 | 29 | 5 |
+| Lithuania | 9 | 16 | 28 | 5 |
+| Luxembourg | 6 | 9 | 16 | 2 |
+| Malta | 13 | 25 | 47 | 8 |
+| Norway | 12 | 21 | 39 | 5 |
+
+fixed    size 100: 0 of 24 rows share a piece with the column names
+chunk()  size 100: 24 of 24 rows share a piece with the column names
+fixed    size 200: 6 of 24 rows share a piece with the column names
+chunk()  size 200: 24 of 24 rows share a piece with the column names
+
+--- 2. Reading PDFs: one paper, then the first 40 test papers
+first text stored on page 1: BT /F116 14.3462 Tf 162.075 752.139 Td [(A)-250(Dataset)-250(of)-250(Inf)25(ormation-Seeking)-250(Questions)]TJ 3.4 -15.94 Td [(an
+page 2, across:
+   tions by their target readers that require supporting pers, to (i) those from arXiv with an associated
+   3
+   or refuting claims. This evidence may be spread LaTeX source file, and (ii) are in the computa-
+   4
+page 2, by_columns:
+   tions by their target readers that require supporting
+   or refuting claims. This evidence may be spread
+   across the paper, including tables and figures, often
+   resulting in complex entailment problems. The ex-
+40 papers, 3999 sentences
+left edge to right edge    sentences in one piece 0.150   words found 0.987
+our column reader          sentences in one piece 0.878   words found 0.987
+pdfplumber extract_text    sentences in one piece 0.148   words found 0.908
+pypdf (stored order)       sentences in one piece 0.891   words found 0.975
+5 papers survive reading across; they hold 66% of the sentences that do
+headings: the rule finds 499 of 562 (89%); 528 of the 1725 lines it picks are headings (31%)
+
+--- 3. The long papers
+dev: 270 papers, median 4142 tokens; 671 questions answered in one place, 124 in several
+test: 403 papers, median 3948 tokens; 1067 questions answered in one place, 150 in several
+answer passage: median 43 tokens, 90% are under 124
+
+--- 4. How often does fixed cutting split the answer passage? (test)
+size  50, overlap   0: formula 0.758, measured 0.766
+size  50, overlap  10: formula 0.699, measured 0.712
+size 100, overlap   0: formula 0.504, measured 0.507
+size 100, overlap  20: formula 0.388, measured 0.377
+size 200, overlap   0: formula 0.293, measured 0.312
+size 200, overlap  40: formula 0.159, measured 0.147
+size 400, overlap   0: formula 0.156, measured 0.171
+size 400, overlap  80: formula 0.049, measured 0.055
+size 800, overlap   0: formula 0.078, measured 0.073
+size 800, overlap 160: formula 0.010, measured 0.014
+pieces to store at size 200, overlap 0%: 8912
+pieces to store at size 200, overlap 20%: 10990
+
+--- 5. Pick the setting on the dev papers (30 settings, keyword search)
+overlap 0%, sizes (50, 100, 200, 400, 800)
+fixed        0.320   0.450   0.526   0.483   0.437
+sentence     0.450   0.513   0.532   0.477   0.423
+structure    0.452   0.547   0.618   0.590   0.541
+overlap 20%, sizes (50, 100, 200, 400, 800)
+fixed        0.328   0.441   0.492   0.459   0.392
+sentence     0.450   0.495   0.528   0.511   0.392
+structure    0.450   0.548   0.611   0.583   0.537
+winner on dev: ('structure', 200, 0)
+
+--- 6. Report on the test papers, no overlap
+answer in the top 5 pieces (unfair)
+fixed        0.140   0.305   0.491   0.714   0.920
+sentence     0.214   0.349   0.527   0.738   0.940
+structure    0.223   0.373   0.527   0.669   0.740
+answer in 1000 tokens (fair)
+fixed        0.357   0.467   0.495   0.455   0.408
+sentence     0.467   0.542   0.548   0.497   0.417
+structure    0.477   0.567   0.594   0.592   0.532
+1000 tokens, overlap 20%
+fixed        0.355   0.467   0.502   0.449   0.395
+sentence     0.466   0.541   0.534   0.478   0.406
+structure    0.478   0.570   0.599   0.587   0.531
+random pieces: 1000 tokens 0.261 500 tokens 0.138 2000 tokens 0.533
+winner ('structure', 200, 0): 0.594
+   winner against fixed 200, no overlap: +0.099  (95% interval +0.071 to +0.127)
+   winner against sentence 200, no overlap: +0.046  (95% interval +0.022 to +0.070)
+   fixed 200: 20% overlap against none: +0.007  (95% interval -0.021 to +0.034)
+   sentence 200: 20% overlap against none: -0.014  (95% interval -0.039 to +0.011)
+   structure 200: 20% overlap against none: +0.005  (95% interval -0.004 to +0.014)
+   structure 200 against structure 50: +0.117  (95% interval +0.083 to +0.149)
+   structure 200 against structure 100: +0.027  (95% interval +0.002 to +0.052)
+   structure 200 against structure 400: +0.002  (95% interval -0.025 to +0.028)
+   structure 200 against structure 800: +0.062  (95% interval +0.032 to +0.092)
+structure, 1000 tokens: 50: 0.477  100: 0.567  200: 0.594  400: 0.592  800: 0.532
+structure, 500 tokens: 50: 0.347  100: 0.425  200: 0.417  400: 0.384  800: 0.330
+structure, 2000 tokens: 50: 0.596  100: 0.719  200: 0.788  400: 0.789  800: 0.754
+
+--- 7. Two popular extras, added to the winner (test)
+heading added for the search: 0.598
+   against the winner: +0.004  (95% interval -0.004 to +0.011)
+search small, hand over big, on dev: 50/200: 0.578  50/400: 0.554  50/800: 0.531  100/200: 0.595  100/400: 0.578  100/800: 0.538  200/400: 0.580  200/800: 0.563
+test, search with 100, hand over 200: 0.590
+   against the winner: -0.005  (95% interval -0.023 to +0.014)
+
+--- 8. Answers that sit in several places (test, winner)
+1000 tokens: one place 0.594, several places 0.313
+500 tokens: one place 0.417, several places 0.147
+2000 tokens: one place 0.788, several places 0.520
+108 questions with exactly two places: both found 41, only one 30, none 37
+the first question where only one was found:
+   what datasets where used?
+   [found] We report the results of these methods in Table TABREF49 . Overall, our M-MaxLSTM-CNN shows competitive performances in these tasks. Especially in the STS task, M-MaxLSTM-CNN outperforms the state-of-the-art methods on the two datasets. Because STSB includes complicated samples compared to SICK, the performances of methods on STSB are quite lower.
+   [missed] In STSB and MRPC, as employing the five pre-trained embeddings, the INLINEFORM0 is increased. This factor limits the number of random values when initializing word embedding representations because a word out of a pre-trained word embedding is assigned a random word embedding representation. In other words, a word out of a pre-trained word embedding is assigned a random semantic meaning. Therefore, the increase of the INLINEFORM1 improves the performance of measuring textual similarity.
+
+165 s so far
+
+--- 9. The same test with embeddings (ibm-granite/granite-embedding-small-english-r2, mps)
+one of our tokens is 1.14 tokens for this model
+dev, structure
+structure    0.580   0.680   0.709   0.662   0.623
+winner on dev: ('structure', 200, 0)
+test: winner 0.709, fixed at the same size 0.550, winner with heading 0.724
+   structure against fixed: +0.159  (95% interval +0.128 to +0.190)
+   heading added against not: +0.014  (95% interval -0.001 to +0.030)
+   embeddings against keywords, both winners: +0.115  (95% interval +0.082 to +0.150)
+
+673 s in total
