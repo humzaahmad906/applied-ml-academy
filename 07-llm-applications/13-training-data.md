@@ -277,6 +277,31 @@ Our healthy models wrote 900 queries, over three runs. 889 of them run (98.8%). 
 
 Running the answer is a filter for *form*. It cannot see that the query answers a different question. Use it, then read a sample and count the errors, with a range from lesson 7.3.
 
+## 10. How many examples are enough?
+
+There is no fixed number, but you can find yours. Two questions decide it.
+
+**Is every kind of case in there?** Say 2% of your real requests are cancellations, and you draw $n$ rows at random. The chance that none of them is a cancellation is $0.98^n$. For 100 rows that is 13%. To bring it below 5% you need
+
+$$
+n > \frac{\ln 0.05}{\ln 0.98} = 148.3, \text{ so } 149 \text{ rows}
+$$
+
+That gives you *one or more*. To expect 20 of them, you need $20 / 0.02 = 1{,}000$ random rows, or you go and collect 20 cancellations on purpose. The second is much cheaper. The rare kind sets the size of a random set, so do not collect only at random.
+
+The [LIMA paper](https://arxiv.org/abs/2305.11206) (2023) points the same way. A model of 65 billion weights was tuned on only 1,000 chosen examples, and did well in single answers. Adding just 30 longer conversations raised its share of excellent replies in a chat from 45.2% to 76.1%. In tests on a smaller model, up to 16 times more rows of the same kind did not raise the score, while more varied and cleaner rows did. That was general chat with a large pretrained model, so do not take 1,000 as your number.
+
+**Does doubling still help?** Draw a **learning curve**. Train on 100 rows, then 200, 400 and 800. Each set contains the one before. Two passes over 800 rows are also eight times more training than two passes over 100. So let held-out rows decide when to stop, for each size (lesson 7.16). Then score every model on the same test rows, and give each step a paired range (lesson 7.3).
+
+| You see | Do this |
+|---|---|
+| 400 to 800 is a clear gain | Collect more. Expect the next doubling to bring less |
+| The last two steps have ranges around zero | More of the same will not help. Read the failures and collect *those* kinds |
+| One tag is poor while the average is flat | That tag is short of rows, not the whole set |
+| Up and down without order | The test set is too small, or one seed is not enough |
+
+Notice the price: each step doubles the work of labelling. So start with about 100 careful rows, compare with a good prompt that contains a few of them (lesson 7.1), and grow the set only while the curve tells you to. For preference pairs, [lesson 7.17b](17b-beyond-dpo.md) has its own answer.
+
 ## Exercises
 
 **1. By hand.** The model gives the right token these chances: prompt 0.25 and 0.5, answer 0.5, end token 0.25. Work out the loss with no mask, with the prompt masked, and with the end token masked as well. (Answer: 1.040, 1.040 and 0.693. The first two are equal by accident, which shows that the loss value cannot tell you whether a mask is there.)
