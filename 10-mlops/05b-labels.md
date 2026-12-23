@@ -76,7 +76,7 @@ $$
 
 Is 0.70 good? A well-known [survey on agreement](https://aclanthology.org/J08-4004/) says that 0.8 is a good value if you need a limit, and in the same place doubts that one limit fits all purposes. Use the number to compare two versions of your guide, and the table to see what to *do*.
 
-There are 22 disagreements, and 8 of them sit in one cell: `delivery` for the first person, `quality` for the second. Read those 8 notes. If most say "arrived broken", one new line in the guide repairs a third of all disagreements.
+There are 22 disagreements, and 8 of them sit in one cell: `delivery` for the first person, `quality` for the second. Read those 8 notes. If most say "arrived broken", one new line in the guide can repair up to a third of all disagreements.
 
 ### When one class is rare
 
@@ -107,7 +107,7 @@ Is it better to buy 2,260 notes with one label, or 1,000 notes with the careful 
 
 **For training, usually more notes.** A model averages over many examples, so scattered mistakes partly cancel. That stops being true when the mistakes have a pattern, like our mugs. To find out, train on half of your notes and on all of them. If the score still climbs, buy more.
 
-**For the test set, better labels.** Take a yes-or-no task and labels that are 85% right. A model that is truly right 95% of the time gets a point when both are right or both are wrong:
+**For the test set, better labels.** Take a yes-or-no task and labels that are 85% right. A model that is truly right 95% of the time gets a point when both are right or both are wrong. If their mistakes are independent, that is
 
 $$
 0.95 \times 0.85 + 0.05 \times 0.15 = 0.815
@@ -140,11 +140,11 @@ Weigh each vote by the log of its odds, $\ln\frac{a}{1-a}$:
 - yes: $\ln(0.9/0.1) = 2.20$
 - no: $\ln(0.6/0.4) = 0.41$, twice, so 0.81
 
-Yes wins. By Bayes' rule (lesson 2.17), independent pieces of evidence multiply their odds, so their logs add. A rule that is right half the time gets weight 0, as it should.
+Yes wins. By Bayes' rule (lesson 2.17), independent pieces of evidence multiply their odds, so their logs add. (This starts from even odds. If only 10% of notes are about quality, first add $\ln(0.1/0.9) = -2.20$, and yes loses.) A rule that is right half the time gets weight 0, as it should.
 
 ### How good is each rule?
 
-Check them on 200 random notes that people have labelled. There is also a surprising way that needs **no labels at all**. Take three rules that answer yes or no. Let $c = 2a - 1$, which is 1 for a perfect rule and 0 for a coin. Two rules agree when both are right or both are wrong. If their mistakes are independent, then
+Check them on 200 random notes that people have labelled. There is also a surprising way that needs **no labels at all**. Take three rules that answer yes or no. Let $c = 2a - 1$, which is 1 for a perfect rule and 0 for a coin. Two rules agree when both are right or both are wrong. If their mistakes are independent, and each rule is better than a coin, then
 
 $$
 2 \times \text{agreement} - 1 = c_1 c_2
@@ -197,7 +197,7 @@ If each note was picked with a *known* chance above zero, let it stand for one d
 
 ### Does it save labels?
 
-Not always. A [study across models and tasks](https://arxiv.org/abs/1807.04801) found that the gains do not carry over reliably. [Another one](https://arxiv.org/abs/2107.02331) found that many methods did not beat random choice.
+Not always. A [study across models and tasks](https://arxiv.org/abs/1807.04801) found that the gains do not carry over reliably. [Another one](https://arxiv.org/abs/2107.02331) found that many methods did not beat random choice when a model answers questions about pictures.
 
 Two things to watch:
 
@@ -208,7 +208,7 @@ So compare on your own notes: the same number of labels, picked against random, 
 
 ## 6. A model as a labeller
 
-Today the quickest labeller is a language model: give it the guide and a note, and ask for one of the reasons ([lesson 7.2](../07-llm-applications/02-reliable-output.md)). Treat it as **one more person who joined the team**. It reads the same guide, takes the same agreement test, and gets a name and a version in the label table. A [review of 27 labelling tasks](https://arxiv.org/abs/2306.00176) with GPT-4 found that its quality varied by task, and says that such labels must be checked against people.
+Today the quickest labeller is a language model: give it the guide and a note, and ask for one of the reasons ([lesson 7.2](../07-llm-applications/02-reliable-output.md)). Treat it as **one more person who joined the team**. It reads the same guide, takes the same agreement test, and gets a name and a version in the label table. A [test on 27 labelling tasks](https://arxiv.org/abs/2306.00176) with GPT-4 found that its quality varied by task, and says that such labels must be checked against people.
 
 It differs from a person in three ways:
 

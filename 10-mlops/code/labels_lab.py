@@ -58,7 +58,7 @@ def two_then_three(p):
 def combine(votes, accuracy, classes=REASONS):
     """votes: {function name: class or None}. Each vote weighs the log of its odds of being right.
 
-    With more than two classes, a wrong vote is assumed to fall on each other class equally often.
+    All classes are taken as equally common. With more than two, a wrong vote is assumed to fall on each other class equally often.
     """
     points = dict.fromkeys(classes, 0.0)
     for name, vote in votes.items():
@@ -215,7 +215,7 @@ def active(seeds=20, start=20, step=20, steps=5):
     for seed in range(seeds):
         rng = np.random.default_rng(seed)
         pool, test = make_notes(1500, rng), make_notes(1000, rng)
-        labels = np.array(person(pool, rng))
+        labels, pool_truth = np.array(person(pool, rng)), np.array([n[1] for n in pool])
         text, test_text = np.array([n[0] for n in pool]), [n[0] for n in test]
         test_truth = np.array([n[1] for n in test])
         first = rng.permutation(len(pool))[:start]
@@ -234,7 +234,7 @@ def active(seeds=20, start=20, step=20, steps=5):
                         order = order[np.sort(np.unique(text[order], return_index=True)[1])]
                     new = order[:step]
                     if way == "picked" and turn == steps - 1:         # score this model on what it asked for
-                        on_picked.append((np.mean(model.predict(text[new]) == labels[new]), line[-1]))
+                        on_picked.append((np.mean(model.predict(text[new]) == pool_truth[new]), line[-1]))
                 else:
                     new = rng.choice(left, step, replace=False)
                 have += list(new)
