@@ -2,7 +2,7 @@
 
 So far, our programs do each line once, from top to bottom. To treat a small purchase differently from a large one, or to add up eight hundred of them, a program must be able to **choose** and to **repeat**.
 
-The hard part is being sure that a loop is right, so most of this lesson is about following a loop by hand and saying what is true after each pass.
+The hard part is being sure that a loop is right. This lesson is mostly about following a loop by hand and saying what is true after each pass.
 
 By the end you will be able to:
 
@@ -184,7 +184,7 @@ Look at the last column again. This sentence is true after every pass:
 
 > `total` is the sum of all the amounts visited so far.
 
-A sentence like that is called a **loop invariant**: something that does not change while everything else does. It gives you a way to be sure about a loop without trying every possible list. You check three things:
+A sentence like that is called a **loop invariant**: it stays true while everything else changes. It gives you a way to be sure about a loop without trying every possible list. You check three things:
 
 1. **It is true before the first pass.** No amounts have been visited, and the sum of nothing is 0. That is why `total` starts at 0.
 2. **Each pass keeps it true.** If `total` held the sum of the first two amounts, then adding the third makes it the sum of the first three.
