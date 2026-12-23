@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="The same 12 bytes of text cut into 3 tokens by model A and 4 tokens by model B. A pays 2.0 nats per token and 6.0 in total. B pays 1.6 per token and 6.4 in total.">
+<rect width="760" height="270" fill="#ffffff"/>
+<text x="20" y="32" fill="#0f172a" font-weight="bold">Same text, 12 bytes. Example values, not measured.</text>
+<text x="20" y="93" fill="#0f172a" font-weight="bold">Model A</text><text x="20" y="183" fill="#0f172a" font-weight="bold">Model B</text>
+<g fill="#eff6ff" stroke="#1d4ed8"><rect x="110" y="65" width="120" height="46" rx="6"/><rect x="230" y="65" width="160" height="46" rx="6"/><rect x="390" y="65" width="200" height="46" rx="6"/></g>
+<g fill="#fff7ed" stroke="#c2410c"><rect x="110" y="155" width="120" height="46" rx="6"/><rect x="230" y="155" width="120" height="46" rx="6"/><rect x="350" y="155" width="120" height="46" rx="6"/><rect x="470" y="155" width="120" height="46" rx="6"/></g>
+<g fill="#0f172a" text-anchor="middle" font-size="16"><text x="170" y="93">the</text><text x="310" y="93">_red</text><text x="490" y="93">_bird</text><text x="170" y="183">the</text><text x="290" y="183">_re</text><text x="410" y="183">d_b</text><text x="530" y="183">ird</text></g>
+<g fill="#475569" text-anchor="middle"><text x="170" y="130">2.0</text><text x="310" y="130">2.0</text><text x="490" y="130">2.0</text><text x="170" y="220">1.6</text><text x="290" y="220">1.6</text><text x="410" y="220">1.6</text><text x="530" y="220">1.6</text></g>
+<g fill="#0f172a"><text x="610" y="88">3 x 2.0 = 6.0 nats</text><text x="610" y="178">4 x 1.6 = 6.4 nats</text></g>
+<g font-weight="bold"><text x="610" y="110" fill="#15803d">cheaper text</text><text x="610" y="200" fill="#c2410c">cheaper tokens</text></g>
+<text x="350" y="252" text-anchor="middle" fill="#475569">The underscore marks a space. Each number is the surprise of one token, in nats.</text>
+</svg>
