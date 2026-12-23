@@ -287,6 +287,22 @@ FROM attempts;
 
 It includes the current attempt, so it is one higher than our count. It is also complete only after the watermark has passed, so the waiting time is added to the answer.
 
+### Who answers the screen? Real-time stores
+
+The job writes its windows somewhere, and a screen reads them. If the questions are known, the table in Postgres that you write by key is enough. It becomes hard when thousands of users ask *different* questions about events from a minute ago: my deliveries, by van, for the last six hours. A warehouse takes seconds to answer and charges for each question or minute. Postgres must read too many rows.
+
+**ClickHouse**, **[Apache Druid](https://druid.apache.org/docs/latest/design/)** and **[Apache Pinot](https://docs.pinot.apache.org/)** are made for this. They are column stores (lesson 3.16) that take in a stream all the time, keep rows sorted by the columns you filter on, and can add up **while loading**. That last part has a trap. Suppose ClickHouse keeps totals per hour, and two batches arrive for the hour from 10 to 11, with 30 and 12 scans. Each batch leaves its own small sum. They are joined later, in the background. If you read the row for 10 o'clock too early, you find two rows, 30 and 12. So the query must still [group and add](https://clickhouse.com/docs/materialized-view/incremental-materialized-view): $30 + 12 = 42$. It is the local adding of lesson 3.17 again.
+
+They are weak where Postgres is strong. Druid's own page says that streaming updates of existing records are not supported, and that joining two large fact tables is a poor fit (pages checked 23 December 2026). A scan sent twice is counted twice, unless you plan for it. Use one when many people wait for fresh answers. For ten colleagues with a dashboard, the warehouse is enough.
+
+### Two paths or one: Lambda and Kappa
+
+Section 4 let a nightly batch job repair the live numbers. A system with a fast path and an exact batch path side by side is called the **Lambda architecture**. The reader sees batch results up to last night, plus the stream since then. Its weak point is that every rule exists twice. If "delivered" changes its meaning, someone must change two programs, and the screen jumps at midnight when they disagree.
+
+The **Kappa architecture** keeps only the stream. The name and [the idea](https://www.oreilly.com/radar/questioning-the-lambda-architecture/) come from Jay Kreps (2014). To correct the past, start a second copy of the job with the new code at the beginning of the log, let it write to a new table, and switch the readers when it has caught up. One program, but the log must reach back far enough. Lesson 3.26 worked out 121 GB for 7 days. A full year is $121 / 7 \times 365 \approx 6{,}300$ GB for one copy, and the replay must read all of it.
+
+Choose by the size of the correction. If you repair only the last few days, one path with a longer retention is simpler. If finance needs an exact figure from the payment provider anyway, you have a batch path already, so use it to check the stream. The final project does that.
+
 **Do you need it?** A job with state must run day and night, and somebody must repair it. If the board may be ten minutes old, run a scheduled query over the last two days of scans, grouped by event time. It counts late events without any watermark, because it counts everything again. Start there, and move to a stream when the delay costs more than the work.
 
 ## Exercises
