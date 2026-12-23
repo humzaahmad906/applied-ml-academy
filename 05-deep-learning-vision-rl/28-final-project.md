@@ -42,7 +42,7 @@ Look at that number before you train anything. A success rate that sounds good m
 
 **The ceiling is value iteration.** It knows the rules and the goal, so it always takes a shortest path. Without slips it wins every time.
 
-A learned agent belongs between the two. Report both gaps.
+A well-trained agent belongs between the two. A poor one can land **below** the floor. We test it with its most likely action, and an agent that always does the same thing in a cell can walk in circles until the clock stops, while a random walker gets away in the end. So a score under the floor is not a bug in the script. Report both gaps.
 
 ## 3. The ladder
 
@@ -59,7 +59,7 @@ All rungs use `train_ppo` from lesson 5.27, the same number of steps, and the sa
 - `coords` against `pixels` tells you **what seeing costs**.
 - `named` against `pixels` tells you **whether the reward alone is a poor teacher for the eyes**. A reward says "that went well" after many moves. A label says "the goal is in cell 13" for each picture.
 
-Be honest about the third rung. It gets extra help: the cell labels of 300 pictures, all from training pairs. In a simulator these labels are free. With a real camera, a person must make them. Say so in the report.
+Be honest about the third rung. It gets extra help: the cell labels of the 300 training pictures, and of the 62 validation pictures to choose the best epoch. In a simulator these labels are free. With a real camera, a person must make them. Say so in the report.
 
 ## 4. The encoder must know where
 

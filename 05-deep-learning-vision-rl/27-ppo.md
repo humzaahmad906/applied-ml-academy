@@ -269,7 +269,7 @@ The first is REINFORCE with a critic that also fills in the unseen part. The sec
 
 The rules are those of lesson 5.26: about 100,000 steps for every run, the same three learning rates for each version on two tuning seeds, five fresh seeds for the result, and 50 test episodes on new starts. That is 33 training runs, so try one first to see how long it takes. The learning rates matter here. With only one rate, you would test which version happens to like it.
 
-The script prints the five scores, the mean with its 95% range, an exact p-value, and the largest KL of any round.
+The script prints the five scores, the mean with its 95% range, an exact p-value, and the largest KL of any round. The KL is measured before each small step. "One step" has only one, so its KL is always 0. Here that is expected, not the bug of section 8.
 
 How to read it:
 
