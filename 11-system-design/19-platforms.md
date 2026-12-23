@@ -243,7 +243,7 @@ Now look for cases where sharing helps less:
 
 ```bash
 python fair_share_lab.py --together            # all teams are busy in the same weeks
-python fair_share_lab.py --load 0.9            # little is ever idle
+python fair_share_lab.py --load 0.9            # more work: longer queues under every rule
 python fair_share_lab.py --save-every 4        # each stop loses more
 ```
 
