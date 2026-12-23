@@ -304,7 +304,7 @@ Change the dates to your month. Grouping by `USAGE_TYPE` shows what was counted,
 
 **4. Fix the blind spot.** Change `anomalies` so that a reported day does not enter the window of later days. What happens now when a new, higher cost is normal, for example after a launch? (Answer: the alarm never stops. You need a way to say "this is expected".)
 
-**5. Harder.** Add free amounts and price steps to `monthly_cost`, for example the first 100 GB free, then \$0.09. Keep old calls working, and write three tests.
+**5. Harder.** Add free amounts and price steps to `monthly_cost`, for example the first 100 GB free, then \$0.09. Keep old calls working, and write three tests. (One way: an optional `steps` list in each item, such as `[(100, 0), (None, 0.09)]`, each with a size and a price. Take units from the first step until it is full, then go on. Test 80 GB for \$0, 250 GB for \$13.50, and an old item without `steps`.)
 
 ## Check yourself
 

@@ -414,7 +414,7 @@ For the shared state, use the [`azurerm`](https://developer.hashicorp.com/terraf
 
 *The trap on Azure:* things live inside a resource group. If somebody made a resource by hand in your group, the provider [refuses to delete the group](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/features-block) by default. It found your case C. Look before you switch the check off.
 
-*The trap on Google Cloud:* each service's API must be switched on in the project first. You can do that in code with `google_project_service`. Set `disable_on_destroy = false`, or destroying one setup can switch an API off for the others.
+*The trap on Google Cloud:* each service's API must be switched on in the project first. You can do that in code with `google_project_service`. Do not set its `disable_on_destroy` to `true`: then destroying one setup [switches the API off](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/google_project_service) for the others too. Current versions leave it on by default. Write `false` if older ones may run your code.
 
 ## 11. Where it breaks
 

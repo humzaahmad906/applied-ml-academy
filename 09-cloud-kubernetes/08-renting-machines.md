@@ -2,7 +2,7 @@
 
 You open a new cloud account, ask for one machine with one GPU, and the cloud says no. You try again an hour later. No again, but with a different message.
 
-"The cloud is out of GPUs" is only one of three possible reasons, and each has its own fix. **Quota** is what your account is allowed to have. **Capacity** is what is free in the building right now. **Price** is what you are ready to pay. Waiting does not raise a quota, and a quota form does not fill an empty shelf.
+There are three possible reasons, and each has its own fix. **Quota** is what your account is allowed to have. **Capacity** is what is free in the building right now. **Price** is what you are ready to pay. Waiting does not raise a quota, and a quota form does not fill an empty shelf.
 
 By the end you will be able to:
 
@@ -24,7 +24,7 @@ A **virtual machine** (VM) is a slice of a big physical server that behaves like
 - A **zone** (AWS says Availability Zone) is a separately run part of a region. [Each AWS region has at least three](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html). A disk or a machine lives in one zone.
 - An **account** is the box that holds your resources, your limits and your bill. Azure calls it a subscription and Google Cloud calls it a project.
 
-Choose the region by where the data must legally be, where the GPU you need is offered, and how far away the users are.
+Choose the region by law (where the data must be), by GPU offer and by distance to the users.
 
 A machine type may exist in only some zones of a region, and a disk in zone A cannot be attached to the GPU you found in zone B. So keep training data in object storage, which belongs to the region (lesson 9.11).
 
@@ -133,7 +133,7 @@ The same sum for other intervals:
 | 30 min | $20 \times 2 = 40$ min | $5 \times (6 + 15) = 105$ min | 745 min, 12.4 h |
 | 120 min | $5 \times 2 = 10$ min | $5 \times (6 + 60) = 330$ min | 940 min, 15.7 h |
 
-Now the money. At an example price of \$4.00 per hour on demand and \$1.20 on spot, the on-demand job costs $10 \times 4 = 40$ dollars. The spot job with 30-minute saves costs $745 / 60 \times 1.20 = 14.90$ dollars. It takes 2.4 hours longer and costs 63% less.
+Now the money. At an example price of \$4.00 per hour on demand and \$1.20 on spot, the on-demand job costs $10 \times 4 = 40$ dollars. The spot job with 30-minute saves costs $745 / 60 \times 1.20 = 14.90$ dollars. That is 2.4 hours more and 63% less.
 
 ### The best interval
 
@@ -224,9 +224,9 @@ How to read the table:
 - **The p90 column is far above the average.** Nine of ten runs stay under this value, so use it for a deadline.
 - **Some runs are unfinished.** The script then shows no average, because an average over only the lucky runs would mislead.
 
-Then look for a case where spot does **not** help: `--mean-gap 20 --spot 3.00`, frequent stops and a small discount. If every interval costs more than the on-demand line at the top, rent on demand.
+Then try a case where spot does **not** help: `--mean-gap 20 --spot 3.00`. If every interval costs more than the on-demand line at the top, rent on demand.
 
-The weak point is `--mean-gap`. Nobody can promise it to you. Azure shows [eviction rates per hour](https://learn.microsoft.com/en-us/azure/virtual-machines/spot-vms), based on the past. A rate of 10% per hour means about one stop in 10 hours. Real stops come in groups: when a zone runs short, all your machines may go at once.
+The weak point is `--mean-gap`. Nobody can promise it. Azure shows [eviction rates per hour](https://learn.microsoft.com/en-us/azure/virtual-machines/spot-vms), based on the past. A rate of 10% per hour means about one stop in 10 hours. Real stops come in groups: when a zone runs short, all your machines may go at once.
 
 ## 7. Same idea, three names
 
@@ -411,7 +411,7 @@ It lowers the price and holds no machine. For certainty, reserve capacity.
 
 ## Summary
 
-- A refusal has a cause: quota (you may not), capacity (there is none), or price (you will not pay it). Read the error first.
+- A refusal has a cause: quota (you may not), capacity (there is none), or price (you will not pay it). 
 - Check GPU memory, normal memory and network on the specification page. Compare cost per job, not per hour.
 - On-demand buys freedom, spot buys a discount, reservations buy certainty. A commitment is a discount, not a machine.
 - On spot, save every $\sqrt{2CM}$ minutes, to storage that outlives the machine. Without checkpoints a long job may never finish.
