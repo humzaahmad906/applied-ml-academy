@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<rect width="640" height="300" fill="#ffffff"/>
+<text x="20" y="26" fill="#222">One layer writes token 5. Blue is read from the cache, orange is computed now.</text>
+<g text-anchor="middle" fill="#222">
+<g fill="#555"><text x="205" y="56">1</text><text x="265" y="56">2</text><text x="325" y="56">3</text><text x="385" y="56">4</text><text x="445" y="56">5</text></g>
+<g fill="#e8eef7" stroke="#4a6fa5"><rect x="180" y="66" width="50" height="34"/><rect x="240" y="66" width="50" height="34"/><rect x="300" y="66" width="50" height="34"/><rect x="360" y="66" width="50" height="34"/><rect x="180" y="116" width="50" height="34"/><rect x="240" y="116" width="50" height="34"/><rect x="300" y="116" width="50" height="34"/><rect x="360" y="116" width="50" height="34"/></g>
+<g fill="#fbeee0" stroke="#c07a2c" stroke-width="2"><rect x="420" y="66" width="50" height="34"/><rect x="420" y="116" width="50" height="34"/><rect x="420" y="190" width="50" height="34"/></g>
+<text x="205" y="88">k1</text><text x="265" y="88">k2</text><text x="325" y="88">k3</text><text x="385" y="88">k4</text><text x="445" y="88">k5</text>
+<text x="205" y="138">v1</text><text x="265" y="138">v2</text><text x="325" y="138">v3</text><text x="385" y="138">v4</text><text x="445" y="138">v5</text>
+<text x="445" y="212">q5</text>
+</g>
+<g fill="none" stroke="#888" stroke-width="1.3"><path d="M430 188L210 154"/><path d="M435 188L268 154"/><path d="M440 188L328 154"/><path d="M443 188L388 154"/><path d="M446 188L446 154"/></g>
+<g fill="#222"><text x="20" y="88">keys</text><text x="20" y="138">values</text><text x="20" y="212">query</text></g>
+<text x="490" y="88" fill="#555" font-size="12">k5 and v5 join the</text><text x="490" y="104" fill="#555" font-size="12">cache for token 6</text>
+<text x="490" y="205" fill="#555" font-size="12">q5 is used once,</text><text x="490" y="221" fill="#555" font-size="12">then thrown away</text>
+<text x="20" y="262" fill="#555" font-size="12">Without a cache, the ten boxes at the top and five queries are computed again for every new token.</text>
+</svg>
