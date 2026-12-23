@@ -42,9 +42,7 @@ WHERE clicked_on BETWEEN '2026-12-14' AND '2026-12-20'
 
 If the table is stored by day, the warehouse reads 7 days: $7 \times 2 = 14$ GiB. That is $14 / 1{,}024 = 0.0137$ TiB, and it costs about **0.085 dollars**, 146 times less.
 
-A dashboard that refreshes every 15 minutes runs 96 times a day. Without the filter that is $96 \times 12.50 = 1{,}200$ dollars. With it, $96 \times 0.0854 = 8.20$.
-
-Columns save on a second axis. If the table has 20 columns of equal size and we need one, we read $14 / 20 = 0.7$ GiB instead of 14.
+A dashboard that refreshes every 15 minutes runs 96 times a day. Without the filter that is $96 \times 12.50 = 1{,}200$ dollars. With it, $96 \times 0.0854 = 8.20$. If the table has 20 equal columns and we need one, we read only $14 / 20 = 0.7$ GiB.
 
 So the first rule is short: **name the columns, and filter on the way the table is split.**
 
@@ -79,7 +77,7 @@ The engine can only prune if it can work out the partitions **before** it reads 
 | `ts + INTERVAL 1 DAY > CURRENT_TIMESTAMP()` | no | the column is inside a calculation |
 | `ts = (SELECT max_ts FROM other)` | no | known only after another query has run |
 
-The second and third rows mean the same to a person, but not to the engine. As in lesson [3.7](07-b-tree-indexes.md), leave the column alone on one side. BigQuery understands some functions, such as `DATE(ts)`, and other engines have other lists. So **check what will be read.** BigQuery offers a dry run, which reports the bytes and runs nothing. DuckDB and Spark show it in the plan.
+The second and third rows mean the same to a person, but not to the engine. As in lesson [3.7](07-b-tree-indexes.md), leave the column alone on one side. Which functions are allowed differs between engines, so **check what will be read.** BigQuery offers a dry run, which reports the bytes and runs nothing. DuckDB and Spark show it in the plan.
 
 A table can also protect itself. With BigQuery's setting [`require_partition_filter`](https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables) it refuses a query that has no such filter.
 
@@ -101,9 +99,7 @@ By that second advice our days of 2 GiB are too small. Months, of about 60 GiB, 
 
 Partitioning by customer fails, because each folder would be tiny. **Clustering** helps here. It means storing rows with similar values close together, so that the smallest and largest value of each block become useful.
 
-Take one day of 2 GiB, stored as 16 blocks of 128 MiB. If the rows lie in order of arrival, customer 4021 may be in any block. If the day is sorted by customer, their rows sit together, in one block, or two if they fall across an edge.
-
-For seven days that is at most $7 \times 2 \times 128 = 1{,}792$ MiB, or 1.75 GiB, against 14 GiB.
+Take one day of 2 GiB, stored as 16 blocks of 128 MiB. If the rows lie in order of arrival, customer 4021 may be in any block. If the day is sorted by customer, their rows sit together, in one block, or two if they fall across an edge. For seven days that is at most $7 \times 2 \times 128 = 1{,}792$ MiB, or 1.75 GiB, against 14 GiB.
 
 Several columns work like a composite index. Sorting by `(customer_id, product_id)` helps a filter on the customer, or on both, but hardly one on the product alone. [BigQuery](https://docs.cloud.google.com/bigquery/docs/clustered-tables) allows up to four columns.
 
@@ -117,9 +113,7 @@ The last row is easy to overlook. A pipeline can rebuild one day without touchin
 
 ## 5. The shuffle: when rows must travel
 
-When workers filter rows, each can ignore the others. A sum per shop is different. The rows of one shop lie in many files, read by many workers, and somebody must bring them together. A **shuffle** sends each row to the worker that owns its key. Grouping, joining and removing duplicates usually need one.
-
-It is expensive because rows are written to disk, sent over the network and read again. It also makes everybody wait: no worker can finish its sum until all the others have sent their share.
+When workers filter rows, each can ignore the others. A sum per shop is different. The rows of one shop lie in many files, read by many workers. A **shuffle** sends each row to the worker that owns its key. Grouping, joining and removing duplicates usually need one. It is expensive because rows are written to disk, sent over the network and read again. And no worker can finish its sum until all the others have sent their share.
 
 All workers must agree on the owner without talking. So each one calculates
 
@@ -131,7 +125,7 @@ where $W$ is the number of workers and a **hash** turns any value into a number 
 
 ### Work one out by hand
 
-Twelve rows, one per sale, with a shop as the key. Shop A has 8 rows, B has 2, C and D have 1 each. Three workers have read four rows each:
+Twelve sales, with the shop as the key. Three workers have read four rows each:
 
 | Worker | Rows it has read |
 |---|---|
@@ -143,7 +137,7 @@ Say the hash sends A to worker 0, B and D to worker 1, and C to worker 2. All 12
 
 Even would be 4 each. The job ends when the **slowest** worker ends. This uneven load is called **skew**, and A is a **hot key**.
 
-Adding workers does not help. With 100 workers, all 8 rows of A still go to one of them. In practice you see one task that keeps running long after the others.
+Adding workers does not help. With 100 workers, all 8 rows of A still go to one of them.
 
 ### Fix 1: add up before you send
 
@@ -151,9 +145,7 @@ Worker 0 can add up its four rows of A and send one record: "A, 4 sales". The ot
 
 ![Twelve rows become seven records by adding up on each worker before the shuffle](images/shuffle-local-sum.svg)
 
-The records are $1 + 2 + 4 = 7$ instead of 12. The 8 rows of A became 3. **After local adding, a key can never bring more than one record per worker,** however hot it is. Spark does this for you.
-
-This works when partial answers can be combined. A sum of sums is the sum. An average is not the average of averages (lesson [3.14](14-fast-enough.md)), but we can send the sum and the count, and divide at the end.
+The records are $1 + 2 + 4 = 7$ instead of 12. The 8 rows of A became 3. **After local adding, a key can never bring more than one record per worker,** however hot it is. Spark does this for you. This works when partial answers can be combined. An average is not the average of averages (lesson [3.14](14-fast-enough.md)), but we can send the sum and the count, and divide at the end.
 
 ### Where fix 1 fails: counting different customers
 
@@ -161,7 +153,7 @@ Now ask for the number of **different** customers of shop A. On worker 0 its row
 
 Counting locally gives 3, 3 and 1. Adding those gives 7, but the truth is 4: customers 1, 2, 3 and 4. The workers must send the customer numbers themselves. They can drop only the repeats they see, so 8 rows become $3 + 3 + 1 = 7$ records.
 
-That is why `COUNT(DISTINCT customer)` can be far slower than `SUM(amount)` on the same table. If you can accept a small error, use the approximate version, such as `approx_count_distinct` in Spark and DuckDB. It sends a small summary that **can** be combined.
+So `COUNT(DISTINCT customer)` can be far slower than `SUM(amount)`. If you can accept a small error, use the approximate version, such as `approx_count_distinct` in Spark and DuckDB. It sends a small summary that **can** be combined.
 
 ### Fix 2: split the hot key
 
@@ -191,7 +183,7 @@ $$
 
 The formula says that, for 500 GiB of sales, broadcasting pays up to $S = 500/19 = 26$ GiB. Do not trust that. It counts only the network, and each worker must also **hold** the small table in memory. Spark is careful and broadcasts by itself only up to 10 MB ([Spark 4.3 tuning guide](https://spark.apache.org/docs/latest/sql-performance-tuning.html), checked 23 December 2026). With a hint you can ask for more.
 
-Broadcasting also removes skew: the big table never moves, so no key can pile up.
+Broadcasting also removes skew, because the big table never moves.
 
 ## 7. Build it
 
@@ -239,8 +231,7 @@ The script also has `split_key_sum` for fix 2, `join_moves` for the two joins, a
 How to read it:
 
 - If the largest load rises with the hot share while moved stays the same, that is pure skew.
-- If local adding lowers both and the hot share stops mattering, the sum did not need splitting.
-- For the split key, look at whether moved goes **up**. Where local adding already works, the second trip is extra work for nothing.
+- If local adding lowers both and the hot share stops mattering, the sum did not need splitting. The second trip of the split key is then extra work for nothing.
 - For the distinct count, a small gap means there were few repeats to drop.
 
 **Part 3, joins.** We join order lines with the small product table, and orders with the larger customer table, on 2, 8 and 32 workers. Predict the winner of each case with $S(W-1) < B$, in rows, before you look. The rule can miss close to the line, because a hash is not perfectly even. The lab counts rows, not seconds, because nothing crosses a network here.
@@ -251,7 +242,7 @@ How to read it:
 
 > Run it yourself: `python code/shuffle_lab.py --duckdb` (needs `duckdb`)
 
-The script runs `EXPLAIN ANALYZE` with four filters: none, a plain range, the same range wrapped in a function, and a filter on another column. In each plan, look at the files the scan names. The filter on `status` cannot skip a folder. The wrapped range shows whether your version can prune through that function.
+The script runs `EXPLAIN ANALYZE` with four filters: none, a plain range, the same range wrapped in a function, and a filter on another column. In each plan, look at the files the scan names. The filter on `status` cannot skip a folder. The wrapped range shows whether your version prunes through a function.
 
 **PySpark** does the same on a cluster, or on your laptop pretending to be one:
 
@@ -334,7 +325,7 @@ Partial sums can be added. Partial distinct counts cannot, because the same cust
 
 ## Summary
 
-- Partitions let the engine skip whole folders. In our example a date filter cuts 2 TiB to 14 GiB, and 12.50 dollars to about 0.085.
+- Partitions let the engine skip whole folders. In our example that cuts 12.50 dollars to about 0.085.
 - Partition by a date, not too finely. Cluster by columns with many values.
 - A shuffle sends each key to one owner. A hot key overloads that owner, and more workers do not help.
 - Add up before you send, broadcast the small table, and split a hot key only when both fail.
