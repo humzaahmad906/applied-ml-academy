@@ -39,14 +39,12 @@ Teach each idea once. If another course owns it, use it and point to it in one l
 Do NOT run models, use the GPU, train, download models or datasets, install packages, start containers or clusters, call paid services, or log in to a cloud account.
 You MAY read web pages, compile scripts with `python3 -m py_compile`, check hand sums with a one-line calculation, and test a small pure function on a toy input for a few seconds.
 
-**Small snippets are the exception.** Beginners must see what code prints. You may run a short snippet on the CPU that takes a few
-seconds, needs no model, no download and no paid service, and gives the same result every time. Show its exact output, copied from
-the run. This covers language basics, array shapes, SQL on an in-memory SQLite table, hand maths checked in code and toy data made
-in the script. It does not cover timings, training results, scores of a method or comparisons between methods: those get a NEEDS RUN line.
+**No outputs in any lesson.** Do not show what code prints: no output blocks, no printed tables, no result comments such as `# prints 4`.
+Explain in words what the code does and why. Sums worked by hand stay, because they are the explanation. Exercise answers stay.
 
-- **Never invent a number.** No "we measured", "we found" or "in our run". No output block that you did not get from a snippet as described above. No typical value from memory.
+- **Never invent a number.** No "we measured", "we found" or "in our run". No typical value from memory.
 - Allowed numbers: hand sums shown to the reader, stated settings, example values labelled as examples, results that a finished course 7 lesson states (quote exactly, link the lesson), and outside facts with a link you opened and the date you checked it.
-- One line where results will go: `> NEEDS RUN: <exact command>`.
+- Where a reader can run something, give one line: `> Run it yourself: <exact command>`. Say what to look at and how to read each result, not what it will be. No NEEDS RUN lines and no empty result tables, except a project's blank report form.
 - An experiment or lab says what is compared, on which data, how the test stays honest, which score and range are used, and how to read each outcome, including the one where the method does not help.
 - Cloud and tool facts change (names, prices, limits, commands). Open the official page for each one you use. If you cannot confirm it, leave it out.
 - The old lessons contain mistakes and invented stories. Check every claim you reuse. Never present an invented company story as real; call it an example.
