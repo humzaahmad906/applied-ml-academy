@@ -6,7 +6,7 @@ Is that good?
 
 Here are the real sales of five days: 2, 3, 3, 4 and 18. Now ignore the model and write "3" on every order form. The errors are 1, 0, 0, 1 and 15. That is 17 loaves over five days, or 3.4 a day. A sticky note beats the model.
 
-The report left out the one number that gives "5" a meaning: what the simplest honest method scores on the same days. This lesson is about that number.
+The report left out the number that gives "5" a meaning: what the simplest honest method scores on the same days.
 
 By the end you will be able to:
 
@@ -16,7 +16,7 @@ By the end you will be able to:
 - say when no model is the right answer
 - write a one-page problem statement
 
-**You need:** basic Python and NumPy, averages, and what a derivative is (lesson 2.11, Derivatives). **Time:** about 2 hours with the lab.
+**You need:** basic NumPy, averages, and derivatives (lesson 2.11, Derivatives). **Time:** about 2 hours with the lab.
 
 Two questions start here and return in every lesson of this course:
 
@@ -65,7 +65,7 @@ This mistake is called **leakage**, and the whole of [lesson 4.2](02-splits-and-
 
 ## 3. The simplest prediction: one number
 
-Suppose you have no features at all. You must give the same guess $c$ every time. Which number is best?
+Without any features, you must give the same guess $c$ every time. Which number is best?
 
 It depends on how you count errors. Two ways are common. For $n$ rows with labels $y_1, \dots, y_n$:
 
@@ -107,7 +107,7 @@ $$
 
 If there are more points on the right, moving right helps. If there are more on the left, you went too far. You stop where the two sides are equal, and that is the **median**, the middle value of the sorted data.
 
-Only the count on each side matters, and not *how far away* the points are. That is why one enormous order cannot drag the median away.
+Only the count on each side matters, and not *how far away* the points are. So one enormous order cannot drag the median away.
 
 ### Work it out by hand
 
@@ -118,7 +118,7 @@ Our five days: 2, 3, 3, 4, 18. The mean is $30/5 = 6$. The median is the third v
 | mean, 6 | 4, 3, 3, 2, 12 | 24/5 = **4.8** | 16, 9, 9, 4, 144 | 182/5 = **36.4** |
 | median, 3 | 1, 0, 0, 1, 15 | 17/5 = **3.4** | 1, 0, 0, 1, 225 | 227/5 = **45.4** |
 
-Each one wins on its own score. No day sold close to 6. The mean sits there because of one day with 18.
+Each one wins on its own score. No day sold close to 6. The day with 18 pulls the mean there.
 
 ![Five values on a line, with the median at 3 and the mean pulled out to 6](images/01-mean-and-median.svg)
 
@@ -129,7 +129,7 @@ Ask what a miss costs.
 - If a miss of 10 costs ten times as much as a miss of 1, use absolute error. Each extra loaf costs the same to throw away.
 - If large misses hurt far more than small ones, squared error is closer.
 - If you need totals to be right, prefer the mean. With a guess of 3 per day, our five days get 15 loaves in total, and the real total was 30. Medians do not add up. Means do.
-- If too much and too little cost different amounts, neither is right. You then want a guess above or below the middle on purpose. Lesson 4.19 works that out.
+- If too much and too little cost different amounts, neither is right. You then want a guess above or below the middle on purpose. [Lesson 4.19](19-forecast-ranges.md) works that out.
 
 The choice of error also decides what your *model* learns. Trained with squared error, it aims at the mean for rows like this one. Trained with absolute error, it aims at the median. If you train on one and report the other, you may blame the model for doing exactly what you asked.
 
@@ -139,7 +139,7 @@ For yes-or-no labels, write yes as 1 and no as 0. The mean of the labels is then
 
 Take four customers, one of whom leaves: 1, 0, 0, 0. The base rate is 0.25. Its squared error is $(0.75^2 + 3 \times 0.25^2)/4 = 0.75/4 = 0.1875$. A model whose probabilities score worse than 0.1875 on these rows knows less than someone who can count.
 
-If you count correct yes-or-no answers instead, the best constant is the most common class. Here "nobody leaves" is 75% correct and finds nobody who leaves. Lesson 4.10 is about why that score is so often the wrong one.
+If you count correct yes-or-no answers instead, the best constant is the most common class. Here "nobody leaves" is 75% correct and finds nobody who leaves. [Lesson 4.10](10-scores-thresholds-rare-classes.md) is about why that score is so often the wrong one.
 
 ## 4. Better baselines
 
@@ -240,7 +240,7 @@ We generate 60 weeks of demand for one bakery. Because we make the data, we know
 
 **The world.** Each weekday has its own usual demand, from 20 on Monday to 55 on Saturday. On one day in five, chosen at random, there is an offer that raises the expected demand by 30%. It is planned a week ahead, so it is known in time. Sales vary around the expected value by chance. On about 3% of days there is also a bulk order of 80 extra loaves that nobody could have seen coming.
 
-**The methods.** The mean and the median know nothing about the day. The weekday mean and weekday median know the weekday. The linear model knows the weekday and the offer: it adds a number for one to a number for the other (lesson 4.3). The last method, "true mean", uses the numbers that made the data.
+**The methods.** The mean and the median know nothing about the day. The weekday mean and weekday median know the weekday. The linear model knows the weekday and the offer: it adds a number for one to a number for the other ([lesson 4.3](03-linear-regression.md)). The last method, "true mean", uses the numbers that made the data.
 
 That last one is the **floor**. It knows the true average of every day and still misses, because the rest is chance. On average, no model can do better in squared error.
 
@@ -340,5 +340,5 @@ You cannot tell yet. Compare it with what a sensible person would do without it,
 
 ## Further reading
 
-- Google, [Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml). Read rules 1 to 4 now. They are about metrics and simple first versions.
+- Google, [Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml). Read rules 1 to 4 now.
 - scikit-learn, [Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html). Has a table of which error aims at the mean, the median and other targets.
