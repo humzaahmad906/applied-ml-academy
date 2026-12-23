@@ -196,7 +196,7 @@ $$
 When the line is full, **refuse** new requests at once, with a clear "busy, try later". In HTTP this is status 503, or 429 if this one client sends too much. In the overload above:
 
 - Without a limit, the line passes 20 after about 10 seconds. From then on, new users wait too long, and nearly all get nothing.
-- With a limit, 2 of every 12 are refused, which is 17%. The other 83% wait about 2 seconds at most.
+- With a limit, 2 of every 12 are refused, which is 17%. The other 83% wait about 2 seconds. Some wait a little longer, because the work in front of them happens to be long. If 2 seconds is a hard limit, make the line shorter than 20.
 
 This is called **load shedding**. It feels like failing, and it fails fewer people.
 

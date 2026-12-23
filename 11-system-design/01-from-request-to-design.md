@@ -135,7 +135,7 @@ The rule needs a $p$ that means what it says: of the tickets marked 10%, about o
 | Work saved | at least 300 hours a day | sorting plus repair time, counted for one week before and one after | head of support |
 | Wrong queue, all tickets | at most 8% of those sorted | tickets sent back, plus a random sample read by people | our sum: harm starts at 20% |
 | Wrong queue, urgent tickets | at most 1 a day | every urgent ticket is checked for its path | head of support |
-| Time to sort | 95 of 100 within 1 minute | time from arrival to queue | assumed, to confirm |
+| Time to sort, for tickets the system sorts | 95 of 100 within 1 minute | time from arrival to queue | assumed, to confirm |
 
 **The average hides the ticket that matters.** Say 1% of tickets are urgent: a customer is locked out, or money has gone missing. That is 200 a day. If 5% of those go wrong as well, 10 urgent tickets a day sit in the wrong queue. The total score would still say 5%. "At most 1 a day" means at most 1 in 200, or 0.5%, ten times stricter. So urgent tickets need a row of their own.
 
@@ -229,7 +229,7 @@ Here is the finished document for the tickets.
 
 **2. Questions and answers.** *What happens after sorting?* The ticket enters a team's queue with no check in between. *What does a wrong one cost?* About 10 minutes of work (assumed, to be timed on 50 tickets). *How much is urgent?* About 1% (assumed). *May the text leave the company?* Not decided. Until it is, we test only inside. *What will the freed time be used for?* Answering the oldest tickets.
 
-**3. Load.** 20,000 tickets a day. That is 0.23 a second on average and 0.7 at three times the average. Sorted within 1 minute.
+**3. Load.** 20,000 tickets a day. That is 0.23 a second on average and 0.7 at three times the average. What the system sorts is in a queue within 1 minute.
 
 **4. Sums.** Today: 667 hours a day. The system helps only if fewer than 20% of its choices are wrong. One machine keeps up if it needs less than a second for each ticket. Add one as a spare. At 4 KB each, a year of tickets is 29 GB. The main cost is people's time, not computers.
 

@@ -164,7 +164,7 @@ python evaluate.py load
 
 This plays three minutes of the busiest time for both plans: a normal peak, one core lost, a cache that comes back empty after one minute, and ten times the load. Every line shows the share of readers who got the popular page, and the slowest 1% wait if there were no fallback.
 
-Work out the ten-times case before you look. There are 5,556 pages a second. Twenty cores with a working cache can make $20 / 0.0086 = 2{,}326$ of them. So about 42% of readers get a personal page and 58% get the popular one. If the simulation says something very different, find out why.
+Work out the ten-times case before you look. (If `dev` saved another number of candidates than 500, the script sizes both plans for that number. Then use your own cores and times in this sum.) There are 5,556 pages a second. Twenty cores with a working cache can make $20 / 0.0086 = 2{,}326$ of them. So about 42% of readers get a personal page and 58% get the popular one. If the simulation says something very different, find out why.
 
 Without a fallback the line grows by more than 3,000 readers every second.
 

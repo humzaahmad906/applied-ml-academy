@@ -142,7 +142,7 @@ def get(self, key):
         return entry[0] if entry else self.refill(key)
 ```
 
-A **lock** lets one thread in at a time. There is one lock for each key, so a slow front page does not hold up the product pages. The line that matters is the second look. Without it, the 99 waiting threads would enter one after the other, and each would build the page again.
+A **lock** lets one thread in at a time. There is one lock for each key, so a slow front page does not hold up the product pages. The line that matters is the second look. Without it, the 99 waiting threads would enter one after the other, and each would build the page again. (The script has two more lines here, which switch the lock off for the comparison.)
 
 This works inside one program. With 20 web servers you get up to 20 builds and not 100, which is often good enough. To get down to one, the cache itself must hand out the right to build. Facebook described this in 2013 under the name **leases**. For a set of keys that suffered most from crowds, the peak rate of database queries fell from 17,000 to 1,300 a second ([Scaling Memcache at Facebook](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf), section 3.2.1).
 

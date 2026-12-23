@@ -238,7 +238,7 @@ The fourth row is the dangerous one. All other failures make noise. This one low
 ## 9. What would change the decision
 
 - **Results within 15 minutes.** The queue can no longer wait for the night. Pages arrive at $10{,}000{,}000 / 36{,}000 = 278$ a second, so we need 174 GPUs during the day, and we cannot risk losing them. Choose fixed machines for most of the flow.
-- **The discount shrinks.** At \$2.90 against \$3, the extra part is not worth building.
+- **The discount shrinks.** Then compare with normal machines rented by the hour, which you can also give back at 02:00. At \$3 they cost $97 \times 18 \times 3 = \$5{,}238$ a day. At \$2.90 the cheap ones cost \$5,063. A saving of \$175 a day does not pay for the extra part and its risk.
 - **10,000 pages a day.** One GPU does this in under two hours. Pay for an API by the page, and spend the time on section 4.
 - **A wrong value costs \$2,000.** Then $p > 0.017\%$ is enough for a check, which may be most pages. Ask whether the model should only *prepare* the work for people.
 - **Checking falls to 0.03%.** That costs \$1,000 a day, less than the GPUs. Now the team's first plan is the right one.

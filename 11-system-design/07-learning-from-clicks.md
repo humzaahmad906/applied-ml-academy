@@ -218,7 +218,7 @@ Watch time has its own trap: long is not the same as good.
 
 ### A case where it mattered
 
-In 2019, [Obermeyer and colleagues](https://www.ftc.gov/system/files/documents/public_events/1548288/privacycon-2020-ziad_obermeyer.pdf) studied an algorithm used in US health care to find patients who needed extra help (copy read on 23 December 2026). It was meant to rank people by how ill they were. It was trained to predict how much their care would **cost**.
+In 2019, [Obermeyer and colleagues](https://doi.org/10.1126/science.aax2342) studied an algorithm used in US health care to find patients who needed extra help. (The link leads to the journal, which may ask for a login.) It was meant to rank people by how ill they were. It was trained to predict how much their care would **cost**.
 
 But less money was spent on Black patients than on White patients who were equally ill: \$1,801 a year less with the same number of chronic illnesses. So the model scored them as healthier. At the score where patients were picked for the program automatically, Black patients had 4.8 chronic conditions on average, and White patients 3.8.
 
