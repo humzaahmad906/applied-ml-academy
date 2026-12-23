@@ -100,6 +100,10 @@ class NotFound(GoogleAPICallError):
     pass
 
 
+class Forbidden(GoogleAPICallError):
+    pass
+
+
 class Conflict(GoogleAPICallError):
     pass
 
@@ -117,11 +121,11 @@ class BigQuery:
     """Knows two rules: a job id works once, and a failed job adds nothing."""
 
     def __init__(self):
-        self.jobs, self.rows, self.fail_next = {}, [], False
+        self.jobs, self.rows, self.fail_next, self.missing = {}, [], False, NotFound
 
     def get_job(self, job_id):
         if job_id not in self.jobs:
-            raise NotFound(job_id)
+            raise self.missing(job_id)
         return self.jobs[job_id]
 
     def load_table_from_json(self, rows, table, job_id, job_config):
@@ -167,7 +171,8 @@ def install(world):
     parts = {
         "google": {}, "google.api_core": {}, "google.cloud": {},
         "google.api_core.exceptions": {
-            "GoogleAPICallError": GoogleAPICallError, "NotFound": NotFound, "Conflict": Conflict},
+            "GoogleAPICallError": GoogleAPICallError, "NotFound": NotFound, "Forbidden": Forbidden,
+            "Conflict": Conflict},
         "google.genai": {"Client": lambda **_: model},
         "google.cloud.storage": {"Client": lambda **_: storage},
         "google.cloud.bigquery": {"Client": lambda **_: bq, "LoadJobConfig": lambda **given: given},
@@ -234,6 +239,10 @@ def test():
     model.during = lambda: deliver("inbox/a.jsonl")   # the second copy overtakes the first
     deliver("inbox/a.jsonl")
     expect("two copies at the same time give ten rows", (len(bq.rows), model.calls), (10, 2))
+
+    model, bq = fresh()
+    bq.missing = Forbidden
+    expect("a free job id may also look forbidden", deliver("inbox/a.jsonl"), ["file_scored"])
 
     fresh()
     accuracy, baseline = pipeline.score_test_set(

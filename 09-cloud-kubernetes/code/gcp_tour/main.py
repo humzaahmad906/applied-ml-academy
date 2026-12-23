@@ -102,13 +102,15 @@ def base_id(bucket, name, generation):
 
 def find_job(bq, base):
     """Returns (job id to use, True when an earlier delivery already loaded this file)."""
-    from google.api_core.exceptions import GoogleAPICallError, NotFound
+    from google.api_core.exceptions import Forbidden, GoogleAPICallError, NotFound
 
     for attempt in itertools.count():
         job_id = f"{base}-{attempt}"
         try:
             job = bq.get_job(job_id)
-        except NotFound:
+        except (NotFound, Forbidden):
+            # Without the right to see all jobs, a job that does not exist may be answered with
+            # "forbidden". Our own jobs are always visible to us, so both mean: this id is free.
             return job_id, False
         try:
             job.result()                   # waits if another delivery is loading right now

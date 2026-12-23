@@ -64,7 +64,7 @@ gcloud billing budgets create --billing-account=${BILLING} --display-name=gcp-to
   --threshold-rule=percent=0.50 --threshold-rule=percent=1.0
 ```
 
-A normal [budget](https://docs.cloud.google.com/billing/docs/how-to/budgets) only sends mail, and the first mail can take hours.
+The currency must be the one of your billing account. A normal [budget](https://docs.cloud.google.com/billing/docs/how-to/budgets) only sends mail, and the first mail can take hours.
 
 Google now also has [spend caps](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps). A cap covers one project, one service and one month. At 100% it pauses new use of that service. Set one for *Agent Platform* in the console, under Billing, at \$5.
 
@@ -334,7 +334,7 @@ gcloud eventarc triggers create new-tickets --location=${REGION} \
   --event-filters="bucket=${INBOX}" --service-account=$(sa trigger)
 ```
 
-There is no Dockerfile: `--source .` sends the folder to Google, which builds the image. `--max-instances 3` is the brake: at most three files at once.
+There is no Dockerfile: `--source .` sends the folder to Google, which builds the image. `--max-instances 3` is the brake: at most three files at once. The 1 GiB of memory is a guess: look at the memory graph of the service, and lower it if there is room.
 
 If the trigger fails with "permission denied", wait some minutes and repeat it.
 
@@ -467,7 +467,7 @@ gcloud projects describe ${PROJECT}
 gcloud projects delete ${PROJECT}
 
 gcloud billing budgets list --billing-account=${BILLING} --format='table(name, displayName)'
-gcloud billing budgets delete NAME_FROM_THE_LIST
+gcloud billing budgets delete NAME_FROM_THE_LIST   # and the spend cap, in the console
 
 gcloud auth application-default revoke
 gcloud config configurations activate default
