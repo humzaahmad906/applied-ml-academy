@@ -155,14 +155,12 @@ The answer is a second check. After ranking, and **before the model reads anythi
 
 ![The path of a question: a filter inside the search, then a check at the source before the model](images/company-search-gates.svg)
 
-The two checks do different jobs:
-
 - **The filter in the index is for finding.** Without it, pages are empty. It may be a little late.
 - **The check at the source is for safety.** It must never be late, and it sees only a short list, so it is cheap.
 
 How cheap? We check 20 candidates and pass on the first 8 that are allowed. At peak that is $20 \times 5.2 = 104$ checks a second.
 
-Now look at the errors that remain. A label that is **too wide** lets a forbidden piece into the candidates, and the second check removes it. A label that is **too narrow** hides a document the user may read, and nobody finds out. So once a day, compare the labels of a random sample of documents with the source, and count both kinds.
+Errors remain. A label that is **too wide** lets a forbidden piece into the candidates, and the second check removes it. A label that is **too narrow** hides a document the user may read, and nobody finds out. So once a day, compare the labels of a random sample of documents with the source, and count both kinds.
 
 ### Why not let the model keep the secret?
 
