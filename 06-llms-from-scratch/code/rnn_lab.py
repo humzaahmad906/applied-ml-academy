@@ -3,8 +3,7 @@
 python rnn_lab.py check       # the hand sums, and our cells against nn.RNN and nn.LSTM
 python rnn_lab.py gradients   # how much of the gradient survives, by distance, before training
 python rnn_lab.py recall      # remember the first symbol of a sequence, at growing distance
-python rnn_lab.py stories --train ../data/TinyStories-train.txt \
-    --valid ../data/TinyStories-valid.txt --tokenizer ../data/tokenizer.json
+python rnn_lab.py stories     # RNN, LSTM and transformer on TinyStories, as in lesson 6.8
 """
 import argparse
 import logging
@@ -213,32 +212,37 @@ class RecurrentLM(nn.Module):
 
     def forward(self, ids, cache=None, start_pos=0):
         """start_pos is ignored: a recurrent network needs no positions. cache is its state."""
-        states, new = self.layers(self.embed(ids), cache or None)
+        # On some CPUs the oneDNN LSTM fails for a batch of one without gradients, so it is switched off there
+        with torch.backends.mkldnn.flags(enabled=not ids.is_cpu):
+            states, new = self.layers(self.embed(ids), cache or None)
         return states @ self.embed.weight.T, new
 
 
 def stories(args):
-    from bigram_lab import bigram_perplexity, make_encoder, read_stories, to_stream
+    """The same tokens, data and loop as lesson 6.8 (train_lab.py), for three kinds of model."""
+    from bigram_lab import bigram_perplexity
     from block_lab import Config, TinyLM
-    from train_lab import train
+    from train_lab import evaluate, load_ids, load_tokenizer, train
 
-    encode_one, vocab_size, end_id, _ = make_encoder(args.tokenizer)
-    train_ids, _ = to_stream(read_stories(args.train, args.train_mb * 1_000_000), encode_one, end_id)
-    val_ids, _ = to_stream(read_stories(args.valid, args.valid_mb * 1_000_000), encode_one, end_id)
-    log.info("bigram loss %.4f", math.log(bigram_perplexity(train_ids, val_ids, vocab_size)))
-    train_ids, val_ids = torch.tensor(train_ids), torch.tensor(val_ids)
+    vocab, _ = load_tokenizer(args.data_dir)
+    train_ids = load_ids(args.data_dir, "train", args.train_mb)
+    val_ids = load_ids(args.data_dir, "valid", 5)
+    windows = min(1024, (len(val_ids) - 1) // 256)
+    scored = val_ids[:windows * 256 + 1].tolist()                       # the tokens every model is scored on
+    log.info("bigram loss %.4f", math.log(bigram_perplexity(train_ids.tolist(), scored, len(vocab))))
 
-    makers = {kind: (lambda k=kind, n=layers, w=width: RecurrentLM(k, vocab_size, w, n), rate)
+    makers = {kind: (lambda k=kind, n=layers, w=width: RecurrentLM(k, len(vocab), w, n), rate)
               for kind, layers, width, rate in LANGUAGE_MODELS}
-    makers["transformer"] = (lambda: TinyLM(Config(vocab_size=vocab_size)), 1e-3)
+    makers["transformer"] = (lambda: TinyLM(Config(vocab_size=len(vocab))), 1e-3)
     for name, (make, rate) in makers.items():
         for seed in range(args.seeds):
             torch.manual_seed(seed)
             model = make()
             out = train(model, train_ids, val_ids, steps=args.steps, batch_size=args.batch,
-                        lr=args.lr or rate, warmup=args.steps // 20, seed=seed)
+                        lr=args.lr or rate, warmup=100, seed=seed)
             log.info("%-11s seed %d  parameters %s  validation loss %.4f  seconds %.0f", name, seed,
-                     f"{sum(p.numel() for p in model.parameters()):,}", out["val_loss"][-1][1], out["seconds"])
+                     f"{sum(p.numel() for p in model.parameters()):,}",
+                     evaluate(model, val_ids, args.batch, windows), out["seconds"])
 
 
 if __name__ == "__main__":
@@ -246,15 +250,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("what", choices=["check", "gradients", "recall", "stories"])
     parser.add_argument("--distances", type=int, nargs="+", default=[5, 20, 50, 100])
-    parser.add_argument("--steps", type=int, default=2000)
+    parser.add_argument("--steps", type=int, default=3000)
     parser.add_argument("--lr", type=float, help="recall: default 0.001. stories: default per model")
     parser.add_argument("--seeds", type=int, default=3)
     parser.add_argument("--batch", type=int, default=32)
-    parser.add_argument("--train")
-    parser.add_argument("--valid")
-    parser.add_argument("--tokenizer")
+    parser.add_argument("--data-dir", default="../data")
     parser.add_argument("--train-mb", type=int, default=50)
-    parser.add_argument("--valid-mb", type=int, default=2)
     args = parser.parse_args()
     if args.what == "check":
         check()
@@ -263,6 +264,4 @@ if __name__ == "__main__":
     elif args.what == "recall":
         recall(args.distances, args.steps, args.lr or 1e-3, args.seeds)
     else:
-        if not (args.train and args.valid and args.tokenizer):
-            parser.error("stories needs --train, --valid and --tokenizer")
         stories(args)

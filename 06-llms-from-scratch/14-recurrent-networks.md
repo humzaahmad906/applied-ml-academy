@@ -301,9 +301,9 @@ Look for the distance at which each network falls to 0.125, and at the spread be
 | LSTM | 2 | 489 | 5,836,704 |
 | Transformer | 6 | 256 | 5,836,032 |
 
-> Run it yourself: `python rnn_lab.py stories --train ../data/TinyStories-train.txt --valid ../data/TinyStories-valid.txt --tokenizer ../data/tokenizer.json`
+> Run it yourself: `python rnn_lab.py stories --data-dir ../data`
 
-The tokenizer file comes from [lesson 6.2](02-bpe-tokenizer.md). The score is the validation loss, next to the bigram loss.
+It reads the data and tokenizer exactly as lesson 6.8 does. The score is the validation loss, next to the bigram loss.
 
 - **Compare the gap between models with the spread over seeds.** If the ranges overlap, you cannot name a winner.
 - **If the LSTM is close to the transformer, or ahead, say so.** This is possible. The stories are short, the window is 256 tokens and the budget is small.
