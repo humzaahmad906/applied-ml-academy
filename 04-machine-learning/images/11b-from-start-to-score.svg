@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Bars that climb from the starting value 10 to the score 70. Debt adds 25, the missed payment 20 and the new account 15. A dashed line marks refusal at 40">
+<rect width="640" height="300" fill="#ffffff"/>
+<path d="M90 250H610M90 250V20" stroke="#555555" stroke-width="1.5" fill="none"/>
+<path d="M90 130H610" stroke="#999999" stroke-width="1.5" stroke-dasharray="5 4"/>
+<g stroke="#bbbbbb" stroke-width="1.5"><path d="M190 220H220M290 145H320M390 85H420M490 40H520"/></g>
+<rect x="120" y="220" width="70" height="30" fill="#999999"/>
+<g fill="#c2571a"><rect x="220" y="145" width="70" height="75"/><rect x="320" y="85" width="70" height="60"/><rect x="420" y="40" width="70" height="45"/></g>
+<rect x="520" y="40" width="70" height="210" fill="#1f5fa8"/>
+<g font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold"><text x="155" y="240">10</text><text x="255" y="188">+25</text><text x="355" y="120">+20</text><text x="455" y="67">+15</text><text x="555" y="155">70</text></g>
+<g font-size="13" fill="#222222" text-anchor="middle"><text x="155" y="270">start</text><text x="255" y="270">debt</text><text x="355" y="270">missed payment</text><text x="455" y="270">new account</text><text x="555" y="270">score</text></g>
+<g font-size="13" fill="#222222"><text x="82" y="255" text-anchor="end">0</text><text x="82" y="135" text-anchor="end">40</text><text x="82" y="45" text-anchor="end">70</text><text x="98" y="122" fill="#666666">refuse from here up</text></g>
+<text x="28" y="140" font-size="14" fill="#222222" text-anchor="middle" transform="rotate(-90 28 140)">risk points</text>
+</svg>

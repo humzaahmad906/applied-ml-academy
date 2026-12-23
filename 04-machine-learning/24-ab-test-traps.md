@@ -202,7 +202,34 @@ The rule: if the split changed during the test, never add up the raw counts. Com
 
 In a test with a constant random split, both groups have the same mix of days, countries and phones, up to luck. So if you see the paradox there, check the split first. Without randomisation it is a constant danger: see lesson [4.25](25-causes-without-an-experiment.md).
 
-## 7. The lab
+## 7. The groups touch each other
+
+Lesson [4.21](21-predicting-is-not-changing.md) showed **interference**: one person's treatment changes another person's result. No check in this lesson finds it. The split is perfect and the p-value is small, and the answer is still wrong.
+
+First ask in which direction it pushes:
+
+- **People compete** for the same couriers, stock or budget. The treated gain partly by taking from the others, so the test shows **too much**.
+- **People help each other**, as in a chat or with invitations. The untreated gain a little too, so the test shows **too little**.
+
+**How to measure it.** Randomise twice, a [two-stage design](https://economics.sas.upenn.edu/node/10497). First give each *city* a share of treated people by chance: nobody, half or everybody. Then, in the "half" cities, flip a coin for each customer. Say the treatment is a free delivery offer, and the orders per 100 customers are (example values):
+
+| City gets | Customers with the offer | Customers without it |
+|---|---|---|
+| nobody | | 10 |
+| half | 13 | 8 |
+| everybody | 11 | |
+
+- The usual A/B test sees only the middle row: $13 - 8 = +5$.
+- The customers without the offer lost $8 - 10 = -2$, because the couriers were busy elsewhere. That is the interference, measured.
+- A launch moves a city from the first row to the last: $11 - 10 = +1$.
+
+The decision needs the +1. The test inside one city said five times as much.
+
+**With only one city,** you can switch the whole city between A and B in blocks of time, chosen by chance. This is a **switchback** test. It has its own leak: couriers who are busy at the end of a B block are still busy at the start of the next A block. So make the blocks long compared with this carry-over, and leave out the first part of each. [Bojinov, Simchi-Levi and Zhao](https://arxiv.org/abs/2009.00148) work out good designs for a given carry-over.
+
+**The price.** Your evidence is now the number of cities or time blocks, not the number of customers. Analyse with one number per city or block, as in lesson [4.22](22-designing-an-ab-test.md). So do this when people really share something, and not for the colour of a button.
+
+## 8. The lab
 
 > Run it yourself: `cd code && python ab_traps_lab.py`
 
@@ -219,7 +246,7 @@ Do not read "found" for the rules that always use 1.96 as a success. They find m
 
 **Part 3, missing people.** No true effect, and B loses 0%, 1%, 2% or 5% of the people who did not buy. "Fake wins" should be about 0.025 in the first row, because only the lucky side of the 5% counts. Watch which column rises first. If fake wins rise before the split alarm does, then a quiet alarm does not prove that nobody is missing. A small loss of the *right* people can slip through.
 
-## 8. Where this breaks: the segment that won
+## 9. Where this breaks: the segment that won
 
 The overall result is flat. Someone splits it by country, age and phone. In one group the new page wins with $p = 0.03$. "Let us launch it for them!"
 
@@ -229,7 +256,7 @@ There is a second mistake inside the first. Suppose the effect is 2.0 points in 
 
 What to do with a segment that looks good: write it down as an idea, and run a new test on that segment only. Lesson [4.27](27-uplift.md) searches for such groups in a planned way, with separate data for finding and for checking.
 
-One more limit: the repairs in this lesson do nothing about a metric that measures the wrong thing, or groups that influence each other.
+One more limit: the repairs in this lesson do nothing about a metric that measures the wrong thing.
 
 ### A page to fill in before the start
 
@@ -283,6 +310,7 @@ No. The extension depended on the result, so this was a second look. Two looks a
 - Plan your looks. O'Brien-Fleming limits cost little and still allow an early stop for something dramatic.
 - Name one main metric. For the others, use Benjamini-Hochberg to screen, and Bonferroni when one false win is expensive.
 - Check the split first. If it is broken, the result is not "slightly off", it is unusable.
+- If people share something, randomise cities or blocks of time. A test inside one group can show too much or too little.
 - A segment that won is an idea for the next test.
 
 **Next: [4.25 Causes without an experiment](25-causes-without-an-experiment.md).** Sometimes you cannot flip a coin at all. We look at what can still be said, and at what you have to assume to say it.

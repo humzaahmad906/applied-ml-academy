@@ -1,5 +1,7 @@
 """Not run yet. Lesson 4.27: who should get a voucher? Uplift on a generated randomised test.
 
+Only t_learner and x_learner were tried, on a small made-up table. The experiment itself has not been run.
+
 pip install numpy scipy statsmodels scikit-learn
 python uplift_lab.py            # both worlds: effects that differ, and one effect for everybody
 pip install econml
@@ -29,6 +31,16 @@ def t_learner(X, treated, y, X_new):
     with_it = new_model().fit(X[treated == 1], y[treated == 1])
     without = new_model().fit(X[treated == 0], y[treated == 0])
     return with_it.predict(np.asarray(X_new)) - without.predict(np.asarray(X_new))
+
+
+def x_learner(X, treated, y, X_new, treat_prob):
+    """For arms of very different size: guess each person's effect with the other arm's model, then fit the guesses."""
+    X, treated, y, X_new = np.asarray(X), np.asarray(treated), np.asarray(y), np.asarray(X_new)
+    t, c = treated == 1, treated == 0
+    with_it, without = new_model().fit(X[t], y[t]), new_model().fit(X[c], y[c])
+    effect_t = new_model().fit(X[t], y[t] - without.predict(X[t]))
+    effect_c = new_model().fit(X[c], with_it.predict(X[c]) - y[c])
+    return treat_prob * effect_c.predict(X_new) + (1 - treat_prob) * effect_t.predict(X_new)
 
 
 def policy_scores(y, treated, treat_prob, policy, cost):

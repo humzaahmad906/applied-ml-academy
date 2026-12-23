@@ -111,6 +111,36 @@ The T-learner has its own weakness. Each model makes mistakes, and **the mistake
 
 The **X-learner** was made for that case, where one arm is much larger than the other. Its paper, in the reading list, also reports that no learner of this family is best everywhere. With a 50/50 test, start with the T-learner.
 
+### Inside the X-learner
+
+Say that 5% of the people got a voucher, and the true effect is 0.10 for everyone. There are three kinds of customer. The large untreated arm is learned well. The small treated arm allows only a crude model, which gives everyone the average, 0.40:
+
+| Kind | True, without | True, with | Model without | Model with | T-learner |
+|---|---|---|---|---|---|
+| 1 | 0.20 | 0.30 | 0.20 | 0.40 | +0.20 |
+| 2 | 0.50 | 0.60 | 0.50 | 0.40 | -0.10 |
+| 3 | 0.20 | 0.30 | 0.20 | 0.40 | +0.20 |
+
+The T-learner invents a difference between the kinds. The X-learner takes three more steps.
+
+1. **Guess an effect for each person**, using the model of the *other* arm. For a treated person: what they did, minus what the "without" model predicts. On average this is $0.30 - 0.20$, $0.60 - 0.50$ and $0.30 - 0.20$, so 0.10 for every kind. For an untreated person: what the "with" model predicts, minus what they did. That repeats the mistakes above: 0.20, -0.10, 0.20.
+2. **Fit a model to these guesses** in each arm. The treated arm is still small, but the effect is now a simple thing to learn. Here it is flat.
+3. **Mix the two**, with the chance of treatment $e$ as the weight on the *untreated* arm's model: $\tau = e\,\tau_0 + (1 - e)\,\tau_1$.
+
+With $e = 0.05$, kind 1 gets $0.05 \times 0.20 + 0.95 \times 0.10 = 0.105$, and kind 2 gets $0.05 \times (-0.10) + 0.95 \times 0.10 = 0.09$. Nearly right, from the same crude model.
+
+```python
+def x_learner(X, treated, y, X_new, treat_prob):
+    X, treated, y, X_new = np.asarray(X), np.asarray(treated), np.asarray(y), np.asarray(X_new)
+    t, c = treated == 1, treated == 0
+    with_it, without = new_model().fit(X[t], y[t]), new_model().fit(X[c], y[c])
+    effect_t = new_model().fit(X[t], y[t] - without.predict(X[t]))
+    effect_c = new_model().fit(X[c], with_it.predict(X[c]) - y[c])
+    return treat_prob * effect_c.predict(X_new) + (1 - treat_prob) * effect_t.predict(X_new)
+```
+
+**When it does not help.** The gain comes from an effect that is simpler than the outcome. If the effect itself has a complicated shape, the small arm cannot learn it this way either. To try it, set `TREAT_PROB = 0.05` in the script, use `x_learner` in `experiment` (it needs `TREAT_PROB` as its last argument), and compare the policies as in section 6. EconML has it as [`XLearner`](https://www.pywhy.org/EconML/_autosummary/econml.metalearners.XLearner.html).
+
 ## 4. Why effects are harder than predictions
 
 How many people do we need to see the effect in *one* group? Take new customers, with rates 0.20 and 0.30, and $n$ people per arm. As in lesson 4.23, the variances of the two arms add up:
