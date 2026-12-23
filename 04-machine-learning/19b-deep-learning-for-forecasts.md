@@ -12,7 +12,7 @@ By the end you will be able to:
 - test a pretrained forecaster on data that it cannot have seen
 - say when boosting or a naive forecast is the better choice
 
-**You need:** lessons [4.15](15-testing-a-forecast.md), [4.18](18-boosting-for-forecasts.md) and [4.19](19-forecast-ranges.md). **This lesson looks ahead.** It also uses neural networks in PyTorch, which are taught in lessons [5.1](../05-deep-learning-vision-rl/01-one-neuron.md) to [5.9](../05-deep-learning-vision-rl/09-training-loop.md). If they are new to you, go on to [4.20](20-project-load-forecast.md) and come back later. The rest of this course does not need it. **Time:** about 3 hours with the lab.
+**You need:** lessons [4.15](15-testing-a-forecast.md), [4.18](18-boosting-for-forecasts.md) and [4.19](19-forecast-ranges.md). **This lesson looks ahead.** It also uses neural networks in PyTorch, which are taught in lessons [5.1](../05-deep-learning-vision-rl/01-one-neuron.md) to [5.9](../05-deep-learning-vision-rl/09-training-loop.md). If they are new to you, go on to [4.20](20-project-load-forecast.md) and come back later. **Time:** about 3 hours with the lab.
 
 The code is in [`code/neural_forecast_lab.py`](code/neural_forecast_lab.py).
 
@@ -92,7 +92,7 @@ for block in self.blocks:
     forecast = forecast + out[:, INPUT:]
 ```
 
-The hand example gave the blocks clean jobs. In the general version nobody assigns jobs, and the parts mean nothing in particular. The paper also has a version that you can read. There, one group of blocks may only draw smooth curves (polynomials of low degree) and another only waves (sines and cosines). That gives a trend and a season as separate outputs.
+In the general version nobody assigns such clean jobs to the blocks, and the parts mean nothing in particular. The paper also has a version that you can read. There, one group of blocks may only draw smooth curves (polynomials of low degree) and another only waves (sines and cosines). That gives a trend and a season as separate outputs.
 
 The paper's scores come from **180 models**, combined by their median. Networks that start from different random weights end in different places. Suppose three runs forecast 90, 104 and 97. The median is 97. Our lab does this with three seeds. If you compare the median of many runs with a single run of another method, you compare the averaging, not the design.
 
@@ -251,7 +251,7 @@ Say that each 0.01 of MASE costs the chain 5,000 a year in waste and empty shelv
 
 **Mostly zeros.** For products that sell once a month, the base of the ratio is often 0 and the division fails. Forecast weekly totals, or use a model for counts.
 
-**Unequal tuning.** A network has more dials to turn than boosting. If you tune it for a week and boosting for an hour, you compare the hours. Give each method the same number of tries, on days before the test.
+**Unequal tuning.** A network has more dials to turn than boosting. Give each method the same number of tries, on days before the test.
 
 ## Exercises
 
