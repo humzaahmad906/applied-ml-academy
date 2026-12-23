@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+<title id="t">UCB adds the doubt to the guess</title>
+<desc id="d">Banner A was shown 70 times and has a mean of 0.60 with a doubt of 0.363, so its score is 0.963. Banner B was shown 30 times and has a lower mean of 0.50 but a larger doubt of 0.554, so its score is 1.054. B is shown next.</desc>
+<rect width="760" height="250" fill="#fff"/>
+<g fill="#111">
+<text x="20" y="72">Banner A</text><text x="20" y="90" font-size="12">shown 70 times</text>
+<text x="20" y="152">Banner B</text><text x="20" y="170" font-size="12">shown 30 times</text>
+</g>
+<rect x="140" y="55" width="300" height="40" fill="#9cc4e6" stroke="#2b6ca3" stroke-width="1.5"/>
+<rect x="440" y="55" width="181.5" height="40" fill="#fbe6d2" stroke="#b8641c" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="140" y="135" width="250" height="40" fill="#9cc4e6" stroke="#2b6ca3" stroke-width="1.5"/>
+<rect x="390" y="135" width="277" height="40" fill="#fbe6d2" stroke="#b8641c" stroke-width="1.5" stroke-dasharray="5 4"/>
+<g text-anchor="middle" fill="#111">
+<text x="290" y="80">mean 0.60</text><text x="530" y="80">doubt 0.363</text>
+<text x="265" y="160">mean 0.50</text><text x="528" y="160">doubt 0.554</text>
+</g>
+<text x="630" y="80" fill="#111">0.963</text><text x="676" y="160" fill="#111" font-weight="bold">1.054</text>
+<text x="140" y="215" font-size="12" fill="#444">A has the better mean. B has the larger score, because we know less about it. So B is shown next.</text>
+</svg>
