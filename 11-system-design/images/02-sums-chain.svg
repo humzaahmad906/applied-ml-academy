@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 270" width="800" height="270" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="From users to requests, to the peak, to machines and money, with storage as a second branch">
+<rect width="800" height="270" fill="#ffffff"/>
+<g fill="#ffffff" stroke-width="2">
+<rect x="15" y="50" width="120" height="62" rx="6" stroke="#666666"/>
+<rect x="180" y="50" width="130" height="62" rx="6" stroke="#666666"/>
+<rect x="355" y="50" width="130" height="62" rx="6" stroke="#257de0"/>
+<rect x="530" y="50" width="110" height="62" rx="6" stroke="#257de0"/>
+<rect x="685" y="50" width="100" height="62" rx="6" stroke="#257de0"/>
+<rect x="355" y="180" width="130" height="62" rx="6" stroke="#f47230"/>
+<rect x="530" y="180" width="110" height="62" rx="6" stroke="#f47230"/>
+</g>
+<path d="M135 81 H172 M310 81 H347 M485 81 H522 M640 81 H677 M245 112 V211 H347 M485 211 H522" stroke="#666666" stroke-width="1.5" fill="none"/>
+<path d="M171 76 L171 86 L179 81 Z M346 76 L346 86 L354 81 Z M521 76 L521 86 L529 81 Z M676 76 L676 86 L684 81 Z M346 206 L346 216 L354 211 Z M521 206 L521 216 L529 211 Z" fill="#666666"/>
+<g font-size="15" font-weight="bold" fill="#191919" text-anchor="middle">
+<text x="75" y="77">2 million</text><text x="245" y="77">40 million</text><text x="420" y="77">1,389</text><text x="585" y="77">13</text><text x="735" y="77">$9,490</text>
+<text x="420" y="207">80 GB</text><text x="585" y="207">87.6 TB</text>
+</g>
+<g font-size="13" fill="#191919" text-anchor="middle">
+<text x="75" y="97">users a day</text><text x="245" y="97">requests a day</text><text x="420" y="97">a second at peak</text><text x="585" y="97">machines</text><text x="735" y="97">a month</text>
+<text x="420" y="227">of logs a day</text><text x="585" y="227">after a year</text>
+</g>
+<g font-size="12" fill="#666666" text-anchor="middle">
+<text x="157" y="38">× 20</text><text x="332" y="22">÷ 86,400</text><text x="332" y="38">× 3</text><text x="507" y="22">÷ 120, round up,</text><text x="507" y="38">+ 1 spare</text><text x="662" y="22">× $1</text><text x="662" y="38">× 730 hours</text>
+<text x="297" y="200">× 2 KB</text><text x="507" y="156">× 365 days</text><text x="507" y="172">× 3 copies</text>
+</g>
+</svg>

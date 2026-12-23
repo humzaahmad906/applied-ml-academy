@@ -35,7 +35,7 @@ def machines(peak: float, per_machine: float, target_busy: float = 0.6, spare: i
     if per_machine <= 0 or not 0 < target_busy <= 1:
         raise ValueError("per_machine must be above 0 and target_busy between 0 and 1")
     needed = peak / (per_machine * target_busy)
-    # round() first: 420 / (300 * 0.7) is a hair above 2 in floating point.
+    # round() first: 176.4 million a day, factor 3, 350 at 70% gives 25.000000000000004, not 25.
     return math.ceil(round(needed, 9)) + spare
 
 
