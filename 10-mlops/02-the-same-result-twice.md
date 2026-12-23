@@ -4,7 +4,7 @@ You train the model from lesson 10.1, write the score in a message, and go home.
 
 It gets worse when you compare the lists. The two scores are close, but some of the 100 customers to call are different people. So "about the same score" did not mean "about the same model".
 
-Something was different: the data, the code, a setting, a library, a random number, or the machine. If you cannot say which, you also cannot say whether your next improvement is real.
+Something was different. If you cannot say what, you also cannot say whether your next improvement is real.
 
 By the end you will be able to:
 
@@ -228,7 +228,7 @@ python repeat_lab.py          # the real data
 
 > Run it yourself: `python repeat_lab.py`
 
-**How to read it.** Look for the rows where `score_change` is tiny while `list_changed` is not. In those cases the score would have told you "no difference", and the account team would have called other people. If the reordered rows and the single thread give identical bits, be glad, and do not take it as a law. It holds for this model, this version and this machine. Lesson 5.11 (Faster training: 16-bit and compile) shows a setting where fewer digits are kept, and the effect is easier to see.
+**How to read it.** Look for the rows where `score_change` is tiny while `list_changed` is not. There the score says "no difference", and the team would call other people. If the reordered rows and the single thread give identical bits, be glad, and do not take it as a law. It holds for this model, this version and this machine. Lesson 5.11 (Faster training: 16-bit and compile) shows a setting where fewer digits are kept, and the effect is easier to see.
 
 **Two machines or two library versions.** Save the predictions in each place, then compare the files:
 

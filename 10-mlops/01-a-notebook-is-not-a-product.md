@@ -27,19 +27,17 @@ A notebook is a good place to think. It is a bad place for the only copy of a mo
 
 ### The data
 
-We use **Online Retail II**: every invoice line of a UK online shop that sells gifts, from 1 December 2009 to 9 December 2011. That is 1,067,371 lines in one Excel file of 43.5 MB. It was published by Daqing Chen in the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/502/online+retail+ii) under the licence CC BY 4.0, DOI [10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D) (page read 23 December 2026). Many customers are wholesalers, the page says.
+We use **Online Retail II**: every invoice line of a UK online shop that sells gifts, from 1 December 2009 to 9 December 2011. That is 1,067,371 lines in one Excel file. Daqing Chen published it in the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/502/online+retail+ii) under the licence CC BY 4.0, DOI [10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D) (page read 23 December 2026). Many customers are wholesalers, the page says.
 
 Each line is one product on one invoice: invoice number, product code, quantity, time, price in pounds, customer number, country. If the invoice number starts with "c", the invoice is a **cancellation**.
 
 ### The decision
 
-"Find customers who are leaving" is a wish. To build something, we need a sentence with no holes in it:
+"Find customers who are leaving" is a wish. We need a sentence with no holes in it:
 
 > Every Monday at 00:00, for each customer who bought something in the last 90 days, predict the chance that they buy again in the next 30 days. The account team calls the 100 customers with the lowest chance.
 
 The shop and its orders are real. The account team and its calls are our invention, and so are the faults that we will inject later in the course.
-
-Each part of the sentence answers a question that a notebook leaves open:
 
 | Part | Question it answers | What goes wrong without it |
 |---|---|---|
@@ -210,7 +208,7 @@ The second one hides a trap. With its default `early_stopping="auto"`, it sets a
 
 ## 8. The experiment
 
-Get the file from the UCI page, unzip it, and put `online_retail_II.xlsx` into `10-mlops/code/data/`. Do not commit it: add `data/` to your `.gitignore`.
+Put `online_retail_II.xlsx` from the UCI page into `10-mlops/code/data/`, and add `data/` to your `.gitignore`.
 
 ```bash
 cd 10-mlops/code
@@ -237,7 +235,7 @@ The script also shows the share of scored rows whose customer has a training row
 | The range of the gain includes zero in the time split | No clear win over four numbers. Ship the baseline |
 | Log loss improves, the rate in the lowest 100 does not | The model is better in the middle, where nobody is called. The team would notice no difference |
 
-Then say the gain in the team's own terms. If the rate in the lowest 100 falls from 24% to 21% (example values), three calls in 100 no longer go to someone who would have come back anyway. Is that worth the extra work?
+If the rate in the lowest 100 falls from 24% to 21% (example values), three calls in 100 no longer go to someone who would have come back anyway. Is that worth the extra work?
 
 The test weeks stay closed until you have one candidate.
 
@@ -291,5 +289,5 @@ The baseline. The range includes zero, and four numbers are much cheaper to run 
 ## Further reading
 
 - Chen, D., [Online Retail II](https://doi.org/10.24432/C5CG6D). The data set, with a short description of each column.
-- Google, [Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml). Read rules 1, 4 and 33 now: start without a model, keep the first one simple, test on later days than you train on.
+- Google, [Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml). Read rules 1, 4 and 33 now.
 - Kapoor and Narayanan, [Leakage and the Reproducibility Crisis in ML-based Science](https://arxiv.org/abs/2207.07048) (2022). They find leakage in 17 fields, affecting 329 papers.
