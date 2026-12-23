@@ -1,4 +1,4 @@
-"""Lesson 11.9b, a credit decision and an alert in a clinic: not run in full yet; a small version was started to see that it works.
+"""Lesson 11.9b, a credit decision and an alert in a clinic: all three parts were run with the default settings on a CPU, to check that they work.
 
 `python credit_lab.py reasons`   the reasons for one refusal, and what would have changed it
 `python credit_lab.py refused`   learning from accepted people only, and four ways to deal with it

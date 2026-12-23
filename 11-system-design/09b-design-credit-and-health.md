@@ -84,7 +84,7 @@ An unpaid loan also harms the person who took it. So keep this **open door** nea
 
 ### What the old data can still tell you
 
-Compare the two methods only on people whom **both** would accept. For people whom only the new model accepts, you have no outcome. Count them, and give that number to whoever signs. At the start, send those cases to an officer, not to an automatic yes.
+For everyone the officers accepted, you know the outcome. So you can count what the model would have changed there: the unpaid loans it would have refused, and the good customers it would have lost. For people whom **only the model** accepts, you have no outcome. Count them, and give that number to whoever signs. At the start, send those cases to an officer, not to an automatic yes.
 
 ## 3. A refusal needs a reason
 
@@ -123,7 +123,7 @@ Neither list is a lie. For a person who asks what stood between them and a yes, 
 
 In 2025 the EU's highest court ruled that a person may ask how their data was used in an automated credit assessment. Handing over the algorithm is not enough. Saying how far different data would have changed the result [may be a suitable one](https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-02/cp250022en.pdf).
 
-If an officer makes the final decision, the letter must give the *officer's* reason, not the model's.
+And if an officer takes part? The comments to the US rule separate two cases. The score passed and the officer refused: give the *officer's* reasons. The score fell into a band in the middle, and the officer refused after looking: the reasons must come from *both*, the score and the officer. We will use such a band in section 9, so officers must write their reasons down.
 
 ## 4. Is one group treated worse?
 
@@ -145,7 +145,7 @@ The second row is a trap. Group A has 700 accepted people: 350 with a risk of 2%
 
 It looks as if B had to be twice as good. But the limit was the same, and only the mix differs. So look near the limit. Take the people to whom the model gave 10% to 14%. If 12% of them do not pay in group A and 6% in group B, then the model overstates the risk of B, and refuses good customers from B. Give each share a range, as in [lesson 10.26](../10-mlops/26-the-model-record.md).
 
-**Deleting the group column repairs nothing by itself.** Postcode, first name or type of phone can stand in for it. And without the column you cannot check. In the United States, lenders [may mostly not ask](https://www.ecfr.gov/current/title-12/chapter-X/part-1002/section-1002.5) for race, religion or sex, with some exceptions such as certain mortgage data. Settle with a lawyer, before you build, how you can check.
+**Deleting the group column repairs nothing by itself.** Postcode, first name or type of phone can stand in for it. And without the column you cannot check. In the United States, lenders [may mostly not ask](https://www.ecfr.gov/current/title-12/chapter-X/part-1002/section-1002.5) for race, religion or sex, with some exceptions, such as certain mortgage data or a formal test of the lender's own fairness. Settle with a lawyer, before you build, how you can check.
 
 ## 5. Clinic: the request
 
@@ -237,7 +237,7 @@ A map, read on 23 December 2026. Ask a lawyer for your country and your case.
 | | United States | European Union |
 |---|---|---|
 | **Credit** | Specific main reasons for a refusal (section 3) | Judging whether a person is creditworthy is a [high-risk use](https://artificialintelligenceact.eu/annex/3/), except to detect fraud. Duties [from 2 December 2027](https://eur-lex.europa.eu/eli/reg/2026/1744/oj) |
-| | The credit rule was changed in April 2026. It now says that its law [has no "effects test"](https://www.ecfr.gov/current/title-12/chapter-X/part-1002/section-1002.6): unequal results alone make no case under it. Treating people differently because of a protected trait is still forbidden | Under [Article 22 of the GDPR](https://gdpr-info.eu/art-22-gdpr/), people can often ask for a human and contest an automated decision |
+| | The credit rule was changed in April 2026. It now says that its law [has no "effects test"](https://www.ecfr.gov/current/title-12/chapter-X/part-1002/section-1002.6): unequal results alone make no case under it. Treating people differently because of a protected trait is still forbidden. A [lawsuit against the change](https://bankingjournal.aba.com/2026/12/aba-files-amicus-brief-supporting-cfpbs-ecoa-final-rule-on-disparate-impact/) was open in December 2026, and state laws may differ | Under [Article 22 of the GDPR](https://gdpr-info.eu/art-22-gdpr/), people can often ask for a human and contest an automated decision |
 | **Clinic** | FDA guidance of 29 January 2026 counts software that detects sepsis and raises an alarm [as a medical device](https://www.fda.gov/media/109618/download) | AI in a medical device that needs an outside check is [high-risk](https://artificialintelligenceact.eu/article/6/). Duties from 2 August 2028 |
 
 For high-risk systems, the EU law asks for [human oversight](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14) by people who know the system's limits and automation bias, and who can overrule and stop it.
@@ -254,10 +254,11 @@ Prints the reasons of section 3 with both references, and what would have passed
 
 Makes up applicants whose true chance is known. Officers accept people by the form *and* by something they see in person. Five models learn from what is left: accepted people only, accepted people with weights, refused people filled in with guesses, an open door for 5% of the refused, and everybody's outcome, which nobody has in real life. The score is the expected profit on 1,000 new applicants, over 10 seeds. "The old officers" are the baseline. Everything is computed with the officer's note recorded and without.
 
-- *With the note, "accepted only" is close to "everyone's outcome".* Nothing was hidden, and no repair was needed.
-- *Without the note, "accepted only" falls below the old officers.* That is section 2.
-- *"Filled with guesses" equals "accepted only".* It must, for the reason in section 2.
-- *The open door helps only without the note.* Then it is worth its price only there. The last line is what it costs, for each 1,000 past applicants.
+- **"Accepted only" against "everyone's outcome".** If they are close, nothing important was hidden and no repair is needed. Expect this with the note.
+- **"Accepted only" against the old officers.** If the model is worse, it has learned from people whom somebody had already checked. That is section 2. Look for it without the note.
+- **"Accepted, weighted".** Without the note, the weights can only use the form. If they do not help, that is why.
+- **"Filled with guesses" against "accepted only".** They must be equal, for the reason in section 2. If not, there is a mistake in the code.
+- **The open door.** Compare what it gains over "accepted only" with its price in the last line, for each 1,000 past applicants. Do this with and without the note: where nothing is hidden, there is nothing to buy.
 
 > Run it yourself: `python credit_lab.py alerts`
 
