@@ -6,11 +6,11 @@ Read `docs/agents/writer-rules.md` first. It wins over this file. Folder: `11-sy
 
 At the end the reader can take a vague request, turn it into a design with sums on paper, compare it with a real alternative, plan for failure, price it, and lead other people through the decision in writing.
 
-26 lessons in 5 parts, 3 of them projects. "32/08" means file 08 in `32-ml-system-design/`; 33 is `33-principal-ml-engineer/`, 31 is `31-mlops/`.
+26 lessons in 5 parts, 3 of them projects. "32/08" means file 08 in `32-ml-system-design/`; 33 is `33-principal-ml-engineer/`, 31 is `31-mlops/`, 20 is `20-vlm-guide/`.
 
 **Merged:** five accounts of LLM serving cost into 11.11 and 11.17; all build-or-buy, platform and interview texts into 11.18, 11.19 and 11.25.
 
-**Dropped:** 32/03 post-training, 32/04 quantization, 32/06 RAG methods (course 7); 32/07 agent building and security (8); 32/12 containers and Kubernetes (9); 32/02 feature stores, 32/09 monitoring, 33/12 daily governance, 31/11 and 11b theory (10); 32/14 tour of industries, 32/17 course roadmap, sales work, certifications and salaries in 31/08, 08b, 32/16.
+**Dropped:** 32/03 post-training, 32/04 quantization, 32/06 RAG methods (course 7); 32/07 agent building and security (8); 32/12 containers and Kubernetes (9); 32/02 feature stores, 32/09 monitoring, 33/12 daily governance, theory in 31/11 and 11b (10; their questions stay, in 11.25); 32/14 tour of industries, 32/17 course roadmap, sales work, certifications and salaries in 31/08, 08b, 32/16.
 
 **Every design case (11.8, 11.9, 11.11, 11.13, 11.14) has these eight parts:** the request in the client's words; questions and assumed answers; load; sums (requests, storage, memory, machines, money); two options in one table; the choice; the failure plan (what fails, what users see, who acts); what would change the decision.
 
@@ -28,7 +28,8 @@ All start together.
 - **H:** 11.17, 11.18
 - **I:** 11.20, 11.21
 - **J:** 11.22, 11.23, 11.24
-- **K:** 11.25, 11.26 (final project)
+- **K:** 11.26 (final project)
+- **L:** 11.25 and its question bank
 
 ## 3. Which lesson owns which idea
 
@@ -269,11 +270,25 @@ Hand sums below were checked. Redo them. In lessons, escape dollar signs as `\$`
 - Three conversations with full example text: a team lead whose system will be replaced; a director who wants a date you do not believe; an engineer whose design should not go ahead. For each, a poor version, a better one, and why.
 - Label the dialogue as an example.
 
-**11.25 The interview** `25-interviews.md`, no script. Sources: 32/10, 32/16, 33/15, 31/07b phase 17, 31/08b phase 15, 31/11b
-- A full 45-minute example with times and dialogue: "Show a delivery time for food orders."
-- By hand: 2 million orders a day, 5 estimates each: 10 million a day, 116 a second, 347 at three times. Early and late errors cost differently, so promise a time that most orders meet and not the average.
-- Show one weak turn and its stronger version.
-- Principal rounds: a story from the reader's **own** work in five parts, with an honest account of their share. Never give invented first-person achievements to learn by heart.
+**11.25 The interview** `25-interviews.md` and `25b-question-bank.md`, no script. Sources: 20/09, 20/09b, 31/11, 31/11b, 32/10, 32/16, 33/15, and the "Interview Q&A" sections in 32/01 to 32/14
+
+The lesson (normal length) teaches how to answer:
+- Open: a correct definition that earns nothing, because the question was "what would you do?"
+- Method: state the trade-off, do the sum, name the failure. Then say what would change your answer. Show the same question answered badly and well.
+- By hand 1, cache memory: 32 layers, 8 key-value heads, 128 numbers, 2 bytes is 131,072 bytes a token; 32,768 tokens take 4.29 GB.
+- By hand 2, training: 7 billion weights on 2 trillion tokens in 14 days at 40% of 990 trillion operations a second needs about 175 GPUs.
+- By hand 3, one million documents: 3,000 tokens read and 200 written each, at $0.10 and $0.50 per million (7.26, dated), is $400.
+- Design round: one 45-minute example with times and dialogue, "Show a delivery time for food orders." 2 million orders a day, 5 estimates each: 116 a second, 347 at three times. Early and late errors cost differently, so promise a time most orders meet, not the average.
+- Principal round: a story from the reader's **own** work in five parts, with an honest account of their share. Never give invented first-person achievements to learn by heart.
+- Saying "I don't know" and repairing a wrong sum. Three practice sessions with a marking guide.
+
+The bank (separate file, up to 12,000 words, no filler):
+- Eight sections: LLM basics (6), training (6, 7), inference (6, 7), RAG (7), vision models (7), agents and security (8), running models: data, cloud, delivery, monitoring (3, 9, 10), system design and principal (11). Numbers are the courses that teach them.
+- 90 to 120 questions, easiest first in each section. Merge repeats across banks: the KV cache, PagedAttention, speculative decoding, hybrid search, two encoder types, RAG against tuning, API against own GPU, fraud, and refund agents each appear several times. Keep one strong version.
+- Keep questions that force a choice, a sum or a diagnosis ("the cache runs out of memory at 100,000 tokens", "offline score up, A/B test flat"). Drop tool trivia, product rankings and pure definitions, or put a few in a short quick-fire list.
+- Each answer, 50 to 120 words in `<details>`: the trade-off, a sum if one fits, the failure, then the link. The large design questions get a six-line outline and point to 11.8 to 11.14.
+- Links: courses 7 and 11 by file; others as "course 8, agent memory" in words, since their files are being written.
+- Old answers are drafts. Check each against a course 7 lesson, a paper or official documentation. Section 6 lists known errors. Drop an answer you cannot confirm.
 
 **11.26 Final project: turn a struggling group around** `26-final-project.md`, `code/final_project/`. Sources: 33/16, 32/15
 - A labelled example company with a full brief: 8 product teams, 25 models, 4 ways of serving them, monthly bill, one incident report, launch times, a vendor offer. Check that its numbers add up.
@@ -300,6 +315,19 @@ Hand sums below were checked. Redo them. In lessons, escape dollar signs as `\$`
 - 33/08b: payback counts a rise in sales value without a profit margin, so it cannot be checked.
 - 32/05 and 33/05: tokens a second per GPU, savings and staff numbers without a source.
 
+**Wrong answers in the old interview banks:**
+
+- 20/09b: a cache out of memory is fixed first by "switching to" grouped key-value heads, "least work". That changes the model and needs training. Start with limits, shorter prompts, block memory and cache number format.
+- 20/09: with LoRA the base "can't be forgotten". Skills can still get worse with the adapter on (7.19).
+- 20/09: checkable rewards mean no reward hacking. 7.18 shows the opposite. 20/09b: DPO avoids it; length bias remains (7.17).
+- 20/09: quadratic attention is behind "the KV-cache memory wall". The cache grows in line with length.
+- 20/09: speculative decoding accepts "the longest correct prefix". With sampling, identical output needs the accept-or-reject rule.
+- 20/09: vLLM "14 to 24×" without the baseline. The gain depends on what it is compared with.
+- 20/09: constrained decoding makes extraction reliable. Valid is not correct (7.2).
+- 20/09b: 95% a step gives 60% after 10 steps only if errors are independent and never repaired.
+- 20/09: attention gives "the same result" for scrambled input. The outputs are scrambled too.
+- 20/09 and 09b: advice to quote "real numbers" while offering typical ones. Readers quote only their own.
+
 **Public cases told wrongly:**
 
 - 33/11 Zillow: "Q3 2021: a $528M write-down". The company reported $304.4M for that quarter and $407.9M for the year.
@@ -323,6 +351,7 @@ Open each page yourself and give the date. "Opened": loaded on 23 December 2026.
 - Side-by-side comparison: github.com/github/scientist (opened)
 - Decision records: adr.github.io (opened)
 - Checkpoint interval: Young (1974) and Daly (2006): find a page that supports the formula
+- Model names and claims in 20/09 (Qwen3.5, Kimi Linear, Nemotron 3), and any law or bank rule in the questions from 31/11b: check on the official page
 - H100 speed and price, Qwen3-8B sizes: quote 7.26 exactly; recheck price if used as today's price
 
 Salaries, vendor discounts, staffing rules of thumb and "typical" rates: leave out unless a primary source supports them.
