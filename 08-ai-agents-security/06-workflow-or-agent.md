@@ -12,7 +12,7 @@ A mixer comes back to Oddwell Tool Hire two days early. The clerk types: "Bookin
 8. pay the money back
 9. send the message
 
-The money is right and Ana gets her message. But only steps 5, 6, 8 and 9 were needed, and they are the same four every time. We paid a model to find out, again, what we already knew. Next time it may take eleven steps, or forget the message.
+The result is right. But only steps 5, 6, 8 and 9 were needed, and they are the same four every time. We paid a model to find out, again, what we already knew. Next time it may forget the message.
 
 So ask one thing before you build an agent: **who should pick the next step?** Your code can, or the model can.
 
@@ -38,9 +38,7 @@ In a **workflow**, your code fixes the steps. A model may do the work inside a s
 | Test | each step alone | whole runs, many times (lesson 8.13) |
 | A case you did not think of | stops, or does the wrong thing | may find a way, may do harm |
 
-The last row is the real trade. An agent can handle a path that nobody wrote down.
-
-The test question is short: **can I write the steps before I see the request?** For an early return, yes. For "a customer says that they were charged twice, find out why", no. The second step depends on what the first one finds.
+The last row is the real trade. The test question is short: **can I write the steps before I see the request?** For an early return, yes. For "a customer says that they were charged twice, find out why", no. The second step depends on what the first one finds.
 
 ## 2. Shapes of workflows
 
