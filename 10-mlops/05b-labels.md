@@ -158,7 +158,7 @@ $$
 
 Then $c_2 = 0.6$ and $c_3 = 0.4$, so the others are right 80% and 70% of the time.
 
-The weak point is the word *independent*. Two rules that search for the same words agree because they are copies, and the sum mistakes this for quality. So label the 200 notes anyway.
+The weak point is the word *independent*. Two rules that search for the same words agree because they are copies, and the sum mistakes this for quality. Label the 200 notes anyway.
 
 Three warnings:
 
