@@ -102,6 +102,37 @@ Two spreads to each side cover about 95% of cases: from 12 to 28. So 14 is no re
 
 This lesson only shows the switch. *When* to turn it, and when to turn it back, is the subject of 10.17 (Shadow: run it, do not use it) and 10.18 (A canary with a stop rule).
 
+### Many small models behind one address
+
+Now 200 clinics each get their own model, and each asks 10 times a day. One endpoint per clinic costs $200 \times 2.76 = 552$ dollars a day. All together send 2,000 requests a day, 240 seconds of work. One machine could do it.
+
+The simple way is to load all 200 models at the start. At an example size of 500 MB each, they need 100 GB of memory. Our machine has 8, of which we use 6 for models. So 12 fit.
+
+The repair is a cache. The request names its model. If the model is in memory, the answer comes at once. If not, the machine loads it from storage and throws out one that was not used for some time. Say a load takes 4 seconds. Two kinds of traffic:
+
+- **All clinics ask equally, in random order.** The chance that the model is in memory is $12 / 200 = 6\%$. Of 100 requests, 94 wait for a load. Three machines, each with its own 12 models, raise this to 18%.
+- **Ten clinics send 90% of the requests.** Their models mostly stay in memory, so close to 90 of 100 are quick.
+
+So before you share, count how many *different* models are asked for within an hour, not how many you have.
+
+The clouds offer this in different forms:
+
+| Form | How it shares | Fits |
+|---|---|---|
+| [Multi-model endpoint](https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html) (SageMaker AI) | one container, models loaded on demand from a bucket | many models of one framework, similar in size |
+| [Inference components](https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html) (SageMaker AI) | each model gets a fixed part of the CPU, memory or GPU | a few models, always loaded |
+| [Shared resource pool](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/model-co-hosting) (Google Cloud) | several deployed models on the same machines | TensorFlow, and PyTorch as a preview, in Google's ready-made containers only |
+| [A folder of models](https://learn.microsoft.com/en-us/azure/machine-learning/concept-online-deployment-model-specification) in one deployment (Azure) | your own code picks the file | few models, or a cache that you write yourself |
+
+On a multi-model endpoint, the call names the file, and a new model needs only an upload:
+
+```bash
+aws sagemaker-runtime invoke-endpoint --endpoint-name clinics \
+  --target-model clinic-017.tar.gz --body fileb://row.json --content-type application/json out.json
+```
+
+You pay with separation. The models compete for the same memory and processor, so one busy clinic slows the others, and one crash hits all. The caller must also not be able to choose another clinic's file: let your own service set the name after the login. Give a model its own endpoint if it is busy all day, has a strict time limit, or must be kept apart by contract.
+
 ## 5. Login, time and size
 
 ### Who may call?
@@ -418,6 +449,7 @@ It depends on the shape. Serverless: a slow answer. An online endpoint at zero: 
 - Ask first whether somebody waits, and then whether they can bear a cold start.
 - Machines: rate times duration, divided by the slots you want to fill. Then check the quota, which is larger.
 - The endpoint is the address, the deployment is the machines. The split is a chance per request.
+- Many rarely used models can share a machine, if the ones in use at the same time fit into its memory.
 - 0% of the traffic is not 0 dollars. Delete the pair, then list what is left.
 
 **Next: [9.26 Choosing](26-choosing.md).** The last lesson puts machines, functions, clusters and managed services side by side.
