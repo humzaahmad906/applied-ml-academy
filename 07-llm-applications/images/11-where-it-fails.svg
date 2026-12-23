@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The steps of a RAG system, with the check that belongs to each step">
+<rect width="760" height="250" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555555"/></marker></defs>
+<g fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.5">
+<rect x="20" y="40" width="150" height="58" rx="6"/><rect x="210" y="40" width="150" height="58" rx="6"/><rect x="400" y="40" width="150" height="58" rx="6"/><rect x="590" y="40" width="150" height="58" rx="6"/></g>
+<g stroke="#555555" stroke-width="1.5" marker-end="url(#a)"><path d="M170 69H208"/><path d="M360 69H398"/><path d="M550 69H588"/></g>
+<g stroke="#c2571a" stroke-width="1.5" stroke-dasharray="4 3"><path d="M95 98V148"/><path d="M285 98V148"/><path d="M475 98V148"/><path d="M665 98V148"/></g>
+<g fill="#fbeee6" stroke="#c2571a" stroke-width="1.5">
+<rect x="20" y="150" width="150" height="72" rx="6"/><rect x="210" y="150" width="150" height="72" rx="6"/><rect x="400" y="150" width="150" height="72" rx="6"/><rect x="590" y="150" width="150" height="72" rx="6"/></g>
+<g text-anchor="middle" font-size="14" fill="#222222">
+<text x="95" y="66" font-weight="bold">Search</text><text x="95" y="85" font-size="12">finds passages</text>
+<text x="285" y="66" font-weight="bold">Prompt</text><text x="285" y="85" font-size="12">what is really sent</text>
+<text x="475" y="66" font-weight="bold">Model</text><text x="475" y="85" font-size="12">writes an answer</text>
+<text x="665" y="66" font-weight="bold">Answer</text><text x="665" y="85" font-size="12">what the user reads</text>
+<text x="95" y="180">Is the right</text><text x="95" y="199">passage found?</text>
+<text x="285" y="180">Is the evidence</text><text x="285" y="199">still in there?</text>
+<text x="475" y="180">Do the passages</text><text x="475" y="199">support each claim?</text>
+<text x="665" y="180">Does it answer</text><text x="665" y="199">the question?</text></g>
+</svg>
