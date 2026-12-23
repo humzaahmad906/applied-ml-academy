@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="A shallow copy shares the inner lists with the original. A deep copy has its own inner lists.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<rect width="720" height="300" fill="#fff"/>
+<g fill="#222" font-weight="bold"><text x="30" y="30">Shallow copy: the inner lists are shared</text><text x="400" y="30">Deep copy: everything is separate</text></g>
+<line x1="372" y1="15" x2="372" y2="285" stroke="#ccc"/>
+<g fill="#222"><text x="30" y="84">weeks</text><text x="30" y="224">shallow</text><text x="400" y="84">weeks</text><text x="400" y="224">deep</text></g>
+<g fill="#dbe9f6" stroke="#2b6ca3">
+<rect x="95" y="62" width="34" height="34"/><rect x="129" y="62" width="34" height="34"/>
+<rect x="455" y="62" width="34" height="34"/><rect x="489" y="62" width="34" height="34"/></g>
+<g fill="#fde7cf" stroke="#c06a14">
+<rect x="95" y="202" width="34" height="34"/><rect x="129" y="202" width="34" height="34"/>
+<rect x="455" y="202" width="34" height="34"/><rect x="489" y="202" width="34" height="34"/></g>
+<g fill="#f4f4f4" stroke="#666">
+<rect x="245" y="105" width="105" height="32"/><rect x="245" y="161" width="105" height="32"/>
+<rect x="590" y="50" width="105" height="32"/><rect x="590" y="94" width="105" height="32"/>
+<rect x="590" y="190" width="105" height="32"/><rect x="590" y="234" width="105" height="32"/></g>
+<g fill="#222" text-anchor="middle"><text x="297" y="126">[1250, 300]</text><text x="297" y="182">[6400]</text>
+<text x="642" y="71">[1250, 300]</text><text x="642" y="115">[6400]</text><text x="642" y="211">[1250, 300]</text><text x="642" y="255">[6400]</text></g>
+<g stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)">
+<path d="M112 79L243 114"/><path d="M146 79L243 168"/><path d="M112 219L243 128"/><path d="M146 219L243 183"/>
+<path d="M472 72L588 66"/><path d="M506 84L588 108"/><path d="M472 212L588 206"/><path d="M506 224L588 248"/></g>
+</svg>
