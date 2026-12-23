@@ -1,0 +1,44 @@
+{
+  "note": "Fennick Home is an invented company. Every number here is an example.",
+  "week_cost": 4600,
+  "engineers": 6,
+  "useful_weeks_each": 24,
+  "share_you_may_plan": 0.8,
+  "cash_limit": 200000,
+  "early_week_value": 2000,
+  "teams": [
+    {"team": "Search", "way": "web", "models": 4, "launches": 6},
+    {"team": "Fraud", "way": "web", "models": 3, "launches": 1},
+    {"team": "Delivery", "way": "web", "models": 2, "launches": 1},
+    {"team": "Delivery", "way": "nightly", "models": 1, "launches": 1},
+    {"team": "Pricing", "way": "nightly", "models": 2, "launches": 4},
+    {"team": "Marketing", "way": "nightly", "models": 3, "launches": 3},
+    {"team": "Recommendations", "way": "gpu", "models": 5, "launches": 5},
+    {"team": "Photos", "way": "gpu", "models": 2, "launches": 0},
+    {"team": "Support", "way": "api", "models": 3, "launches": 3}
+  ],
+  "launch_weeks": {
+    "nightly": {"data": 2, "training": 1, "checking": 2, "release": 1},
+    "web": {"data": 3, "training": 1, "checking": 2, "release": 8},
+    "gpu": {"data": 3, "training": 1, "checking": 2, "release": 7},
+    "api": {"data": 1, "training": 0, "checking": 3, "release": 1}
+  },
+  "bill": {
+    "gpu": {"machines": 14, "dollars_per_hour": 4.0},
+    "web": {"machines": 40, "dollars_per_hour": 0.5},
+    "nightly": {"dollars": 4520},
+    "api": {"requests": 3000000, "dollars_per_request": 0.008}
+  },
+  "gpu_peaks": [70, 55, 40, 30, 20, 15, 10],
+  "gpu_tested_limit": 120,
+  "jobs": {
+    "release_path": {"weeks": 24, "cash": 15000},
+    "move_web": {"weeks": 27, "cash": 18000},
+    "gpu_pool": {"weeks": 21, "cash": 43800},
+    "vendor": {"weeks": 12, "cash": 192000},
+    "assistant": {"weeks": 60, "cash": 120000},
+    "input_checks": {"weeks": 25, "cash": 0},
+    "feature_store": {"weeks": 40, "cash": 30000},
+    "retrain_weekly": {"weeks": 25, "cash": 24000}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "do": [
+    {"id": "release_path", "weeks": 24, "cash": 15000, "left_out": ""},
+    {"id": "move_web", "weeks": 27, "cash": 18000, "left_out": ""},
+    {"id": "gpu_pool", "weeks": 21, "cash": 43800, "left_out": ""},
+    {"id": "vendor", "weeks": 12, "cash": 192000, "left_out": ""},
+    {"id": "assistant", "weeks": 60, "cash": 120000, "left_out": ""},
+    {"id": "input_checks", "weeks": 25, "cash": 0, "left_out": ""},
+    {"id": "feature_store", "weeks": 40, "cash": 30000, "left_out": ""},
+    {"id": "retrain_weekly", "weeks": 25, "cash": 24000, "left_out": ""}
+  ],
+  "refuse": [],
+  "money": [
+    {"name": "Input checks, all 25 models", "weeks": 25, "cash": 0, "build_months": 2, "saves_a_month": 6667},
+    {"name": "Input checks, 10 riskiest models", "weeks": 10, "cash": 0, "build_months": 1, "saves_a_month": 5000},
+    {"name": "Release path and Search only", "weeks": 36, "cash": 23000, "build_months": 3, "saves_a_month": 7900}
+  ]
+}
