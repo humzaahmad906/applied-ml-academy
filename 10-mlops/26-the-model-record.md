@@ -23,7 +23,7 @@ The code is in [`code/model_record_lab.py`](code/model_record_lab.py). Its funct
 
 ## 1. The document nobody updates
 
-The usual answer is a document. Somebody fills in a template with 40 headings the night before a review. Three things go wrong:
+Somebody fills in a template with 40 headings the night before a review. Three things go wrong:
 
 - **It is typed by hand.** The page says "trained on data up to March". The model was trained again in June.
 - **It is not tied to a model.** It describes "the call model". Which version?
@@ -58,7 +58,7 @@ No program can know these. Here is the statement for our model. (The team and th
 
 **The owner is a person who can say stop.** "The data team" is not an owner. The owner is usually from the side that *uses* the model, because they know what a wrong call costs.
 
-**"Not for" is the most useful line on the page.** A purpose sounds harmless and gets stretched. The model gives the chance that a customer buys again. Finance may read a low chance as "will not pay". But the label was never about paying. A customer who paid every bill and moved abroad gets a low score too. To write this list, ask: who would like to have these scores, and what would they wrongly believe about them?
+**"Not for" is the most useful line on the page.** A purpose sounds harmless and gets stretched. The model gives the chance that a customer buys again. Finance may read a low chance as "will not pay". But a customer who paid every bill and moved abroad gets a low score too. To write this list, ask: who would like to have these scores, and what would they wrongly believe about them?
 
 **A limit is something the reader can act on.** "Knows nothing about customers without an order in the last 90 days" tells the account team that their longest lost customers are never on the list.
 
@@ -98,7 +98,7 @@ Zero is just inside. The honest sentence for the record is:
 
 > Needless calls: 15% in the UK, 30% elsewhere. The difference may be anything from -1 to +34 points. We cannot rule out chance, and we cannot rule out a large problem. Count again when we have four times as many customers.
 
-Why four times? The same shares with 320 and 120 customers would give a low end of about +6 points. Then we would know.
+Why four times? The same shares with 320 and 120 customers would give a low end of about +6 points.
 
 What you must not write is "no difference found". As in [lesson 7.11](../07-llm-applications/11-testing-rag.md), "could not tell" is not "safe".
 
@@ -229,7 +229,7 @@ MLflow's registry can hold [tags on a model version](https://mlflow.org/docs/lat
 client.set_model_version_tag("example-model", "1", "validation_status", "approved")
 ```
 
-Handy for finding versions. But it does not say who approved, for what use, or which content. It can also be set again or deleted. So save the record as a file next to the model, put its hash in a tag, and let your own release job run the checks. Give only that job the right to move the alias. Lesson 9.9 (Who may do what) shows how.
+This is handy for search, but it does not say who approved, for what use, or which content. It can also be set again or deleted. So save the record as a file next to the model, put its hash in a tag, and let your own release job run the checks. Give only that job the right to move the alias. Lesson 9.9 (Who may do what) shows how.
 
 Keep the statement in Git, next to the training code. Then a change of purpose is a pull request, with a reviewer and a date.
 
@@ -262,13 +262,13 @@ For high-risk systems, documentation must exist [before the system is put into s
 
 The same customer can be on several Mondays, so the 500 places are not 500 separate facts. The Wilson range would be too narrow. The lab picks *customers* at random, with all their weeks, as in lesson 10.12.
 
-- First compare each group's share of the customers with its share of the list. A gap is not a fault by itself. It may only show that one group buys less often.
+- First compare each group's share of the customers with its share of the list. A gap is not a fault by itself. One group may simply buy less often.
 - Then read the range of the **difference**. If it is entirely above or below zero, write the difference in the record as a limit and look for the cause.
 - If it includes zero, look at how wide it is. A wide range means "cannot tell", and the record must say so.
 
 ## 8. Where it breaks
 
-**There is a side door.** `promote` is one function, and `registry.point` is another. Anyone who can call the second does not need the first. Only access rights close this: people propose, and the release job moves the alias.
+**There is a side door.** Anyone who can call `registry.point` does not need `promote`. Only access rights close this: people propose, and the release job moves the alias.
 
 **The approval is text.** Our record believes the name it is given. In real use, take the name from a login, for example from the approved pull request. Lesson 8.22 (Give it less power) ties each yes to one exact action and keeps it out of the reach of the one who asked.
 
@@ -297,7 +297,7 @@ Because the empty field shows that the training step did not save the key. If yo
 <details>
 <summary>The ranges of two groups overlap. Is there no difference?</summary>
 
-You cannot conclude that. Two ranges can overlap a little while the range of the difference stays above zero. Compute the range of the difference. If it includes zero and is wide, the answer is "cannot tell".
+You cannot conclude that. Two ranges can overlap a little while the range of the difference stays above zero. Compute the range of the difference.
 </details>
 
 <details>
