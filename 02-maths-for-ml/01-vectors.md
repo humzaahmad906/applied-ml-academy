@@ -217,7 +217,7 @@ So A wins whenever one room is worth more than about 2 square metres. The exact 
 
 ### A default when you have no opinion
 
-With 50 columns you will not have an opinion about each one. The usual default is to divide each column by its own **standard deviation**, a measure of how spread out the column is. To find it, take each value minus the column's mean, square, average, and take the square root. Lesson 2.19 explains why this is a good measure.
+The usual default is to divide each column by its own **standard deviation**, a measure of how spread out the column is. To find it, take each value minus the column's mean, square, average, and take the square root. Lesson 2.19 explains why this is a good measure.
 
 Take three flats with areas 50, 70 and 90, and rooms 1, 3 and 5.
 
