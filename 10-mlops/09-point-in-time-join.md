@@ -213,7 +213,7 @@ A label says whether the customer bought within 30 days. The last of those purch
 - The last validation label ends on 29 June and is known by 2 July. The test starts on 4 July. Fine.
 - The last test label ends on 31 August and is known by 3 September. The model goes live on 5 September. Fine.
 
-With a delay of 7 days, the last training label would be known on 4 May, two days *after* the first validation snapshot. Then the last training week has to go. Label delay belongs in the gap between training and validation.
+With a delay of 7 days, the last training label would be known on 4 May, two days *after* the first validation snapshot. Then the last training week has to go. So does the last validation week, whose labels would be known on 6 July, after the test has started. Label delay belongs in the gap between training and validation.
 
 ## 7. The lab: how much does each join flatter you?
 

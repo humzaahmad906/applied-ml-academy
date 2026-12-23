@@ -241,6 +241,8 @@ How to read it:
 Prefect is a scheduler that you write as plain Python (free licence, version 3). A **task** is a step with retries. A **flow** is a function that calls tasks. This uses the functions of our lab, with `model_for`, `read_orders` and `list_lines` standing for your own code:
 
 ```python
+from pathlib import Path
+
 import pandas as pd
 from prefect import flow, task
 from prefect.schedules import Cron
@@ -269,6 +271,7 @@ def write(orders, as_of: str, folder: str):
 
 @flow
 def fill_weeks(folder: str = "lists"):
+    Path(folder).mkdir(exist_ok=True)
     for day in mondays(START, pd.Timestamp.now()):
         if not list_path(folder, day).exists():
             as_of = f"{day:%Y-%m-%d}"

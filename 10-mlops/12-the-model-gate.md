@@ -164,7 +164,7 @@ A score says little about *what the model does*. So we also test behaviour, with
 
 ### Known cases
 
-Two invented customers. One ordered 2 days ago and has 12 orders in 90 days. The other placed a single small order 85 days ago. The model must give them a clearly higher chance, in our code by at least 0.10.
+Two invented customers. One ordered 2 days ago and has 12 orders in 90 days. The other placed a single small order 85 days ago. The model must give them a clearly higher chance, in our code by at least 0.10. That number is our choice too. Check it against your current model before it may block a release.
 
 We compare two customers and do not demand "the loyal one gets above 0.9". A fixed level would break each time the shop has a quiet season.
 

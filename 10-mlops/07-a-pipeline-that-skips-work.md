@@ -166,7 +166,7 @@ def train(rows, code, out, kind, seed, **settings):
 
 Neither function uses its parameter `code`. Here is why.
 
-`inspect.getsource(features)` returns the three lines above and nothing more. The real work is in `make_rows`, in another file. Suppose you fix a bug in how `make_rows` counts returns. The text of `features` is still the same. The key is the same. The step is skipped, and you keep the rows with the bug in them.
+`inspect.getsource(features)` returns the lines of that one function and nothing more. The real work is in `make_rows`, in another file. Suppose you fix a bug in how `make_rows` counts returns. The text of `features` is still the same. The key is the same. The step is skipped, and you keep the rows with the bug in them.
 
 So we make the other file an **input**:
 
