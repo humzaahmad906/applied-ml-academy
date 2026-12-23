@@ -228,7 +228,7 @@ A float keeps 53 binary digits, counted from the first 1, and rounds the rest aw
 
 ### Is a float bad, then?
 
-No. A float has about 16 correct digits, which is far more than a thermometer or a scale can give. Measurements were never exact, so floats suit them, and all of machine learning runs on them. Two habits are enough:
+No. A float has about 16 correct digits, which is far more than a thermometer or a scale can give. Measurements were never exact, so floats suit them, and most of machine learning runs on them. Two habits are enough:
 
 - Do not compare floats with `==`. Ask whether they are close: write `import math` at the top of the file, then `math.isclose(0.1 + 0.2, 0.3)`. (`import` loads one of the modules that come with Python.)
 - Round once, at the end, when you show a result. Do not round in between.

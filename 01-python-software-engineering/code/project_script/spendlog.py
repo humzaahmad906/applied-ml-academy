@@ -1,7 +1,7 @@
 """Spendlog, the script (project 1.9). It has not been run yet.
 
-    python spendlog.py spending.csv
-    python spendlog.py spending.csv --month 2026-03
+    uv run spendlog.py spending.csv
+    uv run spendlog.py spending.csv --month 2026-03
 
 An entry is a tuple: (day, category, cents, note). Amounts are whole cents.
 Python 3.12 or newer, standard library only.

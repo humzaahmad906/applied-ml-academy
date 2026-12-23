@@ -20,10 +20,10 @@ You want to know how many lines a log file has:
 
 ```python
 text = open("server.log").read()
-print(len(text.split("\n")))
+print(len(text.splitlines()))
 ```
 
-`read()` copies the whole file into memory as one text. `split` then builds a list with a second copy, cut into pieces. For a small file, nobody notices.
+`read()` copies the whole file into memory as one text. `splitlines` then builds a list with a second copy, cut into pieces. For a small file, nobody notices.
 
 Now do the sum for a big one. The line `2026-03-01,food,12.50,groceries` has 31 characters. With the invisible newline at the end it is 32 bytes. Ten million such lines are 320 million bytes on disk, about 320 MB. In memory it is more, because each piece is a separate text object with its own bookkeeping, and the list holds a reference to each. If that passes what the machine has, the program becomes very slow or is killed.
 
@@ -324,7 +324,7 @@ For small steps there is a short form, the **generator expression**. It is a lis
 
 **How it stays honest.** All three must give the same totals, or the script stops. Time is measured in a separate run, because recording every request for memory slows the program down.
 
-> Run it yourself: `python files_lab.py`
+> Run it yourself: `uv run files_lab.py`
 
 How to read it:
 

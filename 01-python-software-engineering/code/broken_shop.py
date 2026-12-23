@@ -1,6 +1,6 @@
 """Lab for lesson 1.7. This script has not been run yet. Five small programs, one bug in each.
 
-Usage: python broken_shop.py 1        (any number from 1 to 5)
+Usage: uv run broken_shop.py 1        (any number from 1 to 5)
 """
 
 import sys
@@ -167,5 +167,5 @@ def parse_entry(line, number):
 if __name__ == "__main__":
     programs = {"1": bug_1, "2": bug_2, "3": bug_3, "4": bug_4, "5": bug_5}
     if len(sys.argv) != 2 or sys.argv[1] not in programs:
-        sys.exit("usage: python broken_shop.py NUMBER   (1 to 5)")
+        sys.exit("usage: uv run broken_shop.py NUMBER   (1 to 5)")
     programs[sys.argv[1]]()

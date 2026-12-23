@@ -89,7 +89,7 @@ Each `File` line and the source line under it stand for one frame. `<module>` me
 
 The bottom frame is where the program could not go on. The cause is where a wrong value was **made**. That may be higher up, or in a function that no longer appears because it already returned.
 
-> Run it yourself: `python broken_shop.py 1`
+> Run it yourself: `uv run broken_shop.py 1`
 >
 > Write down the type, the message, and the functions from the bottom to the top. Do not repair it yet.
 
@@ -252,12 +252,12 @@ Use `n` to pass over a function you trust, and `s` to go inside one you do not. 
 **Third tool: start at the crash.** Run the whole script under the debugger:
 
 ```bash
-python -m pdb broken_shop.py 1
+uv run python -m pdb broken_shop.py 1
 ```
 
 It pauses before the first line. Type `c`. When an exception is not caught, the debugger opens at the line that failed, with all the values as they were. This is called **post-mortem** debugging.
 
-> Run it yourself: `python -m pdb broken_shop.py 1`, then `c`, then `p category`, then `p left`.
+> Run it yourself: `uv run python -m pdb broken_shop.py 1`, then `c`, then `p category`, then `p left`.
 >
 > Compare `category` with the keys of `left`, letter by letter. Then type `u` and `l` to see the call.
 
@@ -308,7 +308,7 @@ def first_failing(items, works):
 For each program, write down what failed, where the wrong value was made, and why your repair is right. Then compare.
 
 ```bash
-python broken_shop.py 1        # then 2, 3, 4, 5
+uv run broken_shop.py 1        # then 2, 3, 4, 5
 ```
 
 | Number | What it should do |

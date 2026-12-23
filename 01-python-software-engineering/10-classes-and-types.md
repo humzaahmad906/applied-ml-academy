@@ -319,7 +319,7 @@ Our `Ledger` **has** a list. `ListLedger` **is** a list. Having is called **comp
 
 `classes_lab.py` prints eight numbered results. Before you run it, read `main` and write down what you expect for each, with a reason.
 
-> Run it yourself: `python classes_lab.py`
+> Run it yourself: `uv run classes_lab.py`
 
 | Number | The question | If you were wrong, read |
 |---|---|---|

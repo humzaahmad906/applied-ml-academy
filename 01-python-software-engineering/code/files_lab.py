@@ -1,6 +1,6 @@
 """Lab for lesson 1.8. This script has not been run yet. It compares reading a file whole and lazily.
 
-Usage: python files_lab.py           (builds its own files in a temporary folder)
+Usage: uv run files_lab.py           (builds its own files in a temporary folder)
 """
 
 import csv

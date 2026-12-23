@@ -319,13 +319,13 @@ Since functions are values, we can write a function that examines others. `check
 
 It tries three versions of `totals`: ours, one that takes the entries out of the list while it counts, and one that keeps its sums in a global dict. All three give the right totals the first time, so a quick look at one result tells you nothing.
 
-> Run it yourself: `python functions_lab.py` in the `code` folder
+> Run it yourself: `uv run functions_lab.py` in the `code` folder
 
 Before you run it, write down for each version what the two answers should be. Then compare. A "no" to the first question means that something outside the function has changed between the calls. A "no" to the second means that the caller's data was altered. Either one tells you what to look for in the code. Part 2 of the output shows the shared default at work. Look at `__defaults__`, which is where Python keeps the stored list.
 
 If a function passes both questions, it is **not** proven to be pure. One that reads today's date passes now and gives another answer tomorrow. The check finds some mistakes and misses others.
 
-Then run `python -c "import functions_lab"` in the same folder. It imports the file and does nothing else. If you see a report, something is running at the outer level that belongs in `main`.
+Then run `uv run python -c "import functions_lab"` in the same folder. It imports the file and does nothing else. If you see a report, something is running at the outer level that belongs in `main`.
 
 ## 11. Where it breaks
 

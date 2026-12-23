@@ -1,6 +1,6 @@
 """Lesson 1.5: lists, dicts and sets. Not formally run yet, only tried on this toy data.
 
-Run it from the code/ folder:  python collections_lab.py
+Run it from the code/ folder:  uv run collections_lab.py
 Standard library only.
 """
 import copy
