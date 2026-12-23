@@ -135,6 +135,21 @@ optimizer.step()
 
 `python broken_runs_lab.py check` compares both ways with the gradient of one large batch, and stops with an error unless the first differs and the second agrees. Transformers uses the [right count](https://github.com/huggingface/transformers/blob/main/src/transformers/loss/loss_utils.py) when the trainer passes it (checked 23 December 2026). In your own loop, it is your job.
 
+### Padding and packing
+
+Rows in a batch must have the same length, so short ones are filled up. That is wasted work. Take four rows of 100, 40, 30 and 20 tokens. Padded to 100, they fill 400 places, and only 190 hold real tokens: 48%.
+
+**Packing** puts several short examples into one row. The 100 fills one row, and $40 + 30 + 20 = 90$ share a second. Now 190 of 200 places are used: 95%. Two things must be right:
+
+- **No example may look at its neighbour.** Otherwise the model answers one question with another customer's table in view. The attention needs a wall between them.
+- **Positions start again at 0** for each example, as they will when the model is used.
+
+In TRL you set `packing=True`. Its [guide](https://huggingface.co/docs/trl/reducing_memory_usage) says this is only for setups with FlashAttention or its variants (checked 23 December 2026). Follow that. Without it, the wall between examples may be missing, and the loss curve will not tell you.
+
+**Packing changes your training plan.** The batch size now counts packed rows. In 7.13 an average row had 102 tokens, so about 10 fit in a row of 1,024. A batch of 8 then holds about 80 examples and not 8. For 1,500 examples, one pass has $1{,}500 / 80 \approx 19$ updates, where it had 188. With the old learning rate and number of passes, that model may hardly be trained. Lower the batch size, or tune the rate again, and compare runs by updates and by tokens seen.
+
+If your rows have similar lengths, packing gains little. Sorting rows of similar length into the same batch is the simpler way.
+
 ## 5. When to stop
 
 One pass over the training rows is an **epoch**. In the first pass every row is new. From the second on, the model has seen them all, and it can lower the training loss in two ways: learn the task better, or remember the rows. The training loss cannot tell which. The held-out loss can, because remembering does not help there.
@@ -275,6 +290,26 @@ trainer = SFTTrainer(model="HuggingFaceTB/SmolLM2-135M-Instruct", args=args,
 ```
 
 By default there is **no** held-out loss at all: `eval_strategy` is `"no"` ([Transformers settings](https://huggingface.co/docs/transformers/main_classes/trainer), checked 23 December 2026). And the `eval_loss` it reports uses the same labels as training, so it has the same blind spots as the first of our three losses.
+
+### When the run stops halfway
+
+A rented machine can disappear at any time. The settings above save every 25 steps, so you can go on from there:
+
+```python
+trainer.train(resume_from_checkpoint=True)      # the newest checkpoint in output_dir
+```
+
+This loads the weights, Adam's averages, the place in the learning rate schedule and the place in the data. [Lesson 5.9](../05-deep-learning-vision-rl/09-training-loop.md) shows why each one matters. Here is what happens if you load only the weights and call `train()` again. Say the run stopped at step 200 of 325. The rate should be $(325 - 200)/325 = 38\%$ of the full rate. A new schedule starts with the warm-up and climbs back to 97%. Adam's averages are empty as well, so the first step moves every weight by the full rate of that moment (section 3). The loss may jump, and the total number of steps is wrong.
+
+Three settings can spoil it ([Transformers settings](https://huggingface.co/docs/transformers/main_classes/trainer), checked 23 December 2026):
+
+- `save_only_model=True` makes small checkpoints from which you **cannot** resume.
+- `ignore_data_skip=True` starts the data from the beginning. Some rows are then seen more often than others.
+- The patience counter of early stopping is not restored, unless you set `restore_callback_states_from_checkpoint=True`.
+
+With LoRA, a checkpoint holds the adapter and not the base model, so keep the exact name and version of the base. And copy checkpoints off the machine. A checkpoint on the disk that vanished helps nobody.
+
+**Test it before you need it.** Run 20 steps in one go. Then run 10, stop, resume, and run to 20 with the same settings. The two loss curves should agree closely after step 10. If there is a jump, something was not restored.
 
 ### Five checks the curve cannot do
 
