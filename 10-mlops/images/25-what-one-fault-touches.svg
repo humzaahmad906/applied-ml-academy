@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 250" width="790" height="250" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="A fault that starts on 14 October touches the labels of eight weekly lists and the features of four">
+<rect width="790" height="250" fill="#ffffff"/>
+<text x="16" y="26" font-size="15" font-weight="bold" fill="#0f172a">Fault: customer numbers go missing from Friday 14 October on</text>
+<text x="16" y="66" font-weight="bold" fill="#0f172a">Snapshot</text>
+<text x="16" y="110" font-weight="bold" fill="#0f172a">Features</text>
+<text x="16" y="154" font-weight="bold" fill="#0f172a">Label</text>
+<text x="177" y="66" text-anchor="middle" fill="#334155">5 Sep</text>
+<rect x="150" y="90" width="54" height="30" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="177" y="110" text-anchor="middle" fill="#15803d" font-size="12">fine</text>
+<rect x="150" y="134" width="54" height="30" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="177" y="154" text-anchor="middle" fill="#15803d" font-size="12">fine</text>
+<text x="239" y="66" text-anchor="middle" fill="#334155">12 Sep</text>
+<rect x="212" y="90" width="54" height="30" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="239" y="110" text-anchor="middle" fill="#15803d" font-size="12">fine</text>
+<rect x="212" y="134" width="54" height="30" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="239" y="154" text-anchor="middle" fill="#15803d" font-size="12">fine</text>
+<text x="301" y="66" text-anchor="middle" fill="#334155">19 Sep</text>
+<rect x="274" y="90" width="54" height="30" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="301" y="110" text-anchor="middle" fill="#15803d" font-size="12">fine</text>
+<rect x="274" y="134" width="54" height="30" rx="4" fill="#fee2e2" stroke="#b91c1c"/><text x="301" y="154" text-anchor="middle" fill="#b91c1c" font-size="12">broken</text>
+<text x="363" y="66" text-anchor="middle" fill="#334155">26 Sep</text>
+<rect x="336" y="90" width="54" height="30" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="363" y="110" text-anchor="middle" fill="#15803d" font-size="12">fine</text>
+<rect x="336" y="134" width="54" height="30" rx="4" fill="#fee2e2" stroke="#b91c1c"/><text x="363" y="154" text-anchor="middle" fill="#b91c1c" font-size="12">broken</text>
+<text x="425" y="66" text-anchor="middle" fill="#334155">3 Oct</text>
+<rect x="398" y="90" width="54" height="30" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="425" y="110" text-anchor="middle" fill="#15803d" font-size="12">fine</text>
+<rect x="398" y="134" width="54" height="30" rx="4" fill="#fee2e2" stroke="#b91c1c"/><text x="425" y="154" text-anchor="middle" fill="#b91c1c" font-size="12">broken</text>
+<text x="487" y="66" text-anchor="middle" fill="#334155">10 Oct</text>
+<rect x="460" y="90" width="54" height="30" rx="4" fill="#dcfce7" stroke="#15803d"/><text x="487" y="110" text-anchor="middle" fill="#15803d" font-size="12">fine</text>
+<rect x="460" y="134" width="54" height="30" rx="4" fill="#fee2e2" stroke="#b91c1c"/><text x="487" y="154" text-anchor="middle" fill="#b91c1c" font-size="12">broken</text>
+<text x="549" y="66" text-anchor="middle" fill="#334155">17 Oct</text>
+<rect x="522" y="90" width="54" height="30" rx="4" fill="#fee2e2" stroke="#b91c1c"/><text x="549" y="110" text-anchor="middle" fill="#b91c1c" font-size="12">broken</text>
+<rect x="522" y="134" width="54" height="30" rx="4" fill="#fee2e2" stroke="#b91c1c"/><text x="549" y="154" text-anchor="middle" fill="#b91c1c" font-size="12">broken</text>
+<text x="611" y="66" text-anchor="middle" fill="#334155">24 Oct</text>
+<rect x="584" y="90" width="54" height="30" rx="4" fill="#fee2e2" stroke="#b91c1c"/><text x="611" y="110" text-anchor="middle" fill="#b91c1c" font-size="12">broken</text>
+<rect x="584" y="134" width="54" height="30" rx="4" fill="#fee2e2" stroke="#b91c1c"/><text x="611" y="154" text-anchor="middle" fill="#b91c1c" font-size="12">broken</text>
+<text x="673" y="66" text-anchor="middle" fill="#334155">31 Oct</text>
+<rect x="646" y="90" width="54" height="30" rx="4" fill="#fee2e2" stroke="#b91c1c"/><text x="673" y="110" text-anchor="middle" fill="#b91c1c" font-size="12">broken</text>
+<rect x="646" y="134" width="54" height="30" rx="4" fill="#fee2e2" stroke="#b91c1c"/><text x="673" y="154" text-anchor="middle" fill="#b91c1c" font-size="12">broken</text>
+<text x="735" y="66" text-anchor="middle" fill="#334155">7 Nov</text>
+<rect x="708" y="90" width="54" height="30" rx="4" fill="#fee2e2" stroke="#b91c1c"/><text x="735" y="110" text-anchor="middle" fill="#b91c1c" font-size="12">broken</text>
+<rect x="708" y="134" width="54" height="30" rx="4" fill="#fee2e2" stroke="#b91c1c"/><text x="735" y="154" text-anchor="middle" fill="#b91c1c" font-size="12">broken</text>
+<line x1="519" y1="42" x2="519" y2="176" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="519" y="194" text-anchor="middle" fill="#b45309">fault starts</text>
+<text x="16" y="222" fill="#334155">Features look back, so only later snapshots see the broken lines.</text>
+<text x="16" y="241" fill="#334155">Labels look 30 days ahead, so snapshots from before the fault are hit too.</text></svg>

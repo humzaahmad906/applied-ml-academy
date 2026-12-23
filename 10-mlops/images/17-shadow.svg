@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" width="780" height="270" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#191919" role="img" aria-label="A request goes to the champion, whose answer goes back to the user. A copy with the same id goes through a queue to the candidate. Both answers are stored and joined later by id.">
+<rect width="780" height="270" fill="#ffffff"/>
+<g fill="none" stroke="#666666" stroke-width="1.5">
+<path d="M160 70 H242"/><path d="M410 70 H578"/>
+<path d="M100 98 V190 H162" stroke-dasharray="5 4"/>
+<path d="M290 190 H342" stroke-dasharray="5 4"/><path d="M510 190 H578" stroke-dasharray="5 4"/>
+<path d="M330 98 V130 H670 V152" stroke-dasharray="5 4"/>
+</g>
+<g fill="#666666">
+<path d="M241 65 L251 70 L241 75 Z"/><path d="M577 65 L587 70 L577 75 Z"/>
+<path d="M161 185 L171 190 L161 195 Z"/><path d="M341 185 L351 190 L341 195 Z"/><path d="M577 185 L587 190 L577 195 Z"/>
+<path d="M665 151 L675 151 L670 161 Z"/>
+</g>
+<g stroke-width="1.5">
+<rect x="30" y="42" width="130" height="56" rx="6" fill="#f1f1f1" stroke="#8a8a8a"/>
+<rect x="252" y="42" width="158" height="56" rx="6" fill="#e4effb" stroke="#257de0"/>
+<rect x="588" y="42" width="164" height="56" rx="6" fill="#e0f6f1" stroke="#00b894"/>
+<rect x="172" y="162" width="118" height="56" rx="6" fill="#f1f1f1" stroke="#8a8a8a"/>
+<rect x="352" y="162" width="158" height="56" rx="6" fill="#fdeee6" stroke="#f47230"/>
+<rect x="588" y="162" width="164" height="56" rx="6" fill="#f1f1f1" stroke="#8a8a8a"/>
+</g>
+<g text-anchor="middle">
+<text x="95" y="66" font-weight="bold">Request</text><text x="95" y="84">gets an id</text>
+<text x="331" y="66" font-weight="bold">Champion</text><text x="331" y="84">version 3</text>
+<text x="670" y="66" font-weight="bold">User</text><text x="670" y="84">sees only this answer</text>
+<text x="231" y="186" font-weight="bold">Queue</text><text x="231" y="204">full? drop, count</text>
+<text x="431" y="186" font-weight="bold">Candidate</text><text x="431" y="204">version 4, read-only</text>
+<text x="670" y="186" font-weight="bold">Log</text><text x="670" y="204">joined by id, later</text>
+</g>
+<text x="112" y="150">copy, same id</text>
+<text x="30" y="250">Solid line: the user waits for it. Dashed line: nobody waits for it.</text>
+</svg>

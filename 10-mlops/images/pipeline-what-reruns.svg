@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 270" width="740" height="270" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<title id="t">Which steps run after two different changes</title>
+<desc id="d">New training setting: load and features are skipped, train and report run, 12 minutes. Comment in the features code: load is skipped, features runs, train and report are skipped, 6 minutes.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="740" height="270" fill="#ffffff"/>
+<text x="20" y="30" font-weight="bold" fill="#0f172a">New training setting: 12 of 19 minutes</text>
+<path d="M170 90L200 90" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M353 90L383 90" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M536 90L566 90" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M278 72C330 46 580 46 641 69" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="20" y="72" width="150" height="36" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/><text x="95" y="95" text-anchor="middle" fill="#0f172a">load: skipped</text>
+<rect x="203" y="72" width="150" height="36" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/><text x="278" y="95" text-anchor="middle" fill="#0f172a">features: skipped</text>
+<rect x="386" y="72" width="150" height="36" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/><text x="461" y="95" text-anchor="middle" fill="#0f172a">train: runs, 10 min</text>
+<rect x="569" y="72" width="150" height="36" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/><text x="644" y="95" text-anchor="middle" fill="#0f172a">report: runs, 2 min</text>
+<text x="20" y="160" font-weight="bold" fill="#0f172a">Comment in the features code: 6 of 19 minutes</text>
+<path d="M170 220L200 220" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M353 220L383 220" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M536 220L566 220" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M278 202C330 176 580 176 641 199" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="20" y="202" width="150" height="36" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/><text x="95" y="225" text-anchor="middle" fill="#0f172a">load: skipped</text>
+<rect x="203" y="202" width="150" height="36" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/><text x="278" y="225" text-anchor="middle" fill="#0f172a">features: runs, 6 min</text>
+<rect x="386" y="202" width="150" height="36" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/><text x="461" y="225" text-anchor="middle" fill="#0f172a">train: skipped</text>
+<rect x="569" y="202" width="150" height="36" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/><text x="644" y="225" text-anchor="middle" fill="#0f172a">report: skipped</text>
+<text x="20" y="257" fill="#475569">The new rows file has the same contents, so the change stops after features.</text></svg>

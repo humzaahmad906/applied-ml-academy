@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#374151"/></marker></defs>
+  <rect width="760" height="290" fill="#ffffff"/>
+  <g stroke-width="1.5">
+    <rect x="20" y="100" width="120" height="60" rx="6" fill="#f3f4f6" stroke="#6b7280"/>
+    <rect x="240" y="100" width="200" height="60" rx="6" fill="#bfdbfe" stroke="#1d4ed8"/>
+    <rect x="240" y="210" width="200" height="60" rx="6" fill="#fed7aa" stroke="#c2410c"/>
+    <rect x="590" y="100" width="150" height="60" rx="6" fill="#f3f4f6" stroke="#6b7280"/>
+    <rect x="590" y="210" width="150" height="60" rx="6" fill="#f3f4f6" stroke="#6b7280"/>
+  </g>
+  <g text-anchor="middle" fill="#1f2937">
+    <text x="80" y="126">Raw orders</text><text x="80" y="146" font-size="12" fill="#4b5563">every line</text>
+    <text x="340" y="126" font-weight="bold">Offline: history</text><text x="340" y="146" font-size="12" fill="#4b5563">every value, both times</text>
+    <text x="340" y="236" font-weight="bold">Online: latest</text><text x="340" y="256" font-size="12" fill="#4b5563">one row per customer</text>
+    <text x="665" y="126">Training rows</text><text x="665" y="146" font-size="12" fill="#4b5563">many old moments</text>
+    <text x="665" y="236">Service</text><text x="665" y="256" font-size="12" fill="#4b5563">one customer, now</text>
+    <text x="190" y="120" font-size="12">write</text>
+    <text x="515" y="120" font-size="12">as-of join</text>
+    <text x="515" y="230" font-size="12">look up, check age</text>
+  </g>
+  <text x="352" y="190" font-size="12" fill="#1f2937">publish: newest known value</text>
+  <g stroke="#374151" stroke-width="2" marker-end="url(#a)">
+    <line x1="140" y1="130" x2="238" y2="130"/><line x1="440" y1="130" x2="588" y2="130"/>
+    <line x1="340" y1="160" x2="340" y2="208"/><line x1="440" y1="240" x2="588" y2="240"/>
+  </g>
+  <text x="20" y="32" font-size="16" font-weight="bold" fill="#1f2937">One calculation, two places to read it</text>
+  <text x="20" y="56" fill="#4b5563">The online table is filled from the history, never computed on its own.</text>
+</svg>

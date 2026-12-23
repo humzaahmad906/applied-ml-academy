@@ -1,0 +1,145 @@
+# Lesson 10.14: small tests on pull requests, full training on main and at night, release by hand.
+# It has never been run. To use it, copy it to .github/workflows/model.yml.
+# It expects changes_lab.py in tools/, and your own modules shop.pipeline and shop.release.
+
+name: model
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 2 * * *"          # 02:17 UTC, away from the busy full hour
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Registered version to release
+        required: true
+      why:
+        description: Reason, for the history
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  choose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      small_train: ${{ steps.jobs.outputs.small_train }}
+      service: ${{ steps.jobs.outputs.service }}
+      gate: ${{ steps.jobs.outputs.gate }}
+      release: ${{ steps.jobs.outputs.release }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: jobs
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
+        run: |
+          if [ "$EVENT" = "pull_request" ] || [ "$EVENT" = "push" ]; then
+            git diff --name-only --no-renames -z "$BASE" HEAD > "$RUNNER_TEMP/changed"
+          else
+            : > "$RUNNER_TEMP/changed"
+          fi
+          python3 tools/changes_lab.py --trigger "$EVENT" < "$RUNNER_TEMP/changed" >> "$GITHUB_OUTPUT"
+
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - run: uv run ruff check
+      - run: uv run pytest tests/unit
+
+  small-train:
+    needs: [choose, unit]
+    if: needs.choose.outputs.small_train == 'true' || needs.choose.outputs.service == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - run: uv run pytest tests/small          # invented orders: train, save, load, serve
+
+  train-and-gate:
+    needs: [choose, unit]
+    if: needs.choose.outputs.gate == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment: training                       # allow only the branch main here
+    concurrency:
+      group: training
+    permissions:
+      contents: read
+      id-token: write                           # ask GitHub for a signed note, lesson 9.12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.TRAINING_ROLE }}
+          aws-region: ${{ vars.AWS_REGION }}
+      # Check the data, train, run the gate. Register the model, with the gate's answer in its record.
+      # A refused model must end with an exit code other than 0.
+      - run: uv run python -m shop.pipeline --code "$GITHUB_SHA"
+
+  release:
+    needs: [choose, unit]
+    if: needs.choose.outputs.release == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production                     # set required reviewers here
+    concurrency:
+      group: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.RELEASE_ROLE }}
+          aws-region: ${{ vars.AWS_REGION }}
+      # Refuse a version whose record says that the gate failed. Then move the alias. No training.
+      - env:
+          VERSION: ${{ inputs.version }}
+          WHY: ${{ inputs.why }}
+          WHO: ${{ github.actor }}
+        run: uv run python -m shop.release --version "$VERSION" --who "$WHO" --why "$WHY"
+
+  all-checks:                                   # the only check that you mark as required
+    needs: [choose, unit, small-train]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - shell: bash
+        env:
+          CHOOSE: ${{ needs.choose.result }}
+          UNIT: ${{ needs.unit.result }}
+          SMALL: ${{ needs.small-train.result }}
+          WANTED: ${{ needs.choose.outputs.small_train == 'true' || needs.choose.outputs.service == 'true' }}
+        run: |
+          test "$CHOOSE" = "success"
+          test "$UNIT" = "success"
+          test "$SMALL" = "success" || { test "$SMALL" = "skipped" && test "$WANTED" = "false"; }

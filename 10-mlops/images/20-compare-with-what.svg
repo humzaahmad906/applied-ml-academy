@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A time line. This Monday can be compared with last week, which finds sudden breaks, with the same week last year, which removes the season, or with all training weeks, which shows what the model has seen."><rect width="780" height="300" fill="#ffffff"/>
+<path d="M30 150 H750" stroke="#666666" stroke-width="1.5"/><path d="M749 145 L749 155 L758 150 Z" fill="#666666"/>
+<rect x="60" y="134" width="330" height="32" rx="6" fill="#e8e8e8" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="225" y="155" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">training weeks</text>
+<rect x="318" y="128" width="16" height="44" rx="3" fill="#00b894" fill-opacity="0.55" stroke="#00b894" stroke-width="1.5"/>
+<rect x="672" y="128" width="16" height="44" rx="3" fill="#257de0" fill-opacity="0.45" stroke="#257de0" stroke-width="1.5"/>
+<rect x="700" y="128" width="16" height="44" rx="3" fill="#f47230" fill-opacity="0.6" stroke="#f47230" stroke-width="1.5"/>
+<text x="722" y="118" font-size="13" font-weight="bold" fill="#191919" text-anchor="end">this Monday</text>
+<path d="M704 172 V200 H326 V176" stroke="#00b894" stroke-width="1.5" fill="none"/><path d="M321 180 L331 180 L326 172 Z" fill="#00b894"/>
+<text x="515" y="220" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">same week last year, 52 weeks back</text>
+<text x="515" y="238" font-size="12" fill="#666666" text-anchor="middle">removes the season</text>
+<path d="M712 172 V262 H680 V176" stroke="#257de0" stroke-width="1.5" fill="none"/><path d="M675 180 L685 180 L680 172 Z" fill="#257de0"/>
+<text x="670" y="262" font-size="13" font-weight="bold" fill="#191919" text-anchor="end">last week</text>
+<text x="670" y="279" font-size="12" fill="#666666" text-anchor="end">finds sudden breaks, forgets them later</text>
+<path d="M708 100 V70 H225 V126" stroke="#8a8a8a" stroke-width="1.5" fill="none"/><path d="M220 125 L230 125 L225 133 Z" fill="#8a8a8a"/>
+<text x="466" y="42" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">all training weeks</text>
+<text x="466" y="60" font-size="12" fill="#666666" text-anchor="middle">what the model has seen, with all seasons mixed</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 290" width="780" height="290" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Two pointer files kept in Git. Both name the same stored January and February files. Each names its own version of the March file."><rect width="780" height="290" fill="#ffffff"/>
+<text x="130" y="28" font-size="14" fill="#666666" text-anchor="middle">Git: small pointer files</text><text x="620" y="28" font-size="14" fill="#666666" text-anchor="middle">Store: files named by their hash</text><path d="M390 15 V275" stroke="#cccccc" stroke-dasharray="4 4"/>
+<rect x="30" y="70" width="200" height="60" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="130.0" y="96.0" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Version of 28 March</text><text x="130.0" y="114.0" font-size="13" fill="#191919" text-anchor="middle">3 file names, 3 hashes</text>
+<rect x="30" y="180" width="200" height="60" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="130.0" y="206.0" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Version of 4 April</text><text x="130.0" y="224.0" font-size="13" fill="#191919" text-anchor="middle">3 file names, 3 hashes</text>
+<rect x="520" y="45" width="200" height="48" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="620.0" y="65.0" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">January</text><text x="620.0" y="83.0" font-size="13" fill="#191919" text-anchor="middle">one copy, used twice</text>
+<rect x="520" y="105" width="200" height="48" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="620.0" y="125.0" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">February</text><text x="620.0" y="143.0" font-size="13" fill="#191919" text-anchor="middle">one copy, used twice</text>
+<rect x="520" y="165" width="200" height="48" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="620.0" y="185.0" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">March, first version</text><text x="620.0" y="203.0" font-size="13" fill="#191919" text-anchor="middle">never overwritten</text>
+<rect x="520" y="225" width="200" height="48" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="620.0" y="245.0" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">March, after late lines</text><text x="620.0" y="263.0" font-size="13" fill="#191919" text-anchor="middle">a new file</text>
+<path d="M230 100 L511.1 70.0" stroke="#257de0" stroke-width="1.5"/><path d="M511.6 74.9 L510.5 65.0 L520 69 Z" fill="#257de0"/>
+<path d="M230 210 L511.8 80.8" stroke="#f47230" stroke-width="1.5"/><path d="M513.9 85.3 L509.7 76.2 L520 77 Z" fill="#f47230"/>
+<path d="M230 100 L511.0 128.1" stroke="#257de0" stroke-width="1.5"/><path d="M510.5 133.1 L511.5 123.1 L520 129 Z" fill="#257de0"/>
+<path d="M230 210 L511.3 139.2" stroke="#f47230" stroke-width="1.5"/><path d="M512.5 144.0 L510.1 134.3 L520 137 Z" fill="#f47230"/>
+<path d="M230 100 L511.4 186.4" stroke="#257de0" stroke-width="1.5"/><path d="M509.9 191.1 L512.9 181.6 L520 189 Z" fill="#257de0"/>
+<path d="M230 210 L511.1 247.8" stroke="#f47230" stroke-width="1.5"/><path d="M510.4 252.8 L511.7 242.8 L520 249 Z" fill="#f47230"/>
+</svg>
