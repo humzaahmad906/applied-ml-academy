@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222">
+<title>One column file with three row groups and a footer, and the parts read for id = 150</title>
+<rect width="860" height="330" fill="#fff"/>
+<text x="30" y="32" font-weight="bold" font-size="15">One file, from first byte to last. Question: the sum of qty where id = 150</text>
+<text x="135" y="76" text-anchor="middle" font-weight="bold">row group 1</text>
+<rect x="30" y="90" width="60" height="70" fill="#e9edf2" stroke="#889" stroke-width="1"/>
+<text x="60.0" y="130" text-anchor="middle">id</text>
+<rect x="90" y="90" width="90" height="70" fill="#e9edf2" stroke="#889" stroke-width="1"/>
+<text x="135.0" y="130" text-anchor="middle">city</text>
+<rect x="180" y="90" width="60" height="70" fill="#e9edf2" stroke="#889" stroke-width="1"/>
+<text x="210.0" y="130" text-anchor="middle">qty</text>
+<text x="135" y="182" text-anchor="middle" font-size="13">id from 1 to 100</text>
+<text x="135" y="201" text-anchor="middle" font-size="13" fill="#556">cannot hold 150: skip</text>
+<text x="365" y="76" text-anchor="middle" font-weight="bold">row group 2</text>
+<rect x="260" y="90" width="60" height="70" fill="#f6c98a" stroke="#a85a00" stroke-width="3"/>
+<text x="290.0" y="130" text-anchor="middle">id</text>
+<rect x="320" y="90" width="90" height="70" fill="#e9edf2" stroke="#889" stroke-width="1"/>
+<text x="365.0" y="130" text-anchor="middle">city</text>
+<rect x="410" y="90" width="60" height="70" fill="#f6c98a" stroke="#a85a00" stroke-width="3"/>
+<text x="440.0" y="130" text-anchor="middle">qty</text>
+<text x="365" y="182" text-anchor="middle" font-size="13">id from 101 to 200</text>
+<text x="365" y="201" text-anchor="middle" font-size="13" fill="#a85a00">may hold 150: read</text>
+<text x="595" y="76" text-anchor="middle" font-weight="bold">row group 3</text>
+<rect x="490" y="90" width="60" height="70" fill="#e9edf2" stroke="#889" stroke-width="1"/>
+<text x="520.0" y="130" text-anchor="middle">id</text>
+<rect x="550" y="90" width="90" height="70" fill="#e9edf2" stroke="#889" stroke-width="1"/>
+<text x="595.0" y="130" text-anchor="middle">city</text>
+<rect x="640" y="90" width="60" height="70" fill="#e9edf2" stroke="#889" stroke-width="1"/>
+<text x="670.0" y="130" text-anchor="middle">qty</text>
+<text x="595" y="182" text-anchor="middle" font-size="13">id from 201 to 300</text>
+<text x="595" y="201" text-anchor="middle" font-size="13" fill="#556">cannot hold 150: skip</text>
+<rect x="720" y="90" width="110" height="70" fill="#cfe3f7" stroke="#1f5f99" stroke-width="3"/>
+<text x="775.0" y="130" text-anchor="middle">footer</text>
+<text x="775" y="182" text-anchor="middle" font-size="13">places, sizes,</text><text x="775" y="201" text-anchor="middle" font-size="13">min and max</text>
+<rect x="30" y="238" width="22" height="16" fill="#cfe3f7" stroke="#1f5f99" stroke-width="2"/><text x="62" y="251">Read first: the footer says where every piece is and which values it can hold.</text>
+<rect x="30" y="266" width="22" height="16" fill="#f6c98a" stroke="#a85a00" stroke-width="2"/><text x="62" y="279">Read next: the two needed columns, in the one group that may match.</text>
+<rect x="30" y="294" width="22" height="16" fill="#e9edf2" stroke="#889"/><text x="62" y="307">Never read. The reader jumps over these bytes.</text>
+</svg>
