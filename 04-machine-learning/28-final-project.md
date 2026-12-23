@@ -14,7 +14,7 @@ The shop is invented. It sells a subscription that renews once a year. Today is 
 2. **Forecast.** How many support workers do we need on each of the next 28 days?
 3. **Decide.** Who should get our retention offer?
 
-The three questions look alike. They are not. The first needs a good probability, and the second a good range. The third asks what an action *changes*, and no prediction can answer that alone ([lesson 4.21](21-predicting-is-not-changing.md)).
+The first question needs a good probability, and the second a good range. The third asks what an action *changes*, and no prediction can answer that alone ([lesson 4.21](21-predicting-is-not-changing.md)).
 
 | File | What it is |
 |---|---|
@@ -191,7 +191,7 @@ You get your method next to "last week", the share of days inside the 80% range,
 
 ## 6. Step 4: who gets the offer?
 
-Three tables could answer this. Look at all three, by changing `EXPERIMENT`, and then decide which ones you may believe. A larger table, or a nicer result, is no reason. *How each person came to get the offer* is.
+Three tables could answer this. Look at all three, by changing `EXPERIMENT`, and then decide which ones you may believe. What counts is *how each person came to get the offer*.
 
 > Run it yourself: `python project.py offer`
 
@@ -294,6 +294,6 @@ One point for each line that you can **show**.
 - Three questions, three tools: a calibrated probability, a tested range, and a randomised test.
 - Check the data before the model. Ask when each column was known, what one row is, and how each person came to be treated.
 - Put a plan without a model beside every model. If the model does not win clearly, use the plan.
-- Costs turn a prediction into a decision, and they belong in the plan, not at the end.
+- Costs turn a prediction into a decision. Fix them in the plan.
 
 This is the end of the Machine Learning course. The next one, Deep Learning, Vision and Reinforcement Learning, replaces the columns that you made by hand with features that a network learns by itself.
