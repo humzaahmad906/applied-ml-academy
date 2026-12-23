@@ -52,8 +52,6 @@ That is below 400. The average customer leaves $10 - 2 - 0.02 \times 290 = 2.20$
 
 Nobody in this table uses 290 requests. The average describes a customer who does not exist. One heavy user eats the margin of more than five light ones ($32 / 6 = 5.3$).
 
-A web page with a form hardly has this problem, because one more click costs almost nothing. A model is paid for at every request.
-
 ### How many heavy users can the plan carry?
 
 Let $s$ be the share of heavy users. The plan breaks even when the light users exactly pay for them:
