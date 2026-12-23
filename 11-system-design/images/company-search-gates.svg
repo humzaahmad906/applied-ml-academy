@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>The path of a question, with two permission checks</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+  <rect width="760" height="300" fill="#ffffff"/>
+  <g fill="#eef3f8" stroke="#4a6a8a">
+    <rect x="15" y="60" width="110" height="60" rx="6"/><rect x="315" y="60" width="110" height="60" rx="6"/><rect x="635" y="60" width="110" height="60" rx="6"/>
+  </g>
+  <g fill="#fdeedd" stroke="#b36b1e" stroke-width="2">
+    <rect x="165" y="60" width="110" height="60" rx="6"/><rect x="465" y="60" width="130" height="60" rx="6"/>
+  </g>
+  <g fill="#f4f4f4" stroke="#888">
+    <rect x="165" y="215" width="110" height="60" rx="6"/><rect x="315" y="215" width="110" height="60" rx="6"/><rect x="465" y="215" width="130" height="60" rx="6"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="70" y="87">Question</text><text x="70" y="106">and user</text>
+    <text x="220" y="87">Search, only</text><text x="220" y="106">allowed groups</text>
+    <text x="370" y="87">Rerank,</text><text x="370" y="106">keep 20</text>
+    <text x="530" y="87">Ask the source:</text><text x="530" y="106">allowed now?</text>
+    <text x="690" y="87">Model writes</text><text x="690" y="106">from 8 pieces</text>
+    <text x="220" y="242">Index with</text><text x="220" y="260">group labels</text>
+    <text x="370" y="242">Embed and</text><text x="370" y="260">label changes</text>
+    <text x="530" y="242">Documents and</text><text x="530" y="260">permissions</text>
+    <text x="220" y="40" font-weight="bold" fill="#b36b1e">Check 1: to find</text>
+    <text x="530" y="40" font-weight="bold" fill="#b36b1e">Check 2: to be safe</text>
+    <text x="370" y="170" fill="#666">labels may be late</text>
+    <text x="600" y="170" fill="#666">never late</text>
+  </g>
+  <g stroke="#444" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="125" y1="90" x2="163" y2="90"/><line x1="275" y1="90" x2="313" y2="90"/><line x1="425" y1="90" x2="463" y2="90"/><line x1="595" y1="90" x2="633" y2="90"/>
+    <line x1="465" y1="245" x2="427" y2="245"/><line x1="315" y1="245" x2="277" y2="245"/>
+    <line x1="220" y1="215" x2="220" y2="122"/><line x1="530" y1="215" x2="530" y2="122"/>
+  </g>
+</svg>
