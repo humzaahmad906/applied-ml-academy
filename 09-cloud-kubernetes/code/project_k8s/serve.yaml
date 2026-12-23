@@ -1,0 +1,84 @@
+# One version of the service: Deployment, Service and autoscaler.
+# lab.py fills in $version, so v1 and v2 differ in nothing else.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: serve-$version
+  namespace: ama
+spec:
+  # No "replicas" here: that number belongs to the autoscaler below.
+  selector:
+    matchLabels: {app: serve, version: $version}
+  strategy:
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  template:
+    metadata:
+      labels: {app: serve, version: $version}
+    spec:
+      automountServiceAccountToken: false
+      # Longer than the drain plus the longest request.
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: model
+          image: model-service:1.0.0
+          imagePullPolicy: Never
+          ports: [{containerPort: 8080}]
+          env:
+            - {name: MODEL_PATH, value: /model/$version/model.json}
+            - {name: WORK_MS, value: "50"}
+            - {name: DRAIN_SECONDS, value: "10"}
+          resources:
+            requests: {cpu: 500m, memory: 256Mi}
+            limits: {memory: 512Mi}
+          startupProbe:
+            httpGet: {path: /ready, port: 8080}
+            periodSeconds: 1
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /ready, port: 8080}
+            periodSeconds: 2
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet: {path: /live, port: 8080}
+            periodSeconds: 10
+            timeoutSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: models, mountPath: /model, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: models
+          persistentVolumeClaim: {claimName: models, readOnly: true}
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: serve-$version
+  namespace: ama
+spec:
+  selector: {app: serve, version: $version}
+  ports: [{port: 80, targetPort: 8080}]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: serve-$version
+  namespace: ama
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: serve-$version}
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 60}

@@ -1,0 +1,32 @@
+# One copy of the shipped image, with the model mounted from the host. Not started yet.
+#   export IMAGE=localhost:5001/model-service@sha256:...
+#   docker compose up -d --wait
+
+services:
+  model:
+    image: ${IMAGE:?set IMAGE to the full name with its digest}
+    ports: ["127.0.0.1:${HOST_PORT:-8080}:8080"]
+    volumes:
+      - type: bind
+        source: ${MODEL_DIR:-./model}
+        target: /model
+        read_only: true
+        bind:
+          create_host_path: false
+    environment:
+      DRAIN_SECONDS: ${DRAIN_SECONDS:-3}
+      WAIT_MS: ${WAIT_MS:-0}
+    stop_grace_period: 10s
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    memswap_limit: 1g
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/ready', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+      start_interval: 1s

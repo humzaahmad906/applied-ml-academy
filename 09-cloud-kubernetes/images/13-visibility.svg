@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Concept drawing: worker A receives a message at 0 seconds and works until 90. The message is hidden only until 60, so worker B receives it at 60 and works until 150. Both charge the customer.">
+  <rect width="760" height="250" fill="#ffffff"/>
+  <text x="20" y="28" font-size="15" fill="#222">The work takes 90 s, the message is hidden for 60 s</text>
+  <g fill="#222">
+    <text x="20" y="77">message</text>
+    <text x="20" y="127">worker A</text>
+    <text x="20" y="177">worker B</text>
+  </g>
+  <rect x="110" y="58" width="220" height="30" fill="#bbbbbb"/>
+  <rect x="334" y="58" width="218" height="30" fill="#bbbbbb"/>
+  <rect x="110" y="108" width="333" height="30" fill="#4477aa"/>
+  <rect x="332" y="158" width="333" height="30" fill="#aa3355"/>
+  <g fill="#222" text-anchor="middle">
+    <text x="220" y="78">hidden for A</text>
+    <text x="443" y="78">hidden for B</text>
+  </g>
+  <g fill="#ffffff" text-anchor="middle">
+    <text x="221" y="128">works, charges at 90</text>
+    <text x="499" y="178">works, charges at 150</text>
+  </g>
+  <path d="M332 50 V204" stroke="#222" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M110 208 H690 M110 204 V212 M332 204 V212 M443 204 V212 M554 204 V212 M665 204 V212" stroke="#222" fill="none"/>
+  <g fill="#222" text-anchor="middle">
+    <text x="110" y="230">0 s</text>
+    <text x="332" y="230">60</text>
+    <text x="443" y="230">90</text>
+    <text x="554" y="230">120</text>
+    <text x="665" y="230">150</text>
+  </g>
+</svg>

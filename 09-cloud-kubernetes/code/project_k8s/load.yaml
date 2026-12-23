@@ -1,0 +1,26 @@
+# Sends traffic from inside the cluster. lab.py fills in the settings.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: load
+  namespace: ama
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: load
+          image: model-service:1.0.0
+          imagePullPolicy: Never
+          command: ["python", "/load/load.py", "$rate", "$seconds"]
+          env:
+            - {name: HOST, value: front.envoy-gateway-system.svc.cluster.local}
+          resources:
+            requests: {cpu: 200m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          volumeMounts: [{name: load, mountPath: /load}]
+      volumes:
+        - name: load
+          configMap: {name: load}

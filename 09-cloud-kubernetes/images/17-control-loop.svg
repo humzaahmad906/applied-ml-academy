@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+  <title id="t">Every part of the cluster talks only to the API server</title>
+  <desc id="d">You write what you want into the API server. The deployment controller, the replicaset controller, the scheduler and the kubelets each read from it and write back to it. None of them calls another one directly.</desc>
+  <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#55626e"/></marker></defs>
+  <rect width="760" height="330" fill="#ffffff"/>
+  <rect x="180" y="130" width="400" height="66" rx="8" fill="#cfe0f0" stroke="#2f6fa8"/>
+  <text x="380" y="157" text-anchor="middle" font-weight="bold" fill="#22303c">API server, with its database</text>
+  <text x="380" y="180" text-anchor="middle" fill="#22303c">what is wanted, and what is there</text>
+  <g stroke="#55626e" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)">
+    <line x1="260" y1="84" x2="260" y2="126"/><line x1="500" y1="84" x2="500" y2="126"/>
+    <line x1="260" y1="200" x2="260" y2="242"/><line x1="500" y1="200" x2="500" y2="242"/>
+  </g>
+  <line x1="92" y1="163" x2="176" y2="163" stroke="#55626e" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="58" y="168" text-anchor="middle" font-weight="bold" fill="#22303c">You</text>
+  <g fill="#d9ead5" stroke="#4c7a45">
+    <rect x="160" y="24" width="200" height="56" rx="6"/><rect x="400" y="24" width="200" height="56" rx="6"/>
+    <rect x="160" y="246" width="200" height="56" rx="6"/><rect x="400" y="246" width="200" height="56" rx="6"/>
+  </g>
+  <g text-anchor="middle" fill="#22303c">
+    <text x="260" y="47" font-weight="bold">Deployment controller</text><text x="260" y="68" font-size="12">which version, how many</text>
+    <text x="500" y="47" font-weight="bold">ReplicaSet controller</text><text x="500" y="68" font-size="12">creates and deletes pods</text>
+    <text x="260" y="269" font-weight="bold">Scheduler</text><text x="260" y="290" font-size="12">gives each pod a node</text>
+    <text x="500" y="269" font-weight="bold">Kubelet, one per node</text><text x="500" y="290" font-size="12">starts containers, reports back</text>
+  </g>
+</svg>

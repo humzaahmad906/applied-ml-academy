@@ -1,0 +1,12 @@
+# A kind cluster on your own machine: one control plane, two workers. Not created yet.
+#   mkdir -p shared && kind create cluster --config cluster.yaml
+# Both workers see the same host folder, so a pod on either one finds the model.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: ama
+nodes:
+  - role: control-plane
+  - role: worker
+    extraMounts: [{hostPath: ./shared, containerPath: /shared}]
+  - role: worker
+    extraMounts: [{hostPath: ./shared, containerPath: /shared}]

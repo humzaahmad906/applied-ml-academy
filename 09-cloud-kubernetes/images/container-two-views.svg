@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+  <title id="t">One process, seen from the host and from inside the container</title>
+  <desc id="d">The host sees the process under a large number next to its other processes. The container sees the same process as number 1. Both run on one kernel.</desc>
+  <rect width="760" height="380" fill="#ffffff"/>
+  <rect x="20" y="20" width="330" height="230" rx="8" fill="#f4f6f8" stroke="#8a97a5"/>
+  <text x="40" y="48" font-weight="bold" fill="#22303c">What the host sees</text>
+  <g fill="#22303c">
+    <text x="40" y="84">PID 1</text><text x="130" y="84">systemd</text>
+    <text x="40" y="114">PID 900</text><text x="130" y="114">sshd</text>
+    <text x="40" y="190">PID 5000</text><text x="130" y="190">docker daemon</text>
+  </g>
+  <rect x="32" y="130" width="300" height="34" rx="5" fill="#fde7cf" stroke="#c8761a"/>
+  <text x="40" y="152" fill="#22303c">PID 4242</text><text x="130" y="152" fill="#22303c">python serve.py</text>
+  <text x="40" y="228" fill="#55626e">files under /, every process, every network card</text>
+
+  <rect x="410" y="20" width="330" height="230" rx="8" fill="#eaf3fb" stroke="#2f6fa8" stroke-dasharray="7 4"/>
+  <text x="430" y="48" font-weight="bold" fill="#22303c">What the container sees</text>
+  <rect x="422" y="130" width="300" height="34" rx="5" fill="#fde7cf" stroke="#c8761a"/>
+  <text x="430" y="152" fill="#22303c">PID 1</text><text x="520" y="152" fill="#22303c">python serve.py</text>
+  <text x="430" y="228" fill="#55626e">its own /, its own PIDs, its own network card</text>
+
+  <line x1="334" y1="147" x2="420" y2="147" stroke="#c8761a" stroke-width="2"/>
+  <text x="377" y="138" text-anchor="middle" font-size="12" fill="#8a4d0c">same one</text>
+
+  <rect x="20" y="285" width="720" height="70" rx="8" fill="#e6efe4" stroke="#4c7a45"/>
+  <text x="380" y="314" text-anchor="middle" font-weight="bold" fill="#22303c">One Linux kernel</text>
+  <text x="380" y="338" text-anchor="middle" fill="#22303c">namespaces decide what a process sees, cgroups decide how much it may use</text>
+  <line x1="185" y1="250" x2="185" y2="285" stroke="#8a97a5" stroke-width="2"/>
+  <line x1="575" y1="250" x2="575" y2="285" stroke="#2f6fa8" stroke-width="2"/>
+</svg>

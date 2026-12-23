@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Clients call one endpoint address. The endpoint sends 90 percent of the requests to the blue deployment and 10 percent to the green one. Both deployments run machines and both are billed">
+  <defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444"/></marker></defs>
+  <rect width="760" height="300" fill="#ffffff"/>
+  <text x="380" y="28" text-anchor="middle" font-size="15">One endpoint, two deployments</text>
+  <rect x="20" y="120" width="110" height="60" rx="6" fill="#f7f7f7" stroke="#888" stroke-width="1.5"/>
+  <text x="75" y="155" text-anchor="middle">Clients</text>
+  <rect x="200" y="95" width="180" height="110" rx="8" fill="#e8f0fb" stroke="#3b6fb0" stroke-width="1.5"/>
+  <text x="290" y="125" text-anchor="middle">Endpoint</text>
+  <text x="290" y="150" text-anchor="middle" font-size="13" fill="#444">address, login, split</text>
+  <text x="290" y="175" text-anchor="middle" font-size="13" fill="#444">no machine of its own</text>
+  <rect x="500" y="55" width="240" height="80" rx="8" fill="#dfeaf8" stroke="#3b6fb0" stroke-width="1.5"/>
+  <text x="620" y="86" text-anchor="middle">Deployment blue</text>
+  <text x="620" y="111" text-anchor="middle" font-size="13" fill="#444">model v1, 1 machine, billed</text>
+  <rect x="500" y="165" width="240" height="80" rx="8" fill="#e6f4ea" stroke="#3d8b57" stroke-width="1.5"/>
+  <text x="620" y="196" text-anchor="middle">Deployment green</text>
+  <text x="620" y="221" text-anchor="middle" font-size="13" fill="#444">model v2, 1 machine, billed</text>
+  <g stroke="#444" stroke-width="1.5" fill="none">
+    <path d="M132,150 L197,150" marker-end="url(#a)"/>
+    <path d="M382,135 L497,97" marker-end="url(#a)"/>
+    <path d="M382,165 L497,203" marker-end="url(#a)"/>
+  </g>
+  <text x="432" y="98" text-anchor="middle" font-size="13">90%</text>
+  <text x="432" y="212" text-anchor="middle" font-size="13">10%</text>
+  <text x="380" y="282" text-anchor="middle" font-size="13" fill="#555">With 0% of the requests, green still costs the same.</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#22303c" role="img" aria-labelledby="t d">
+  <title id="t">One trace, three signals</title>
+  <desc id="d">A trace shows one request as nested bars: the router, the wait for a free thread, and the prediction. The same trace id stands in the log line, and the metric counts the request together with all others.</desc>
+  <rect width="760" height="270" fill="#ffffff"/>
+  <text x="20" y="28" font-weight="bold">One request as a trace (invented example)</text>
+  <text x="20" y="66">router</text>
+  <rect x="150" y="48" width="560" height="28" rx="4" fill="#cfe0f0" stroke="#2f6fa8"/>
+  <text x="430" y="67" text-anchor="middle">480 ms</text>
+  <text x="20" y="104">waits inside</text>
+  <rect x="170" y="86" width="440" height="28" rx="4" fill="#fde7cf" stroke="#c8761a"/>
+  <text x="390" y="105" text-anchor="middle">390 ms: no free thread</text>
+  <text x="20" y="142">predict</text>
+  <rect x="610" y="124" width="80" height="28" rx="4" fill="#d9ead5" stroke="#4c7a45"/>
+  <text x="650" y="143" text-anchor="middle">70 ms</text>
+  <line x1="20" y1="172" x2="740" y2="172" stroke="#55626e" stroke-dasharray="5 4"/>
+  <text x="20" y="200" font-weight="bold">Log</text>
+  <text x="150" y="200" font-size="13">one line for this request, with the same trace id: what exactly happened?</text>
+  <text x="20" y="226" font-weight="bold">Metric</text>
+  <text x="150" y="226" font-size="13">+1 in the bucket "at or under 0.5 s", together with all others: how often, how bad?</text>
+  <text x="20" y="252" font-weight="bold">Trace</text>
+  <text x="150" y="252" font-size="13">the bars above: where did the time go?</text>
+</svg>

@@ -1,0 +1,56 @@
+# One door for both versions, with Envoy Gateway. Not applied yet.
+# The proxy gets a fixed name and no public address.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyProxy
+metadata:
+  name: inside-only
+  namespace: ama
+spec:
+  provider:
+    type: Kubernetes
+    kubernetes:
+      envoyService: {name: front, type: ClusterIP}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: envoy
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: front
+  namespace: ama
+spec:
+  gatewayClassName: envoy
+  infrastructure:
+    parametersRef: {group: gateway.envoyproxy.io, kind: EnvoyProxy, name: inside-only}
+  listeners:
+    - {name: http, protocol: HTTP, port: 80}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: model
+  namespace: ama
+spec:
+  parentRefs: [{name: front}]
+  rules:
+    - backendRefs:
+        - {name: serve-v1, port: 80, weight: 100}
+        - {name: serve-v2, port: 80, weight: 0}
+---
+# No retries, so that every lost request is visible in our test.
+# Idle connections close after 2 seconds, before the service (5 seconds) closes them.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: model
+  namespace: ama
+spec:
+  targetRefs: [{group: gateway.networking.k8s.io, kind: HTTPRoute, name: model}]
+  retry: {numRetries: 0}
+  timeout:
+    http: {connectionIdleTimeout: 2s}

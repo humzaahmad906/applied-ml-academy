@@ -1,0 +1,47 @@
+# Two copies of the service from lesson 9.6. Not started yet.
+# Build first: docker build -t model-service:dev .
+# Train once:  docker compose run --rm train
+
+x-common: &common
+  image: model-service:dev
+  pull_policy: never
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 1g
+  memswap_limit: 1g
+
+x-service: &service
+  <<: *common
+  environment:
+    WEB_CONCURRENCY: ${WEB_CONCURRENCY:-1}
+    DRAIN_SECONDS: ${DRAIN_SECONDS:-0}
+    WORK_MS: ${WORK_MS:-0}
+    WAIT_MS: ${WAIT_MS:-0}
+  volumes: ["model:/model:ro"]
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/ready', timeout=2)"]
+    interval: 5s
+    timeout: 3s
+    retries: 3
+    start_period: 30s
+    start_interval: 1s
+
+services:
+  train:
+    <<: *common
+    profiles: [train]
+    command: ["python", "model.py"]
+    volumes: ["model:/model"]
+
+  one:
+    <<: *service
+    ports: ["127.0.0.1:8081:8080"]
+
+  two:
+    <<: *service
+    ports: ["127.0.0.1:8082:8080"]
+
+volumes:
+  model:

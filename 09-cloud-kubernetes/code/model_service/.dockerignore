@@ -1,0 +1,6 @@
+# Only these files may enter the build.
+*
+!requirements.txt
+!model.py
+!app.py
+!batch.py

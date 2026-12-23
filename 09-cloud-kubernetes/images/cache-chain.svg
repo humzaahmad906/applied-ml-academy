@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#22303c" role="img" aria-labelledby="t d">
+  <title id="t">Which steps run again after one line of code changes</title>
+  <desc id="d">With the code copied first, every later step runs again. With the packages installed first, only the last copy runs again.</desc>
+  <rect width="760" height="270" fill="#ffffff"/>
+  <text x="20" y="30" font-weight="bold">Code first: the edit is near the start</text>
+  <rect x="20" y="44" width="124" height="60" rx="6" fill="#e6efe4" stroke="#4c7a45"/>
+  <text x="82" y="69" text-anchor="middle">base image</text>
+  <text x="82" y="90" text-anchor="middle" font-size="12" fill="#55626e">reused</text>
+  <path d="M146 74 h16 m-6 -5 l6 5 l-6 5" fill="none" stroke="#55626e" stroke-width="2"/>
+  <rect x="168" y="44" width="124" height="60" rx="6" fill="#fde7cf" stroke="#c8761a"/>
+  <text x="230" y="69" text-anchor="middle">copy code</text>
+  <text x="230" y="90" text-anchor="middle" font-size="12" fill="#55626e">changed</text>
+  <path d="M294 74 h16 m-6 -5 l6 5 l-6 5" fill="none" stroke="#55626e" stroke-width="2"/>
+  <rect x="316" y="44" width="124" height="60" rx="6" fill="#fde7cf" stroke="#c8761a"/>
+  <text x="378" y="69" text-anchor="middle">compilers</text>
+  <text x="378" y="90" text-anchor="middle" font-size="12" fill="#55626e">runs again</text>
+  <path d="M442 74 h16 m-6 -5 l6 5 l-6 5" fill="none" stroke="#55626e" stroke-width="2"/>
+  <rect x="464" y="44" width="124" height="60" rx="6" fill="#fde7cf" stroke="#c8761a"/>
+  <text x="526" y="69" text-anchor="middle">packages</text>
+  <text x="526" y="90" text-anchor="middle" font-size="12" fill="#55626e">runs again</text>
+  <text x="20" y="140" font-weight="bold">Packages first: the edit is at the end</text>
+  <rect x="20" y="154" width="124" height="60" rx="6" fill="#e6efe4" stroke="#4c7a45"/>
+  <text x="82" y="179" text-anchor="middle">base image</text>
+  <text x="82" y="200" text-anchor="middle" font-size="12" fill="#55626e">reused</text>
+  <path d="M146 184 h16 m-6 -5 l6 5 l-6 5" fill="none" stroke="#55626e" stroke-width="2"/>
+  <rect x="168" y="154" width="124" height="60" rx="6" fill="#e6efe4" stroke="#4c7a45"/>
+  <text x="230" y="179" text-anchor="middle">compilers</text>
+  <text x="230" y="200" text-anchor="middle" font-size="12" fill="#55626e">reused</text>
+  <path d="M294 184 h16 m-6 -5 l6 5 l-6 5" fill="none" stroke="#55626e" stroke-width="2"/>
+  <rect x="316" y="154" width="124" height="60" rx="6" fill="#e6efe4" stroke="#4c7a45"/>
+  <text x="378" y="179" text-anchor="middle">copy list</text>
+  <text x="378" y="200" text-anchor="middle" font-size="12" fill="#55626e">reused</text>
+  <path d="M442 184 h16 m-6 -5 l6 5 l-6 5" fill="none" stroke="#55626e" stroke-width="2"/>
+  <rect x="464" y="154" width="124" height="60" rx="6" fill="#e6efe4" stroke="#4c7a45"/>
+  <text x="526" y="179" text-anchor="middle">packages</text>
+  <text x="526" y="200" text-anchor="middle" font-size="12" fill="#55626e">reused</text>
+  <path d="M590 184 h16 m-6 -5 l6 5 l-6 5" fill="none" stroke="#55626e" stroke-width="2"/>
+  <rect x="612" y="154" width="124" height="60" rx="6" fill="#fde7cf" stroke="#c8761a"/>
+  <text x="674" y="179" text-anchor="middle">copy code</text>
+  <text x="674" y="200" text-anchor="middle" font-size="12" fill="#55626e">changed</text>
+  <rect x="20" y="238" width="16" height="16" rx="3" fill="#e6efe4" stroke="#4c7a45"/><text x="44" y="251" font-size="12">taken from the cache</text>
+  <rect x="190" y="238" width="16" height="16" rx="3" fill="#fde7cf" stroke="#c8761a"/><text x="214" y="251" font-size="12">runs again</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+  <title id="t">The same three pods, spread or packed</title>
+  <desc id="d">Two nodes with four GPUs each. Spreading puts one small pod on each node, so three GPUs are free on both and a pod that needs four has to wait. Packing puts both small pods on the first node, so the second node is empty and the big pod fits.</desc>
+  <rect width="760" height="270" fill="#ffffff"/>
+  <text x="190" y="28" text-anchor="middle" font-weight="bold" fill="#22303c">Spread</text>
+  <text x="570" y="28" text-anchor="middle" font-weight="bold" fill="#22303c">Pack</text>
+  <line x1="380" y1="14" x2="380" y2="232" stroke="#c5ccd3"/>
+  <g fill="#ffffff" stroke="#55626e" stroke-dasharray="4 3">
+    <rect x="102" y="50" width="48" height="48" rx="4"/><rect x="158" y="50" width="48" height="48" rx="4"/><rect x="214" y="50" width="48" height="48" rx="4"/><rect x="270" y="50" width="48" height="48" rx="4"/>
+    <rect x="102" y="116" width="48" height="48" rx="4"/><rect x="158" y="116" width="48" height="48" rx="4"/><rect x="214" y="116" width="48" height="48" rx="4"/><rect x="270" y="116" width="48" height="48" rx="4"/>
+    <rect x="482" y="50" width="48" height="48" rx="4"/><rect x="538" y="50" width="48" height="48" rx="4"/><rect x="594" y="50" width="48" height="48" rx="4"/><rect x="650" y="50" width="48" height="48" rx="4"/>
+  </g>
+  <g fill="#cfe0f0" stroke="#2f6fa8">
+    <rect x="102" y="50" width="48" height="48" rx="4"/><rect x="102" y="116" width="48" height="48" rx="4"/>
+    <rect x="482" y="50" width="48" height="48" rx="4"/><rect x="538" y="50" width="48" height="48" rx="4"/>
+  </g>
+  <rect x="482" y="116" width="216" height="48" rx="4" fill="#d9ead5" stroke="#4c7a45"/>
+  <g fill="#22303c">
+    <text x="30" y="79">node 0</text><text x="30" y="145">node 1</text><text x="410" y="79">node 0</text><text x="410" y="145">node 1</text>
+    <g text-anchor="middle"><text x="126" y="79">1</text><text x="126" y="145">1</text><text x="506" y="79">1</text><text x="562" y="79">1</text><text x="590" y="145">4</text></g>
+  </g>
+  <rect x="102" y="190" width="216" height="34" rx="4" fill="#f9d9d4" stroke="#b23c2a"/>
+  <text x="210" y="212" text-anchor="middle" fill="#7d2417">4-GPU pod waits, 6 GPUs free</text>
+  <text x="590" y="212" text-anchor="middle" fill="#22303c">2 GPUs free, nobody waits</text>
+  <text x="380" y="252" text-anchor="middle" font-size="12" fill="#55626e">one square is one GPU; the number is what the pod asked for</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Concept drawing: a job saves its state twice, is stopped in the middle of the third stretch, restarts, and repeats the lost work">
+  <rect width="760" height="210" fill="#ffffff"/>
+  <text x="20" y="28" font-size="15" fill="#222">One interruption of a job that saves its state (concept, not to scale)</text>
+  <g stroke="#ffffff" stroke-width="1">
+    <rect x="20" y="70" width="120" height="44" fill="#4477aa"/>
+    <rect x="140" y="70" width="18" height="44" fill="#ccbb44"/>
+    <rect x="158" y="70" width="120" height="44" fill="#4477aa"/>
+    <rect x="278" y="70" width="18" height="44" fill="#ccbb44"/>
+    <rect x="296" y="70" width="66" height="44" fill="#ee6677"/>
+    <rect x="362" y="70" width="70" height="44" fill="#bbbbbb"/>
+    <rect x="432" y="70" width="66" height="44" fill="#4477aa"/>
+    <rect x="498" y="70" width="54" height="44" fill="#4477aa"/>
+    <rect x="552" y="70" width="18" height="44" fill="#ccbb44"/>
+    <rect x="570" y="70" width="120" height="44" fill="#4477aa"/>
+    <rect x="690" y="70" width="18" height="44" fill="#ccbb44"/>
+  </g>
+  <path d="M362 52 V122" stroke="#222" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="362" y="47" text-anchor="middle" fill="#222">machine taken away</text>
+  <text x="465" y="134" text-anchor="middle" fill="#222">lost work, done again</text>
+  <g fill="#222">
+    <rect x="20" y="168" width="16" height="16" fill="#4477aa"/><text x="42" y="181">useful work</text>
+    <rect x="150" y="168" width="16" height="16" fill="#ccbb44"/><text x="172" y="181">saving</text>
+    <rect x="250" y="168" width="16" height="16" fill="#ee6677"/><text x="272" y="181">work that is lost</text>
+    <rect x="410" y="168" width="16" height="16" fill="#bbbbbb"/><text x="432" y="181">new machine, loading, last save read</text>
+  </g>
+</svg>
