@@ -150,7 +150,7 @@ How to read the table:
 
 - **The training objective is larger at a higher learning rate, or is `nan`.** The step was too long, as in lesson 2.15.
 - **It keeps getting lower as the learning rate grows.** The smaller rates have not finished in 500 steps.
-- **The best setting is at the edge of the grid.** Extend the grid in that direction before you decide.
+- **The best setting is at the edge of the grid.** Extend the grid in that direction before you decide. Only a penalty of 0 has nothing below it.
 
 ## 6. Why the penalty is there
 
@@ -198,6 +198,7 @@ First look at the two **training objectives**. Both programs minimise the same f
 
 - *Nearly equal:* your loss, gradient and penalty agree with a well-tested library.
 - *Ours is a little higher:* we stopped before the bottom. Try more steps and see whether the gap closes.
+- *You chose a penalty of 0:* the training loss may have no lowest point (section 6). Then the library goes on much further than we do, the gap can be large, and it says nothing about our code.
 - *Ours is clearly lower:* the library stopped early, or the penalties do not match.
 
 Then look at **accuracy**. The script prints the standard error from [lesson 2.20](20-sampling-and-clt.md). As an example value, a model that is right 90% of the time on 360 images has a standard error of $\sqrt{0.9 \times 0.1 / 360} = 0.0158$. Two such errors on each side make a range of about 3 points each way. So:

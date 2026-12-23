@@ -313,6 +313,6 @@ The recipe does, over many repeated tests. One finished range either holds it or
 
 ## Further reading
 
-- Wilson, *Probable Inference, the Law of Succession, and Statistical Inference* (Journal of the American Statistical Association, 1927).
-- Brown, Cai and DasGupta, *Interval Estimation for a Binomial Proportion* (Statistical Science, 2001). Recommends Wilson for small samples.
-- Efron, *Bootstrap Methods: Another Look at the Jackknife* (Annals of Statistics, 1979).
+- Wilson, [*Probable Inference, the Law of Succession, and Statistical Inference*](https://doi.org/10.1080/01621459.1927.10502953) (Journal of the American Statistical Association, 1927).
+- Brown, Cai and DasGupta, [*Interval Estimation for a Binomial Proportion*](https://doi.org/10.1214/ss/1009213286) (Statistical Science, 2001). For small samples it recommends Wilson or one other method (Jeffreys).
+- Efron, [*Bootstrap Methods: Another Look at the Jackknife*](https://doi.org/10.1214/aos/1176344552) (Annals of Statistics, 1979).

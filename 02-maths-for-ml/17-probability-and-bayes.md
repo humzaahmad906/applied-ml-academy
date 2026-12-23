@@ -294,7 +294,7 @@ def log_odds(self, text):
     return self.prior + sum(self.weight.get(w, 0.0) for w in text.split())
 ```
 
-`prior` is $\ln 0.6$ and `weight` holds one log ratio for each word. A word never seen in training gets 0, a ratio of 1: no evidence either way.
+(The version in the script has one more option, which counts a repeated word only once.) `prior` is $\ln 0.6$ and `weight` holds one log ratio for each word. A word never seen in training gets 0, a ratio of 1: no evidence either way.
 
 That line is a starting value plus a sum of weights. To get back to a probability we use $p = \text{odds}/(1 + \text{odds})$. With $\text{odds} = e^z$, that is the sigmoid from lesson 2.12. So naive Bayes is a linear model with a sigmoid at the end, like the model in lesson 4.4 (Logistic regression). The difference is how they find the weights. Naive Bayes counts each word alone. Logistic regression tunes all the weights together, so it can lower two weights that say the same thing.
 

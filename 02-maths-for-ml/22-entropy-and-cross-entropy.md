@@ -234,8 +234,8 @@ A common patch is to add a tiny number inside the log: `np.log(q + 1e-9)`. It st
 | Tool | What to know |
 |---|---|
 | [`scipy.stats.entropy`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.entropy.html) | With one input it returns the entropy, with two the KL. It uses nats unless you pass `base=2`. It rescales inputs that do not add up to 1, so it will not warn you about raw counts or a bug |
-| PyTorch [`CrossEntropyLoss`](https://docs.pytorch.org/docs/2.12/generated/torch.nn.CrossEntropyLoss.html) | Takes raw scores, not probabilities. It applies the log of softmax itself |
-| PyTorch [`KLDivLoss`](https://docs.pytorch.org/docs/2.12/generated/torch.nn.KLDivLoss.html) | The model's output comes first, as **logs**, and the target second. That is the reverse of the written order. The default `mean` does not give the true KL. Use `batchmean` |
+| PyTorch [`CrossEntropyLoss`](https://docs.pytorch.org/docs/2.16/generated/torch.nn.CrossEntropyLoss.html) | Takes raw scores, not probabilities. It applies the log of softmax itself |
+| PyTorch [`KLDivLoss`](https://docs.pytorch.org/docs/2.16/generated/torch.nn.KLDivLoss.html) | The model's output comes first, as **logs**, and the target second. That is the reverse of the written order. The default `mean` does not give the true KL. Use `batchmean` |
 
 (Pages checked 23 December 2026.) Before you trust any of them, feed in the four-letter example and look for 0.625 bits, which is 0.433 nats.
 

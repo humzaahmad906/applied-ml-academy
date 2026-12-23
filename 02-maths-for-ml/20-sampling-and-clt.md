@@ -244,7 +244,7 @@ def group_standard_error(values, groups):
 
 **The data** is drawn from distributions that we choose, so the truth is known. The script compares each formula with the spread of 5,000 repeated samples, not with another formula.
 
-> Run it yourself: `python code/sampling_lab.py`
+> Run it yourself: `python sampling_lab.py` (from the `code/` folder)
 
 **Table 1: four populations.** Flat, skewed, rare (1 in 100) and Cauchy, for samples of 1 to 1,000. Read it column by column:
 

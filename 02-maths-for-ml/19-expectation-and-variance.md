@@ -329,9 +329,9 @@ We forecast the error of an average from biases, variances and correlation, then
 
 **How it stays honest.** The formula is plain algebra, so on one fixed set of errors it agrees perfectly and proves nothing. The script therefore makes its forecast, and picks the best single model, on the first 2,000 repeats. It measures the error on the other 2,000.
 
-**The score** is the mean squared error, with a range of 1.96 standard errors on each side, which [lesson 2.20](20-sampling-and-clt.md) explains. A forecast can fall outside the range by chance. If it does so with every seed, look for a bug.
+**The score** is the mean squared error, with a range of 1.96 standard errors on each side, which [lesson 2.20](20-sampling-and-clt.md) explains. A forecast can fall outside the range by chance. The forecast is itself estimated from 2,000 repeats, and the range does not count that noise, so expect it more often than 1 time in 20. If it does so with every seed, look for a bug.
 
-> Run it yourself: `python code/variance_lab.py`
+> Run it yourself: `python variance_lab.py` (from the `code/` folder)
 
 First write down which cases you expect to gain. Then read the result:
 

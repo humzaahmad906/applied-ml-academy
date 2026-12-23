@@ -215,7 +215,7 @@ A step of gradient descent goes against the gradient, so B goes up and the other
 
 We could also train on $\frac{1}{2}|p - y|^2$. Its gradient with respect to $p$ is $p - y$, but we must still go through the Jacobian $J$ to reach the scores, so we get $J(p-y)$. ($J$ is symmetric, so we need no transpose.)
 
-Take two classes with scores $[0, 10]$, where the first class is right. The model is very sure and wrong. Now $p = [0.0000454, 0.9999546]$. Both nonzero products in $J$ have size $p_1 p_2 = 0.0000454$, so
+Take two classes with scores $[0, 10]$, where the first class is right. The model is very sure and wrong. Now $p = [0.0000454, 0.9999546]$. Every entry of $J$ has size $p_1 p_2 = 0.0000454$, so
 
 $$
 J(p - y) \approx 0.0000454 \times [-2, 2] = [-0.0000908,\ 0.0000908]

@@ -116,7 +116,7 @@ This uses small random numbers and no digits. It checks the merge, the penalty, 
 It prints all settings for both models and saves the choice in `final_project_results/choice.json`. Before you go on, look at three things:
 
 1. **The prediction of section 1.** Compare the training objective of A and B at the same penalty. Is A's the lower one? If B's is lower, A has not finished in 500 steps. PCA scores can give descent an easier valley than raw pixels do. Then B may win because it *trains faster*, which is a different claim from "the limit helps". Raise `STEPS` for both, and tune again.
-2. **The edge of the grid.** If the chosen value is the largest or smallest one tried, extend the grid for both models.
+2. **The edge of the grid.** If the chosen value is the largest or smallest one tried, extend the grid for both models. Only a penalty of 0 has nothing below it.
 3. **A large gap on validation.** It is no reason to skip the test. These images were used for choosing, so their scores are a little too kind.
 
 You may repeat this step. Write down how often.
@@ -166,6 +166,8 @@ It uses 10,000 bootstrap rounds for the range and the sign-flip test for p. With
 - **Cannot tell.** Report the range, and the number of images you would need. From section 2: the number grows with the square, so half the width needs four times the images.
 
 If both models agree on every image, the range is 0 to 0 and means nothing. Lesson 2.25 explains why.
+
+If they disagree on only a handful of images, the bootstrap is too sure of itself. Take 4 images that only A gets right and none that only B gets right. The range then usually lies just below 0, while the sign flips give $p = 2/2^4 = 0.125$. The rule still decides, because you wrote it first. But say in the report that the evidence is thin.
 
 ### Look at the misses
 
@@ -243,4 +245,4 @@ You can now take a model apart with matrices, train it with a gradient you deriv
 ## Further reading
 
 - [Lesson 7.19, *Did it get better?*](../07-llm-applications/19-did-it-get-better.md) The same decision for a tuned language model, with a repair for the case where nothing changed.
-- Dietterich, *Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms* (Neural Computation, 1998). Why repeated splits give false alarms.
+- Dietterich, [*Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms*](https://doi.org/10.1162/089976698300017197) (Neural Computation, 1998). Why repeated splits give false alarms.
