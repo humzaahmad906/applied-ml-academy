@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 290" width="780" height="290" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Normal day: 1,000 requests a second reach the cache and 100 go on to the database, which can carry 300. After a restart the cache is empty and all 1,000 go on to the same database.">
+<rect width="780" height="290" fill="#ffffff"/>
+<text x="20" y="26" font-size="14" font-weight="bold" fill="#191919" text-anchor="start">Normal day</text>
+<rect x="20" y="56" width="130" height="60" rx="6" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<text x="85.0" y="82" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Users</text>
+<text x="85.0" y="102" font-size="13" font-weight="normal" fill="#666666" text-anchor="middle">peak load</text>
+<path d="M155 86 H303" stroke="#257de0" stroke-width="10"/>
+<path d="M302 77.0 L302 95.0 L315 86 Z" fill="#257de0"/>
+<text x="235.0" y="72" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">1,000 a second</text>
+<rect x="320" y="56" width="140" height="60" rx="6" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<text x="390.0" y="82" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Cache</text>
+<text x="390.0" y="102" font-size="13" font-weight="normal" fill="#666666" text-anchor="middle">answers 90%</text>
+<path d="M465 86 H603" stroke="#00b894" stroke-width="2"/>
+<path d="M602 80 L602 92 L615 86 Z" fill="#00b894"/>
+<text x="540.0" y="72" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">100</text>
+<rect x="620" y="56" width="140" height="60" rx="6" fill="#ffffff" stroke="#00b894" stroke-width="2"/>
+<text x="690.0" y="82" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Database</text>
+<text x="690.0" y="102" font-size="13" font-weight="normal" fill="#666666" text-anchor="middle">can carry 300</text>
+<text x="20" y="166" font-size="14" font-weight="bold" fill="#191919" text-anchor="start">After a restart</text>
+<rect x="20" y="196" width="130" height="60" rx="6" fill="#ffffff" stroke="#666666" stroke-width="2"/>
+<text x="85.0" y="222" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Users</text>
+<text x="85.0" y="242" font-size="13" font-weight="normal" fill="#666666" text-anchor="middle">peak load</text>
+<path d="M155 226 H303" stroke="#257de0" stroke-width="10"/>
+<path d="M302 217.0 L302 235.0 L315 226 Z" fill="#257de0"/>
+<text x="235.0" y="212" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">1,000 a second</text>
+<rect x="320" y="196" width="140" height="60" rx="6" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<text x="390.0" y="222" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Empty cache</text>
+<text x="390.0" y="242" font-size="13" font-weight="normal" fill="#666666" text-anchor="middle">answers nothing</text>
+<path d="M465 226 H603" stroke="#f47230" stroke-width="10"/>
+<path d="M602 217.0 L602 235.0 L615 226 Z" fill="#f47230"/>
+<text x="540.0" y="212" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">1,000</text>
+<rect x="620" y="196" width="140" height="60" rx="6" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<text x="690.0" y="222" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Database</text>
+<text x="690.0" y="242" font-size="13" font-weight="normal" fill="#666666" text-anchor="middle">can carry 300</text>
+</svg>
