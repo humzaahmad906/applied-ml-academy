@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" height="230" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Each stage asks the one before it for a single item</title>
+  <rect width="760" height="230" fill="#ffffff"/>
+  <defs>
+    <marker id="r" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b3402a"/></marker>
+    <marker id="g" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f7d4f"/></marker>
+  </defs>
+  <g stroke="#33475b" stroke-width="1.5">
+    <rect x="20" y="80" width="130" height="60" fill="#eef2f6"/>
+    <rect x="220" y="80" width="130" height="60" fill="#dcefe0"/>
+    <rect x="420" y="80" width="130" height="60" fill="#dcefe0"/>
+    <rect x="620" y="80" width="120" height="60" fill="#fdf0d5"/>
+  </g>
+  <g fill="#1d2b38" text-anchor="middle">
+    <text x="85" y="106" font-weight="bold">file on disk</text><text x="85" y="126">all lines</text>
+    <text x="285" y="106" font-weight="bold">read_entries</text><text x="285" y="126">paused at yield</text>
+    <text x="485" y="106" font-weight="bold">only_month</text><text x="485" y="126">paused at yield</text>
+    <text x="680" y="106" font-weight="bold">totals</text><text x="680" y="126">one small dict</text>
+    <text x="380" y="40" fill="#b3402a">asks for the next one (right to left)</text>
+    <text x="380" y="195" fill="#2f7d4f">hands over one entry (left to right)</text>
+  </g>
+  <g stroke="#b3402a" stroke-width="2" fill="none">
+    <path d="M620,95 H554" marker-end="url(#r)"/><path d="M420,95 H354" marker-end="url(#r)"/><path d="M220,95 H154" marker-end="url(#r)"/>
+  </g>
+  <g stroke="#2f7d4f" stroke-width="2" fill="none">
+    <path d="M150,125 H216" marker-end="url(#g)"/><path d="M350,125 H416" marker-end="url(#g)"/><path d="M550,125 H616" marker-end="url(#g)"/>
+  </g>
+</svg>
