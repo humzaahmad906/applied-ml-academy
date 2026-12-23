@@ -59,7 +59,7 @@ About one row in ten. That would be easy to live with if the rows were chosen by
 
 The formula also tells you when to stop worrying: if news arrives within a minute, $d$ is tiny and the two clocks are nearly the same.
 
-In use, the damage shows. The model learned to trust "ordered yesterday", but in the live system yesterday's orders are missing. A loyal customer looks quieter than the model expects. That is a form of skew, the subject of lesson 10.10.
+In use, the damage shows: the model learned to trust "ordered yesterday", but in the live system yesterday's orders are missing. A loyal customer looks quieter than the model expects. That is a form of skew, the subject of lesson 10.10.
 
 ## 3. Late, and in the wrong order
 
@@ -122,7 +122,7 @@ def python_join(snapshots, history):
     return found
 ```
 
-`bisect_left` returns how many known times are strictly smaller than `as_of`. The row just before that position is the answer. If the count is zero, we knew nothing, and the honest result is `None`. Do not fill it with the customer's first later value. That would be the future again.
+`bisect_left` returns how many known times are strictly smaller than `as_of`. The row just before that position is the answer. If the count is zero, we knew nothing, and the honest result is `None`.
 
 ## 5. The same join with tools
 
@@ -158,7 +158,7 @@ WITH ranked AS (
 SELECT value FROM ranked WHERE place = 1 ORDER BY row_id;
 ```
 
-You can read both rules in it: the `ON` line decides what we may use, the `ORDER BY` inside the window decides which is newest. The `LEFT JOIN` keeps snapshots without any known value. This form is easy to check, and I would start with it. Its price is the middle step: with 50 snapshots and 200 history rows per customer, it makes up to 10,000 pairs per customer, to keep 50.
+The `ON` line decides what we may use, the `ORDER BY` inside the window decides which is newest. The `LEFT JOIN` keeps snapshots without any known value. This form is easy to check, and I would start with it. Its price is the middle step: with 50 snapshots and 200 history rows per customer, it makes up to 10,000 pairs per customer, to keep 50.
 
 ### DuckDB
 
@@ -175,7 +175,7 @@ Each row on the left gets one partner at most. One condition is an inequality, a
 
 ### How do you know they are right?
 
-The lab builds random histories with long delays, so many rows arrive in the wrong order. Then it compares the plain Python version, pandas and the SQL (in SQLite), row by row, and stops if they differ. The SQL shares no code with the other two, so agreement means something. Replace `drop_overtaken` with a plain sort, and the check fails. Try it: a test that you have never seen fail has proved little.
+The lab builds random histories with long delays, so many rows arrive in the wrong order. Then it compares the plain Python version, pandas and the SQL (in SQLite), row by row, and stops if they differ. Replace `drop_overtaken` with a plain sort, and the check fails. Try it: a test that you have never seen fail has proved little.
 
 ## 6. Counts and sums over a window
 
@@ -235,7 +235,7 @@ It prints the log loss for each version (lower is better), and two ranges for th
 - **"latest", in the notebook.** Expect it to look far too good, because a customer who bought after the snapshot gets a *negative* number of days. The model only has to look at the sign.
 - **"latest", in use.** Negative days never occur here, so the rule that the model learned is of no use. Compare the two scores in this row. The distance between them is the lie.
 - **"event_time", in the notebook against in use.** The gap shows how much a 3-day leak flatters the score.
-- **The range for "event_time minus known_time".** Above zero: the careless join gives a worse model, and the as-of join earns its cost. If the range includes zero, you cannot see harm from this delay on five weeks of data. That is a real outcome, since the other features carry related information. Keep the correct join anyway: it costs little, and the notebook score is honest.
+- **The range for "event_time minus known_time".** Above zero: the careless join gives a worse model, and the as-of join earns its cost. If the range includes zero, you cannot see harm from this delay on five weeks of data. Keep the correct join anyway: it costs little, and the notebook score is honest.
 - **"known_time".** Both of its scores must be equal, since the two joins are the same.
 
 Then set `DELAY` to 1, 7 and 14 days, and watch the event-time gap. For more than 5 days, remember the label delay from section 6.
@@ -258,11 +258,9 @@ Often it is simply not there. In order of preference:
 
 **One value, computed from many.** Somebody computes the history again with a corrected exchange rate. The value is now from the future, although its date looks old. A result is known only when all its inputs were.
 
-**Things that are not events.** A customer segment made by clustering, or an average price per product, can be computed from the *whole* data set, including the validation weeks. No join on time can catch this, because the leak is inside the value. Compute such values from the training period only, or again for each snapshot.
+**Things that are not events.** A customer segment made by clustering, or an average price per product, can be computed from the *whole* data set, including the validation weeks. No join on time can catch this, because the leak is inside the value. Compute such values from the training period only.
 
 **The population.** The list of customers must come from the past as well. If you start from today's customer table, everyone who closed their account is missing from the old snapshots. Our `snapshot` avoids this: it takes its customers from the orders of the 90 days before.
-
-**A join that adds rows.** After an as-of join, the number of rows must be the same as before. Test it in the pipeline.
 
 ## Exercises
 
