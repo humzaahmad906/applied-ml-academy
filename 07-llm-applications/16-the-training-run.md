@@ -102,7 +102,7 @@ The size of the gradient has disappeared. A gradient of 100 and a gradient of 0.
 group["lr"] = lr * min((step + 1) / warmup, (steps - step) / steps)
 ```
 
-With 375 steps and a warm-up of 10, step 0 uses a tenth of the rate. Step 9 has the smaller of $10/10$ and $366/375$, which is 98%. From there it goes down in a straight line.
+With 325 steps and a warm-up of 10, step 0 uses a tenth of the rate. Step 9 has the smaller of $10/10$ and $316/325$, which is 97%. From there it goes down in a straight line.
 
 ## 4. Batch size, and a mistake in the average
 
