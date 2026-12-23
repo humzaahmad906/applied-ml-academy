@@ -79,6 +79,35 @@ A **label** is a small key and value on an object, such as `app: model`. A **sel
 
 In the Deployment of our lab (section 7), `app: model` appears twice: in the selector, which says "these pods are mine", and in the template, so that new pods carry it.
 
+### Labels can also close doors
+
+By default every pod may call every other pod, also across namespaces. If one container in the cluster is taken over, it can reach your model, the database and everything else. A **NetworkPolicy** is a list of what is allowed, and it finds its pods by label:
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: model-in}
+spec:
+  podSelector: {matchLabels: {app: model}}     # whom it protects
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {role: shop}}}]
+      ports: [{port: 8080}]
+```
+
+There is no "deny" to write. As soon as one policy selects a pod for a direction, [everything not on a list is closed](https://kubernetes.io/docs/concepts/services-networking/network-policies/) in that direction. Several policies only add up. Work out four calls to port 8080 of the model:
+
+| Caller | Result | Why |
+|---|---|---|
+| pod with `role: shop`, same namespace | allowed | it is on the list |
+| pod without the label | blocked | the model is selected, and nothing allows this caller |
+| pod with `role: shop` in another namespace | blocked | a `podSelector` alone looks only at the policy's own namespace |
+| the health check from the pod's own node | allowed | always |
+
+The model itself may still call out, since the policy names only `Ingress`. For the other direction use `Egress`, and allow port 53 to the cluster's DNS too. Otherwise every name lookup fails, and it looks like a broken network.
+
+Two traps. The port is the *pod's* 8080, not the Service's 80. And a policy is only a wish in the store: if the cluster's network add-on does not support it, [nothing happens and nobody warns you](https://kubernetes.io/docs/concepts/services-networking/network-policies/). On Amazon's EKS, for example, you must [switch it on](https://docs.aws.amazon.com/eks/latest/userguide/cni-network-policy-configure.html). So always test a call that must fail.
+
 ## 4. Who did what?
 
 Now we can answer the question from the start. You delete one of four pods:
@@ -284,13 +313,25 @@ How to read them:
 - **In step 3, fewer than four old pods stay ready.** Check your limits with `kubectl describe deployment model`.
 - **In step 5, nothing happens for minutes.** That is by design. The cluster first decides that the node is really gone. Then pods stay bound to it for [5 more minutes by default](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/), because a short network fault should not restart everything. The Service stops sending traffic there sooner. With only one replica, those minutes are an outage.
 
+Last, close the door. Save the policy from section 3 as `policy.yaml`. kind supports policies [since version 0.24](https://github.com/kubernetes-sigs/kind/releases/tag/v0.24.0).
+
+```bash
+kubectl apply -f policy.yaml
+for role in shop stranger; do
+  kubectl run ask-$role --labels role=$role --rm -it --restart=Never --image=model-service:v1 -- \
+    python -c "import urllib.request as u; print(u.urlopen('http://model/ready', timeout=5).status)"
+done
+```
+
+`shop` should get an answer, and `stranger` should fail, normally with a timeout. If both get one, the policy is not enforced. If neither does, check the labels and the port.
+
 Delete everything:
 
 ```bash
 kind delete cluster --name loop
 kind get clusters
 docker rmi model-service:v2
-rm cluster.yaml model.yaml
+rm cluster.yaml model.yaml policy.yaml
 ```
 
 `kind get clusters` must not list `loop` any more.
@@ -364,6 +405,7 @@ Probably not. With `maxUnavailable: 0`, it may not remove an old pod before the 
 - The parts never call each other. They read and write one store.
 - An update keeps to two limits: wanted plus surge, and wanted minus unavailable. With `maxUnavailable: 0`, it needs spare room, also for GPUs.
 - React to the state and not to the message. Then a lost message costs time and not correctness.
+- Pods may all talk to each other until a NetworkPolicy selects them. Test a call that must fail.
 - Labels decide what belongs together. A label used twice can mix two models without any error.
 
 **Next: [9.18 Scheduling and GPUs](18-scheduling-and-gpus.md).** One line in our store said `node: None`. We look at how that gap is closed, and why a pod can wait while six GPUs are free.
