@@ -315,6 +315,27 @@ Then stop the task yourself if `result.success` is false. The severity is a labe
 
 Both bring ready rules and reports. Neither knows that an order must be held as a whole, or that a fern does not cost 12 pence. If you have three tables, `split_rows` and `band` may be all you need.
 
+### When an agent repairs the pipeline
+
+Coding agents (lesson [8.10](../08-ai-agents-security/10-coding-agents.md)) now write loads, models and tests, and some teams let one look at a failed run before a person does. It is good at the slow part: reading the log, following the lineage back, finding the change that came last, drafting a test. The danger is in the goal. Tell it "make the run green", and there is a short way and a long way.
+
+Take the Monday from the start of this lesson. The price check fails. Three "repairs" turn it green:
+
+1. Widen the rule until a price of 12 passes. The revenue is still wrong, and now nobody is told.
+2. Multiply every price by 100. The new rows are right, but the old rows of the same table go from 1200 to 120,000.
+3. Convert only the rows written after the shop's release, and ask the shop's team to confirm the unit.
+
+Only the third is a repair, and it needs a fact that is not in the data. So set it up like this:
+
+- **It may read, and not write.** Give it its own database role with read rights only (lesson [3.23b](23b-access-and-backups.md)), and a limit on what a query may cost. In PostgreSQL that is [`statement_timeout`](https://www.postgresql.org/docs/current/runtime-config-client.html). In BigQuery it is the [maximum bytes billed](https://docs.cloud.google.com/bigquery/docs/best-practices-costs), which refuses a query whose estimate is too high. A sentence in the prompt is not a limit.
+- **Its change is a pull request.** It builds into a separate copy, and the comparison of old and new rows (lesson 3.20) goes into the request. A person starts the release and every backfill.
+- **A change to a check needs its own request.** Whoever repairs the model does not also loosen the test. This is a good rule for people too.
+- **Text in the data is not an instruction.** A customer's note or an error message may contain "ignore the rules". Lesson [8.19](../08-ai-agents-security/19-prompt-injection.md) shows what follows.
+
+Check what a tool can really do before you connect it. dbt, for example, offers a [server for agents](https://docs.getdbt.com/docs/dbt-ai/about-mcp), and the version you host yourself can run `dbt build`, which changes tables (pages of this section read on 23 December 2026).
+
+When you review its SQL, ask the questions of this course, because such code usually runs and looks tidy. What is one row? Can this join repeat rows? What happens to NULL, to guests, to late orders? Does it take the data day as an input? Would a second run change anything?
+
 ## 10. Where it breaks
 
 **The rule is wrong, not the data.** The shop starts to pay money back, and the "known status" rule holds every order marked `refunded`. Look at the held orders every day. A quarantine that nobody opens is a slow way to delete data.
