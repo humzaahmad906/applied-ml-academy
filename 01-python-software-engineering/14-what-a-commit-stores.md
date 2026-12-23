@@ -62,7 +62,7 @@ Now you can check yourself against the real thing. `git hash-object` prints the 
 
 ```bash
 echo hello | git hash-object --stdin
-python3 -c 'from tiny_git import object_name; print(object_name("blob", b"hello\n"))'
+uv run python -c 'from tiny_git import object_name; print(object_name("blob", b"hello\n"))'
 ```
 
 > Run it yourself: both lines, in the course's `code/` folder
@@ -143,7 +143,7 @@ The `if` is where the saving happens. If an object with this name exists, the co
 
 `tree_content` builds the rows of a tree, and `commit_content` builds the text shown above. The rows of a tree must be sorted. Otherwise the same folder could give two different names, depending on the order in which the files were read.
 
-> Run it yourself: `python3 tiny_git.py` (from the course's `code/` folder)
+> Run it yourself: `uv run tiny_git.py` (from the course's `code/` folder)
 
 The program makes the two commits of our example. Compare the number of objects after each with the 5 and 8 from the table. Then look at the text of the second commit, and find the name of the first one in it. Run the program twice: the names must be the same both times, because the script uses fixed times. With the current time, every run would give other commit names, but the same trees.
 
@@ -275,7 +275,7 @@ cd ~/spendlog
 git init -b main
 ```
 
-**Commit four times.** Copy your code from Project 1 in pieces. After each step, check that `python3 -c "import spendlog"` gives no error. Then read the staged diff and commit.
+**Commit four times.** Copy your code from Project 1 in pieces. After each step, check that `uv run python -c "import spendlog"` gives no error. Then read the staged diff and commit.
 
 1. `.gitignore`, `spending.csv` with the eight example lines, and a `spendlog.py` with only the functions for amounts
 2. the function that reads one line

@@ -390,7 +390,7 @@ echo done
 
 (Answer: `$1` has no quotes, so a folder with a space breaks. If `cd` fails, `rm` runs in the wrong folder. With no argument, `cd` goes to your home folder and succeeds, so the files are deleted there. Repair: `set -euo pipefail`, then `cd -- "${1:?give a folder}"`.)
 
-**5. Harder.** Add a second argument to a copy of `count_categories.sh`: a month such as `2026-03`. Only lines that start with it should count. What happens for a month with no entries? (Answer: `grep "^$2" -- "$file"` before `cut` does the job, since `^` means "start of the line". For an empty month `grep` returns 1, and `pipefail` with `-e` ends the script with exit code 1 and no message.)
+**5. Harder.** Add a second argument to a copy of `count_categories.sh`: a month such as `2026-03`. Only lines that start with it should count. What happens for a month with no entries? (Answer: change the check on `$#` to 2, and the usage message with it. Then `grep "^$2" -- "$file"` before `cut` does the job, since `^` means "start of the line". `cut` now reads from the pipe, so it gets no file name. For an empty month `grep` returns 1, and `pipefail` with `-e` ends the script with exit code 1 and no message.)
 
 ## Check yourself
 

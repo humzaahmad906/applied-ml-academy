@@ -285,7 +285,7 @@ So rebase only commits that nobody else has built on. [Lesson 1.17](17-github-an
 
 > Run it yourself: `bash make_conflict.sh conflict ~/git-practice/conflict`
 
-**Before you merge,** go to the new folder and draw the history on paper. Then check your drawing with `git log --oneline --graph --all`. Run `python3 report.py` on each branch and write down what each version does well and what it lacks.
+**Before you merge,** go to the new folder and draw the history on paper. Then check your drawing with `git log --oneline --graph --all`. Run `uv run report.py` on each branch and write down what each version does well and what it lacks.
 
 **Predict.** Which commits touch the same line? Will the total line from commit E conflict too? Use the three-version rule for each region.
 

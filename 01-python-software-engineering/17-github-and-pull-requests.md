@@ -394,7 +394,7 @@ GitHub could not tell who pushed, because the key is the proof of identity. And 
 ## Check yourself
 
 <details>
-<summary>`git status` says you are up to date with `origin/main`. Can the server still have newer commits?</summary>
+<summary><code>git status</code> says you are up to date with <code>origin/main</code>. Can the server still have newer commits?</summary>
 
 Yes. `origin/main` is only what you saw at the last fetch.
 </details>

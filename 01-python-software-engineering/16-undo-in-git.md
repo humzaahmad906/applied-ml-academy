@@ -344,13 +344,13 @@ Where is the work now (files, index, commit, pushed)? Does anybody else have it?
 </details>
 
 <details>
-<summary>Why is `git revert` right for a shared branch, and `git reset` wrong?</summary>
+<summary>Why is <code>git revert</code> right for a shared branch, and <code>git reset</code> wrong?</summary>
 
 Revert adds a commit, so everyone's history stays valid. Reset takes commits off your branch while others still have them, so the histories disagree.
 </details>
 
 <details>
-<summary>You ran `git reset --hard HEAD~1`. What can you get back?</summary>
+<summary>You ran <code>git reset --hard HEAD~1</code>. What can you get back?</summary>
 
 The commit, through the reflog. Not the edits that were never committed or staged.
 </details>

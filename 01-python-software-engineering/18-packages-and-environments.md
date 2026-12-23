@@ -55,7 +55,7 @@ For each folder we try the package first, then the single file, as Python does. 
 
 The real search does more. Some modules, such as `sys`, are compiled into Python itself and have no file. So the script also asks Python for its own answer, with `importlib.util.find_spec(name)`, and shows both.
 
-> Run it yourself: `python code/where_is_it.py json sys rich`
+> Run it yourself: `uv run where_is_it.py json sys rich`, in the course's `code` folder
 
 Find the three groups in the search path first. For `json`, both answers should be the same file in the standard library. For `sys`, our search has nothing to find. For `rich`, the answer depends on your machine, and that is the point of this lesson.
 
@@ -380,7 +380,7 @@ example = {
 ## Check yourself
 
 <details>
-<summary>Your program runs with `uv run`, and fails after `uv sync`. What happened?</summary>
+<summary>Your program runs with <code>uv run</code>, and fails after <code>uv sync</code>. What happened?</summary>
 
 A package was in the environment but not recorded. `uv sync` removed it. Add it with `uv add`.
 </details>

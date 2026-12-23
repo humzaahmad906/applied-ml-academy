@@ -391,7 +391,7 @@ When it reaches an `await` that really has to wait, or when it ends. Never in be
 </details>
 
 <details>
-<summary>Why can a `def` route with `time.sleep` be better than an `async` one?</summary>
+<summary>Why can a <code>def</code> route with <code>time.sleep</code> be better than an <code>async</code> one?</summary>
 
 It sleeps in a thread of the pool. The async one sleeps on the event loop and stops every other request.
 </details>
