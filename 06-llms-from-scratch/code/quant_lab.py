@@ -5,8 +5,7 @@
     python quant_lab.py lab --model MODEL.pt --tokenizer ../data/tokenizer.json \
         --train ../data/TinyStories-train.txt --valid ../data/TinyStories-valid.txt
 
-A model file is a dictionary saved with torch.save:
-    {"config": the fields of block_lab.Config as a dictionary, "model": model.state_dict()}
+MODEL.pt is a file written by save_model in train_lab.py (lesson 6.8).
 
 Other lessons import quantize_weight, dequantize_weight and quantize_model from here.
 """
@@ -90,6 +89,12 @@ def quantize_model(model, bits, group_size):
 
 # ------------------------------------------------------------------------------ GPTQ
 
+def repair_rows(H):
+    """Upper U with U^T U = inverse of H. Row i, divided by U[i, i], says how errors in i spread."""
+    half = torch.linalg.solve_triangular(torch.linalg.cholesky(H), torch.eye(len(H), dtype=H.dtype), upper=False)
+    return torch.linalg.cholesky(half.T @ half, upper=True)
+
+
 def gptq_weight(w, H, bits=4, group_size=64, damp=0.01):
     """Round column by column, and let the columns still to come repair each error.
 
@@ -99,8 +104,7 @@ def gptq_weight(w, H, bits=4, group_size=64, damp=0.01):
     width = w.shape[1]
     group = fit_group(width, group_size)
     H += damp * H.diagonal().mean() * torch.eye(width, dtype=H.dtype)
-    inverse = torch.cholesky_inverse(torch.linalg.cholesky(H))
-    U = torch.linalg.cholesky(inverse, upper=True)                # row i: how errors in i spread
+    U = repair_rows(H)
     codes, scales = torch.zeros_like(w), []
     for i in range(width):
         if i % group == 0:                                        # scale from the repaired weights
@@ -160,7 +164,8 @@ def max_logit_gap(a, b, ids):
 
 
 def lab(args):
-    from eval_lab import load_encoder, load_model, paired_bootstrap, read_stories, token_nll
+    from eval_lab import load_encoder, paired_bootstrap, read_stories, token_nll
+    from train_lab import load_model
     device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     model, encode = load_model(args.model, device), load_encoder(args.tokenizer)
     ctx = model.cfg.ctx
@@ -236,7 +241,7 @@ def check():
     # the Cholesky shortcut must repair exactly like solving for the remaining weights
     x = torch.randn(500, 12).double() @ torch.randn(12, 12).double()
     H, w = x.T @ x, torch.randn(1, 12).double()
-    U = torch.linalg.cholesky(torch.cholesky_inverse(torch.linalg.cholesky(H)), upper=True)
+    U = repair_rows(H)
     for i in (0, 5, 10):
         direct = -torch.linalg.solve(H[i + 1:, i + 1:], H[i + 1:, i])
         require(torch.allclose(direct, U[i, i + 1:] / U[i, i]), f"repair rule at column {i}")
