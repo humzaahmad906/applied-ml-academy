@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+<title id="t">Motion is a slanted line in space and time</title>
+<desc id="d">Four grids of three rows and three columns. Each row is one frame, later frames are lower, and columns are places from left to right. The first grid is a kernel with ones on the falling diagonal. In the second, a dot moves right and covers the same diagonal, so all three cells match and the answer is 3. In the third, the dot moves left and only the middle cell matches, so the answer is 1. In the fourth, the dot stands still in the middle column and one cell matches, so the answer is 1.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<rect width="760" height="300" fill="#fff"/>
+<g fill="#111" text-anchor="middle" font-weight="bold"><text x="155" y="40">the kernel</text><text x="325" y="40">dot moves right</text><text x="495" y="40">dot moves left</text><text x="665" y="40">dot stands still</text></g>
+<g fill="#dcebd9"><rect x="95" y="60" width="40" height="40"/><rect x="135" y="100" width="40" height="40"/><rect x="175" y="140" width="40" height="40"/></g>
+<g fill="#111" text-anchor="middle"><text x="115" y="85">1</text><text x="155" y="125">1</text><text x="195" y="165">1</text></g>
+<g fill="#888" text-anchor="middle"><text x="155" y="85">0</text><text x="195" y="85">0</text><text x="115" y="125">0</text><text x="195" y="125">0</text><text x="115" y="165">0</text><text x="155" y="165">0</text></g>
+<g fill="#dcebd9"><path d="M265 60h40v40h-40zM305 100h40v40h-40zM345 140h40v40h-40z"/><path d="M435 60h40v40h-40zM475 100h40v40h-40zM515 140h40v40h-40z"/><path d="M605 60h40v40h-40zM645 100h40v40h-40zM685 140h40v40h-40z"/></g>
+<g fill="#b5651d"><circle cx="285" cy="80" r="11"/><circle cx="325" cy="120" r="11"/><circle cx="365" cy="160" r="11"/><circle cx="535" cy="80" r="11"/><circle cx="495" cy="120" r="11"/><circle cx="455" cy="160" r="11"/><circle cx="665" cy="80" r="11"/><circle cx="665" cy="120" r="11"/><circle cx="665" cy="160" r="11"/></g>
+<g fill="none" stroke="#888"><path d="M95 60h120v120h-120zM135 60v120M175 60v120M95 100h120M95 140h120"/><path d="M265 60h120v120h-120zM305 60v120M345 60v120M265 100h120M265 140h120"/><path d="M435 60h120v120h-120zM475 60v120M515 60v120M435 100h120M435 140h120"/><path d="M605 60h120v120h-120zM645 60v120M685 60v120M605 100h120M605 140h120"/></g>
+<g fill="#444" font-size="12"><text x="28" y="85">frame 1</text><text x="28" y="125">frame 2</text><text x="28" y="165">frame 3</text></g>
+<path d="M95 198H215" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/><text x="155" y="215" text-anchor="middle" fill="#444" font-size="12">place, left to right</text>
+<g fill="#111" text-anchor="middle" font-size="14"><text x="325" y="215">3 matches: 3</text><text x="495" y="215">1 match: 1</text><text x="665" y="215">1 match: 1</text></g>
+<text x="380" y="262" text-anchor="middle" fill="#444" font-size="12">Each row is one frame. Motion becomes a slanted line, and a kernel that reaches over time can detect the slant.</text>
+</svg>
