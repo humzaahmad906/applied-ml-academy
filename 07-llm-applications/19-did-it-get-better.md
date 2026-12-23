@@ -145,7 +145,7 @@ So there are three systems, and each pair answers its own question:
 
 Give the prompt a real chance. A week on training against two minutes on the prompt measures your effort, not the methods. In the lab, the base model gets three different prompts: one that repeats the rules, one with two solved examples, and one that asks the model to try several combinations. The best one is picked on 100 *training* puzzles. Picking it on the test set would be the trap from lesson 7.3.
 
-The solved examples in a prompt must not come from the test set. Ours use numbers above 20, and every test puzzle uses numbers from 1 to 20.
+The solved examples in a prompt must not come from the test set. Each of ours has at least one number above 20, and every test puzzle uses only 1 to 20.
 
 ## 4. Looking for lost skills
 
@@ -239,7 +239,7 @@ There is a twist for QLoRA. There the adapter was trained next to a *quantized* 
 
 ### What the lab does
 
-Libraries for real 4-bit models need the right hardware. [`bitsandbytes`](https://huggingface.co/docs/transformers/main/en/quantization/bitsandbytes) lists NVIDIA and Intel GPUs and CPUs, but not Apple GPUs (checked on 23 December 2026). To run anywhere, the lab only *imitates* quantizing. It cuts the weights into blocks of 32, rounds each block to a few even steps, and stores the result as normal numbers:
+Support for real 4-bit models differs by machine and version. [`bitsandbytes`](https://github.com/bitsandbytes-foundation/bitsandbytes), for example, lists Apple chips only with macOS 14 or later (checked on 23 December 2026). To run anywhere, the lab only *imitates* quantizing. It cuts the weights into blocks of 32, rounds each block to a few even steps, and stores the result as normal numbers:
 
 ```python
 def fake_quantize(w, bits, block=32):
