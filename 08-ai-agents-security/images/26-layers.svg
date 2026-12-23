@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 326" width="800" height="326" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Outside text passes a filter, the model, and a guard with a person before it reaches money, messages and private data. The filter and the model make harm less likely. The guard must hold when the model is fooled.">
+<rect width="800" height="326" fill="#ffffff"/>
+<rect x="20" y="70" width="128" height="70" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="84.0" y="94" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Outside text</text>
+<text x="84.0" y="113" font-size="12" fill="#191919" text-anchor="middle">reviews, files,</text>
+<text x="84.0" y="129" font-size="12" fill="#191919" text-anchor="middle">tool answers</text>
+<rect x="178" y="70" width="128" height="70" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="242.0" y="94" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Filter</text>
+<text x="242.0" y="113" font-size="12" fill="#191919" text-anchor="middle">8.21</text>
+<rect x="336" y="70" width="128" height="70" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="400.0" y="94" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Model</text>
+<text x="400.0" y="113" font-size="12" fill="#191919" text-anchor="middle">marks, refusal</text>
+<text x="400.0" y="129" font-size="12" fill="#191919" text-anchor="middle">8.19, 8.20</text>
+<rect x="494" y="70" width="128" height="70" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/>
+<text x="558.0" y="94" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Guard, person</text>
+<text x="558.0" y="113" font-size="12" fill="#191919" text-anchor="middle">rights, approval</text>
+<text x="558.0" y="129" font-size="12" fill="#191919" text-anchor="middle">8.22</text>
+<rect x="652" y="70" width="128" height="70" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="716.0" y="94" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">The world</text>
+<text x="716.0" y="113" font-size="12" fill="#191919" text-anchor="middle">money, messages,</text>
+<text x="716.0" y="129" font-size="12" fill="#191919" text-anchor="middle">private data</text>
+<path d="M148 105 H170" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M169 100 L169 110 L178 105 Z" fill="#666666"/>
+<path d="M306 105 H328" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M327 100 L327 110 L336 105 Z" fill="#666666"/>
+<path d="M464 105 H486" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M485 100 L485 110 L494 105 Z" fill="#666666"/>
+<path d="M622 105 H644" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M643 100 L643 110 L652 105 Z" fill="#666666"/>
+<text x="242.0" y="164" font-size="12" fill="#666666" text-anchor="middle">misses:</text><text x="242.0" y="180" font-size="12" fill="#666666" text-anchor="middle">new wordings</text>
+<text x="400.0" y="164" font-size="12" fill="#666666" text-anchor="middle">misses:</text><text x="400.0" y="180" font-size="12" fill="#666666" text-anchor="middle">a good story</text>
+<text x="558.0" y="164" font-size="12" fill="#666666" text-anchor="middle">misses:</text><text x="558.0" y="180" font-size="12" fill="#666666" text-anchor="middle">allowed calls, tired eyes</text>
+<path d="M178 40 H464" stroke="#666666" stroke-width="1.5"/><text x="321" y="30" font-size="12" fill="#666666" text-anchor="middle">makes harm less likely</text>
+<path d="M494 40 H780" stroke="#00b894" stroke-width="3"/><text x="637" y="30" font-size="12" font-weight="bold" fill="#191919" text-anchor="middle">must hold when the model is fooled</text>
+<rect x="178" y="206" width="444" height="44" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/><text x="400" y="233" font-size="13" fill="#191919" text-anchor="middle">Design (8.23): decides which text may reach which step at all</text>
+<rect x="20" y="266" width="760" height="40" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/><text x="400" y="291" font-size="13" fill="#191919" text-anchor="middle">Under all of it: less private data stored (8.24), parts with a source and a hash (8.25), logs and a stop switch</text>
+</svg>
