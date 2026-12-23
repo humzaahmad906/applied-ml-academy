@@ -301,7 +301,42 @@ In scikit-learn, use `roc_auc_score(y, p)`, `average_precision_score(y, p)` and 
 
 The table has many rows, so one could look good by luck. Our main comparison, chosen in advance, is weighted against plain, both with thresholds from validation.
 
-## 9. Where it breaks
+## 9. Not whether, but when: customers who are still here
+
+"Leaves next month" needs a yes or no for every row. Often you want to know *how long* people stay, and many have not left yet. Here are six customers (made up):
+
+| Customer | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| Months seen | 2 | 3 | 4 | 5 | 6 | 8 |
+| Left? | yes | not yet | yes | not yet | yes | not yet |
+
+B joined three months ago and is still here. We know that B stays *more* than 3 months, and nothing else. Such a row is called **censored**.
+
+What share is still here after 6 months? Two simple answers fail:
+
+- **Count "not yet" as staying.** Three of six left, so 50%. Too high: we did not watch B and D for 6 months.
+- **Drop B and D.** Of A, C, E and F, only F is left, so 25%. Too low: we removed two people *because* they had not left.
+
+**The repair** is to use each person for as long as we saw them. At every month in which somebody leaves, ask what share of the people *still under watch* stayed, and multiply:
+
+- month 2: six under watch, one leaves: $5/6 = 0.833$
+- month 4: four under watch (A left, B is out of sight): $0.833 \times 3/4 = 0.625$
+- month 6: two under watch: $0.625 \times 1/2 = 0.3125$
+
+So about 31% stay longer than 6 months. This is the **Kaplan-Meier** estimate, and the subject is called **survival analysis**. In Python, [lifelines](https://lifelines.readthedocs.io/en/latest/Quickstart.html) does it, with a range:
+
+```python
+from lifelines import KaplanMeierFitter
+
+kmf = KaplanMeierFitter().fit(months_seen, event_observed=left)
+kmf.survival_function_, kmf.confidence_interval_
+```
+
+**With features.** The chance of leaving in a month, for someone who is still here at its start, is called the **hazard**. You can learn it with what you know: make one row per customer *per month under watch*, with the label "left in this month", and fit a logistic regression with the month as a feature. Keep all rows of one customer on the same side of a split. The classic tool is the **Cox model** (`CoxPHFitter`), where each feature multiplies the hazard by a fixed factor.
+
+**The assumption.** People who drop out of sight must be like those who stay under watch. That is plausible when they simply joined later. It fails if you lose track of customers *because* they are about to leave.
+
+## 10. Where it breaks
 
 **1. Costs differ per person.** The derivation then holds for each person. Say a false alarm costs 5 and a miss costs what the customer spends:
 
@@ -348,6 +383,7 @@ You cannot tell. Weights raise all the probabilities, so more people pass the sa
 - ROC AUC is the share of pairs in the right order, and it does not see class sizes. Average precision does, and its baseline is the share of positives.
 - Flag when $p > c_{FP}/(c_{FP} + c_{FN})$. This needs real probabilities. Otherwise, search the threshold on validation data.
 - Class weights multiply the odds. Undersampling does the same with fewer rows. Often they only move the threshold, and they spoil the probabilities.
+- When some people have not left *yet*, do not count them as staying and do not drop them. Use each for as long as you saw them.
 - Always show the cost of flagging nobody and of flagging everybody.
 
 **Next: [4.11 Can you trust the probability?](11-calibration.md)** Our formula needs a 0.09 that means 9 in 100. Now we check it, and repair it.
