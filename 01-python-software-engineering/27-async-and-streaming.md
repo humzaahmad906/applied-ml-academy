@@ -306,6 +306,66 @@ In a browser, `new EventSource("/progress")` reads the stream. Know three things
 
 **When is a WebSocket right?** SSE goes one way, from server to client. A WebSocket is one connection on which both sides may send at any time. Use it when the client also sends all the time, as in a shared editor or a game. You must then build your own message types, errors and reconnecting. For progress or logs, SSE is enough.
 
+### Read a stream in Python
+
+Not every client is a browser. A service that passes on the words of a language model, piece by piece, reads one stream and writes another. With httpx, `client.get` would wait for the whole answer. `client.stream` gives you the pieces.
+
+The pieces are **not** your messages. The network may cut anywhere, so one event can arrive as `event: pro` and then `gress`. `iter_lines` repairs this: it keeps an unfinished line until the rest is there. Then we only follow the format:
+
+```python
+def read_events(lines):
+    name, data = "message", []
+    for line in lines:
+        if line == "":
+            if data:
+                yield name, "\n".join(data)
+            name, data = "message", []
+        elif not line.startswith(":"):
+            field, _, value = line.partition(":")
+            value = value.removeprefix(" ")
+            if field == "event":
+                name = value
+            elif field == "data":
+                data.append(value)
+
+timeout = httpx.Timeout(5, read=30)
+with httpx.stream("GET", f"{ADDRESS}/progress", timeout=timeout) as response:
+    response.raise_for_status()
+    for name, data in read_events(response.iter_lines()):
+        print(name, json.loads(data))
+```
+
+An empty line ends an event. A line that starts with `:` is a comment, which is how the sign of life every 15 seconds looks. That is why the read timeout is 30 seconds: it limits the silence between two pieces, as in [lesson 1.24](24-calling-an-api.md), and must be longer than 15. If the connection ends in the middle of an event, nothing is yielded for it. So wait for `finished`. A loop that simply ends may mean success or a cut line.
+
+### A small WebSocket
+
+Here the client sends amounts, and the server answers each with the new total:
+
+```python
+@app.websocket("/live-total")
+async def live_total(socket: WebSocket):
+    await socket.accept()
+    total = 0
+    try:
+        while True:
+            total += (await socket.receive_json())["cents"]
+            await socket.send_json({"total": total})
+    except WebSocketDisconnect:
+        pass
+```
+
+The loop is the conversation. `total` is an ordinary local name, one for each connection. When the client leaves, `receive_json` raises `WebSocketDisconnect`, and that is a normal end. The test client can play the other side:
+
+```python
+with TestClient(app).websocket_connect("/live-total") as socket:
+    socket.send_json({"cents": 1250})
+    assert socket.receive_json() == {"total": 1250}
+    socket.send_json({"cents": 480})
+    assert socket.receive_json() == {"total": 1730}
+```
+
+Three warnings. A message is not checked against a model unless you do it: `EntryIn.model_validate(...)`. A list of all open connections, for a chat, lives in one process only. And CORS does not protect a WebSocket. Any web page can open one to your service, so if users log in with cookies, [compare the `Origin` header](https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html) with your own list before `accept`.
+
 ## 10. The lab
 
 The lab starts a real server on your computer, in its own process. A client sends one slow request, then four together, to each of four routes. The whole time, it also asks `/health` again and again, and keeps the longest wait.
