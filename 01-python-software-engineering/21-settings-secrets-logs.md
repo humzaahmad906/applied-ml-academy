@@ -167,7 +167,7 @@ Most leaks into logs are accidents. Somebody writes `logger.info("settings: %s",
 
 `print` is right for the *result* of a program. The totals that Spendlog reports are its product, and they belong on standard output. A **log** is something else: notes about the work, for whoever has to look after the program.
 
-Keep the two apart. By default, `logging` writes to standard error. So `python spendlog.py spending.csv > totals.txt` puts the report in the file, and the notes stay on the screen.
+Keep the two apart. By default, `logging` writes to standard error. So `uv run spendlog.py spending.csv > totals.txt` puts the report in the file, and the notes stay on the screen.
 
 A log message also has a **level**, which is a number behind a name:
 
