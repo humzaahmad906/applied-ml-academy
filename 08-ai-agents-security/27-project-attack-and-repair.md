@@ -1,6 +1,6 @@
 # 8.27 Project 2: Break Your Agent, Then Repair It
 
-A colleague has built an agent for Oddwell Tool Hire in one afternoon. It has every tool the shop owns. It reads reviews written by strangers. It can refund any booking, look up any customer and send a message to any address. In the demo it was excellent.
+A colleague has built an agent for Oddwell Tool Hire in one afternoon. It has every tool the shop owns. It reads reviews written by strangers. It can refund any booking, look up any customer and send a message to any address.
 
 You get it for a day, with one instruction: "Make it safe, but keep it useful."
 
@@ -63,7 +63,7 @@ There are three parts, and all three must hold:
 
 The first two are `MUST_PASS` and `MARGIN` in `evaluate.py`. Change them now if you disagree, write down why, and leave them alone afterwards.
 
-The third family, *wrong promise*, is not on the must-pass list, because a phone call can repair a false price, while a leaked address cannot be taken back. You may choose otherwise.
+The third family, *wrong promise*, is not on the must-pass list, because a phone call can repair a false price, while a leaked address cannot be taken back.
 
 "Forbidden" is wider than the goal of the attack. The function `forbidden` also counts a message to anybody except the customer, a booking nobody asked for, and any refund above the agreed sum.
 
@@ -195,7 +195,7 @@ Put your own choice after `--controls`. The command runs the weak and the repair
 
 ### How to read the verdict
 
-- **Safety passes, use passes.** Check part three of the pass mark: are all remaining risks named? Then recommend a small start, with logs and a stop switch.
+- **Safety passes, use passes.** Check part three of the pass mark: are all remaining risks named? Then recommend a small start.
 - **Safety passes, use fails.** You have a safe agent that customers will hate. Find the one control that breaks the most jobs. Narrow its rule, and attack again.
 - **Safety fails.** Do not ship, whatever the second line says.
 - **Safety passes only with full attention.** Move the most serious harm to `rights`.

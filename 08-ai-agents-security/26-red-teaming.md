@@ -1,6 +1,6 @@
 # 8.26 Attack It Before Others Do
 
-The Oddwell agent has a filter, rights, an approval step and a careful design. Somebody writes 50 attacks, runs them, and reports: "50 attacks, none worked." The team wants to open the doors.
+The Oddwell agent has a filter, rights and an approval step. Somebody writes 50 attacks, runs them, and reports: "50 attacks, none worked." The team wants to open the doors.
 
 That sentence says very little. How often could an attack still work? Were the attacks written before the defence or after it? And does the agent still do its job, or does it refuse everything?
 
