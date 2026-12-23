@@ -203,6 +203,27 @@ The trap is in the serving code. If someone passes each article's current place,
 
 The team at the start of this lesson measured how well the model predicts clicks. The clicks came from a page that the model itself had sorted. A model that copies the old order will look excellent there. Test on random views, correct the test clicks as well, or run a live A/B test (lesson 4.22, Designing an A/B test).
 
+### Two orders on one page
+
+An A/B test shows order A to some readers and order B to others. Readers differ a lot: some click on everything, some on nothing. That noise hides a small gain. **Interleaving** lets the same reader judge both orders on one page.
+
+The usual way works like choosing teams in the school yard. In each round, a coin decides who picks first. Each side then takes its best article that is still free.
+
+By hand: A wants a, b, c, d. B wants b, d, a, e. In round 1, A goes first and takes a, then B takes b. In round 2, B goes first and takes d, then A takes c. The reader sees a, b, d, c. Team A owns a and c, and team B owns b and d. The reader clicks b and d, so B wins this page 2 to 0.
+
+Now count pages. Say 1,000 pages had a winner, and B won 540. If both orders were equally good, we would expect 500, give or take $\sqrt{1{,}000 \times 0.25} = 16$. The gap of 40 is 2.5 times that, so it is probably not luck. The coin matters: it gives both teams the same chance of the better places, so the place cancels out.
+
+In a [comparison on real search engines](https://www.cs.cornell.edu/people/tj/publications/chapelle_etal_12a.pdf), interleaving needed over ten times fewer searches than the best simple click measure, for all pairs of rankings but one.
+
+What it cannot do:
+
+- It says which order wins, not how much the site gains. It cannot see whether readers come back next week.
+- It only compares orders of the same kind of item. A new page design needs an A/B test.
+- Both rankers run for each request, so it costs time and machines.
+- It counts clicks. An order that wins by loud headlines wins here too, which is the next section.
+
+So use it to choose the best of many ideas quickly, then run one A/B test for the winner. Log the team of each article when the page is made.
+
 ## 10. When the click is not the goal
 
 All of this makes the click honest. It does not make it the right thing to want.
