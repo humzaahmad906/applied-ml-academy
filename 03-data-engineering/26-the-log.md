@@ -265,7 +265,7 @@ The reader now has two schemas, the writer's and its own, and joins them **by na
 | The same, without a default | an error |
 | `kind` was renamed to `event`, with the default `"unknown"` | `"unknown"`, for every old record |
 
-The third row is what the registry refuses under the backward rule. The last row passes the check and is still wrong: to a machine, a rename is one field removed and one added. So never rename in a log. Give new fields a default that means "not known", and let a person read the change (lesson 3.23).
+The third row is what the registry refuses under the backward rule. The last row passes the check and is still wrong: to a machine, a rename is one field removed and one added. (Avro lets the reader's schema list old names as [aliases](https://avro.apache.org/docs/++version++/specification/), but a library may ignore them.) So never rename in a log. Give new fields a default that means "not known", and let a person read the change (lesson 3.23).
 
 Records also cannot be edited, so a customer who asks to be removed stays in the log until the retention ends. Send the customer id, not the name and address.
 

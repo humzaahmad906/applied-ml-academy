@@ -317,6 +317,8 @@ A star has another weakness. To build `dim_customer` you must decide what is tru
 
 Every row also carries its source and the time it was loaded. Nothing is updated, only added. So a new system means new satellites, and the tables that exist stay as they are. Both cities are kept, and nobody had to choose.
 
+This needs a business key that both systems share, such as a customer card number. If the till knows Ada under a number of its own, she gets two hub rows, and a further link must say that they are the same person. The vault stores that decision. It does not make it for you.
+
 The choice comes later, in the star that is built **from** the vault. Change the rule, build the star again, and all of the past follows the new rule.
 
 **The price** is the reading. For sales by city in a star you make one join. In a vault you go from the order's satellite (is it paid?) through the link to the customer's satellite, and there you must first pick the right row out of several. Nobody should give such tables to an analyst. You also build and test two sets of tables instead of one.
