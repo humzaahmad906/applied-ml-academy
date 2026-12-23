@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#333" role="img" aria-label="Input 3 reaches the loss by two routes, one through each output. Weight W12 has only one route, through output 1.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0504d"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6f9f"/></marker>
+  </defs>
+  <rect width="760" height="300" fill="#ffffff"/>
+  <text x="190" y="26" text-anchor="middle" font-weight="bold">An input has a route through every output</text>
+  <text x="570" y="26" text-anchor="middle" font-weight="bold">A weight has one route</text>
+  <g stroke="#c0504d" stroke-width="2.2" fill="none">
+    <line x1="73" y1="141" x2="162" y2="91" marker-end="url(#a)"/>
+    <line x1="73" y1="159" x2="162" y2="209" marker-end="url(#a)"/>
+    <line x1="208" y1="91" x2="297" y2="141" marker-end="url(#a)"/>
+    <line x1="208" y1="209" x2="297" y2="159" marker-end="url(#a)"/>
+  </g>
+  <g stroke="#2f6f9f" stroke-width="2.2" fill="none">
+    <line x1="456" y1="80" x2="542" y2="80" marker-end="url(#c)"/>
+    <line x1="588" y1="91" x2="677" y2="141" marker-end="url(#c)"/>
+  </g>
+  <g fill="#f3f4f6" stroke="#9aa1a8">
+    <circle cx="50" cy="150" r="24"/><circle cx="185" cy="80" r="24"/><circle cx="185" cy="220" r="24"/><circle cx="320" cy="150" r="24"/>
+    <circle cx="430" cy="80" r="24"/><circle cx="565" cy="80" r="24"/><circle cx="565" cy="220" r="24"/><circle cx="700" cy="150" r="24"/>
+  </g>
+  <g text-anchor="middle" font-size="15">
+    <text x="50" y="155">x3</text><text x="185" y="85">y1</text><text x="185" y="225">y2</text><text x="320" y="155">L</text>
+    <text x="430" y="85">W12</text><text x="565" y="85">y1</text><text x="565" y="225">y2</text><text x="700" y="155">L</text>
+  </g>
+  <g fill="#c0504d" text-anchor="middle">
+    <text x="104" y="104">2</text><text x="104" y="204">-1</text><text x="266" y="104">2</text><text x="266" y="204">-1</text>
+  </g>
+  <g fill="#2f6f9f" text-anchor="middle">
+    <text x="498" y="70">2</text><text x="646" y="104">2</text>
+  </g>
+  <text x="185" y="278" text-anchor="middle">2 x 2 + (-1) x (-1) = 5</text>
+  <text x="570" y="278" text-anchor="middle">2 x 2 = 4</text>
+</svg>
