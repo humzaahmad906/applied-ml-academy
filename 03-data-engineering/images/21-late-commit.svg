@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" width="780" height="270" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Time line. Order B takes its time stamp at 09:59:58 and commits at 10:00:03. The load runs in between, at 10:00:01, and sees only order A."><rect width="780" height="270" fill="#ffffff"/>
+<line x1="150" y1="200" x2="750" y2="200" stroke="#666666" stroke-width="1.5"/>
+<g stroke="#666666" stroke-width="1.5"><line x1="200" y1="194" x2="200" y2="206"/><line x1="400" y1="194" x2="400" y2="206"/><line x1="500" y1="194" x2="500" y2="206"/><line x1="700" y1="194" x2="700" y2="206"/></g>
+<g font-size="13" fill="#191919" text-anchor="middle"><text x="200" y="224">09:59:58</text><text x="400" y="224">10:00:00</text><text x="500" y="224">10:00:01</text><text x="700" y="224">10:00:03</text></g>
+<text x="30" y="77" font-size="13" font-weight="bold" fill="#191919">Order A</text>
+<circle cx="400" cy="72" r="8" fill="#257de0"/>
+<text x="386" y="77" font-size="13" fill="#191919" text-anchor="end">stamped and committed</text>
+<text x="30" y="139" font-size="13" font-weight="bold" fill="#191919">Order B</text>
+<rect x="200" y="122" width="500" height="26" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="210" y="139" font-size="13" fill="#191919">stamped here</text>
+<text x="690" y="139" font-size="13" fill="#191919" text-anchor="end">committed here</text>
+<line x1="500" y1="36" x2="500" y2="194" stroke="#00b894" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="500" y="26" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">The load: sees A, cannot see B, saves the mark 10:00:00</text>
+<text x="390" y="254" font-size="12" fill="#666666" text-anchor="middle">The next load asks for rows after 10:00:00. B says 09:59:58, so it is never read.</text>
+</svg>
