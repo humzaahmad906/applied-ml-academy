@@ -24,7 +24,7 @@ These eight purchases stay with us. By the end of the course they feed a program
 ## 2. What the parts are
 
 - **Disk** is where files live. A file is still there after you switch the computer off.
-- **Memory** is where a running program keeps the things it is working on. It is fast. When the program ends, its memory is given back and what was in it is gone.
+- **Memory** is where a running program keeps the things it is working on. When the program ends, its memory is given back and what was in it is gone.
 - **Python** is two things with one name. It is a language, meaning a set of rules for writing steps. It is also a program on your disk that reads such steps and carries them out. That program is called the **interpreter**.
 - A **script** is a plain text file with steps written in Python. Its name ends in `.py`.
 
@@ -80,7 +80,7 @@ You now see `>>>`. This sign is called a **prompt**. It means that Python is wai
 "bus" + "stop"
 ```
 
-This way of working is called the **REPL**: read, evaluate, print, loop. Python *reads* your line, *evaluates* it (works out its value), *prints* that value, and goes back to the start. Text goes between quotes, so that Python does not mistake it for an instruction. With numbers, `+` adds. With two pieces of text, it joins them.
+This way of working is called the **REPL**: read, evaluate, print, loop. Python *reads* your line, *evaluates* it (works out its value), *prints* that value, and goes back to the start. Text goes between quotes, so that Python does not take it for an instruction. `+` adds numbers and joins pieces of text.
 
 To leave, type `exit()` and press Enter.
 
@@ -370,7 +370,7 @@ saved = without_pass - pass_price
 print("Saved in cents:", saved)
 ```
 
-By hand: 300 × 18 = 5400, and 5400 - 4500 = 900, so the pass saves 9.00. We cannot use `pass` as a name, because Python keeps that word for itself. With `trips = 10` the answer is 3000 - 4500 = -1500: the pass costs 15.00 more than the single trips.
+By hand: 300 × 18 = 5400, and 5400 - 4500 = 900, so the pass saves 9.00. With `trips = 10` the answer is 3000 - 4500 = -1500: the pass costs 15.00 more than the single trips.
 </details>
 
 **5. Explain it.** A friend says: "Python ran my file up to the missing quote on line 40 and then stopped." What is wrong with that sentence? What would you see on the screen if lines 1 to 39 contain `print` lines?
@@ -407,5 +407,4 @@ To have an answer that does not come from the program. Python tells you about br
 ## Further reading
 
 - [The Python tutorial, chapters 2 and 3](https://docs.python.org/3/tutorial/interpreter.html). The official introduction to the interpreter and the REPL.
-- [Errors and exceptions](https://docs.python.org/3/tutorial/errors.html), sections 8.1 and 8.2. Syntax errors against errors while running.
 - [Status of Python versions](https://devguide.python.org/versions/). Which versions still get repairs.
