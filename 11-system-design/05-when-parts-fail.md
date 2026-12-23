@@ -193,7 +193,7 @@ An example. At peak the service needs 6 GPU machines at \$2 an hour. Being down 
 | 2 of 6 machines, running | $2 \times 2 \times 8{,}760 = \$35{,}040$ | a third of the traffic at once |
 | All 6, both regions in use | $6 \times 2 \times 8{,}760 = \$105{,}120$ | everything |
 
-The full copy costs more than it can save. Two machines pay for themselves if they save at least $35{,}040/80{,}000 = 44\%$ of the loss.
+The full copy costs more than it can save. Two machines pay for themselves if they save at least $35{,}040/80{,}000 = 44\%$ of the loss. A third of the traffic is 33%, so that alone is not enough. The rest must come from simple answers, and from machines that start during the four hours.
 
 But look at the moment of the switch. Six machines' worth of traffic arrives at two. That is the overload of section 3, and the healthy region falls too. So the small copy needs a rule written in advance: take a third of the requests, give the rest the simple answer from the table above, and let more in as machines start. A GPU machine is slow to start, because it must load the model first.
 
