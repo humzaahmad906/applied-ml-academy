@@ -307,11 +307,11 @@ How to read the table:
 
 This is one score and not a model. It shows how the slopes behave. It does not show which loss gives better accuracy on real data.
 
-The second table compares the obvious code with the stable code at extreme scores. Look for `inf`, and for losses of exactly 0 where the stable version still has a small positive number.
+The second table compares the obvious code with the stable code at extreme scores. Look for `inf`, and for exact zeros where the stable loss is still positive.
 
 ## 9. Where it breaks
 
-**Wrong labels.** The log loss pulls with nearly full force on every example that it gets very wrong. If the label itself is wrong, that force pushes the model in the wrong direction, and it never lets go. The squared error on a sigmoid gives up on such examples. So the strength of the log loss is also its weak point. When a few examples have a huge loss, read them before you train longer.
+**Wrong labels.** The log loss pulls with nearly full force on every example that it gets very wrong. If the label itself is wrong, that force pushes the model in the wrong direction, and it never lets go. The squared error on a sigmoid gives up on such examples. When a few examples have a huge loss, read them before you train longer.
 
 **The slope can look fine while the loss is broken.** $\sigma(z) - y$ stays between -1 and 1 even when the obvious loss code returns infinity. A training run can continue while the loss you log is useless. Test the loss at extreme scores too.
 
