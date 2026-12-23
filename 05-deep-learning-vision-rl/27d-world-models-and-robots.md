@@ -109,7 +109,7 @@ If people in your recordings always do the task the same way, there is nothing t
 
 ### Video models that act
 
-In 2026 the two ideas of this lesson met. A **world action model**, or **WAM**, starts from a pretrained *video* model in place of a language model, and learns to predict the future picture and the action together. [DreamZero](https://arxiv.org/abs/2602.15922) reports more than twice the generalisation of VLAs to new tasks. In a [survey of submissions to the ICLR 2027 conference](https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/), a researcher at NVIDIA counts 249 papers on video prediction and WAMs among 1,162 on such robot models.
+In 2026 the two ideas of this lesson met. A **world action model**, or **WAM**, starts from a pretrained *video* model in place of a language model, and learns to predict the future picture and the action together. [DreamZero](https://arxiv.org/abs/2602.15922) reports more than twice the generalisation of VLAs to new tasks. In a [survey of submissions to the ICLR 2027 conference](https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/), a researcher at NVIDIA counts, by matching keywords, 249 papers on video prediction and WAMs among 1,162 on such robot models.
 
 Must the robot imagine the video *while* it acts? [Fast-WAM](https://arxiv.org/abs/2603.16666) tested this. Without the video at acting time, it stayed competitive. Without the video in *training*, it dropped much more. So here the main gain came from learning to predict, not from looking at the prediction. The question is open: [a later paper](https://arxiv.org/abs/2608.04404) argues that looking ahead matters when the scene is unfamiliar.
 
@@ -122,7 +122,7 @@ A policy that returns one action, looks again, and returns the next has two trou
 | Chunk | One round | Share of time moving | Steps in 60 ticks |
 |---|---|---|---|
 | 1 | 5 ticks | 20% | 12, never gets there |
-| 5 | 9 ticks | 56% | about 33 |
+| 5 | 9 ticks | 56% | 32 |
 | 40 | 44 ticks | 91% | enough in the first round |
 
 So take 40? During a chunk **the robot is blind.** Say somebody bumps the cup with a chance of 10% at each tick. The chance that nothing happens during 5 ticks is $0.9^5 = 59\%$. During 40 it is $0.9^{40} = 1.5\%$.
@@ -142,7 +142,7 @@ A video of a robot folding a shirt proves that it folded a shirt once.
 
 ### Ten tries say little
 
-Policy A succeeds in 8 of 10 tries, policy B in 6 of 10. The 95% ranges (Wilson's formula, in the script) are 49% to 94% and 31% to 83%. They overlap almost completely.
+Policy A succeeds in 8 of 10 tries, policy B in 6 of 10. The 95% ranges (Wilson's formula, in the script) are 49% to 94% and 31% to 83%. Most of each range lies inside the other.
 
 **Use pairs.** Mark 20 start positions on the table with tape. Run both policies from each. Look only at the positions where exactly one of them succeeds. Say A wins 7 of these and B wins 2. If both were equal, each would be a coin flip. The chance of 7 to 2 or worse, in either direction, is
 
@@ -168,9 +168,9 @@ Not enough. With 14 against 4, it is 3%.
 
 ### Tests in a simulator
 
-A simulator gives thousands of cheap tries, and then new problems. [An audit from June 2026](https://arxiv.org/abs/2606.04233) looked at five popular robot benchmarks. On one of them, LIBERO, a small network that **does not read the instruction at all** scored at or near the best published results. So a high score there does not show that a robot follows instructions. Most reported gains on it could not be shown to be more than luck.
+A simulator gives thousands of cheap tries, and then new problems. [An audit from June 2026](https://arxiv.org/abs/2606.04233) looked at five popular robot benchmarks. On one of them, LIBERO, a small network that **cannot read** came within one point of the best published result on three of four test sets. In place of the instruction it got only the number of the task, from a fixed list. So a high score there does not show that a robot understands instructions. Most reported gains on it could not be shown to be more than luck.
 
-You can copy this check for any test: give the policy an empty or a wrong instruction. If the score stays, the words did nothing.
+A simpler check works for any test: give the policy an empty or a wrong instruction. If the score stays, the words did nothing. If it falls, the policy may still only know the sentences by heart, so also say the same thing in new words.
 
 ## 7. The tool at work
 
@@ -180,10 +180,11 @@ You can copy this check for any test: give the policy an empty or a wrong instru
 lerobot-train --policy.type=act --dataset.repo_id=${HF_USER}/my_recordings \
   --output_dir=outputs/train/act_test --policy.device=cuda --policy.repo_id=${HF_USER}/my_policy
 lerobot-train --policy.path=lerobot/smolvla_base --dataset.repo_id=${HF_USER}/my_recordings \
-  --batch_size=64 --steps=20000 --output_dir=outputs/train/my_smolvla --policy.repo_id=${HF_USER}/my_smolvla
+  --batch_size=64 --steps=20000 --output_dir=outputs/train/my_smolvla --policy.repo_id=${HF_USER}/my_smolvla \
+  --rename_map='{"observation.images.top": "observation.images.camera1", "observation.images.wrist": "observation.images.camera2"}'
 ```
 
-The first trains a small chunk policy from nothing. The second tunes a small VLA. Do both on the same recordings: **the small policy is the baseline** that the large one must beat. The [SmolVLA page](https://huggingface.co/docs/lerobot/smolvla) suggests starting with about 50 recordings, with several for each position of the object. In its settings, `chunk_size` is how many actions are predicted, and `n_action_steps` how many are played before the next look. In December 2026 both are 50 for SmolVLA. If the arm reacts too late, lower the second.
+The first trains a small chunk policy from nothing. The second tunes a small VLA. It expects cameras named `camera1` to `camera3`, so `--rename_map` translates your names (here `top` and `wrist`). Without it, training stops with an error. Do both on the same recordings: **the small policy is the baseline** that the large one must beat. The [SmolVLA page](https://huggingface.co/docs/lerobot/smolvla) suggests starting with about 50 recordings, with several for each position of the object. In its settings, `chunk_size` is how many actions are predicted, and `n_action_steps` how many are played before the next look. In December 2026 both are 50 for SmolVLA. If the arm reacts too late, lower the second.
 
 We have not run these commands. They need recordings, and to be useful, a robot. A real arm can hurt people: keep a stop button in reach, limit speed and force, and keep hands out while a policy runs.
 
@@ -201,7 +202,7 @@ The world is the 5 by 5 grid of lesson 5.24 as a picture: 75 numbers. In the sec
 
 | You see | It means |
 |---|---|
-| `features` has a spread of 0 and reads at chance level (about 1 in 21) | it collapsed. Its loss was excellent |
+| `features` has a spread of 0 and reads at chance level (about 1 in 21) after the first imagined step | it collapsed. Its loss was excellent. The column `now` can still look good, because the reading layer magnifies the tiny differences that are left |
 | `pixels` is good without the television and poor with it | the flicker took the room in the state |
 | `pixels` is good in both | the state had room for both. Make it smaller |
 | `guarded` is good now and poor after 10 steps | the encoder sees well, but the imagined steps drift |

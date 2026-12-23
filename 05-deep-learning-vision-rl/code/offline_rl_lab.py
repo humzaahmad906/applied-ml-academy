@@ -230,7 +230,7 @@ def tree_search(state, step, guess, simulations, c=1.0, gamma=1.0, report=None):
 
 
 def hand_tree(report=None):
-    """The example of section 7: one real choice, then forced moves."""
+    """The example of section 8: one real choice, then forced moves."""
     values = {"start": 0.0, "L": 0.2, "LL": -0.4, "R": 0.5, "RR": 0.3, "RRR": 0.3}
 
     def step(state, action):
@@ -304,7 +304,7 @@ def sums():
         slope = softmax(q) - np.array([[1.0, 0.0]])
         q = q - 0.5 * slope
         print("softmax", np.round(slope + [[1, 0]], 3), "new values", np.round(q, 2))
-    for steps in (10, 30):                        # section 6: errors grow by 1.2 and gain 0.01
+    for steps in (10, 30):                        # section 7: errors grow by 1.2 and gain 0.01
         print(f"error after {steps} model steps: {0.01 * (1.2 ** steps - 1) / 0.2:.2f}")
 
     def report(number, scores, action):

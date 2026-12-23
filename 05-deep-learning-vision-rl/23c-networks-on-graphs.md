@@ -88,7 +88,7 @@ D's message counts more than A's or B's, because D talks to nobody else. The wei
 
 A GCN pushes a node's own number and its neighbours' numbers through **the same matrix** and adds them up. Afterwards they cannot be told apart.
 
-Take a dating site where most messages go between two groups, coded $+1$ and $-1$. A node with the value $s$ has neighbours with the value $-s$. For a node with one neighbour, $d = 2$ at both ends, and the GCN gives $s/2 - s/2 = 0$. **Both groups get the same answer, 0.** The graph held the full answer, and the layer deleted it.
+Take a dating site where most messages go between two groups, coded $+1$ and $-1$. A node with the value $s$ has neighbours with the value $-s$. For a node with one neighbour, $d = 2$ at both ends, and the GCN gives $s/2 - s/2 = 0$. **Both groups get the same answer, 0.** The graph held the full answer, and the layer deleted it. This is the worst case. With four such neighbours at every node, $d = 5$ and the result is $s/5 - 4s/5 = -0.6s$: the groups differ again, but part of the signal is gone.
 
 ## 4. GraphSAGE: keep yourself apart
 
@@ -138,7 +138,7 @@ After the last round every node has a vector. What you do next depends on the qu
 
 **About a node.** Is this account stolen? Put a linear layer on the node's vector. The loss counts only nodes with a known label, but the others still pass messages.
 
-**About an edge.** Will this customer buy this product? Take the two vectors and compute their dot product, then a sigmoid. With $(1, 2)$ and $(0.5, 1)$ the dot product is 2.5 and the chance $1/(1 + e^{-2.5}) = 0.924$. For training you also need pairs that are *not* joined. Random pairs are easy: a customer in Oslo and a shop in Lima. A model that only learned "same country" scores well on them. [Li and others](https://arxiv.org/abs/2306.10453) name easy negatives as one of the main faults in published tests. Use hard ones, such as pairs that share a neighbour but have no edge.
+**About an edge.** Will this customer buy this product? Take the two vectors and compute their dot product, then a sigmoid. With $(1, 2)$ and $(0.5, 1)$ the dot product is 2.5 and the chance $1/(1 + e^{-2.5}) = 0.924$. For training you also need pairs that are *not* joined. Random pairs are easy: a customer in Oslo and a shop in Lima. A model that only learned "same country" scores well on them. [Li and others](https://arxiv.org/abs/2306.10453) name easy negatives as one of the main faults in published tests. Use hard ones: a product that similar customers bought and this one did not, or two people who share a friend but are not joined.
 
 **About a whole graph.** Is this molecule poisonous? Combine all node vectors with a mean or a sum, then use a linear layer. Here each graph is one example, and you split by graph.
 
@@ -179,7 +179,7 @@ A score for the first says little about the second. Then look for these leaks.
 
 **3. The edge you want to predict.** For the question "are A and B joined?", the edge A-B must not carry messages. Each edge is stored in both directions, so remove **both**. If B-A stays, A's vector already contains B.
 
-**4. Twins.** Two nodes with the same features and the same neighbours, one in training and one in the test, are the same example twice. The paper by Platonov and others in section 4 found this in two popular datasets, Squirrel and Chameleon. Removing the copies strongly changed the results.
+**4. Twins.** Two nodes with the same neighbours and the same answer, one in training and one in the test, are almost the same example twice. The network only has to recognise the neighbours. The paper by Platonov and others in section 4 found this in two popular datasets, Squirrel and Chameleon. Removing the copies strongly changed the results.
 
 ## 9. When a table is enough
 
@@ -187,7 +187,7 @@ One round of messages without learned weights is a column: "mean basket of the a
 
 What does the graph network add? It *learns* which mix of features to pass on. The table passes the plain mean of each column.
 
-The [GraphLand](https://arxiv.org/abs/2409.14500) benchmark (NeurIPS 2025) has 14 datasets from industry. It gave boosted trees the mean, maximum and minimum over the neighbours for each feature. The authors conclude that such trees "can sometimes be very strong baselines", above all when the target is a number. In many of their settings graph networks still won. Splits by time were harder for all models on all but one dataset, and ready-made "graph foundation models" were not competitive.
+The [GraphLand](https://arxiv.org/abs/2409.14500) benchmark (NeurIPS 2025) has 14 datasets from industry. It gave boosted trees the mean, maximum and minimum over the neighbours for each feature. The authors conclude that such trees "can sometimes be very strong baselines", above all when the target is a number. With few labels, the best graph network still beat them on most datasets. Splits by time were harder for all models on all but one dataset. The ready-made "graph foundation models" in the test gave very weak results, though the authors mention newer ones that do better.
 
 | Your case | Start with |
 |---|---|
@@ -237,12 +237,12 @@ We invent the graphs, so that we know what is in them. Each has 2,000 nodes, two
 | In `friends`, all graph methods beat the plain table | the edges carry the clue, and even plain means catch it |
 | Trees with two hops equal the best network | the learned mix is not needed here. Ship the trees |
 | In `random`, a graph method falls *below* the plain table | it mixes noise into the node's own features and cannot switch that off. Compare GCN with GraphSAGE |
-| In `opposites`, GCN falls behind GraphSAGE | the lost sign of section 3 |
+| In `opposites`, GCN falls behind GraphSAGE | the cancelling of section 3 |
 | GraphSAGE loses in `random` too | it could ignore the neighbours, but with few labels it did not learn to |
 
 The worlds are invented, so the size of a gain says nothing about your data.
 
-**Depth.** `python graph_lab.py depth` trains a GCN with 1 to 16 rounds, with and without a skip connection. It prints the *spread*: how much of the vectors differs from node to node, where 0 means that all are equal. If the training score and the spread fall together, the nodes have become alike. If training is fine and the test falls, it is ordinary overfitting.
+**Depth.** `python graph_lab.py depth` trains a GCN with 1 to 16 rounds, with and without a skip connection. It prints the *spread*: how much of the vectors differs from node to node, where 0 means that all are equal. A GCN need not reach 0 exactly, because its weights depend on the number of edges. If the training score and the spread fall together, the nodes have become alike. If training is fine and the test falls, it is ordinary overfitting.
 
 **Leak.** `python graph_lab.py leak` builds the column "share of class 1 among the neighbours", once from all labels and once from training labels only. The first line is the score you would have reported. The second is the same model on the day of use. The third is the honest model. The gap between lines one and two is what the leak hid. If line three is above line two, the leak also did damage: the model learned to trust a column that later became poor.
 

@@ -58,7 +58,7 @@ The price: a half-trained clone has to act, and the expert must answer for state
 
 > Run it yourself: `python offline_rl_lab.py drift`
 
-An 8 by 8 grid. The hand slips: one move in five is random. We compare a clone of calm demonstrations (no slips in the recording), a clone of shaky demonstrations, and DAgger. Each gets the same number of expert labels. The score is the exact value of the start cell, over 20 seeds.
+An 8 by 8 grid. The hand slips: one move in five is random. We compare a clone of calm demonstrations (no slips in the recording), a clone of shaky demonstrations, and DAgger. Each gets the same number of expert labels. DAgger's first round is a shaky demonstration, and after that the clone walks. The score is the exact value of the start cell, over 20 seeds.
 
 - **If calm is worst:** the recording shows one path, and slips lead away from it.
 - **If shaky is as good as DAgger:** the slips of the expert already reached the states that matter. Choose shaky recordings then, because no clone has to act.
@@ -165,7 +165,7 @@ Each policy then gets its exact value in the true grid, over 20 seeds. The secon
 - **If plain Q does well on the large random log:** every action was tried, and no guess is left. The trouble was missing coverage.
 - **If the clone is no better than its recorder:** it never looks at the reward.
 - **If a careful method passes the recorder's own value:** that is stitching.
-- **If the promise is far above the truth:** that is section 4 at work.
+- **If plain Q promises far more than the truth:** that is section 4 at work. If conservative Q does, there is a second reason: its penalty also lifts the recorded actions. A careful policy can still come with a wrong promise.
 
 With a real log you see only the promise. That is the hardest part: you cannot play to choose $\alpha$, and the loss does not rank policies. You can reweight the recorded returns by how likely your policy was to take the same actions (lesson [4.27b](../04-machine-learning/27b-bandits.md)). Over many steps this falls apart: with a ratio of 2 at each step, one episode of 20 steps gets the weight $2^{20} = 1{,}048{,}576$. So plan a small, supervised trial, with the clone as the baseline to beat.
 

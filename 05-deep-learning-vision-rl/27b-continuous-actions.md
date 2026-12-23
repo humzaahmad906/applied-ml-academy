@@ -18,7 +18,7 @@ The code is in [`code/sac_lab.py`](code/sac_lab.py).
 
 ## 1. The problem
 
-A pole hangs from a motor. The agent must swing it up and hold it there. The state is three numbers: the cosine and sine of the angle, and the speed. The action is one number, a torque from -2 to 2. The motor is too weak to lift the pole directly, so the agent has to swing back and forth first. This is [Pendulum](https://gymnasium.farama.org/environments/classic_control/pendulum/) from Gymnasium (docs checked on 2026-12-23).
+A pole hangs from a motor. The agent must swing it up and hold it there. Each episode starts at a random angle. The state is three numbers: the cosine and sine of the angle, and the speed. The action is one number, a torque from -2 to 2. The motor is too weak to lift the pole directly, so the agent has to swing back and forth first. This is [Pendulum](https://gymnasium.farama.org/environments/classic_control/pendulum/) from Gymnasium (docs checked on 2026-12-23).
 
 DQN trains toward $r + \gamma \max_{a'} Q(s', a')$. With a torque there are endlessly many actions, and no network has an output for each.
 
@@ -68,7 +68,7 @@ Put this next to the parts of DQN and you have **DDPG** ([Lillicrap and others, 
 
 - **The critic's target** uses the actor in place of the max: $r + \gamma\, Q_{\text{old}}(s', \mu(s'))$.
 - **A replay buffer.** The target asks what the *actor* would do next, not what was done. So the method is off-policy, and old steps stay useful.
-- **Slow copies.** DQN refreshes its target network every few hundred steps. Here the copy moves a little at every step: $\text{old} \leftarrow (1 - \tau)\,\text{old} + \tau\,\text{new}$, with $\tau = 0.005$. After $n$ steps, $0.995^n$ of the first copy is left. Half is gone after 138 steps.
+- **Slow copies.** DQN refreshes its target network every few hundred steps. Here the copy moves a little at every step: $\text{old} \leftarrow (1 - \tau)\,\text{old} + \tau\,\text{new}$, with $\tau = 0.005$ in our code. DDPG keeps such a copy of the actor too, and uses it for $\mu(s')$ in the target. After $n$ steps, $0.995^n$ of the first copy is left. Half is gone after 138 steps.
 - **Noise added by hand.** The actor always gives the same action for a state, so it never tries anything else. During play we add a little random torque.
 
 ## 3. The actor finds every mistake
@@ -252,7 +252,7 @@ The first is close to DDPG, but keeps no slow copy of the actor. The second is n
 
 > Run it yourself: `python sac_lab.py compare`
 
-**What keeps it honest.** Each agent tries the same three learning rates on two tuning seeds. Five new seeds give the score. The test is 50 episodes from starts that training never used. The four replay agents see 20,000 steps each. PPO gets that budget once, and then ten times as much. The script also prints the seconds per run.
+**What keeps it honest.** Each agent tries the same three learning rates on two tuning seeds. Five new seeds give the score. The test is 50 episodes from starts that training never used. The four replay agents see 20,000 steps each. PPO gets that budget once, and then ten times as much. It trains with its own settings, $\gamma = 0.95$ and rewards divided by 10, and is tested on the same full rewards. The script also prints the seconds per run.
 
 The **value gap** is the critic's prediction for the starting states, minus the discounted reward that really followed. SAC's prediction also contains its entropy bonus. So compare one critic with two inside the same kind of agent, not across kinds.
 
@@ -300,7 +300,7 @@ The border is moving. [FastTD3](https://arxiv.org/abs/2505.22642) (2025) runs TD
 
 **4. Find the bug.** A colleague stores each step's log-density and uses it in the critic's target. Why is that wrong? (Answer: the target needs a fresh action of the *current* policy at $s'$. The stored number belongs to an old policy and to $s$.)
 
-**5. In code.** Remove the correction from `SquashedActor` and run `one`. Before you do, write down what the printed entropy should do.
+**5. In code.** Remove the correction from `SquashedActor` and run `one`. Before you do, write down what the printed entropy should do. (Answer: it should climb above $\ln 2$ while $\alpha$ is still large. It can then stick near $3.42$. The code limits the log of the spread to 2, and a plain bell curve there has the entropy $1.42 + 2$. Beyond the limit, `clamp` passes no slope, so a falling $\alpha$ cannot pull the spread back.)
 
 ## Check yourself
 
