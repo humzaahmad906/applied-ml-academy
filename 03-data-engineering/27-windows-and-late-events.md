@@ -287,6 +287,8 @@ FROM attempts;
 
 It includes the current attempt, so it is one higher than our count. It is also complete only after the watermark has passed, so the waiting time is added to the answer.
 
+You may also meet **ksqlDB**, which runs SQL over Kafka topics. Its maker still supports it, but [recommends Flink for new work](https://docs.confluent.io/platform/current/ksqldb/overview.html) (checked 23 December 2026).
+
 ### Who answers the screen? Real-time stores
 
 The job writes its windows somewhere, and a screen reads them. If the questions are known, the table in Postgres that you write by key is enough. It becomes hard when thousands of users ask *different* questions about events from a minute ago: my deliveries, by van, for the last six hours. A warehouse takes seconds to answer and charges for each question or minute. Postgres must read too many rows.
