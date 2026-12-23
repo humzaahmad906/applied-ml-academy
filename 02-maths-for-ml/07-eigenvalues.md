@@ -158,13 +158,13 @@ The same split explains the opening. For $W$, the start $[1,0]$ also splits into
 
 **The rule.** If every eigenvalue has size below 1, every start dies out. If one has size above 1, every start that contains some of that direction explodes. In the long run, the largest $|\lambda|$ decides. It is called the **spectral radius**.
 
-This works whenever there are enough independent eigenvectors to build every vector. Then we can write the whole matrix in terms of them. Put the eigenvectors in the columns of $V$ and the eigenvalues on the diagonal of $\Lambda$. The equations $Av_i = \lambda_i v_i$ side by side read $AV = V\Lambda$, so
+This works whenever there are enough independent eigenvectors to build every vector. Put the eigenvectors in the columns of $V$ and the eigenvalues on the diagonal of $\Lambda$. The equations $Av_i = \lambda_i v_i$ side by side read $AV = V\Lambda$, so
 
 $$
 A = V \Lambda V^{-1} \qquad\text{and}\qquad A^k = V \Lambda^k V^{-1}
 $$
 
-This is called **diagonalising** a matrix. From right to left: split the input into eigenvectors, scale each part, put the parts together.
+This is called **diagonalising** a matrix.
 
 ## 5. Symmetric matrices are the good case
 
@@ -196,7 +196,7 @@ This sum of squares is never negative.
 
 The full statement is the **spectral theorem**: every real symmetric $n \times n$ matrix has $n$ perpendicular eigenvectors of length 1, even when some eigenvalues are equal. We use the parts we did not prove.
 
-Perpendicular eigenvectors make splitting easy. The amount of $v_i$ in $x$ is just the dot product $v_i \cdot x$, the projection from lesson 2.2. There is no system to solve.
+Perpendicular eigenvectors make splitting easy. The amount of $v_i$ in $x$ is just the dot product $v_i \cdot x$, the projection from lesson 2.2.
 
 Symmetric matrices are common. $X^TX$ is symmetric for any table $X$, and so is the covariance matrix ([lesson 2.9](09-pca.md)).
 
@@ -216,7 +216,7 @@ $$
 \lambda \approx v^T A v
 $$
 
-This is the **Rayleigh quotient**. Try it at step 1, where the direction is $[2,1]/\sqrt5$. We know $A[2,1] = [5,4]$, so the estimate is $(2 \times 5 + 1 \times 4)/5 = 2.8$. At step 2 it is $(5 \times 14 + 4 \times 13)/41 = 2.976$. The true value is 3. The vector was still clearly off, and the number was already close.
+This is the **Rayleigh quotient**. Try it at step 1, where the direction is $[2,1]/\sqrt5$. We know $A[2,1] = [5,4]$, so the estimate is $(2 \times 5 + 1 \times 4)/5 = 2.8$. At step 2 it is $(5 \times 14 + 4 \times 13)/41 = 2.976$. The true value is 3.
 
 ### When to stop
 
@@ -323,7 +323,6 @@ How to read it:
 | Lowest and highest are the same | Good. The directions are random but the eigenvalues are not, and only the eigenvalues matter |
 | Crowded matches the prediction, rounded up | All unwanted parts shrink at the same rate, exactly as the formula assumes |
 | Alone needs somewhat fewer steps | Four of the five unwanted parts vanish almost at once. The formula describes only the slowest one, so here it is a cautious estimate |
-| A count far above the prediction | A bug. Check that the eigenvalues you asked for are the ones you got |
 
 ## 9. Where it breaks
 
