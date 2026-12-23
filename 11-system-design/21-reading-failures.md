@@ -1,6 +1,6 @@
 # 11.21 Learning from other people's failures
 
-Some of the most useful documents in our field describe something going wrong. A company explains why its service was down, or an investigator explains why somebody died. The lesson was expensive, and reading it is free. Most people read these reports as stories. This lesson teaches you to leave with a question that you can ask about your own system next week.
+Some of the most useful documents in our field describe something going wrong. A company explains why its service was down, or an investigator explains why somebody died. The lesson was expensive, and reading it is free. This lesson teaches you to leave each report with a question that you can ask about your own system.
 
 By the end you will be able to:
 
