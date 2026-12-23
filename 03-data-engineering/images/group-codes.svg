@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Six orders become integer codes, codes add into three totals, and the totals are either kept or sent back to the rows">
+  <rect width="720" height="300" fill="#ffffff"/>
+  <g fill="#1f2933" font-weight="bold">
+    <text x="30" y="30">customer, value</text><text x="190" y="30">code</text>
+    <text x="310" y="30">one total per code</text><text x="540" y="30">back to the rows</text>
+  </g>
+  <g fill="#1f2933">
+    <text x="30" y="65">1, 2900</text><text x="30" y="100">1, 800</text><text x="30" y="135">2, 2500</text>
+    <text x="30" y="170">3, 1200</text><text x="30" y="205">1, 3000</text><text x="30" y="240">none, 2400</text>
+    <text x="200" y="65">0</text><text x="200" y="100">0</text><text x="200" y="135">1</text>
+    <text x="200" y="170">2</text><text x="200" y="205">0</text><text x="196" y="240">-1</text>
+  </g>
+  <g stroke="#8795a1" stroke-width="1.5" fill="none">
+    <path d="M220 60 L325 85"/><path d="M220 95 L325 88"/><path d="M220 200 L325 92"/>
+    <path d="M220 130 L325 138"/><path d="M220 165 L325 187"/>
+    <path d="M425 85 L550 60"/><path d="M425 88 L550 95"/><path d="M425 92 L550 200"/>
+    <path d="M425 138 L550 130"/><path d="M425 187 L550 165"/>
+  </g>
+  <path d="M220 236 L300 236" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="308" y="241" fill="#c0392b">dropped by default</text>
+  <g fill="#dbeafe" stroke="#2563a8">
+    <rect x="330" y="70" width="90" height="34"/><rect x="330" y="120" width="90" height="34"/><rect x="330" y="170" width="90" height="34"/>
+  </g>
+  <g fill="#1f2933">
+    <text x="345" y="92">0: 6700</text><text x="345" y="142">1: 2500</text><text x="345" y="192">2: 1200</text>
+    <text x="560" y="65">6700</text><text x="560" y="100">6700</text><text x="560" y="135">2500</text>
+    <text x="560" y="170">1200</text><text x="560" y="205">6700</text><text x="560" y="240" fill="#c0392b">missing</text>
+    <text x="350" y="280" font-weight="bold">agg</text><text x="548" y="280" font-weight="bold">transform</text>
+  </g>
+</svg>
