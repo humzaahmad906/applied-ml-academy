@@ -205,7 +205,7 @@ $$
 
 We count orders and not units, because three pots in one basket are one decision.
 
-Two warnings belong next to this list. First, we test 30 products. With a limit of two standard deviations, a product that has not changed is listed about 2.5% of the time, so we expect $30 \times 0.025 = 0.75$ false names. Second, a plant shop has seasons. One year of data cannot separate a season from a decline. Say so in the report.
+Two warnings belong next to this list. First, we test 30 products. With a limit of two standard deviations, a product that has not changed is listed about 2.5% of the time, so we expect $30 \times 0.025 = 0.75$ false names. Second, a plant shop has seasons. One year of data cannot separate a season from a decline. Say so.
 
 ## 7. Score it and write the report
 
