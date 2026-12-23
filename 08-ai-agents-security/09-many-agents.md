@@ -187,6 +187,37 @@ The loop of 8.1 turns a `ValueError` into a message that starts with `Error:`. S
 
 Our loop runs the calls of one reply one after another. To save time as well as tokens, run them side by side, for example with a thread pool. Do that only for workers that read.
 
+### No lead: a shared list of tasks
+
+In the design above, the lead hands out every job. With many workers and hundreds of jobs, the lead itself becomes the crowded context. The other design has no lead. All jobs stand on one **shared list**, and each worker takes the next free one. This is often called a **swarm**.
+
+Section 4 shows what goes wrong first: two workers look at the list, both see that job 7 is free, and both start it. Looking and taking must be *one* step. On one machine, the file system can do it:
+
+```python
+def claim(folder, job, worker):
+    try:
+        with open(f"{folder}/{job}.claim", "x") as f:      # "x" fails if the file exists
+            f.write(worker)
+        return True
+    except FileExistsError:
+        return False
+```
+
+Two workers may call this at the same moment, and exactly one gets `True`. In a database, an `UPDATE` that changes the row only if it is still free does the same.
+
+The list needs four more things:
+
+- **What must be done first.** A job is offered only when the jobs it depends on are finished.
+- **An end to every claim.** A worker that dies leaves its claim behind, and the job is stuck for ever. Store the time of the claim, and free the job after a limit. The old worker may still be alive, so its late result must be refused.
+- **A check that decides "done".** The worker does not decide this. For code, the tests do.
+- **Notes for the next worker**, in a file: what was tried and what failed.
+
+**A published case.** In 2026 Anthropic [described](https://www.anthropic.com/engineering/building-c-compiler) 16 agents that wrote a C compiler without a lead. Each claimed a task by writing a file into a shared folder, and git made the second of two equal claims fail. It took nearly 2,000 sessions, two weeks and just under 20,000 dollars, for about 100,000 lines of code.
+
+The most useful part is where it stopped working. While many separate tests were failing, 16 agents had 16 things to do. Then came one large job, building the Linux kernel. All of them met the same bug, repaired it in their own way, and overwrote each other. More agents did not help until the author split the job: most files were built with an existing compiler, and only the rest with the new one, so each agent could look for a different bug.
+
+So count the jobs that are *ready*, not the jobs on the list. **If three jobs can start now, a fourth worker has nothing to do.** And a swarm without a test that says "done" only produces a lot of work quickly.
+
 ## 6. Who checks the result?
 
 The reviewer in our story checked what it was given. It was never given the limit. So a checker needs **the original request and the evidence**, and not only the draft.

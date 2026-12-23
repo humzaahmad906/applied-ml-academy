@@ -237,6 +237,48 @@ Often you can stop the view from getting long at all.
 
 **Do not trust the view with rules.** If 75 pounds must not go out, the refund tool must refuse it. A limit in the context is a request. A limit in code is a limit. Lesson [8.22](22-permissions-and-approval.md) builds it.
 
+### Skill files: instructions on demand
+
+Oddwell has twelve written procedures: how to handle a damaged tool, a late return, a school that pays by invoice, and so on. Each is about 800 tokens (an example size). The simple way is to put all of them into the system text. That is $12 \times 800 = 9{,}600$ tokens in every call, and most conversations need one procedure or none.
+
+A **skill** is a folder with a file called `SKILL.md`. The top of the file has a name and a description. The instructions stand below:
+
+```markdown
+---
+name: damaged-tool
+description: What to do when a customer reports a broken or damaged tool. Use before offering a refund or a replacement.
+---
+1. Ask for the booking id and what happened.
+2. ...
+```
+
+At the start, the agent sees only the names and descriptions. When one fits, it loads the whole file. The file may point to longer documents and scripts, which are opened only when they are needed. The [open format](https://agentskills.io/specification) (read on 23 December 2026) expects about 100 tokens for the name and description, and recommends fewer than 5,000 for the instructions.
+
+**By hand**, for a run of 10 calls in which one skill is loaded after the second call:
+
+- Everything in the prompt: $10 \times 9{,}600 = 96{,}000$ tokens.
+- Skills: $10 \times 12 \times 100 = 12{,}000$ for the list, and $8 \times 800 = 6{,}400$ for the loaded one. Together 18,400.
+
+The loaded text goes to the end of the conversation, so the cached prefix stays whole.
+
+Without a ready-made agent program, one ordinary tool is enough:
+
+```python
+def skill_tool(skills):                                    # {name: {"description": ..., "text": ...}}
+    menu = "\n".join(f"- {name}: {s['description']}" for name, s in skills.items())
+    return {"description": f"Load the instructions for one kind of job. Call this before you start it.\n{menu}",
+            "parameters": {"type": "object", "properties": {"name": {"type": "string", "enum": list(skills)}},
+                           "required": ["name"], "additionalProperties": False},
+            "run": lambda name: skills[name]["text"]}
+```
+
+Four things go wrong:
+
+- **It is never loaded.** The model decides by the description alone. "Helps with tools" says nothing. Say what the skill does *and when to use it*. Test this with requests that should load it and requests that should not.
+- **It is masked away.** Our tool returns the instructions as a tool result, and section 4 removes old tool results. Never mask this one (exercise 4).
+- **A rule that must always hold is in a skill.** Then it holds only when the skill is loaded. "Never refund more than was paid" belongs in code.
+- **It came from a stranger.** A skill steers your agent and may bring scripts that run. Read it before you use it (lesson [8.25](25-supply-chain.md)).
+
 ## 6. The tool people use at work
 
 Some providers do this on their side. One example is [context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) in the Claude API, read on 23 December 2026 and still marked beta. You send a rule with each request:

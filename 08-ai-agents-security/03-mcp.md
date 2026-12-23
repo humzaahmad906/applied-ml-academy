@@ -168,6 +168,38 @@ The specification defines two roads. The messages are the same on both.
 
 **Streamable HTTP** is for a remote server. Each request is one HTTP POST to one address. The version, the method and the tool's name are repeated in HTTP headers, so that machines in between can route a request without opening it. Now you have the usual duties of a web service: who is calling, what they may do, limits and encryption. Lesson 1.25 (A web API with FastAPI) covers these in general, and MCP adds [rules for signing in](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization).
 
+### Who is calling? Login with OAuth
+
+Put `get_booking` behind an address on the internet, and the first question is whose bookings the caller may see. Say Ana uses an assistant made by another company, and it should look up her booking at Oddwell.
+
+The simple way is to give the assistant her password. Now it can do everything Ana can do, for ever, and she can stop it only by changing the password everywhere.
+
+**OAuth** replaces the password with a **token**: a text that stands for *Ana allows this program to read her bookings, at this shop, for one hour*. Lesson [1.26](../01-python-software-engineering/26-protecting-a-service.md) named the idea. MCP uses it like this:
+
+1. The client calls the server without a token. The server answers with HTTP status 401 and the address of a small file. That file names the login server that Oddwell trusts.
+2. The client opens Ana's browser at that login server. She logs in *there* and reads what the program asks for, for example `bookings:read`. The assistant never sees her password.
+3. The login server sends the browser back with a short code, and the client exchanges the code for the token. The client also proves that it is the program that started the login, so a stolen code is useless to others. This proof is called **PKCE**.
+4. From now on, every request carries the token in the header `Authorization: Bearer ...`.
+
+A library checks the signature of the token. After that, four questions are left for your server:
+
+```python
+def caller(claims, now, needed):
+    if claims["iss"] != LOGIN_SERVER or claims["aud"] != MY_ADDRESS or claims["exp"] <= now:
+        raise PermissionError("401: log in again")
+    if needed not in claims["scope"].split():
+        raise PermissionError(f"403: this needs the right {needed}")
+    return claims["sub"]                                   # the customer, for example C1
+```
+
+Did *our* login server issue it (`iss`)? Was it made for *us* (`aud`, the audience)? Is it still valid (`exp`)? Does it cover this action (`scope`)? The function returns the customer id, which the model cannot influence. Lesson [8.22](22-permissions-and-approval.md) builds its tools on exactly such an id. (Here `aud` is one text. Real tokens may hold a list.)
+
+People often skip the second question. Suppose Ana's token for a weather service also worked at Oddwell. Then the weather service could read her bookings. So the [specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) says that a server must accept only tokens issued for itself, and must not pass them on. If our server calls a payment service, it needs a separate token for that.
+
+Ask for few rights at first. When Ana later wants a refund, the server answers 403 and names the missing right, and she is asked again. And remember what a token does not do: a fooled agent holds a *valid* one. OAuth says who is asking. It does not say whether the request is wise.
+
+A local stdio server does not use this login. It takes its keys from the environment.
+
 Start with stdio. Move to HTTP when the server must live somewhere else, or serve many users.
 
 ## 5. Build the server
@@ -351,6 +383,7 @@ No. Call them directly. MCP pays when several programs share the tools, or when 
 - Each request is complete in itself. `server/discover`, `tools/list` and `tools/call` are enough to use tools.
 - Mistakes the model can repair are results with `isError`. Faults between programs are errors with a code.
 - A tool from MCP looks to the model exactly like a local tool, so good descriptions still matter.
+- A remote server learns who is calling from a token that was issued for that server, never from the model.
 - Connection is all you get. Permission, trust, short lists and safe repeats are your work.
 
 **Next: [8.4 What the model sees](04-context.md).** Tool lists, results and history all share one window. The next lesson decides what stays in it.

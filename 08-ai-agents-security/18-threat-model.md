@@ -139,7 +139,7 @@ In T1 there is no trick. The visitor lies. T4 does not need a fooled model eithe
 
 ### What we leave out, on purpose
 
-Write down what the model does *not* cover, too. Ours leaves out tool servers, model files and packages that we download ([8.25](25-supply-chain.md)), a model trained on customers' chats ([8.24](24-privacy.md)), visitors who talk the model into saying something embarrassing ([8.20](20-jailbreaks.md)), and staff who misuse their own access. The first two begin to matter on the day somebody adds a tool server or a tuning run.
+Write down what the model does *not* cover, too. Ours leaves out tool servers, model files and packages that we download ([8.25](25-supply-chain.md)), a model trained on customers' chats ([8.24](24-privacy.md)), visitors who talk the model into saying something embarrassing ([8.20](20-jailbreaks.md)), an agent that works against the shop although nobody fooled it ([8.22](22-permissions-and-approval.md), section 8), and staff who misuse their own access. The first two begin to matter on the day somebody adds a tool server or a tuning run.
 
 ## 6. What are we going to do about it?
 

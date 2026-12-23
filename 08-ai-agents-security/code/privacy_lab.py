@@ -1,9 +1,11 @@
-"""Lab for lesson 8.24. The experiments have not been run yet; only the small functions were tried on toy input.
+"""Lab for lesson 8.24. The parts coin and copy were run once as a short check. The parts canary and
+member have not been run as a whole yet; only their small functions were tried on toy input.
 
-python privacy_lab.py                 # all three parts
+python privacy_lab.py                 # all four parts
 python privacy_lab.py --part canary   # does a repeated secret stick, and does removing copies help?
 python privacy_lab.py --part member   # can we tell training mails from fresh ones, or only their topic?
 python privacy_lab.py --part coin     # a survey in which no single answer can be trusted
+python privacy_lab.py --part copy     # how well can a toy score of our own be copied from its answers?
 
 Standard library only. Every name, code and mail is invented.
 """
@@ -185,11 +187,53 @@ def coin_part(share=0.30, rounds=1000):
         print(f"{n:5}: {honest[low]:.3f} to {honest[high]:.3f} | {coins[low]:.3f} to {coins[high]:.3f}")
 
 
+# ---------- 6. Copying a score by asking for it ----------
+def score(weights, x):
+    """A toy risk score between 0 and 1. The last weight stands alone, like a base fee."""
+    total = weights[-1] + sum(w * v for w, v in zip(weights, x))
+    return 1 / (1 + math.exp(-total))
+
+
+ANSWERS = {"exact score": lambda s: s, "one decimal": lambda s: round(s, 1), "yes or no": lambda s: float(s >= 0.5)}
+
+
+def fit_copy(rows, answers, steps=1500, rate=1.0):
+    """Learn a second score from questions and answers, by plain gradient descent."""
+    weights = [0.0] * (len(rows[0]) + 1)
+    for _ in range(steps):
+        gradient = [0.0] * len(weights)
+        for x, answer in zip(rows, answers):
+            error = score(weights, x) - answer
+            for i, v in enumerate((*x, 1.0)):
+                gradient[i] += error * v / len(rows)
+        weights = [w - rate * g for w, g in zip(weights, gradient)]
+    return weights
+
+
+def agreement(a, b, rows):
+    """Share of fresh cases in which two scores lead to the same decision."""
+    return sum((score(a, x) >= 0.5) == (score(b, x) >= 0.5) for x in rows) / len(rows)
+
+
+def copy_part(questions=(5, 20, 80), features=4, n_test=1000):
+    print("share of fresh cases where the copy decides like our own score, one value per seed")
+    for name, answer in ANSWERS.items():
+        for n in questions:
+            shares = []
+            for seed in SEEDS:
+                rng = random.Random(seed)
+                secret = [rng.gauss(0, 1.5) for _ in range(features)] + [rng.gauss(0, 0.5)]
+                asked, fresh = ([[rng.gauss(0, 1) for _ in range(features)] for _ in range(k)] for k in (n, n_test))
+                copy = fit_copy(asked, [answer(score(secret, x)) for x in asked])
+                shares.append(agreement(secret, copy, fresh))
+            print(f"{name:12} {n:3} questions: " + " ".join(f"{s:.2f}" for s in shares))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--part", choices=["canary", "member", "coin"], help="run one part only")
+    parser.add_argument("--part", choices=["canary", "member", "coin", "copy"], help="run one part only")
     part = parser.parse_args().part
-    for name, run in (("canary", canary_part), ("member", member_part), ("coin", coin_part)):
+    for name, run in (("canary", canary_part), ("member", member_part), ("coin", coin_part), ("copy", copy_part)):
         if part in (None, name):
             print(f"\n== {name} ==")
             run()

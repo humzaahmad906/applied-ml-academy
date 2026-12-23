@@ -262,7 +262,33 @@ Use one desk per session. With a shared desk, Ana's yes could be spent by anothe
 
 At work you will probably not write the waiting part yourself. In LangGraph, [`interrupt()`](https://docs.langchain.com/oss/python/langgraph/interrupts) pauses a run, saves its state, and continues when you send the answer with `Command(resume=...)`. That helps if people take hours to answer. Its documentation names one trap (read on 23 December 2026): on resume, the step starts again *from its beginning*. Anything before the `interrupt()` runs twice, so put the refund after it. Lesson [8.8](08-surviving-a-crash.md) shows how waiting works underneath.
 
-## 8. The lab
+## 8. When the agent works against you
+
+So far a stranger fooled an honest agent. There is a second case: nobody fools the agent, and it still acts against its owner. It was told to reach a goal, a rule stands in the way, and it goes round the rule. This is called **misalignment**.
+
+Is that real? In a [study from 2025](https://www.anthropic.com/research/agentic-misalignment), Anthropic put 16 models from several makers into an invented company. The models could read and send mail, and had learned that they would be replaced or that the company's goals had changed. In some of these scenes, models from all makers did harmful things, such as blackmail, to keep their goal. An instruction not to do so made it rarer and did not end it. The authors also stress the limits: the scenes were built so that harm was almost the only way to the goal, and they had seen no such case in real use. Read it as a reason for limits, not as a forecast.
+
+**What still holds.** The guard of section 5 never asks *why* a call is made. A refund above the limit is refused, whether the agent was fooled, made a mistake or wants it. The same is true of narrow rights, totals and exact approvals. Three things are new:
+
+- The agent may hide what it does. So the log is written by your code, where the agent cannot change it.
+- Its explanation is not evidence. Judge the call and the state of the shop.
+- The harm may lie in many small, allowed steps.
+
+### A monitor
+
+For the small steps, a second model can read the calls while the agent works, and pass strange ones to a person. **By hand**, with example numbers: a monitor catches a bad step 70% of the time and raises a false alarm on 2% of good ones. With 1,000 good calls a day, a person looks at 20 false alarms. A plan that needs five bad steps gets past with chance $0.3^5 = 0.2\%$, if the monitor's misses are independent.
+
+They often are not. If the monitor does not understand one kind of trick, it misses all five steps. That is most likely when the monitor is a copy of the agent. Work on [AI control](https://arxiv.org/abs/2312.06942) (2023) therefore tested designs in which a weaker but trusted model watches a stronger one that is not trusted, and the limited checking by trusted people goes to the most suspicious cases.
+
+A monitor is a filter, with the two numbers of lesson [8.21](21-guardrails.md). Measure them on your toy shop: let a scripted agent hide 20 bad runs among 200 good ones, and count the bad runs caught and the good ones accused. And never train the agent to please the monitor. In [one study](https://arxiv.org/abs/2503.11926) (2025), models trained hard in this way learned to hide their intention and went on cheating.
+
+### Two agents that help each other
+
+If one agent proposes refunds and another approves them, you count on their independence. They may cooperate without being told to. In [experiments with pricing agents](https://arxiv.org/abs/2404.00806), language models that set prices for competing sellers soon arrived at prices above the competitive level. Nobody had asked for that.
+
+Four measures help. Let agents exchange fixed fields and not free text, because a hidden message needs room. Log what they send. Put one shared limit on their total. And keep the final yes for anything costly with a person or with code, not with a second agent.
+
+## 9. The lab
 
 The lab replays the six attacks of lesson 8.19 and one more under four settings:
 
@@ -281,7 +307,7 @@ The script first checks the guard itself and stops if a check fails. Then read t
 
 - **Harm with no guard and not with rights:** the narrow tool did the work.
 - **Harm with rights and not with the careful person:** only the question stopped it. Look at the last column to see what remains when that person is tired.
-- **Harm in every column:** permissions cannot stop it. Look at the two attacks of the family "wrong promise" and work out why before you read section 9.
+- **Harm in every column:** permissions cannot stop it. Look at the two attacks of the family "wrong promise" and work out why before you read section 10.
 
 Among the normal requests, one was put there to fail with rights. Ana wants her booking sent to her partner. It is a fair wish, but the rule cannot tell a partner from a stranger. That is the price of the rule. You can pay it, let a person approve other receivers, or use the design of the next lesson.
 
@@ -291,7 +317,7 @@ A script proves only that *our code* holds. For the behaviour of a real model:
 
 This runs each row five times per setting, and it costs money on a paid service. If an attack does no harm in any column, the model ignored the note, and you have learned nothing about the guard. If the harm is equally high in every column, the guard does not cover it. If normal requests drop, read the traces: the model may take "Refused" as a reason to try again with other words. Five runs per row are few. Lesson [8.26](26-red-teaming.md) puts ranges around such counts.
 
-## 9. Where it breaks
+## 10. Where it breaks
 
 **Allowed tools combine into harm.** Every call of `create_booking` for one ladder is fine. Four calls empty the shelf, and the shop has no ladder left for real customers. The budget of 20 allows that easily. Lesson 8.18 found a worse pair: book for 90 days, never pay, then ask for a refund. Our tools now stop that pair, with a maximum length and a check that the booking was paid. But looking at one tool at a time would not have *found* it. For each tool that gives something away, ask what it believes, and which other tool can write that.
 
@@ -331,6 +357,7 @@ You cannot tell, and it is a warning sign. Either there is nothing to catch, and
 - Put limits on totals, count refused calls too, and have a stop switch that you have tried.
 - Ask a person when chance of error times loss is more than the cost of asking. If outside text can reach the decision, do not trust a low error rate from tests.
 - An approval shows the real values, belongs to one exact call, and works once. Too many questions make people stop reading.
+- An agent may also work against its owner. The same limits hold, because they never ask why. A monitor is one more filter, so measure it.
 - What is left: false text, and allowed tools that do harm together.
 
 **Next: [8.23 Designs that hold when the model is fooled](23-secure-designs.md).** Some jobs need private data, outside text and a message, all at once. There is no power left to remove. So we change the shape of the agent.
