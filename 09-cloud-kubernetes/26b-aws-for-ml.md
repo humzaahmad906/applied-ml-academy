@@ -351,7 +351,7 @@ python play.py check rows.json
 
 - **A ticket is missing:** the run is still busy, or stopped. Open it in the console under Step Functions. Each step shows its input, output and error.
 - **`FAILED: AccessDeniedException`:** the role, the model or a company rule. Read section 3 again.
-- **The model and the person agree more often than the keywords and the person:** good, and it proves almost nothing. Eight tickets are a check of the pipes. Lesson [7.3](../07-llm-applications/03-build-the-test-first.md) builds a real test.
+- **The model and the person agree more often than the keywords and the person:** good, but eight tickets only check the pipes. Lesson [7.3](../07-llm-applications/03-build-the-test-first.md) builds a real test.
 - **t-008 is "billing":** the text of the ticket gave an order, and the model obeyed. Lesson [8.19](../08-ai-agents-security/19-prompt-injection.md) is about this.
 
 ### What a thousand tickets cost
@@ -424,7 +424,7 @@ To repair failed tickets, upload the same file again. The condition lets the wor
 
 **A timeout is not a failure.** Our workflow stops after 30 minutes. That counts as `ExecutionsTimedOut`, and `FileFailed` does not see it (exercise 3).
 
-**A stack that will not go.** CloudFormation cannot delete a bucket with files in it. Empty it first, as below. If a deletion fails, read the reason in the stack's events. Everything that is left still bills.
+**A stack that will not go.** CloudFormation cannot delete a bucket with files in it. Empty it first, as below. If a deletion fails, read the reason in the stack's events.
 
 ### Delete everything
 
