@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+<title id="t">What may go into the row for day 17</title>
+<desc id="d">A line of 17 days. The forecast is made at the end of day 14 for day 17. Days 1 to 14 are known. Days 15 and 16 are not known yet, so yesterday, day 16, must not be a column. Lag 0 is day 14, lag 4 is day 10, which has the same weekday as day 17. The 7-day mean covers days 8 to 14.</desc>
+<rect width="760" height="300" fill="#fff"/>
+<g text-anchor="middle">
+<rect x="42" y="120" width="34" height="40" rx="4" fill="#dceaf7" stroke="#2b6ca3" stroke-width="1.5"/><text x="59.0" y="145" fill="#111">1</text>
+<rect x="80" y="120" width="34" height="40" rx="4" fill="#dceaf7" stroke="#2b6ca3" stroke-width="1.5"/><text x="97.0" y="145" fill="#111">2</text>
+<rect x="118" y="120" width="34" height="40" rx="4" fill="#dceaf7" stroke="#2b6ca3" stroke-width="1.5"/><text x="135.0" y="145" fill="#111">3</text>
+<rect x="156" y="120" width="34" height="40" rx="4" fill="#dceaf7" stroke="#2b6ca3" stroke-width="1.5"/><text x="173.0" y="145" fill="#111">4</text>
+<rect x="194" y="120" width="34" height="40" rx="4" fill="#dceaf7" stroke="#2b6ca3" stroke-width="1.5"/><text x="211.0" y="145" fill="#111">5</text>
+<rect x="232" y="120" width="34" height="40" rx="4" fill="#dceaf7" stroke="#2b6ca3" stroke-width="1.5"/><text x="249.0" y="145" fill="#111">6</text>
+<rect x="270" y="120" width="34" height="40" rx="4" fill="#dceaf7" stroke="#2b6ca3" stroke-width="1.5"/><text x="287.0" y="145" fill="#111">7</text>
+<rect x="308" y="120" width="34" height="40" rx="4" fill="#dceaf7" stroke="#2b6ca3" stroke-width="1.5"/><text x="325.0" y="145" fill="#111">8</text>
+<rect x="346" y="120" width="34" height="40" rx="4" fill="#dceaf7" stroke="#2b6ca3" stroke-width="1.5"/><text x="363.0" y="145" fill="#111">9</text>
+<rect x="384" y="120" width="34" height="40" rx="4" fill="#9cc4e6" stroke="#2b6ca3" stroke-width="1.5"/><text x="401.0" y="145" fill="#111">10</text>
+<rect x="422" y="120" width="34" height="40" rx="4" fill="#dceaf7" stroke="#2b6ca3" stroke-width="1.5"/><text x="439.0" y="145" fill="#111">11</text>
+<rect x="460" y="120" width="34" height="40" rx="4" fill="#dceaf7" stroke="#2b6ca3" stroke-width="1.5"/><text x="477.0" y="145" fill="#111">12</text>
+<rect x="498" y="120" width="34" height="40" rx="4" fill="#dceaf7" stroke="#2b6ca3" stroke-width="1.5"/><text x="515.0" y="145" fill="#111">13</text>
+<rect x="536" y="120" width="34" height="40" rx="4" fill="#9cc4e6" stroke="#2b6ca3" stroke-width="1.5"/><text x="553.0" y="145" fill="#111">14</text>
+<rect x="574" y="120" width="34" height="40" rx="4" fill="#fff" stroke="#b03030" stroke-width="1.5" stroke-dasharray="5 4"/><text x="591.0" y="145" fill="#111">15</text>
+<rect x="612" y="120" width="34" height="40" rx="4" fill="#fff" stroke="#b03030" stroke-width="1.5" stroke-dasharray="5 4"/><text x="629.0" y="145" fill="#111">16</text>
+<rect x="650" y="120" width="34" height="40" rx="4" fill="#fbe6d2" stroke="#b8641c" stroke-width="1.5"/><text x="667.0" y="145" fill="#111">17</text>
+<path d="M572 70V215" stroke="#444" stroke-width="2"/>
+<text x="572" y="60" fill="#111">Origin: we forecast here</text>
+<text x="173.0" y="105" fill="#2b6ca3">Known</text>
+<path d="M401.0 118V98" stroke="#2b6ca3"/><text x="401.0" y="90" font-size="12" fill="#111">lag 4: same weekday as 17</text>
+<path d="M309 172V182H569V172" fill="none" stroke="#2b6ca3" stroke-width="1.5"/><text x="439.0" y="200" font-size="12" fill="#111">7-day mean, ends at the origin</text>
+<text x="614.0" y="232" font-size="12" fill="#b03030">Not known yet, so "yesterday"</text><text x="614.0" y="248" font-size="12" fill="#b03030">(day 16) must not be a column</text>
+<path d="M610 165V218" stroke="#b03030"/>
+<text x="667.0" y="105" fill="#b8641c">Target</text>
+<text x="380" y="285" font-size="12" fill="#444">Horizon 3. Lag 0 is day 14, the newest value we have.</text>
+</g>
+</svg>
