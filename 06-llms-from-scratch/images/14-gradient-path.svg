@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Top: in a plain recurrent network the gradient passes a weight matrix and a tanh at every step. Bottom: in an LSTM the cell state passes from step to step through one multiplication by the forget gate and one addition">
+<rect width="760" height="330" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<text x="20" y="28" fill="#0f172a" font-weight="bold">Plain RNN: the memory is rebuilt at every step</text>
+<g stroke="#475569" fill="none"><path d="M70 85H128" marker-end="url(#a)"/><path d="M230 85H278" marker-end="url(#a)"/><path d="M330 85H398" marker-end="url(#a)"/><path d="M500 85H548" marker-end="url(#a)"/><path d="M600 85H668" marker-end="url(#a)"/></g>
+<g fill="#eff6ff" stroke="#1d4ed8"><circle cx="45" cy="85" r="25"/><circle cx="305" cy="85" r="25"/><circle cx="575" cy="85" r="25"/></g>
+<g fill="#fff7ed" stroke="#c2410c"><rect x="130" y="65" width="100" height="40" rx="6"/><rect x="400" y="65" width="100" height="40" rx="6"/></g>
+<g fill="#0f172a" text-anchor="middle"><text x="45" y="90">h1</text><text x="305" y="90">h2</text><text x="575" y="90">h3</text><text x="180" y="90">x W, tanh</text><text x="450" y="90">x W, tanh</text><text x="700" y="90">...</text></g>
+<text x="20" y="140" fill="#475569">Going back, each step multiplies the gradient by W and by the slope of tanh, which is at most 1.</text>
+<path d="M20 162H740" stroke="#cbd5e1"/>
+<text x="20" y="190" fill="#0f172a" font-weight="bold">LSTM: the cell is kept, then edited</text>
+<g stroke="#475569" fill="none"><path d="M70 235H138" marker-end="url(#a)"/><path d="M174 235H208" marker-end="url(#a)"/><path d="M244 235H278" marker-end="url(#a)"/><path d="M330 235H408" marker-end="url(#a)"/><path d="M444 235H478" marker-end="url(#a)"/><path d="M514 235H548" marker-end="url(#a)"/><path d="M600 235H668" marker-end="url(#a)"/><path d="M226 285V255" marker-end="url(#a)"/><path d="M496 285V255" marker-end="url(#a)"/></g>
+<g fill="#eff6ff" stroke="#1d4ed8"><circle cx="45" cy="235" r="25"/><circle cx="305" cy="235" r="25"/><circle cx="575" cy="235" r="25"/></g>
+<g fill="#f0fdf4" stroke="#15803d"><circle cx="156" cy="235" r="18"/><circle cx="226" cy="235" r="18"/><circle cx="426" cy="235" r="18"/><circle cx="496" cy="235" r="18"/></g>
+<g fill="#0f172a" text-anchor="middle"><text x="45" y="240">c1</text><text x="305" y="240">c2</text><text x="575" y="240">c3</text><text x="156" y="240">x f</text><text x="226" y="240">+</text><text x="426" y="240">x f</text><text x="496" y="240">+</text><text x="700" y="240">...</text><text x="226" y="300">new content</text><text x="496" y="300">new content</text></g>
+<text x="20" y="322" fill="#475569">Going back along the cell, each step multiplies only by f. With f near 1 the gradient survives.</text>
+</svg>
