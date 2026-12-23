@@ -2,7 +2,7 @@
 
 In lesson 5.24 we computed the best way through a grid without taking a single step. We could do that because we had the list of rules: every action, every landing, every chance. Outside a textbook you rarely get that list. You act, and you see what happens.
 
-In this lesson the agent gets the same grid without the list. It will find the same values by walking. Then we replace its table with a network, watch how that can go wrong, and repair it piece by piece. The result is **DQN**, the deep Q-network.
+In this lesson the agent gets the same grid without the list. It will find the same values by walking. Then we replace its table with a network, see how that goes wrong, and repair it. The result is **DQN**, the deep Q-network.
 
 By the end you will be able to:
 
@@ -25,7 +25,7 @@ $$
 
 The sum needs $P(s' \mid s, a)$, the chance of every landing. Our agent does not have it. All it has is one **transition**: I was in $s$, I did $a$, I got $r$, I landed in $s'$.
 
-A first idea is to walk a lot, count the landings, estimate $P$, and run value iteration on the estimate. For a small grid that works. But the table of chances has one entry for every state, action and next state. With 1,000 states and 4 actions that is 4,000,000 entries, while $Q$ itself has only 4,000. If we only want to act, it would be nice to learn $Q$ directly.
+A first idea is to walk a lot, count the landings, estimate $P$, and run value iteration on the estimate. But the table of chances has one entry for every state, action and next state. With 1,000 states and 4 actions that is 4,000,000 entries, while $Q$ itself has only 4,000. If we only want to act, it would be nice to learn $Q$ directly.
 
 ## 2. From an average to one sample
 
@@ -99,7 +99,7 @@ def q_update(q, state, action, reward, next_state, terminated, alpha, gamma):
     return error
 ```
 
-The rest is a loop: choose, step, update, and reset when the episode ends. It never calls `transitions`.
+The rest is a loop: choose, step, update, reset. It never calls `transitions`.
 
 > Run it yourself: `python q_learning_lab.py maths`
 
@@ -217,7 +217,7 @@ We compare three amounts of exploration ($\varepsilon$ of 0, 0.1 and 1), a const
 
 Because we know the rules, we can score the learned policy exactly: `policy_values` gives its true value from all 21 starting cells. The value from `value_iteration` is the ceiling. A second number is the largest error in the table.
 
-- A policy value above the ceiling is impossible. If you see one, look for a bug.
+- A policy value above the ceiling is impossible. Look for a bug.
 - A policy at the ceiling with a large table error is not a contradiction. Acting well only needs the right *order* of the four values.
 - If $\varepsilon = 1$ does well, that is section 3 at work: random behaviour, and still a good policy learned. Here every episode starts in a random cell, which makes exploring easy. In a large world, random walking may never find the reward.
 - With slipping, compare the two rates at the largest budget. If the constant rate keeps an error and the falling one shrinks it, you see the second condition of the proof. At a small budget the falling rate may lose.
@@ -239,9 +239,9 @@ The full command trains 70 agents, so read the settings first. Five variants mee
 
 - Look at all five scores, not only the average. One failed seed among five is a finding.
 - Read the differences from the full method seed by seed. If a part does nothing, all five differences still share one sign with chance $2 \times (1/2)^5 = 1/16$. So even five out of five is only a hint.
-- If removing a part changes nothing, report that. CartPole is small, and a repair for a problem that you do not have cannot help. It says little about larger tasks.
+- If removing a part changes nothing, report that. CartPole is small, and a repair for a problem that you do not have cannot help.
 - Compare the predicted start value with the observed one. No agent can collect more than 100 here, and with the 500-step cut at most $(1 - 0.99^{500})/0.01 = 99.3$. A prediction far above the observed value is the optimism from section 7. See whether Double DQN shrinks it, and separately whether the score improves. These are two questions.
-- If scores rise and then collapse, look at the "lowest check" line. The average hides it.
+- The "lowest check" line shows a run that rose and then collapsed.
 
 If every variant fails, first check that the network can fit one stored batch with fixed targets.
 

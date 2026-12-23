@@ -63,7 +63,7 @@ $$
 0 + 0.9 \times 0 + 0.9^2 \times 0 + 0.9^3 \times 10 = 7.29
 $$
 
-Right is better. Now a very impatient agent, $\gamma = 0.5$: right is worth $0.5^3 \times 10 = 1.25$, so left is better. They are equal when $10\gamma^3 = 2$, so $\gamma = 0.585$. **The discount is part of the task.** Changing it can change which behaviour is best.
+Right is better. Now an impatient agent, $\gamma = 0.5$: right is worth $0.5^3 \times 10 = 1.25$, so left is better. They are equal when $10\gamma^3 = 2$, so $\gamma = 0.585$. **The discount is part of the task.** Changing it can change which behaviour is best.
 
 **Count the steps carefully.** The prize is four moves away, yet the power is 3. The first reward is not discounted, so a reward that arrives with move number $n$ is multiplied by $\gamma^{n-1}$.
 
