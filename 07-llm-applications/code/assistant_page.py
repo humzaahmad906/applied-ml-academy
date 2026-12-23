@@ -70,10 +70,13 @@ class ToyAssistant:
     def count(self, text):
         return len(text.split())
 
+    def prompt_size(self, question, passages):
+        return self.count(build_prompt(question, passages))
+
     def answer(self, question):
         """Yields ("sources", list), then ("text", piece) many times, then ("end", dict)."""
         found = self.search(question)
-        while found and self.count(build_prompt(question, [self.texts[i] for i in found])) > MAX_READ:
+        while found and self.prompt_size(question, [self.texts[i] for i in found]) > MAX_READ:
             found.pop()                               # keeps the promise that the spending limit is built on
         passages = [self.texts[i] for i in found]
         yield "sources", [{"n": n, "name": self.names[i], "text": self.texts[i]} for n, i in enumerate(found, 1)]
@@ -85,7 +88,7 @@ class ToyAssistant:
         check = check_citations(text, passages)
         yield "end", {"answer": text, "ok": check["ok"], "refused": check["refused"],
                       "problems": sorted({s["problem"] for s in check["sentences"] if s["problem"]}),
-                      "read": self.count(build_prompt(question, passages)), "written": self.count(text)}
+                      "read": self.prompt_size(question, passages), "written": self.count(text)}
 
 
 class ModelAssistant(ToyAssistant):
@@ -99,12 +102,17 @@ class ModelAssistant(ToyAssistant):
     def count(self, text):
         return len(self.reader.tok.encode(text))
 
+    def prompt(self, question, passages):
+        return self.reader.tok.apply_chat_template([{"role": "user", "content": build_prompt(question, passages)}],
+                                                   tokenize=False, add_generation_prompt=True)
+
+    def prompt_size(self, question, passages):
+        return self.count(self.prompt(question, passages))      # with the system text and markers of the template
+
     def write(self, question, passages):
         from transformers import TextIteratorStreamer
         tok, model = self.reader.tok, self.reader.model
-        prompt = tok.apply_chat_template([{"role": "user", "content": build_prompt(question, passages)}],
-                                         tokenize=False, add_generation_prompt=True)
-        inputs = tok(prompt, return_tensors="pt").to(self.reader.device)
+        inputs = tok(self.prompt(question, passages), return_tensors="pt").to(self.reader.device)
         with self.one_at_a_time:
             pieces = TextIteratorStreamer(tok, skip_prompt=True, skip_special_tokens=True, timeout=120)
             settings = dict(**inputs, streamer=pieces, max_new_tokens=MAX_WRITTEN, do_sample=False,
@@ -376,15 +384,15 @@ def streamlit_page(make_assistant):
         st.chat_message("user").text(question)
         turn = {"question": question}
         with st.chat_message("assistant"):
-            def words():
-                for kind, value in run(store, assistant, key, question):
-                    if kind == "sources":
-                        turn["sources"] = value
-                    elif kind == "text":
-                        yield value
-                    else:
-                        turn.update(value)
-            st.write_stream(words())
+            box, text = st.empty(), ""
+            for kind, value in run(store, assistant, key, question):
+                if kind == "sources":
+                    turn["sources"] = value
+                elif kind == "text":
+                    text += value
+                    box.text(text)                     # st.write_stream would format it as Markdown
+                else:
+                    turn.update(value)
             history.append(turn)
             show_end(turn)
 
@@ -415,7 +423,9 @@ def gradio_page(make_assistant):
     login = os.environ.get("ASSISTANT_GRADIO_LOGIN", "")   # "name:password"
     if ":" not in login:
         raise SystemExit("set ASSISTANT_GRADIO_LOGIN=name:password first")
-    gr.ChatInterface(reply, title="Help assistant", flagging_mode="manual").launch(auth=tuple(login.split(":", 1)))
+    plain = gr.Chatbot(render_markdown=False)              # show the answer as text, not as formatted Markdown
+    page = gr.ChatInterface(reply, chatbot=plain, title="Help assistant", flagging_mode="manual")
+    page.launch(auth=tuple(login.split(":", 1)))
 
 
 # ---------- 8. The checks ----------

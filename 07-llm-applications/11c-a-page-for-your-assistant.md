@@ -181,7 +181,7 @@ The page shows each passage with its number and the name of its document, closed
 
 **Text is not HTML.** A document can contain `<b>` or `<img src=x onerror=...>`, and a model can copy it. If your page puts that text in with `innerHTML`, the browser obeys it. Whoever can edit one document could then run code on every reader's screen. [MDN advises](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent) `textContent`, which shows the characters and runs nothing. Our page uses only that.
 
-The same holds for Markdown. If the page turns the answer into formatted text, a picture link in the answer makes each reader's browser call the address in that link. So show plain text until you need more.
+The same holds for Markdown. If the page turns the answer into formatted text, a picture link in the answer makes each reader's browser call the address in that link. So show plain text until you need more. Streamlit and Gradio format Markdown by default in a chat. Our versions switch that off, with `st.text` and `gr.Chatbot(render_markdown=False)`.
 
 ## 6. Thumbs and the log
 
@@ -251,7 +251,7 @@ The code counts in whole millionths of a dollar, so there are no rounding errors
 
 **Choose the numbers.** 5 dollars a day pay for $5 / 0.006 = 833$ questions. Give each person 0.24 dollars, which is 40 questions. Then 20 people can spend at most 4.80, and one person with a loop cannot take the page away from the rest.
 
-The limit holds only if the two maximums are true. So the code drops passages until the prompt fits in 1,500 tokens, sets the highest number of new tokens, and refuses questions above 500 characters. If your model thinks before it writes, those tokens are billed as well and must be inside the maximum.
+The limit holds only if the two maximums are true. So the code drops passages until the whole prompt, with the markers of the chat template, fits in 1,500 tokens, sets the highest number of new tokens, and refuses questions above 500 characters. If your model thinks before it writes, those tokens are billed as well and must be inside the maximum.
 
 **Put a second wall behind it.** Your own code can have a bug. Most providers let you set a limit in their settings. Anthropic's console, for example, has a [monthly spend limit](https://platform.claude.com/docs/en/api/rate-limits) that you can set below your cap. Use a separate key for the demo, so that you can switch it off without stopping anything else.
 
@@ -292,7 +292,7 @@ How to read the 30 rows:
 
 **3. By hand.** Out of 500 answers, 40 got a thumb up and 10 a thumb down. Between which shares can the bad answers lie? (Answer: $10/500 = 2\%$ and $(500 - 40)/500 = 92\%$.)
 
-**4. Break it on purpose.** In `create_app`, call `store.reserve` inside `ask` and not in the dependency. Which check fails, and what does the reader see? (Answer: the check for status 429. The stream has already begun with status 200, so the limit looks like a broken answer.)
+**4. Break it on purpose.** In `create_app`, call `store.reserve` inside `ask` and not in the dependency. Which check fails, and what does the reader see? (Answer: the check for status 429, which now stops with the error `LimitReached` itself. In a browser the stream has already begun with status 200, so the limit looks like a broken answer.)
 
 **5. Harder.** Repair the follow-up question. Let the model rewrite it with the help of the last two, and show the rewritten question above the answer. Why show it? (Answer: if the rewrite is wrong, the reader sees at once why the answer is about something else.)
 
