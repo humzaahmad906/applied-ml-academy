@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" role="img" aria-labelledby="t d">
+<title id="t">How far each kind of git reset reaches</title>
+<desc id="d">A soft reset changes only the branch. A mixed reset changes the branch and the index. A hard reset changes the branch, the index and your files.</desc>
+<style>text{font-family:Helvetica,Arial,sans-serif;fill:#1f2933}.h{font-size:16px;font-weight:bold;text-anchor:middle}.k{font-size:12px;text-anchor:middle}.r{font-size:14px;font-weight:bold}.v{font-size:15px;text-anchor:middle}.n{fill:#e8f0f8;stroke:#2b6cb0;stroke-width:1.5}.c{fill:#fde8c8;stroke:#c05621;stroke-width:2.5}</style>
+<rect width="700" height="330" fill="#fff"/>
+<text x="265" y="28" class="h">Branch</text><text x="265" y="46" class="k">the last commit</text>
+<text x="430" y="28" class="h">Index</text><text x="430" y="46" class="k">the next commit</text>
+<text x="595" y="28" class="h">Files</text><text x="595" y="46" class="k">what you edit</text>
+<text x="20" y="88" class="r">Before the reset</text>
+<rect x="195" y="62" width="140" height="42" rx="5" class="n"/><text x="265" y="89" class="v">C: 30</text>
+<rect x="360" y="62" width="140" height="42" rx="5" class="n"/><text x="430" y="89" class="v">30</text>
+<rect x="525" y="62" width="140" height="42" rx="5" class="n"/><text x="595" y="89" class="v">35</text>
+<text x="20" y="146" class="r">--soft B</text>
+<rect x="195" y="120" width="140" height="42" rx="5" class="c"/><text x="265" y="147" class="v">B: 20</text>
+<rect x="360" y="120" width="140" height="42" rx="5" class="n"/><text x="430" y="147" class="v">30</text>
+<rect x="525" y="120" width="140" height="42" rx="5" class="n"/><text x="595" y="147" class="v">35</text>
+<text x="20" y="204" class="r">--mixed B</text>
+<rect x="195" y="178" width="140" height="42" rx="5" class="c"/><text x="265" y="205" class="v">B: 20</text>
+<rect x="360" y="178" width="140" height="42" rx="5" class="c"/><text x="430" y="205" class="v">20</text>
+<rect x="525" y="178" width="140" height="42" rx="5" class="n"/><text x="595" y="205" class="v">35</text>
+<text x="20" y="262" class="r">--hard B</text>
+<rect x="195" y="236" width="140" height="42" rx="5" class="c"/><text x="265" y="263" class="v">B: 20</text>
+<rect x="360" y="236" width="140" height="42" rx="5" class="c"/><text x="430" y="263" class="v">20</text>
+<rect x="525" y="236" width="140" height="42" rx="5" class="c"/><text x="595" y="263" class="v">20</text>
+<text x="350" y="315" class="k">Orange cells are changed by the reset. Only --hard touches your files.</text></svg>
