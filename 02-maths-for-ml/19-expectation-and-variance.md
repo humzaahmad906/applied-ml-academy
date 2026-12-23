@@ -1,6 +1,6 @@
 # 2.19 Expectation, Variance and Covariance
 
-You have two models that predict tomorrow's temperature. Each one is wrong by about 2 degrees on a typical day. Someone suggests using the average of the two predictions. It costs almost nothing to try. Will it help?
+You have two models that predict tomorrow's temperature. Each one is wrong by about 2 degrees on a typical day. Someone suggests using the average of the two predictions. Will it help?
 
 Sometimes it helps a lot, and sometimes not at all. The answer is in one number that you can measure before you build anything.
 
@@ -73,7 +73,7 @@ The last step uses only this: add $P(x, y)$ over every possible $y$ and you get 
 
 Constants come out too: $E[aX + b] = aE[X] + b$.
 
-But you cannot move an expectation through a curve. In general $E[X^2] \ne E[X]^2$. For the die:
+But in general $E[X^2] \ne E[X]^2$. For the die:
 
 $$
 E[X^2] = \frac{1+4+9+16+25+36}{6} = \frac{91}{6} \approx 15.17, \qquad E[X]^2 = 12.25
@@ -187,7 +187,7 @@ $$
 \end{aligned}
 $$
 
-Means always add. Variances add only when the covariance is zero. For a difference the last sign flips: $\text{Var}(X-Y) = \text{Var}(X) + \text{Var}(Y) - 2\,\text{Cov}(X,Y)$.
+Variances add only when the covariance is zero. For a difference the last sign flips: $\text{Var}(X-Y) = \text{Var}(X) + \text{Var}(Y) - 2\,\text{Cov}(X,Y)$.
 
 ### Back to the two models
 
@@ -302,7 +302,7 @@ def variance_of_average(var_a, var_b, rho):
 
 The script first checks the hand sums with these functions, and the functions against `np.cov` and `np.corrcoef`.
 
-**Trap 1: NumPy uses two different defaults.** [`np.var`](https://numpy.org/doc/stable/reference/generated/numpy.var.html) divides by $n$. [`np.cov`](https://numpy.org/doc/stable/reference/generated/numpy.cov.html) divides by $n - 1$. (Checked on 23 December 2026.) Mix them on our four days and you get $3.667/2.850 = 1.286$, an impossible correlation. Set `ddof` yourself in both, or call `np.corrcoef`.
+**Trap 1: NumPy uses two different defaults.** [`np.var`](https://numpy.org/doc/stable/reference/generated/numpy.var.html) divides by $n$. [`np.cov`](https://numpy.org/doc/stable/reference/generated/numpy.cov.html) divides by $n - 1$. (Checked on 23 December 2026.) Mix them on our four days and you get $3.667/2.850 = 1.286$, an impossible correlation. Set `ddof` yourself, or call `np.corrcoef`.
 
 **Trap 2: rows or columns.** `np.cov` and `np.corrcoef` expect one variable per *row*. Our tables keep one variable per column, so pass `rowvar=False`.
 
