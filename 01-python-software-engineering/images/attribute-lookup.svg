@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 270" width="740" height="270" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Two instances hold their own data and share the functions of one class</title>
+  <rect width="740" height="270" fill="#ffffff"/>
+  <defs><marker id="k" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#33475b"/></marker></defs>
+  <g stroke="#33475b" stroke-width="1.5">
+    <rect x="30" y="30" width="250" height="80" fill="#dcefe0"/>
+    <rect x="30" y="150" width="250" height="80" fill="#dcefe0"/>
+    <rect x="440" y="60" width="270" height="130" fill="#eef2f6"/>
+  </g>
+  <g fill="#1d2b38">
+    <text x="45" y="54" font-weight="bold">march (a Ledger)</text>
+    <text x="45" y="78">_entries: its own list</text><text x="45" y="98">class: Ledger</text>
+    <text x="45" y="174" font-weight="bold">april (a Ledger)</text>
+    <text x="45" y="198">_entries: another list</text><text x="45" y="218">class: Ledger</text>
+    <text x="455" y="84" font-weight="bold">Ledger (the class, one object)</text>
+    <text x="455" y="110">__init__: function</text><text x="455" y="134">add: function</text><text x="455" y="158">total: function</text>
+    <text x="300" y="250">march.add is not in march, so Python looks in the class.</text>
+  </g>
+  <g stroke="#33475b" stroke-width="2" fill="none">
+    <path d="M280,92 L434,112" marker-end="url(#k)"/><path d="M280,212 L434,150" marker-end="url(#k)"/>
+  </g>
+</svg>
