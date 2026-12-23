@@ -101,7 +101,7 @@ $$
 \frac{D_{\text{opt}}}{N_{\text{opt}}} = \frac{1}{G^2}\left(\tfrac{C}{6}\right)^{\frac{\alpha - \beta}{\alpha+\beta}}
 $$
 
-Since $\alpha > \beta$, it grows as $C^{0.097}$. At Chinchilla's own budget of $5.76 \times 10^{23}$ it is $50 \times 576^{0.097} \approx 93$. Yet Chinchilla was trained at $1.4 \times 10^{12} / 70 \times 10^9 = 20$.
+Since $\alpha > \beta$, it grows as $C^{0.097}$. At Gopher's budget, which the paper counts as $5.76 \times 10^{23}$, it is $50 \times 576^{0.097} \approx 93$. Yet Chinchilla was trained at $1.4 \times 10^{12} / 70 \times 10^9 = 20$.
 
 The paper used three methods (section 6). The first two give exponents of 0.50 and 0.49 for $N$, and its Table 3 pairs 1 billion parameters with 20.2 billion tokens. That is the 20. The formula gave 0.46, and the paper notes that it "predicts even smaller models being optimal at larger compute budgets".
 
