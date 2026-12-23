@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" width="780" height="270" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three records of one Monday. The prediction log holds features, version and chance. The decision log holds rank and action. The label arrives 30 days later. All three are joined by the prediction id."><rect width="780" height="270" fill="#ffffff"/>
+<text x="130" y="30" font-size="12" fill="#666666" text-anchor="middle">Monday, 00:00</text>
+<text x="390" y="30" font-size="12" fill="#666666" text-anchor="middle">Monday, when the list is sent</text>
+<text x="650" y="30" font-size="12" fill="#666666" text-anchor="middle">30 days later</text>
+<rect x="30" y="44" width="200" height="110" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="130" y="70" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Prediction log</text>
+<text x="130" y="94" font-size="13" fill="#191919" text-anchor="middle">features as received</text>
+<text x="130" y="114" font-size="13" fill="#191919" text-anchor="middle">model version</text>
+<text x="130" y="134" font-size="13" fill="#191919" text-anchor="middle">chance</text>
+<rect x="290" y="44" width="200" height="110" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="390" y="70" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Decision log</text>
+<text x="390" y="94" font-size="13" fill="#191919" text-anchor="middle">rank on the list</text>
+<text x="390" y="114" font-size="13" fill="#191919" text-anchor="middle">action: call</text>
+<rect x="550" y="44" width="200" height="110" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/>
+<text x="650" y="70" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Label</text>
+<text x="650" y="94" font-size="13" fill="#191919" text-anchor="middle">bought again,</text>
+<text x="650" y="114" font-size="13" fill="#191919" text-anchor="middle">yes or no</text>
+<path d="M130 154 V196 M390 154 V196 M650 154 V196" stroke="#666666" stroke-width="1.5" fill="none"/>
+<rect x="30" y="196" width="720" height="44" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="390" y="223" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">one prediction_id joins all three</text>
+</svg>

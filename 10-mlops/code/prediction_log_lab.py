@@ -1,6 +1,6 @@
-"""Not run yet on the real data. A log of every prediction, and percentiles that can be added up.
+"""Not run yet on the real workbook. A log of every prediction, and percentiles that can be added up.
 
-The functions were tried on small made-up tables. The two experiments below were not run.
+Tried on small made-up tables and on the invented shop of shop_lab.toy_orders, to see that the code works.
 
 pip install pandas numpy pyarrow openpyxl scikit-learn
 python prediction_log_lab.py log      # needs the workbook from lesson 10.1
