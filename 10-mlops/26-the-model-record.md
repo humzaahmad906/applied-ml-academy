@@ -117,7 +117,7 @@ Take two groups of 1,000 customers. In group A, 400 will stop buying. In group B
 | Loyal customers | 600 | 900 |
 | **Loyal customers called for nothing** | 100 / 600 = **16.7%** | 25 / 900 = **2.8%** |
 
-Two of the measures are equal, and the third differs by a factor of six. The groups have different rates to begin with, and then all three cannot be equal unless the model makes no mistakes. This was [studied for tools that predict crime](https://arxiv.org/abs/1610.07524) (Chouldechova, 2016), where a false alarm costs far more than a phone call.
+Two of the measures are equal, and the third differs by a factor of six. The groups have different rates to begin with, and then all three cannot be equal unless the model makes no mistakes. This was [studied for tools that predict crime](https://arxiv.org/abs/1610.07524) (Chouldechova, 2016), where a false alarm costs far more than a phone call. Lesson [4.11b](../04-machine-learning/11b-explanations-and-fairness.md) proves it in a few lines.
 
 So the record must say **which** measure you compared, and why that one. For us, the wrong share of the list is a fair choice, because it is what the account team pays for. For a model that refuses loans, the person who is wrongly refused matters most, and you would look at the last row.
 

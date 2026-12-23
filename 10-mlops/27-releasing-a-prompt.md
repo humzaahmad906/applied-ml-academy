@@ -131,7 +131,7 @@ One more trap belongs to releases. A prompt edit often makes replies *longer*, a
 | New reply is longer: 70 | 52 (74%) |
 | New reply is shorter: 30 | 8 (27%) |
 
-The *longer* reply won $52 + 22 = 74$ of 100 times. If you give both rows the same weight, the new prompt wins $(74 + 27)/2 = 50.5\%$, which is a coin flip. The 60 was a vote for length. Researchers repaired a well-known automatic ranking [with a similar idea](https://arxiv.org/abs/2404.04475), by asking what the judge would say at equal length. For a release, make this table, and let code check the length of each reply.
+The *longer* reply won $52 + 22 = 74$ of 100 times. If you give both rows the same weight, the new prompt wins $(74 + 27)/2 = 50.5\%$, which is a coin flip. So the 60 may be nothing but a taste for length. Read some of the pairs to see whether the extra words help the customer. Researchers repaired a well-known automatic ranking [with a similar idea](https://arxiv.org/abs/2404.04475), by asking what the judge would say at equal length. For a release, make this table, and let code check the length of each reply.
 
 Two rules for the gate:
 

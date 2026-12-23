@@ -295,7 +295,7 @@ $$
 
 1 means the same order, 0 means no relation. Is 0.8 proof? Five releases can be ordered in 120 ways, and 8 of them give 0.8 or more. Luck alone does this 7% of the time. So keep the list for years, and do not judge after three releases.
 
-Expect surprises. A paper from 2019 looked at about 150 models of a travel site. [This summary of it](https://blog.acolyer.org/2019/10/07/150-successful-machine-learning-models/) reports that a better model did not always bring more business value. Common reasons:
+Expect surprises. A [paper from 2019](https://doi.org/10.1145/3292500.3330744) looked at about 150 models of a travel site. We could not open the paper itself. A [detailed summary of it](https://blog.acolyer.org/2019/10/07/150-successful-machine-learning-models/) reports that a better model did not always bring more business value. Common reasons:
 
 - **The decision did not change.** If the new model calls 97 of the same 100 customers, a better loss cannot do much.
 - **There is nothing left to win.** The customers who can be brought back are already called.
@@ -313,7 +313,7 @@ $$
 \frac{900 \times 0.50 + 100 \times 0.80}{1000} = 0.53
 $$
 
-The model did not change, and its score got worse. Next week a new model scores 0.52 on the new rows. Next to the old 0.50 it looks like a loss. Next to 0.53 it is a gain.
+The model did not change, and its score got worse. Next week a new model scores 0.52 on the new rows. Next to the old 0.50 it looks worse than the live model. Next to 0.53 it is better.
 
 - **Give each set of rows a version**, for example its data key from lesson [10.4](04-data-versions.md), and write it beside every score. Never compare scores across versions.
 - **After a change, score the live model and your fixed reference again.** Start a new line in the chart there.
