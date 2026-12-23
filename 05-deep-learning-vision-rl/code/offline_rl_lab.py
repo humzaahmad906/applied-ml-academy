@@ -1,6 +1,6 @@
 """Lab for lesson 5.27c: learning from recordings, and planning with a tree.
 
-Tried while writing: `sums`, `drift` and `tree` in full, `logs` with one seed. The full `logs`
+Tried while writing: `sums`, `drift` and `tree` in full, `logs` with up to three seeds. The full `logs`
 comparison and `library` have not been run.
 
     python offline_rl_lab.py sums       the hand sums of the lesson
