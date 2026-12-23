@@ -88,7 +88,7 @@ Two habits help:
 
 ## 3. Scaling is a decision
 
-k-means only knows distance. Customer B visits as often as A and earns 1,000 more. Customer C earns the same as A, but visits 19 times more a month. Most people would say that A and B are more alike.
+k-means only knows distance. Customer B visits as often as A and earns 1,000 more. Customer C earns the same as A, but makes 19 more visits a month. Most people would say that A and B are more alike.
 
 In raw numbers, the squared distance from A to B is $1{,}000^2 = 1{,}000{,}000$, and from A to C it is $19^2 = 361$. For k-means, A and C are almost the same person, only because income is written in a small unit.
 

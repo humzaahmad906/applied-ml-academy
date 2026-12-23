@@ -227,7 +227,7 @@ It also shows which costs hide inside "balanced": a miss is worth 19 false alarm
 
 **SMOTE** ([Chawla et al.](https://arxiv.org/abs/1106.1813)) does not copy. It takes a positive row, picks one of its nearest positive neighbours, and makes a new row at a random point on the line between them.
 
-**By hand.** One customer is (age 30, 2 calls) and a neighbour is (age 40, 4 calls). With the random number 0.3, the new "customer" is $30 + 0.3 \times 10 = 33$ years old with $2 + 0.3 \times 2 = 2.6$ calls. Nobody makes 2.6 calls. With one-hot columns it gets stranger: 30% plumber, 70% teacher. For such tables, the imbalanced-learn library has [a separate version, `SMOTENC`](https://imbalanced-learn.org/stable/references/generated/imblearn.over_sampling.SMOTE.html).
+**By hand.** One customer is (age 30, 2 calls) and a neighbour is (age 40, 4 calls). With the random number 0.3, the new "customer" is $30 + 0.3 \times 10 = 33$ years old with $2 + 0.3 \times 2 = 2.6$ calls. Nobody makes 2.6 calls. With one-hot columns it gets stranger: 30% plumber, 70% teacher. For such tables, the imbalanced-learn library has [a separate version, `SMOTENC`](https://imbalanced-learn.org/stable/references/generated/imblearn.over_sampling.SMOTENC.html).
 
 SMOTE also assumes that everything between two positives is positive. And it shifts the probabilities, as every rebalancing does.
 
@@ -277,7 +277,7 @@ In scikit-learn, use `roc_auc_score(y, p)`, `average_precision_score(y, p)` and 
 
 **Data.** [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing) from UCI, licence CC BY 4.0: phone calls by a bank, and whether the customer opened a deposit. Save `bank-additional-full.csv` in `code/data/`. The page says that its 41,188 rows are ordered by date, from May 2008 to November 2010.
 
-**Columns.** We leave out `duration`, the leak from lesson 4.2. We also leave out the five economic columns. They move with the calendar, and we do not know on which day each number was published. `pdays` uses 999 for "never contacted", and `previous` and `poutcome` already tell us that.
+**Columns.** We leave out `duration`, the leak from lesson 4.2. We also leave out the five economic columns. They move with the calendar, and we do not know on which day each number was published. We also leave out `pdays`, which uses 999 for a missing number of days. `previous` and `poutcome` already say how earlier campaigns went. We keep `campaign` and `month` to stay simple: all three ways of training see the same columns, so the comparison is fair. For a real system both are doubtful, and lesson [4.13](13-project-who-to-call.md) drops them.
 
 **Split.** By time: the first 60% to train, the next 20% to choose thresholds, the last 20% to test.
 

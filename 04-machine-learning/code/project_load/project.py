@@ -19,6 +19,7 @@ from cross_validation_lab import paired_range  # noqa: E402
 from intervals_lab import coverage, known_widths, order_cost  # noqa: E402
 from lag_model_lab import lag_table  # noqa: E402
 from prepare import HERE, LOCK_DAY  # noqa: E402
+from smoothing_lab import forecast_from  # noqa: E402
 from time_series_lab import seasonal_naive  # noqa: E402
 
 HORIZON, SEASON, STEP = 28, 7, 7
@@ -43,9 +44,11 @@ def smoothing(past):
     columns = []
     for y in past.T:
         scale = y.mean()                                          # the optimiser likes numbers near 1
-        model = ExponentialSmoothing(y / scale, trend="add", damped_trend=True, seasonal="add",
-                                     seasonal_periods=SEASON, initialization_method="estimated")
-        columns.append(np.asarray(model.fit().forecast(HORIZON)) * scale)
+        fit = ExponentialSmoothing(y / scale, trend="add", damped_trend=True, seasonal="add",
+                                   seasonal_periods=SEASON, initialization_method="estimated").fit()
+        # not fit.forecast(): in statsmodels 0.14.6 and 0.15.0 it is off at 7, 14, 21 and 28 days (lesson 4.16)
+        state = (fit.level[-1], fit.trend[-1], fit.season[-SEASON:])
+        columns.append(forecast_from(state, 0, HORIZON, SEASON, fit.params["damping_trend"]) * scale)
     return np.column_stack(columns)
 
 

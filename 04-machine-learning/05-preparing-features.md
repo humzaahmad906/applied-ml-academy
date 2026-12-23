@@ -40,7 +40,7 @@ The model now has a separate weight for each city, so it can predict 0.2, 0.6 an
 
 **The columns are redundant.** They always add up to 1, which is what the intercept column is too. Add 5 to the intercept, take 5 off each city weight, and the predictions are the same. With a penalty on the weights (lesson [4.6](06-overfitting-and-regularization.md)) this is harmless, because the penalty picks one set. Without a penalty, drop one column. The dropped city becomes the reference, and each weight then means "compared with that city".
 
-**A new category will arrive.** One day a customer from city Z appears. By default scikit-learn stops with an error. With `handle_unknown="ignore"`, all three columns become 0. That is reasonable when no column was dropped. But if you dropped city A, then all zeros already means "city A", and every unknown city is silently treated as A. Use one of the two, not both.
+**A new category will arrive.** One day a customer from city Z appears. By default scikit-learn stops with an error. With `handle_unknown="ignore"`, all three columns become 0. That is reasonable when no column was dropped. But if you dropped city A, then all zeros already means "city A", and every unknown city is treated as A. scikit-learn prints a warning, but it still makes the prediction. Use one of the two, not both.
 
 **Rare categories give shaky weights.** `min_frequency=50` puts all categories with fewer than 50 rows in one shared column.
 
@@ -117,6 +117,8 @@ where $v$ is the weight of the flag. Nothing else uses $v$, so the model can set
 Many files mark a missing value with a strange number. In `bank-additional-full.csv`, the column `pdays` is the number of days since the customer was last contacted in an earlier campaign, and [999 means that there was no earlier contact](https://search.r-project.org/CRAN/refmans/nlpred/html/bank.html) (checked 2026-12-23). No tool will warn you.
 
 What does a linear model do with it? It has one weight for two jobs. Say it learns -0.005 per day (an example value). Twelve days then change the log-odds by $12 \times 0.005 = 0.06$. For the people who were never contacted, it takes off $999 \times 0.005 = 5$, which multiplies their odds by $e^{-5} = 0.007$. Any weight that describes the days is absurd for the 999s.
+
+The description is not the whole truth either. In [a public copy of the file](https://huggingface.co/datasets/cestwc/bank-marketing-additional), 4,110 rows have 999 although `previous` counts at least one earlier contact (counted 2026-12-23). So read 999 as "number of days not known".
 
 The repair takes two steps: turn 999 into a real missing value, then fill it and add the flag. Always look at the smallest and largest values of every number column.
 
@@ -302,7 +304,7 @@ A tree only asks whether a value is above a limit. Multiplying the column moves 
 <details>
 <summary>What goes wrong if you drop the first category and also ignore unknown ones?</summary>
 
-All zeros then has two meanings: the dropped category, and "never seen". Every unknown category is treated as the dropped one, without a warning.
+All zeros then has two meanings: the dropped category, and "never seen". Every unknown category is treated as the dropped one. You get a warning, which is easy to miss in a log, and the prediction is made anyway.
 </details>
 
 <details>

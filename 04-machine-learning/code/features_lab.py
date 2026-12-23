@@ -85,7 +85,7 @@ def load_bank(path):
     df = pd.read_csv(path, sep=";")
     y = (df["y"] == "yes").to_numpy(dtype=int)
     df = df.drop(columns=["y", "duration"])                # duration is only known after the call
-    df["pdays"] = df["pdays"].replace(999, np.nan).astype(float)   # 999 means never contacted before
+    df["pdays"] = df["pdays"].replace(999, np.nan).astype(float)   # 999 stands for "number of days not known"
     df["profile"] = df["job"] + "|" + df["education"] + "|" + df["marital"] + "|" + df["day_of_week"]
     codes = np.random.default_rng(0).integers(0, len(df) // 3, size=len(df))
     df["noise_code"] = "c" + pd.Series(codes).astype(str)  # random codes, about three rows each

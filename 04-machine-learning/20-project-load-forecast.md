@@ -99,7 +99,7 @@ Ten locked dates sound like a lot. They are not. One forecast a week with 28 day
 
 **Seasonal naive** repeats the last seven days four times. It has no settings.
 
-**Holt-Winters** ([lesson 4.16](16-exponential-smoothing.md)) follows level, trend and weekday pattern, with one model per client. The trend is damped, because a straight line drawn for 28 days can run far away.
+**Holt-Winters** ([lesson 4.16](16-exponential-smoothing.md)) follows level, trend and weekday pattern, with one model per client. The trend is damped, because a straight line drawn for 28 days can run far away. The script takes the level, trend and season from statsmodels but adds them up itself, because the forecast of versions 0.14.6 and 0.15.0 is off at 7, 14, 21 and 28 days (lesson 4.16).
 
 **One shared boosting model** learns from all 20 clients. Three details make it work:
 

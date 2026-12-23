@@ -266,7 +266,7 @@ Our main comparison, chosen in advance, is Platt against raw for the forest, on 
 
 **3. A repair that hides a broken model.** Calibration cannot add knowledge. A model with an AUC of 0.5 can be repaired into a perfect constant. Check the ranking first.
 
-**4. Calibrated once.** A repair ages like a model. Compare the average prediction with the real share each month, as soon as the true labels arrive. Lesson 10.21 builds on this.
+**4. Calibrated once.** A repair ages like a model. Compare the average prediction with the real share each month, as soon as the true labels arrive. Lesson 10.21 (Is it still right?) builds on this.
 
 ## Exercises
 

@@ -253,7 +253,7 @@ Copy this form. One page is enough.
 
 **One row is not the whole cost.** The row describes the last call, and some customers got several. We charge 5 per row, so the true cost is higher.
 
-**It is an old and unusual time.** The calls ran from 2008 to 2010, inside a financial crisis, at one bank in Portugal.
+**It is an old and unusual time.** The calls ran from 2008 to 2010, at one bank in Portugal. The authors of the data write that their calls, collected from 2008 to 2013, include [the effects of the financial crisis](https://doi.org/10.1016/j.dss.2014.03.001).
 
 **Is it fair?** The model uses age and marital status. Whether you may choose customers by those depends on your country and your product. Ask before you ship.
 
