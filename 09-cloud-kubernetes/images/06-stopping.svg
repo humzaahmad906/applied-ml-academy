@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+  <title id="t">Stopping a container without and with draining</title>
+  <desc id="d">Without draining the container closes its door at SIGTERM while the router still sends requests. With draining it reports not ready first, keeps the door open, and closes only after the router has stopped sending.</desc>
+  <rect width="760" height="360" fill="#ffffff"/>
+  <line x1="200" y1="30" x2="200" y2="325" stroke="#55626e" stroke-dasharray="5 4"/>
+  <text x="200" y="22" text-anchor="middle" fill="#22303c">SIGTERM</text>
+  <line x1="340" y1="30" x2="340" y2="325" stroke="#55626e" stroke-dasharray="5 4"/>
+  <text x="340" y="22" text-anchor="middle" fill="#22303c">router notices</text>
+
+  <text x="20" y="58" font-weight="bold" fill="#22303c">Without draining</text>
+  <text x="20" y="90" fill="#22303c">router sends</text>
+  <rect x="130" y="74" width="210" height="24" rx="4" fill="#cfe0f0" stroke="#2f6fa8"/>
+  <text x="20" y="124" fill="#22303c">door open</text>
+  <rect x="130" y="108" width="70" height="24" rx="4" fill="#d9ead5" stroke="#4c7a45"/>
+  <rect x="200" y="108" width="140" height="24" rx="4" fill="#f9d9d4" stroke="#b23c2a"/>
+  <text x="270" y="125" text-anchor="middle" fill="#7d2417">requests lost</text>
+
+  <text x="20" y="188" font-weight="bold" fill="#22303c">With draining</text>
+  <text x="20" y="220" fill="#22303c">router sends</text>
+  <rect x="130" y="204" width="210" height="24" rx="4" fill="#cfe0f0" stroke="#2f6fa8"/>
+  <text x="20" y="254" fill="#22303c">/ready is 200</text>
+  <rect x="130" y="238" width="70" height="24" rx="4" fill="#d9ead5" stroke="#4c7a45"/>
+  <text x="20" y="288" fill="#22303c">door open</text>
+  <rect x="130" y="272" width="330" height="24" rx="4" fill="#d9ead5" stroke="#4c7a45"/>
+  <rect x="460" y="272" width="150" height="24" rx="4" fill="#fde7cf" stroke="#c8761a"/>
+  <text x="535" y="289" text-anchor="middle" fill="#8a4d0c">finish the last ones</text>
+  <line x1="700" y1="190" x2="700" y2="325" stroke="#b23c2a" stroke-width="2"/>
+  <text x="700" y="182" text-anchor="middle" fill="#7d2417">SIGKILL</text>
+  <text x="380" y="348" text-anchor="middle" font-size="12" fill="#55626e">time goes to the right; not to scale</text>
+</svg>
