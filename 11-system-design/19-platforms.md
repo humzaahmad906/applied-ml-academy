@@ -107,6 +107,27 @@ This costs the platform team work. Do the sum for the whole company. A change th
 
 **Some breaking changes look harmless.** A new version of a tokenizer library keeps its function names and gives different tokens. For models, a changed output is a breaking change.
 
+### Sharing data: who owns a table?
+
+The same question comes up for data. Eight product teams each ask the central data team for one new table a week. A table takes 2 days, so that is 16 days of work. Three people have 15. The line grows by half a table a week. After 46 weeks, 23 tables wait, and a new request takes $23 \times 2 / 15 = 3$ weeks before anyone starts.
+
+There is a second problem that more people do not solve. The data team does not know what a "cancelled" order means. The orders team does, but it is not responsible for the table, so it changes the meaning and tells nobody. Then a model trained on it goes wrong.
+
+**Data mesh** is a proposal for both problems, [described by Zhamak Dehghani](https://martinfowler.com/articles/data-mesh-principles.html) in 2020. It has four parts:
+
+1. **The team that makes the data owns it**, also for its readers in other teams.
+2. **A shared table is a product.** It has an owner, a description, a promise about freshness, and a contract (lesson [3.23](../03-data-engineering/23-data-quality-and-contracts.md)). Its readers are customers.
+3. **A platform team supplies the tools**, so that a product team can publish a table without being experts in storage.
+4. **A few rules hold for all**, agreed by the owners together and checked by machine: names, keys, access, personal data.
+
+Now do the sum before you like the idea. If each of the eight teams spends one day a week on its tables, that is 8 days. Two people for the tools make 10 more. Together 18 days, against 15 today. It is not cheaper. A fourth person in the central team gives 20 days for 16 days of work, and works off the 23 waiting tables in about 12 weeks.
+
+So look at *why* requests hurt. If people wait but the tables are right, add the person. If tables are quick but wrong, because the meaning lives in another team, move the ownership. That needs teams with somebody who can do the work. Without one, "you own it" only moves the line to a place where nobody sees it.
+
+You can try it small. Take the one table that broke a model last. Give it an owner in the team that makes it, a contract, and a check on the sender's side. If that team keeps the promise for three months, take the next table.
+
+Two things go wrong often. Every team publishes its own "customer", and no two totals agree, so name one owner for each shared idea. Or a company renames its old tables "data products" and changes no owner.
+
 ## 3. Sharing GPUs: what is fair?
 
 Now the shared pool. Three teams have 100 GPUs. Today team A could use 20, team B 50 and team C 60. That is 130 in total. Who gets what?
