@@ -8,7 +8,7 @@ By the end you will be able to:
 
 - name the parts of an agent that a managed service replaces, and those that it cannot
 - say what can cost money before you create anything
-- start a small agent on each cloud, delete it again, and leave without starting from zero
+- start a small agent on each cloud, give it documents, read its traces, delete it again, and leave without starting from zero
 
 **You need:** the lessons of this course that the table points to. Cloud accounts, permissions and bills belong to course 9: see lesson 9.9 (Who may do what) and lesson 9.15 (Reading a cloud bill). There is no script here.
 
@@ -100,6 +100,27 @@ This follows two official quickstarts: [set up the resources](https://learn.micr
 
 Do not add a tool that changes data until you have seen an approval request arrive in your own application, and have seen a refusal work.
 
+### Three more steps on Azure
+
+**Costs first.** A search service on a *dedicated* tier, such as Basic, is [billed for every hour that it exists](https://learn.microsoft.com/en-us/azure/search/search-sku-manage-costs), whether or not anybody searches. It cannot be paused, only deleted. On the serverless tier an idle service costs no computing time, but stored data is still billed. Traces are billed by Application Insights, and test runs use model tokens. Create everything inside `oddwell-test`.
+
+**Step 5: a search index.** The agent should answer from the rental rules and not from memory. Azure AI Search now also carries the name Foundry IQ.
+
+1. Create a storage account and a search service in the group. Upload three invented rule files to a blob container.
+2. In the portal page of the search service, choose [**Import data**, then **RAG**](https://learn.microsoft.com/en-us/azure/search/search-get-started-portal-import-vectors). The wizard cuts the files into pieces, embeds them and fills an index.
+3. Connect the service to your Foundry project, and give the agent the [Azure AI Search tool](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/ai-search) with the name of the index. That page lists the roles that the project's identity needs.
+4. Ask one question that a file answers, and one that no file answers. The second is the important one: the agent should say that it does not know.
+
+**Step 6: tracing.** Open the agent in the portal, go to **Traces** and [connect an Application Insights resource](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/trace-agent-setup) from the same group. Ask both questions again. In the trace, look for the search call first: which pieces came back? If the right piece is missing, repair the index. If it is there and the answer is still wrong, repair the instructions. Traces can hold what customers wrote, so limit who may read them.
+
+**Step 7: evaluation.** Write your shop tasks as a file with one JSON object per line:
+
+```json
+{"query": "Can I bring the ladder back on Sunday?"}
+```
+
+An [agent evaluation](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluate-agent) sends each line to a named version of your agent and lets graders score the answers. The built-in graders judge general things, such as whether a text hangs together. They do not know Oddwell's rules, so add a grader with your own criteria, and check it against answers that you marked by hand ([8.12](12-tasks-and-graders.md)). Then change one instruction, and compare the two versions on the same file.
+
 ## 5. A short path on AWS
 
 This follows [Get started with AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html). You need Node.js, Python, `uv` and AWS credentials for a test account.
@@ -121,6 +142,51 @@ agentcore invoke --runtime agent --payload '{"prompt":"What does a ladder cost?"
 ```
 
 `deploy` creates the resources in your account. If you leave out `--template` and give only a name, you get the managed harness (level 3) in place of your own code (level 2). In that case set the limits from section 1 at once: `--max-iterations`, `--timeout-seconds` and `--max-tokens`.
+
+### Three more steps on AWS
+
+**Costs first.** A knowledge base, its files in S3, the logs and each model that grades an answer are charged separately. Read the current prices of [Bedrock](https://aws.amazon.com/bedrock/pricing/) and AgentCore before you start. We give no numbers here.
+
+**Step 1: a knowledge base.** Put the invented rule files into a bucket of their own:
+
+```bash
+ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+aws s3 mb "s3://oddwell-test-${ACCOUNT}"
+aws s3 cp rules/ "s3://oddwell-test-${ACCOUNT}/" --recursive
+```
+
+In the console, open AgentCore, **Built-in tools**, **Knowledge Base**, and choose [**Create Managed Knowledge Base**](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html) with this bucket as the data source. Then start a sync. Without a sync, the knowledge base is empty. This tool lets your agent search it:
+
+```python
+import boto3
+
+search = boto3.client("bedrock-agent-runtime")
+
+def search_rules(question, knowledge_base_id):
+    """Find passages in the rental rules. Returns text and source, or an empty list."""
+    reply = search.retrieve(knowledgeBaseId=knowledge_base_id, retrievalQuery={"text": question})
+    return [{"text": r["content"]["text"], "source": r["location"]} for r in reply["retrievalResults"]]
+```
+
+Call it by hand with your two questions before you give it to the agent. The passages are text from outside, so treat them as data ([8.19](19-prompt-injection.md)). A Bedrock guardrail [does not check them](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html).
+
+**Step 2: tracing.** Switch on **Transaction Search** in CloudWatch [once per account](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html). Then deploy, ask your questions, wait a few minutes and read:
+
+```bash
+agentcore traces runtime list --since 30m
+agentcore traces runtime get <trace-id>
+```
+
+Read them as in the Azure part: first what the search returned, then what the model made of it.
+
+**Step 3: evaluation.** Take the runtime id from `agentcore status` (the part of the ARN after `runtime/`), and the session id from the trace. Then let [two built-in graders](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/getting-started-on-demand.html) read the session:
+
+```bash
+agentcore eval ondemand evaluate --agent "$RUNTIME_ID" --session-ids "$SESSION_ID" \
+  --evaluators "Builtin.Helpfulness" "Builtin.GoalSuccessRate"
+```
+
+These graders are language models. A friendly answer with a wrong price can still look helpful to them. Compare their scores with your own marks on the same sessions before you trust them.
 
 ## 6. How to leave
 
@@ -160,7 +226,21 @@ agentcore remove all --yes
 agentcore deploy --yes
 ```
 
-The first command only empties the project file. **The second one deletes the resources in your account.** It is easy to forget. Then open the console in the same region and look at AgentCore, CloudWatch logs and CloudFormation for anything left over. Resources that you created by hand are not part of the project, so delete those by hand.
+The first command only empties the project file. **The second one deletes the resources in your account.** It is easy to forget.
+
+If you did the three extra steps, also delete the knowledge base and the bucket. The `s3 rb` line deletes all files in the bucket, so check the name:
+
+```bash
+aws bedrock-agent list-knowledge-bases
+aws bedrock-agent delete-knowledge-base --knowledge-base-id "$KB_ID"
+ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+aws s3 rb "s3://oddwell-test-${ACCOUNT}" --force
+aws logs describe-log-groups --log-group-name-prefix /aws/bedrock-agentcore
+```
+
+Delete the log groups of this test with `aws logs delete-log-group --log-group-name <name>`. If you chose a vector store of your own instead of the managed one, it [is not deleted with the knowledge base](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-delete.html). Delete it separately. Transaction Search stays on for the whole account until you switch it off.
+
+Then open the console in the same region and look at AgentCore, CloudWatch logs and CloudFormation for anything left over. Resources that you created by hand are not part of the project, so delete those by hand.
 
 On both clouds, look at the bill again two days later. Cost data arrives late, and a line that is still growing shows you what you missed.
 
