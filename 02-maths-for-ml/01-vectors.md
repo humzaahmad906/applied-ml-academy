@@ -32,7 +32,7 @@ Now let a program decide. Write each flat as a list, `[area, rooms]`, and use th
 
 The program picks B, the studio.
 
-There is no bug. The sum is right. The trouble is that the program treats one square metre and one room as the same amount of difference, so four extra square metres count for more than losing two whole rooms.
+The sum is right. The trouble is that the program treats one square metre and one room as the same amount of difference, so four extra square metres count for more than losing two whole rooms.
 
 ## 2. A vector is a list with a fixed order
 
@@ -42,7 +42,7 @@ The order carries the meaning. `[3, 70]` would be a cupboard with 70 rooms. Noth
 
 In machine learning each entry is often called a **feature**: one measured fact about the thing. A grey image of 8 by 8 pixels can be a vector of 64 brightness values, row after row. A text can be a vector of word counts, with one slot for each word of a fixed list.
 
-Each choice throws something away. Word counts do not know the order of the words. If a difference is not in the list, no later step can bring it back.
+Word counts do not know the order of the words. If a difference is not in the list, no later step can bring it back.
 
 ### Two pictures of the same list
 
@@ -193,7 +193,7 @@ Let us decide it instead. Say that 20 square metres matter about as much as one 
 - To A: $\sqrt{0.2^2 + 0^2} = 0.2$.
 - To B: $\sqrt{0.05^2 + 2^2} = \sqrt{4.0025} = 2.0006$.
 
-Now A wins easily, as it should.
+Now A wins easily.
 
 ![The same three flats, raw and after dividing area by 20](images/01-units-change-nearest.svg)
 
@@ -221,8 +221,8 @@ With 50 columns you will not have an opinion about each one. The usual default i
 
 Take three flats with areas 50, 70 and 90, and rooms 1, 3 and 5.
 
-- Area: the mean is 70, the differences are $-20, 0, 20$, the average square is $800/3 = 266.7$, and the spread is 16.33.
-- Rooms: the mean is 3, the differences are $-2, 0, 2$, the average square is $8/3 = 2.667$, and the spread is 1.633.
+- Area: the mean is 70, the differences are $-20, 0, 20$, and the spread is $\sqrt{800/3} = 16.33$.
+- Rooms: the mean is 3, the differences are $-2, 0, 2$, and the spread is $\sqrt{8/3} = 1.633$.
 
 The exchange rate is now $16.33/1.633 = 10$ square metres for one room. The data chose it, not the units. With this rate, A is at $4/16.33 = 0.245$ and B is at $\sqrt{(1/16.33)^2 + (2/1.633)^2} = 1.226$. A wins again.
 
@@ -323,7 +323,7 @@ The size of the improvement depends on a rule we made up. What carries over is t
 
 **A typing mistake ruins the spread.** Someone enters 7,000 square metres instead of 70. With areas 50, 70, 90 and 7,000, the spread jumps from 16.33 to about 3,001. After dividing, 4 square metres become 0.0013. One bad row has made the area column vanish for every normal flat. Look at the smallest and largest value of each column before you scale.
 
-**Numbers that are not amounts.** Suppose districts are numbered 1 (harbour), 2 (old town) and 3 (airport). As a feature, this claims that the old town is exactly the average of the other two. The numbers are only names. Give each district its own slot instead: harbour is $[1,0,0]$, old town is $[0,1,0]$, airport is $[0,0,1]$. This is called **one-hot** encoding. Now any two different districts are $\sqrt{1^2 + 1^2} = \sqrt{2}$ apart, so none is falsely closer. Customer numbers and error codes have the same problem. Lesson 4.5 (Preparing features) covers the choices.
+**Numbers that are not amounts.** Suppose districts are numbered 1 (harbour), 2 (old town) and 3 (airport). As a feature, this claims that the old town is exactly the average of the other two. Give each district its own slot instead: harbour is $[1,0,0]$, old town is $[0,1,0]$, airport is $[0,0,1]$. This is called **one-hot** encoding. Now any two different districts are $\sqrt{1^2 + 1^2} = \sqrt{2}$ apart, so none is falsely closer. Customer numbers and error codes have the same problem. Lesson 4.5 (Preparing features) covers the choices.
 
 **Useless columns.** Each column adds a square to $d^2$, and a square is never negative. So a column that has nothing to do with your question only adds noise, and enough of them drown the good ones.
 
@@ -356,7 +356,7 @@ No. Every distance becomes 10 times bigger, so the order stays the same.
 <details>
 <summary>Is dividing by the standard deviation always right?</summary>
 
-No. It gives each column an equal vote, including useless ones, and one extreme value can spoil it. It is a sensible default to test, not a law.
+No. It gives each column an equal vote, including useless ones, and one extreme value can spoil it.
 </details>
 
 ## Summary
