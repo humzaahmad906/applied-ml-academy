@@ -86,7 +86,7 @@ $$
 1000 + 8 \times 100 + 6 \times 20 + 2 \times 3000 = 7{,}920 \text{ tokens}
 $$
 
-That is 69% less. It looks like an easy win.
+That is 69% less.
 
 ### What the cache does
 
@@ -269,7 +269,7 @@ Read your provider's caching rules too. On [the page for this API](https://platf
 
 **Compared:** six views: everything, trimming, masking at every step, masking in batches, a summary, and a summary with copied facts.
 
-**Varied:** 4, 12 or 24 days between the start and the question.
+**Varied:** 4, 12 or 24 days of notes.
 
 **Scores:** the share of right answers with its Wilson range (7.3), and the average tokens, price units and steps. What the summariser reads is charged too.
 
@@ -290,7 +290,7 @@ How to read it:
 - **The two summaries score the same.** The summariser already kept the fact, and copying added nothing here.
 - **The ranges overlap.** Then you have not shown a difference. Take the cheaper and simpler one, or add cases.
 
-One limit of this test: our pattern was written for this fact. In your own agent, take the facts from real failures.
+Our pattern was written for this fact. In your own agent, take the facts from real failures.
 
 ## 8. Where it breaks
 
@@ -343,7 +343,7 @@ When the meaning of old results is still needed and they cannot be fetched again
 - With a prefix cache, fewer tokens can cost more. In our example, 7,920 tokens cost 6,390 units and 25,800 tokens cost 5,370. Change old text rarely, and a lot at a time.
 - Copy ids, amounts and limits with code. Let the model write only the rest.
 
-**Next: [8.5 Memory between sessions](05-memory.md).** Everything here ends when the run ends. Next week Ana comes back, and she has moved house.
+**Next: [8.5 Memory between sessions](05-memory.md).** Everything here ends when the run ends. Next month Ana comes back, with a new address.
 
 ## Further reading
 
