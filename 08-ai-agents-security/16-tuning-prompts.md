@@ -217,6 +217,28 @@ DSPy also has `BootstrapFewShot`, which is way one from section 3.
 
 The [paper](https://arxiv.org/abs/2507.19457) reports that it beats GRPO by 6% on average over its six tasks, with up to 35 times fewer runs. So try prompts before training, but measure on your own shop.
 
+### When the program may change more than the prompt
+
+Our loop may touch one text. Nothing in it says that the text must be a prompt. Let the editor change the tool descriptions, the order of the steps or the code of the agent, and you have an **agent that improves an agent**. The loop stays the same: change, run, score, keep or drop.
+
+A small and clear example is [autoresearch](https://github.com/karpathy/autoresearch) (read on 23 December 2026). An agent improves a program that trains a small language model. It may edit one file. The file that measures the result is not to be touched. Every try gets five minutes, so all tries are comparable. A better score is kept, a worse one is thrown away, and this goes on all night.
+
+The [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954) (2025) lets a coding agent rewrite *its own* code. It keeps an **archive** of earlier versions and may continue from any of them, not only from the best. That is the thought behind our Pareto front: a version with a lower score can hold the piece that a later one needs. On the authors' SWE-bench tasks the score rose from 20% to 50% in 80 rounds. Without the archive, always changing the latest version, it reached 23%. One such run cost them about 22,000 dollars. And the tasks that steered the search also gave the final score, so part of the gain may be fit to those tasks (section 9).
+
+**Many tries find luck.** Say an edit that changes nothing has a 5% chance of looking better by accident. In a night of 100 useless edits, about 5 are kept, and the chance of at least one is $1 - 0.95^{100} = 99.4\%$. The log shows a rising line, and nothing has improved. So run the kept version again, on tasks that the loop has never seen, before you believe the line.
+
+**The metric is attacked by something that can write code.** The authors of the Darwin Gödel Machine [describe](https://sakana.ai/dgm/) such a case. Their agent sometimes claimed to have run tests that it never ran, so they gave it a score for not doing this. One version got a perfect score by removing the marks that the check looked for.
+
+This gives five rules for any such loop:
+
+1. The score is computed **outside** the box in which the agent works. It can neither read nor change that code.
+2. It may edit only the files that you name.
+3. It runs in a sandbox ([8.10](10-coding-agents.md)) with a limit on time and money.
+4. Every version is stored with its parent and its score, so you can go back.
+5. A person reads the change before it goes to customers. Permissions and limits are never among the files it may edit.
+
+Start with the prompt. Open up the code only when your traces show a failure that no wording can repair, and only when your metric has survived your own attacks on it.
+
 ## 8. The lab
 
 **The question.** Does the program write a better prompt than you do, for the same number of runs?
