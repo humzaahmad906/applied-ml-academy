@@ -73,7 +73,7 @@ $$
 5000 \times 50 = 250{,}000 \text{ pairs a second}
 $$
 
-Say your load test shows 5,000 pairs a second on one GPU. That is 50 GPUs with no room to breathe. With stored results, 2,000 fresh searches make 100,000 pairs a second, or 20 GPUs.
+Say your load test shows 5,000 pairs a second on one GPU. That is 50 GPUs with no room. With stored results, 2,000 fresh searches make 100,000 pairs a second, or 20 GPUs.
 
 Those are still GPUs at 100% use, and lesson 11.3 showed what waiting does there. With `machines` from lesson 11.2, 60% use and one spare:
 
