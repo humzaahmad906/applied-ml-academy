@@ -228,7 +228,7 @@ Read that carefully. The 77% is the share of *tasks solved*. It is not the share
 
 **By hand.** Out of 100 tasks, $84 - 77 = 7$ more are lost. Compared with the tasks that worked before, that is $7/84 = 8.3\%$. The paper also reports the cost in tokens: for the median task, about 2.8 times the input and 2.7 times the output of the plain agent (section 6.5).
 
-Should you install it? The [code](https://github.com/google-research/camel-prompt-injection) is public, but its README calls it a research artifact that likely contains bugs, and the authors do not plan to maintain it. Use it to study the idea, and AgentDojo to test an agent of your own. For a small set of tools, you can write and review an interpreter like ours.
+Should you install it? The [code](https://github.com/google-research/camel-prompt-injection) is public, but its README calls it a research artifact that likely contains bugs, and the authors do not plan to maintain it. Use it to study the idea, and AgentDojo to test an agent of your own.
 
 Do not let the planner write free Python that you run with `eval` or `exec`. Then you need a sandbox as well (lesson [8.10](10-coding-agents.md)).
 
