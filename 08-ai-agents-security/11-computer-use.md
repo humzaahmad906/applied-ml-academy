@@ -28,7 +28,7 @@ It should still be your last choice:
 | The agent reads | a short text | a picture, after every action |
 | Rights | this one tool | everything the logged-in user may do |
 
-So ask in this order. Is there an API? Can you export and import a file? Is it a web page with a readable structure? Only if all answers are no, work with pixels. Mixing is normal too: use the API for nine steps, and the screen for the one step that has none.
+So ask in this order. Is there an API? Can you export and import a file? Is it a web page with a readable structure? Only if all answers are no, work with pixels. Mixing is normal too: use the screen only for the step without an API.
 
 ## 2. The loop
 
