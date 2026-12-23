@@ -211,6 +211,24 @@ Is B worth it? If it raised the catch from 80% to 83% with the same false alarms
 
 A graph built today knows which cards turned out to be stolen. Test an old payment against it, and the answer is already in the graph. It must be rebuilt as it was known at the moment of each payment. Lesson 10.9 (The join that must not see the future) covers this.
 
+### What the graph model adds, by hand
+
+[Lesson 5.23c](../05-deep-learning-vision-rl/23c-networks-on-graphs.md) builds such networks. The core is one step, repeated: each point takes the average of its neighbours and mixes it with its own value. Here we do it with one number and fixed weights. A real model uses many numbers and learns the weights.
+
+Card X is new and looks normal: 0.02. It was used on a device with three other cards. Two look normal, 0.02 each, and one was reported as stolen, 1.0.
+
+- The device takes the average of its four cards: $(3 \times 0.02 + 1)/4 = 0.265$.
+- X takes half of its own value and half of the device's: $0.01 + 0.1325 = 0.14$.
+
+X is now seven times as suspicious, although nothing about X itself has changed. (This is a signal for the model, not yet a true chance.)
+
+Two things break it, and both can be seen in the same sum:
+
+- **Busy points.** The "device" is the wifi of a large hotel, with 1,000 cards, one of them stolen: $(999 \times 0.02 + 1)/1{,}000 = 0.021$. The signal is gone. The other way round, one stolen card must not make 999 guests suspects. Leave out points with too many neighbours, or give them little weight.
+- **Hiding.** The group uses 40 normal-looking cards on its device: $(43 \times 0.02 + 1)/44 = 0.042$, and X falls to 0.03. Averages can be thinned out on purpose. [Dou and others](https://arxiv.org/abs/2008.08692) call this camouflage, and choose which neighbours to listen to. A plain count, "stolen cards on this device", is not thinned out.
+
+That count is a graph feature in a table, and it belongs in design A. So the fair test for B is not "graph against no graph". It is B against A *with* such counters, on the same past days. A cheap middle way: let the graph model run at night, and give its score for each device to the trees as one more column.
+
 ## 8. The choice
 
 **Build A, and put the cheapest part of the graph into it as counters.** "Different cards on this device in the last 24 hours" is one step in the graph, and costs one lookup. Lesson 3.27 (Windows, late events and state) shows how to keep it.

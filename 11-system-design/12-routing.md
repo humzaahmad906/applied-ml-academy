@@ -239,7 +239,36 @@ In experiment 2, a limit that is too low sends tasks to people that were nearly 
 
 Published savings can guide you, but not replace this. The [FrugalGPT](https://arxiv.org/abs/2305.05176) paper reports matching the best single model with "up to 98% cost reduction", and [RouteLLM](https://arxiv.org/abs/2406.18665) reports costs cut "by over 2 times in certain cases". "Up to" and "in certain cases" carry a lot of weight. They depend on the price gap, the tasks and the checker, and yours are different.
 
-## 8. Where it breaks
+## 8. One door for every model call
+
+Twelve services in a company call models. Each has its own key from the provider in its settings. Then one service gets stuck in a loop and uses up the limit that all of them share. Finance asks which team spent the money, and nobody can say.
+
+An **LLM gateway** is one internal service between your programs and all model providers. Programs call it by a task name, such as `support-answer`, and not by a model name. It does five jobs:
+
+| Job | How |
+|---|---|
+| Keys | only the gateway holds the providers' keys. Each team gets a key of its own, which can be switched off |
+| Budgets | adds the most a call can cost *before* it is sent, as in section 6 |
+| Choice of model | the task name points to a model. A change is made in one place, and tested first |
+| Fallback | another model when a provider fails |
+| Records | team, task, model, tokens, dollars and time for each call. Decide with care whether to keep the texts (lesson [8.24](../08-ai-agents-security/24-privacy.md)) |
+
+**What a budget saves.** A loop makes 3 calls a second at \$0.02 each. That is \$216 an hour, and \$12,960 over a weekend of 60 hours. With a limit of \$100 a day, the first day ends after 28 minutes. Give each team a warning at half of it.
+
+**What a fallback buys.** Say a provider fails 0.5% of the time: $0.005 \times 730 = 3.65$ hours a month. With a second one just as good, and independent, both fail together $0.005^2 = 0.0025\%$ of the time. But now every call passes the gateway. If that is down 0.1% of the time, the total is about $0.1025\%$, or 45 minutes a month. **The gateway is now the weakest part.** Run several copies, and keep it simple.
+
+A fallback has traps of its own:
+
+- **It is another model.** The prompt was tested on the first one. Run your test set on the second, before the bad day.
+- **It must accept the load.** Your whole traffic arrives there at once. Check your limit with that provider.
+- **"Too many requests" has two meanings.** On [Anthropic's API](https://platform.claude.com/docs/en/api/rate-limits), status 429 can mean "wait some seconds", or "your monthly cap is reached". The second has no `retry-after` header, and trying again fails until the cap is raised or the month ends. The gateway must tell them apart.
+- **A bad request stays bad.** If the prompt is too long, do not send it to everyone in turn.
+
+**Build or take?** [LiteLLM](https://docs.litellm.ai/docs/simple_proxy) is an open-source gateway with team keys, budgets and fallbacks. Whatever you choose holds *all* your keys, so treat it like a password store. In March 2026, two versions of the LiteLLM Python package were published with code that [collected passwords and cloud keys](https://docs.litellm.ai/blog/security-update-march-2026). Pin versions and hashes (lesson [8.25](../08-ai-agents-security/25-supply-chain.md)).
+
+With one team and one provider, a shared function and the provider's own spending limit are enough. (Pages read on 23 December 2026.)
+
+## 9. Where it breaks
 
 **The errors you never see.** In our example, 690 answers were kept and 50 of them are wrong. No alarm rings, because the checker liked them. So send a small random share of the *kept* answers to a person. If 14 of 200 are wrong, that is 7%, with a range of 4.2% to 11.4% (`wilson`, lesson 7.3). That range tells you whether the checker still works.
 
@@ -288,6 +317,7 @@ Each step reads everything before it. The total grows with the square of the num
 - The price of a wrong answer decides. In our example the large model wins above 38 cents, or above 17 cents if hard questions are hard for both.
 - For agents, count the price of a finished task, with the person who repairs the failures. Tokens are often the small part.
 - Limits on steps and money live in code, and are checked before the step.
+- When several teams call models, one gateway holds the keys, the budgets and the fallback. It must be more reliable than what stands behind it.
 
 **Next: [11.13 Design case: search over a company's documents](13-design-company-search.md).** There the hard part is not the model. It is who may see what.
 

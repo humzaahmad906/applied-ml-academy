@@ -12,7 +12,8 @@ By the end you will be able to:
 - write somebody's objection so well that they agree with your wording
 - make clear who decides, and support a decision that you argued against
 - hold three hard conversations: a system that will be replaced, a date you do not believe, a design that should not go ahead
-- help other people to lead reviews
+- help other people to lead reviews and to decide
+- choose a shape for teams, and hire with less luck
 
 **You need:** lesson [11.23](23-strategy.md). We go on with its example company, Fernhill, and its plan for one shared test system. **Time:** about 2 hours.
 
@@ -260,7 +261,55 @@ Step 2 is the hard one. If a mistake costs a week, talk about it afterwards. If 
 
 One habit makes reviews kinder and quicker for everyone: **mark every comment.** *Must change* (say what breaks), *suggestion* (you may ignore it), or *question* (I want to understand). The ten questions in lesson [11.21](21-reading-failures.md) are a good start for a new reviewer.
 
-## 7. Where it breaks
+### Hand over decisions, not only tasks
+
+"Build the test screens" makes somebody faster at building. "You decide how checkers work" teaches them to decide. Say what is fixed, and when you want to look:
+
+> "The checking screens are your decision. Two things are fixed: customer names may not appear, and it must be usable by 1 March. Show me your choice before you announce it, and I will tell you what worries me. If it is inside those two limits, your choice stands, even if I would have chosen differently."
+
+Then keep the last sentence. Overrule them once over taste, and they will ask you every time.
+
+**Advice is not enough.** You can explain a design to somebody for a year, and nobody else will know how good they are. So also use your own name for them: propose them for the visible work, let them present it, and say in the room whose idea it was.
+
+## 7. Which shape should the teams have?
+
+Why does every team at Fernhill build its own tests? Nobody chose that. Melvin Conway wrote in 1968 that the designs of an organisation are ["copies of the communication structures"](https://www.melconway.com/Home/Committees_Paper.html) inside it. This is **Conway's law**. Use it backwards: if you want one system, first ask who would have to talk to whom every day.
+
+| Shape | Good at | How it goes wrong | The sign |
+|---|---|---|---|
+| **Central:** all ML people in one team | Sharing knowledge and standards | Far from the products. Requests stand in line | Product teams build their own in secret |
+| **Embedded:** ML people inside each product team | Speed, and knowing the product | The same thing is built six times. Nobody to learn from | Two teams meet by chance and find the same tool |
+| **Mixed:** a small core, and people in the products | Shared tools that fit real work | The core is too small and only answers questions | The core has shipped nothing for months |
+
+Fernhill is mixed. Its plan lends people from search and research to the shared system. They carry the needs of their teams in, and the knowledge back out.
+
+**Draw the border for each part.** For the test system: the platform team owns the tool and keeps it running. The product team owns its test set and its pass mark.
+
+You will rarely decide the shape yourself. Write one page for the person who does: which problems come from today's border, with dates, two other shapes, and what each move costs the people who are moved.
+
+## 8. Decide whom to hire
+
+An interview is a test with errors, so do the sum. Say 100 people reach the last round and 20 of them could do the job well. An interviewer says yes to 80% of the good ones, and also to 20% of the others (example values):
+
+$$
+20 \times 0.8 = 16 \text{ good}, \qquad 80 \times 0.2 = 16 \text{ others}
+$$
+
+Half of the yeses are wrong. Now a second interviewer, just as good, must also say yes. That leaves $16 \times 0.8 = 12.8$ and $16 \times 0.2 = 3.2$: four of five are right. The price is that 7 of the 20 good people are lost.
+
+This works only if the second opinion is **independent**. If the second person has read the first one's notes, you have one interview that took twice as long. So:
+
+1. **Write down what the job needs**, in four or five points, before you see anyone.
+2. **Ask everyone the same questions, and use the same scale.** This is what makes an interview [structured](https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/).
+3. **Describe the points on the scale.** Not "good at testing", but: 0, names a metric only. 1, says which data to test on. 2, also asks what a wrong answer costs, and sets the pass mark first.
+4. **Write your score and your evidence before you talk to the others.** Quote what they said.
+5. **Include somebody from outside the team.** A team that is short of people wants to say yes. Amazon calls this person a [bar raiser](https://www.aboutamazon.com/news/workplace/amazon-bar-raiser).
+
+Twice a year, let all interviewers score the same written answer alone. Where they differ, repair the scale.
+
+In a large review of studies, structured interviews had the highest average correlation with later work of all the methods compared, and it was [0.42](https://www.siop.org/tip-article/is-cognitive-ability-the-best-predictor-of-job-performance). Squared, that is 0.18, so most of the difference between people stays unexplained.
+
+## 9. Where it breaks
 
 **Everybody must agree.** You wait for the last person, and the plan becomes smaller each week until nobody minds it. Agreement helps. It is not a condition. Someone decides, on a date.
 
@@ -294,6 +343,8 @@ What was decided, the reason of the other side in fair words, and what comes nex
 - Write the objection until its owner says "yes, that is what I mean". Often you will find one fact that settles it.
 - Name one person who decides, and a date.
 - Disagree once, in writing, with a prediction. Then help the decision to work.
+- Systems copy the way teams talk. Draw the border of each part, with one owner.
+- Hire with the same questions, a written scale and scores given alone.
 - In a hard talk: the message first, a reason to check, silence, what is open, the next step.
 
 **Next: [11.25 The interview](25-interviews.md).** You will explain your choices to people who have never met you, in 45 minutes.

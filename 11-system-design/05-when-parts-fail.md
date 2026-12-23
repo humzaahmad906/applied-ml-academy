@@ -181,6 +181,30 @@ For every fallback, ask three questions:
 
 Amazon's engineers go further and [mostly avoid fallbacks](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/) in their systems, for these reasons. They prefer to make the main path stronger, for example with several copies in use all the time. The simplest fallback has few of these problems: do less, and leave out the row.
 
+### A second region
+
+A cloud region is a group of sites in one area. The largest fallback is a copy of the whole service in another one. How long a switch takes, and how data gets there, is the subject of [lesson 9.25b](../09-cloud-kubernetes/25b-losing-a-region.md). Here is the design question: is it worth it, and what should stand there?
+
+An example. At peak the service needs 6 GPU machines at \$2 an hour. Being down costs \$20,000 an hour, and we fear 4 hours a year without our region, so \$80,000.
+
+| In the second region | Costs a year | On the bad day |
+|---|---|---|
+| Files only, no machines | almost nothing | start 6 machines, if there are any to rent |
+| 2 of 6 machines, running | $2 \times 2 \times 8{,}760 = \$35{,}040$ | a third of the traffic at once |
+| All 6, both regions in use | $6 \times 2 \times 8{,}760 = \$105{,}120$ | everything |
+
+The full copy costs more than it can save. Two machines pay for themselves if they save at least $35{,}040/80{,}000 = 44\%$ of the loss. A third of the traffic is 33%, so that alone is not enough. The rest must come from simple answers, and from machines that start during the four hours.
+
+But look at the moment of the switch. Six machines' worth of traffic arrives at two. That is the overload of section 3, and the healthy region falls too. So the small copy needs a rule written in advance: take a third of the requests, give the rest the simple answer from the table above, and let more in as machines start. A GPU machine is slow to start, because it must load the model first.
+
+Now ask the three questions from above. A model service often shares more than it seems:
+
+- **The same release.** A bad model sent to both regions at once takes down both. Release to one, wait, then to the other.
+- **The same outside provider.** If both regions call one hosted language model, you have two front doors to one house.
+- **Different versions.** New model here, old search index there: the answers are wrong and no alarm rings. Move the model, its index and its settings as one package.
+
+Send a little real traffic to the second region every day. Otherwise you will learn on the bad day that it lacks a password.
+
 ### Count it as a failure
 
 A page with a fallback returns status 200. Every chart is green. The model could be gone for a week, and nobody would know. So record **which path** each answer took, show its share, and raise an alarm on it.

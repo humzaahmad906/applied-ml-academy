@@ -260,6 +260,30 @@ If the ranges of two designs overlap, choose the one with fewer parts. Then set 
 
 **The cache of idle conversations.** We assumed that the 2,400 cached tokens are the same for everyone. Suppose they were each user's own chat history. A user takes, say, 60 seconds to read and type. To find the history in the cache again, it must stay on the GPU all that time. At the peak that is $174 \times 60 = 10{,}440$ waiting conversations with 0.354 GB each: 3,700 GB. Our 22 GPUs have $22 \times 55.6 = 1{,}223$ GB for everything. It does not fit. You would have to move idle caches to normal memory, or read the history again. And a user's next message must reach the GPU that holds the cache.
 
+## 10. The same model, another promise: code completion
+
+An editor suggests the rest of a line while a developer types. It is the same model and the same GPU as our chat, but a different design, because the promise is different. The suggestion must appear, say, within 300 ms of the last key. Later it is worth nothing, because the developer has typed on.
+
+**The cursor stands in the middle.** Our chat model continues a text at its end. Here the code *after* the cursor matters too: it may already use the variable that you are about to define. **Fill in the middle** solves this with a change to the training data only: [move a span from the middle of a file to its end](https://arxiv.org/abs/2207.14255), with marks around the parts. At work the prompt is then: code before the cursor, code after it, "now write the middle". Models use [their own marks](https://github.com/QwenLM/Qwen3-Coder) for this, so check that yours was trained for it.
+
+**The sum.** Example values: the editor waits 75 ms for a pause in the typing, and the network takes 60 ms. The prompt has 1,500 tokens before the cursor and 500 after. Reading 2,000 takes 33 ms on paper. In a group of 32, a step takes 7.7 ms (lesson 7.26).
+
+$$
+75 + 60 + 33 + 20 \times 7.7 = 322 \text{ ms for 20 tokens}, \qquad 75 + 60 + 33 + 12 \times 7.7 = 260 \text{ ms for 12}
+$$
+
+At 70% of the paper speed, the 12 tokens take 315 ms: too late again. So completion wants a smaller model and short answers. The big model can answer the questions that people ask on purpose.
+
+**The cache sees the order.** One new letter changes the end of the first part. The 1,500 tokens before it can come from the cache, but everything behind it is read again: the 500, in 8 ms. If the editor also drops the first line of the file each time, nothing matches any more. Cut in large blocks.
+
+**Most of the care goes into work that nobody wants.** GitHub's team said in a talk that [about 45% to 50% of requests](https://www.zenml.io/llmops-database/building-a-low-latency-global-code-completion-service) were cancelled by further typing (a written summary, read on 23 December 2026). So:
+
+- If the developer types exactly what the suggestion says, keep showing the rest. No request is needed.
+- Pass the cancel on, from the editor to the GPU. Test it: cancel, and watch the number of running requests fall.
+- Keep no line. If the pool is full, show nothing. A missing suggestion hurts nobody, and an error message would.
+
+**What to measure.** The share of accepted suggestions is easy to raise: suggest only short, obvious things. GitHub [warns of this](https://blog.github.com/ai-and-ml/github-copilot/the-road-to-better-completions-building-a-faster-smarter-github-copilot-with-a-new-custom-model/), and also counts the characters that were accepted *and kept*.
+
 ## Exercises
 
 **1. A smaller promise.** The client accepts 20 tokens a second. How many GPUs by memory, before spares? What does this say about promises? (Answer: 15 seconds each, so 2,604 in progress. $2{,}604 / 114 / 0.7 = 32.6$, so 33. A *slower* promise needs *more* memory, because requests stay longer. The server may write faster. The promise is the worst case that you plan for.)
@@ -289,6 +313,7 @@ The share of tokens that come from the prefix cache, and the length of the answe
 - State how fast a real server must be for the plan to hold (57% of paper), and test exactly that.
 - Start with one shared pool. Separate only when a sum or a test shows what it repairs.
 - Decide in advance what gets shorter, what stops, and who is refused.
+- Code completion has a promise in milliseconds. It wants a small model, short answers, and a cancel that reaches the GPU.
 
 **Next: [11.12 One model or several?](12-routing.md)** Every message here went to the same model. Most of them were probably easy.
 
