@@ -97,7 +97,7 @@ $$
 w \leftarrow w - \eta\,\lambda\,w = (1 - \eta\lambda)\,w
 $$
 
-With $\eta = 0.001$ and $\lambda = 0.1$ the factor is $0.9999$. That sounds like nothing. But it repeats at every step, so over a run the factor is about $e^{-\lambda \sum \eta}$. For the schedule in section 5, the learning rates of all 2,000 steps add up to about 1.095. So a weight that gets no gradient ends at $e^{-0.1095} = 0.90$ of its size. It lost a tenth.
+With $\eta = 0.001$ and $\lambda = 0.1$ the factor is $0.9999$. It repeats at every step, so over a run the factor is about $e^{-\lambda \sum \eta}$. For the schedule in section 5, the learning rates of all 2,000 steps add up to about 1.095. So a weight that gets no gradient ends at $e^{-0.1095} = 0.90$ of its size.
 
 A weight keeps its size only if the data keeps asking for it.
 
