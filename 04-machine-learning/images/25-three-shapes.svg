@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="Three graphs: a common cause, a mediator and a collider">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker>
+  </defs>
+  <rect width="720" height="250" fill="#ffffff"/>
+  <g text-anchor="middle" fill="#111">
+    <text x="120" y="24" font-weight="bold">Confounder: adjust</text>
+    <text x="360" y="24" font-weight="bold">Mediator: leave it out</text>
+    <text x="600" y="24" font-weight="bold">Collider: leave it out</text>
+  </g>
+  <g stroke="#333" stroke-width="1.6" marker-end="url(#a)">
+    <line x1="103" y1="82" x2="65" y2="148"/>
+    <line x1="137" y1="82" x2="175" y2="148"/>
+    <line x1="94" y1="165" x2="144" y2="165"/>
+    <line x1="305" y1="148" x2="343" y2="84"/>
+    <line x1="377" y1="82" x2="415" y2="148"/>
+    <line x1="334" y1="165" x2="384" y2="165"/>
+    <line x1="545" y1="148" x2="583" y2="84"/>
+    <line x1="655" y1="148" x2="617" y2="84"/>
+    <line x1="574" y1="165" x2="624" y2="165"/>
+  </g>
+  <g stroke="#333" stroke-width="1.2">
+    <rect x="80" y="50" width="80" height="32" rx="6" fill="#fde2c4"/>
+    <rect x="320" y="50" width="80" height="32" rx="6" fill="#dfe9f7"/>
+    <rect x="560" y="50" width="80" height="32" rx="6" fill="#f6d4d4"/>
+    <rect x="14" y="149" width="80" height="32" rx="6" fill="#fff"/>
+    <rect x="146" y="149" width="80" height="32" rx="6" fill="#fff"/>
+    <rect x="254" y="149" width="80" height="32" rx="6" fill="#fff"/>
+    <rect x="386" y="149" width="80" height="32" rx="6" fill="#fff"/>
+    <rect x="494" y="149" width="80" height="32" rx="6" fill="#fff"/>
+    <rect x="626" y="149" width="80" height="32" rx="6" fill="#fff"/>
+  </g>
+  <g text-anchor="middle" fill="#111">
+    <text x="120" y="71">severity</text><text x="54" y="170">drug</text><text x="186" y="170">death</text>
+    <text x="360" y="71">usage</text><text x="294" y="170">feature</text><text x="426" y="170">spending</text>
+    <text x="600" y="71">survey</text><text x="534" y="170">feature</text><text x="666" y="170">spending</text>
+    <text x="120" y="212">It causes both.</text><text x="120" y="230">Left alone, it fakes an effect.</text>
+    <text x="360" y="212">The effect travels through it.</text><text x="360" y="230">Holding it still removes that part.</text>
+    <text x="600" y="212">Both cause it.</text><text x="600" y="230">Holding it still fakes a link.</text>
+  </g>
+</svg>
