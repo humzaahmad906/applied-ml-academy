@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="A solution of four steps. An outcome score judges only the final answer. A process score judges every step and points at the third.">
+<rect width="760" height="270" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<text x="20" y="40" fill="#0f172a" font-weight="bold">Outcome score</text><text x="20" y="60" fill="#475569">one number, at the end</text>
+<text x="20" y="215" fill="#0f172a" font-weight="bold">Process score</text><text x="20" y="235" fill="#475569">one number per step</text>
+<g fill="#f8fafc" stroke="#94a3b8"><rect x="190" y="105" width="90" height="50" rx="6"/><rect x="310" y="105" width="90" height="50" rx="6"/><rect x="430" y="105" width="90" height="50" rx="6" fill="#fff7ed" stroke="#c2410c"/><rect x="550" y="105" width="90" height="50" rx="6"/></g>
+<rect x="670" y="105" width="75" height="50" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+<g fill="#0f172a" text-anchor="middle"><text x="235" y="135">Step 1</text><text x="355" y="135">Step 2</text><text x="475" y="135">Step 3</text><text x="595" y="135">Step 4</text><text x="707" y="135">Answer</text></g>
+<g stroke="#475569"><path d="M280 130H308" marker-end="url(#a)"/><path d="M400 130H428" marker-end="url(#a)"/><path d="M520 130H548" marker-end="url(#a)"/><path d="M640 130H668" marker-end="url(#a)"/><path d="M707 105V66" marker-end="url(#a)"/><path d="M235 155V192" marker-end="url(#a)"/><path d="M355 155V192" marker-end="url(#a)"/><path d="M475 155V192" marker-end="url(#a)"/><path d="M595 155V192" marker-end="url(#a)"/></g>
+<text x="707" y="50" text-anchor="middle" fill="#c2410c" font-size="16">wrong</text>
+<g text-anchor="middle" font-size="16" fill="#15803d"><text x="235" y="215">0.99</text><text x="355" y="215">0.99</text><text x="475" y="215" fill="#c2410c" font-weight="bold">0.50</text><text x="595" y="215">0.99</text></g>
+<text x="475" y="240" text-anchor="middle" fill="#c2410c">look here</text>
+</svg>
