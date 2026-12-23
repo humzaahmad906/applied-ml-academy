@@ -56,7 +56,7 @@ If we flip the photo for augmentation (lesson [5.16](16-transfer-learning.md)), 
 
 Take a picture of 100 pixels with an object of 10. A model marks 8 pixels as object: 6 are right (hits) and 2 are wrong (false). It misses 4.
 
-**Accuracy.** Wrong pixels: $2 + 4 = 6$. So 94 of 100 are right: 94%. The model that finds nothing gets 90%. The two are close, though one mask is useful and the other is empty. The 88 easy background pixels fill the score.
+**Accuracy.** Wrong pixels: $2 + 4 = 6$. So 94 of 100 are right: 94%. The model that finds nothing gets 90%. The 88 easy background pixels fill the score.
 
 **IoU** is the same idea as for boxes: the pixels in both masks, divided by the pixels in at least one.
 
