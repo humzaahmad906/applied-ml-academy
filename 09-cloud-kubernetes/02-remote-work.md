@@ -399,4 +399,6 @@ The weak one can be moved by one byte for almost no cost, so it can test every p
 
 - [systemd.service(5)](https://man7.org/linux/man-pages/man5/systemd.service.5.html). The table of exit causes under `Restart=` is worth a look.
 - [The rsync algorithm](https://rsync.samba.org/tech_report/tech_report.html), by Andrew Tridgell and Paul Mackerras.
-- [ssh_config(5)](https://man7.org/linux/man-pages/man5/ssh_config.5.html). All settings for your `config` file.
+- [ssh_config(5)](https://man7.org/linux/man-pages/man5/ssh_config.5.html).
+
+The linked pages were checked on 23 December 2026.

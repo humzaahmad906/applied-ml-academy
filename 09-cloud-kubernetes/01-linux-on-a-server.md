@@ -380,7 +380,9 @@ It gives every user the right to change the file or directory. It also hides whi
 
 ## Further reading
 
-- [path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html). The walk, in the words of the manual.
+- [path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html).
 - [signal(7)](https://man7.org/linux/man-pages/man7/signal.7.html). All signals and their defaults.
 - [Python's `signal` module](https://docs.python.org/3/library/signal.html). What a handler may do.
 - [umask(2)](https://man7.org/linux/man-pages/man2/umask.2.html). The formula of section 4, in the original.
+
+The linked pages were checked on 23 December 2026.

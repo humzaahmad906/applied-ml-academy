@@ -389,6 +389,8 @@ Look at the listening address with `ss -tln`. If it says `127.0.0.1`, no firewal
 ## Further reading
 
 - [RFC 4632](https://www.rfc-editor.org/rfc/rfc4632.html). CIDR, and why the longest match is needed.
-- [ip-route(8)](https://man7.org/linux/man-pages/man8/ip-route.8.html). The full command, with `ip route get`.
+- [ip-route(8)](https://man7.org/linux/man-pages/man8/ip-route.8.html).
 - [curl and certificates](https://curl.se/docs/sslcerts.html). What to do instead of `-k`.
 - Ilya Grigorik, [*High Performance Browser Networking*](https://hpbn.co/). Free online.
+
+The linked pages were checked on 23 December 2026.
