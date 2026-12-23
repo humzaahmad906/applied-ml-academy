@@ -256,6 +256,30 @@ Write one sentence saying which fact decided it. Then write PASS or FAIL on its 
 
 Three choices matter here. It has the correct answer, so it compares and does not have to know. It asks one question, not five. And it gives its reason *before* the decision, so the reason can shape the decision and is not an excuse written afterwards.
 
+### Many versions: from pairs to a rating
+
+Sometimes no correct answer exists, as with a summary or a friendly reply. Then you show two answers and ask which is better. That brings two new problems.
+
+**The order.** You ask about 100 pairs, always with A first, and the judge picks A 75 times. Now ask again with B first. Say A wins both times on 40 pairs, B wins both times on 25, and on the other 35 the judge simply picked whichever came first. The 75% was $40 + 35$. The honest result is 40 against 25, with 35 ties. *(Made-up numbers.)* This is not a rare fault. In 2023, Zheng et al. (below) gave judges two very similar answers and swapped them. GPT-4 gave the same verdict 65% of the time, and GPT-3.5 46%. Newer judges may be better, so measure yours. Swapping costs only a second call.
+
+**The ladder.** With ten versions there are 45 pairs. A **rating** turns the wins into one number for each version. If A beats B in 2 of 3 games, its odds are 2 to 1. The usual scale, borrowed from chess, writes odds as a gap in points:
+
+$$
+\text{gap} = 400 \times \log_{10}(\text{odds})
+$$
+
+*By hand.* A beats B 60 times in 90, so the odds are 2 and the gap is 120. B beats C 75 times in 100, so the odds are 3 and the gap is 191. The gaps add up to 311, because the odds multiply: $2 \times 3 = 6$. So the ladder predicts that A beats C in $6/7 = 86\%$ of games, though they never met.
+
+That is a prediction, not a fact. If A really beats C only 55% of the time, one ladder does not describe your versions. Perhaps C is good at one kind of question. Test a few such pairs directly. Real programs fit all the ratings at once with the Bradley-Terry model, which [lesson 7.17](17-dpo.md) explains.
+
+Public "arena" boards work this way, with votes from visitors ([Chiang et al.](https://arxiv.org/abs/2403.04132), 2024). Read them with three questions:
+
+- **Who voted, on what?** The rating says what those visitors liked. They did not check facts for you, and they did not ask your customers' questions.
+- **How wide is the range?** A gap of 10 points means odds of $10^{10/400} = 1.06$, or 51.4% wins. That is close to a coin flip.
+- **Who chose the entry?** [Singh et al.](https://arxiv.org/abs/2504.20879) (2025) report that some companies tested many private versions and published the best. That is the trap of section 6.
+
+Use a board to pick three candidates. Use your own test set to choose.
+
 ## 8. Make it automatic
 
 A test you run by hand gets forgotten. Put it where your code goes:
@@ -320,6 +344,6 @@ You cannot tell yet. If 90% of answers are good, a judge that always says pass g
 
 ## Further reading
 
-- Zheng et al., *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena* (2023). Where the position and length habits were measured.
+- Zheng et al., [*Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena*](https://arxiv.org/abs/2306.05685) (2023). Where the position and length habits were measured.
 - Cohen, *A Coefficient of Agreement for Nominal Scales* (1960). The original kappa.
 - Dror et al., *The Hitchhiker's Guide to Testing Statistical Significance in Natural Language Processing* (2018).
