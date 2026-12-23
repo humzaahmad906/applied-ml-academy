@@ -290,7 +290,7 @@ Then pass `model` and the `LoraConfig` from lesson 7.14 to `SFTTrainer`. TRL tur
 
 **3. Slower steps.** Turning weights back into 16 bits takes time in every layer. If the 16-bit model fits, use it.
 
-**4. Merging into 4-bit weights.** After training you may want to add $sBA$ to $W$. If $W$ is in 4 bits, the sum must be rounded again, and small corrections can vanish in the rounding. Load the original 16-bit model and merge there. Lesson 7.19 tests this.
+**4. Merging into 4-bit weights.** After training you may want to add $sBA$ to $W$. If $W$ is in 4 bits, the sum must be rounded again, and small corrections can vanish in the rounding. Load the original 16-bit model and merge there. Lesson 7.19 works through an example.
 
 **5. Fitting is not the goal.** With a tiny batch and short rows almost anything fits. But if rows are cut to save memory, the end token goes first, and lesson 7.13 showed what that does.
 
