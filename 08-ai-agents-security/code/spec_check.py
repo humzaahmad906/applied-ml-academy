@@ -110,13 +110,17 @@ def check_diff(diff, allowed, max_lines=200):
     for line in diff.splitlines():
         if line.startswith("diff --git "):
             path, in_hunk = None, False
+            names = re.fullmatch(r"diff --git a/(.+) b/(.+)", line)       # also there for renamed and binary files
+            if not names:
+                problems.append(f"cannot read the file name, look yourself: {line}")
+            for name in dict.fromkeys(names.groups() if names else ()):
+                if not any(fnmatch.fnmatch(name, pattern) for pattern in allowed):
+                    problems.append(f"{name} is not in 'May change'")
         elif not in_hunk and line.startswith("--- "):
             old = line[4:].removeprefix("a/")
         elif not in_hunk and line.startswith("+++ "):
             path = line[4:].removeprefix("b/")
             path = old if path == "/dev/null" else path
-            if not any(fnmatch.fnmatch(path, pattern) for pattern in allowed):
-                problems.append(f"{path} is not in 'May change'")
         elif line.startswith("@@"):
             in_hunk = True
         elif in_hunk and line[:1] in "+-" and line:
@@ -208,6 +212,8 @@ def demo():
     no_example = read_spec(SPEC.replace('| R4 | "ladder" | -1 | ValueError |\n', ""))
     assert any("R4 has no example" in p for p in check_spec(no_example))
     assert check_diff("", spec["allowed"]) == []
+    moved = "diff --git a/pricing.py b/prices/pricing.py\nsimilarity index 100%\n"
+    assert check_diff(moved, spec["allowed"]) == ["prices/pricing.py is not in 'May change'"]
     print("The spec is complete, and the right version passes.\n")
     for function in WRONG:
         print(f"{function.__name__}:")

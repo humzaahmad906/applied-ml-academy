@@ -138,7 +138,7 @@ The file is text for a model, so it works *most* of the time. For "never", use s
 
 ![Spec, plan, one step, check, review](images/10b-where-you-stand.svg)
 
-**Read before writing.** For anything beyond a small change, first ask for a plan and no code: which files, in which order, how each step is checked, what is unclear. Codex, Claude Code and Cursor have a plan mode for this. A plan is short to read, and a mistake in it costs one sentence to correct.
+**Read before writing.** For anything beyond a small change, first ask for a plan and no code: which files, in which order, how each step is checked, what is unclear. [Codex](https://learn.chatgpt.com/guides/best-practices), [Claude Code](https://code.claude.com/docs/en/permission-modes) and [Cursor](https://cursor.com/blog/agent-best-practices) have a plan mode for this. A plan is short to read, and a mistake in it costs one sentence to correct.
 
 Does the plan touch files that you did not expect? Is a rule of the spec missing? Can each step be checked by itself?
 
@@ -325,5 +325,5 @@ That the code does what the agent understood. Whether that is what you wanted, o
 
 ## Further reading
 
-- Official advice from three makers: [Codex](https://learn.chatgpt.com/docs/learn/best-practices), [Claude Code](https://code.claude.com/docs/en/best-practices) and [Copilot](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results). The last one lists jobs to keep for yourself.
+- Official advice from three makers: [Codex](https://learn.chatgpt.com/guides/best-practices), [Claude Code](https://code.claude.com/docs/en/best-practices) and [Copilot](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results). The last one lists jobs to keep for yourself.
 - [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988) (2026).
