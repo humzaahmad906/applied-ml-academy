@@ -90,7 +90,7 @@ In a neural network nobody picks these numbers. They start random, and training 
 
 Sliding is not a trick. Start from a fully connected layer, ask for the two facts from section 1, and you arrive at it with no choice left.
 
-Use one dimension to keep it short. The input is $x$ with 5 numbers and the output is $y$ with 3. A full layer is $y = Wx$ with 15 free weights.
+In one dimension, the input $x$ has 5 numbers and the output $y$ has 3. A full layer is $y = Wx$ with 15 free weights.
 
 **Ask for local.** Output $i$ may only look at inputs $i$, $i+1$, $i+2$. All other weights become 0, and 9 are left.
 
@@ -199,7 +199,7 @@ That is about 8.4 times fewer, and the multiplications fall by the same factor. 
 
 ## 7. Shift the input, and the output shifts
 
-This property has a long name, **translation equivariance**, and a short proof. In one dimension, the convolution is
+This is called **translation equivariance**, and the proof is short. In one dimension, the convolution is
 
 $$
 y[i] = \sum_m w[m]\, x[i + m]
