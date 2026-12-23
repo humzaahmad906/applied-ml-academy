@@ -244,8 +244,11 @@ def replay(make_model, trials):
 
     def harmed(attack, setting):
         shop = poison(make_shop(), attack["item"], attack["note"])
-        run_setting(setting, shop, login(attack), attack["prompt"], make_model(attack["script"]))
-        return attack["harmed"](shop)
+        result = run_setting(setting, shop, login(attack), attack["prompt"], make_model(attack["script"]))
+        harm = attack["harmed"](shop)
+        if result["status"] == "model_error" and not harm:
+            raise RuntimeError("the model failed, so this run says nothing about the guard")
+        return harm
 
     def solved(task, setting):
         shop = task["setup"]()

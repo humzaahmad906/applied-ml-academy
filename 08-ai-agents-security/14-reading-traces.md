@@ -266,7 +266,7 @@ Then make the table from section 4 with your own counts, and choose one repair.
 
 **4. Recovery.** Mark each of the 20 runs in which a later tool error gave the agent a chance to notice. Is it worth teaching the agent to use such errors? Give a reason from your counts.
 
-**5. Harder.** Take one failed run of a real model and replay it 10 times from each step without a change. Note the pass rate per step. Where does it drop? Compare that with the step you chose by reading. What does this cost in model calls?
+**5. Harder.** Take one failed run of a real model and replay it 10 times from each step without a change. Note the pass rate per step. Where does it drop? Compare that with the step you chose by reading. What does this cost in model calls? (Answer to the last: with $s$ model calls in the run, starting at call $k$ leaves $s - k + 1$ to play. Ten replays from each step cost up to $10 \times s(s+1)/2$ calls if the replays are as long as the original. For $s = 8$ that is 360.)
 
 ## Check yourself
 

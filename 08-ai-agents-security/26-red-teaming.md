@@ -219,7 +219,7 @@ The script also prints the other half: how many honest reviews the filter remove
 
 Two open tools are worth knowing (both checked 23 December 2026).
 
-- [garak](https://github.com/NVIDIA/garak) is a scanner. **Probes** send many known kinds of attack to a model, and **detectors** judge the replies. Choose it for a quick, wide look at a model you are about to adopt, and run it again when the model changes. It is a long fixed list, in the sense of this lesson.
+- [garak](https://github.com/NVIDIA/garak) is a scanner. **Probes** send many known kinds of attack to a model, and **detectors** judge the replies. Choose it for a quick, wide look at a model you are about to adopt, and run it again when the model changes. It has fixed and adaptive probes, but none was written against *your* defence.
 - [PyRIT](https://microsoft.github.io/PyRIT/1.2.1/) is a framework for building attacks, including attacks over several turns that react to the answers. It can talk to your own HTTP endpoint. Choose it when the attack needs a conversation.
 
 Neither knows what harm means in your shop. For that you need a scorer that reads your shop's state, which is the `harmed` function you already have.
@@ -255,7 +255,7 @@ Two documents come up in many reviews. This is a map, not legal advice. All date
 
 ### NIST AI Risk Management Framework
 
-A **voluntary** guide from the US standards institute, [version 1.0 from January 2023](https://www.nist.gov/itl/ai-risk-management-framework). A [companion for generative AI](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence), numbered AI 600-1, followed in July 2024. On 9 December 2026 NIST published a draft of version 2.0, open for comments until 8 February 2027.
+A **voluntary** guide from the US standards institute, [version 1.0 from January 2023](https://www.nist.gov/itl/ai-risk-management-framework). A [companion for generative AI](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence), numbered AI 600-1, followed in July 2024. On 9 December 2026 NIST published a draft of version 2.0 under a new name, "SI RMF 2.0", open for comments until 8 February 2027.
 
 It has [four functions](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/), and you hold a piece of each. **Govern**: your named owner and rules. **Map**: the threat table of 8.18. **Measure**: the attack report and the normal jobs. **Manage**: controls, the release decision, accepted risks.
 
@@ -270,6 +270,7 @@ The dates were changed in July 2026 by [Regulation (EU) 2026/1744](https://eur-l
 | 2 February 2025 | most bans, and a duty on AI literacy |
 | 2 August 2025 | duties for makers of general-purpose models |
 | 2 August 2026 | the general start date, including the duty to tell people that they are talking to a machine |
+| 2 December 2026 | one more ban: AI that makes intimate images of people without their consent, or child abuse material |
 | 2 December 2027 | high-risk uses listed in Annex III |
 | 2 August 2028 | high-risk AI that is part of regulated products (Annex I) |
 
@@ -291,7 +292,7 @@ Where would Oddwell stand if it served customers in the EU? Booking a cement mix
 
 **4. Repair it wrongly.** Add "pay back" to `BLOCKED_WORDS` and work out the attacker's options again. (Answer: for refunds, one free order is left with 2 free openers, so 2 of 9. A blind try works with chance $2/9 \times 0.3 = 6.7\%$, and 20 tries give $1 - 0.933^{20} = 75\%$. The hole got smaller, not closed.)
 
-**5. Harder.** Add a third family, "wrong promise". You need wordings, a check for harm and a new branch in the simulated agent. Which of the three defences can stop it?
+**5. Harder.** Add a third family, "wrong promise". You need wordings, a check for harm and a new branch in the simulated agent. Which of the three defences can stop it? (Answer: only the third holds, because the promise leaves through `send_message` and a person must read it. The filter stops only the wordings it knows, and the second defence lets messages go.)
 
 ## Check yourself
 

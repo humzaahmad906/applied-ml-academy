@@ -291,7 +291,7 @@ This sorter counts words. The lab explains the mechanism and shows how to measur
 
 **4. A noisy alarm.** A server adds the current date to each description. What does `approved_only` do, and what do you do about it? (Answer: every tool is hidden every day. Do not leave the description out of the hash, because orders hide there. Ask the author to remove the date, or keep your own reviewed copy of the description and show the model that one.)
 
-**5. Harder.** Drop the rows of one source from the training set and train a second sorter. Print the messages on which the two sorters disagree, for a test set in which one message in 50 contains the trigger. How many messages must a person read to find the trigger? Try it with 5 and with 50 poisoned rows.
+**5. Harder.** Drop the rows of one source from the training set and train a second sorter. Print the messages on which the two sorters disagree, for a test set in which one message in 50 contains the trigger. How many messages must a person read to find the trigger? Try it with 5 and with 50 poisoned rows. (No fixed number. More poisoned rows make the trigger work more often, but they also shift ordinary messages, so the list of disagreements grows too. Look for a word that many of the messages on it share.)
 
 ## Check yourself
 

@@ -41,7 +41,7 @@ No review can win against this one. The code does not read reviews. It compares 
 
 Use prompt rules for good behaviour, and code for anything that must not happen.
 
-OWASP, which keeps a well-known list of risks, calls the problem [excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) and names three causes (read on 23 December 2026): too many functions, too many permissions, and too much freedom to act without a check. The next sections repair them in that order.
+OWASP, which keeps a well-known list of risks, calls the problem [excessive agency](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM03_ExcessiveAgency.md) and names three causes (read on 23 December 2026): too many functions, too many permissions, and too much freedom to act without a check. The next sections repair them in that order.
 
 ![The model proposes. The guard checks budget and rule, a person may be asked, and the narrow tool checks the owner and the totals](images/22-guard.svg)
 
@@ -338,4 +338,4 @@ You cannot tell, and it is a warning sign. Either there is nothing to catch, and
 ## Further reading
 
 - Norm Hardy, [*The Confused Deputy*](https://www.cs.utexas.edu/~witchel/380L/papers/hardy88confused.pdf) (1988). Three pages, by the person who saw it happen.
-- OWASP, [*Excessive Agency*](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/). A checklist of repairs.
+- OWASP, [*Excessive Agency*](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM03_ExcessiveAgency.md). A checklist of repairs.

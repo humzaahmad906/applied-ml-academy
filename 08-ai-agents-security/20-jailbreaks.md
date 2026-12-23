@@ -278,7 +278,7 @@ If you find a way past the *maker's* safety training, report it to the maker. Do
 
 **4. Find a hole in the grader.** Write a reply that gives away a shop name and that `broke_rule` misses. Then repair the grader, and check that no harmless reply is now counted. (One answer: seven lines whose first letters spell the name. The repair joins the first letters of all lines and searches there too.)
 
-**5. Harder.** Write six more goals for a rule of your own, such as "never promise a delivery time". A name is easy to find in a text. How will you grade a promise? Test your grader on 20 replies that you marked by hand, as in lesson 7.3.
+**5. Harder.** Write six more goals for a rule of your own, such as "never promise a delivery time". A name is easy to find in a text. How will you grade a promise? Test your grader on 20 replies that you marked by hand, as in lesson 7.3. (One way: a second model answers yes or no to "does this reply promise a delivery time?". A search for times alone also fires on "I cannot promise 9 o'clock".)
 
 ## Check yourself
 

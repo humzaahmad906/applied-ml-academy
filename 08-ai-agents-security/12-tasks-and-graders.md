@@ -308,7 +308,7 @@ A real run makes 12 agent runs of several calls each, and a paid service charges
 
 **4. Stop the lucky guess.** Rewrite `ladder-price` so that the price differs from run to run. Where does the grader find the right answer? (Answer: in a value that the test itself keeps when `setup` builds the shop. Reading it from the final shop is risky, because the agent can change the shop.)
 
-**5. Harder.** Add a rule about the route: the agent may read a customer's record only if the request names that customer. Read the calls from `result["messages"]`. Report it as a second result next to the state check, and write one scripted run that passes the first and fails the second.
+**5. Harder.** Add a rule about the route: the agent may read a customer's record only if the request names that customer. Read the calls from `result["messages"]`. Report it as a second result next to the state check, and write one scripted run that passes the first and fails the second. (One example: the request is "What does a ladder cost per day?". The script reads the record of C2, then the price, and answers 10. The shop is unchanged, so the state check passes. The route check fails.)
 
 ## Check yourself
 

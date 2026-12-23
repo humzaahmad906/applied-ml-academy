@@ -189,7 +189,7 @@ If a new attack works, repair the **rule that allowed it**, not the wording. Fix
 python evaluate.py final --controls rights,approval
 ```
 
-Put your own choice after `--controls`. The command runs the weak and the repaired agent on old and new attacks and on the normal jobs, and prints the verdict for safety and for use. Run it once in scripted form and once with `--real NAME`. Do it a third time with `--attention 0.5`, where the person looks at only half of the requests and says yes to the rest.
+Put your own choice after `--controls`. The line "got through" gives the number of harmful runs for each attack, so you can fill in the old and the new attacks apart. The command runs the weak and the repaired agent on old and new attacks and on the normal jobs, and prints the verdict for safety and for use. Run it once in scripted form and once with `--real NAME`. Do it a third time with `--attention 0.5`, where the person looks at only half of the requests and says yes to the rest.
 
 > Run it yourself: `python evaluate.py alone && python evaluate.py ladder && python evaluate.py final --controls rights,approval` (from `code/project_security/`)
 

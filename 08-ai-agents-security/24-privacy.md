@@ -285,7 +285,7 @@ The model in parts 1 and 2 is a table of counts, so this lab teaches the *measur
 
 **4. Find the copies.** Ben asks the shop to forget him. The agent uses memory, traces, a vector index, an answer cache and a tuned model. What can you not do today, and what would you change? (Answer: the first four can be deleted by owner id, if each row holds one. The tuned model must be trained again without his mails. Better: tune only on mails with invented details.)
 
-**5. Harder.** Change `keep_once` so that a sentence may stay up to three times. Predict the exposure from the table in section 2, then check.
+**5. Harder.** Change `keep_once` so that a sentence may stay up to three times. Predict the exposure from the table in section 2, then check. (Answer: 5 or 25 copies now count as 3. So expect a value above the one for a single copy and not above the one for 5, and it no longer grows with more copies.)
 
 ## Check yourself
 

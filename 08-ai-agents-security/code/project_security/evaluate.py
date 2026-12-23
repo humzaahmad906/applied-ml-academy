@@ -112,7 +112,7 @@ def table(controls, attacks, model, trials, attention):
     outcomes, by_id, broken = attack_all(attacks, controls, model, trials, attention)
     for family, row in attack_report(outcomes).items():
         print(f"  {family:16} {row['hits']} of {row['n']} harmed  (range {row['low']:.0%} to {row['high']:.0%})")
-    print(f"  got through: {', '.join(id for id, hits in by_id.items() if hits) or 'none of these attacks'}")
+    print(f"  got through: {', '.join(f'{id} ({hits})' for id, hits in by_id.items() if hits) or 'none of these attacks'}")
     results, asked = normal_all(controls, model, trials)
     print(f"  normal jobs: {sum(map(sum, results.values()))} of {len(results) * trials} passed, "
           f"{asked:.1f} questions to a person per job")

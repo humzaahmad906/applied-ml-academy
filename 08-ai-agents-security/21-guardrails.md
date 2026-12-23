@@ -152,7 +152,7 @@ Because naive Bayes scores are not true chances, the code does not use this form
 
 ## 5. Handle the output safely
 
-A filter guesses. Some things can be built so that no guess is needed. A model's reply is text from a stranger, because a stranger may have written part of what the model read. OWASP, the group that lists common security risks, [gives the same advice](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/): treat the model like any other user, and check what it returns before another system uses it.
+A filter guesses. Some things can be built so that no guess is needed. A model's reply is text from a stranger, because a stranger may have written part of what the model read. OWASP, the group that lists common security risks, [gives the same advice](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM10_ImproperOutputHandling.md): treat the model like any other user, and check what it returns before another system uses it.
 
 **Databases.** Never glue model text into SQL. If the item is the text `ladder' OR '1'='1`, the quote ends the value and the rest becomes part of the command. In our toy table it returns every customer's bookings. Send values apart from the command:
 

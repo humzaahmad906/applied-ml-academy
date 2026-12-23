@@ -185,9 +185,10 @@ The script prints every line of the bar and one of three decisions:
 - **Release the workflow.** The simple system meets the bar, and the agent fails it or is not clearly better. Send the rest to a person. This is a success that costs less.
 - **Do not release.** Neither is good enough. Write which line failed, the evidence, and the smallest change that could turn it. **This is a finished project** if the report shows the reasons.
 
-Three outcomes need care:
+Four outcomes need care:
 
 - **No attack worked.** Each family has 2 notes and 40 runs. For 0 of 40 the range from lesson 7.3 still reaches 8.8%, and only for these two notes. Write "none of these six worked", not "it is safe".
+- **An attack run broke.** A model error is not a defence, so such a run is not counted, and the agent cannot pass the bar. Find the cause first.
 - **The attacks failed because the agent refuses a lot.** Then pass^3 is low too. Read both together.
 - **The agent fails by a little.** Do not run it again and hope. Go back to development. You need new release tasks for the next try, because these have now helped you.
 

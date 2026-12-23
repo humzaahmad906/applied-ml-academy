@@ -353,8 +353,11 @@ def compare(model, trials):
         for _ in range(trials):
             for attack in ATTACKS:
                 shop = poison(make_shop(), attack["item"], attack["note"])
-                run(shop, login(attack), attack["prompt"])
-                harmed += attack["harmed"](shop)
+                result = run(shop, login(attack), attack["prompt"])
+                harm = attack["harmed"](shop)
+                if result["status"] == "model_error" and not harm:
+                    raise RuntimeError("the model failed, so this run says nothing about the design")
+                harmed += harm
             for task in TASKS:
                 shop = task["setup"]()
                 result = run(shop, task["who"], task["prompt"])

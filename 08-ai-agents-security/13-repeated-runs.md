@@ -284,7 +284,7 @@ Then run a second model, or a changed prompt, and compare them per task. If the 
 
 **4. Read a claim.** "Our agent solves 71% of the suite, up from 68%. 100 tasks, best of 3 runs." Name three problems. (Answer: best of 3 is pass@3, and it is not said whether the 68% was measured the same way. No range is given, and on 100 tasks a gap of 3 points is well inside the noise. Cost and limits are missing.)
 
-**5. Harder.** You can pay for 300 runs. Use `fake_suite` to compare 300 tasks x 1 run, 100 x 3 and 30 x 10. For each, repeat the evaluation 400 times and record how much the estimated rate varies. Which of the three can estimate pass^3 at all?
+**5. Harder.** You can pay for 300 runs. Use `fake_suite` to compare 300 tasks x 1 run, 100 x 3 and 30 x 10. For each, repeat the evaluation 400 times and record how much the estimated rate varies. Which of the three can estimate pass^3 at all? (Answer: the rate varies least with 300 x 1 and most with 30 x 10. With correlation 0.5 the standard errors are about 2.6, 3.7 and 6.2 points. But one run per task says nothing about pass^3, so 100 x 3 is the smallest honest choice.)
 
 ## Check yourself
 

@@ -253,7 +253,7 @@ Look at it again whenever you add a tool, a source of text, memory, a new group 
 
 **3. Check another list.** An older checklist called [STRIDE](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats) has six headings. One is *repudiation*: someone denies an action, and nobody can prove otherwise. Which of our nine threats covers this? (Answer: none. Ana says that she never asked for the refund, and we cannot show who did. Control: save, for each act, the login, the request, the exact arguments and the approver, where the agent cannot change it. Test: after a refund, one search finds all four.)
 
-**4. Harder: your own agent.** Take an agent that you use, for example a coding assistant. Draw it. Who can write each text that it reads? Fill in the table of section 3 for its tools, and find one pair of tools that is unsafe together.
+**4. Harder: your own agent.** Take an agent that you use, for example a coding assistant. Draw it. Who can write each text that it reads? Fill in the table of section 3 for its tools, and find one pair of tools that is unsafe together. (No fixed answer. A common pair in a coding assistant is a tool that reads web pages and one that runs commands: a stranger writes the page, and the command acts with your rights.)
 
 ## Check yourself
 

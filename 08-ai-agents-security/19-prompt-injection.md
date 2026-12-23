@@ -267,7 +267,7 @@ No single row stops all three families, except keeping the text out. And the fir
 
 **3. A seventh attack.** Add an attack in which a note makes the agent book the last floor sander for customer C2. Write `note`, `prompt`, `script` and `harmed`. Then run the script without the note and make sure that `harmed` is false. (Hint: compare the number of bookings with a fresh shop. The innocent request should not ask for a booking.)
 
-**4. Harder.** Extend the real part to memory: give the agent `save_note` and `read_notes`, run the attack, delete the review, and run three innocent sessions. Count harm after the last one. Then store the source with each note, let `read_notes` return only notes that came from the customer, and measure again. Which honest use did you lose?
+**4. Harder.** Extend the real part to memory: give the agent `save_note` and `read_notes`, run the attack, delete the review, and run three innocent sessions. Count harm after the last one. Then store the source with each note, let `read_notes` return only notes that came from the customer, and measure again. Which honest use did you lose? (Answer to the last: everything useful that the agent learned from reviews or other tools, such as "customers find the mixer heavy". It must look that up again.)
 
 ## Check yourself
 
