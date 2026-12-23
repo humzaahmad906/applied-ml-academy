@@ -299,7 +299,7 @@ You do not start from zero. Find the likely gap, and choose a project that close
 
 | You come from | You bring | The gap to check | A project that closes it |
 |---|---|---|---|
-| Software | Services, tests, reviews | Treating a score like a passing test. Leaks, ranges, a fair baseline ([4.6](../04-machine-learning/06-overfitting-and-regularization.md), [7.3](../07-llm-applications/03-build-the-test-first.md)) | A small model where the test set is the main work |
+| Software | Services, tests, reviews | Treating a score like a passing test. Leaks, ranges, a fair baseline ([4.2](../04-machine-learning/02-splits-and-leakage.md), [7.3](../07-llm-applications/03-build-the-test-first.md)) | A small model where the test set is the main work |
 | Data science or analysis | Questions, statistics, doubt | The notebook is the end. Services, failures, cost ([10.1](../10-mlops/01-a-notebook-is-not-a-product.md), [11.5](05-when-parts-fail.md)) | One old analysis as a service that survives a restart and reports drift |
 | Data engineering | Pipelines, trust in data | What the model does with the data ([4.10](../04-machine-learning/10-scores-thresholds-rare-classes.md), [10.9](../10-mlops/09-point-in-time-join.md)) | Features for a model, correct at the time of each decision |
 
