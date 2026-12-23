@@ -72,7 +72,7 @@ The brake works with a delay, and it does not stop a machine or a disk that alre
 
 ## 2. The map
 
-Names first. In April 2026, **Vertex AI** became the **Gemini Enterprise Agent Platform**. Google's pages now mostly say **Gemini platform**. Roles and addresses still say `aiplatform`. Also, Vertex AI Pipelines is now Agent Platform Pipelines, Agent Engine is Agent Runtime, and Vector Search 2.0 is Agent Retrieval ([release notes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes)).
+Names first. In April 2026, **Vertex AI** became the **Gemini Enterprise Agent Platform**. Google's pages now mostly say **Gemini platform**. Roles and addresses still say `aiplatform`. Vertex AI Pipelines is now Agent Platform Pipelines, Agent Engine is Agent Runtime, and Vector Search 2.0 is Agent Retrieval ([release notes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes)).
 
 | Idea | Lesson | On Google Cloud | Take it when |
 |---|---|---|---|
@@ -158,7 +158,7 @@ The tier is not a wall. You may go above it when there is room, and you get **er
 
 ### The end date
 
-Every model has [a retirement date](https://docs.cloud.google.com/gemini/platform/models/model-versions). For [this one](https://docs.cloud.google.com/gemini/platform/models/gemini/3-5-flash-lite) it is 21 July 2027 or later. So the model name is a setting in our build, and section 5 tests the next one.
+Every model has [a retirement date](https://docs.cloud.google.com/gemini/platform/models/model-versions). For [this one](https://docs.cloud.google.com/gemini/platform/models/gemini/3-5-flash-lite) it is 21 July 2027 or later. So the model name is a setting, and section 5 tests the next one.
 
 ## 4. Where do the results go?
 
