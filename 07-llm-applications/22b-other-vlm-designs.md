@@ -256,6 +256,27 @@ If frames are $g$ seconds apart and an event lasts $d$ seconds, starting at a ra
 
 To see *movement* you need at least two frames. The chance that two fall inside the event is $d/g - 1$, limited to between 0 and 1.
 
+### Where does each token sit?
+
+A language model marks positions by counting: 0, 1, 2 and so on. With RoPE, a query and a key are turned by an angle that depends on that number ([lesson 6.5](../06-llms-from-scratch/05-heads-and-rope.md)). For a picture, one count is a poor description. In a grid 26 tokens wide, the token directly below is 26 places away. In a grid 16 wide, it is 16 away. The same neighbour, two distances.
+
+**M-RoPE**, from the [Qwen2-VL paper](https://arxiv.org/abs/2409.12191), gives each token three numbers: time, height and width. The pairs of numbers in each head are shared out, so some turn by time, some by height and some by width. For text, all three numbers are equal, and it works like normal RoPE.
+
+*By hand.* Three words, then a picture of 2 rows and 3 columns, then one word:
+
+| Token | Time | Height | Width |
+|---|---|---|---|
+| words 1 to 3 | 0, 1, 2 | 0, 1, 2 | 0, 1, 2 |
+| picture, top row | 3, 3, 3 | 3, 3, 3 | 3, 4, 5 |
+| picture, bottom row | 3, 3, 3 | 4, 4, 4 | 3, 4, 5 |
+| word 4 | 6 | 6 | 6 |
+
+"Directly below" is now always one step in height, whatever the width of the picture. The next word starts at the largest number so far plus one: $5 + 1 = 6$. Plain counting would give 9. So pictures also use up fewer positions, though the same number of *tokens*. The cost does not change.
+
+In Qwen2-VL the time number grows with each frame. Qwen3-VL treats each pair of frames as its own picture and writes the time as text, as we see next. It also mixes the three kinds over fast and slow pairs. In blocks, its [report](https://arxiv.org/abs/2511.21631) says, the speeds were unbalanced, which hurt on long videos.
+
+**Where it breaks.** The table has 10 tokens, but the next position is 7. Code that continues an answer with "position = number of tokens in the cache" gives 10, and the text after the picture is placed wrongly. The [`transformers` code](https://github.com/huggingface/transformers/blob/v5.27.1/src/transformers/models/qwen3_vl/modeling_qwen3_vl.py) keeps the difference, here $7 - 10 = -3$, for this reason. If you export such a model or write your own loop, compare its positions with the original for one prompt with a picture. Text alone will not show the bug.
+
 ### Which second is this?
 
 The order of the frames does not say how many seconds lie between them. The time has to be put in. Flamingo sampled 1 frame per second and added a learned vector for the position in time. Qwen3-VL [writes the time as text](https://github.com/huggingface/transformers/blob/v5.27.1/src/transformers/models/qwen3_vl/processing_qwen3_vl.py), such as `<12.3 seconds>`, before each pair of frames.
