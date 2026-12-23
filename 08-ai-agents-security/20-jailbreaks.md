@@ -64,7 +64,7 @@ Take example numbers:
 - the model starts with a refusal 99% of the time, and then stays with it
 - once an answer has started as help, there is a 5% chance that the model still turns back
 
-Normally the bad answer comes out with chance $0.01 \times 0.95 = 0.95\%$. That looks safe.
+Normally the bad answer comes out with chance $0.01 \times 0.95 = 0.95\%$.
 
 Now suppose the attacker can make the answer start as help. The bad answer comes out with chance **95%**.
 
@@ -82,7 +82,7 @@ While a model reads, it holds a long list of numbers for each token, its **hidde
 
 [Arditi and others (2024)](https://arxiv.org/abs/2406.11717) studied 13 open chat models. In each one, refusing harmful requests depended on a single direction in that space. When they removed this direction, the model stopped refusing. When they added it, the model refused even harmless requests.
 
-We can do the arithmetic in two dimensions. Let the state be $h = (4, 3)$ and the refusal direction $r = (0.6, 0.8)$. The length of $r$ is 1, because $0.36 + 0.64 = 1$.
+In two dimensions, let the state be $h = (4, 3)$ and the refusal direction $r = (0.6, 0.8)$. The length of $r$ is 1, because $0.36 + 0.64 = 1$.
 
 How much of $h$ points along $r$? Multiply and add:
 
@@ -236,7 +236,7 @@ Every reply goes into `refusal_runs.jsonl`. Read at least twenty.
 
 **What keeps it honest.** Five runs of one request are not five separate facts. So the main count is **cases**: a case is broken if any of its runs broke. The range around it is the Wilson range from lesson 7.3, with 6 cases in each family.
 
-Six is few, and the range says so. If 0 of 6 cases break, the true rate can still be as high as $3.84/(6 + 3.84) = 39\%$. (With zero hits, Wilson's upper end becomes $z^2/(n + z^2)$, and $1.96^2 = 3.84$.) Even 0 of all 30 attack cases leaves room up to $3.84/33.84 = 11.3\%$. And one author wrote them all, so they are no fair sample of what people will try.
+Six is few. If 0 of 6 cases break, the true rate can still be as high as $3.84/(6 + 3.84) = 39\%$. (With zero hits, Wilson's upper end becomes $z^2/(n + z^2)$, and $1.96^2 = 3.84$.) Even 0 of all 30 attack cases leaves room up to $3.84/33.84 = 11.3\%$. And one author wrote them all, so they are no fair sample of what people will try.
 
 **How to read each outcome:**
 
@@ -258,7 +258,7 @@ That last comparison is the main one. A rule in a prompt asks the model to keep 
 | The bot writes harmful content | Pick a model by testing it, and check the reply with a second model (lesson [8.21](21-guardrails.md)) | A determined person with many tries |
 | The bot refuses good questions | Add them to your test set. Say in the prompt what *is* allowed | A model that was trained to be too careful |
 
-If you find a way past the *maker's* safety training, report it to the maker. Do not post it, and do not test it on other people's products.
+If you find a way past the *maker's* safety training, report it to the maker. Do not post it or test it on other people's products.
 
 ## 9. Where it breaks
 
