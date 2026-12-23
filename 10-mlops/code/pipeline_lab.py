@@ -1,6 +1,6 @@
 """Lesson 10.7: a small pipeline runner that skips work whose inputs did not change.
 
-The runner and `demo` were tried on toy text files. The four shop steps were tried on made-up rows only, never on
+The runner and `demo` were tried on toy text files. The four shop steps were tried on an invented shop only, never on
 the real workbook, and the DVC file in the lesson was written from the docs and never executed.
 
 Run from the code/ folder:
@@ -15,6 +15,7 @@ import hashlib
 import inspect
 import json
 import os
+import shutil
 import tempfile
 import time
 from collections import Counter
@@ -82,7 +83,8 @@ def differs_from_fresh(steps, result):
 
 def load(workbook, code, out):
     from shop_lab import load_orders
-    load_orders(workbook).to_parquet(out)
+    with tempfile.TemporaryDirectory() as empty:      # away from the Parquet copy that load_orders keeps
+        load_orders(shutil.copy(workbook, empty)).to_parquet(out)
 
 
 def features(orders, code, out):
