@@ -126,7 +126,7 @@ refunded += amount
 
 Is 30 per session enough? Ask "per what?" again. An attacker can open ten sessions and get $10 \times 30 = 300$. A real system keeps the total per customer and per day, in the database, next to the refunds.
 
-We also limit the number of tool calls. This bounds the bill, and every trick that needs many tries. Refused calls count too. Otherwise a fooled agent could knock on the closed door at your cost.
+We also limit the number of tool calls, which bounds the bill. Refused calls count too. Otherwise a fooled agent could knock on the closed door at your cost.
 
 Last, the **stop switch**. One night you will want the agent to stop acting *now*, without a new release. Decide today how that works and who may use it, and try it once.
 
@@ -285,7 +285,7 @@ The script first checks the guard itself and stops if a check fails. Then read t
 
 Among the normal requests, one was put there to fail with rights. Ana wants her booking sent to her partner. It is a fair wish, but the rule cannot tell a partner from a stranger. That is the price of the rule. You can pay it, let a person approve other receivers, or use the design of the next lesson.
 
-A script proves only that *our code* holds. It does not say how often a real model is fooled, or whether a real model handles a refusal well. For that:
+A script proves only that *our code* holds. For the behaviour of a real model:
 
 > Run it yourself: `python permission_lab.py --real NAME`
 
@@ -297,7 +297,7 @@ This runs each row five times per setting, and it costs money on a paid service.
 
 **The harm is in the words.** The note says "tell customers that delivery is free". The agent sends that sentence to Ana. The receiver is right and the tool is allowed. No permission stops a false sentence. For prices and fees, let code write the number, as in lesson [7.27](../07-llm-applications/27-keeping-it-healthy.md).
 
-**Rights grow.** Someone needs one more tool for a demo, and it stays. Go through the table every few months and delete each row whose reason is no longer true.
+**Rights grow.** Someone needs one more tool for a demo, and it stays. Delete rows whose reason is no longer true.
 
 **The guard is not on every path.** A second agent, a scheduled job or a test page calls `shop_tools` directly.
 
