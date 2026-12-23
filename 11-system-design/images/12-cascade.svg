@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>1,000 questions go through a cascade</title>
+  <rect width="760" height="290" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+  <g stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M110 85 H168"/><path d="M300 85 H358"/><path d="M460 85 H548"/><path d="M410 115 V198"/><path d="M480 225 H548"/>
+  </g>
+  <rect x="20" y="60" width="90" height="50" rx="6" fill="#f1f5f9" stroke="#475569"/>
+  <rect x="170" y="60" width="130" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+  <rect x="360" y="55" width="100" height="60" rx="6" fill="#fef3c7" stroke="#b45309"/>
+  <rect x="340" y="200" width="140" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+  <rect x="550" y="60" width="190" height="50" rx="6" fill="#f1f5f9" stroke="#475569"/>
+  <rect x="550" y="200" width="190" height="50" rx="6" fill="#f1f5f9" stroke="#475569"/>
+  <g fill="#0f172a" text-anchor="middle">
+    <text x="65" y="82">1,000</text><text x="65" y="99">questions</text>
+    <text x="235" y="82" font-weight="bold">small model</text><text x="235" y="99">800 right, 200 wrong</text>
+    <text x="410" y="90" font-weight="bold">checker</text>
+    <text x="410" y="222" font-weight="bold">large model</text><text x="410" y="239">right 95% of the time</text>
+    <text x="645" y="82">640 right</text><text x="645" y="99">50 wrong, and nobody knows</text>
+    <text x="645" y="222">294.5 right</text><text x="645" y="239">15.5 wrong</text>
+    <text x="504" y="76">keep 690</text>
+  </g>
+  <g fill="#0f172a"><text x="422" y="150">send on 310:</text><text x="422" y="168">150 that were wrong, 160 that were right</text></g>
+</svg>

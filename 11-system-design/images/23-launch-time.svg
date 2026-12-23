@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Made-up example. A launch takes ten weeks: data 2, training 1, testing 5, release 2. Training twice as fast gives 9.5 weeks. Testing in half the time gives 7.5 weeks."><rect width="780" height="300" fill="#ffffff"/>
+<text x="20" y="26" font-size="14" font-weight="bold" fill="#191919">Made-up example: where the weeks of one launch go</text>
+<text x="20" y="62" font-size="13" font-weight="bold" fill="#191919">Today: 10 weeks</text>
+<rect x="20" y="70" width="141" height="34" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="90.5" y="92" font-size="12.5" fill="#191919" text-anchor="middle">data 2</text>
+<rect x="164" y="70" width="69" height="34" rx="5" fill="#e08a25" fill-opacity="0.18" stroke="#e08a25" stroke-width="1.5"/>
+<text x="198.5" y="92" font-size="12.5" fill="#191919" text-anchor="middle">train 1</text>
+<rect x="236" y="70" width="357" height="34" rx="5" fill="#00b894" fill-opacity="0.18" stroke="#00b894" stroke-width="1.5"/>
+<text x="414.5" y="92" font-size="12.5" fill="#191919" text-anchor="middle">test 5</text>
+<rect x="596" y="70" width="141" height="34" rx="5" fill="#8a63d2" fill-opacity="0.18" stroke="#8a63d2" stroke-width="1.5"/>
+<text x="666.5" y="92" font-size="12.5" fill="#191919" text-anchor="middle">release 2</text>
+<text x="20" y="142" font-size="13" font-weight="bold" fill="#191919">Training twice as fast: 9.5 weeks</text>
+<rect x="20" y="150" width="141" height="34" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="90.5" y="172" font-size="12.5" fill="#191919" text-anchor="middle">data 2</text>
+<rect x="164" y="150" width="33" height="34" rx="5" fill="#e08a25" fill-opacity="0.18" stroke="#e08a25" stroke-width="1.5"/>
+<text x="180.5" y="172" font-size="12.5" fill="#191919" text-anchor="middle">0.5</text>
+<rect x="200" y="150" width="357" height="34" rx="5" fill="#00b894" fill-opacity="0.18" stroke="#00b894" stroke-width="1.5"/>
+<text x="378.5" y="172" font-size="12.5" fill="#191919" text-anchor="middle">test 5</text>
+<rect x="560" y="150" width="141" height="34" rx="5" fill="#8a63d2" fill-opacity="0.18" stroke="#8a63d2" stroke-width="1.5"/>
+<text x="630.5" y="172" font-size="12.5" fill="#191919" text-anchor="middle">release 2</text>
+<text x="20" y="222" font-size="13" font-weight="bold" fill="#191919">Testing in half the time: 7.5 weeks</text>
+<rect x="20" y="230" width="141" height="34" rx="5" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="90.5" y="252" font-size="12.5" fill="#191919" text-anchor="middle">data 2</text>
+<rect x="164" y="230" width="69" height="34" rx="5" fill="#e08a25" fill-opacity="0.18" stroke="#e08a25" stroke-width="1.5"/>
+<text x="198.5" y="252" font-size="12.5" fill="#191919" text-anchor="middle">train 1</text>
+<rect x="236" y="230" width="177" height="34" rx="5" fill="#00b894" fill-opacity="0.18" stroke="#00b894" stroke-width="1.5"/>
+<text x="324.5" y="252" font-size="12.5" fill="#191919" text-anchor="middle">test 2.5</text>
+<rect x="416" y="230" width="141" height="34" rx="5" fill="#8a63d2" fill-opacity="0.18" stroke="#8a63d2" stroke-width="1.5"/>
+<text x="486.5" y="252" font-size="12.5" fill="#191919" text-anchor="middle">release 2</text>
+</svg>

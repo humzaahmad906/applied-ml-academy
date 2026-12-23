@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Calls a second against a limit of 100. Normal: 80. Every call fails and is tried three times: 240. With a retry budget of 10 percent: 88.">
+<rect width="780" height="250" fill="#ffffff"/>
+<text x="20" y="26" font-size="14" font-weight="bold" fill="#191919" text-anchor="start">Calls a second that reach the service. It gets 80 new requests a second.</text>
+<text x="20" y="79" font-size="14" font-weight="normal" fill="#191919" text-anchor="start">Normal</text>
+<text x="20" y="97" font-size="12.5" font-weight="normal" fill="#666666" text-anchor="start">all answered</text>
+<rect x="240" y="62" width="160.0" height="40" fill="#257de0" fill-opacity="0.25" stroke="#257de0" stroke-width="1.5"/>
+<text x="320.0" y="87" font-size="13" font-weight="normal" fill="#191919" text-anchor="middle">new: 80</text>
+<text x="410.0" y="88" font-size="14" font-weight="bold" fill="#191919" text-anchor="start">80</text>
+<text x="20" y="135" font-size="14" font-weight="normal" fill="#191919" text-anchor="start">Three tries</text>
+<text x="20" y="153" font-size="12.5" font-weight="normal" fill="#666666" text-anchor="start">every call fails</text>
+<rect x="240" y="118" width="160.0" height="40" fill="#257de0" fill-opacity="0.25" stroke="#257de0" stroke-width="1.5"/>
+<text x="320.0" y="143" font-size="13" font-weight="normal" fill="#191919" text-anchor="middle">new: 80</text>
+<rect x="400.0" y="118" width="160.0" height="40" fill="#f47230" fill-opacity="0.25" stroke="#f47230" stroke-width="1.5"/>
+<text x="500" y="143" font-size="13" font-weight="normal" fill="#191919" text-anchor="middle">second</text>
+<rect x="560.0" y="118" width="160.0" height="40" fill="#f47230" fill-opacity="0.25" stroke="#f47230" stroke-width="1.5"/>
+<text x="640.0" y="143" font-size="13" font-weight="normal" fill="#191919" text-anchor="middle">third</text>
+<text x="730.0" y="144" font-size="14" font-weight="bold" fill="#191919" text-anchor="start">240</text>
+<text x="20" y="191" font-size="14" font-weight="normal" fill="#191919" text-anchor="start">With a retry budget</text>
+<text x="20" y="209" font-size="12.5" font-weight="normal" fill="#666666" text-anchor="start">every call fails</text>
+<rect x="240" y="174" width="160.0" height="40" fill="#257de0" fill-opacity="0.25" stroke="#257de0" stroke-width="1.5"/>
+<text x="320.0" y="199" font-size="13" font-weight="normal" fill="#191919" text-anchor="middle">new: 80</text>
+<rect x="400.0" y="174" width="16.0" height="40" fill="#f47230" fill-opacity="0.25" stroke="#f47230" stroke-width="1.5"/>
+<text x="450" y="200" font-size="14" font-weight="bold" fill="#191919" text-anchor="start">88</text>
+<path d="M440.0 48 V226" stroke="#191919" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="448.0" y="52" font-size="13" font-weight="bold" fill="#191919" text-anchor="start">limit: 100</text>
+</svg>

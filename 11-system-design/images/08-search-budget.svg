@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>The path of one search and the time limit of each step</title>
+  <rect width="760" height="270" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+  <g stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M120 100 H148"/><path d="M250 100 H278"/><path d="M380 88 L408 68"/><path d="M380 112 L408 132"/>
+    <path d="M510 68 L538 88"/><path d="M510 132 L538 112"/><path d="M640 100 H658"/>
+    <path d="M590 126 V198 H662"/>
+    <path d="M200 126 V230 H662"/>
+  </g>
+  <g stroke="#475569" fill="#f1f5f9">
+    <rect x="10" y="74" width="110" height="52" rx="6"/><rect x="150" y="74" width="100" height="52" rx="6"/><rect x="280" y="74" width="100" height="52" rx="6"/>
+    <rect x="664" y="186" width="88" height="56" rx="6"/>
+  </g>
+  <g stroke="#1d4ed8" fill="#dbeafe"><rect x="410" y="42" width="100" height="52" rx="6"/><rect x="410" y="106" width="100" height="52" rx="6"/><rect x="540" y="74" width="100" height="52" rx="6"/></g>
+  <rect x="660" y="74" width="92" height="52" rx="6" stroke="#b45309" fill="#fef3c7"/>
+  <path d="M706 126 V184" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <g fill="#0f172a" text-anchor="middle">
+    <text x="65" y="96">request</text><text x="65" y="115" font-size="12">10 ms</text>
+    <text x="200" y="96">stored?</text><text x="200" y="115" font-size="12">5 ms</text>
+    <text x="330" y="96">spell, embed</text><text x="330" y="115" font-size="12">20 ms</text>
+    <text x="460" y="73">keywords</text><text x="460" y="137">vectors</text><text x="460" y="174" font-size="12">50 ms, side by side</text>
+    <text x="590" y="96">fuse, filter</text><text x="590" y="115" font-size="12">15 ms</text>
+    <text x="706" y="96">rerank</text><text x="706" y="115" font-size="12">60 ms</text>
+    <text x="708" y="210">page</text><text x="708" y="229" font-size="12">30 ms</text>
+  </g>
+  <g fill="#0f172a" font-size="12"><text x="604" y="172">if reranker is late</text><text x="215" y="224">yes: use the stored list</text></g>
+  <text x="10" y="28" fill="#0f172a" font-weight="bold">Steps: 190 ms. Network 60 ms and reserve 50 ms make 300 ms.</text>
+</svg>

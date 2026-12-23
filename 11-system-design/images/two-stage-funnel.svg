@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Ten million items go through a cheap first stage, where rules remove what may not be shown. About five hundred candidates go to a costly second stage, and ten items reach the page. An item lost at one step cannot come back at a later one.">
+  <rect width="760" height="270" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#555555"/></marker></defs>
+  <g stroke="#888888">
+    <path d="M20 40 L170 40 L170 180 L20 180 z" fill="#e8eef7"/>
+    <path d="M205 60 L365 60 L365 160 L205 160 z" fill="#dff1e4"/>
+    <path d="M400 75 L560 75 L560 145 L400 145 z" fill="#fbeed3"/>
+    <path d="M595 88 L740 88 L740 132 L595 132 z" fill="#f3e3f3"/>
+  </g>
+  <g fill="#222222" text-anchor="middle" font-weight="bold">
+    <text x="95" y="100">All items</text><text x="285" y="92">First stage</text><text x="480" y="100">Second stage</text><text x="667" y="115">Page: 10 items</text>
+  </g>
+  <g fill="#444444" text-anchor="middle" font-size="12">
+    <text x="95" y="122">10 million</text>
+    <text x="285" y="114">one vector per user,</text><text x="285" y="130">one per item</text><text x="285" y="148">finds about 500</text>
+    <text x="480" y="120">one model call</text><text x="480" y="136">per user and item</text>
+  </g>
+  <g stroke="#555555" stroke-width="1.5" fill="none"><path d="M170 110 H203" marker-end="url(#a)"/><path d="M365 110 H398" marker-end="url(#a)"/><path d="M560 110 H593" marker-end="url(#a)"/></g>
+  <path d="M285 205 V163" stroke="#b03030" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="285" y="222" text-anchor="middle" font-size="13" fill="#b03030">rules work here, before the cut</text>
+  <text x="20" y="254" font-size="13" fill="#222222">An item lost at one step cannot come back later, so each step sets a ceiling for the next.</text>
+</svg>
