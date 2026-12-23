@@ -214,7 +214,7 @@ class RecurrentLM(nn.Module):
         """start_pos is ignored: a recurrent network needs no positions. cache is its state."""
         # On some CPUs the oneDNN LSTM fails for a batch of one without gradients, so it is switched off there
         with torch.backends.mkldnn.flags(enabled=not ids.is_cpu):
-            states, new = self.layers(self.embed(ids), cache or None)
+            states, new = self.layers(self.embed(ids), None if cache is None or len(cache) == 0 else cache)
         return states @ self.embed.weight.T, new
 
 
