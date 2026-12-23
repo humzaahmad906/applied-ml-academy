@@ -118,7 +118,7 @@ Their plain networks used BatchNorm, which keeps the signals at a healthy size. 
 So keep three statements apart:
 
 1. **Without normalisation**, a deep plain network does suffer from vanishing or exploding signals, and shortcuts help against the first. That is [lesson 5.5](05-signals-and-initialisation.md).
-2. **With normalisation**, the size of the gradient is mostly fine, and deep plain networks still train badly.
+2. **With normalisation**, the gradient did not vanish in their tests, and deep plain networks still trained badly.
 3. **Why** is not settled. A gradient can have a good size and still point in a direction that is of little use, because so many layers change at once. [Li and others (2017)](https://arxiv.org/abs/1712.09913) drew the loss around trained networks. At 56 layers it is far rougher without shortcuts. At 20 layers there is little difference.
 
 This is a good habit in general. A neat piece of algebra can be correct and still not be the explanation for what you see. The lab prints the gradient sizes, so that you can check the popular story for yourself.
@@ -236,7 +236,7 @@ weights. Two 3x3 convolutions at 256 channels would need $2 \times 256 \times 25
 
 **One thing that depth changes besides difficulty.** The 8-layer network has a receptive field of 25 pixels, and the pictures are 28 wide. The 20-layer one has 81. So "deeper is better" from 8 to 20 may be about seeing more, not about having more layers. The comparison between plain and residual at the **same** depth is free of this.
 
-**The gradient check.** For each run, the script prints the gradient size in the first and last block before training starts. If plain-44 has a first-block gradient many thousand times smaller than its last-block one, the vanishing story fits. If the two are of similar size and the network still trains worse, you have seen what the authors describe: a gradient of good size is not enough. This looks only at the first step and one batch, so it is a hint and not a proof.
+**The gradient check.** For each run, the script prints the gradient size in the first and last block before training starts. If plain-44 has a first-block gradient many thousand times smaller than its last-block one, the vanishing story fits. If the first is as large or larger, and the network still trains worse, vanishing is not the cause. A much larger one means that the signal grows on its way back, which is a different problem. This looks only at one batch before the first step, so it is a hint and not a proof.
 
 ## 9. Where it breaks
 
