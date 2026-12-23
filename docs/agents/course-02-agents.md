@@ -27,12 +27,10 @@ The reader has school maths and basic Python.
 2. Each script checks the hand example with `np.allclose` or `np.isclose` against the numbers in the text, so the reader sees agreement or an error. Library calls check the code written from scratch.
 3. **Notation.** One example is a column vector $x$, and a layer is $y = Wx + b$ with $W$ of shape (outputs, inputs). A batch $X$ keeps one example per **row**, so $Y = XW^T + b$. Say which form you use. $\ln$ is the natural log and $\log_2$ gives bits. A gradient has the same shape as the thing it belongs to.
 4. Start with a machine learning problem. Derive one step per line and say why it is allowed.
-5. Use `np.random.default_rng(seed)`. Packages: NumPy everywhere; scikit-learn, Matplotlib and SciPy only where named below.
-6. Numbers below were checked. Redo them anyway. Decimals are rounded.
+5. Use `np.random.default_rng(seed)`. NumPy everywhere; other packages only where named below.
+6. Numbers below were checked; decimals are rounded.
 
 ## 2. Writers
-
-All start together. Nobody waits.
 
 | Writer | Lessons |
 |---|---|
