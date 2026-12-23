@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+<title id="t">The four decisions of a search agent</title>
+<desc id="d">A question first meets the decision whether to search at all. If yes, the agent decides what to ask, runs the search, and decides whether the pages are enough. If enough, it answers. If not, it decides whether to stop with not found, or to search again for the missing fact.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<rect width="760" height="270" fill="#fff"/>
+<g fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)">
+<path d="M165 125H213"/><path d="M335 125H383"/><path d="M485 125H533"/><path d="M90 100V52H593"/><path d="M600 100V72"/><path d="M600 150V198"/><path d="M535 220H275V152"/><path d="M665 220H693"/>
+</g>
+<g stroke-width="1.5">
+<g fill="#dceaf7" stroke="#2b6ca3"><rect x="15" y="100" width="150" height="50" rx="6"/><rect x="215" y="100" width="120" height="50" rx="6"/><rect x="535" y="100" width="130" height="50" rx="6"/><rect x="535" y="200" width="130" height="42" rx="6"/></g>
+<rect x="385" y="100" width="100" height="50" rx="6" fill="#f2f2f2" stroke="#777"/>
+<rect x="595" y="30" width="80" height="40" rx="6" fill="#e3f1e1" stroke="#3f8a3a"/>
+<rect x="695" y="200" width="60" height="42" rx="6" fill="#fff" stroke="#b03030"/>
+</g>
+<g text-anchor="middle" fill="#111">
+<text x="90" y="121">1. Search at all?</text><text x="90" y="139" font-size="12" fill="#444">sum or shop fact?</text>
+<text x="275" y="121">2. Ask what?</text><text x="275" y="139" font-size="12" fill="#444">one missing fact</text>
+<text x="435" y="130">search</text>
+<text x="600" y="121">3. Enough?</text><text x="600" y="139" font-size="12" fill="#444">quote the proof</text>
+<text x="600" y="226">4. Stop?</text>
+<text x="635" y="55">answer</text><text x="725" y="218" font-size="12">not</text><text x="725" y="233" font-size="12">found</text>
+<text x="330" y="44" font-size="12" fill="#444">no</text><text x="188" y="117" font-size="12" fill="#444">yes</text><text x="617" y="90" font-size="12" fill="#444">yes</text><text x="614" y="180" font-size="12" fill="#444">no</text><text x="400" y="238" font-size="12" fill="#444">no: search for the missing fact</text><text x="679" y="213" font-size="12" fill="#444">yes</text>
+</g>
+</svg>
