@@ -249,7 +249,7 @@ Remember also that screenshots are data. They show names, addresses and open mai
 
 **4. Think.** After a click on "Pay", the screen still shows the "Pay" button. Your agent clicks again. What should it do in place of that, and which information would settle the question? (Answer: wait and look again, then look up whether the payment exists, for example in the list of orders. Only a payment that surely did not happen may be tried again.)
 
-**5. Build.** Add a change to the lab: a notice that covers both buttons, with its own "OK" button. Which ways click on the notice by accident? Add a check to `click_tree` that refuses when something else is on top.
+**5. Build.** Add a change to the lab: a notice that covers both buttons, with its own "OK" button. Which ways click on the notice by accident? Add a check to `click_tree` that refuses when something else is on top. (Answer: both plain pixel ways hit the notice. So do tree and marks, because in the end they press a point too. Only the checked pixels refuse. In `click_tree`, compare `element_at(page, x, y)` with the element you found, and let `element_at` return the topmost one.)
 
 ## Check yourself
 

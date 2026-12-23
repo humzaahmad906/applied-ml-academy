@@ -1,7 +1,7 @@
 """Lesson 8.9: one agent against a lead with workers, at the same token budget. The scripted part was tried once; it has not been run with a real model yet.
 
-    python code/many_agents_lab.py                          # scripted models, no key needed
-    python code/many_agents_lab.py --real NAME --trials 5   # both designs with a real model
+    python many_agents_lab.py                          # scripted models, no key needed
+    python many_agents_lab.py --real NAME --trials 5   # both designs with a real model
 
 The manuals are invented. Tokens are estimated as characters / 4, so use them only
 to compare the two designs with each other. For a bill, read your provider's numbers.
