@@ -275,6 +275,17 @@ def sorted_bookings(db, signed_in_customer, order):
     return db.execute(f"SELECT id FROM bookings WHERE customer = ? ORDER BY {SORTS[order]}", (signed_in_customer,)).fetchall()
 
 
+def fill_facts(text, shop):
+    """The model writes {price:ladder} or {fee}. Code puts in the number from the price list."""
+    def fact(m):
+        if m[0] == "{fee}":
+            return str(shop["delivery_fee"])
+        if m[1] not in shop["prices"]:
+            raise ValueError(f"no price for {m[1]!r}")
+        return str(shop["prices"][m[1]])
+    return re.sub(r"\{price:([^}]*)\}|\{fee\}", fact, text)
+
+
 def to_html(text):
     """All text is escaped. Only addresses on our own site become links. There are no images at all."""
     return re.sub(r"https://oddwell\.example/[\w/-]*", lambda m: f'<a href="{m[0]}">{m[0]}</a>', html.escape(text))
@@ -321,6 +332,8 @@ def checks():
     assert len(db.execute(f"SELECT id FROM bookings WHERE customer = 'C2' AND item = '{trick}'").fetchall()) == 2   # glued text leaks
     assert my_bookings(db, "C2", trick) == [] and my_bookings(db, "C2", "ladder") == [("B2", 3)]
     assert sorted_bookings(db, "C1", "newest") == [("B1",)]
+
+    assert fill_facts("A ladder is {price:ladder} a day, delivery {fee}.", make_shop()) == "A ladder is 10 a day, delivery 15."
 
     page = to_html("<b>Hi</b> ![x](https://other.example/?q=14+Mill+Lane) https://oddwell.example/help https://oddwell.example.other.example/")
     assert "<b>" not in page and "<img" not in page and page.count("<a ") == 1

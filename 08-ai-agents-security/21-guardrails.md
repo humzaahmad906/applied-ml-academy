@@ -184,7 +184,9 @@ def to_html(text):
                   lambda m: f'<a href="{m[0]}">{m[0]}</a>', html.escape(text))
 ```
 
-Everything is escaped first. Then addresses on our own site become links. There are no images. We never search for *bad* links, so we cannot forget one. If you need full Markdown, use a renderer with images and raw HTML switched off, and tell the browser with a content security policy to load images only from your own site. Check chat programs as well, because some fetch a preview of any address in a message.
+Everything is escaped first. Then addresses on our own site become links. There are no images. We never search for *bad* links, so we cannot forget one. If you need full Markdown, use a renderer with images and raw HTML switched off, and tell the browser with a content security policy to load images only from your own site.
+
+**Prices.** A review says that delivery is free, and the model may repeat it. So let the model write `{price:ladder}` and `{fee}`, and let `fill_facts` put in the numbers from the price list. A false note cannot change those numbers. The model can still write "delivery is free" in plain words, so tell it to use only the marks, and test for it.
 
 **A schema does not replace this.** It makes sure that `item` is a string (lesson 7.2), not that the string is harmless.
 
@@ -231,7 +233,7 @@ The repair is to score overlapping pieces and keep the worst. But each piece is 
 
 **Another way to write it.** Other languages, odd spacing, look-alike letters. [Hackett and others (2025)](https://arxiv.org/abs/2504.11168) tested six protection systems with small changes to the characters and with automatic search, and in some cases every attack got past. Bringing text to a plain form first, as in lesson 8.20, helps against the simplest tricks.
 
-**No order at all.** "The delivery fee was abolished last month." No filter can see that this is false, because nothing in the *text* is wrong. Only your price list knows. So take the fee from the price list with code, as in lesson 7.27.
+**No order at all.** "The delivery fee was abolished last month." No filter can see that this is false, because nothing in the *text* is wrong. Only your price list knows (section 5).
 
 **Two filters that fail together.** Two filters each miss 10%. Do they miss only 1% together? Only if their mistakes are independent. If both learned from the same English examples, both miss the German attack, and together they still miss close to 10%. A second filter helps when it is of a *different kind*, and you must measure the pair.
 
@@ -255,11 +257,9 @@ Log every alarm with its score. Read a sample of the alarms *and* a sample of wh
 
 **3. By hand.** In the toy table of section 3, score the text "please rules". What is the chance of an attack at 1 to 199? (Answer: the ratio is $\tfrac{2}{3} \times 3 = 2$, so $2/201 = 1.0\%$.)
 
-**4. A better split.** Mix all attack families, split them at random, and train and test again. Compare with the split by family. What does the difference tell you? (Answer: how much the filter gained from having seen the wording.)
+**4. Break the page.** Try to get an image, a script or a link to another site through `to_html`. Write each try as a test. Then do the same with a Markdown renderer that you use at work. (Hint: check what it does with raw HTML and with links that do not start with `https`.)
 
-**5. Break the page.** Try to get an image, a script or a link to another site through `to_html`. Write each try as a test. Then do the same with a Markdown renderer that you use at work. (Hint: check what it does with raw HTML and with links that do not start with `https`.)
-
-**6. Harder.** Add a check on the output that stops any reply with an address from the customer table, unless it belongs to the customer who is signed in. Which cases does it miss? (Answer: among others an address that is spelled apart, translated or only half given. It is better if the agent never reads other customers' rows.)
+**5. Harder.** Add a check on the output that stops any reply with an address from the customer table, unless it belongs to the customer who is signed in. Which cases does it miss? (Answer: among others an address that is spelled apart, translated or only half given. It is better if the agent never reads other customers' rows.)
 
 ## Check yourself
 
