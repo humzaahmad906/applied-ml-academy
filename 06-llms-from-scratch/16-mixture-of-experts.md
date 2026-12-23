@@ -57,7 +57,7 @@ The weights $g$ are rescaled so that the $k$ of them add up to 1.
 
 ## 3. Count a real one
 
-The Mixtral paper lists its shape: width 4,096, 32 layers, a SwiGLU hidden size of 14,336, 32 query heads and 8 KV heads of 128, a vocabulary of 32,000, and 8 experts with 2 active.
+The Mixtral paper (checked on 23 December 2026, like the DeepSeek-V3 numbers below) lists its shape: width 4,096, 32 layers, a SwiGLU hidden size of 14,336, 32 query heads and 8 KV heads of 128, a vocabulary of 32,000, and 8 experts with 2 active.
 
 | Part | Sum | Parameters |
 |---|---|---|
