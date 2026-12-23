@@ -1,6 +1,6 @@
 """Lab for lesson 3.18: build a star schema and check it against the source.
 
-The full lab has not been run yet. The functions were tried on the six-order shop only.
+Run at full size on 23 December 2026; the lesson quotes no results.
 
 Run from the code/ folder:  python star_schema_lab.py
 """

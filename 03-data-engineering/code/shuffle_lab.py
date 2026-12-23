@@ -1,4 +1,4 @@
-"""The full lab has not been run yet; only the small functions were checked on toy input.
+"""Run at full size on 23 December 2026 without --duckdb. That part has never been run.
 
 Lesson 3.17. Three experiments on data for Mossgate Plants:
 1. one folder per day, read with and without a filter on the day

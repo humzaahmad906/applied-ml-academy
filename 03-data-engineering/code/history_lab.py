@@ -1,6 +1,6 @@
 """Lab for lesson 3.19: keep the history of each customer and look up the past.
 
-The full lab has not been run yet. The functions were tried on a few hand-made rows only.
+Run at full size on 23 December 2026; the lesson quotes no results.
 
 Run from the code/ folder:  python history_lab.py
 The pandas check needs pandas 3.

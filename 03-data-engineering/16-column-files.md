@@ -16,7 +16,7 @@ By the end you will be able to:
 
 **You need:** lesson [3.14](14-fast-enough.md). **Time:** about 2 hours with the lab.
 
-The code is in [`code/column_file_lab.py`](code/column_file_lab.py). It has been checked on tiny inputs, but not run at full size, so we quote no sizes from it.
+The code is in [`code/column_file_lab.py`](code/column_file_lab.py). We quote no sizes from it: they are yours to find in section 8.
 
 ## 1. Two ways to lay out a table
 

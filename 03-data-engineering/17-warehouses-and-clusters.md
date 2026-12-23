@@ -331,7 +331,7 @@ Partial sums can be added. Partial distinct counts cannot, because the same cust
 - Add up before you send, broadcast the small table, and split a hot key only when both fail.
 - If the parts of a job never need each other's rows, you do not need a cluster.
 
-**Next: 3.18 Star Schemas.** We decide what one row of a table should mean, so that two dashboards stop showing two different revenues.
+**Next: [3.18 Star Schemas](18-star-schemas.md).** We decide what one row of a table should mean, so that two dashboards stop showing two different revenues.
 
 ## Further reading
 

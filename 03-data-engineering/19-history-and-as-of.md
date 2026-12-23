@@ -231,7 +231,7 @@ A history with both times is called **bitemporal**. The trick that makes ours so
 Which one do you need?
 
 - **A report for managers:** true then. Correct the past, and say when the figures were last corrected.
-- **An audit:** known then. "Why did you pay the Leeds driver nothing for the 7th?" Because on that day the system said London.
+- **An audit:** known then. "Why did you pay the Leeds driver for one order from the 7th, and not for two?" Because on that day the system said that Ada lived in London.
 - **Rows for training a model:** known then. A model that predicts on 8 January cannot use news from the 12th. If it trains on corrected values, it learns from information it will not have. Lesson 10.9 (The join that must not see the future) builds on this.
 
 A late change also costs work. Facts that already carry a `customer_key` point to the old version. After the news of the 12th, look up the key again for Ada's orders from the 6th on. Lesson [3.22](22-orchestration-and-backfills.md) shows how to replace whole days safely.
@@ -290,7 +290,7 @@ The lab uses `make_shop`: a year of orders, and customers of whom some move once
 - **BETWEEN** can be wrong only for orders placed on the day the customer moved. If its sum is the same as the reference, there was no such order. It does not mean that the query is right. Add one order on a move day and try again.
 - **customer_id only** counts an order once for each version of its customer. Its sum must be too high if any mover has ordered.
 
-**Part 4 makes some changes arrive late.** The delays are invented: 0, 3, 10 or 30 days. It makes the June report twice, once with what was known on 30 June and once with everything, and counts the paid orders whose city differs. If the number is small, correct the past and add a note. If it is large, close the month a few days later, and wait for the news.
+**Part 4 makes some changes arrive late.** The delays are invented: 0, 3, 10 or 30 days. It makes the June report twice, once with what was known on 30 June and once with everything, and counts the paid orders whose city differs. It can even be zero: an order counts only if it was placed after a move that was not yet known on 30 June, and few customers move. Then use longer delays, and see when the number starts to rise. If the number is small, correct the past and add a note. If it is large, close the month a few days later, and wait for the news.
 
 ## Exercises
 
