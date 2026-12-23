@@ -244,7 +244,7 @@ cd 03-data-engineering
 python code/btree_lab.py
 ```
 
-**Growth.** The script fills trees with 1,000, 10,000, 100,000 and 1,000,000 shuffled keys, 100 per page. For each it takes the average pages for 100 random lookups, adds 1 for the row, and compares that with a full scan at 50 rows per page. The scan must grow tenfold each time. Compare the tree's height with $\log_{100} N$. If it is one level taller than you expected, think about how full pages are after splits.
+**Growth.** The script fills trees with 1,000, 10,000, 100,000 and 1,000,000 shuffled keys, 100 per page. For each it takes the average pages for 100 random lookups, adds 1 for the row, and compares that with a full scan at 50 rows per page. The scan must grow tenfold each time. Compare the tree's height with $\log_{100} N$. If it is one level taller, think about how full pages are after splits.
 
 **Insert order.** The same 100,000 keys go in once sorted and once shuffled, and the script reports how full the leaves are. In the sorted case, a page with 101 keys splits into 50 and 51. All later keys are larger, so the left page never gets another one. Our simple tree leaves a trail of half-empty pages. Postgres treats this case specially and fills such leaves to [90% by default](https://www.postgresql.org/docs/current/sql-createindex.html#SQL-CREATEINDEX-STORAGE-PARAMETERS).
 
@@ -260,7 +260,7 @@ The script shows the plan for one customer before and after creating the index, 
 
 > Run it yourself: `python code/btree_lab.py`. Look first at whether every plan matches your guess.
 
-SQLite warns that the [wording of plans can change](https://www.sqlite.org/eqp.html) between versions. Never write a program that depends on the text.
+SQLite warns that the [wording of plans can change](https://www.sqlite.org/eqp.html) between versions. No program should depend on it.
 
 ## 9. What an index costs
 
@@ -287,13 +287,13 @@ Take care with a busy table. In Postgres, a plain `CREATE INDEX` [blocks writes 
 
 ## Exercises
 
-**1. By hand.** Take the final tree of section 3 and insert 2, then 4. Draw the result. How many pages does a lookup of 4 visit?
+**1. By hand.** Insert 2, then 4, into the final tree of section 3. How many pages does a lookup of 4 visit?
 
 **2. Size it.** A table has 50,000,000 rows, 50 per page. An index on it holds 200 entries per page, on every level. How many levels does it have? How many pages does a lookup read, with the row? And a scan?
 
 **3. Choose the index.** The help desk runs this all day: `SELECT order_id FROM orders WHERE status = 'unpaid' AND ordered_on >= '2026-06-01' ORDER BY ordered_on`. Which index do you create? Make it cover the query.
 
-**4. Harder.** Write `bulk_load(pairs)`, which builds the tree from sorted data with full leaves, then builds each level above. Test it against the sorted list. How many leaves should 100,000 keys need, and why would you still leave some space in a real index?
+**4. Harder.** Write `bulk_load(pairs)`, which builds the tree from sorted data with full leaves, then builds each level above. How many leaves should 100,000 keys need, and why leave some space in a real index?
 
 <details>
 <summary>Answers</summary>
