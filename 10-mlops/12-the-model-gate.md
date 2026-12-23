@@ -42,7 +42,7 @@ It fails in three ways.
 
 1. **It listens to luck.** Two models that are equally good never get exactly the same score. On one set of rows the new one wins, on the next set it loses. This rule ships about half of all changes that do nothing.
 2. **It sees one number.** The table above passes.
-3. **It believes the rows.** If the rows themselves are wrong, a broken model can get a wonderful score. We come to this in section 6.
+3. **It believes the rows.** If the rows themselves are wrong, a broken model can get a wonderful score. See section 6.
 
 ## 2. The right question: is it *not worse*?
 

@@ -4,7 +4,7 @@ A customer complains: "Why did you call me last Monday?" You look for the model 
 
 Now the account team says the new list is bad and wants the old model back. The old model was in the same file.
 
-One file name had two jobs: to *be* a model, and to say *which* model is live. In this lesson we take those jobs apart. Models are stored once and never change. A small name, called an **alias**, points at the live one. All moves of that name are written down.
+One file name had two jobs: to *be* a model, and to say *which* model is live. We take those jobs apart. Models are stored once and never change. A small name, called an **alias**, points at the live one. All moves of that name are written down.
 
 By the end you will be able to:
 
@@ -15,7 +15,7 @@ By the end you will be able to:
 
 **You need:** content hashes from [lesson 10.4](04-data-versions.md), and the gate from [lesson 10.12](12-the-model-gate.md). **Time:** about 2 hours with the lab.
 
-The code is in [`code/registry_lab.py`](code/registry_lab.py). Its functions have been tried on toy files.
+The code is in [`code/registry_lab.py`](code/registry_lab.py). It has been tried on toy files.
 
 ## 1. What is a model, apart from the file?
 
@@ -224,7 +224,7 @@ So measure 3 lowers the damage. It does not replace measure 1.
 
 ## 7. The tool: MLflow
 
-At work you will probably meet the MLflow registry. The words are the same: a registered model has versions, and aliases point at them. (Read in the [documentation](https://mlflow.org/docs/latest/ml/model-registry/workflow/) and the source of version 3.19.0 on 23 December 2026.)
+At work you will probably meet the MLflow registry. The words are the same as ours. (Read in the [documentation](https://mlflow.org/docs/latest/ml/model-registry/workflow/) and the source of version 3.19.0 on 23 December 2026.)
 
 ```python
 import mlflow
@@ -274,7 +274,7 @@ Then do the real exercise, with a clock. Ask a colleague to say "the list is bad
 ## 9. Where it breaks
 
 - **The service does not notice.** Many services load the model once, at start. After an alias move, they keep serving the old one until someone restarts them. Decide how your service learns about a move, and let it report its version ([lesson 10.16](16-batch-or-online.md)).
-- **The old model meets new features.** You undo to version 2, but the feature code has changed since. The model is old, the input is new, and the result is a mix that nobody has tested. A rollback must bring back the model *and* the feature version in its record.
+- **The old model meets new features.** You undo to version 2, but the feature code has changed since. Nobody has tested that mix. A rollback must bring back the model *and* the feature version in its record.
 - **The model was not the fault.** If prices arrive in pence, every version gives a bad list. Going back changes nothing and costs time. [Lesson 10.24](24-incidents.md) starts there.
 - **Everything is kept forever.** Versions fill the disk, so people delete old ones. Never delete a version that was ever live: its number is in your logs.
 - **A model remembers people.** If a customer asks you to delete their data, old versions were still trained on it. What to do is a legal question. The data key in the record at least tells you *which* versions are concerned.
