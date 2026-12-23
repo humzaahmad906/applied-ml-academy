@@ -2,7 +2,7 @@
 
 In [lesson 1.19](19-tests.md) you wrote tests for Spendlog. On a Friday afternoon, a colleague changes how amounts are read, sees that the program still starts, and merges the change. The tests would have caught the mistake. Nobody ran them.
 
-The weak part was a person who had to remember. In this lesson a clean machine runs four tools on every pull request instead.
+The weak part was a person who had to remember. Here a clean machine runs four tools on every pull request.
 
 By the end you will be able to:
 
@@ -313,7 +313,7 @@ With a matrix, the checks are named after their values, such as `checks (3.12)`.
 - `uv run pytest | tee report.txt`. The exit code of a pipe is that of its *last* program. `tee` succeeds, so the step is green while tests fail. Adding `shell: bash` to the step switches on `pipefail`, which the default shell does not.
 - Tests without an `assert`.
 
-If pytest finds no tests at all, it ends with [exit code 5](https://docs.pytest.org/en/stable/reference/exit-codes.html), which is a failure. It does not protect you from one useless test. So test the gate itself: open a pull request that breaks something on purpose, and see that you cannot merge it.
+If pytest finds no tests at all, it ends with [exit code 5](https://docs.pytest.org/en/stable/reference/exit-codes.html), which is a failure. It does not protect you from one useless test. So test the gate itself: open a pull request that breaks something on purpose, and try to merge it.
 
 **Secrets and strangers.** On a public repository, anyone can copy your project (a *fork*) and open a pull request. CI then runs *their* code. This is why GitHub does not hand your secrets to such a run, and gives it a token that can only read. A test that needs a real key will fail there. Use a fake, as in lesson 1.19. Do not switch to the event `pull_request_target`: it has access to secrets, and together with the stranger's code it can give them away.
 
@@ -323,7 +323,7 @@ Also, never paste text that a stranger wrote into a command, as in `run: echo "$
 
 ## 9. The lab: attack your own gate
 
-Check whether the table in section 3 is true. Use a small uv project on GitHub, such as the Spendlog core with your tests from lesson 1.19.
+Check whether the table in section 3 is true. Use a small uv project on GitHub, such as the Spendlog core with your tests.
 
 1. Copy `code/ci_example.yml` to `.github/workflows/checks.yml`, and add the ruff settings from section 5. Commit both, and `uv.lock`.
 2. Open a pull request. In the settings, make `all-checks` a required check for `main`.
