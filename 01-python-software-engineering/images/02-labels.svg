@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 330" width="790" height="330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Two names on one list. Changing the list is seen through both names. Assigning b again moves only the label b.">
+<rect width="790" height="330" fill="#ffffff"/>
+<line x1="260" y1="20" x2="260" y2="310" stroke="#dddddd"/><line x1="520" y1="20" x2="520" y2="310" stroke="#dddddd"/>
+<g font-size="15" font-weight="bold" fill="#191919" text-anchor="middle">
+<text x="130" y="36">after b = a</text><text x="390" y="36">after b.append(3)</text><text x="650" y="36">after b = [9]</text></g>
+<g fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="2">
+<rect x="24" y="90" width="44" height="34" rx="6"/><rect x="284" y="90" width="44" height="34" rx="6"/><rect x="544" y="90" width="44" height="34" rx="6"/></g>
+<g fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="2">
+<rect x="24" y="190" width="44" height="34" rx="6"/><rect x="284" y="190" width="44" height="34" rx="6"/><rect x="544" y="190" width="44" height="34" rx="6"/></g>
+<g font-size="16" fill="#191919" text-anchor="middle">
+<text x="46" y="112">a</text><text x="306" y="112">a</text><text x="566" y="112">a</text>
+<text x="46" y="212">b</text><text x="306" y="212">b</text><text x="566" y="212">b</text></g>
+<g fill="#ffffff" stroke="#191919" stroke-width="1.5">
+<rect x="136" y="86" width="40" height="42"/><rect x="176" y="86" width="40" height="42"/>
+<rect x="390" y="86" width="40" height="42"/><rect x="430" y="86" width="40" height="42"/><rect x="470" y="86" width="40" height="42"/>
+<rect x="650" y="86" width="40" height="42"/><rect x="690" y="86" width="40" height="42"/><rect x="730" y="86" width="40" height="42"/>
+<rect x="650" y="186" width="40" height="42"/></g>
+<g font-size="16" fill="#191919" text-anchor="middle">
+<text x="156" y="113">1</text><text x="196" y="113">2</text>
+<text x="410" y="113">1</text><text x="450" y="113">2</text><text x="490" y="113">3</text>
+<text x="670" y="113">1</text><text x="710" y="113">2</text><text x="750" y="113">3</text><text x="670" y="213">9</text></g>
+<g stroke="#666666" stroke-width="1.5" fill="none">
+<path d="M68 107 H127"/><path d="M68 207 L130 137"/><path d="M328 107 H381"/><path d="M328 207 L384 137"/><path d="M588 107 H641"/><path d="M588 207 H641"/></g>
+<g fill="#666666">
+<path d="M126 102 L135 107 L126 112 Z"/><path d="M126 134 L136 130 L133 141 Z"/>
+<path d="M380 102 L389 107 L380 112 Z"/><path d="M380 134 L390 130 L387 141 Z"/>
+<path d="M640 102 L649 107 L640 112 Z"/><path d="M640 202 L649 207 L640 212 Z"/></g>
+<g font-size="13" fill="#666666" text-anchor="middle">
+<text x="130" y="270">one list, two labels</text><text x="390" y="270">the list changed,</text><text x="390" y="288">seen through both labels</text><text x="650" y="270">only the label b moved,</text><text x="650" y="288">the first list is untouched</text></g>
+</svg>
