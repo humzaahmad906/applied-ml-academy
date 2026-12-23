@@ -2,7 +2,7 @@
 
 A hospital looks at its records. Of 100 patients who got a new drug, 33 died. Of 100 who did not get it, 18 died. Should it stop using the drug?
 
-Doctors gave it mostly to the sickest patients, and the sickest patients die more often with or without it.
+Doctors gave it mostly to the sickest patients, who die more often with or without it.
 
 A randomised test would settle this. A coin does not care who is sick (lesson 4.21). But often there was no coin, or flipping one would be wrong. This lesson shows what records can still tell you, and exactly what you have to believe for the answer to be right.
 
@@ -33,9 +33,7 @@ The bottom row compares two different mixtures. The drug group is 80% severe, th
 
 ## 2. Fix 1: compare like with like
 
-If severity is the problem, hold it still. Compare severe with severe, and mild with mild. Then combine the two answers.
-
-How much weight should each group get? We ask: *what if all 200 patients got the drug, against none of them?* Among the 200 there are 100 severe and 100 mild, so each group gets half:
+If severity is the problem, hold it still. Compare severe with severe, and mild with mild. Then combine the two. We ask: *what if all 200 patients got the drug, against none of them?* Among the 200 there are 100 severe and 100 mild, so each group gets half:
 
 $$
 0.5 \times (-10) + 0.5 \times (-5) = -7.5 \text{ points}
