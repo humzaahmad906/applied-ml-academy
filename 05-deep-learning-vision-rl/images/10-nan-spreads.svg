@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<title>How a NaN spreads: forward from its source to the loss, backward from its source to the first layer</title>
+<rect width="760" height="250" fill="#ffffff"/>
+<text x="16" y="26" font-weight="bold" fill="#222">Forward: the outputs of layer 3 go bad, and everything after it</text>
+<rect x="16" y="40" width="96" height="44" rx="6" fill="#dcebe3" stroke="#999" stroke-width="1"/><text x="64" y="67" text-anchor="middle" fill="#222">layer 1</text>
+<path d="M116 62 L134 62 m-6 -5 l6 5 l-6 5" fill="none" stroke="#555" stroke-width="1.5"/>
+<rect x="140" y="40" width="96" height="44" rx="6" fill="#dcebe3" stroke="#999" stroke-width="1"/><text x="188" y="67" text-anchor="middle" fill="#222">layer 2</text>
+<path d="M240 62 L258 62 m-6 -5 l6 5 l-6 5" fill="none" stroke="#555" stroke-width="1.5"/>
+<rect x="264" y="40" width="96" height="44" rx="6" fill="#f3d3cb" stroke="#a33b22" stroke-width="3"/><text x="312" y="67" text-anchor="middle" fill="#222">layer 3</text>
+<path d="M364 62 L382 62 m-6 -5 l6 5 l-6 5" fill="none" stroke="#555" stroke-width="1.5"/>
+<rect x="388" y="40" width="96" height="44" rx="6" fill="#f3d3cb" stroke="#999" stroke-width="1"/><text x="436" y="67" text-anchor="middle" fill="#222">layer 4</text>
+<path d="M488 62 L506 62 m-6 -5 l6 5 l-6 5" fill="none" stroke="#555" stroke-width="1.5"/>
+<rect x="512" y="40" width="96" height="44" rx="6" fill="#f3d3cb" stroke="#999" stroke-width="1"/><text x="560" y="67" text-anchor="middle" fill="#222">layer 5</text>
+<path d="M612 62 L630 62 m-6 -5 l6 5 l-6 5" fill="none" stroke="#555" stroke-width="1.5"/>
+<rect x="636" y="40" width="96" height="44" rx="6" fill="#f3d3cb" stroke="#999" stroke-width="1"/><text x="684" y="67" text-anchor="middle" fill="#222">loss</text>
+<text x="16" y="126" font-weight="bold" fill="#222">Backward: the slopes go bad at layer 3, and everything before it</text>
+<rect x="16" y="140" width="96" height="44" rx="6" fill="#f3d3cb" stroke="#999" stroke-width="1"/><text x="64" y="167" text-anchor="middle" fill="#222">layer 1</text>
+<path d="M136 162 L118 162 m6 -5 l-6 5 l6 5" fill="none" stroke="#555" stroke-width="1.5"/>
+<rect x="140" y="140" width="96" height="44" rx="6" fill="#f3d3cb" stroke="#999" stroke-width="1"/><text x="188" y="167" text-anchor="middle" fill="#222">layer 2</text>
+<path d="M260 162 L242 162 m6 -5 l-6 5 l6 5" fill="none" stroke="#555" stroke-width="1.5"/>
+<rect x="264" y="140" width="96" height="44" rx="6" fill="#f3d3cb" stroke="#a33b22" stroke-width="3"/><text x="312" y="167" text-anchor="middle" fill="#222">layer 3</text>
+<path d="M384 162 L366 162 m6 -5 l-6 5 l6 5" fill="none" stroke="#555" stroke-width="1.5"/>
+<rect x="388" y="140" width="96" height="44" rx="6" fill="#dcebe3" stroke="#999" stroke-width="1"/><text x="436" y="167" text-anchor="middle" fill="#222">layer 4</text>
+<path d="M508 162 L490 162 m6 -5 l-6 5 l6 5" fill="none" stroke="#555" stroke-width="1.5"/>
+<rect x="512" y="140" width="96" height="44" rx="6" fill="#dcebe3" stroke="#999" stroke-width="1"/><text x="560" y="167" text-anchor="middle" fill="#222">layer 5</text>
+<path d="M632 162 L614 162 m6 -5 l-6 5 l6 5" fill="none" stroke="#555" stroke-width="1.5"/>
+<rect x="636" y="140" width="96" height="44" rx="6" fill="#dcebe3" stroke="#999" stroke-width="1"/><text x="684" y="167" text-anchor="middle" fill="#222">loss</text>
+<rect x="16" y="212" width="16" height="16" fill="#f3d3cb" stroke="#999"/><text x="40" y="225" fill="#555">holds NaN</text><rect x="140" y="212" width="16" height="16" fill="#dcebe3" stroke="#999"/><text x="164" y="225" fill="#555">healthy</text><rect x="250" y="212" width="16" height="16" fill="#f3d3cb" stroke="#a33b22" stroke-width="3"/><text x="276" y="225" fill="#555">the source</text></svg>
