@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 280" width="740" height="280" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>The same network searched with a queue and with a stack</title>
+  <rect width="740" height="280" fill="#ffffff"/>
+  <text x="25" y="24" font-weight="bold" fill="#1d2b38">Queue: in rings</text>
+  <path d="M60,120 L175,65" stroke="#2f7d4f" stroke-width="5"/>
+  <path d="M60,120 L130,185" stroke="#a9b6c2" stroke-width="2"/>
+  <path d="M175,65 L300,110" stroke="#2f7d4f" stroke-width="5"/>
+  <path d="M130,185 L225,185" stroke="#a9b6c2" stroke-width="2"/>
+  <path d="M225,185 L300,110" stroke="#a9b6c2" stroke-width="2"/>
+  <circle cx="60" cy="120" r="17" fill="#dcefe0" stroke="#33475b" stroke-width="1.5"/>
+  <text x="60" y="125" text-anchor="middle" font-weight="bold" fill="#1d2b38">1</text>
+  <text x="60" y="155" text-anchor="middle" fill="#1d2b38">home</text>
+  <circle cx="175" cy="65" r="17" fill="#dcefe0" stroke="#33475b" stroke-width="1.5"/>
+  <text x="175" y="70" text-anchor="middle" font-weight="bold" fill="#1d2b38">2</text>
+  <text x="175" y="41" text-anchor="middle" fill="#1d2b38">school</text>
+  <circle cx="130" cy="185" r="17" fill="#eef2f6" stroke="#33475b" stroke-width="1.5"/>
+  <text x="130" y="190" text-anchor="middle" font-weight="bold" fill="#1d2b38">3</text>
+  <text x="130" y="220" text-anchor="middle" fill="#1d2b38">market</text>
+  <circle cx="225" cy="185" r="17" fill="#eef2f6" stroke="#33475b" stroke-width="1.5"/>
+  <text x="225" y="190" text-anchor="middle" font-weight="bold" fill="#1d2b38">-</text>
+  <text x="225" y="220" text-anchor="middle" fill="#1d2b38">bank</text>
+  <circle cx="300" cy="110" r="17" fill="#dcefe0" stroke="#33475b" stroke-width="1.5"/>
+  <text x="300" y="115" text-anchor="middle" font-weight="bold" fill="#1d2b38">4</text>
+  <text x="300" y="145" text-anchor="middle" fill="#1d2b38">station</text>
+  <text x="400" y="24" font-weight="bold" fill="#1d2b38">Stack: one road to its end</text>
+  <path d="M435,120 L550,65" stroke="#a9b6c2" stroke-width="2"/>
+  <path d="M435,120 L505,185" stroke="#2f7d4f" stroke-width="5"/>
+  <path d="M550,65 L675,110" stroke="#a9b6c2" stroke-width="2"/>
+  <path d="M505,185 L600,185" stroke="#2f7d4f" stroke-width="5"/>
+  <path d="M600,185 L675,110" stroke="#2f7d4f" stroke-width="5"/>
+  <circle cx="435" cy="120" r="17" fill="#dcefe0" stroke="#33475b" stroke-width="1.5"/>
+  <text x="435" y="125" text-anchor="middle" font-weight="bold" fill="#1d2b38">1</text>
+  <text x="435" y="155" text-anchor="middle" fill="#1d2b38">home</text>
+  <circle cx="550" cy="65" r="17" fill="#eef2f6" stroke="#33475b" stroke-width="1.5"/>
+  <text x="550" y="70" text-anchor="middle" font-weight="bold" fill="#1d2b38">-</text>
+  <text x="550" y="41" text-anchor="middle" fill="#1d2b38">school</text>
+  <circle cx="505" cy="185" r="17" fill="#dcefe0" stroke="#33475b" stroke-width="1.5"/>
+  <text x="505" y="190" text-anchor="middle" font-weight="bold" fill="#1d2b38">2</text>
+  <text x="505" y="220" text-anchor="middle" fill="#1d2b38">market</text>
+  <circle cx="600" cy="185" r="17" fill="#dcefe0" stroke="#33475b" stroke-width="1.5"/>
+  <text x="600" y="190" text-anchor="middle" font-weight="bold" fill="#1d2b38">3</text>
+  <text x="600" y="220" text-anchor="middle" fill="#1d2b38">bank</text>
+  <circle cx="675" cy="110" r="17" fill="#dcefe0" stroke="#33475b" stroke-width="1.5"/>
+  <text x="675" y="115" text-anchor="middle" font-weight="bold" fill="#1d2b38">4</text>
+  <text x="675" y="145" text-anchor="middle" fill="#1d2b38">station</text>
+  <text x="25" y="262" fill="#1d2b38">Numbers: the order in which stops are visited. Green: the path that is found.</text>
+</svg>
