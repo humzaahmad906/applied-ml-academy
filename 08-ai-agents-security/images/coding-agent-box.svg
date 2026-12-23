@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="sans-serif" font-size="14" role="img" aria-label="The agent loop, the key, the files and the hidden answers stay outside. Only running code happens inside the box.">
+  <rect width="760" height="330" fill="#ffffff"/>
+  <rect x="20" y="20" width="430" height="290" rx="8" fill="#f3f6fa" stroke="#5b6b7f"/>
+  <text x="36" y="46" font-weight="bold" fill="#22303f">Outside: your program</text>
+  <g fill="#ffffff" stroke="#5b6b7f">
+    <rect x="40" y="64" width="180" height="56" rx="6"/>
+    <rect x="250" y="64" width="180" height="56" rx="6"/>
+    <rect x="40" y="150" width="180" height="56" rx="6"/>
+    <rect x="250" y="150" width="180" height="56" rx="6"/>
+    <rect x="250" y="236" width="180" height="56" rx="6"/>
+  </g>
+  <g fill="#22303f" text-anchor="middle">
+    <text x="130" y="88">agent loop</text><text x="130" y="107" font-size="12">asks the model, checks calls</text>
+    <text x="340" y="88">model key</text><text x="340" y="107" font-size="12">never sent to the box</text>
+    <text x="130" y="174">view, search, replace</text><text x="130" y="193" font-size="12">text only, nothing runs</text>
+    <text x="340" y="174">files as text</text><text x="340" y="193" font-size="12">a copy goes in</text>
+    <text x="340" y="260">hidden answers</text><text x="340" y="279" font-size="12">compared out here</text>
+  </g>
+  <rect x="560" y="90" width="180" height="170" rx="8" fill="#fff4e5" stroke="#b86a00" stroke-width="3"/>
+  <g fill="#5a3500" text-anchor="middle">
+    <text x="650" y="116" font-weight="bold">The box</text>
+    <text x="650" y="144">runs model code</text>
+    <text x="650" y="168" font-size="12">no network</text>
+    <text x="650" y="186" font-size="12">no secrets</text>
+    <text x="650" y="204" font-size="12">no folder of yours</text>
+    <text x="650" y="222" font-size="12">limited time and memory</text>
+    <text x="650" y="240" font-size="12">thrown away after use</text>
+  </g>
+  <g stroke="#22303f" stroke-width="2" fill="none">
+    <path d="M430 170 H552"/><path d="M560 250 H438"/><path d="M130 120 V150"/><path d="M220 178 H250"/>
+  </g>
+  <g fill="#22303f"><path d="M560 170 l-10 -5 v10z"/><path d="M430 250 l10 -5 v10z" /><path d="M130 150 l-5 -9 h10z"/><path d="M250 178 l-9 -5 v10z"/></g>
+  <text x="503" y="160" text-anchor="middle" fill="#22303f" font-size="12">files, calls</text>
+  <text x="503" y="269" text-anchor="middle" fill="#22303f" font-size="12">text, not trusted</text>
+</svg>

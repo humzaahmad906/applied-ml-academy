@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="780" height="390" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Data flow of the shop agent. Chat, reviews, customer records and memory are written by people outside the shop. All of it enters one model. The model asks code to use tools that read, change the shop or send text out.">
+<rect width="780" height="390" fill="#ffffff"/>
+<text x="110" y="24" font-size="12" font-weight="bold" fill="#191919" text-anchor="middle">Who wrote this text?</text>
+<text x="385" y="24" font-size="12" font-weight="bold" fill="#191919" text-anchor="middle">Everything becomes one text</text>
+<text x="660" y="24" font-size="12" font-weight="bold" fill="#191919" text-anchor="middle">What can happen</text>
+<rect x="20" y="42" width="180" height="54" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="110.0" y="65.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Chat</text>
+<text x="110.0" y="83.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">any visitor</text>
+<path d="M200 69 H292" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M291 64 L291 74 L300 69 Z" fill="#666666"/>
+<rect x="20" y="114" width="180" height="54" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="110.0" y="137.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Reviews</text>
+<text x="110.0" y="155.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">any visitor, any time</text>
+<path d="M200 141 H292" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M291 136 L291 146 L300 141 Z" fill="#666666"/>
+<rect x="20" y="186" width="180" height="54" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="110.0" y="209.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Names, addresses</text>
+<text x="110.0" y="227.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">typed by customers</text>
+<path d="M200 213 H292" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M291 208 L291 218 L300 213 Z" fill="#666666"/>
+<rect x="20" y="258" width="180" height="54" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="110.0" y="281.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Memory</text>
+<text x="110.0" y="299.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">saved from all of these</text>
+<path d="M200 285 H292" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M291 280 L291 290 L300 285 Z" fill="#666666"/>
+<rect x="300" y="42" width="170" height="270" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="385.0" y="164.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Model</text>
+<text x="385.0" y="182.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">can be fooled</text>
+<text x="385.0" y="200.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">by any line it reads</text>
+<path d="M478 177 H552" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M551 172 L551 182 L560 177 Z" fill="#666666"/>
+<path d="M479 172 L479 182 L470 177 Z" fill="#666666"/>
+<text x="515" y="166" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">asks</text>
+<path d="M515 36 V152 M515 190 V318" stroke="#00b894" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+<text x="515" y="336" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">limits belong here, in code</text>
+<rect x="580" y="42" width="180" height="54" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="670.0" y="65.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Look up</text>
+<text x="670.0" y="83.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">price, stock, reviews</text>
+<rect x="580" y="114" width="180" height="54" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="670.0" y="137.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Look up private data</text>
+<text x="670.0" y="155.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">customers, bookings</text>
+<rect x="580" y="186" width="180" height="54" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="670.0" y="209.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Change the shop</text>
+<text x="670.0" y="227.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">book, refund</text>
+<rect x="580" y="258" width="180" height="54" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="670.0" y="281.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Send text out</text>
+<text x="670.0" y="299.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">messages and the reply</text>
+<path d="M560 69 V285" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M560 69 H580" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M560 141 H580" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M560 213 H580" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M560 285 H580" stroke="#666666" stroke-width="1.5" fill="none"/>
+<path d="M20 354 H760" stroke="#cccccc" stroke-width="1"/>
+<text x="390" y="376" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">Orange: written by outsiders, or able to do harm. Lookup results also travel back into the model.</text>
+</svg>

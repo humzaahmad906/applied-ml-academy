@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" width="780" height="360" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Ana's address enters by the chat and the prompt. From there it is copied to the log, memory, vector index and answer cache, where one person can be deleted, and to the tuned model, where one person cannot be deleted.">
+<rect width="780" height="360" fill="#ffffff"/>
+<rect x="20" y="130" width="150" height="60" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="95.0" y="156.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Chat</text><text x="95.0" y="174.0" font-size="12" fill="#191919" text-anchor="middle">Ana types her address</text>
+<rect x="240" y="130" width="150" height="60" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="315.0" y="156.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Prompt</text><text x="315.0" y="174.0" font-size="12" fill="#191919" text-anchor="middle">one model call</text>
+<path d="M170 160 H205 V160 H232" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M231 155 L231 165 L240 160 Z" fill="#666666"/>
+<rect x="470" y="16" width="170" height="52" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="555.0" y="38.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Log and traces</text><text x="555.0" y="56.0" font-size="12" fill="#191919" text-anchor="middle">saved to find errors</text>
+<path d="M390 160 H430 V42 H462" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M461 37 L461 47 L470 42 Z" fill="#666666"/>
+<rect x="470" y="82" width="170" height="52" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="555.0" y="104.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Memory</text><text x="555.0" y="122.0" font-size="12" fill="#191919" text-anchor="middle">saved for next time</text>
+<path d="M390 160 H430 V108 H462" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M461 103 L461 113 L470 108 Z" fill="#666666"/>
+<rect x="470" y="148" width="170" height="52" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="555.0" y="170.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Vector index</text><text x="555.0" y="188.0" font-size="12" fill="#191919" text-anchor="middle">saved for search</text>
+<path d="M390 160 H430 V174 H462" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M461 169 L461 179 L470 174 Z" fill="#666666"/>
+<rect x="470" y="214" width="170" height="52" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="555.0" y="236.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Answer cache</text><text x="555.0" y="254.0" font-size="12" fill="#191919" text-anchor="middle">saved to be faster</text>
+<path d="M390 160 H430 V240 H462" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M461 235 L461 245 L470 240 Z" fill="#666666"/>
+<rect x="470" y="280" width="170" height="52" rx="6" fill="#d63031" fill-opacity="0.12" stroke="#d63031" stroke-width="1.5"/>
+<text x="555.0" y="302.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Tuned model</text><text x="555.0" y="320.0" font-size="12" fill="#191919" text-anchor="middle">became a training row</text>
+<path d="M390 160 H430 V306 H462" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M461 301 L461 311 L470 306 Z" fill="#666666"/>
+<path d="M654 18 H662 V266 H654" stroke="#666666" stroke-width="1.5" fill="none"/>
+<text x="672" y="138" font-size="12" fill="#191919">delete one</text>
+<text x="672" y="154" font-size="12" fill="#191919">person: yes</text>
+<text x="672" y="302" font-size="12" font-weight="bold" fill="#d63031">delete one</text>
+<text x="672" y="318" font-size="12" font-weight="bold" fill="#d63031">person: no</text>
+</svg>

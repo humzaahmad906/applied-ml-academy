@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Two grids of eight tasks by four runs, 16 passes in each. Agent A passes four tasks in every run and four in none. Agent B passes every task in two runs of four.">
+<rect width="780" height="330" fill="#ffffff"/>
+<text x="200" y="28" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Agent A</text>
+<text x="200" y="46" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">4 tasks always pass, 4 never do</text>
+<text x="100" y="72" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">task 1</text>
+<rect x="110" y="58" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="156" y="58" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="202" y="58" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="248" y="58" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<text x="100" y="98" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">task 2</text>
+<rect x="110" y="84" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="156" y="84" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="202" y="84" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="248" y="84" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<text x="100" y="124" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">task 3</text>
+<rect x="110" y="110" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="156" y="110" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="202" y="110" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="248" y="110" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<text x="100" y="150" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">task 4</text>
+<rect x="110" y="136" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="156" y="136" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="202" y="136" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="248" y="136" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<text x="100" y="176" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">task 5</text>
+<rect x="110" y="162" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="156" y="162" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="202" y="162" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="248" y="162" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<text x="100" y="202" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">task 6</text>
+<rect x="110" y="188" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="156" y="188" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="202" y="188" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="248" y="188" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<text x="100" y="228" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">task 7</text>
+<rect x="110" y="214" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="156" y="214" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="202" y="214" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="248" y="214" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<text x="100" y="254" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">task 8</text>
+<rect x="110" y="240" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="156" y="240" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="202" y="240" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="248" y="240" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<text x="130" y="284" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">run 1</text>
+<text x="176" y="284" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">run 2</text>
+<text x="222" y="284" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">run 3</text>
+<text x="268" y="284" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">run 4</text>
+<text x="570" y="28" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Agent B</text>
+<text x="570" y="46" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">every task passes now and then</text>
+<text x="470" y="72" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">task 1</text>
+<rect x="480" y="58" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="526" y="58" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="572" y="58" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="618" y="58" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<text x="470" y="98" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">task 2</text>
+<rect x="480" y="84" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="526" y="84" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="572" y="84" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="618" y="84" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<text x="470" y="124" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">task 3</text>
+<rect x="480" y="110" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="526" y="110" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="572" y="110" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="618" y="110" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<text x="470" y="150" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">task 4</text>
+<rect x="480" y="136" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="526" y="136" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="572" y="136" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="618" y="136" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<text x="470" y="176" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">task 5</text>
+<rect x="480" y="162" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="526" y="162" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="572" y="162" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="618" y="162" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<text x="470" y="202" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">task 6</text>
+<rect x="480" y="188" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="526" y="188" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="572" y="188" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="618" y="188" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<text x="470" y="228" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">task 7</text>
+<rect x="480" y="214" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="526" y="214" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="572" y="214" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="618" y="214" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<text x="470" y="254" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">task 8</text>
+<rect x="480" y="240" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<rect x="526" y="240" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="572" y="240" width="40" height="20" rx="4" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1"/>
+<rect x="618" y="240" width="40" height="20" rx="4" fill="#00b894" fill-opacity="0.75" stroke="#00b894" stroke-width="1"/>
+<text x="500" y="284" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">run 1</text>
+<text x="546" y="284" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">run 2</text>
+<text x="592" y="284" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">run 3</text>
+<text x="638" y="284" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">run 4</text>
+<path d="M20 298 H760" stroke="#cccccc" stroke-width="1"/>
+<text x="390" y="318" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">Invented example. Green is a pass. Both agents pass 16 of 32 runs.</text>
+</svg>

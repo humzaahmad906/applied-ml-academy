@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 350" width="780" height="350" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The model proposes a call. The guard in code checks the budget and the rule. An ask rule goes to a person, who sees the exact arguments. Then the narrow tool checks ownership and totals, and only then the shop changes.">
+<rect width="780" height="350" fill="#ffffff"/>
+<rect x="20" y="70" width="140" height="64" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="90" y="98" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Model</text>
+<text x="90" y="117" font-size="12" fill="#191919" text-anchor="middle">may be fooled</text>
+<path d="M195 30 V310" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="205" y="38" font-size="12" fill="#666666">your code: reads no reviews, obeys no text</text>
+<rect x="230" y="70" width="150" height="64" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/>
+<text x="305" y="98" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Guard</text>
+<text x="305" y="117" font-size="12" fill="#191919" text-anchor="middle">budget, then rule</text>
+<rect x="440" y="70" width="150" height="64" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/>
+<text x="515" y="98" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Narrow tool</text>
+<text x="515" y="117" font-size="12" fill="#191919" text-anchor="middle">owner, totals</text>
+<rect x="650" y="70" width="110" height="64" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="705" y="98" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Shop</text>
+<text x="705" y="117" font-size="12" fill="#191919" text-anchor="middle">data and money</text>
+<rect x="315" y="220" width="190" height="64" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="410" y="248" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Person</text>
+<text x="410" y="267" font-size="12" fill="#191919" text-anchor="middle">sees the exact arguments</text>
+<path d="M160 102 H222" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M221 97 L221 107 L230 102 Z" fill="#666666"/>
+<path d="M380 102 H432" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M431 97 L431 107 L440 102 Z" fill="#666666"/>
+<path d="M590 102 H642" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M641 97 L641 107 L650 102 Z" fill="#666666"/>
+<path d="M345 134 V212" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M340 211 L350 211 L345 220 Z" fill="#666666"/>
+<path d="M475 220 V142" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M470 143 L480 143 L475 134 Z" fill="#666666"/>
+<text x="406" y="92" font-size="12" fill="#666666" text-anchor="middle">go</text>
+<text x="335" y="180" font-size="12" fill="#666666" text-anchor="end">ask</text>
+<text x="485" y="180" font-size="12" fill="#666666">yes, once</text>
+<path d="M230 120 H212 V252 H90 V142" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M85 143 L95 143 L90 134 Z" fill="#666666"/>
+<text x="100" y="244" font-size="12" fill="#666666">refused: text only</text>
+<path d="M20 316 H760" stroke="#cccccc" stroke-width="1"/>
+<text x="390" y="338" font-size="12" fill="#666666" text-anchor="middle">The model can ask for anything. Nothing it writes can change the rule, the total or the person's answer.</text>
+</svg>

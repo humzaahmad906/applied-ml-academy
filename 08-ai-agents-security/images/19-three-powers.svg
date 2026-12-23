@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three powers: private data, outside text and a way out. Together they allow theft. Outside text with a tool that changes things allows damage without theft.">
+<rect width="780" height="330" fill="#ffffff"/>
+<rect x="20" y="30" width="210" height="60" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="125.0" y="56.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Outside text</text>
+<text x="125.0" y="74.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">reviews, pages, mail</text>
+<rect x="20" y="120" width="210" height="60" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="125.0" y="146.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Private data</text>
+<text x="125.0" y="164.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">addresses, bookings</text>
+<rect x="20" y="210" width="210" height="60" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="125.0" y="236.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">A way out</text>
+<text x="125.0" y="254.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">a message, a link</text>
+<rect x="330" y="120" width="190" height="60" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="425.0" y="146.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Theft</text>
+<text x="425.0" y="164.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">needs all three</text>
+<path d="M230 60 H280" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M230 150 H280" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M230 240 H280" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M280 60 V240" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M280 150 H322" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M321 145 L321 155 L330 150 Z" fill="#666666"/>
+<rect x="560" y="30" width="200" height="60" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="660.0" y="56.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Damage</text>
+<text x="660.0" y="74.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">needs only two</text>
+<rect x="560" y="120" width="200" height="60" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/>
+<text x="660.0" y="146.0" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">A tool that changes things</text>
+<text x="660.0" y="164.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">refund, book, delete</text>
+<path d="M230 46 H552" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M551 41 L551 51 L560 46 Z" fill="#666666"/>
+<path d="M660 120 V98" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M655 99 L665 99 L660 90 Z" fill="#666666"/>
+<path d="M20 296 H760" stroke="#cccccc" stroke-width="1"/>
+<text x="390" y="318" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">Take away one of the three on the left and the theft stops. The refund still works.</text>
+</svg>

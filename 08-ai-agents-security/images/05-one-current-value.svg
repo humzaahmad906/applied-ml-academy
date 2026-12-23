@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" width="780" height="270" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Two ways to store Ana's address. In a pile of notes both addresses are there and nothing says which one is true. In a fact store the old address ends on the day the new one begins, so one value is current."><rect width="780" height="270" fill="#ffffff"/>
+<text x="20" y="26" font-size="14" font-weight="bold" fill="#191919">A pile of notes: both are there, and nothing says which one is true</text>
+<rect x="20" y="40" width="330" height="36" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/><text x="34" y="63" font-size="13" fill="#191919">"Please deliver to 14 Mill Lane."</text>
+<rect x="370" y="40" width="390" height="36" rx="5" fill="#f47230" fill-opacity="0.18" stroke="#f47230" stroke-width="1.5"/><text x="384" y="63" font-size="13" fill="#191919">"We have moved. The new address is 8 Station Road."</text>
+<text x="20" y="118" font-size="14" font-weight="bold" fill="#191919">A fact store: one key, and one value at a time</text>
+<text x="20" y="154" font-size="13" fill="#444444">Ana, address</text>
+<rect x="130" y="132" width="330" height="36" rx="5" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="5 4"/><text x="144" y="155" font-size="13" fill="#666666">14 Mill Lane (closed, kept as history)</text>
+<rect x="464" y="132" width="296" height="36" rx="5" fill="#00b894" fill-opacity="0.22" stroke="#00b894" stroke-width="1.5"/><text x="478" y="155" font-size="13" fill="#191919">8 Station Road (current)</text>
+<line x1="130" y1="196" x2="752" y2="196" stroke="#191919" stroke-width="1.5"/><path d="M752 191 L762 196 L752 201 Z" fill="#191919"/>
+<line x1="130" y1="190" x2="130" y2="202" stroke="#191919" stroke-width="1.5"/><text x="130" y="220" font-size="12.5" fill="#444444">first message</text>
+<line x1="462" y1="172" x2="462" y2="202" stroke="#191919" stroke-width="1.5"/><text x="462" y="220" font-size="12.5" fill="#444444" text-anchor="middle">Ana reports the move</text>
+<text x="760" y="220" font-size="12.5" fill="#444444" text-anchor="end">today</text>
+<text x="20" y="252" font-size="12.5" fill="#444444">The model is shown only the current value.</text></svg>

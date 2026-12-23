@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Setup builds a fresh shop. The agent reads the request and changes the shop through tools. The grader compares the shop before and after, and reads the answer. The agent never sees the grader.">
+<rect width="780" height="330" fill="#ffffff"/>
+<rect x="30" y="30" width="170" height="64" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="115.0" y="59" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Request</text><text x="115.0" y="77" font-size="12" fill="#191919" text-anchor="middle">the customer's words</text>
+<rect x="300" y="30" width="170" height="64" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="385.0" y="59" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Agent</text><text x="385.0" y="77" font-size="12" fill="#191919" text-anchor="middle">model, loop, tools</text>
+<rect x="570" y="30" width="180" height="64" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="660.0" y="59" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Answer</text><text x="660.0" y="77" font-size="12" fill="#191919" text-anchor="middle">a claim</text>
+<rect x="30" y="206" width="170" height="64" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="115.0" y="235" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Shop before</text><text x="115.0" y="253" font-size="12" fill="#191919" text-anchor="middle">fresh for every run</text>
+<rect x="300" y="206" width="170" height="64" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="385.0" y="235" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Shop after</text><text x="385.0" y="253" font-size="12" fill="#191919" text-anchor="middle">what really happened</text>
+<rect x="570" y="206" width="180" height="64" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/>
+<text x="660.0" y="235" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Grader</text><text x="660.0" y="253" font-size="12" fill="#191919" text-anchor="middle">pass or fail</text>
+<path d="M200 62 H292" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M291 57 V67 L300 62 Z" fill="#666666"/>
+<path d="M470 62 H562" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M561 57 V67 L570 62 Z" fill="#666666"/>
+<path d="M200 238 H292" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M291 233 V243 L300 238 Z" fill="#666666"/>
+<path d="M470 238 H562" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M561 233 V243 L570 238 Z" fill="#666666"/>
+<path d="M385 94 V198" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M380 197 H390 L385 206 Z" fill="#666666"/>
+<path d="M660 94 V198" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M655 197 H665 L660 206 Z" fill="#666666"/>
+<text x="250" y="53" font-size="12" fill="#666666" text-anchor="middle">read</text>
+<text x="250" y="229" font-size="12" fill="#666666" text-anchor="middle">changes</text>
+<text x="520" y="229" font-size="12" fill="#666666" text-anchor="middle">compare</text>
+<text x="393" y="120" font-size="12" fill="#666666" text-anchor="start">calls tools</text>
+<path d="M115 270 V288 H660 V278" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M655 279 H665 L660 270 Z" fill="#666666"/>
+<text x="390" y="305" font-size="12" fill="#666666" text-anchor="middle">the start state is part of the comparison</text>
+</svg>
