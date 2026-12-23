@@ -1,6 +1,6 @@
 # 6.16b Sparse Attention and New Residual Paths
 
-In 2026, some open models changed two more things in the block. Attention stopped reading every key, and the residual connection was replaced by something learned. Both arrive together with a new optimiser and more data, so it is hard to see what each part does. This lesson works each idea by hand, and then asks what has been shown and what has only been claimed.
+Since late 2025, some open models have changed two more things in the block. Attention stopped reading every key, and the residual connection was replaced by something learned. Both arrive together with a new optimiser and more data, so it is hard to see what each part does. This lesson works each idea by hand, and then asks what has been shown and what has only been claimed.
 
 By the end you will be able to:
 
@@ -73,7 +73,7 @@ $$
 V3.2 started from a trained model with full attention and went through two stages:
 
 1. **Warm-up.** Attention stays full, the model is frozen, and only the indexer learns, for 1,000 steps.
-2. **Sparse training.** The top-k is switched on and everything is trained, for 943.7 billion tokens. The model learns from the language loss only, the indexer from the KL loss only.
+2. **Sparse training.** The top-k is switched on and everything is trained, for 943.7 billion tokens. The model learns from the language loss only, the indexer from the KL loss only, now taken over the chosen keys.
 
 ### Three things DSA does not do
 
@@ -85,7 +85,7 @@ V3.2 started from a trained model with full attention and went through two stage
 
 ## 3. Compress first, then choose
 
-[DeepSeek-V4](https://arxiv.org/abs/2606.19348) first merges neighbouring tokens into **blocks**. A block of $m$ tokens gets one cache entry, a weighted average with learned weights:
+[DeepSeek-V4](https://arxiv.org/abs/2606.19348) first merges neighbouring tokens into **blocks**. A block of $m$ tokens gets one cache entry, a weighted average. Learned matrices compute the contents $c$ and the gate scores $z$ from the tokens:
 
 $$
 C_i = \sum_{j \in \text{block } i} \text{softmax}(z)_j \odot c_j
@@ -108,11 +108,13 @@ V4 uses two sizes, in alternating layers:
 
 Count the bytes that one token adds to the cache. We leave out the small scale factors of the 8-bit and 4-bit formats ([lesson 6.21](21-quantised-inference.md)).
 
-**V3.2.** Per layer: 512 numbers of latent in 8 bits, 64 rotary numbers in 16 bits, and an index key of 128 numbers, which we take as 8 bits. That is $512 + 128 + 128 = 768$ bytes, and over 61 layers
+**V3.2.** Per layer: 512 numbers of latent in 8 bits, 64 rotary numbers in 16 bits, and an index key of 128 numbers, which [DeepSeek's code](https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp/blob/main/inference/model.py) stores in 8 bits. That is $512 + 128 + 128 = 768$ bytes, and over 61 layers
 
 $$
 61 \times 768 = 46{,}848 \text{ bytes per token}
 $$
+
+DeepSeek itself prints 48,068 (Figure 1 of the V4.1 paper below). The difference is 20 bytes per layer, which fits one 4-byte scale factor for every 128 numbers in 8 bits.
 
 **V4-Pro.** One entry holds 512 numbers and serves as key and value for all heads: 448 in 8 bits and 64 rotary ones in 16 bits, so 576 bytes. A CSA entry also needs an index key of 128 numbers in 4 bits, 64 bytes. The configuration file lists 30 CSA and 31 HCA layers:
 
@@ -138,7 +140,7 @@ One remark on fairness: the configuration file limits V3.2 to 163,840 tokens, so
 
 > Run it yourself: `python sparse_attention_lab.py cost --context 4096 131072 1048576`. Compare the attention work with the 37 or 49 billion of the rest: from which length does attention dominate?
 
-**Where it went next.** The next factor to cut is the number of layers that own a cache. [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) (September 2026) has 40 layers, of which only four store keys for the whole context. The others borrow them. The paper gives 890 bytes per token.
+**Where it went next.** The next factor to cut is the number of layers that own a cache. [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) (September 2026) has 40 layers, of which only four store keys for the whole context. Two use just a window, and the other 34 borrow. The paper gives 890 bytes per token.
 
 ## 5. A second look at the residual connection
 
@@ -209,7 +211,9 @@ The extra parameters are few: $(n^2 + 2n) \times nd = 24 \times 28{,}672 = 688{,
 | [MiniMax-M3](https://arxiv.org/abs/2606.13392) (June) | picks 16 blocks of 128 tokens; the tokens inside stay exact | |
 | [Motif-3-Beta](https://huggingface.co/Motif-Technologies/Motif-3-Beta) | its own latent attention | a changed mHC, 4 streams |
 | [Kimi K3](https://huggingface.co/moonshotai/Kimi-K3) | hybrid: 69 linear layers, 24 with full MLA | attention residuals |
-| [Kimi K3.1 Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) (November) | the same, but the 24 now use DSA | attention residuals |
+| [Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) (August) | hybrid: 36 linear layers, 12 that choose small blocks of tokens | gated, widened stream |
+| [Hy4](https://huggingface.co/tencent/Hy4) | DSA, 2,048 tokens, one choice for up to four layers | another kind of hyper-connections, 4 streams |
+| [Kimi K3.1 Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) | the same, but the 24 now use DSA | attention residuals |
 
 An empty cell means that we did not find a statement.
 
@@ -222,7 +226,7 @@ Ask one question of each result: **what was held equal?**
 | Statement | Evidence | How strong |
 |---|---|---|
 | Sparse attention costs far less at long contexts | Arithmetic, which we redid | Strong |
-| Choosing keys keeps quality close to full attention | MiniMax trained two models of 109B parameters on the same 3 trillion tokens, one sparse and one full. The training losses are nearly equal, and single tests differ in both directions. GLM's test of recall at 128K on a smaller model: 79.21 full, 78.86 sparse | Good, from two groups, on the tests they chose |
+| Choosing keys keeps quality close to full attention | MiniMax trained two models of 109B parameters on the same 3 trillion tokens, one sparse and one full. The training losses are nearly equal, and single tests differ in both directions. GLM's test of recall at 128K on a smaller model: 79.21 full, 78.86 sparse, but the sparse one had 150 billion tokens of extra training | Good, from two groups, on the tests they chose |
 | Free HC becomes unstable at scale, mHC does not | Gains and loss curves of a 27B model, plus the proof above | Good, for one setting |
 | mHC makes a better model | Loss lower by 0.021 than the plain residual at 27B, and higher on all 8 tests. In Kimi's table a light version of mHC also beats the plain residual at five sizes (1.694 against 1.719 at the largest) | Fair. We found no range over seeds |
 | V4 is good *because of* CSA, HCA or mHC | None. The V4 paper has no test that removes one part | Not shown |
@@ -233,7 +237,7 @@ The last row matters most. V4 also changed the optimiser, the data and the post-
 
 A [paper of November 2026](https://arxiv.org/abs/2611.39147) proves that sparse attention with too few keys cannot solve a certain task: compute an address from bits all over the text, then look it up. It suggests that this may be why open models fall behind closed ones.
 
-The proof needs $k$ below about $N^{1/(L-1)}$, for $L$ layers and a table of $N$ entries. The same paper shows that $k^{L-1} \ge N$ is *enough* to solve the task. With $k = 1{,}024$ and $N = 1{,}048{,}576$ we have $k^2 = N$, so three layers suffice, and real models have dozens. (Compressed blocks are not single tokens, so for V4 this is a rough guide.) So the theorem does not show that today's models are limited, and the link to the gap rests on timing.
+The proof needs small states per token and $k$ below about $N^{1/(L-1)}$, for $L$ layers and a table of $N$ entries. The same paper shows that $k^{L-1} \ge N$ is *enough* to solve the task. With $k = 1{,}024$ and $N = 1{,}048{,}576$ we have $k^2 = N$, so three layers suffice, and real models have dozens. (Compressed blocks are not single tokens, so for V4 this is a rough guide.) So the theorem does not show that today's models are limited, and the link to the gap rests on timing.
 
 ## 9. The lab: the same number of keys, chosen four ways
 
