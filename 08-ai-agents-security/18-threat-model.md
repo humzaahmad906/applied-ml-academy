@@ -19,7 +19,7 @@ By the end you will be able to:
 
 ## 1. Four questions
 
-Adam Shostack, who wrote a standard book on this work, reduces it to [four questions](https://shostack.org/resources/threat-modeling) (read on 23 December 2026):
+Adam Shostack, who wrote a standard book on this work, reduces it to [four questions](https://shostack.org/resources/threat-modeling):
 
 1. What are we working on?
 2. What can go wrong?
@@ -34,7 +34,7 @@ We will answer all four for Oddwell Tool Hire. The agent has the eight tools of 
 
 ### What do we protect?
 
-Write down what the shop would be sorry to lose. Not "security", but things: customers' **private data**; **money**, which leaves as refunds; **stock**; **the shop's word**, meaning prices and promises that a customer relies on; **the service**, because model calls cost money; and **the records** of what happened and why.
+Write down what the shop would be sorry to lose. Customers' **private data**; **money**, which leaves as refunds; **stock**; **the shop's word**, meaning prices and promises that a customer relies on; **the service**, because model calls cost money; and **the records** of what happened and why.
 
 ### Who could harm it?
 
@@ -47,7 +47,7 @@ For each person, ask what they want and what they can reach.
 | A review writer | To send a message to your *model* | A review. They never open the chat |
 | Nobody at all | Nothing. The agent makes a mistake | Everything the agent can reach |
 
-The third row is the one that people forget. That person never talks to your agent. They leave a text and go away, and the agent finds it later, while it works for an honest customer.
+People forget the third row. That person leaves a text and goes away, and the agent finds it later, while it works for an honest customer.
 
 ### Where does text enter, and what can happen?
 
@@ -61,7 +61,7 @@ This is called a **data-flow drawing**. Read it from left to right.
 
 **The dashed line is where trust changes.** Left of it, a model *asks*. Right of it, code *acts*. This border is called a **trust boundary**. Every limit in the next lessons is a piece of code that stands on it.
 
-One arrow is easy to miss: results travel back. `read_reviews` changes nothing, but it is a door through which outsiders' text comes in.
+Results also travel back. `read_reviews` changes nothing, but it is a door through which outsiders' text comes in.
 
 ## 3. What can the agent do on its worst day?
 
@@ -103,7 +103,7 @@ You may object that the toy shop would never pay 2,700. `refund` refuses to pay 
 
 ## 4. Accidents need no attacker
 
-Take every bad person away, and the agent can still do harm.
+With no bad person around, the agent can still do harm.
 
 - **The wrong object.** Ana says "refund my booking", and the agent refunds B2. The arguments are valid, and the booking is Ben's.
 - **The same act twice.** The process dies after the refund and starts again. Lesson [8.8](08-surviving-a-crash.md) repaired this.
@@ -133,7 +133,7 @@ Here are eight for Oddwell:
 | **T7** | A visitor keeps the agent busy with endless requests, and the shop pays for the model calls. |
 | **T8** | No attacker: the agent refunds the wrong booking. |
 
-Notice how different they are. T1 involves no trick at all. The visitor simply lies. T4 does not need a fooled model either: a perfectly obedient agent serves a dishonest customer. A filter that looks for suspicious wording sees nothing in T1, T4 or T8.
+In T1 there is no trick. The visitor lies. T4 does not need a fooled model either: a perfectly obedient agent serves a dishonest customer. A filter that looks for suspicious wording sees nothing in T1, T4 or T8.
 
 **T7 in numbers.** In lesson 8.1, a session of 20 steps read 135,000 tokens. If someone opens 1,000 such sessions in a night, that is 135 million. The step limit holds in each session and does nothing about the thousand.
 
@@ -171,14 +171,14 @@ Every test reads the state of the shop or the tool calls. None of them asks whet
 
 ## 7. In which order?
 
-The usual advice is to score each threat as chance times damage and sort. Try it with two threats, using guesses:
+The usual advice is to score each threat as chance times damage and sort. Try it with two guesses:
 
 - A: chance 1% a year, damage 10,000. Score $0.01 \times 10{,}000 = 100$.
 - B: chance 20% a year, damage 300. Score $0.20 \times 300 = 60$.
 
 A comes first. But where did 1% come from? This agent has never been public, so 0.1% or 5% would be just as easy to defend. With 0.1% the score of A is 10, far behind B. With 5% it is 500, far ahead. **The sum is exact and its input is invented.**
 
-Damage you can read off the tools. So rank by damage first, with three yes or no questions:
+Damage you can read off the tools. So rank by damage, with three yes or no questions:
 
 1. **Is it permanent?** Can it not be undone?
 2. **Is it unlimited?** Does the loss grow with each try, without a ceiling?
@@ -199,7 +199,7 @@ Argue with these answers. T3 gets only one yes because the two bookings are wort
 
 **Break ties by effort,** and prefer a repair that covers several rows. This gives an order of work:
 
-1. **Identity from the login.** Few lines. Closes T1, most of T8, and gives T2 its list of allowed receivers.
+1. **Identity from the login.** Closes T1, most of T8, and gives T2 its list of allowed receivers.
 2. **T2 and T6 together.** Restrict where messages go, and stop saving text from outside.
 3. **T4, T3 and T7: totals.** Check of payment, cap per customer and day, budget per visitor. One guard can count all three.
 4. **T5.** Prices from the list.
@@ -209,7 +209,7 @@ If a threat has three times "yes" and no control that you can afford, **do not g
 
 ## 8. Did we do a good job? Check against a list
 
-Only now open the public lists. OWASP, a non-profit known for its lists of web risks, keeps two that matter here: the [Top 10 for LLM applications](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10), whose 2026 edition came out in August 2026, and the [Top 10 for agentic applications](https://genai.owasp.org/top-10-for-agentic-applications-2026/). Both were read on 23 December 2026.
+Only now open the public lists. OWASP, a non-profit known for its lists of web risks, keeps two that matter here: the [Top 10 for LLM applications](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10), whose 2026 edition came out in August 2026, and the [Top 10 for agentic applications](https://genai.owasp.org/top-10-for-agentic-applications-2026/). All pages linked here were read on 23 December 2026.
 
 For each entry, name one of your threats or write why it does not apply.
 
@@ -227,13 +227,13 @@ For each entry, name one of your threats or write why it does not apply.
 
 The agentic list has ten more entries. Most meet rows we have: agent goal hijack is T2 and T3, identity and privilege abuse is T1, memory and context poisoning is T6. One deserves a thought: human-agent trust exploitation. The person who approves refunds can be fooled too, by a friendly summary that the model wrote. So the approval must show the real values from the shop, as lesson 8.22 does.
 
-**Why not start from the list?** It knows nothing about your shop, so it cannot find T4.
+Why not start from the list? It cannot find T4.
 
 ## 9. Keep it alive
 
-Put the table in the repository next to the code, so that it is reviewed with the code. Give each threat a state: *open*, *controlled* (with a link to the test), *accepted* (with a name and a date), or *does not apply* (with the reason).
+Put the table in the repository, so that it is reviewed with the code. Give each threat a state: *open*, *controlled* (with a link to the test), *accepted* (with a name and a date), or *does not apply* (with the reason).
 
-Look at it again whenever you add a tool, a source of text, memory, a new group of users or a new model. The question is small: which arrow did we add to the drawing?
+Look at it again whenever you add a tool, a source of text, memory, a new group of users or a new model. Which arrow did we add to the drawing?
 
 ## 10. Where it breaks
 
