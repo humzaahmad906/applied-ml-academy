@@ -217,7 +217,41 @@ There are other ways to look:
 
 Your own test set can leak in a slower way. Each time you choose a setting because of its score, a little of the test enters your model. Keep a final set, as in lesson 7.3.
 
-## 7. The tool people use
+## 7. One model, many languages
+
+A model scores 82 on a test in English, 80 in Spanish, 61 in Hindi and 45 in Yoruba (example values). "67 on average" describes none of them. Report each language, and name the worst.
+
+**Is it the model or the translation?** Suppose a model has 80% in English and would have 80% in Hindi, but 8% of the Hindi questions were spoiled in translation. With four options it guesses those. The score is $0.92 \times 0.80 + 0.08 \times 0.25 = 0.756$. More than four points are gone, and the model did nothing wrong. So let speakers of the language read a sample.
+
+**Is it language or culture?** The authors of [Global-MMLU](https://arxiv.org/abs/2412.03304), which covers 42 languages, found that 28% of the MMLU questions need knowledge tied to a culture. Of those about geography, 84.9% are about North America or Europe. A perfect translation still asks about somebody else's world. For the *language* alone, use a test where every language gets the same passage and question, such as [Belebele](https://arxiv.org/abs/2308.16884), with 122 language variants. Then you can compare question by question.
+
+**Bits per byte does not travel.** Article 1 of the Universal Declaration has 170 bytes in English and 499 in Hindi (lesson 6.2). Say a model is equally surprised by both, 200 bits in total. That is 1.18 bits per byte in English and 0.40 in Hindi. Hindi looks three times easier only because its letters take three bytes. Compare two *models* on the same Hindi text, but never two *languages* this way. For languages, compare the total surprise on texts that say the same.
+
+## 8. Arenas: people as the judge
+
+Chat models are often ranked in an **arena**. A person types a question, sees two answers without names, and picks one. The best known is Arena, which started as [Chatbot Arena](https://arxiv.org/abs/2403.04132). Base models do not usually appear there, but you will often see its numbers when a new model is announced.
+
+The votes become a rating $R$ on the scale of chess, **Elo**. The chance that A beats B is
+
+$$
+P(\text{A wins}) = \frac{1}{1 + 10^{(R_B - R_A)/400}}
+$$
+
+This is the Bradley-Terry model of [lesson 6.24](24-post-training-theory.md) with other units: 400 points are odds of 10 to 1.
+
+**By hand.** A has 1,200 and B has 1,100. Then $10^{-100/400} = 0.562$, and A wins with chance $1/1.562 = 0.64$. Now B wins a vote. The classic update moves each side by a step $K$ times the surprise. With $K = 32$ that is $32 \times 0.64 = 20.5$, so A falls to 1,179.5 and B rises to 1,120.5. Had A won, the move would have been only $32 \times 0.36 = 11.5$.
+
+This update depends on the order of the votes. Models do not get tired between votes, so the arena's makers [switched in 2023](https://lmsys.org/blog/2023-12-07-leaderboard) to fitting all votes at once.
+
+**Read a gap as a win rate.** 100 points means 64 wins in 100. 10 points means 51.4 in 100. To tell that from a coin flip, the 95% range must be no wider than 1.44 points to each side, which takes about $(0.98/0.0144)^2 \approx 4{,}600$ votes between the two. So look at the range, not the rank.
+
+What the number does not say:
+
+- **It is taste, not truth.** Long answers with headings and lists win votes, which is why the arena can also [control for style](https://lmsys.org/blog/2024-08-28-style-control). Lesson [7.3](../07-llm-applications/03-build-the-test-first.md) deals with judges and their habits, and rates your own versions from pairs.
+- **They are other people's questions.** Your users may ask something else.
+- **Many tries, one shown.** [A 2025 study](https://arxiv.org/abs/2504.20879) counted 27 private variants that one company tested before a release. The best of many noisy scores is too high.
+
+## 9. The tool people use
 
 The [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) from EleutherAI fixes the prompt, the examples and the scoring rule for many tasks (command form checked on 23 December 2026):
 
@@ -237,7 +271,7 @@ SmolLM2-135M is a small base model with an Apache 2.0 licence. HellaSwag asks fo
 - `--limit 100` is for a quick test of the setup.
 - `--log_samples` saves every question and answer. Read some. A strange score is often a broken prompt.
 
-## 8. The lab
+## 10. The lab
 
 All commands start in `06-llms-from-scratch/code`. `TOK` is the `tokenizer.json` that project 6.11 saved in its `data` folder. The script takes the first 1,000 validation stories, unless you change `--stories`.
 
@@ -276,7 +310,7 @@ If the rules differ clearly, you have seen that a score without its rule means l
 
 This is a home-made test with a weakness. A wrong ending often names the wrong character, so a model can succeed by matching names.
 
-## 9. Where it breaks
+## 11. Where it breaks
 
 - **Better bits per byte is not a better assistant.** After the training of lesson 6.24, a model may describe web text *worse* and still be far more useful.
 - **The test text decides.** A model trained on stories will beat a much larger one on stories, and lose on code. Always name the text.
@@ -292,7 +326,9 @@ This is a home-made test with a weakness. A wrong ending often names the wrong c
 
 **4. Your own rule.** In the table of section 4, change one number so that " fog" wins under "sum" too. What does this change mean? (One answer: a surprise of 2.4 after the sentence. The model now finds fog the most likely ending outright.)
 
-**5. Harder.** Extend `overlap` so that it also prints the bits per byte of the flagged and of the clean stories. Use `token_nll`. Why is a lower number for the flagged stories not yet proof of memory? (Answer: flagged stories may simply be easier, because they are made of common phrases. Compare with a model that was trained without them.)
+**5. Ratings.** Model A beats B in 75 of 100 votes. How many points apart are they? (Answer: the odds are 3 to 1, and $400 \times \log_{10} 3 = 191$ points.)
+
+**6. Harder.** Extend `overlap` so that it also prints the bits per byte of the flagged and of the clean stories. Use `token_nll`. Why is a lower number for the flagged stories not yet proof of memory? (Answer: flagged stories may simply be easier, because they are made of common phrases. Compare with a model that was trained without them.)
 
 ## Check yourself
 
@@ -320,6 +356,7 @@ You do not know. One changed word can hide a short copy, and reworded questions 
 - An average over all tokens can hide a new skill completely.
 - Multiple-choice scores depend on the scoring rule. In our example three rules gave three winners.
 - Word-run overlap finds plain copies and misses changed ones. A zero is not a proof.
+- Report each language apart. An arena rating is a win rate among its voters, so turn a gap into a percentage before you trust it.
 - Write down the rule, the prompt, the number of questions, the range and the test text with every score.
 
 **Next: [6.28 Final project](28-final-project.md).** You get a budget of compute, and use everything in this course to choose, train, shrink and judge one model.

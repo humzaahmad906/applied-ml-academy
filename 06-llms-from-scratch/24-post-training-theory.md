@@ -293,7 +293,37 @@ trainer.train()
 
 It puts one output on top of the model for you. The [list of trainers](https://huggingface.co/docs/trl/index) has GRPO and DPO, but no PPO.
 
-## 9. Where the theory stops
+## 9. After the release: learning new things
+
+Your assistant is live. Then a law changes, a product gets a new name, and users ask about both. The weights still hold the world as it was on the last day of the training data. Chatting does not change them. Can we just keep training on what is new? This is called **continual learning**, and the simple way fails.
+
+**By hand.** Two weights start at $(0, 0)$, where the old skill is perfect. Its loss is $10 w_1^2 + 0.1 w_2^2$, so it depends strongly on $w_1$ and hardly on $w_2$. The new task has the loss $(w_1 + w_2 - 1)^2$. Any point with $w_1 + w_2 = 1$ solves it.
+
+- **Train on the new task only.** The slope is the same for both weights, so they move together and stop at $(0.5,\ 0.5)$. The old loss is now $10 \times 0.25 + 0.1 \times 0.25 = 2.525$.
+- **Look for the point that hurts least.** Among the solutions, the old loss is lowest at $w_1 = 1/101$ and $w_2 = 100/101$. It is 0.099, about 25 times lower, and the new task is solved just as well.
+
+A good solution existed. The new data alone could not point to it. Something must speak for the old skills:
+
+- **Replay:** mix old training examples into every batch. Simple, and the first thing to try.
+- **A price on moving weights that matter**, as with $w_1$ here. [Kirkpatrick et al.](https://arxiv.org/abs/1612.00796) estimate how important each weight was for the old task.
+- **New weights for the new task**, such as a LoRA adapter (lesson [7.14](../07-llm-applications/14-lora.md)). Switch it off, and the old model is back.
+
+**New facts are a special case.** [Gekhman et al.](https://arxiv.org/abs/2405.05904) fine-tuned a model on facts it did not know. It learned them slowly, and once it had, it made up more answers to other questions. So first ask where the new thing should live:
+
+| What is new | Where to put it |
+|---|---|
+| Facts that change, or need a source | Outside the weights: search at question time (lesson [7.4](../07-llm-applications/04-keyword-search-bm25.md) onwards) |
+| Something about one user | A memory store (lesson [8.5](../08-ai-agents-security/05-memory.md)) |
+| A format, a tone, a task | A small fine-tune or an adapter |
+| A new language or field | More pretraining on it, with old text mixed in, then post-training again |
+
+**Do not train live on what users do.** Thumbs and clicks are one more learned reward, with all the faults of section 6, and strangers can push them on purpose. Collect them, check them, train a *candidate*, and compare it with the live model.
+
+That comparison needs two numbers after each update: the score on the new task, and the *drop* on a fixed set of old tests. Suppose the new task goes from 40 to 75 and an old one from 80 to 71. The gain of 35 is easy to report. The loss of 9 is the one people forget. Lesson [7.19](../07-llm-applications/19-did-it-get-better.md) shows how to test for lost skills.
+
+This is not a solved problem. A [survey from March 2026](https://arxiv.org/abs/2603.12658) reports progress in some settings, but says that adding knowledge smoothly is still a basic open problem.
+
+## 10. Where the theory stops
 
 **1. Old skills can fade.** The price is paid on the prompts you train on, and nowhere else. InstructGPT got worse on some public tests after PPO. A larger KL price did not fully repair it. Mixing some pretraining text into the updates worked better.
 
@@ -336,6 +366,7 @@ It limits the harm. It does not raise the best quality you can reach. For that y
 - With a price $\beta$ on distance, the best policy is the reference times $e^{r/\beta}$. Every other policy misses the top by exactly $\beta$ times its KL to that target.
 - PPO climbs towards it from samples. DPO and GRPO remove machinery, not the objective.
 - Pushed far enough, a learned reward keeps rising while quality falls. Only a better reward raises the peak.
+- Training on new data alone damages old skills. Mix in old data, keep changing facts outside the weights, and measure the loss next to the gain.
 
 **Next: [6.25 Distillation](25-distillation.md).** Here a reward drew the target. Next, a bigger model does, at every single token.
 

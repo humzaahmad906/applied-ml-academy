@@ -188,6 +188,25 @@ The model moves towards whatever its right answers have *in common that its wron
 
 The factor $p(1-p)$ says which questions teach. At $p = 0.5$ it is 0.25. At $p = 0.05$ it is 0.0475, and at 0 or 1 nothing is learned. The reward can only strengthen behaviour that already happens sometimes.
 
+### The simplest version: keep the right ones
+
+You can use this without any reinforcement learning code. The loop is called **expert iteration**:
+
+1. Sample several answers to each question from the current model.
+2. Keep the ones that pass the check.
+3. Fine-tune on them, with the ordinary loss of lesson 6.24.
+4. Repeat with the new model.
+
+Why does it work? Fine-tuning pushes along $g$ for every kept answer, and a wrong answer adds nothing. Averaged over all samples, the first push is $p\, g_R$, and that is $\nabla p$ from above. **The first step of expert iteration is a policy gradient step.** After that the two part. Expert iteration keeps training on the same answers, while the policy gradient samples new ones. And it never pushes *down* on wrong answers.
+
+**Easy questions take over.** Sample 8 answers each. A question with $p = 0.9$ gives 7.2 kept answers on average, one with $p = 0.1$ gives 0.8. The easy one gets 9 times the weight, and there is little left to learn from it. So keep at most a few *different* answers per question. The hard one yields at least one answer with chance $1 - 0.9^8 = 57\%$. If training lifts it to $p = 0.3$, the next round gives 2.4. This is why you repeat.
+
+**Lucky answers get in.** Take multiple choice with four options. The model knows half of the questions and gets those right 90% of the time. On the others it guesses, and is right 25% of the time. Of the kept answers, $0.125 / (0.45 + 0.125) = 22\%$ are guesses with invented reasoning. Prefer questions where a guess rarely hits, and read a sample of what you keep.
+
+The name comes from [work on board games](https://arxiv.org/abs/1705.08439) (2017), where a tree search played the expert. For language models, [STaR](https://arxiv.org/abs/2203.14465) (2022) added a trick for failed questions: show the model the right answer, and let it write the reasoning. [Yuan et al.](https://arxiv.org/abs/2308.01825) pooled correct samples from several models, and report 49.3% on GSM8K for a 7B model, against 35.9% with plain fine-tuning. More *different* solutions helped more.
+
+Try this before GRPO. It needs only a sampler, a check and the trainer you already have.
+
 ### DAPO: four repairs
 
 [DAPO](https://arxiv.org/abs/2503.14476) (2025) lists what went wrong with plain GRPO on long chains, and changes four things.
@@ -306,7 +325,7 @@ There is no difference between right and wrong answers to learn from. The factor
 - Written steps give a model more passes in a row. Long chains need a model that catches its own mistakes.
 - Voting strengthens the most common answer, right or wrong. Shared mistakes put a ceiling on it.
 - pass@n is the limit for a perfect verifier. A real one can be fooled, and more search finds the holes.
-- RLVR pushes towards what right answers have and wrong ones lack.
+- RLVR pushes towards what right answers have and wrong ones lack. Expert iteration is its simplest form: sample, keep the right ones, fine-tune, repeat.
 - More thinking is a purchase. Compare the extra accuracy with the extra tokens.
 
 **Next: [6.27 Evaluating a base model](27-evaluating-base-models.md).** How do you compare two models that do not even cut text into the same tokens?

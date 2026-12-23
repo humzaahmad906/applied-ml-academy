@@ -53,6 +53,12 @@ def dequantize_weight(q, scale):
     return (q.unflatten(-1, (-1, group)) * scale.unsqueeze(-1)).flatten(-2)
 
 
+def fake_quantize(w, bits=4, group_size=64):
+    """Rounded value going forward, gradient as if nothing was rounded (straight-through)."""
+    rounded = dequantize_weight(*quantize_weight(w, bits, group_size))
+    return w + (rounded - w).detach()
+
+
 class QuantLinear(nn.Module):
     """A linear layer that stores codes and scales, and rebuilds its weight on every call."""
 
@@ -237,6 +243,16 @@ def check():
     old = torch.tensor([[1.4, 0.3]])
     require(abs(loss_of(torch.tensor([[1.0, 0.0]]), old, H) - 0.442) < 1e-6, "loss of plain rounding")
     require(abs(loss_of(torch.tensor([[1.0, 1.0]]), old, H) - 0.202) < 1e-6, "loss after the repair")
+
+    # two steps of quantisation-aware training from the same point, section 7
+    w, seen = old.clone(), []
+    for _ in range(2):
+        w = w - 0.1 * 2 * (torch.round(w) - old) @ H
+        seen.append(torch.round(w).tolist()[0])
+    require(seen == [[2, 0], [1, 0]], "training with rounding reaches (2, 0) and jumps back")
+    w = torch.randn(4, 64, requires_grad=True)
+    fake_quantize(w).sum().backward()
+    require(torch.equal(w.grad, torch.ones(4, 64)), "the gradient ignores the rounding")
 
     # the Cholesky shortcut must repair exactly like solving for the remaining weights
     x = torch.randn(500, 12).double() @ torch.randn(12, 12).double()

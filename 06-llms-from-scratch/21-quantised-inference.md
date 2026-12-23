@@ -245,9 +245,49 @@ By hand. A group has weights $(1.0,\ 0.35)$ and the activations are $(0.1,\ 10)$
 
 The largest weight in the group is still 1.0, so the step did not change and the first weight paid nothing. With a larger $s$ it becomes the largest, the step grows, and every other weight in the group suffers. So AWQ tries several strengths and keeps the one with the smallest output error. It uses no gradients.
 
-GPTQ looks at how inputs move together, AWQ at how large each input is. Try both on your model and your data. If neither is good enough, there is **quantisation-aware training**: round the weights in every forward pass while you train, and pass the gradient through as if the rounding were not there. It needs a training run, so try it last.
+GPTQ looks at how inputs move together, AWQ at how large each input is. Try both on your model and your data. If neither is good enough, you can train again, with the rounding switched on.
 
-## 7. The KV cache
+## 7. Quantisation-aware training
+
+All methods so far repair a finished model. **Quantisation-aware training** (QAT) lets the model get used to rounding: it trains for a while with rounded weights in every forward pass.
+
+There is one obstacle. Rounding is a staircase. Move a weight a little, and the rounded value does not change, so the slope is 0 and nothing learns. The way out is a deliberate lie, the **straight-through estimator** ([Bengio and others, 2013](https://arxiv.org/abs/1308.3432)): use the rounded value going forward, and pretend going backward that the rounding was not there.
+
+```python
+def fake_quantize(w, bits=4, group_size=64):
+    rounded = dequantize_weight(*quantize_weight(w, bits, group_size))
+    return w + (rounded - w).detach()
+```
+
+The value is `rounded`. The gradient sees only `w`, because the rest is detached. The optimizer keeps the full-precision `w`, and small updates add up there until a weight crosses to the next step.
+
+**By hand.** Take the two weights of section 5, $(1.4,\ 0.3)$, with the same $H$. They round to $(1, 0)$, so $d = (-0.4,\ -0.3)$ and $E = 0.442$. The slope of $d^\top H d$ is $2Hd$:
+
+$$
+2 \times (-0.4 - 0.24,\ \ -0.32 - 0.3) = (-1.28,\ -1.24)
+$$
+
+One step with a learning rate of 0.1 gives $w = (1.528,\ 0.424)$. That rounds to $(2, 0)$, with $E = 0.162$, the best point, which GPTQ could not reach.
+
+Take one more step. Now $d = (0.6,\ -0.3)$ and the slope is $(0.72,\ 0.36)$, so $w = (1.456,\ 0.388)$, which rounds to $(1, 0)$ again. A weight near an edge can jump back and forth. So let the learning rate fall to zero, and keep the checkpoint that scores best *with* rounding.
+
+**What it costs.** You need a training run, the training data and memory for the full weights. One way to need less is to ask the unrounded model for the targets (distillation, lesson [6.25](25-distillation.md)). Google did this for Gemma 3, in [about 5,000 steps](https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/), and reports that the loss in perplexity from rounding to Q4_0 became 54% smaller. [Gemma 4](https://blog.google/innovation-and-ai/technology/developers-tools/quantization-aware-training-gemma-4/) also has QAT checkpoints, since June 2026. So look for one before you train your own.
+
+In PyTorch, [torchao](https://docs.pytorch.org/ao/stable/workflows/qat.html) swaps the layers for you. (We have not run this code. It follows the linked page, read on 23 December 2026.)
+
+```python
+from torchao.quantization import Int4WeightOnlyConfig, quantize_
+from torchao.quantization.qat import QATConfig
+
+config = Int4WeightOnlyConfig(group_size=32)
+quantize_(model, QATConfig(config, step="prepare"))     # round in every forward pass
+train(model)                                            # your usual loop
+quantize_(model, QATConfig(config, step="convert"))     # now store real 4-bit codes
+```
+
+Train with exactly the format you will ship. A model that got used to groups of 32 has not learned to live with one scale per row. And use QAT only when the test shows that GPTQ and AWQ lose too much, most likely at 4 bits and below.
+
+## 8. The KV cache
 
 With long texts and many users, the cache can be larger than the weights (lesson [7.26](../07-llm-applications/26-serving-and-cost.md)).
 
@@ -257,7 +297,7 @@ Keys and values behave differently. [KIVI](https://arxiv.org/abs/2402.02750) (20
 
 A cached key is used again by every later token, and so is its error. Test with long texts.
 
-## 8. The tools at work
+## 9. The tools at work
 
 | Tool | Choose it when |
 |---|---|
@@ -293,7 +333,7 @@ oneshot(model=model, dataset="perfectblend", splits="train[:512]", recipe=recipe
 
 `ignore=["lm_head"]` leaves the output head alone, as we did. Use your own kind of text for calibration if you can. (Tool pages checked 23 December 2026.)
 
-## 9. The lab
+## 10. The lab
 
 **What is compared.** One trained model against seven rounded copies: plain rounding with 8 and 4 bits and groups of 64 and 128, plain 4 bits with one scale per row, and GPTQ with 4 bits and both group sizes.
 
@@ -315,7 +355,7 @@ If the 8-bit rows are clearly worse than the original, suspect a bug first. Then
 
 **The logit gap** has no "good" value here. If bits per byte barely move but one logit moved a lot, find that input and read it. The gap is also the right **parity check** between two programs that hold the same quantised weights. There it should be close to zero.
 
-## 10. Where it breaks
+## 11. Where it breaks
 
 **1. The average hides the damage.** A quantised model can match on average text and fail on long sums, rare languages or strict output formats. Test your own task (lesson [7.3](../07-llm-applications/03-build-the-test-first.md)), not only bits per byte.
 
@@ -355,6 +395,7 @@ They rewrite W x as two other factors with the same product, chosen so that roun
 - One outlier takes the precision away from its neighbours. Groups contain it, SmoothQuant moves it, rotations spread it.
 - GPTQ rounds one weight at a time and lets the others cancel the error: $d_r = -e H_{rr}^{-1} H_{ri}$. It is greedy, not optimal.
 - AWQ gives finer steps to weights that meet large activations.
+- Quantisation-aware training rounds in the forward pass and ignores the rounding in the backward pass. It costs a training run.
 - Check quality on held-out text and on your own task, and time it on the real machine.
 
 **Next: [6.22 Serving internals](22-serving-internals.md).** How one server shares its memory between many users.

@@ -237,7 +237,47 @@ Inputs are `[batch, heads, T, d_head]`; our `TinyLM` calls it when `fused_attent
 
 The order at work: call SDPA, compile the model, profile, and only then consider writing a kernel.
 
-## 9. The lab: memory and time as the context grows
+## 9. One level down: warps, and a kernel in Triton
+
+When a profile shows a slow step that no library covers, you write a kernel. For that you need to know how an SM works through its threads.
+
+**Threads run in groups of 32, called warps.** All 32 [run the same code in step](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html). If an `if` sends half of them one way and half the other, the warp does both branches in turn, with the other half switched off. Two branches of 10 cycles cost 20. That is why GPU code prefers "compute both, then select", like `np.where` in section 7.
+
+**Waiting is hidden by having other work.** Say a warp computes for 10 cycles, then waits 500 for HBM (example values). One warp keeps the SM busy $10/510 = 2\%$ of the time. With 51 warps taking turns, somebody is always ready. With 32 it is $320/510 = 63\%$.
+
+The share of warp places in use is called **occupancy**. An H100 SM has [64 places, and 65,536 registers](https://docs.nvidia.com/cuda/hopper-tuning-guide/index.html). Now $65{,}536 / (64 \times 32) = 32$, so a kernel that needs more than 32 registers per thread cannot fill all places. At 64 registers only 32 warps fit. This is a second reason to batch: small work leaves places empty. But full is not always faster, since more warps also share the same bandwidth.
+
+**Triton** is a Python-like language in which you write for a *block* of data, and the compiler deals with threads and warps. On GPUs, `torch.compile` itself [builds on it](https://docs.pytorch.org/docs/2.16/user_guide/torch_compiler/torch.compiler.html). Here is the fused `relu(x) + b` of section 4:
+
+```python
+import torch
+import triton
+import triton.language as tl
+
+@triton.jit
+def relu_add_kernel(x_ptr, b_ptr, out_ptr, n, BLOCK: tl.constexpr):
+    start = tl.program_id(axis=0) * BLOCK                  # which block is mine?
+    offsets = start + tl.arange(0, BLOCK)
+    mask = offsets < n                                     # the last block may be ragged
+    x = tl.load(x_ptr + offsets, mask=mask)
+    b = tl.load(b_ptr + offsets, mask=mask)
+    y = tl.where(x > 0, x, 0.0) + b                        # stays on the chip
+    tl.store(out_ptr + offsets, y, mask=mask)
+
+def relu_add(x, b, block=1024):                            # x, b: contiguous, same shape, on the GPU
+    out = torch.empty_like(x)
+    grid = (triton.cdiv(x.numel(), block),)                # how many blocks to start
+    relu_add_kernel[grid](x, b, out, x.numel(), BLOCK=block)
+    return out
+```
+
+Two loads and one store: the $3n$ of section 4. (This code was not run for the lesson. It needs a supported GPU, and follows the [Triton tutorial](https://triton-lang.org/main/getting-started/tutorials/01-vector-add.html).)
+
+`tiled_attention_np` carries over almost line by line. The loop over `i0` disappears, because each query block becomes one program with its own `program_id`. The loop over `j0` stays. `@` becomes `tl.dot`, which can use the **tensor cores**, the special matrix units behind the 989.5 TFLOPS of section 3.
+
+If you write one, first compare its output with plain PyTorch, also for a length that is not a multiple of the block. Then time it as in the next section, against `torch.compile`. If the compiler is as fast, delete your kernel.
+
+## 10. The lab: memory and time as the context grows
 
 **What is compared.** Three ways to compute the same causal attention, forward and backward: `plain_attention` (builds the full matrix), `fused_attention` (SDPA with `is_causal=True`), and with `--compile`, `plain_attention` through `torch.compile`.
 
@@ -255,7 +295,7 @@ The order at work: call SDPA, compile the model, profile, and only then consider
 - **Times.** At $T = 256$ plain may even win, since launch overhead dominates small work. Watch how times grow. A row where plain runs out of memory and SDPA does not is the lesson in one line.
 - **On a CPU**, do not draw GPU conclusions: the HBM-against-SRAM story is a GPU story.
 
-## 10. Where it breaks
+## 11. Where it breaks
 
 **The arithmetic is still quadratic.** Memory is now linear in $T$, but scores and values still cost about $4T^2 d$ FLOPs per layer (lesson 6.7). At very long contexts time grows with $T^2$ again. Changing that needs a different model: windows in [lesson 6.13](13-smaller-attention.md), linear attention and state space models in [lesson 6.15](15-hybrids.md).
 
@@ -308,6 +348,7 @@ It probably fell back to the math backend, which builds the full matrix. Force a
 - On a GPU most operations are limited by bytes moved, not FLOPs. Intensity against the ridge point (about 295 FLOPs per byte for a dense bfloat16 H100) tells you which.
 - Plain attention writes and rereads a $T \times T$ matrix, so it is memory-bound and its memory grows with $T^2$.
 - The online softmax keeps a running maximum, sum and output, rescaled by $e^{m - m'}$ when the maximum rises. It is exact in any block order.
+- A GPU hides waiting by switching between warps of 32 threads. Triton lets you write a kernel block by block.
 - FlashAttention tiles so scores never leave the chip, and recomputes them in the backward pass from one log-sum-exp per row. Memory becomes linear in $T$; FLOPs stay quadratic.
 
 **Next: 6.13 Smaller attention.** The scores are gone, but the keys and values remain, and while decoding they fill memory. We share them between heads, compress them, and cut them off with a window.

@@ -286,7 +286,37 @@ It trains on the first 100 MB of the training file (change it with `--train-mb`)
 
 **The tokenizer is frozen.** Once a model is trained, its embedding rows and output scores are tied to these exact ids. You cannot add a better tokenizer later without training at least those layers again, and usually much more. Two models with different tokenizers cannot share a draft model for speculative decoding (lesson 6.23) without extra work. So choose the tokenizer as carefully as the model.
 
-Other methods exist. Unigram, in the SentencePiece library ([Kudo, 2018](https://arxiv.org/abs/1804.10959)), chooses pieces by likelihood instead of merging, but byte-level BPE is the common choice for large models.
+## 12. Other ways to cut, and models that do not cut
+
+Byte-level BPE is the common choice for large models. You will meet two others.
+
+**WordPiece** is the tokenizer of BERT ([lesson 6.8b](08b-encoders.md)). It merges pairs too, but it does not take the most common one. Google never published its training code. The [usual description](https://huggingface.co/learn/llm-course/chapter6/6) is this score:
+
+$$
+\text{score}(a, b) = \frac{\text{count}(ab)}{\text{count}(a) \times \text{count}(b)}
+$$
+
+Pieces inside a word are marked with `##`, so "low" starts as `l ##o ##w`. Take the corpus of section 3. The pair (##s, ##t) scores $9 / (9 \times 9) = 0.111$. The pair (w, ##i), from "widest", scores $3 / (3 \times 3) = 0.333$, because in this corpus a "w" at the start of a word is always followed by "i". So WordPiece merges a pair seen 3 times before one seen 9 times. It asks which letters *belong* together, not which are common.
+
+To encode, it takes the longest piece in the vocabulary that fits the start of the word, then goes on with the rest. With `low` and `##est`, "lowest" becomes `low ##est`. If the rest cannot be covered, the *whole word* becomes `[UNK]`.
+
+**Unigram** ([Kudo, 2018](https://arxiv.org/abs/1804.10959)) works from the other end. It starts with far too many pieces, gives each a probability, and again and again deletes those that the text misses least. A word is cut in the most likely way. Say `low` has 0.05, `est` 0.04, `lo` 0.02 and `west` 0.01. Then "lowest" as `low est` has $0.05 \times 0.04 = 0.002$, and as `lo west` only $0.0002$. The first cut wins.
+
+**SentencePiece** is not a third method. It is [a library](https://arxiv.org/abs/1808.06226) with both BPE and Unigram. It reads raw text, without cutting it into words first, and writes a space as `▁`. That helps with languages that put no spaces between words.
+
+### No tokenizer at all
+
+Why not feed bytes to the model and avoid all the trouble of section 11? [ByT5](https://arxiv.org/abs/2105.13626) did, and coped better with spelling mistakes. The price is length. At 4 bytes per token, the sequence is 4 times longer, and attention has 16 times as many pairs.
+
+The way out is two sizes of model. A small one reads every byte and joins neighbours into **patches**. The large one runs once per patch. With 1,000 bytes and patches of 4 bytes on average, it takes 250 steps, as many as with tokens. Where should a patch end?
+
+- After a fixed number of bytes ([MEGABYTE](https://arxiv.org/abs/2305.07185)).
+- Where the next byte is hard to guess, so that easy text gets long patches ([Byte Latent Transformer](https://arxiv.org/abs/2412.09871)).
+- Where the model itself learns to cut ([H-Net](https://arxiv.org/abs/2507.07955)).
+
+You need not start from zero. [Bolmo](https://arxiv.org/abs/2512.15586) (December 2025) turned a finished token model into a byte model, with less than 1% of a typical pretraining budget. Its authors report scores that match token models on standard tests, and better ones on tasks about single characters.
+
+Consider such a model for noisy text, or for languages your tokenizer cuts badly. For most projects tokens are still the practical choice, because training and serving tools expect them.
 
 ## Exercises
 
@@ -329,6 +359,7 @@ So that merges never cross word or punctuation edges. Otherwise the vocabulary f
 - Text is cut into chunks by a pattern first, and special tokens are cut out before that, so merges never cross words or stories.
 - Compression and fertility measure a tokenizer. A bigger vocabulary means shorter sequences but a bigger embedding: 1,048,576 parameters, 18% of our model.
 - Glitch tokens, uneven numbers and expensive languages all come from the tokenizer, and the tokenizer is frozen once the model is trained.
+- WordPiece merges letters that belong together, Unigram deletes pieces it can miss, and byte models group bytes into patches inside the network.
 
 **Next: [6.3 From counts to a trained model](03-neural-next-token.md).** We replace the count table with numbers that are learned by gradient descent, and see that it lands on the same answer before it can do better.
 

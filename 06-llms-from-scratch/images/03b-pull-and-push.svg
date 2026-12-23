@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<rect width="640" height="300" fill="#ffffff"/>
+<text x="20" y="28" fill="#222">One word in the middle, a window of 2, one true pair and two drawn words</text>
+<g text-anchor="middle">
+<rect x="98" y="46" width="408" height="50" fill="none" stroke="#888" stroke-dasharray="5 4"/>
+<g fill="#fbeee0" stroke="#c07a2c"><rect x="106" y="54" width="72" height="34"/><rect x="186" y="54" width="72" height="34"/><rect x="346" y="54" width="72" height="34"/><rect x="426" y="54" width="72" height="34"/></g>
+<rect x="266" y="54" width="72" height="34" fill="#e8eef7" stroke="#4a6fa5" stroke-width="2"/>
+<rect x="514" y="54" width="72" height="34" fill="#f4f4f4" stroke="#aaa"/>
+<g fill="#222"><text x="142" y="76">the</text><text x="222" y="76">small</text><text x="302" y="76">cat</text><text x="382" y="76">drinks</text><text x="462" y="76">warm</text><text x="550" y="76">milk</text></g>
+<rect x="262" y="180" width="80" height="38" fill="#e8eef7" stroke="#4a6fa5" stroke-width="2"/><text x="302" y="204" fill="#222">v of cat</text>
+<rect x="76" y="180" width="110" height="38" fill="#eaf5ea" stroke="#4d8b57"/><text x="131" y="204" fill="#222">u of drinks</text>
+<rect x="446" y="140" width="120" height="38" fill="#f7e9e9" stroke="#b05050"/><text x="506" y="164" fill="#222">u of engine</text>
+<rect x="446" y="220" width="120" height="38" fill="#f7e9e9" stroke="#b05050"/><text x="506" y="244" fill="#222">u of seven</text>
+</g>
+<path d="M302 90V176" stroke="#4a6fa5" stroke-width="1.5" fill="none"/>
+<g stroke="#4d8b57" stroke-width="2" fill="none"><path d="M196 199H252"/></g>
+<path d="M200 193l-10 6 10 6zM248 193l10 6-10 6z" fill="#4d8b57"/>
+<g stroke="#b05050" stroke-width="2" fill="none" stroke-dasharray="6 4"><path d="M350 190L438 162M350 208L438 236"/></g>
+<text x="131" y="240" text-anchor="middle" fill="#4d8b57" font-size="12">seen together: pull</text>
+<text x="506" y="278" text-anchor="middle" fill="#b05050" font-size="12">drawn at random: push away</text>
+</svg>

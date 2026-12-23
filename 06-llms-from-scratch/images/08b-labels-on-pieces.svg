@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<rect width="680" height="270" fill="#ffffff"/>
+<text x="20" y="28" fill="#222">Labels belong to words, the model sees pieces</text>
+<g text-anchor="middle">
+<g fill="#e8eef7" stroke="#4a6fa5"><rect x="150" y="48" width="60" height="32"/><rect x="214" y="48" width="124" height="32"/><rect x="342" y="48" width="60" height="32"/><rect x="406" y="48" width="188" height="32"/></g>
+<g fill="#222"><text x="180" y="69">Maria</text><text x="276" y="69">Lopez</text><text x="372" y="69">joined</text><text x="500" y="69">Zenbanq</text></g>
+<g fill="#222" font-size="12"><text x="180" y="98">B-PER</text><text x="276" y="98">I-PER</text><text x="372" y="98">O</text><text x="500" y="98">B-ORG</text></g>
+<g stroke="#888"><path d="M180 104V132M276 104L246 132M372 104V132M500 104L438 132" fill="none"/></g>
+<g fill="#fbeee0" stroke="#c07a2c"><rect x="86" y="138" width="60" height="32"/><rect x="150" y="138" width="60" height="32"/><rect x="214" y="138" width="60" height="32"/><rect x="278" y="138" width="60" height="32"/><rect x="342" y="138" width="60" height="32"/><rect x="406" y="138" width="60" height="32"/><rect x="470" y="138" width="60" height="32"/><rect x="534" y="138" width="60" height="32"/><rect x="598" y="138" width="60" height="32"/></g>
+<g fill="#222"><text x="116" y="159">[CLS]</text><text x="180" y="159">Maria</text><text x="244" y="159">Lo</text><text x="308" y="159">##pez</text><text x="372" y="159">joined</text><text x="436" y="159">Zen</text><text x="500" y="159">##ban</text><text x="564" y="159">##q</text><text x="628" y="159">[SEP]</text></g>
+<g fill="#eaf5ea" stroke="#4d8b57"><rect x="150" y="190" width="60" height="32"/><rect x="214" y="190" width="60" height="32"/><rect x="342" y="190" width="60" height="32"/><rect x="406" y="190" width="60" height="32"/></g>
+<g fill="#222" font-size="13"><text x="180" y="211">B-PER</text><text x="244" y="211">I-PER</text><text x="372" y="211">O</text><text x="436" y="211">B-ORG</text></g>
+<g fill="#999" font-size="13"><text x="116" y="211">-100</text><text x="308" y="211">-100</text><text x="500" y="211">-100</text><text x="564" y="211">-100</text><text x="628" y="211">-100</text></g>
+</g>
+<g fill="#222"><text x="20" y="69">words</text><text x="20" y="159">pieces</text><text x="20" y="211">targets</text></g>
+<text x="20" y="252" fill="#555" font-size="12">The first piece of a word carries its label. The loss skips every position marked -100.</text>
+</svg>
