@@ -50,7 +50,7 @@ image = image.resize(shape, Image.Resampling.BILINEAR)
 trimap = trimap.resize(shape, Image.Resampling.NEAREST)
 ```
 
-If we flip the photo for augmentation (lesson [5.16](16-transfer-learning.md)), the mask must flip with it. The code throws one coin and uses it for both. Changes of brightness touch the photo only.
+If we flip the photo for augmentation (lesson [5.16](16-transfer-learning.md)), the mask must flip with it. The code throws one coin and uses it for both.
 
 ## 3. Score a mask
 
@@ -126,7 +126,7 @@ So do both. An **encoder** shrinks the picture and learns *what*. A **decoder** 
 
 ![Encoder on the left, decoder on the right, three skips across](images/19-unet.svg)
 
-This is the **U-Net**, named after the shape of the drawing. It was [published in 2015](https://arxiv.org/abs/1505.04597) for medical images. It returns in lesson [5.22](22-diffusion.md), where it removes noise from pictures.
+This is the **U-Net**, named after the shape of the drawing. It was [published in 2015](https://arxiv.org/abs/1505.04597) for medical images. It returns in lesson [5.22](22-diffusion.md).
 
 These skips are not the residual connections of lesson [5.15](15-residual-networks.md). A residual connection **adds** its input to the output, to make deep networks easier to train. A U-Net skip **joins** the two maps side by side as extra channels, to bring back the detail. The next convolution learns how to combine them.
 
@@ -141,7 +141,7 @@ Use the rule of lesson 5.14: each layer adds (kernel - 1) times the current step
 | pool, two convolutions | 4 | 16, then 32 |
 | pool, two convolutions | 8 | 36, then 68 |
 
-A cell at the bottom sees 68 of the 128 pixels on each side. The decoder's own convolutions widen this a little more, to about 100. So the output still cannot use the whole photo. A white dog that fills the frame may get a hole in the middle, because from there the model sees only white.
+A cell at the bottom sees 68 of the 128 pixels on each side. The decoder's own convolutions widen this a little more, to about 100. A white dog that fills the frame may get a hole in the middle, because from there the model sees only white.
 
 ## 5. Growing a picture back
 
@@ -250,7 +250,7 @@ The third one is serious. The dataset's authors removed photos where the pet was
 - *The range includes zero.* You have not shown that skips help. That is possible here: the pets are large and the unclear edge is not scored. Report "no clear difference at this size".
 - *Seeds of one model differ more than the two models do.* Run more seeds before you claim anything.
 
-The script also prints the ten worst test images. Sort them into kinds: a pet in the colour of the floor, a very small pet, two pets, a wrong label.
+The script also prints the ten worst test images. Look at them and sort them by cause.
 
 ## 9. Where it breaks
 
