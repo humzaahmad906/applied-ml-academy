@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="An 8 by 8 grid on a 64 pixel picture. The cell in column 3, row 2 holds the centre of the object and predicts its box">
+<rect width="780" height="400" fill="#ffffff"/><text x="30" y="30" font-size="16" font-weight="bold" fill="#191919">One cell answers for one object</text>
+<rect x="30" y="50" width="320" height="320" fill="#f7f7f7"/>
+<rect x="150" y="130" width="40" height="40" fill="#257de0" fill-opacity="0.35"/>
+<path d="M30 50 V370 M30 50 H350 M70 50 V370 M30 90 H350 M110 50 V370 M30 130 H350 M150 50 V370 M30 170 H350 M190 50 V370 M30 210 H350 M230 50 V370 M30 250 H350 M270 50 V370 M30 290 H350 M310 50 V370 M30 330 H350 M350 50 V370 M30 370 H350 " stroke="#bbbbbb" stroke-width="1" fill="none"/>
+<rect x="140" y="90" width="80" height="120" fill="none" stroke="#d9482b" stroke-width="3"/>
+<circle cx="180" cy="150" r="5" fill="#191919"/>
+<text x="190" y="390" font-size="13" fill="#666666" text-anchor="middle">64 pixels, 8 cells of 8 pixels each</text>
+<text x="390" y="72" font-size="14" font-weight="bold" fill="#191919">The object (red)</text>
+<text x="390" y="94" font-size="14" font-weight="normal" fill="#191919">centre (30, 20), size 16 x 24</text>
+<text x="390" y="128" font-size="14" font-weight="bold" fill="#191919">Its cell (blue)</text>
+<text x="390" y="150" font-size="14" font-weight="normal" fill="#191919">30 / 8 = 3.75: column 3, dx = 0.75</text>
+<text x="390" y="172" font-size="14" font-weight="normal" fill="#191919">20 / 8 = 2.5: row 2, dy = 0.5</text>
+<text x="390" y="206" font-size="14" font-weight="bold" fill="#191919">What the cell must output</text>
+<text x="390" y="228" font-size="14" font-weight="normal" fill="#191919">class marks: 1 for the right class, 0 for the rest</text>
+<text x="390" y="250" font-size="14" font-weight="normal" fill="#191919">dx, dy = 0.75, 0.5</text>
+<text x="390" y="272" font-size="14" font-weight="normal" fill="#191919">log(16 / 8), log(24 / 8) = 0.693, 1.099</text>
+<text x="390" y="306" font-size="14" font-weight="bold" fill="#191919">The other 63 cells</text>
+<text x="390" y="328" font-size="14" font-weight="normal" fill="#191919">class marks: all 0. No box is asked for.</text>
+</svg>

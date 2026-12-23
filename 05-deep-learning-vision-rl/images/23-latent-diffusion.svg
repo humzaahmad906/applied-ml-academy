@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#445"/></marker></defs>
+<rect width="860" height="400" fill="#fff"/>
+<text x="25" y="28" font-weight="bold">1. Train the autoencoder, then freeze it</text>
+<g stroke="#445">
+<rect x="25" y="45" width="120" height="48" fill="#dbe9f6"/><rect x="205" y="45" width="120" height="48" fill="#dff0dc"/><rect x="385" y="45" width="90" height="48" fill="#fbe5cf"/><rect x="535" y="45" width="120" height="48" fill="#dff0dc"/><rect x="715" y="45" width="120" height="48" fill="#dbe9f6"/>
+</g>
+<g text-anchor="middle"><text x="85" y="74">real picture</text><text x="265" y="74">encoder</text><text x="430" y="74">latent</text><text x="595" y="74">decoder</text><text x="775" y="74">same picture</text></g>
+<line x1="25" y1="118" x2="835" y2="118" stroke="#ccc"/>
+<text x="25" y="146" font-weight="bold">2. Train the denoiser on latents</text>
+<g stroke="#445">
+<rect x="25" y="163" width="120" height="48" fill="#dbe9f6"/><rect x="205" y="163" width="120" height="48" fill="#eef0f3"/><rect x="385" y="163" width="90" height="48" fill="#fbe5cf"/><rect x="535" y="163" width="120" height="48" fill="#dff0dc"/><rect x="715" y="163" width="120" height="48" fill="#f6dfe6"/>
+</g>
+<g text-anchor="middle"><text x="85" y="192">real picture</text><text x="265" y="192">frozen encoder</text><text x="430" y="192">+ noise</text><text x="595" y="192">denoiser</text><text x="775" y="192">guessed noise</text><text x="595" y="230" font-size="12">also gets the level, and the label (sometimes hidden)</text></g>
+<line x1="25" y1="248" x2="835" y2="248" stroke="#ccc"/>
+<text x="25" y="276" font-weight="bold">3. Draw</text>
+<g stroke="#445">
+<rect x="25" y="293" width="120" height="48" fill="#d5d8dd"/><rect x="205" y="293" width="150" height="48" fill="#dff0dc"/><rect x="415" y="293" width="90" height="48" fill="#fbe5cf"/><rect x="555" y="293" width="110" height="48" fill="#dff0dc"/><rect x="715" y="293" width="120" height="48" fill="#dbe9f6"/>
+</g>
+<g text-anchor="middle"><text x="85" y="322">noise</text><text x="280" y="322">denoiser</text><text x="460" y="322">latent</text><text x="610" y="322">decoder</text><text x="775" y="322">new picture</text><text x="280" y="362" font-size="12">many steps, with and without the label</text><text x="610" y="362" font-size="12">once</text></g>
+<g stroke="#445" stroke-width="2" marker-end="url(#a)">
+<line x1="147" y1="69" x2="201" y2="69"/><line x1="327" y1="69" x2="381" y2="69"/><line x1="477" y1="69" x2="531" y2="69"/><line x1="657" y1="69" x2="711" y2="69"/>
+<line x1="147" y1="187" x2="201" y2="187"/><line x1="327" y1="187" x2="381" y2="187"/><line x1="477" y1="187" x2="531" y2="187"/><line x1="657" y1="187" x2="711" y2="187"/>
+<line x1="147" y1="317" x2="201" y2="317"/><line x1="357" y1="317" x2="411" y2="317"/><line x1="507" y1="317" x2="551" y2="317"/><line x1="667" y1="317" x2="711" y2="317"/>
+</g>
+</svg>

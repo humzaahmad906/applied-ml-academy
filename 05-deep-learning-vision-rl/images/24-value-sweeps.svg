@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 235" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Values in a three by three grid after each of four sweeps">
+<rect width="800" height="235" fill="#ffffff"/>
+<text x="107.5" y="28" text-anchor="middle" font-size="16" fill="#222">After sweep 1</text>
+<rect x="22" y="42" width="57" height="52" fill="#f5f5f5" stroke="#555"/>
+<text x="50.5" y="74" text-anchor="middle" font-size="16" fill="#222">0</text>
+<rect x="79" y="42" width="57" height="52" fill="#f5f5f5" stroke="#555"/>
+<text x="107.5" y="74" text-anchor="middle" font-size="16" fill="#222">0</text>
+<rect x="136" y="42" width="57" height="52" fill="#f5f5f5" stroke="#555"/>
+<text x="164.5" y="74" text-anchor="middle" font-size="16" fill="#222">0</text>
+<rect x="22" y="94" width="57" height="52" fill="#f5f5f5" stroke="#555"/>
+<text x="50.5" y="126" text-anchor="middle" font-size="16" fill="#222">0</text>
+<rect x="79" y="94" width="57" height="52" fill="#f5f5f5" stroke="#555"/>
+<text x="107.5" y="126" text-anchor="middle" font-size="16" fill="#222">0</text>
+<rect x="136" y="94" width="57" height="52" fill="#ffd98a" stroke="#555"/>
+<text x="164.5" y="126" text-anchor="middle" font-size="16" fill="#222">1</text>
+<rect x="22" y="146" width="57" height="52" fill="#f5f5f5" stroke="#555"/>
+<text x="50.5" y="178" text-anchor="middle" font-size="16" fill="#222">0</text>
+<rect x="79" y="146" width="57" height="52" fill="#ffd98a" stroke="#555"/>
+<text x="107.5" y="178" text-anchor="middle" font-size="16" fill="#222">1</text>
+<rect x="136" y="146" width="57" height="52" fill="#2f9e58" stroke="#555"/>
+<text x="164.5" y="178" text-anchor="middle" font-size="16" fill="#fff">goal</text>
+<text x="302.5" y="28" text-anchor="middle" font-size="16" fill="#222">After sweep 2</text>
+<rect x="217" y="42" width="57" height="52" fill="#f5f5f5" stroke="#555"/>
+<text x="245.5" y="74" text-anchor="middle" font-size="16" fill="#222">0</text>
+<rect x="274" y="42" width="57" height="52" fill="#f5f5f5" stroke="#555"/>
+<text x="302.5" y="74" text-anchor="middle" font-size="16" fill="#222">0</text>
+<rect x="331" y="42" width="57" height="52" fill="#ffd98a" stroke="#555"/>
+<text x="359.5" y="74" text-anchor="middle" font-size="16" fill="#222">0.9</text>
+<rect x="217" y="94" width="57" height="52" fill="#f5f5f5" stroke="#555"/>
+<text x="245.5" y="126" text-anchor="middle" font-size="16" fill="#222">0</text>
+<rect x="274" y="94" width="57" height="52" fill="#ffd98a" stroke="#555"/>
+<text x="302.5" y="126" text-anchor="middle" font-size="16" fill="#222">0.9</text>
+<rect x="331" y="94" width="57" height="52" fill="#e3eefb" stroke="#555"/>
+<text x="359.5" y="126" text-anchor="middle" font-size="16" fill="#222">1</text>
+<rect x="217" y="146" width="57" height="52" fill="#ffd98a" stroke="#555"/>
+<text x="245.5" y="178" text-anchor="middle" font-size="16" fill="#222">0.9</text>
+<rect x="274" y="146" width="57" height="52" fill="#e3eefb" stroke="#555"/>
+<text x="302.5" y="178" text-anchor="middle" font-size="16" fill="#222">1</text>
+<rect x="331" y="146" width="57" height="52" fill="#2f9e58" stroke="#555"/>
+<text x="359.5" y="178" text-anchor="middle" font-size="16" fill="#fff">goal</text>
+<text x="497.5" y="28" text-anchor="middle" font-size="16" fill="#222">After sweep 3</text>
+<rect x="412" y="42" width="57" height="52" fill="#f5f5f5" stroke="#555"/>
+<text x="440.5" y="74" text-anchor="middle" font-size="16" fill="#222">0</text>
+<rect x="469" y="42" width="57" height="52" fill="#ffd98a" stroke="#555"/>
+<text x="497.5" y="74" text-anchor="middle" font-size="16" fill="#222">0.81</text>
+<rect x="526" y="42" width="57" height="52" fill="#e3eefb" stroke="#555"/>
+<text x="554.5" y="74" text-anchor="middle" font-size="16" fill="#222">0.9</text>
+<rect x="412" y="94" width="57" height="52" fill="#ffd98a" stroke="#555"/>
+<text x="440.5" y="126" text-anchor="middle" font-size="16" fill="#222">0.81</text>
+<rect x="469" y="94" width="57" height="52" fill="#e3eefb" stroke="#555"/>
+<text x="497.5" y="126" text-anchor="middle" font-size="16" fill="#222">0.9</text>
+<rect x="526" y="94" width="57" height="52" fill="#e3eefb" stroke="#555"/>
+<text x="554.5" y="126" text-anchor="middle" font-size="16" fill="#222">1</text>
+<rect x="412" y="146" width="57" height="52" fill="#e3eefb" stroke="#555"/>
+<text x="440.5" y="178" text-anchor="middle" font-size="16" fill="#222">0.9</text>
+<rect x="469" y="146" width="57" height="52" fill="#e3eefb" stroke="#555"/>
+<text x="497.5" y="178" text-anchor="middle" font-size="16" fill="#222">1</text>
+<rect x="526" y="146" width="57" height="52" fill="#2f9e58" stroke="#555"/>
+<text x="554.5" y="178" text-anchor="middle" font-size="16" fill="#fff">goal</text>
+<text x="692.5" y="28" text-anchor="middle" font-size="16" fill="#222">After sweep 4</text>
+<rect x="607" y="42" width="57" height="52" fill="#ffd98a" stroke="#555"/>
+<text x="635.5" y="74" text-anchor="middle" font-size="16" fill="#222">0.729</text>
+<rect x="664" y="42" width="57" height="52" fill="#e3eefb" stroke="#555"/>
+<text x="692.5" y="74" text-anchor="middle" font-size="16" fill="#222">0.81</text>
+<rect x="721" y="42" width="57" height="52" fill="#e3eefb" stroke="#555"/>
+<text x="749.5" y="74" text-anchor="middle" font-size="16" fill="#222">0.9</text>
+<rect x="607" y="94" width="57" height="52" fill="#e3eefb" stroke="#555"/>
+<text x="635.5" y="126" text-anchor="middle" font-size="16" fill="#222">0.81</text>
+<rect x="664" y="94" width="57" height="52" fill="#e3eefb" stroke="#555"/>
+<text x="692.5" y="126" text-anchor="middle" font-size="16" fill="#222">0.9</text>
+<rect x="721" y="94" width="57" height="52" fill="#e3eefb" stroke="#555"/>
+<text x="749.5" y="126" text-anchor="middle" font-size="16" fill="#222">1</text>
+<rect x="607" y="146" width="57" height="52" fill="#e3eefb" stroke="#555"/>
+<text x="635.5" y="178" text-anchor="middle" font-size="16" fill="#222">0.9</text>
+<rect x="664" y="146" width="57" height="52" fill="#e3eefb" stroke="#555"/>
+<text x="692.5" y="178" text-anchor="middle" font-size="16" fill="#222">1</text>
+<rect x="721" y="146" width="57" height="52" fill="#2f9e58" stroke="#555"/>
+<text x="749.5" y="178" text-anchor="middle" font-size="16" fill="#fff">goal</text>
+<rect x="22" y="209" width="14" height="14" fill="#ffd98a" stroke="#555"/>
+<text x="44" y="221" font-size="14" fill="#222">first sweep in which this cell hears about the goal</text>
+<text x="778" y="221" text-anchor="end" font-size="14" fill="#222">discount 0.9, no slipping</text>
+</svg>

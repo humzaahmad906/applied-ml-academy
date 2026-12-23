@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+<title id="t">From picture to class in a vision transformer</title>
+<desc id="d">A picture is cut into a grid of patches. Each patch becomes one token and gets a position added. The row of tokens passes through several blocks in which every token can look at every other token. The mean of the tokens goes to a linear layer that gives the class scores.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<rect width="760" height="300" fill="#fff"/>
+<g fill="#111" text-anchor="middle"><text x="85" y="50">picture in patches</text><text x="272" y="50">tokens</text><text x="460" y="50">blocks, repeated</text><text x="675" y="50">answer</text></g>
+<g stroke="#2b6ca3" stroke-width="1.5" fill="#d9e6f2">
+<rect x="25" y="80" width="40" height="40" fill="#f2c9a0"/><rect x="65" y="80" width="40" height="40"/><rect x="105" y="80" width="40" height="40"/>
+<rect x="25" y="120" width="40" height="40"/><rect x="65" y="120" width="40" height="40"/><rect x="105" y="120" width="40" height="40"/>
+<rect x="25" y="160" width="40" height="40"/><rect x="65" y="160" width="40" height="40"/><rect x="105" y="160" width="40" height="40" fill="#f2c9a0"/>
+<rect x="240" y="68" width="64" height="18" fill="#f2c9a0"/><rect x="240" y="104" width="64" height="18"/><rect x="240" y="194" width="64" height="18" fill="#f2c9a0"/></g>
+<g fill="#111" text-anchor="middle" font-size="12"><text x="45" y="104">1</text><text x="85" y="104">2</text><text x="125" y="104">3</text><text x="45" y="144">4</text><text x="85" y="144">5</text><text x="125" y="144">6</text><text x="45" y="184">7</text><text x="85" y="184">8</text><text x="125" y="184">9</text>
+<text x="272" y="81">1</text><text x="272" y="117">2</text><text x="272" y="162">...</text><text x="272" y="207">9</text></g>
+<rect x="370" y="68" width="180" height="144" fill="#dcebd9" stroke="#3f8a3a" stroke-width="1.5"/>
+<g fill="#111" text-anchor="middle"><text x="460" y="112">attention:</text><text x="460" y="130">every token looks at all</text><text x="460" y="168">small network:</text><text x="460" y="186">each token alone</text></g>
+<rect x="620" y="100" width="110" height="30" fill="#e8e8e8" stroke="#444"/><rect x="620" y="160" width="110" height="30" fill="#e8e8e8" stroke="#444"/>
+<g fill="#111" text-anchor="middle"><text x="675" y="120">mean of tokens</text><text x="675" y="180">class scores</text></g>
+<g stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M150 140L234 140"/><path d="M310 140L366 140"/><path d="M552 115L616 115"/><path d="M675 131L675 157"/></g>
+<g fill="#444" font-size="12" text-anchor="middle"><text x="192" y="126">same linear</text><text x="192" y="158">layer for all</text><text x="272" y="236">+ a learned position</text><text x="380" y="276">Patches 1 and 9 lie in opposite corners. In the first block they can already be compared.</text></g>
+</svg>

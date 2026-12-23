@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<title>Which numbers share one mean: a column for BatchNorm, a row for LayerNorm, part of a row for GroupNorm</title>
+<rect width="760" height="250" fill="#ffffff"/>
+<text x="182" y="24" text-anchor="middle" font-weight="bold" fill="#222">BatchNorm</text><text x="182" y="44" text-anchor="middle" fill="#555">one feature, all images</text>
+<rect x="110" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="134" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="158" y="70" width="22" height="28" fill="#2f7d5b"/>
+<rect x="182" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="206" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="230" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="110" y="100" width="22" height="28" fill="#e4e4e0"/>
+<rect x="134" y="100" width="22" height="28" fill="#e4e4e0"/>
+<rect x="158" y="100" width="22" height="28" fill="#2f7d5b"/>
+<rect x="182" y="100" width="22" height="28" fill="#e4e4e0"/>
+<rect x="206" y="100" width="22" height="28" fill="#e4e4e0"/>
+<rect x="230" y="100" width="22" height="28" fill="#e4e4e0"/>
+<rect x="110" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="134" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="158" y="130" width="22" height="28" fill="#2f7d5b"/>
+<rect x="182" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="206" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="230" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="110" y="160" width="22" height="28" fill="#e4e4e0"/>
+<rect x="134" y="160" width="22" height="28" fill="#e4e4e0"/>
+<rect x="158" y="160" width="22" height="28" fill="#2f7d5b"/>
+<rect x="182" y="160" width="22" height="28" fill="#e4e4e0"/>
+<rect x="206" y="160" width="22" height="28" fill="#e4e4e0"/>
+<rect x="230" y="160" width="22" height="28" fill="#e4e4e0"/>
+<text x="182" y="212" text-anchor="middle" fill="#555">features</text>
+<text x="412" y="24" text-anchor="middle" font-weight="bold" fill="#222">LayerNorm, RMSNorm</text><text x="412" y="44" text-anchor="middle" fill="#555">one image, all features</text>
+<rect x="340" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="364" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="388" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="412" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="436" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="460" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="340" y="100" width="22" height="28" fill="#2f7d5b"/>
+<rect x="364" y="100" width="22" height="28" fill="#2f7d5b"/>
+<rect x="388" y="100" width="22" height="28" fill="#2f7d5b"/>
+<rect x="412" y="100" width="22" height="28" fill="#2f7d5b"/>
+<rect x="436" y="100" width="22" height="28" fill="#2f7d5b"/>
+<rect x="460" y="100" width="22" height="28" fill="#2f7d5b"/>
+<rect x="340" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="364" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="388" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="412" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="436" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="460" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="340" y="160" width="22" height="28" fill="#e4e4e0"/>
+<rect x="364" y="160" width="22" height="28" fill="#e4e4e0"/>
+<rect x="388" y="160" width="22" height="28" fill="#e4e4e0"/>
+<rect x="412" y="160" width="22" height="28" fill="#e4e4e0"/>
+<rect x="436" y="160" width="22" height="28" fill="#e4e4e0"/>
+<rect x="460" y="160" width="22" height="28" fill="#e4e4e0"/>
+<text x="412" y="212" text-anchor="middle" fill="#555">features</text>
+<text x="642" y="24" text-anchor="middle" font-weight="bold" fill="#222">GroupNorm</text><text x="642" y="44" text-anchor="middle" fill="#555">one image, some features</text>
+<rect x="570" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="594" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="618" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="642" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="666" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="690" y="70" width="22" height="28" fill="#e4e4e0"/>
+<rect x="570" y="100" width="22" height="28" fill="#2f7d5b"/>
+<rect x="594" y="100" width="22" height="28" fill="#2f7d5b"/>
+<rect x="618" y="100" width="22" height="28" fill="#2f7d5b"/>
+<rect x="642" y="100" width="22" height="28" fill="#e4e4e0"/>
+<rect x="666" y="100" width="22" height="28" fill="#e4e4e0"/>
+<rect x="690" y="100" width="22" height="28" fill="#e4e4e0"/>
+<rect x="570" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="594" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="618" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="642" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="666" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="690" y="130" width="22" height="28" fill="#e4e4e0"/>
+<rect x="570" y="160" width="22" height="28" fill="#e4e4e0"/>
+<rect x="594" y="160" width="22" height="28" fill="#e4e4e0"/>
+<rect x="618" y="160" width="22" height="28" fill="#e4e4e0"/>
+<rect x="642" y="160" width="22" height="28" fill="#e4e4e0"/>
+<rect x="666" y="160" width="22" height="28" fill="#e4e4e0"/>
+<rect x="690" y="160" width="22" height="28" fill="#e4e4e0"/>
+<text x="642" y="212" text-anchor="middle" fill="#555">features</text>
+<text x="100" y="89" text-anchor="end" fill="#555">image 1</text>
+<text x="100" y="119" text-anchor="end" fill="#555">image 2</text>
+<text x="100" y="149" text-anchor="end" fill="#555">image 3</text>
+<text x="100" y="179" text-anchor="end" fill="#555">image 4</text>
+</svg>

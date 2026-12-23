@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#445"/></marker></defs>
+<rect width="860" height="330" fill="#fff"/>
+<text x="30" y="30" font-weight="bold">Training: jump to a random level, guess the noise</text>
+<g stroke="#445">
+<rect x="30" y="65" width="110" height="52" fill="#dbe9f6"/>
+<rect x="260" y="65" width="150" height="52" fill="#eef0f3"/>
+<rect x="500" y="65" width="120" height="52" fill="#dff0dc"/>
+<rect x="710" y="65" width="120" height="52" fill="#fbe5cf"/>
+</g>
+<g text-anchor="middle">
+<text x="85" y="96">real picture x0</text>
+<text x="335" y="96">noisy picture x_t</text>
+<text x="560" y="96">network</text>
+<text x="770" y="96">guessed noise</text>
+<text x="200" y="82" font-size="12">+ noise</text>
+<text x="200" y="110" font-size="12">one formula</text>
+<text x="455" y="82" font-size="12">and level t</text>
+<text x="750" y="140" font-size="12">compare with the noise we added</text>
+</g>
+<g stroke="#445" stroke-width="2" marker-end="url(#a)">
+<line x1="142" y1="91" x2="256" y2="91"/><line x1="412" y1="91" x2="496" y2="91"/><line x1="622" y1="91" x2="706" y2="91"/>
+</g>
+<line x1="30" y1="165" x2="830" y2="165" stroke="#ccc"/>
+<text x="30" y="195" font-weight="bold">Drawing: start from pure noise and walk down the levels</text>
+<g stroke="#445">
+<rect x="30" y="225" width="120" height="52" fill="#d5d8dd"/>
+<rect x="225" y="225" width="120" height="52" fill="#e0e4ea"/>
+<rect x="420" y="225" width="120" height="52" fill="#e6edf5"/>
+<rect x="710" y="225" width="120" height="52" fill="#dbe9f6"/>
+</g>
+<g text-anchor="middle">
+<text x="90" y="256">pure noise</text><text x="285" y="256">a bit less noise</text><text x="480" y="256">less again</text><text x="770" y="256">new picture</text>
+<text x="625" y="246" font-size="12">... last step goes</text><text x="625" y="273" font-size="12">all the way to clean</text>
+<text x="430" y="310" font-size="13">Each arrow: ask the network for the noise, work out the clean picture, put back less noise.</text>
+</g>
+<g stroke="#445" stroke-width="2" marker-end="url(#a)">
+<line x1="152" y1="251" x2="221" y2="251"/><line x1="347" y1="251" x2="416" y2="251"/><line x1="542" y1="251" x2="706" y2="251"/>
+</g>
+</svg>

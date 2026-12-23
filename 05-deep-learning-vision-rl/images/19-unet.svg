@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+<title id="t">The shape of our U-Net</title>
+<desc id="d">On the left, the encoder shrinks the picture from 128 to 16 pixels a side while channels grow from 16 to 128. On the right, the decoder grows it back to 128. Three horizontal arrows, the skips, carry encoder maps straight across to the decoder step of the same size.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b06a1a"/></marker></defs>
+<rect width="760" height="400" fill="#fff"/>
+<g fill="#111" text-anchor="middle" font-size="14"><text x="150" y="24">Encoder: what is it?</text><text x="610" y="24">Decoder: where is it?</text></g>
+<g fill="#d9e6f2" stroke="#2b6ca3" stroke-width="1.5">
+<rect x="50" y="45" width="200" height="44"/><rect x="100" y="130" width="150" height="44"/><rect x="150" y="215" width="100" height="44"/></g>
+<rect x="320" y="310" width="120" height="44" fill="#e8e8e8" stroke="#444" stroke-width="1.5"/>
+<g fill="#dcebd9" stroke="#3f8a3a" stroke-width="1.5">
+<rect x="510" y="45" width="200" height="44"/><rect x="510" y="130" width="150" height="44"/><rect x="510" y="215" width="100" height="44"/></g>
+<g fill="#111" text-anchor="middle">
+<text x="150" y="72">16 x 128 x 128</text><text x="175" y="157">32 x 64 x 64</text><text x="200" y="242">64 x 32 x 32</text>
+<text x="380" y="337">128 x 16 x 16</text>
+<text x="610" y="72">16 x 128 x 128</text><text x="585" y="157">32 x 64 x 64</text><text x="560" y="242">64 x 32 x 32</text></g>
+<g stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)">
+<path d="M175 89L175 128"/><path d="M200 174L200 213"/><path d="M200 259L200 332L318 332"/>
+<path d="M440 332L560 332L560 261"/><path d="M560 215L560 176"/><path d="M585 130L585 91"/></g>
+<g stroke="#b06a1a" stroke-width="2" fill="none" stroke-dasharray="7 4" marker-end="url(#b)">
+<path d="M250 67L508 67"/><path d="M250 152L508 152"/><path d="M250 237L508 237"/></g>
+<g fill="#b06a1a" text-anchor="middle" font-size="12"><text x="380" y="60">skip: join channels</text><text x="380" y="145">skip</text><text x="380" y="230">skip</text></g>
+<g fill="#444" font-size="12"><text x="184" y="113">halve</text><text x="209" y="198">halve</text><text x="209" y="300">halve</text><text x="500" y="300">double</text><text x="505" y="198">double</text><text x="530" y="113">double</text></g>
+<text x="380" y="386" text-anchor="middle" fill="#444" font-size="12">Each box is channels x height x width, after two 3x3 convolutions.</text>
+</svg>
