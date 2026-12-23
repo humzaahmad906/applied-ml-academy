@@ -120,6 +120,24 @@ With 50 replies you miss it one time in three. And if you see a broken reply, do
 
 How to grade free text, and how to test a judge before you trust it, is in lessons 7.3 and [7.11](../07-llm-applications/11-testing-rag.md). The gate itself works as in lesson 10.12: old and new on the same cases, a margin chosen before, and a list of cases that must never fail.
 
+### When no answer is right: old against new
+
+Suppose the helper also writes a short, friendly reply. There is no list of right answers, so you show a judge the old reply and the new one, and ask which is better. Lesson [7.3](../07-llm-applications/03-build-the-test-first.md) shows why you ask twice with the order swapped, and count only the pairs where both answers agree.
+
+One more trap belongs to releases. A prompt edit often makes replies *longer*, and judges tend to like long replies. Say that 100 pairs are decided, and the new prompt wins 60. Split them by length (example numbers):
+
+| Pairs | New prompt wins |
+|---|---|
+| New reply is longer: 70 | 52 (74%) |
+| New reply is shorter: 30 | 8 (27%) |
+
+The *longer* reply won $52 + 22 = 74$ of 100 times. If you give both rows the same weight, the new prompt wins $(74 + 27)/2 = 50.5\%$, which is a coin flip. The 60 was a vote for length. Researchers repaired a well-known automatic ranking [with a similar idea](https://arxiv.org/abs/2404.04475), by asking what the judge would say at equal length. For a release, make this table, and let code check the length of each reply.
+
+Two rules for the gate:
+
+- **"Better than the old one" is not "good".** Two bad replies also have a winner. Keep some yes-or-no questions with a fixed pass mark, such as "does it promise a refund?".
+- **The judge is a bundle too.** It has a prompt, a model and settings. Give it an id and store that with each result. If the judge changes, run the old pairs again before you compare with last month.
+
 ### Test 3: a small share of real traffic
 
 Your test set holds yesterday's e-mails. So start with a canary, as in lesson 10.18. One thing is different here: **who gets the new version?**
