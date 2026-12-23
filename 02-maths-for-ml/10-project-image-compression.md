@@ -191,7 +191,7 @@ The SVD pays off where the same patterns serve many examples, as in PCA. Small f
 
 ## Where it breaks
 
-**A diagonal line.** A black $n \times n$ picture with one white line from corner to corner is the identity matrix times 255. Every row is different from every other, so its rank is $n$, and all its singular values are equal. Keep $k$ of the $n$ pieces, and you keep only the share $k/n$ of the squared size. With $n = 60$ and $k = 15$, you lose $45/60 = 75\%$.
+**A diagonal line.** A black $n \times n$ picture with one white line from corner to corner is the identity matrix times 255. Each row has its white pixel in a column where every other row is black, so no row is a mix of the others. Its rank is $n$, and all its singular values are equal. Keep $k$ of the $n$ pieces, and you keep only the share $k/n$ of the squared size. With $n = 60$ and $k = 15$, you lose $45/60 = 75\%$.
 
 Turn the line level, and all the white is in one row. The rank is 1, and a single piece rebuilds it exactly. The SVD only sees repetition along rows and columns.
 
