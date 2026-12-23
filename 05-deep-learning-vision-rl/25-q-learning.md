@@ -1,6 +1,6 @@
 # 5.25 Q-learning and DQN
 
-In lesson 5.24 we computed the best way through a grid without taking a single step. We could do that because we had the list of rules: every action, every landing, every chance. Outside a textbook you rarely get that list. You act, and you see what happens.
+In lesson 5.24 we computed the best way through a grid without taking a single step. We could do that because we had the list of rules: every action, every landing, every chance. Outside a textbook you rarely get it.
 
 In this lesson the agent gets the same grid without the list. It will find the same values by walking. Then we replace its table with a network, see how that goes wrong, and repair it. The result is **DQN**, the deep Q-network.
 
@@ -240,7 +240,7 @@ The full command trains 70 agents, so read the settings first. Five variants mee
 - Look at all five scores, not only the average. One failed seed among five is a finding.
 - Read the differences from the full method seed by seed. If a part does nothing, all five differences still share one sign with chance $2 \times (1/2)^5 = 1/16$. So even five out of five is only a hint.
 - If removing a part changes nothing, report that. CartPole is small, and a repair for a problem that you do not have cannot help.
-- Compare the predicted start value with the observed one. No agent can collect more than 100 here, and with the 500-step cut at most $(1 - 0.99^{500})/0.01 = 99.3$. A prediction far above the observed value is the optimism from section 7. See whether Double DQN shrinks it, and separately whether the score improves. These are two questions.
+- Compare the predicted start value with the observed one. No agent can collect more than 100 here, and with the 500-step cut at most $(1 - 0.99^{500})/0.01 = 99.3$. A prediction far above the observed value is the optimism from section 7. See whether Double DQN shrinks it, and separately whether the score improves.
 - The "lowest check" line shows a run that rose and then collapsed.
 
 If every variant fails, first check that the network can fit one stored batch with fixed targets.
