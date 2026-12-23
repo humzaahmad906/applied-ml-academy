@@ -91,12 +91,14 @@ One trap comes from rule 2. `COPY . .` looks at *every* file in the folder. A no
 ```
 .git
 .venv
-__pycache__
-*.ipynb
-*.pt
+**/__pycache__
+**/*.ipynb
+**/*.pt
 data/
-.env
+**/.env
 ```
+
+A pattern without `**/` matches only in the top folder.
 
 The cache breaks less often, large files stay out of the image, and secrets in `.env` never reach it.
 

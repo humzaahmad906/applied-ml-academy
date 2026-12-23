@@ -319,7 +319,7 @@ docker inspect --format '{{.State.OOMKilled}}' big
 docker rm big
 ```
 
-Look for exit code 137 and the missing message. Now replace `b'x' * 200_000_000` with `bytearray(200_000_000)`. It asks for the same 200 MB, but Python gets this memory already filled with zeros, and Linux gives out real memory only when it is first written. The program may survive. So a program can ask for more than its limit and die much later, at a line that looks harmless.
+Look for exit code 137 and the missing message. Now replace `b'x' * 200_000_000` with `bytes(200_000_000)`, which means 200 MB of zeros. Python asks Linux for memory that is already zero and writes nothing into it, and Linux gives out real memory only when it is first written. The program may survive. (`bytearray(200_000_000)` does not show this: Python writes the zeros itself, so the memory is used at once.) So a program can ask for more than its limit and die much later, at a line that looks harmless.
 
 ## 9. Where it breaks
 

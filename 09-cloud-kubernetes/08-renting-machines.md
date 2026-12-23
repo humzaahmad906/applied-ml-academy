@@ -71,11 +71,11 @@ Spot machines have [their own quotas](https://docs.aws.amazon.com/AWSEC2/latest/
 
 ### Wall 2: capacity
 
-Quota is permission, not a promise. With it you can still get `InsufficientInstanceCapacity`, which means that [AWS does not have enough free machines of that type](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/troubleshooting-launch.html) at the moment. The page advises: wait a few minutes, ask for fewer machines at a time, do not name a zone, or take another type. If you must have the machine at a certain time, reserve it (section 4).
+Quota is permission, not a promise. With it you can still get `InsufficientInstanceCapacity`, which means that [AWS does not have enough free machines of that type](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/troubleshooting-launch.html) at the moment. The page advises: wait a few minutes, ask for fewer machines at a time, do not name a zone, or take another type. For a fixed date, reserve (section 4).
 
 ### Wall 3: price
 
-You could have the machine, but not for what you want to pay. On spot, a price limit that you set can block you too. The fix is another type, another region, another way of paying, or a smaller job.
+You could have the machine, but not for what you want to pay. On spot, a price limit that you set can block you too. Take another type, region or way of paying, or make the job smaller.
 
 ### Which wall is it?
 
@@ -96,7 +96,7 @@ You could have the machine, but not for what you want to pay. On spot, a price l
 | **Reservation** | Machines held for you in one zone | You pay for them, used or not | Serving that must be able to grow |
 | **Scheduled** | A block of GPUs from one date to another | You pay for the whole block, used or not | A training run with a date |
 
-A **commitment** looks like a reservation and is not one. It is a promise to spend for one or three years, for a lower price: a Savings Plan or a committed use discount. AWS's [own comparison](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html) is clear: Savings Plans reserve no capacity, and Capacity Reservations give no discount. Lesson 9.15 works out when a commitment pays.
+A **commitment** looks like a reservation and is not one. It is a promise to spend for one or three years, for a lower price: a Savings Plan or a committed use discount. AWS's [own comparison](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html) is clear: Savings Plans reserve no capacity, and Capacity Reservations give no discount. Lesson 9.15 has the sums.
 
 A reservation bills while idle. Eight H100s held for a week and not used cost $55.04 \times 168 = 9{,}246.72$ dollars.
 
@@ -360,6 +360,8 @@ The commands look at one region. The budget is free to keep. To remove it: `aws 
 
 ### The same in the other two
 
+The same things bill here: machine, disk and address. Look up their prices and set a budget first.
+
 **Azure.** Put everything in one resource group, and the end is one command:
 
 ```bash
@@ -399,20 +401,14 @@ The trap: the default network of a project may already have a rule that opens SS
 
 **3. A slower save.** A save takes 8 minutes, and a stop comes every 4 hours on average. What does Young's rule say? (Answer: $\sqrt{2 \times 8 \times 240} = 62$ minutes.)
 
-**4. Harder.** Add a two-minute warning to `simulate`: if the save fits into the warning, only the restart is lost. Compare it with saving on a clock alone.
+**4. Harder.** Add a two-minute warning to `simulate`: if the save fits into the warning, only the restart is lost. Compare it with saving on a clock alone. (Answer: put this first in the `else` branch. `begun = clock + starting; warned = next_stop - 2`, then `if save <= 2 and warned > begun: done += min(piece, warned - begun)`. With a 2-minute save, long intervals no longer hurt. With an 8-minute save, nothing changes.)
 
 ## Check yourself
 
 <details>
-<summary>Your quota is 192 vCPUs and you get InsufficientInstanceCapacity. Do you ask for more quota?</summary>
-
-No. The quota was enough. The zone has no free machine. Try another zone or type, wait, or reserve.
-</details>
-
-<details>
 <summary>A colleague bought a one-year Savings Plan to be sure of getting GPUs. What do you say?</summary>
 
-A Savings Plan lowers the price and holds no machine. For certainty they need a capacity reservation or a capacity block.
+It lowers the price and holds no machine. For certainty, reserve capacity.
 </details>
 
 <details>
