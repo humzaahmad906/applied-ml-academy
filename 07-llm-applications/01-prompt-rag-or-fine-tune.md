@@ -243,11 +243,7 @@ We did not run this comparison ourselves. The short rule is **RAG for facts, fin
 
 Give the model two full pages and ask for a bill: *a customer hires the tile cutter for 3 days and the stump grinder for 4 days. Add both deposits. What is the total?* All the facts are there, and the form is easy. Python gets this right every time, because it calculates and does not predict.
 
-We tried 30 of these, asking for the total only, and scored 0 out of 30. **Do not believe that number.** We allowed 20 tokens per reply. The model ignored the instruction, started to explain, and was cut off in the middle:
-
-> The total cost for the Slatewell 3 tile cutter for 3 days is 3 days *
-
-So the 0 measures our limit and says nothing about its arithmetic. When a score is 0% or 100%, read the replies before you explain it. The fair test, with room to work in steps, takes longer:
+How often does the model get it right when it has room to work in steps? That test takes longer:
 
 > NEEDS RUN: `python three_ways_lab.py --full`
 
