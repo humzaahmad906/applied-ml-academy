@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+  <title id="t">From a pod to a disk</title>
+  <desc id="d">Concept drawing. A pod names a claim. The claim names a storage class. The class names a driver. The driver creates a cloud disk and a volume object, which is bound to the claim.</desc>
+  <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#55626e"/></marker></defs>
+  <rect width="760" height="280" fill="#ffffff"/>
+  <text x="20" y="28" font-weight="bold" fill="#22303c">You write</text>
+  <text x="20" y="160" font-weight="bold" fill="#22303c">The cluster has or makes</text>
+  <g fill="#cfe0f0" stroke="#2f6fa8">
+    <rect x="20" y="42" width="150" height="62" rx="6"/><rect x="250" y="42" width="190" height="62" rx="6"/>
+  </g>
+  <g fill="#d9ead5" stroke="#4c7a45">
+    <rect x="560" y="42" width="180" height="62" rx="6"/><rect x="560" y="176" width="180" height="62" rx="6"/>
+    <rect x="250" y="176" width="190" height="62" rx="6"/>
+  </g>
+  <rect x="20" y="176" width="150" height="62" rx="6" fill="#f3e6b8" stroke="#a8952f"/>
+  <g text-anchor="middle" fill="#22303c">
+    <text x="95" y="68" font-weight="bold">Pod</text><text x="95" y="90" font-size="12">mounts it at /model</text>
+    <text x="345" y="68" font-weight="bold">Claim</text><text x="345" y="90" font-size="12">100 GB, one node writes</text>
+    <text x="650" y="68" font-weight="bold">Storage class</text><text x="650" y="90" font-size="12">type of disk, rules</text>
+    <text x="650" y="202" font-weight="bold">Driver</text><text x="650" y="224" font-size="12">speaks to the cloud</text>
+    <text x="345" y="202" font-weight="bold">Volume</text><text x="345" y="224" font-size="12">stands for one real disk</text>
+    <text x="95" y="202" font-weight="bold">Cloud disk</text><text x="95" y="224" font-size="12">in one zone, billed</text>
+  </g>
+  <g stroke="#55626e" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M170 73H246"/><path d="M440 73H556"/><path d="M650 104V172"/><path d="M560 207H444"/><path d="M250 207H174"/><path d="M345 176V108"/>
+  </g>
+  <g fill="#55626e" font-size="12">
+    <text x="208" y="64" text-anchor="middle">names</text><text x="498" y="64" text-anchor="middle">names</text>
+    <text x="660" y="143">names</text><text x="500" y="198" text-anchor="middle">creates</text><text x="355" y="146">bound, one to one</text>
+  </g>
+</svg>
