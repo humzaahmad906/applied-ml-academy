@@ -31,7 +31,7 @@ One script takes 19 minutes, whatever you change. There are two easy ways to sav
 
 **Skip a step if its output file exists.** The file `rows.parquet` is there, so `features` is skipped. But you fixed a bug in the features this morning. The file is from last night. You now train on rows made by code that no longer exists, and nothing warns you.
 
-**Skip a step if its output is newer than its inputs.** The build tool `make` does this. It is better, but a time is not content. Check out another branch in Git, and the files get today's time though they are old. Copy a data file from a colleague with its old time kept, and a new input looks older than your output. And a training setting such as `max_iter = 200`, passed on the command line, has no file time at all.
+**Skip a step if its output is newer than its inputs.** The build tool `make` does this. It is better, but a time is not content. Check out another branch in Git, and the files get today's time though they are old. And a training setting such as `max_iter = 200`, passed on the command line, has no file time at all.
 
 The right question is: **has this exact work been done before?** So we must say what "this exact work" means.
 
@@ -147,7 +147,7 @@ def run(steps, folder="cache"):
 
 **The step does not choose its own file name.** It gets a path and writes there. The runner passes a temporary name and renames the file when the step has finished. Without this, a step that dies halfway leaves half a file under the final name. The next run finds it and says "done before". [Lesson 10.8](08-when-a-run-fails-halfway.md) is about that problem.
 
-**A failed run keeps its good work.** If `report` crashes, the rows and the model are already in the cache. Fix the bug, start again, and only `report` runs. We did not write any code for that. It follows from the keys.
+**A failed run keeps its good work.** If `report` crashes, the rows and the model are already in the cache. Fix the bug, start again, and only `report` runs.
 
 ## 5. The shop pipeline
 
@@ -233,7 +233,6 @@ How to read it:
 - The second command should skip all four steps. If one runs, something in its key moves by itself. Look for a date or a random order.
 - The third should run `train` and `report` only.
 - `--fresh` names the files that differ. If only the model differs and its predictions are the same, the bytes are not stable but the work is. [Lesson 10.2](02-the-same-result-twice.md) says what to compare then. If the rows differ, stop and find out why before you trust anything else.
-- Compare the seconds of the first and the third command. If they are close, the pipeline gives you safety, not speed.
 
 A clean result covers only the changes you tried. So also rebuild everything from nothing on a schedule, for example once a week, and compare.
 
