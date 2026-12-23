@@ -128,7 +128,7 @@ Small is under 500, medium is under 2000. Mistakes hide at the borders, so check
 | 1999 | no | yes | medium |
 | 2000 | no | no | large |
 
-If you had written `<= 500`, only the second row would change. A test with 300 and 1250 would never notice.
+If you had written `<= 500`, only the second row would change.
 
 ### Order matters
 
@@ -203,7 +203,7 @@ for amount in amounts:
         best = amount
 ```
 
-It works on our data. But check step 1. Before the first pass, is 0 the largest amount visited so far? No. It is a value we made up.
+It works on our data, but check step 1. Before the first pass, is 0 the largest amount visited so far? No. It is a value we made up.
 
 Suppose a week had two refunds, −500 and −200. Neither is above 0, so `best` stays at 0, an amount that is not in the list. The honest starting value is the first item:
 
