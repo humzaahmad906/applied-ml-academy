@@ -1,0 +1,108 @@
+{
+  "Comment": "Lesson 9.26b: one file in, one table row per ticket out",
+  "QueryLanguage": "JSONata",
+  "StartAt": "ReadFile",
+  "TimeoutSeconds": 1800,
+  "States": {
+    "ReadFile": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Arguments": {
+        "FunctionName": "${ReadFunction}",
+        "Payload": {
+          "bucket": "{% $states.input.detail.bucket.name %}",
+          "key": "{% $states.input.detail.object.key %}"
+        }
+      },
+      "Output": "{% $states.result.Payload %}",
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 2, "MaxAttempts": 4, "BackoffRate": 2, "JitterStrategy": "FULL"
+        }
+      ],
+      "Next": "EachTicket"
+    },
+    "EachTicket": {
+      "Type": "Map",
+      "Items": "{% $states.input %}",
+      "MaxConcurrency": 3,
+      "ItemProcessor": {
+        "ProcessorConfig": {"Mode": "INLINE"},
+        "StartAt": "Score",
+        "States": {
+          "Score": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::lambda:invoke",
+            "Arguments": {
+              "FunctionName": "${ScoreFunction}",
+              "Payload": "{% $states.input %}"
+            },
+            "Output": "{% $states.result.Payload %}",
+            "Retry": [
+              {
+                "ErrorEquals": ["ThrottlingException", "ServiceUnavailableException", "InternalServerException", "ModelTimeoutException", "ReadTimeoutError", "Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"],
+                "IntervalSeconds": 2, "MaxAttempts": 4, "BackoffRate": 2, "JitterStrategy": "FULL"
+              },
+              {"ErrorEquals": ["BadAnswer"], "IntervalSeconds": 1, "MaxAttempts": 1}
+            ],
+            "Catch": [
+              {
+                "ErrorEquals": ["States.ALL"],
+                "Output": {
+                  "ticket": "{% $states.input.ticket %}",
+                  "error": "{% $states.errorOutput.Error %}"
+                },
+                "Next": "SaveFailure"
+              }
+            ],
+            "Next": "SaveLabel"
+          },
+          "SaveLabel": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::dynamodb:putItem",
+            "Arguments": {
+              "TableName": "${Table}",
+              "Item": {
+                "ticket": {"S": "{% $states.input.ticket %}"},
+                "version": {"S": "{% $states.input.version %}"},
+                "outcome": {"S": "scored"},
+                "label": {"S": "{% $states.input.label %}"},
+                "tokens_in": {"N": "{% $string($states.input.tokens_in) %}"},
+                "tokens_out": {"N": "{% $string($states.input.tokens_out) %}"}
+              },
+              "ConditionExpression": "attribute_not_exists(ticket) OR outcome = :failed",
+              "ExpressionAttributeValues": {":failed": {"S": "failed"}}
+            },
+            "Output": "saved",
+            "Catch": [
+              {"ErrorEquals": ["DynamoDB.ConditionalCheckFailedException"], "Output": "already there", "Next": "RowDone"}
+            ],
+            "Next": "RowDone"
+          },
+          "SaveFailure": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::dynamodb:putItem",
+            "Arguments": {
+              "TableName": "${Table}",
+              "Item": {
+                "ticket": {"S": "{% $states.input.ticket %}"},
+                "version": {"S": "${ScorerVersion}"},
+                "outcome": {"S": "failed"},
+                "error": {"S": "{% $states.input.error %}"}
+              },
+              "ConditionExpression": "attribute_not_exists(ticket)"
+            },
+            "Output": "failed",
+            "Catch": [
+              {"ErrorEquals": ["DynamoDB.ConditionalCheckFailedException"], "Output": "already there", "Next": "RowDone"}
+            ],
+            "Next": "RowDone"
+          },
+          "RowDone": {"Type": "Succeed"}
+        }
+      },
+      "End": true
+    }
+  }
+}
