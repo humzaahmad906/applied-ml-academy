@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" font-family="sans-serif" font-size="15" role="img" aria-label="The vector a = [3, 4] is split into a shadow [4, 2] on the line through b = [2, 1] and a leftover [-1, 2] at a right angle to that line.">
+<defs>
+<marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#222"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2570c"/></marker>
+<marker id="u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d5fa8"/></marker>
+</defs>
+<rect width="520" height="360" fill="#ffffff"/>
+<line x1="20" y1="350" x2="440" y2="140" stroke="#bbbbbb" stroke-dasharray="5 5"/>
+<line x1="60" y1="330" x2="300" y2="210" stroke="#1d5fa8" stroke-width="7" opacity="0.35"/>
+<line x1="60" y1="330" x2="180" y2="270" stroke="#1d5fa8" stroke-width="2.5" marker-end="url(#u)"/>
+<line x1="60" y1="330" x2="240" y2="90" stroke="#222" stroke-width="2.5" marker-end="url(#k)"/>
+<line x1="300" y1="210" x2="240" y2="90" stroke="#c2570c" stroke-width="2.5" marker-end="url(#o)"/>
+<path d="M289.3 215.4L283.9 204.6L294.6 199.3" fill="none" stroke="#222"/>
+<circle cx="300" cy="210" r="4" fill="#1d5fa8"/>
+<text x="130" y="195" fill="#222" text-anchor="end">a = [3, 4]</text>
+<text x="172" y="298" fill="#1d5fa8">b = [2, 1]</text>
+<text x="308" y="235" fill="#1d5fa8">shadow = 2b = [4, 2]</text>
+<text x="286" y="145" fill="#c2570c">leftover = [-1, 2]</text>
+<text x="390" y="195" fill="#777">line through b</text>
+</svg>

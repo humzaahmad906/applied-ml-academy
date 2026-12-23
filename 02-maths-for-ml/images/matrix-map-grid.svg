@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" width="560" height="350" font-family="sans-serif" role="img" aria-label="A grid before and after a linear map">
+  <defs>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f6fb2"/></marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c2452d"/></marker>
+    <marker id="dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#222"/></marker>
+  </defs>
+  <rect width="560" height="350" fill="#fff"/>
+  <polygon points="70,270 100,270 100,240 70,240" fill="#fde9b8"/>
+  <line x1="70" y1="270" x2="70" y2="210" stroke="#9aa5b1" stroke-width="1.2"/>
+  <line x1="70" y1="270" x2="130" y2="270" stroke="#9aa5b1" stroke-width="1.2"/>
+  <line x1="100" y1="270" x2="100" y2="210" stroke="#9aa5b1" stroke-width="1.2"/>
+  <line x1="70" y1="240" x2="130" y2="240" stroke="#9aa5b1" stroke-width="1.2"/>
+  <line x1="130" y1="270" x2="130" y2="210" stroke="#9aa5b1" stroke-width="1.2"/>
+  <line x1="70" y1="210" x2="130" y2="210" stroke="#9aa5b1" stroke-width="1.2"/>
+  <line x1="70" y1="270" x2="100" y2="270" stroke="#1f6fb2" stroke-width="3" marker-end="url(#blue)"/>
+  <line x1="70" y1="270" x2="70" y2="240" stroke="#c2452d" stroke-width="3" marker-end="url(#red)"/>
+  <circle cx="100" cy="210" r="5" fill="#222"/>
+  <text x="100" y="196" fill="#222" font-size="14" text-anchor="middle">[1, 2]</text>
+  <text x="100" y="290" fill="#1f6fb2" font-size="14" text-anchor="middle">[1, 0]</text>
+  <text x="62" y="244" fill="#c2452d" font-size="14" text-anchor="end">[0, 1]</text>
+  <text x="100" y="330" fill="#222" font-size="13" text-anchor="middle">Before: area of shaded square is 1</text>
+  <line x1="195" y1="215" x2="275" y2="215" stroke="#222" stroke-width="2" marker-end="url(#dark)"/>
+  <text x="235" y="203" fill="#222" font-size="16" text-anchor="middle">A</text>
+  <polygon points="330,270 390,240 420,150 360,180" fill="#fde9b8"/>
+  <line x1="330" y1="270" x2="390" y2="90" stroke="#9aa5b1" stroke-width="1.2"/>
+  <line x1="330" y1="270" x2="450" y2="210" stroke="#9aa5b1" stroke-width="1.2"/>
+  <line x1="390" y1="240" x2="450" y2="60" stroke="#9aa5b1" stroke-width="1.2"/>
+  <line x1="360" y1="180" x2="480" y2="120" stroke="#9aa5b1" stroke-width="1.2"/>
+  <line x1="450" y1="210" x2="510" y2="30" stroke="#9aa5b1" stroke-width="1.2"/>
+  <line x1="390" y1="90" x2="510" y2="30" stroke="#9aa5b1" stroke-width="1.2"/>
+  <line x1="330" y1="270" x2="390" y2="240" stroke="#1f6fb2" stroke-width="3" marker-end="url(#blue)"/>
+  <line x1="330" y1="270" x2="360" y2="180" stroke="#c2452d" stroke-width="3" marker-end="url(#red)"/>
+  <circle cx="450" cy="60" r="5" fill="#222"/>
+  <text x="440" y="52" fill="#222" font-size="14" text-anchor="end">[4, 7]</text>
+  <text x="400" y="248" fill="#1f6fb2" font-size="14" text-anchor="start">[2, 1]</text>
+  <text x="350" y="178" fill="#c2452d" font-size="14" text-anchor="end">[1, 3]</text>
+  <text x="410" y="330" fill="#222" font-size="13" text-anchor="middle">After: shaded area is 5</text>
+</svg>

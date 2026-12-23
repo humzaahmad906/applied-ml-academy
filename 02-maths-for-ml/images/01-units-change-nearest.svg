@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" font-family="sans-serif" font-size="14" role="img" aria-label="The same three flats before and after dividing area by 20. Before, B is nearest to the query. After, A is nearest.">
+<rect width="720" height="290" fill="#ffffff"/>
+<text x="30" y="30" font-weight="bold" fill="#222">Raw: 1 square metre = 1 room</text>
+<text x="420" y="30" font-weight="bold" fill="#222">Area divided by 20</text>
+<line x1="370" y1="15" x2="370" y2="275" stroke="#cccccc"/>
+<g stroke-width="2.5">
+<line x1="70" y1="90" x2="270" y2="90" stroke="#c2570c"/>
+<line x1="70" y1="90" x2="120" y2="190" stroke="#1d5fa8"/>
+<line x1="520" y1="90" x2="530" y2="90" stroke="#c2570c"/>
+<line x1="520" y1="90" x2="522.5" y2="190" stroke="#1d5fa8"/>
+</g>
+<circle cx="70" cy="90" r="5" fill="#222"/><circle cx="270" cy="90" r="5" fill="#c2570c"/><circle cx="120" cy="190" r="5" fill="#1d5fa8"/>
+<circle cx="519" cy="90" r="4.5" fill="#222"/><circle cx="530" cy="90" r="4.5" fill="#c2570c"/><circle cx="522.5" cy="190" r="5" fill="#1d5fa8"/>
+<g fill="#222">
+<text x="30" y="73">query [70, 3]</text><text x="240" y="73">A [74, 3]</text><text x="132" y="195">B [71, 1]</text>
+<text x="160" y="110">4</text><text x="105" y="145">2.236</text>
+<text x="422" y="73">query [3.5, 3]</text><text x="532" y="73">A [3.7, 3]</text><text x="535" y="195">B [3.55, 1]</text>
+<text x="542" y="95">0.2</text><text x="530" y="145">2.0006</text>
+<text x="30" y="250" fill="#1d5fa8">B is nearest</text><text x="420" y="250" fill="#c2570c">A is nearest</text>
+</g>
+</svg>

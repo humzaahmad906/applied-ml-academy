@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The map turns a circle into an ellipse. The two perpendicular inputs land on the two axes of the ellipse.">
+<rect width="640" height="330" fill="#fff"/><defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+</defs>
+<text x="30" y="26" fill="#222" font-size="16">Input: all vectors of length 1</text>
+<path d="M30 180H210M120 90V270" stroke="#bbb"/>
+<circle cx="120" cy="180" r="60" fill="none" stroke="#666"/>
+<line x1="120" y1="180" x2="162.4" y2="137.6" stroke="#1d4ed8" stroke-width="3" marker-end="url(#a)"/>
+<line x1="120" y1="180" x2="162.4" y2="222.4" stroke="#15803d" stroke-width="3" marker-end="url(#b)"/>
+<text x="168" y="132" fill="#1d4ed8" font-size="14">v1</text>
+<text x="168" y="238" fill="#15803d" font-size="14">v2</text>
+<text x="300" y="26" fill="#222" font-size="16">Output: an ellipse</text>
+<path d="M330 180H510M420 40V320" stroke="#bbb"/>
+<ellipse cx="420" cy="180" rx="134.2" ry="44.7" transform="rotate(-71.57 420 180)" fill="none" stroke="#666"/>
+<line x1="420" y1="180" x2="462.4" y2="52.7" stroke="#1d4ed8" stroke-width="3" marker-end="url(#a)"/>
+<line x1="420" y1="180" x2="462.4" y2="194.1" stroke="#15803d" stroke-width="3" marker-end="url(#b)"/>
+<text x="474" y="52" fill="#1d4ed8" font-size="14">A v1, length 6.71</text>
+<text x="474" y="206" fill="#15803d" font-size="14">A v2, length 2.24</text>
+<text x="30" y="316" fill="#555" font-size="12">The two pictures use different scales.</text>
+</svg>

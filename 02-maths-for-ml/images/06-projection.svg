@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" width="780" height="380" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The target is above a plane of possible predictions. The best prediction is straight below it. Any other prediction is further away.">
+<rect width="780" height="380" fill="#ffffff"/>
+<path d="M60 320 L200 190 L620 190 L480 320 Z" fill="#257de0" fill-opacity="0.10" stroke="#257de0" stroke-width="1.5"/>
+<text x="104" y="310" font-size="13" fill="#191919">all possible predictions Xw</text>
+<line x1="390" y1="248" x2="390" y2="70" stroke="#f47230" stroke-width="3"/>
+<line x1="250" y1="275" x2="390" y2="70" stroke="#666666" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="250" y1="275" x2="390" y2="248" stroke="#257de0" stroke-width="3"/>
+<path d="M390 230 L372 233.5 L372 251.5" fill="none" stroke="#191919" stroke-width="1.5"/>
+<circle cx="390" cy="66" r="7" fill="#191919"/>
+<circle cx="390" cy="248" r="7" fill="#257de0"/>
+<circle cx="250" cy="275" r="7" fill="#666666"/>
+<text x="404" y="64" font-size="14" font-weight="bold" fill="#191919">target y</text>
+<text x="404" y="150" font-size="14" fill="#191919">leftover r, straight up from the plane</text>
+<text x="404" y="254" font-size="14" font-weight="bold" fill="#191919">best prediction Xw</text>
+<text x="236" y="262" font-size="14" fill="#191919" text-anchor="end">another Xw'</text>
+<text x="300" y="150" font-size="14" fill="#191919" text-anchor="end">always longer</text>
+</svg>

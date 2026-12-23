@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="780" height="390" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Weights on one line give the same predictions. Moving along the line changes nothing, moving across it changes every prediction.">
+<rect width="780" height="390" fill="#ffffff"/>
+<path d="M80 50 V320 H500" stroke="#666666" stroke-width="1.5" fill="none"/>
+<path d="M75 52 L85 52 L80 42 Z M498 315 L498 325 L508 320 Z" fill="#666666"/>
+<text x="290" y="366" font-size="14" fill="#191919" text-anchor="middle">weight 1</text>
+<text x="34" y="190" font-size="14" fill="#191919" text-anchor="middle" transform="rotate(-90 34 190)">weight 2</text>
+<g font-size="12" fill="#666666" text-anchor="middle">
+<text x="80" y="340">0</text><text x="160" y="340">1</text><text x="240" y="340">2</text><text x="320" y="340">3</text><text x="400" y="340">4</text><text x="480" y="340">5</text>
+<text x="64" y="244">1</text><text x="64" y="164">2</text><text x="64" y="84">3</text>
+</g>
+<line x1="80" y1="240" x2="240" y2="320" stroke="#b5b5b5" stroke-width="2"/>
+<line x1="80" y1="160" x2="400" y2="320" stroke="#257de0" stroke-width="3"/>
+<line x1="80" y1="80" x2="480" y2="280" stroke="#b5b5b5" stroke-width="2"/>
+<circle cx="80" cy="160" r="6" fill="#257de0"/><circle cx="240" cy="240" r="6" fill="#257de0"/><circle cx="400" cy="320" r="6" fill="#257de0"/>
+<text x="92" y="150" font-size="13" fill="#191919">(0, 2)</text>
+<text x="190" y="262" font-size="13" fill="#191919">(2, 1)</text>
+<text x="410" y="308" font-size="13" fill="#191919">(4, 0)</text>
+<line x1="240" y1="240" x2="272" y2="176" stroke="#f47230" stroke-width="3"/><path d="M267 173 L278 178 L278 164 Z" fill="#f47230"/>
+<rect x="540" y="70" width="220" height="96" rx="6" fill="#257de0" fill-opacity="0.10" stroke="#257de0" stroke-width="1.5"/>
+<text x="650" y="96" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Along the blue line</text>
+<text x="650" y="120" font-size="13" fill="#191919" text-anchor="middle">weight 1 + 2 x weight 2 = 4</text>
+<text x="650" y="142" font-size="13" fill="#191919" text-anchor="middle">same predictions everywhere</text>
+<rect x="540" y="196" width="220" height="76" rx="6" fill="#f47230" fill-opacity="0.10" stroke="#f47230" stroke-width="1.5"/>
+<text x="650" y="222" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Across the lines</text>
+<text x="650" y="246" font-size="13" fill="#191919" text-anchor="middle">every prediction changes</text>
+</svg>

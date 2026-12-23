@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 304" role="img" aria-label="Eight ranges from eight test sets around one fixed true rate; one range misses it" font-family="Helvetica, Arial, sans-serif">
+<rect width="640" height="304" fill="#ffffff"/>
+<text x="320" y="24" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">The truth stays still. The ranges move.</text>
+<line x1="320" y1="44" x2="320" y2="272" stroke="#222" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="320" y="292" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">the true rate (we never see this line)</text>
+<line x1="238" y1="60" x2="362" y2="60" stroke="#2b6cb0" stroke-width="3"/>
+<circle cx="300" cy="60" r="5" fill="#2b6cb0"/>
+<text x="60" y="64" font-size="12" text-anchor="start" fill="#222" font-weight="normal">test set 1</text>
+<line x1="287" y1="87" x2="403" y2="87" stroke="#2b6cb0" stroke-width="3"/>
+<circle cx="345" cy="87" r="5" fill="#2b6cb0"/>
+<text x="60" y="91" font-size="12" text-anchor="start" fill="#222" font-weight="normal">test set 2</text>
+<line x1="256" y1="114" x2="388" y2="114" stroke="#2b6cb0" stroke-width="3"/>
+<circle cx="322" cy="114" r="5" fill="#2b6cb0"/>
+<text x="60" y="118" font-size="12" text-anchor="start" fill="#222" font-weight="normal">test set 3</text>
+<line x1="221" y1="141" x2="341" y2="141" stroke="#2b6cb0" stroke-width="3"/>
+<circle cx="281" cy="141" r="5" fill="#2b6cb0"/>
+<text x="60" y="145" font-size="12" text-anchor="start" fill="#222" font-weight="normal">test set 4</text>
+<line x1="270" y1="168" x2="398" y2="168" stroke="#2b6cb0" stroke-width="3"/>
+<circle cx="334" cy="168" r="5" fill="#2b6cb0"/>
+<text x="60" y="172" font-size="12" text-anchor="start" fill="#222" font-weight="normal">test set 5</text>
+<line x1="355" y1="195" x2="469" y2="195" stroke="#c0392b" stroke-width="3"/>
+<circle cx="412" cy="195" r="5" fill="#c0392b"/>
+<text x="60" y="199" font-size="12" text-anchor="start" fill="#222" font-weight="normal">test set 6</text>
+<text x="481" y="199" font-size="12" text-anchor="start" fill="#c0392b" font-weight="normal">misses</text>
+<line x1="248" y1="222" x2="370" y2="222" stroke="#2b6cb0" stroke-width="3"/>
+<circle cx="309" cy="222" r="5" fill="#2b6cb0"/>
+<text x="60" y="226" font-size="12" text-anchor="start" fill="#222" font-weight="normal">test set 7</text>
+<line x1="292" y1="249" x2="418" y2="249" stroke="#2b6cb0" stroke-width="3"/>
+<circle cx="355" cy="249" r="5" fill="#2b6cb0"/>
+<text x="60" y="253" font-size="12" text-anchor="start" fill="#222" font-weight="normal">test set 8</text>
+</svg>

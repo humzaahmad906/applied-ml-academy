@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<title>From scores to chances to the gradient p minus y</title>
+<rect width="720" height="250" fill="#ffffff"/>
+<text x="40" y="30" text-anchor="middle" fill="#222" font-weight="bold">class</text>
+<text x="110" y="30" text-anchor="middle" fill="#222" font-weight="bold">score z</text>
+<text x="235" y="30" text-anchor="middle" fill="#222" font-weight="bold">chance p</text>
+<text x="365" y="30" text-anchor="middle" fill="#222" font-weight="bold">label y</text>
+<text x="505" y="30" text-anchor="middle" fill="#222" font-weight="bold">p - y</text>
+<text x="655" y="30" text-anchor="middle" fill="#222" font-weight="bold">a step moves z</text>
+<line x1="20" y1="42" x2="700" y2="42" stroke="#999"/>
+<line x1="505" y1="52" x2="505" y2="210" stroke="#666"/>
+<text x="40" y="80" text-anchor="middle" fill="#222" font-weight="normal">A</text>
+<text x="110" y="80" text-anchor="middle" fill="#222" font-weight="normal">2</text>
+<rect x="180" y="64" width="66.5" height="20" fill="#4c78a8"/>
+<text x="252.5" y="80" text-anchor="start" fill="#222" font-weight="normal">0.665</text>
+<text x="365" y="80" text-anchor="middle" fill="#222" font-weight="normal">0</text>
+<rect x="505.0" y="64" width="46.6" height="20" fill="#d1605e"/>
+<text x="557.55" y="80" text-anchor="start" fill="#222" font-weight="normal">+0.665</text>
+<text x="655" y="80" text-anchor="middle" fill="#d1605e" font-weight="bold">down</text>
+<text x="40" y="135" text-anchor="middle" fill="#222" font-weight="normal">B</text>
+<text x="110" y="135" text-anchor="middle" fill="#222" font-weight="normal">1</text>
+<rect x="180" y="119" width="24.5" height="20" fill="#4c78a8"/>
+<text x="210.5" y="135" text-anchor="start" fill="#222" font-weight="normal">0.245</text>
+<text x="365" y="135" text-anchor="middle" fill="#222" font-weight="normal">1</text>
+<rect x="452.1" y="119" width="52.9" height="20" fill="#59a14f"/>
+<text x="446.15" y="135" text-anchor="end" fill="#222" font-weight="normal">-0.755</text>
+<text x="655" y="135" text-anchor="middle" fill="#59a14f" font-weight="bold">up</text>
+<text x="40" y="190" text-anchor="middle" fill="#222" font-weight="normal">C</text>
+<text x="110" y="190" text-anchor="middle" fill="#222" font-weight="normal">0</text>
+<rect x="180" y="174" width="9.0" height="20" fill="#4c78a8"/>
+<text x="195.0" y="190" text-anchor="start" fill="#222" font-weight="normal">0.090</text>
+<text x="365" y="190" text-anchor="middle" fill="#222" font-weight="normal">0</text>
+<rect x="505.0" y="174" width="6.3" height="20" fill="#d1605e"/>
+<text x="517.3" y="190" text-anchor="start" fill="#222" font-weight="normal">+0.090</text>
+<text x="655" y="190" text-anchor="middle" fill="#d1605e" font-weight="bold">down</text>
+<text x="360" y="238" text-anchor="middle" fill="#444" font-weight="normal">The three pushes add to zero: what B gains, A and C lose.</text>
+</svg>

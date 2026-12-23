@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="sans-serif" font-size="14" fill="#222">
+<title>Gradient descent in a long valley and in a round bowl</title>
+<rect width="720" height="300" fill="#fff"/>
+<text x="190" y="26" text-anchor="middle" font-weight="bold">Curvatures 1 and 10</text>
+<text x="550" y="26" text-anchor="middle" font-weight="bold">Curvatures 1 and 1</text>
+<ellipse cx="190" cy="145" rx="51.0" ry="16.1" fill="none" stroke="#94a3b8"/>
+<ellipse cx="190" cy="145" rx="102.0" ry="32.3" fill="none" stroke="#94a3b8"/>
+<ellipse cx="190" cy="145" rx="161.5" ry="51.1" fill="none" stroke="#94a3b8"/>
+<polyline fill="none" stroke="#c2410c" stroke-width="2" points="37.0,102.5 66.1,183.2 89.6,110.6 108.7,176.0 124.1,117.1 136.7,170.1 146.8,122.4 155.0,165.3 161.6,126.7 167.0,161.5 171.4,130.2 174.9,158.3 177.8,133.0 180.1,155.8 182.0,135.3"/>
+<circle cx="37.0" cy="102.5" r="3" fill="#c2410c"/>
+<circle cx="66.1" cy="183.2" r="3" fill="#c2410c"/>
+<circle cx="89.6" cy="110.6" r="3" fill="#c2410c"/>
+<circle cx="108.7" cy="176.0" r="3" fill="#c2410c"/>
+<circle cx="124.1" cy="117.1" r="3" fill="#c2410c"/>
+<circle cx="136.7" cy="170.1" r="3" fill="#c2410c"/>
+<circle cx="146.8" cy="122.4" r="3" fill="#c2410c"/>
+<circle cx="155.0" cy="165.3" r="3" fill="#c2410c"/>
+<circle cx="161.6" cy="126.7" r="3" fill="#c2410c"/>
+<circle cx="167.0" cy="161.5" r="3" fill="#c2410c"/>
+<circle cx="171.4" cy="130.2" r="3" fill="#c2410c"/>
+<circle cx="174.9" cy="158.3" r="3" fill="#c2410c"/>
+<circle cx="177.8" cy="133.0" r="3" fill="#c2410c"/>
+<circle cx="180.1" cy="155.8" r="3" fill="#c2410c"/>
+<circle cx="182.0" cy="135.3" r="3" fill="#c2410c"/>
+<circle cx="550" cy="145" r="34.0" fill="none" stroke="#94a3b8"/>
+<circle cx="550" cy="145" r="68.0" fill="none" stroke="#94a3b8"/>
+<circle cx="550" cy="145" r="102.0" fill="none" stroke="#94a3b8"/>
+<polyline fill="none" stroke="#c2410c" stroke-width="2" points="456.5,104.2 550.0,145.0"/>
+<circle cx="456.5" cy="104.2" r="3" fill="#c2410c"/>
+<circle cx="550.0" cy="145.0" r="3" fill="#c2410c"/>
+<path d="M190 140v10M185 145h10" stroke="#111" stroke-width="2"/>
+<path d="M550 140v10M545 145h10" stroke="#111" stroke-width="2"/>
+<text x="190" y="272" text-anchor="middle">Jumps across, creeps along</text>
+<text x="550" y="272" text-anchor="middle">The gradient points at the bottom</text>
+<text x="360" y="293" text-anchor="middle" font-size="12" fill="#555">Drawing, from the formula. Rings join points of equal loss. A cross marks the lowest point.</text>
+</svg>

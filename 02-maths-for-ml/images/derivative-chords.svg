@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Loss curve with two chords from w = 1 and the tangent they approach">
+  <rect width="640" height="400" fill="#ffffff"/>
+  <!-- x = 60 + 130 w, y = 340 - 8 L -->
+  <line x1="60" y1="340" x2="600" y2="340" stroke="#444"/>
+  <line x1="60" y1="340" x2="60" y2="30" stroke="#444"/>
+  <text x="560" y="378" fill="#444">weight w</text>
+  <text x="70" y="36" fill="#444">loss</text>
+  <g fill="#444" text-anchor="middle">
+    <text x="190" y="360">1</text><text x="320" y="360">2</text><text x="450" y="360">3</text><text x="580" y="360">4</text>
+  </g>
+  <!-- L = (2w - 6)^2 is a parabola: one quadratic Bezier from w = 0 to w = 4 -->
+  <path d="M 60 52 Q 320 436 580 308" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+  <line x1="190" y1="212" x2="320" y2="308" stroke="#c77700" stroke-width="2"/>
+  <line x1="190" y1="212" x2="255" y2="268" stroke="#2e8b57" stroke-width="2"/>
+  <line x1="112" y1="135.2" x2="307" y2="327.2" stroke="#b03030" stroke-width="2" stroke-dasharray="7 5"/>
+  <circle cx="190" cy="212" r="5" fill="#222"/>
+  <circle cx="320" cy="308" r="5" fill="#c77700"/>
+  <circle cx="255" cy="268" r="5" fill="#2e8b57"/>
+  <text x="202" y="206" fill="#222">start, w = 1</text>
+  <g>
+    <line x1="350" y1="70" x2="385" y2="70" stroke="#c77700" stroke-width="2"/>
+    <text x="395" y="75" fill="#222">chord, h = 1: slope -12</text>
+    <line x1="350" y1="98" x2="385" y2="98" stroke="#2e8b57" stroke-width="2"/>
+    <text x="395" y="103" fill="#222">chord, h = 0.5: slope -14</text>
+    <line x1="350" y1="126" x2="385" y2="126" stroke="#b03030" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="395" y="131" fill="#222">tangent: slope -16</text>
+  </g>
+</svg>

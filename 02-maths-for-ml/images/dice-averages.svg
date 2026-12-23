@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Exact chances of the average of 1, 2 and 3 dice. One die is flat, two make a triangle, three already look like a bell.">
+<rect width="720" height="270" fill="#ffffff"/>
+<text x="125.0" y="28" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">one die</text>
+<rect x="28.4" y="130.0" width="27.2" height="75.0" fill="#1d4ed8"/>
+<rect x="61.6" y="130.0" width="27.2" height="75.0" fill="#1d4ed8"/>
+<rect x="94.8" y="130.0" width="27.2" height="75.0" fill="#1d4ed8"/>
+<rect x="128.0" y="130.0" width="27.2" height="75.0" fill="#1d4ed8"/>
+<rect x="161.2" y="130.0" width="27.2" height="75.0" fill="#1d4ed8"/>
+<rect x="194.4" y="130.0" width="27.2" height="75.0" fill="#1d4ed8"/>
+<line x1="24" y1="205" x2="226" y2="205" stroke="#475569" stroke-width="1.5"/>
+<text x="42.0" y="223" font-size="13" fill="#475569" text-anchor="middle">1</text>
+<text x="75.2" y="223" font-size="13" fill="#475569" text-anchor="middle">2</text>
+<text x="108.4" y="223" font-size="13" fill="#475569" text-anchor="middle">3</text>
+<text x="141.6" y="223" font-size="13" fill="#475569" text-anchor="middle">4</text>
+<text x="174.8" y="223" font-size="13" fill="#475569" text-anchor="middle">5</text>
+<text x="208.0" y="223" font-size="13" fill="#475569" text-anchor="middle">6</text>
+<text x="360.0" y="28" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">average of 2 dice</text>
+<rect x="270.2" y="180.0" width="13.6" height="25.0" fill="#1d4ed8"/>
+<rect x="286.8" y="155.0" width="13.6" height="50.0" fill="#1d4ed8"/>
+<rect x="303.4" y="130.0" width="13.6" height="75.0" fill="#1d4ed8"/>
+<rect x="320.0" y="105.0" width="13.6" height="100.0" fill="#1d4ed8"/>
+<rect x="336.6" y="80.0" width="13.6" height="125.0" fill="#1d4ed8"/>
+<rect x="353.2" y="55.0" width="13.6" height="150.0" fill="#1d4ed8"/>
+<rect x="369.8" y="80.0" width="13.6" height="125.0" fill="#1d4ed8"/>
+<rect x="386.4" y="105.0" width="13.6" height="100.0" fill="#1d4ed8"/>
+<rect x="403.0" y="130.0" width="13.6" height="75.0" fill="#1d4ed8"/>
+<rect x="419.6" y="155.0" width="13.6" height="50.0" fill="#1d4ed8"/>
+<rect x="436.2" y="180.0" width="13.6" height="25.0" fill="#1d4ed8"/>
+<line x1="259" y1="205" x2="461" y2="205" stroke="#475569" stroke-width="1.5"/>
+<text x="277.0" y="223" font-size="13" fill="#475569" text-anchor="middle">1</text>
+<text x="310.2" y="223" font-size="13" fill="#475569" text-anchor="middle">2</text>
+<text x="343.4" y="223" font-size="13" fill="#475569" text-anchor="middle">3</text>
+<text x="376.6" y="223" font-size="13" fill="#475569" text-anchor="middle">4</text>
+<text x="409.8" y="223" font-size="13" fill="#475569" text-anchor="middle">5</text>
+<text x="443.0" y="223" font-size="13" fill="#475569" text-anchor="middle">6</text>
+<text x="595.0" y="28" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">average of 3 dice</text>
+<rect x="507.5" y="199.4" width="9.1" height="5.6" fill="#1d4ed8"/>
+<rect x="518.5" y="188.3" width="9.1" height="16.7" fill="#1d4ed8"/>
+<rect x="529.6" y="171.7" width="9.1" height="33.3" fill="#1d4ed8"/>
+<rect x="540.7" y="149.4" width="9.1" height="55.6" fill="#1d4ed8"/>
+<rect x="551.7" y="121.7" width="9.1" height="83.3" fill="#1d4ed8"/>
+<rect x="562.8" y="88.3" width="9.1" height="116.7" fill="#1d4ed8"/>
+<rect x="573.9" y="66.1" width="9.1" height="138.9" fill="#1d4ed8"/>
+<rect x="584.9" y="55.0" width="9.1" height="150.0" fill="#1d4ed8"/>
+<rect x="596.0" y="55.0" width="9.1" height="150.0" fill="#1d4ed8"/>
+<rect x="607.1" y="66.1" width="9.1" height="138.9" fill="#1d4ed8"/>
+<rect x="618.1" y="88.3" width="9.1" height="116.7" fill="#1d4ed8"/>
+<rect x="629.2" y="121.7" width="9.1" height="83.3" fill="#1d4ed8"/>
+<rect x="640.3" y="149.4" width="9.1" height="55.6" fill="#1d4ed8"/>
+<rect x="651.3" y="171.7" width="9.1" height="33.3" fill="#1d4ed8"/>
+<rect x="662.4" y="188.3" width="9.1" height="16.7" fill="#1d4ed8"/>
+<rect x="673.5" y="199.4" width="9.1" height="5.6" fill="#1d4ed8"/>
+<line x1="494" y1="205" x2="696" y2="205" stroke="#475569" stroke-width="1.5"/>
+<text x="512.0" y="223" font-size="13" fill="#475569" text-anchor="middle">1</text>
+<text x="545.2" y="223" font-size="13" fill="#475569" text-anchor="middle">2</text>
+<text x="578.4" y="223" font-size="13" fill="#475569" text-anchor="middle">3</text>
+<text x="611.6" y="223" font-size="13" fill="#475569" text-anchor="middle">4</text>
+<text x="644.8" y="223" font-size="13" fill="#475569" text-anchor="middle">5</text>
+<text x="678.0" y="223" font-size="13" fill="#475569" text-anchor="middle">6</text>
+<text x="360" y="254" font-size="14" fill="#475569" text-anchor="middle">Exact chances, counted by hand. Bar heights are scaled separately in each picture.</text></svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three arrows before and after the map. Two keep their line, one turns.">
+<rect width="640" height="300" fill="#fff"/><defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+<marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+</defs>
+<text x="40" y="26" fill="#222" text-anchor="start" font-size="16">Before</text>
+<path d="M40 205H290M90 280V45" stroke="#bbb" fill="none"/>
+<path d="M45 250L245 50M45 160L160 275" stroke="#ccc" stroke-dasharray="4 4" fill="none"/>
+<text x="320" y="26" fill="#222" text-anchor="start" font-size="16">After the map A</text>
+<path d="M320 205H570M370 280V45" stroke="#bbb" fill="none"/>
+<path d="M325 250L525 50M325 160L440 275" stroke="#ccc" stroke-dasharray="4 4" fill="none"/>
+<line x1="90" y1="205" x2="138" y2="205" stroke="#c2410c" stroke-width="3" marker-end="url(#a)"/>
+<line x1="90" y1="205" x2="138" y2="157" stroke="#1d4ed8" stroke-width="3" marker-end="url(#b)"/>
+<line x1="90" y1="205" x2="138" y2="253" stroke="#15803d" stroke-width="3" marker-end="url(#c)"/>
+<text x="145" y="200" fill="#c2410c" text-anchor="start" font-size="14">[1, 0]</text>
+<text x="145" y="160" fill="#1d4ed8" text-anchor="start" font-size="14">[1, 1]</text>
+<text x="148" y="256" fill="#15803d" text-anchor="start" font-size="14">[1, -1]</text>
+<line x1="370" y1="205" x2="466" y2="157" stroke="#c2410c" stroke-width="3" marker-end="url(#a)"/>
+<line x1="370" y1="205" x2="514" y2="61" stroke="#1d4ed8" stroke-width="3" marker-end="url(#b)"/>
+<line x1="370" y1="205" x2="418" y2="253" stroke="#15803d" stroke-width="3" marker-end="url(#c)"/>
+<text x="474" y="160" fill="#c2410c" text-anchor="start" font-size="14">[2, 1] turned</text>
+<text x="524" y="66" fill="#1d4ed8" text-anchor="start" font-size="14">[3, 3] same line,</text>
+<text x="524" y="84" fill="#1d4ed8" text-anchor="start" font-size="14">3 times as long</text>
+<text x="428" y="256" fill="#15803d" text-anchor="start" font-size="14">[1, -1] unchanged</text>
+</svg>
