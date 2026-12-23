@@ -79,7 +79,7 @@ You can see this from inside Python. `sys.base_prefix` is the real installation.
 
 **Activating** does very little. It puts `.venv/bin` at the front of `PATH`, so that typing `python` finds the environment's Python first. You can also call `.venv/bin/python` directly.
 
-Two rules follow from all this:
+Two rules follow:
 
 - **Do not commit it and do not copy it.** Programs in `bin` contain the full path of the environment, so a moved environment breaks.
 - **Do not repair it by hand.** Delete it and build it again. That is only safe if something else records what belongs in it, and that is the next step.
@@ -118,7 +118,7 @@ build-backend = "uv_build"
 - **`name`** is the **install name**. People type it after `uv add`.
 - **`requires-python`** is the lowest Python that you promise to support. An installer refuses an older one with a clear message.
 - **`dependencies`** lists the packages you import, and only those. What *they* need is their own business.
-- **`[build-system]`** names the **build backend**, the tool that packs your files into a **wheel**. A wheel is a zip file with a fixed layout, and installing it mostly means unpacking it into `site-packages`. `uv_build` is fine for packages written only in Python. Keep the version numbers that your uv wrote.
+- **`[build-system]`** names the **build backend**, the tool that packs your files into a **wheel**. A wheel is a zip file with a fixed layout, and installing it mostly means unpacking it into `site-packages`. Keep the version numbers that your uv wrote.
 
 ### Two names for one thing
 
@@ -180,7 +180,7 @@ A version is usually three numbers, **major.minor.patch**. Under the common prom
 - **major** goes up when old code may stop working
 - a version that starts with **0.** promises nothing yet
 
-It is a promise made by people, and people get it wrong.
+People make this promise, and sometimes break it.
 
 Compare versions number by number, never as text. As text, "1.10" comes before "1.9". As versions, 10 is greater than 9, so 1.10 is newer.
 
@@ -212,9 +212,7 @@ C exists as 1.0, 1.5 and 2.0. An installer prefers new versions, so it goes like
 3. There is only one B, so B cannot give way. Go back and take A 1.
 4. A 1 needs C < 2 and B 1 needs C < 2. The newest that fits is C 1.5.
 
-The answer is **A 1, B 1, C 1.5**. An old version of A is there because of B, which A has never heard of.
-
-This search is called **resolution**. If your app had also asked for `A>=2`, there would be no answer. The tool must then stop and say so. When you see such an error, look for the package that two others disagree about. Then loosen your own limit, or replace the package that is behind.
+The answer is **A 1, B 1, C 1.5**. This search is called **resolution**. If your app had also asked for `A>=2`, there would be no answer. The tool must then stop and say so. When you see such an error, look for the package that two others disagree about. Then loosen your own limit, or replace the package that is behind.
 
 ## 6. The lockfile
 
@@ -281,7 +279,7 @@ uv sync
 uv run money-text 1250
 ```
 
-The first command puts `rich` into the environment and records it nowhere. `uv run` installs what is missing but leaves extra packages alone. `uv sync` removes whatever is not in the lockfile. If only the second run of `money-text` fails, you have seen "it works here" being made and then exposed. Match the last line of the traceback with the faults in section 1.
+The first command puts `rich` into the environment and records it nowhere. `uv run` installs what is missing but leaves extra packages alone. `uv sync` removes whatever is not in the lockfile. If only the second run of `money-text` fails, you have seen "it works here" being made and then exposed.
 
 **Step 3. Repair it.** Run `uv add rich`, then `uv tree`. Find the packages that you did not ask for, and say which package brought in each one.
 
@@ -331,7 +329,7 @@ And not everything needs a package. For a short script that only you run, `uv ru
 <details>
 <summary>Answers</summary>
 
-**1.** It stops with an `AttributeError`: the module `json` has no attribute `dumps`. The folder of `main.py` is first on `sys.path`, so your `json.py` is found before the standard one. The import itself succeeds, which makes the message confusing. Rename the file.
+**1.** It stops with an `AttributeError`: the module `json` has no attribute `dumps`. The folder of `main.py` is first on `sys.path`, so your `json.py` is found before the standard one. Rename the file.
 
 **2.** Add a function to `cli.py`:
 
