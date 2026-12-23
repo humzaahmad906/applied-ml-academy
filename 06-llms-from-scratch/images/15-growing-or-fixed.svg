@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Softmax attention keeps one key and value for every past token, so its memory grows. Linear attention adds every token into one table of fixed size">
+<rect width="760" height="300" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<text x="20" y="28" fill="#0f172a" font-weight="bold">Softmax attention: keep every token</text>
+<g fill="#eff6ff" stroke="#1d4ed8"><rect x="20" y="50" width="70" height="40" rx="5"/><rect x="100" y="50" width="70" height="40" rx="5"/><rect x="180" y="50" width="70" height="40" rx="5"/><rect x="260" y="50" width="70" height="40" rx="5"/><rect x="340" y="50" width="70" height="40" rx="5"/></g>
+<rect x="420" y="50" width="70" height="40" rx="5" fill="none" stroke="#1d4ed8" stroke-dasharray="5 4"/>
+<g fill="#0f172a" text-anchor="middle"><text x="55" y="75">k1 v1</text><text x="135" y="75">k2 v2</text><text x="215" y="75">k3 v3</text><text x="295" y="75">k4 v4</text><text x="375" y="75">k5 v5</text><text x="455" y="75">next</text></g>
+<text x="20" y="116" fill="#475569">The query looks at each one. Exact, but there is one more box after every token.</text>
+<path d="M20 140H740" stroke="#cbd5e1"/>
+<text x="20" y="168" fill="#0f172a" font-weight="bold">Linear attention: add every token into one table</text>
+<g fill="#0f172a" text-anchor="middle"><text x="45" y="225">k1 v1</text><text x="115" y="225">k2 v2</text><text x="185" y="225">k3 v3</text><text x="255" y="225">k4 v4</text><text x="325" y="225">k5 v5</text></g>
+<g fill="#475569" text-anchor="middle"><text x="80" y="225">+</text><text x="150" y="225">+</text><text x="220" y="225">+</text><text x="290" y="225">+</text></g>
+<path d="M355 220H428" stroke="#475569" marker-end="url(#a)"/>
+<g fill="#fff7ed" stroke="#c2410c"><rect x="435" y="185" width="70" height="70" rx="5"/></g>
+<text x="470" y="226" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="18">S</text>
+<text x="525" y="216" fill="#0f172a">d rows, d columns,</text><text x="525" y="236" fill="#0f172a">the same size forever</text>
+<text x="20" y="282" fill="#475569">The query looks at the sum. Cheap, but what was added together cannot always be taken apart.</text>
+</svg>
