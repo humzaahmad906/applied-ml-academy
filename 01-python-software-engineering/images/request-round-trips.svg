@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Four round trips between a client and the other side: DNS, TCP, TLS, and the HTTP request. Later requests on the same connection need only the last one.">
+  <rect width="720" height="400" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#555555"/></marker></defs>
+  <g font-weight="bold" fill="#222222" text-anchor="middle"><text x="210" y="28">Client</text><text x="500" y="28">DNS resolver, then server</text></g>
+  <g stroke="#999999"><path d="M210 40 V385"/><path d="M500 40 V385"/></g>
+  <g fill="#e8eef8"><rect x="20" y="50" width="150" height="70"/><rect x="20" y="130" width="150" height="70"/><rect x="20" y="210" width="150" height="70"/></g>
+  <rect x="20" y="290" width="150" height="70" fill="#dff1e4"/>
+  <g font-weight="bold" fill="#222222"><text x="32" y="80">1. DNS</text><text x="32" y="160">2. TCP</text><text x="32" y="240">3. TLS 1.3</text><text x="32" y="320">4. HTTP</text></g>
+  <g font-size="12" fill="#444444"><text x="32" y="100">find the address</text><text x="32" y="180">open a connection</text><text x="32" y="260">check and encrypt</text><text x="32" y="340">ask and answer</text></g>
+  <g stroke="#555555" fill="none" marker-end="url(#a)">
+    <path d="M210 55 L498 80"/><path d="M500 90 L212 115"/>
+    <path d="M210 135 L498 160"/><path d="M500 170 L212 195"/>
+    <path d="M210 215 L498 240"/><path d="M500 250 L212 275"/>
+    <path d="M210 295 L498 320"/><path d="M500 330 L212 355"/>
+  </g>
+  <g font-size="12" fill="#222222" text-anchor="middle">
+    <text x="355" y="53">which address has this name?</text><text x="355" y="120">this one</text>
+    <text x="355" y="138">may I connect?</text><text x="355" y="200">yes</text>
+    <text x="355" y="218">my half of a key</text><text x="355" y="280">my half, my certificate, proof</text>
+    <text x="355" y="298">GET /totals</text><text x="355" y="360">200 and the body</text>
+  </g>
+  <g font-size="12" fill="#444444"><text x="520" y="100">needed once,</text><text x="520" y="116">then remembered</text><text x="520" y="205">needed once for each</text><text x="520" y="221">new connection</text><text x="520" y="325">needed for</text><text x="520" y="341">every request</text></g>
+</svg>
