@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" font-family="sans-serif" font-size="14" role="img" aria-label="How far z must go at each of five looks under three rules">
+<rect width="720" height="350" fill="#ffffff"/>
+<line x1="70" y1="254" x2="530" y2="254" stroke="#e3e3e3"/><text x="60" y="259" text-anchor="end" fill="#555555">2</text>
+<line x1="70" y1="182" x2="530" y2="182" stroke="#e3e3e3"/><text x="60" y="187" text-anchor="end" fill="#555555">3</text>
+<line x1="70" y1="110" x2="530" y2="110" stroke="#e3e3e3"/><text x="60" y="115" text-anchor="end" fill="#555555">4</text>
+<line x1="70" y1="38" x2="530" y2="38" stroke="#e3e3e3"/><text x="60" y="43" text-anchor="end" fill="#555555">5</text>
+<text x="90" y="312" text-anchor="middle" fill="#555555">look 1</text>
+<text x="195" y="312" text-anchor="middle" fill="#555555">look 2</text>
+<text x="300" y="312" text-anchor="middle" fill="#555555">look 3</text>
+<text x="405" y="312" text-anchor="middle" fill="#555555">look 4</text>
+<text x="510" y="312" text-anchor="middle" fill="#555555">look 5</text>
+<polyline fill="none" stroke="#2f5fa8" stroke-width="2.5" points="90,69.6 195,165.8 300,208.4 405,233.8 510,251.1"/>
+<circle cx="90" cy="69.6" r="4.5" fill="#2f5fa8"/>
+<circle cx="195" cy="165.8" r="4.5" fill="#2f5fa8"/>
+<circle cx="300" cy="208.4" r="4.5" fill="#2f5fa8"/>
+<circle cx="405" cy="233.8" r="4.5" fill="#2f5fa8"/>
+<circle cx="510" cy="251.1" r="4.5" fill="#2f5fa8"/>
+<text x="528" y="255" fill="#2f5fa8">O'Brien-Fleming</text>
+<polyline fill="none" stroke="#1b7f4b" stroke-width="2.5" points="90,224.3 195,224.3 300,224.3 405,224.3 510,224.3"/>
+<circle cx="90" cy="224.3" r="4.5" fill="#1b7f4b"/>
+<circle cx="195" cy="224.3" r="4.5" fill="#1b7f4b"/>
+<circle cx="300" cy="224.3" r="4.5" fill="#1b7f4b"/>
+<circle cx="405" cy="224.3" r="4.5" fill="#1b7f4b"/>
+<circle cx="510" cy="224.3" r="4.5" fill="#1b7f4b"/>
+<text x="528" y="222" fill="#1b7f4b">Pocock</text>
+<polyline fill="none" stroke="#c0392b" stroke-width="2.5" points="90,256.9 195,256.9 300,256.9 405,256.9 510,256.9"/>
+<circle cx="90" cy="256.9" r="4.5" fill="#c0392b"/>
+<circle cx="195" cy="256.9" r="4.5" fill="#c0392b"/>
+<circle cx="300" cy="256.9" r="4.5" fill="#c0392b"/>
+<circle cx="405" cy="256.9" r="4.5" fill="#c0392b"/>
+<circle cx="510" cy="256.9" r="4.5" fill="#c0392b"/>
+<text x="528" y="277" fill="#c0392b">always 1.96</text>
+<text x="20" y="22" fill="#222222">z needed to stop and claim a difference</text><text x="20" y="338" fill="#555555">Drawn from the formulas in the text, not from data.</text></svg>

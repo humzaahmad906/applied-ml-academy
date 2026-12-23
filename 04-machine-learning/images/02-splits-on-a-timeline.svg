@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Two timelines. In a random split, training and test rows are mixed, so the model learns from rows after the ones it is tested on. In a time split, training comes first, then a gap, then validation, another gap, and the test.">
+  <rect width="720" height="270" fill="#ffffff"/>
+  <text x="30" y="32" fill="#222222" font-weight="bold">Random split: training rows lie on both sides of every test row</text>
+  <rect x="30" y="46" width="660" height="36" fill="#2b6cb0"/>
+  <g fill="#c05621">
+    <rect x="78" y="46" width="22" height="36"/><rect x="190" y="46" width="22" height="36"/>
+    <rect x="256" y="46" width="22" height="36"/><rect x="392" y="46" width="22" height="36"/>
+    <rect x="500" y="46" width="22" height="36"/><rect x="618" y="46" width="22" height="36"/>
+  </g>
+  <text x="30" y="128" fill="#222222" font-weight="bold">Time split: everything learned is older than everything tested</text>
+  <rect x="30" y="142" width="370" height="36" fill="#2b6cb0"/>
+  <rect x="400" y="142" width="26" height="36" fill="#e2e8f0" stroke="#718096" stroke-dasharray="4 3"/>
+  <rect x="426" y="142" width="112" height="36" fill="#2f855a"/>
+  <rect x="538" y="142" width="26" height="36" fill="#e2e8f0" stroke="#718096" stroke-dasharray="4 3"/>
+  <rect x="564" y="142" width="126" height="36" fill="#c05621"/>
+  <g fill="#ffffff" text-anchor="middle" font-weight="bold">
+    <text x="215" y="165">train</text><text x="482" y="165">validation</text><text x="627" y="165">test</text>
+  </g>
+  <text x="482" y="198" fill="#4a5568" text-anchor="middle">grey: gap, labels not known yet</text>
+  <line x1="30" y1="216" x2="682" y2="216" stroke="#444444" stroke-width="1.5"/>
+  <path d="M690 216 l-10 -5 v10 z" fill="#444444"/>
+  <text x="30" y="236" fill="#444444">older</text><text x="690" y="236" fill="#444444" text-anchor="end">newer</text>
+  <g fill="#444444">
+    <rect x="230" y="246" width="14" height="14" fill="#2b6cb0"/><text x="250" y="258">train</text>
+    <rect x="310" y="246" width="14" height="14" fill="#2f855a"/><text x="330" y="258">validation</text>
+    <rect x="420" y="246" width="14" height="14" fill="#c05621"/><text x="440" y="258">test</text>
+  </g>
+</svg>

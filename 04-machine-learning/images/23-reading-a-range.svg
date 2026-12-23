@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="sans-serif" font-size="14" role="img" aria-label="Six possible ranges compared with zero and with the smallest useful effect">
+<rect width="760" height="340" fill="#ffffff"/>
+<line x1="330" y1="42" x2="330" y2="300" stroke="#555555" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="322" y="30" text-anchor="end" fill="#555555">no effect</text>
+<line x1="415" y1="42" x2="415" y2="300" stroke="#1b7f4b" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="415" y="30" text-anchor="start" fill="#1b7f4b">smallest useful effect</text>
+<text x="16" y="73" fill="#222222">Clearly useful</text>
+<line x1="440" y1="68" x2="526" y2="68" stroke="#2f5fa8" stroke-width="5" stroke-linecap="round"/><circle cx="483" cy="68" r="7" fill="#2f5fa8"/>
+<text x="548" y="73" fill="#222222">Ship</text>
+<text x="16" y="115" fill="#222222">Real, size unclear</text>
+<line x1="356" y1="110" x2="474" y2="110" stroke="#2f5fa8" stroke-width="5" stroke-linecap="round"/><circle cx="415" cy="110" r="7" fill="#2f5fa8"/>
+<text x="548" y="115" fill="#222222">Ship if it is cheap to keep</text>
+<text x="16" y="157" fill="#222222">Real, too small</text>
+<line x1="347" y1="152" x2="390" y2="152" stroke="#2f5fa8" stroke-width="5" stroke-linecap="round"/><circle cx="368" cy="152" r="7" fill="#2f5fa8"/>
+<text x="548" y="157" fill="#222222">Stop, unless it is free</text>
+<text x="16" y="199" fill="#222222">Not enough data</text>
+<line x1="296" y1="194" x2="500" y2="194" stroke="#2f5fa8" stroke-width="5" stroke-linecap="round"/><circle cx="398" cy="194" r="7" fill="#2f5fa8"/>
+<text x="548" y="199" fill="#222222">You cannot say yet</text>
+<text x="16" y="241" fill="#222222">No useful gain</text>
+<line x1="288" y1="236" x2="381" y2="236" stroke="#2f5fa8" stroke-width="5" stroke-linecap="round"/><circle cx="334" cy="236" r="7" fill="#2f5fa8"/>
+<text x="548" y="241" fill="#222222">Stop</text>
+<text x="16" y="283" fill="#222222">Harm</text>
+<line x1="194" y1="278" x2="304" y2="278" stroke="#2f5fa8" stroke-width="5" stroke-linecap="round"/><circle cx="249" cy="278" r="7" fill="#2f5fa8"/>
+<text x="548" y="283" fill="#222222">Do not ship</text>
+<text x="16" y="326" fill="#555555">Concept drawing. Dot: estimate. Bar: 95% range. Right means better.</text></svg>

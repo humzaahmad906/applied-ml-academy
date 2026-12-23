@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The weight from the hand example against lambda: the ridge curve falls but never reaches zero, the lasso line reaches zero at lambda 5">
+<rect width="760" height="360" fill="#ffffff"/>
+<text x="90" y="28" font-size="15" font-weight="bold" fill="#191919">One weight, two penalties (drawn from the formulas, not from data)</text>
+<path d="M90 50 V290 H660" stroke="#666666" stroke-width="1.5" fill="none"/>
+<line x1="90" y1="290" x2="90" y2="296" stroke="#666666"/><text x="90" y="313" font-size="13" fill="#666666" text-anchor="middle">0</text>
+<line x1="230" y1="290" x2="230" y2="296" stroke="#666666"/><text x="230" y="313" font-size="13" fill="#666666" text-anchor="middle">2</text>
+<line x1="440" y1="290" x2="440" y2="296" stroke="#666666"/><text x="440" y="313" font-size="13" fill="#666666" text-anchor="middle">5</text>
+<line x1="650" y1="290" x2="650" y2="296" stroke="#666666"/><text x="650" y="313" font-size="13" fill="#666666" text-anchor="middle">8</text>
+<line x1="84" y1="290" x2="90" y2="290" stroke="#666666"/><text x="78" y="294" font-size="13" fill="#666666" text-anchor="end">0</text>
+<line x1="84" y1="245" x2="90" y2="245" stroke="#666666"/><text x="78" y="249" font-size="13" fill="#666666" text-anchor="end">0.5</text>
+<line x1="84" y1="200" x2="90" y2="200" stroke="#666666"/><text x="78" y="204" font-size="13" fill="#666666" text-anchor="end">1</text>
+<line x1="84" y1="155" x2="90" y2="155" stroke="#666666"/><text x="78" y="159" font-size="13" fill="#666666" text-anchor="end">1.5</text>
+<line x1="84" y1="110" x2="90" y2="110" stroke="#666666"/><text x="78" y="114" font-size="13" fill="#666666" text-anchor="end">2</text>
+<line x1="84" y1="65" x2="90" y2="65" stroke="#666666"/><text x="78" y="69" font-size="13" fill="#666666" text-anchor="end">2.5</text>
+<text x="370" y="340" font-size="14" fill="#191919" text-anchor="middle">strength of the penalty, lambda</text>
+<text x="26" y="170" font-size="14" fill="#191919" text-anchor="middle" transform="rotate(-90 26 170)">weight w</text>
+<polyline points="90,65.0 104,85.5 118,102.5 132,116.9 146,129.3 160,140.0 174,149.4 188,157.6 202,165.0 216,171.6 230,177.5 244,182.9 258,187.7 272,192.2 286,196.2 300,200.0 314,203.5 328,206.7 342,209.6 356,212.4 370,215.0 384,217.4 398,219.7 412,221.8 426,223.8 440,225.7 454,227.5 468,229.2 482,230.8 496,232.3 510,233.8 524,235.1 538,236.4 552,237.7 566,238.9 580,240.0 594,241.1 608,242.1 622,243.1 636,244.1 650,245.0" fill="none" stroke="#257de0" stroke-width="2.5"/>
+<path d="M90 65.0 L440 290 H650" fill="none" stroke="#f47230" stroke-width="2.5"/>
+<circle cx="230" cy="177.5" r="4.5" fill="#257de0"/>
+<circle cx="650" cy="245.0" r="4.5" fill="#257de0"/>
+<circle cx="230" cy="155.0" r="4.5" fill="#f47230"/>
+<circle cx="440" cy="290.0" r="4.5" fill="#f47230"/>
+<text x="482.0" y="215" font-size="14" fill="#257de0">ridge: 5 / (2 + lambda), never zero</text>
+<text x="272.0" y="146" font-size="14" fill="#c4500f">lasso: (5 - lambda) / 2, zero from 5 on</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="Two cities before and after a launch, with the path the treated city would have taken">
+  <rect width="640" height="320" fill="#ffffff"/>
+  <!-- y = 270 - 12 * (value - 15); before x=150, after x=430 -->
+  <g stroke="#444" stroke-width="1.2">
+    <line x1="70" y1="280" x2="520" y2="280"/>
+    <line x1="70" y1="280" x2="70" y2="30"/>
+  </g>
+  <line x1="290" y1="40" x2="290" y2="280" stroke="#999" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <text x="290" y="32" text-anchor="middle" fill="#555">launch in city A</text>
+  <line x1="150" y1="90" x2="430" y2="54" stroke="#5b7db1" stroke-width="2.5"/>
+  <line x1="150" y1="210" x2="430" y2="138" stroke="#c4622d" stroke-width="2.5"/>
+  <line x1="150" y1="210" x2="430" y2="174" stroke="#c4622d" stroke-width="2" stroke-dasharray="6 5"/>
+  <g fill="#5b7db1"><circle cx="150" cy="90" r="5"/><circle cx="430" cy="54" r="5"/></g>
+  <g fill="#c4622d"><circle cx="150" cy="210" r="5"/><circle cx="430" cy="138" r="5"/></g>
+  <circle cx="430" cy="174" r="5" fill="#fff" stroke="#c4622d" stroke-width="2"/>
+  <line x1="446" y1="140" x2="446" y2="172" stroke="#111" stroke-width="1.5"/>
+  <g fill="#111">
+    <text x="454" y="160" font-weight="bold">effect: 3</text>
+    <text x="442" y="58">city B: 33</text>
+    <text x="442" y="128">city A: 26</text>
+    <text x="442" y="192">A without the launch: 23</text>
+    <text x="138" y="94" text-anchor="end">30</text>
+    <text x="138" y="214" text-anchor="end">20</text>
+    <text x="150" y="300" text-anchor="middle">before</text>
+    <text x="430" y="300" text-anchor="middle">after</text>
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Six people on an age line with three cuts, and the tree those cuts make">
+  <rect width="760" height="330" fill="#ffffff"/>
+  <text x="30" y="30" font-weight="bold" fill="#222">The six people</text>
+  <line x1="40" y1="150" x2="320" y2="150" stroke="#444" stroke-width="1.5"/>
+  <g stroke-width="2">
+    <circle cx="50" cy="150" r="9" fill="#ffffff" stroke="#1f5fa8"/>
+    <circle cx="102" cy="150" r="9" fill="#ffffff" stroke="#1f5fa8"/>
+    <circle cx="154" cy="150" r="9" fill="#1f5fa8" stroke="#1f5fa8"/>
+    <circle cx="206" cy="150" r="9" fill="#1f5fa8" stroke="#1f5fa8"/>
+    <circle cx="258" cy="150" r="9" fill="#ffffff" stroke="#1f5fa8"/>
+    <circle cx="310" cy="150" r="9" fill="#1f5fa8" stroke="#1f5fa8"/>
+  </g>
+  <g text-anchor="middle" fill="#333">
+    <text x="50" y="182">20</text><text x="102" y="182">25</text><text x="154" y="182">30</text>
+    <text x="206" y="182">35</text><text x="258" y="182">40</text><text x="310" y="182">45</text>
+    <text x="180" y="206">age</text>
+  </g>
+  <g stroke="#c2571a" stroke-width="2">
+    <line x1="128" y1="85" x2="128" y2="165"/>
+    <line x1="232" y1="105" x2="232" y2="165" stroke-dasharray="6 4"/>
+    <line x1="284" y1="125" x2="284" y2="165" stroke-dasharray="2 4"/>
+  </g>
+  <g text-anchor="middle" fill="#a34410">
+    <text x="128" y="78">27.5 (1st)</text><text x="232" y="98">37.5 (2nd)</text><text x="292" y="118">42.5 (3rd)</text>
+  </g>
+  <circle cx="60" cy="246" r="7" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="2"/><text x="76" y="251" fill="#333">bought (1)</text>
+  <circle cx="180" cy="246" r="7" fill="#fff" stroke="#1f5fa8" stroke-width="2"/><text x="196" y="251" fill="#333">did not buy (0)</text>
+  <text x="390" y="30" font-weight="bold" fill="#222">The tree they make</text>
+  <g stroke="#777" stroke-width="1.5">
+    <line x1="480" y1="78" x2="430" y2="118"/><line x1="500" y1="78" x2="560" y2="118"/>
+    <line x1="560" y1="152" x2="510" y2="192"/><line x1="580" y1="152" x2="640" y2="192"/>
+    <line x1="640" y1="226" x2="590" y2="266"/><line x1="660" y1="226" x2="710" y2="266"/>
+  </g>
+  <g fill="#fdf1e8" stroke="#c2571a" stroke-width="1.5">
+    <rect x="425" y="46" width="130" height="32" rx="6"/>
+    <rect x="505" y="120" width="130" height="32" rx="6"/>
+    <rect x="585" y="194" width="130" height="32" rx="6"/>
+  </g>
+  <g fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.5">
+    <rect x="390" y="120" width="80" height="32" rx="6"/><rect x="470" y="194" width="80" height="32" rx="6"/>
+    <rect x="550" y="268" width="80" height="32" rx="6"/><rect x="670" y="268" width="80" height="32" rx="6"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="490" y="67">age &lt;= 27.5?</text><text x="570" y="141">age &lt;= 37.5?</text><text x="650" y="215">age &lt;= 42.5?</text>
+    <text x="430" y="141">0</text><text x="510" y="215">1</text><text x="590" y="289">0</text><text x="710" y="289">1</text>
+  </g>
+  <g fill="#555" font-size="12">
+    <text x="432" y="98">yes</text><text x="540" y="98">no</text><text x="512" y="172">yes</text><text x="620" y="172">no</text>
+    <text x="592" y="246">yes</text><text x="694" y="246">no</text>
+  </g>
+</svg>

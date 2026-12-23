@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A reliability diagram with two groups. One lies on the diagonal, the other below it and is moved left onto it">
+<rect width="640" height="390" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2571a"/></marker></defs>
+<path fill="none" d="M80 320H380M80 320V20" stroke="#555555" stroke-width="1.5"/>
+<path d="M80 320L380 20" stroke="#999999" stroke-width="1.5" stroke-dasharray="5 4"/>
+<g stroke="#dddddd" fill="none"><path d="M140 320V260H80"/><path d="M320 320V140H80"/></g>
+<circle cx="140" cy="260" r="8" fill="#1f5fa8"/><circle cx="320" cy="140" r="8" fill="#c2571a"/>
+<circle cx="260" cy="140" r="8" fill="#ffffff" stroke="#c2571a" stroke-width="2"/>
+<path d="M310 140H272" stroke="#c2571a" stroke-width="2" marker-end="url(#a)"/>
+<g font-size="13" fill="#222222"><g text-anchor="middle"><text x="80" y="338">0</text><text x="140" y="338">0.2</text><text x="260" y="338">0.6</text><text x="320" y="338">0.8</text><text x="380" y="338">1</text><text x="230" y="368" font-size="14">what the model says</text><text x="34" y="170" font-size="14" transform="rotate(-90 34 170)">what really happens</text></g>
+<g text-anchor="end"><text x="72" y="265">0.2</text><text x="72" y="145">0.6</text><text x="72" y="25">1</text></g>
+<text x="400" y="50" fill="#666666">On the dashed line, the model is honest.</text>
+<text x="400" y="130" fill="#c2571a" font-weight="bold">Says 0.8, but 0.6 is true.</text><text x="400" y="149">Below the line: it says too much.</text><text x="400" y="168">Repair: say 0.6 instead.</text>
+<text x="400" y="257" fill="#1f5fa8" font-weight="bold">Says 0.2, and 0.2 is true.</text><text x="400" y="276">Nothing to repair.</text></g>
+</svg>

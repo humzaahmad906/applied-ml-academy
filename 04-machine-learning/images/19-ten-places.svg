@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Nine past errors in order of size leave ten places for the next error. Eight of the ten places lie at or below the eighth error, which is 6.">
+  <rect width="720" height="230" fill="#ffffff"/>
+  <text x="360" y="28" text-anchor="middle" fill="#444444">The next error can land in any of the ten places, each with the same chance</text>
+  <rect x="42" y="60" width="60" height="50" fill="#c6e6d3"/>
+  <text x="72" y="90" text-anchor="middle" fill="#444444">1</text>
+  <rect x="106" y="60" width="60" height="50" fill="#c6e6d3"/>
+  <text x="136" y="90" text-anchor="middle" fill="#444444">2</text>
+  <rect x="170" y="60" width="60" height="50" fill="#c6e6d3"/>
+  <text x="200" y="90" text-anchor="middle" fill="#444444">3</text>
+  <rect x="234" y="60" width="60" height="50" fill="#c6e6d3"/>
+  <text x="264" y="90" text-anchor="middle" fill="#444444">4</text>
+  <rect x="298" y="60" width="60" height="50" fill="#c6e6d3"/>
+  <text x="328" y="90" text-anchor="middle" fill="#444444">5</text>
+  <rect x="362" y="60" width="60" height="50" fill="#c6e6d3"/>
+  <text x="392" y="90" text-anchor="middle" fill="#444444">6</text>
+  <rect x="426" y="60" width="60" height="50" fill="#c6e6d3"/>
+  <text x="456" y="90" text-anchor="middle" fill="#444444">7</text>
+  <rect x="490" y="60" width="60" height="50" fill="#c6e6d3"/>
+  <text x="520" y="90" text-anchor="middle" fill="#444444">8</text>
+  <rect x="554" y="60" width="60" height="50" fill="#f6d5bf"/>
+  <text x="584" y="90" text-anchor="middle" fill="#444444">9</text>
+  <rect x="618" y="60" width="60" height="50" fill="#f6d5bf"/>
+  <text x="648" y="90" text-anchor="middle" fill="#444444">10</text>
+  <line x1="104" y1="52" x2="104" y2="124" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="104" y="144" text-anchor="middle" fill="#2b6cb0">1</text>
+  <line x1="168" y1="52" x2="168" y2="124" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="168" y="144" text-anchor="middle" fill="#2b6cb0">2</text>
+  <line x1="232" y1="52" x2="232" y2="124" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="232" y="144" text-anchor="middle" fill="#2b6cb0">2</text>
+  <line x1="296" y1="52" x2="296" y2="124" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="296" y="144" text-anchor="middle" fill="#2b6cb0">3</text>
+  <line x1="360" y1="52" x2="360" y2="124" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="360" y="144" text-anchor="middle" fill="#2b6cb0">3</text>
+  <line x1="424" y1="52" x2="424" y2="124" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="424" y="144" text-anchor="middle" fill="#2b6cb0">4</text>
+  <line x1="488" y1="52" x2="488" y2="124" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="488" y="144" text-anchor="middle" fill="#2b6cb0">5</text>
+  <line x1="552" y1="52" x2="552" y2="124" stroke="#2b6cb0" stroke-width="4"/>
+  <text x="552" y="144" text-anchor="middle" fill="#2b6cb0" font-weight="bold">6</text>
+  <line x1="616" y1="52" x2="616" y2="124" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="616" y="144" text-anchor="middle" fill="#2b6cb0">9</text>
+  <text x="298" y="180" text-anchor="middle" fill="#2f855a" font-weight="bold">8 places of 10: inside a width of 6</text>
+  <text x="618" y="180" text-anchor="middle" fill="#c05621" font-weight="bold">2 places: outside</text>
+  <text x="360" y="212" text-anchor="middle" fill="#444444">Blue lines: the nine past errors, in order of size (not to scale)</text>
+</svg>
