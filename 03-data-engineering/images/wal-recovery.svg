@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="A log with one committed and one unfinished transaction, and what recovery does with each">
+  <rect width="760" height="270" fill="#ffffff"/>
+  <text x="20" y="30" font-weight="bold" fill="#222">The log on disk, oldest record first</text>
+  <g stroke="#2f6f4f" fill="#dcefe3">
+    <rect x="20" y="50" width="100" height="50"/><rect x="125" y="50" width="130" height="50"/><rect x="260" y="50" width="100" height="50"/>
+  </g>
+  <g stroke="#a0622d" fill="#f7e6d6" stroke-dasharray="5 3">
+    <rect x="365" y="50" width="100" height="50"/><rect x="470" y="50" width="130" height="50"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="70" y="80">T1 begin</text><text x="190" y="80">T1 stock = 8</text><text x="310" y="80">T1 commit</text>
+    <text x="415" y="80">T2 begin</text><text x="535" y="80">T2 stock = 5</text>
+  </g>
+  <line x1="625" y1="40" x2="625" y2="125" stroke="#b3261e" stroke-width="3"/>
+  <text x="637" y="80" fill="#b3261e" font-weight="bold">power fails</text>
+  <path d="M20 112 v10 h340 v-10" fill="none" stroke="#2f6f4f" stroke-width="2"/>
+  <path d="M365 112 v10 h235 v-10" fill="none" stroke="#a0622d" stroke-width="2"/>
+  <text x="190" y="146" text-anchor="middle" fill="#2f6f4f">has a commit: replay it</text>
+  <text x="482" y="146" text-anchor="middle" fill="#a0622d">no commit: ignore it and cut it off</text>
+  <text x="20" y="190" font-weight="bold" fill="#222">The data file</text>
+  <rect x="20" y="205" width="170" height="44" fill="#eeeeee" stroke="#666"/>
+  <text x="105" y="232" text-anchor="middle" fill="#222">before: stock = 10</text>
+  <line x1="195" y1="227" x2="345" y2="227" stroke="#444" stroke-width="2"/>
+  <path d="M345 221 l12 6 l-12 6 z" fill="#444"/>
+  <text x="272" y="217" text-anchor="middle" fill="#444">recovery</text>
+  <rect x="362" y="205" width="170" height="44" fill="#dcefe3" stroke="#2f6f4f"/>
+  <text x="447" y="232" text-anchor="middle" fill="#222">after: stock = 8</text>
+</svg>
