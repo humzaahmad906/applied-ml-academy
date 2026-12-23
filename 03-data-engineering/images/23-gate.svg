@@ -22,5 +22,5 @@
 <path d="M550 125 H580 V50 H602" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M601 45 L601 55 L610 50 Z" fill="#666666"/>
 <path d="M550 125 H580 V125 H602" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M601 120 L601 130 L610 125 Z" fill="#666666"/>
 <path d="M550 125 H580 V200 H602" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M601 195 L601 205 L610 200 Z" fill="#666666"/>
-<text x="685" y="249" font-size="12" fill="#666666" text-anchor="middle">readers keep the last good data</text>
+<text x="760" y="249" font-size="12" fill="#666666" text-anchor="end">readers keep the last good data</text>
 </svg>
