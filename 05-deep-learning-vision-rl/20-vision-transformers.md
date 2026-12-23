@@ -22,7 +22,7 @@ The code is in [`code/vit_lab.py`](code/vit_lab.py).
 
 ## 1. What the small CNN cannot do
 
-After its last pooling layer, each cell of `SmallCNN` sees 16 x 16 pixels. Our squares are 4 x 4, in opposite corners of a 28 x 28 picture. To touch both, a cell would have to cover rows 4 to 25, which is 22 rows. So every cell sees the first square, or the second, or neither.
+After its last pooling layer, each cell of `SmallCNN` sees 10 x 10 pixels. Our squares are 4 x 4, in opposite corners of a 28 x 28 picture. To touch both, a cell would have to cover rows 4 to 25, which is 22 rows. So every cell sees the first square, or the second, or neither.
 
 Then the network averages all cells and applies one linear layer. An average is a sum, and a linear layer keeps sums. So each class score has this form:
 

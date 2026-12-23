@@ -267,7 +267,7 @@ Start with data where the truth is known: eight small spots on a circle. Two sco
 
 It trains three networks with different seeds and draws with 1, 10, 50 and 1,000 DDIM steps from the same noise, then 1,000 DDPM steps.
 
-- **One step** repeats section 1: the mean of eight spots on a circle is the empty middle.
+- **One step** should score badly. The best possible guess is the mean of eight spots on a circle, which is the empty middle (section 1). A trained network also has small errors, and the division by 0.00635 from section 6 makes them large, so expect a loose cloud and not one tidy point.
 - **50 and 1,000 steps differ less than the seeds do:** you cannot show that the extra 950 steps bought anything.
 - **Close is high but least visited is low:** quality without variety.
 - **All rows are poor:** the network is the problem. The sampler passed its test in section 6.

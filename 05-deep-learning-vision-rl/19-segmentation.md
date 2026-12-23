@@ -33,7 +33,7 @@ The data is the [Oxford-IIIT Pet dataset](https://www.robots.ox.ac.uk/~vgg/data/
 
 Each photo comes with a **trimap**, a mask with three values. The [paper](https://www.robots.ox.ac.uk/~vgg/publications/2012/parkhi12a/parkhi12a.pdf) names the three regions foreground, background and ambiguous. The ambiguous region is mostly the edge of the animal. In the files, 1 is the pet, 2 is the background and 3 is the unclear part.
 
-Do not take that on trust. The [TensorFlow segmentation tutorial](https://www.tensorflow.org/tutorials/images/segmentation) uses the same files and describes 2 as the border and 3 as the surroundings, which is the other way round. A model trained on the wrong reading still trains, and its loss still falls. So open three masks and look: the unclear part is a thin band around the animal, and the background is the large area that reaches the edges of the photo.
+Do not take that on trust. The dataset page does not list the numbers, and the [TensorFlow segmentation tutorial](https://www.tensorflow.org/tutorials/images/segmentation) uses the same files and describes 2 as the border and 3 as the surroundings, which is the other way round. A model trained on the wrong reading still trains, and its loss still falls. So open three masks and look: the unclear part is a thin band around the animal, and the background is the large area that reaches the edges of the photo.
 
 Our training labels are 1 for pet, 0 for background and 255 for unclear. 255 means "do not judge this pixel". The loss and the scores both skip it. We should not punish the model for a question that the labellers left open.
 

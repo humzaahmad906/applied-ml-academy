@@ -231,6 +231,7 @@ Then look at the gain for each seed. If the three seeds disagree about the sign,
 | Few photos, very different (X-rays, radar) | Frozen, but expect less. Look for weights from a closer field |
 | Many photos, similar | Tuned, small backbone rate |
 | Many photos, very different | Tuned, and compare with scratch |
+
 This table only tells you where to *start*. Train the frozen model first in any case. It is the baseline that tuning has to beat.
 
 A trick makes frozen models even cheaper. Without augmentation, each photo always gives the same 512 numbers. Compute them once, save them, and train the head on the saved numbers.
