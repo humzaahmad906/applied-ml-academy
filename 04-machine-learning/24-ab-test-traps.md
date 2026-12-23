@@ -211,7 +211,7 @@ First ask in which direction it pushes:
 - **People compete** for the same couriers, stock or budget. The treated gain partly by taking from the others, so the test shows **too much**.
 - **People help each other**, as in a chat or with invitations. The untreated gain a little too, so the test shows **too little**.
 
-**How to measure it.** Randomise twice. First give each *city* a share of treated people by chance: nobody, half or everybody. Then, in the "half" cities, flip a coin for each customer. Say the treatment is a free delivery offer, and the orders per 100 customers are (example values):
+**How to measure it.** Randomise twice, a [two-stage design](https://economics.sas.upenn.edu/node/10497). First give each *city* a share of treated people by chance: nobody, half or everybody. Then, in the "half" cities, flip a coin for each customer. Say the treatment is a free delivery offer, and the orders per 100 customers are (example values):
 
 | City gets | Customers with the offer | Customers without it |
 |---|---|---|

@@ -139,7 +139,7 @@ def x_learner(X, treated, y, X_new, treat_prob):
     return treat_prob * effect_c.predict(X_new) + (1 - treat_prob) * effect_t.predict(X_new)
 ```
 
-**When it does not help.** The gain comes from an effect that is simpler than the outcome. If the effect itself has a complicated shape, the small arm cannot learn it this way either. To try it, set `TREAT_PROB = 0.05` in the script, use `x_learner` in `experiment`, and compare the policies as in section 6. EconML has it as [`XLearner`](https://www.pywhy.org/EconML/_autosummary/econml.metalearners.XLearner.html).
+**When it does not help.** The gain comes from an effect that is simpler than the outcome. If the effect itself has a complicated shape, the small arm cannot learn it this way either. To try it, set `TREAT_PROB = 0.05` in the script, use `x_learner` in `experiment` (it needs `TREAT_PROB` as its last argument), and compare the policies as in section 6. EconML has it as [`XLearner`](https://www.pywhy.org/EconML/_autosummary/econml.metalearners.XLearner.html).
 
 ## 4. Why effects are harder than predictions
 
