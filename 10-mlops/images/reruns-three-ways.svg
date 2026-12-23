@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<title id="t">One kill after 50 lines, three ways to write</title>
+<desc id="d">Append: 50 lines are left, the restart adds 100, so the file has 150. Direct: 50 lines are left under the final name, the restart skips the week, so the file has 50. Rename: 50 lines are left in a part file, the restart writes a new file with 100.</desc>
+<rect width="720" height="250" fill="#ffffff"/>
+<g font-weight="bold" fill="#0f172a"><text x="20" y="30">Way to write</text><text x="150" y="30">After the kill</text><text x="330" y="30">After the restart</text><text x="560" y="30">The team gets</text></g>
+<text x="20" y="70" fill="#0f172a">append</text>
+<rect x="150" y="50" width="60" height="28" fill="#e2e8f0" stroke="#475569"/><text x="150" y="95" fill="#475569">50 lines</text>
+<rect x="330" y="50" width="60" height="28" fill="#dcfce7" stroke="#166534"/>
+<rect x="390" y="50" width="120" height="28" fill="#fecaca" stroke="#991b1b"/>
+<text x="330" y="95" fill="#475569">old 50, then 100 new</text><text x="560" y="70" fill="#0f172a">150 names, 50 twice</text>
+<text x="20" y="136" fill="#0f172a">direct</text>
+<rect x="150" y="116" width="60" height="28" fill="#e2e8f0" stroke="#475569"/><text x="150" y="161" fill="#475569">50 lines, final name</text>
+<rect x="330" y="116" width="60" height="28" fill="#fecaca" stroke="#991b1b"/>
+<text x="330" y="161" fill="#475569">skipped: file exists</text><text x="560" y="136" fill="#0f172a">50 names, 50 missing</text>
+<text x="20" y="202" fill="#0f172a">rename</text>
+<rect x="150" y="182" width="60" height="28" fill="#e2e8f0" stroke="#475569" stroke-dasharray="5 4"/><text x="150" y="227" fill="#475569">50 lines, part name</text>
+<rect x="330" y="182" width="120" height="28" fill="#dcfce7" stroke="#166534"/>
+<text x="330" y="227" fill="#475569">whole new file, renamed</text><text x="560" y="202" fill="#0f172a">100 names</text>
+</svg>
