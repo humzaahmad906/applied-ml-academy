@@ -21,7 +21,7 @@ It is the most common cry for help about git, and it can mean very different thi
 - You edited a file for two hours, then ran a command that put the old version back.
 - You committed, then ran a command, and the commit is no longer in `git log`.
 
-They feel the same, but they are opposites. In the second case, the work is almost certainly on your disk. In the first, git never had a copy.
+They feel the same but are opposites. In the second case, the work is almost certainly on your disk. In the first, git never had a copy.
 
 The usual reaction is to try commands from the web, one after another. Each one changes the state again, and one of them may destroy what was still intact.
 
@@ -221,7 +221,7 @@ One more place to look: `git add` already stores the content of a file. If you s
 
 > Run it yourself: `bash make_mess.sh 1 ~/git-practice/mess1`, then the same with 2 to 6 and a new folder each time.
 
-Work in the same order each time, and write the first two steps down:
+Work in the same order each time:
 
 1. **Diagnose.** Use only the commands from section 1, plus `git reflog`. Where is the work? Was it pushed?
 2. **Make a safety net.** `git branch safe` names the present commit. If there are uncommitted edits, copy the folder too, because a branch does not protect them.
@@ -257,7 +257,7 @@ If a check fails, do not add more commands on top. Go back to your safety net, o
 
 ## 10. Where it breaks
 
-**`reset --hard` with edits in your files.** The most expensive mistake in this lesson. It asks nothing. Make `git status` a reflex before any command with `--hard`.
+**`reset --hard` with edits in your files.** The most expensive mistake in this lesson. Make `git status` a reflex before any command with `--hard`.
 
 **Giving up too early.** Many editors keep a local history of saved files. If uncommitted work is gone, look there.
 
