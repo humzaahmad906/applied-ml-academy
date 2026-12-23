@@ -186,7 +186,7 @@ That is the best case. Now 4 GB of it change. If we could send only those: $4 \t
 rsync -a --partial --info=progress2 ./dataset/ trainbox:/srv/datasets/images/
 ```
 
-`-a` keeps modes and times. `--partial` keeps a half-sent file, so a broken copy of one large file does not begin from zero. The slash after `dataset` means "the content of this directory". Without it, you get a directory `dataset` inside `images`.
+`-a` keeps modes and times. `--partial` keeps a half-sent file, so a broken copy of one large file does not begin from zero. The slash after `dataset` means "the content of this directory". Without it, you get `images/dataset`.
 
 It saves work at two levels:
 
@@ -324,9 +324,9 @@ Install the unit of section 3 and enable it. Now try to lose the run in three wa
 
 1. Close the terminal window. The number should keep growing.
 2. `sudo systemctl kill --signal=SIGKILL toy-train`. After about 10 seconds it should start from the last regular save.
-3. `sudo reboot`, wait, and connect again. It should continue from the step that was saved at SIGTERM. If it begins at zero, the state was not saved. If it does not run at all, it was started but not enabled.
+3. `sudo reboot`, wait, and connect again. It should continue from the step that was saved at SIGTERM. If it begins at zero, the state was not saved. If it does not run at all, it was not enabled.
 
-**Part C: a disk that you may destroy.** Practise on a file that pretends to be a disk:
+**Part C: a disk that you may destroy.** Use a file that pretends to be a disk:
 
 ```bash
 truncate -s 1G disk.img
