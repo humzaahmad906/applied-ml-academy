@@ -55,7 +55,7 @@ SELECT order_id, customer_id, total,
 FROM paid;
 ```
 
-The word `OVER` makes this a window function. Without it, `SUM` would fold the rows together. With it, five rows go in and five rows come out. Each of Ada's three rows carries her total, $2900 + 800 + 3000 = 6700$.
+The word `OVER` makes this a window function. Without it, `SUM` would fold the rows together. With it, five rows go in and five rows come out. Each of Ada's three rows carries Ada's total, $2900 + 800 + 3000 = 6700$.
 
 Inside the brackets you can say three things:
 
@@ -85,7 +85,7 @@ FROM paid
 WHERE customer_id IS NOT NULL;
 ```
 
-By hand: partition 1 is Ada, with 2900, 800 and 3000 in date order. Her first order has nothing before it, so `previous` is NULL. For the second it is 2900, and for the third it is 800. Ben's only order gets NULL, not Ada's 3000, because `LAG` never looks outside its partition.
+By hand: partition 1 is Ada, with 2900, 800 and 3000 in date order. The first order has nothing before it, so `previous` is NULL. For the second it is 2900, and for the third it is 800. Ben's only order gets NULL, not Ada's 3000, because `LAG` never looks outside its partition.
 
 `LAG(total, 1, 0)` gives 0 instead of NULL when there is no such row. But "there was no earlier order" and "the earlier order was worth nothing" are different facts, and a 0 hides which you have.
 
@@ -294,15 +294,15 @@ Section 5 tells you which count to expect above zero for which method. Predict b
 
 ## 11. Where it breaks
 
-**`LAST_VALUE` returns the current row.** You want Ada's latest order number beside each of her orders:
+**`LAST_VALUE` returns the current row.** You want Ada's latest order number beside each of Ada's orders:
 
 ```sql
 LAST_VALUE(order_id) OVER (PARTITION BY customer_id ORDER BY ordered_on, order_id)
 ```
 
-The result for her three rows is 100, 101, 104, not 104 three times. The default frame ends at the current row, so the "last value" in it is the row itself. Add the frame `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`. Or reverse the order and use `FIRST_VALUE`, which works with the default frame.
+The result for the three rows is 100, 101, 104, not 104 three times. The default frame ends at the current row, so the "last value" in it is the row itself. Add the frame `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`. Or reverse the order and use `FIRST_VALUE`, which works with the default frame.
 
-**A filter that removes history.** Suppose you want only recent orders, and write `WHERE ordered_on >= '2026-01-07'`. Order 101 is now Ada's first visible row, so its `previous` becomes NULL and she looks like a new customer. Compute the window first and filter outside.
+**A filter that removes history.** Suppose you want only recent orders, and write `WHERE ordered_on >= '2026-01-07'`. Order 101 is now Ada's first visible row, so its `previous` becomes NULL and Ada looks like a new customer. Compute the window first and filter outside.
 
 **NULLs in the order column.** With `ORDER BY updated_at DESC`, SQLite and DuckDB put NULLs last, but Postgres puts them first ([DuckDB explains the difference](https://duckdb.org/docs/current/sql/query_syntax/orderby)). There, an order with no `updated_at` wins the "latest row" contest. Write `NULLS LAST` yourself.
 
@@ -314,7 +314,7 @@ The result for her three rows is 100, 101, 104, not 104 three times. The default
 
 **2. A shorter limit.** Cut the page views of section 8 into sessions again with a limit of 20 minutes. (Answer: the gaps 30 and 31 are both too long, so the session numbers are 1, 1, 2, 3, 3. That is three sessions.)
 
-**3. Shares.** Write a query that shows each of Ada's paid orders as a percentage of her total. (Answer: `ROUND(100.0 * total / SUM(total) OVER (PARTITION BY customer_id), 1)`, which gives $2900/6700 = 43.3\%$, $800/6700 = 11.9\%$ and $3000/6700 = 44.8\%$.)
+**3. Shares.** Write a query that shows each of Ada's paid orders as a percentage of Ada's total. (Answer: `ROUND(100.0 * total / SUM(total) OVER (PARTITION BY customer_id), 1)`, which gives $2900/6700 = 43.3\%$, $800/6700 = 11.9\%$ and $3000/6700 = 44.8\%$.)
 
 **4. First orders.** Return the first order of each known customer, cancelled ones included. (Answer: `ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY ordered_on, order_id)` in a CTE with `WHERE customer_id IS NOT NULL`, then `rn = 1` outside. The orders are 100, 102 and 103. Dev has no orders and is not in the result.)
 
