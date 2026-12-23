@@ -16,7 +16,7 @@ By the end you will be able to:
 
 **You need:** the gate ([10.12](12-the-model-gate.md)), the registry ([10.13](13-the-registry.md)), and the idea of CI: a clean machine that runs your checks on each pull request, from lesson 1.20 (Checks that run by themselves). **Time:** about 2 hours with the lab.
 
-The code is [`code/changes_lab.py`](code/changes_lab.py), and the workflow is [`code/model_ci.yml`](code/model_ci.yml). The workflow has been written from the documentation and never run.
+The code is [`code/changes_lab.py`](code/changes_lab.py), and the workflow is [`code/model_ci.yml`](code/model_ci.yml). The workflow was written from the documentation, never run.
 
 ## 1. First try: train everything, every time
 
@@ -237,7 +237,7 @@ Skipped is fine only if the first job said that it was not needed.
 
 ## 6. A release trains nothing
 
-Many teams train, test and release in one job. Then the release on Friday trains again, "to have fresh data", and ships a model that nobody has tested. The gate passed *another* file.
+Some teams train, test and release in one job. The release on Friday trains again, "to have fresh data", and ships a model that nobody has tested. The gate passed *another* file.
 
 We keep two steps apart:
 
@@ -265,7 +265,7 @@ The inputs go through `env` and stand in quotes. If you wrote `${{ inputs.why }}
 
 `shop.release` must refuse a version whose record says that the gate failed. Otherwise a tired person with a button can walk around everything above.
 
-**Should a person press the button at all?** Ask what a mistake costs and how fast you can go back. A wrong weekly list means up to 100 useless calls, which cannot be taken back. A look at the gate's report takes minutes. So a person is cheap here. With 50 releases a day, nobody would read the reports, and an automatic release with a canary ([lesson 10.18](18-canary.md)) would be more honest.
+**Should a person press the button at all?** Ask what a mistake costs and how fast you can go back. A wrong weekly list means up to 100 useless calls, which cannot be taken back. A look at the gate's report takes minutes. So a person is cheap here. With 50 releases a day, nobody reads the reports, and an automatic release with a canary ([lesson 10.18](18-canary.md)) would be more honest.
 
 ## 7. The lab
 
