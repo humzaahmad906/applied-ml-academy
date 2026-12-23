@@ -27,9 +27,9 @@
     <text x="650" y="240" font-size="12">thrown away after use</text>
   </g>
   <g stroke="#22303f" stroke-width="2" fill="none">
-    <path d="M430 170 H552"/><path d="M560 235 H438"/><path d="M130 120 V150"/><path d="M220 178 H250"/>
+    <path d="M430 170 H552"/><path d="M560 250 H438"/><path d="M130 120 V150"/><path d="M220 178 H250"/>
   </g>
-  <g fill="#22303f"><path d="M560 170 l-10 -5 v10z"/><path d="M430 235 l10 -5 v10z" /><path d="M130 150 l-5 -9 h10z"/><path d="M250 178 l-9 -5 v10z"/></g>
+  <g fill="#22303f"><path d="M560 170 l-10 -5 v10z"/><path d="M430 250 l10 -5 v10z" /><path d="M130 150 l-5 -9 h10z"/><path d="M250 178 l-9 -5 v10z"/></g>
   <text x="503" y="160" text-anchor="middle" fill="#22303f" font-size="12">files, calls</text>
-  <text x="503" y="254" text-anchor="middle" fill="#22303f" font-size="12">text, not trusted</text>
+  <text x="503" y="269" text-anchor="middle" fill="#22303f" font-size="12">text, not trusted</text>
 </svg>

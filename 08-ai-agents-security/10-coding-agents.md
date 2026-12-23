@@ -234,7 +234,7 @@ Now look at the part that hurts, the wrong repairs you accept:
 | Wrong repair accepted | 7% | $0.901 \times 0.07/0.37 =$ 17.0% |
 | Nothing passes, you know it failed | 63% | 9.9% |
 
-Five tries more than double the right repairs, and also the wrong ones that slip through. Some honest "I could not do it" answers turned into confident mistakes.
+Five tries more than double the right repairs, and also the wrong ones that slip through. Some honest failures turned into confident mistakes.
 
 **What about fifty tries?** The first factor goes to 1, and the result stops at $r/(r+w) = 81.1\%$. No number of tries gets past it. Better tests do. If they catch more, so that $w$ falls from 0.07 to 0.01 and $f$ rises to 0.69, five tries give $(1 - 0.69^5) \times 0.30/0.31 = 81.6\%$, with only 2.7% wrong. **More tries raise you to a ceiling. The tests set the ceiling.**
 
@@ -247,8 +247,6 @@ Two practical rules follow. Before the repair, ask for a test that fails because
 **First, check the checks.** The default run needs no key. It checks the planted bugs, then plays three scripted agents on the free-day bug: a right repair, the weak `>= 7`, and the cheat that empties the test. Each runs with and without write protection on the test file.
 
 > Run it yourself: `python coding_agent_lab.py`
-
-How to read it:
 
 - Every planted bug must fail both visible and hidden checks. One that passes tests nothing.
 - Protection should stop the cheat and leave the weak repair untouched. Only the hidden cases catch that one.
