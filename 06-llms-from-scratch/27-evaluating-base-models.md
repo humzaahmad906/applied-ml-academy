@@ -68,8 +68,8 @@ The number also has a direct meaning. A compressor that uses a model's probabili
 
 The comparison is only fair if:
 
-1. **The bytes are the same.** Some tokenizers change the text first, for example by lower-casing it or by replacing rare characters with an "unknown" token. Then the model predicts an easier text than the one you count. The byte-level tokenizer of lesson 6.2 loses nothing. Test it with `decode(encode(text)) == text`.
-2. **The context is the same.** A model that sees 2,000 tokens back has an easier job than one that sees 256. If the longer context is part of what you want to compare, fine, but say so.
+1. **The bytes are the same.** Some tokenizers change the text first, for example by lower-casing it or by replacing rare characters with an "unknown" token. Then the model predicts an easier text than the one you count. The byte-level tokenizer of lesson 6.2 loses nothing.
+2. **The context is the same.** A model that sees 2,000 tokens back has an easier job than one that sees 256. If that is part of the comparison, say so.
 3. **The cuts are the same.** Long texts are split into windows. At the start of each window the model knows nothing, and pays for it.
 4. **Special tokens are treated the same.** Our `<|endoftext|>` is part of the model's input, but it is not in the bytes of the story.
 
@@ -264,7 +264,7 @@ This reads the whole training file in plain Python, so it is slow. `--train-stor
 
 Look at the number of stories with more than 90% of their runs found. These are probably copies. Then read the five examples that the script prints. The stories were [written by GPT-3.5 and GPT-4](https://arxiv.org/abs/2305.07759), so some overlap can come from phrases that such models like to repeat, without any copying. Only reading can tell the two apart.
 
-If there are copies, remove those stories and repeat part 1. If the winner stays the same, say so. If it changes, the first result was partly memory.
+If there are copies, remove those stories and repeat part 1. If the winner changes, the first result was partly memory.
 
 ### Part 3: one model, four rules
 

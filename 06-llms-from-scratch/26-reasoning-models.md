@@ -184,7 +184,7 @@ g_R - g_W = g_R\left(1 + \frac{p}{1-p}\right) = \frac{g_R}{1-p}
 \boxed{\nabla p = p\,(1-p)\,(g_R - g_W)}
 $$
 
-The model moves towards whatever its right answers have *in common that its wrong answers lack*. If right answers contain more checking, checking gets reinforced. So does anything else that goes with a right answer, useful or not.
+The model moves towards whatever its right answers have *in common that its wrong answers lack*. If right answers contain more checking, checking gets reinforced. So does anything else that goes with a right answer.
 
 The factor $p(1-p)$ says which questions teach. At $p = 0.5$ it is 0.25. At $p = 0.05$ it is 0.0475, and at 0 or 1 nothing is learned. The reward can only strengthen behaviour that already happens sometimes.
 
@@ -232,8 +232,6 @@ A 32B model trained on R1's answers with plain supervised learning then beat the
 [Yue et al.](https://arxiv.org/abs/2504.13837) (2025) compared models before and after RLVR with pass@k. For small $k$ the trained model wins. For $k$ in the tens or hundreds, the base model passes it. Their reading: training made good answers *more likely*, but added no solutions that the base model could never find. Our gradient fits this picture, since it only strengthens what was sampled. So measure pass@k of the base model on your task first. If it is near zero even for large $k$, better data or a better base model will probably do more than RL.
 
 ## 8. The lab
-
-We simulate a solver first, and then use your own model.
 
 > Run it yourself: `cd 06-llms-from-scratch/code && python reasoning_lab.py vote`
 
