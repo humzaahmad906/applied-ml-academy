@@ -88,7 +88,7 @@ k - kp = np - kp
 \hat p = \frac{k}{n}
 $$
 
-The hat means "estimate". For our data $\hat p = 7/10$.
+The hat means "estimate".
 
 A zero slope could also be a bottom (lesson [2.15](15-gradient-descent.md)), so check the second derivative. It is $-k/p^2 - (n-k)/(1-p)^2$, which is negative everywhere. There is one top and we found it.
 
@@ -243,7 +243,7 @@ $$
 
 The prior fades as data arrives. With 300 of 300, it gives $301/302 = 0.997$.
 
-**The same trick gives weight penalties.** Suppose we believe the courier's $m$ is itself drawn from a normal distribution around 0 with spread $\tau$. The prior adds $-m^2/(2\tau^2)$ to the log-likelihood. Turn it into a loss and multiply by $2\sigma^2$:
+**The same trick gives weight penalties.** Suppose the courier's $m$ is itself drawn from a normal distribution around 0 with spread $\tau$. The prior adds $-m^2/(2\tau^2)$ to the log-likelihood. Turn it into a loss and multiply by $2\sigma^2$:
 
 $$
 \sum_i (x_i-m)^2 + \frac{\sigma^2}{\tau^2}\, m^2
@@ -265,7 +265,7 @@ def grid_best(log_likelihood, candidates):
 
 With 100 candidates each, three unknowns already need a million tries. Real models need the slope.
 
-**Which variable do we climb in?** If we step in $p$ directly, a step can land at 1.03, and the log of a negative number is undefined. So we climb in a **score** $s$ that may be any number, and set $p = \sigma(s)$, the sigmoid of lesson 2.12.
+**Which variable do we climb in?** If we step in $p$ directly, a step can land at 1.03, and the log of a negative number is undefined. So we climb in a **score** $s$ that may be any number, and set $p = \sigma(s)$, the sigmoid function of lesson 2.12, not a spread.
 
 From lesson 2.12, $dp/ds = p(1-p)$. By the chain rule:
 
@@ -345,7 +345,7 @@ First write down who should win in each row. For the outlier row, think about wh
 - *The range lies above zero:* the mean is better. That is the price of guarding against outliers that were not there.
 - *The range crosses zero:* these repeats cannot separate them.
 
-Then follow the median's error in the skewed rows as the sample grows. This population has mean 1 and median $\ln 2 = 0.693$. So the median settles on a value we did not ask for, and its squared error heads for $(1-0.693)^2 = 0.094$ instead of 0. More data does not repair a wrong target.
+Then follow the median's error in the skewed rows as the sample grows. This population has mean 1 and median $\ln 2 = 0.693$. So the median settles on a value we did not ask for, and its squared error heads for $(1-0.693)^2 = 0.094$ instead of 0. More data does not fix that.
 
 The script also prints the "3 of 3" estimate after more and more steps, and the average variance estimate next to the $\frac{n-1}{n}$ from section 9.
 
