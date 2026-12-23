@@ -241,9 +241,9 @@ $$
 50 \times 2 \text{ KB} \times 2{,}592{,}000 \text{ s} \approx 259 \text{ GB a month}
 $$
 
-At $0.50 per GB taken in, that is about $130. The small machine that serves the model costs $0.10 per hour, $73 a month.
+At \$0.50 per GB taken in, that is about \$130. The small machine that serves the model costs \$0.10 per hour, \$73 a month.
 
-The repair: keep every error, and 10% of the successes. With 1% errors you keep $1\% + 0.1 \times 99\% = 10.9\%$, or 28 GB for $14. Decide by the trace id, not by a coin in each program. Then all programs keep the *same* requests. Metrics still count everything, so your rates stay exact.
+The repair: keep every error, and 10% of the successes. With 1% errors you keep $1\% + 0.1 \times 99\% = 10.9\%$, or 28 GB for \$14. Decide by the trace id, not by a coin in each program. Then all programs keep the *same* requests. Metrics still count everything, so your rates stay exact.
 
 ## 7. The lab: five cases, signals only
 

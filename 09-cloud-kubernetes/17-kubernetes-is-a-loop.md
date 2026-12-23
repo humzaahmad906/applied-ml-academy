@@ -275,7 +275,7 @@ Now do five things. **Before each one, write down which part will act, and what 
 | 1 | `kubectl delete pod NAME` with one real name | `kubectl get events --sort-by=.lastTimestamp` names the source of each step |
 | 2 | `kubectl set image deployment/model model=model-service:v2` | `kubectl get rs`: two ReplicaSets, one shrinks and one grows |
 | 3 | `kubectl set image deployment/model model=model-service:nope` | the new pod cannot get its image. Count the old ones |
-| 4 | `kubectl rollout undo deployment/model` | the older ReplicaSet grows again. It was never deleted |
+| 4 | `kubectl rollout undo deployment/model` | the broken ReplicaSet shrinks to 0. The four v2 pods never stopped |
 | 5 | `docker stop loop-worker` | a node dies. Watch the pods on it, with a clock |
 
 How to read them:

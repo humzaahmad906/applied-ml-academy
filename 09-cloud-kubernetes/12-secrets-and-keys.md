@@ -209,13 +209,13 @@ The script encrypts five objects, damages one, swaps two, rotates, moves all but
 
 ### What it costs to use
 
-On AWS a key costs [$1 a month](https://aws.amazon.com/kms/pricing/), and requests cost $0.03 per 10,000 after the free ones. Take a training set of 1,000,000 small files, each with its own data key:
+On AWS a key costs [\$1 a month](https://aws.amazon.com/kms/pricing/), and requests cost \$0.03 per 10,000 after the free ones. Take a training set of 1,000,000 small files, each with its own data key:
 
 $$
 \frac{1{,}000{,}000}{10{,}000} \times 0.03 = \$3 \text{ per epoch}
 $$
 
-In 1,000 shards ([lesson 9.11](11-storage.md)) it is 1,000 requests, or $0.003. For S3 there is also a *bucket key*, a middle level that AWS says can cut these requests by [up to 99 percent](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html).
+In 1,000 shards ([lesson 9.11](11-storage.md)) it is 1,000 requests, or \$0.003. For S3 there is also a *bucket key*, a middle level that AWS says can cut these requests by [up to 99 percent](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html).
 
 ## 5. Who read it?
 

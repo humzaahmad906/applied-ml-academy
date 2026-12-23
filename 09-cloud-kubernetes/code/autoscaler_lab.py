@@ -1,4 +1,4 @@
-"""Lab for lesson 9.19. The full comparison has not been run yet: only its functions were checked on toy inputs.
+"""Lab for lesson 9.19. Run in full on a laptop. The traffic is invented, so the ranking is too.
 
     python autoscaler_lab.py                      compare three metrics with a fixed number of pods
     python autoscaler_lab.py --cold-start 390     the same, when a new pod needs 390 seconds
@@ -97,7 +97,7 @@ def simulate(trace, metric=None, target=None, start=4, low=2, high=30, delay=60,
         # controller does this only on the way up. The window below hides the difference.
         average = sum(signal[metric] for signal in recent) / len(recent) / current
         wishes.append((now, desired_replicas(current, average, target, low, high)))
-        while wishes[0][0] <= now - window:
+        while len(wishes) > 1 and wishes[0][0] <= now - window:
             wishes.popleft()
         wanted = wishes[-1][1]
         if wanted > current:                # up: at once, at most 4 pods or 100% per look

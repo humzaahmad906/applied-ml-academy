@@ -11,7 +11,7 @@ By the end you will be able to:
 
 **You need:** lessons [9.17](17-kubernetes-is-a-loop.md) (controllers), [9.18](18-scheduling-and-gpus.md) (requests and gangs) and the service image from [9.6](06-running-a-service.md). For the lab: Docker with at least 4 CPUs, `kubectl` and `kind`. **Time:** about 3 hours. **Cost:** none, everything runs on your computer.
 
-The simulation is [`code/kueue_lab.py`](code/kueue_lab.py). Its functions were checked on toy inputs. The cluster lab has not been run.
+The simulation is [`code/kueue_lab.py`](code/kueue_lab.py). It was run in full on invented jobs. The cluster lab has not been run.
 
 ## 1. The problem
 

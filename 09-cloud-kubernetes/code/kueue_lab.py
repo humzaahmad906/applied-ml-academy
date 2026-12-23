@@ -1,4 +1,4 @@
-"""Lab for lesson 9.20. Not run yet as a whole: only its functions were checked on toy inputs.
+"""Lab for lesson 9.20. Run in full on a laptop, on invented jobs.
 
     python kueue_lab.py
     python kueue_lab.py --save-every 0       jobs without checkpoints

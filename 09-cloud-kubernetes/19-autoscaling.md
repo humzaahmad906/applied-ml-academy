@@ -11,7 +11,7 @@ By the end you will be able to:
 
 **You need:** lesson [9.6](06-running-a-service.md) (Little's law, workers), [9.17](17-kubernetes-is-a-loop.md) (Deployments) and [9.18](18-scheduling-and-gpus.md) (requests, Pending pods). For the lab: Docker, `kubectl`, [`kind`](https://kind.sigs.k8s.io/docs/user/quick-start/) and four free CPU cores. **Time:** about 3 hours with the lab.
 
-The code is in [`code/autoscaler_lab.py`](code/autoscaler_lab.py). Its functions were checked on toy input. The full comparison and the cluster lab have not been run. Sources were read on 23 December 2026.
+The code is in [`code/autoscaler_lab.py`](code/autoscaler_lab.py). Its functions were checked on toy input. The simulation was also run in full. The cluster lab has not been run. Sources were read on 23 December 2026.
 
 ## 1. The problem
 
@@ -180,7 +180,7 @@ If traffic doubles within seconds, no autoscaler helps. Only spare pods do, or a
 
 ## 5. Down to zero
 
-A GPU pod that waits for work costs the same as a busy one. At an example price of $4 per hour, a month is $4 \times 730 = \$2{,}920$. If there is work for only two hours a day, that is about 61 hours a month, or $4 \times 61 = \$244$.
+A GPU pod that waits for work costs the same as a busy one. At an example price of \$4 per hour, a month is $4 \times 730 = \$2{,}920$. If there is work for only two hours a day, that is about 61 hours a month, or $4 \times 61 = \$244$.
 
 Three things must be true.
 
@@ -253,14 +253,16 @@ The score is the share of **late** requests: those that waited more than 2 secon
 
 How to read it:
 
-- **CPU with target 0.6** should be the worst. Section 1 says why.
+- **CPU with target 0.6** should be far behind the other CPU targets. Section 1 says why.
 - **Compare rows with similar pod-hours.** A row that is less late *and* cheaper wins.
 - **"Not better in"** counts the traces in which the fixed pods were at least as good.
-- **With the long cold start**, autoscaling may well lose to fixed pods. Then buy spare pods or a faster start, not a better metric.
+- **Expect the fixed pods to win on this traffic, for nearly every rule.** It only doubles, so fixed pods are rarely idle, and they are never late to start. A low CPU target may also do as well as "in flight" here.
+- **Now make the quiet time long.** Set `TRAFFIC = [(14400, 8), (3600, 64), (3600, 8)]`: four quiet hours, then eight times more (the run takes about a minute). The same bill now buys too few fixed pods for the peak, and "in flight" should lead. Autoscaling pays when the load changes a lot and stays changed.
+- **With the long cold start**, nearly every rule gets worse. Then buy spare pods or a faster start, not a better metric.
 - **Look at "most pods".** A rule that reaches the maximum of 30 reacted to the pile and not to the traffic. Try `--max 12`.
 - **Try `--window 0`.** If a metric gets much worse, the window was hiding its swings.
 
-We made up the traffic. The ranking may differ for yours.
+We made up the traffic, and you have just seen the ranking change with it. Test with your own.
 
 ## 8. The lab: a real HPA on your laptop
 

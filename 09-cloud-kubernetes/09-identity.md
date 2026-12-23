@@ -240,11 +240,11 @@ It checks the hand example and names the statement behind each of the ten decisi
 
 ### What this can cost
 
-- **While idle:** roles and policies are [free](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html). Three tiny files in S3 cost $0.023 per GB-month in US East (N. Virginia), so far below one cent.
-- **Requests:** $0.005 per 1,000 writes and lists, $0.004 per 10,000 reads ([S3 pricing](https://aws.amazon.com/s3/pricing/), 23 December 2026).
+- **While idle:** roles and policies are [free](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html). Three tiny files in S3 cost \$0.023 per GB-month in US East (N. Virginia), so far below one cent.
+- **Requests:** \$0.005 per 1,000 writes and lists, \$0.004 per 10,000 reads ([S3 pricing](https://aws.amazon.com/s3/pricing/), 23 December 2026).
 - **Forgotten for 30 days:** still below one cent.
 
-Do not turn on the "unused access" analyzer of IAM Access Analyzer for this lab. It costs [$0.20 per role or user per month](https://aws.amazon.com/iam/access-analyzer/pricing/), for every one in the account.
+Do not turn on the "unused access" analyzer of IAM Access Analyzer for this lab. It costs [\$0.20 per role or user per month](https://aws.amazon.com/iam/access-analyzer/pricing/), for every one in the account.
 
 Set a budget alert first. It warns, it does not stop anything, and it can be [many hours late](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/budgets-managing-costs.html).
 

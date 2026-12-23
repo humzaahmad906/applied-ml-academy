@@ -297,7 +297,7 @@ resource "aws_ecs_task_definition" "worker" {
     environment = [
       { name = "BUCKET", value = aws_s3_bucket.files.bucket },
       { name = "QUEUE_URL", value = aws_sqs_queue.work.url },
-      { name = "AWS_REGION", value = var.region },
+      { name = "AWS_DEFAULT_REGION", value = var.region }, # boto3 does not read AWS_REGION
       { name = "SLOW_SECONDS", value = tostring(var.slow_seconds) },
     ]
     logConfiguration = {
