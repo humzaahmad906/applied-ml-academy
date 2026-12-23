@@ -8,7 +8,7 @@ $$
 10{,}000{,}000 \times 20\ \mu s = 200\ \text{seconds}
 $$
 
-The user left after three. The model is fine. The design is missing.
+The user left after three. The design is missing.
 
 This lesson builds the design that feeds, shops, music apps and search all use.
 
@@ -40,7 +40,7 @@ You have met this pattern in [lesson 7.8](../07-llm-applications/08-hybrid-and-r
 The two stages have different jobs.
 
 - **The first stage must not lose good items.** We measure **recall**: of the items this user would want, how many are among the candidates?
-- **The second stage must sort well.** We measure the page that comes out.
+- **The second stage must sort well.** We measure the page.
 
 Suppose there are 10 videos a certain user would really want today. The first stage hands over 500 candidates, and 7 of the 10 are among them. Even a perfect second stage can bring only 7 to the page, because the other three were never scored. The first stage sets a ceiling.
 
