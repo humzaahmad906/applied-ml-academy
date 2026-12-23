@@ -1,0 +1,81 @@
+$ python dpo_lab.py maths
+--- One pair by hand
+margin = 5.0
+beta 0.01  P(chosen wins) 0.512  loss 0.668  push 0.0049  autograd: chosen -0.0049, rejected +0.0049
+beta 0.1   P(chosen wins) 0.622  loss 0.474  push 0.0378  autograd: chosen -0.0378, rejected +0.0378
+beta 1.0   P(chosen wins) 0.993  loss 0.007  push 0.0067  autograd: chosen -0.0067, rejected +0.0067
+
+--- The best policy for three answers, for different beta
+beta 10   [0.675 0.266 0.059]  average reward 0.38  KL 0.00
+beta 1    [0.4   0.389 0.211]  average reward 0.81  KL 0.25
+beta 0.5  [0.133 0.35  0.517]  average reward 1.38  KL 1.11
+beta 0.1  [0. 0. 1.]  average reward 2.00  KL 2.99
+
+--- Margin at which the loss is smallest, if people pick A over B 75% of the time
+beta 1.0   margin = ln(3) / beta = 1.1
+beta 0.1   margin = ln(3) / beta = 11.0
+beta 0.01  margin = ln(3) / beta = 109.9
+
+--- Gradient check: formula against moving each number a little
+largest gap over 50 random pairs: 3.8e-10
+
+$ python dpo_lab.py data
+all pairs: 9125
+single question, not a tie, short enough: 1233
+groups of similar questions: 1189
+pool for training: 789
+
+set        pairs   chosen  rejected  longer one won
+test         400      131       122           58.0%
+plain        640      130       118           56.1%
+balanced     640      123       123           50.0%
+
+$ python dpo_lab.py toy
+50 made-up worlds, 640 pairs each. Average, and the middle 95% of worlds.
+
+--- plain pairs: the longer answer won 56.0%
+beta               true quality        average length                    KL  agrees with raters  top answer
+start      0.01 (-0.08 to 0.09)      149 (143 to 158)   0.00 (0.00 to 0.00)                   -        1.7%
+10         0.06 (-0.03 to 0.16)      151 (144 to 161)   0.00 (0.00 to 0.00)               67.2%        1.8%
+3           0.20 (0.09 to 0.30)      156 (148 to 171)   0.04 (0.03 to 0.05)               67.2%        1.9%
+1           0.60 (0.40 to 0.75)      171 (159 to 196)   0.35 (0.25 to 0.50)               67.2%        3.4%
+0.3         1.80 (1.12 to 2.87)      220 (168 to 367)   3.19 (2.13 to 4.81)               67.2%       28.9%
+0.1         2.34 (1.06 to 3.39)      249 (131 to 547)   6.08 (4.52 to 7.54)               67.2%       70.5%
+0.03        2.39 (0.91 to 3.72)      260 (119 to 655)   6.89 (4.65 to 8.75)               67.2%       89.9%
+
+--- balanced pairs: the longer answer won 50.0%
+beta               true quality        average length                    KL  agrees with raters  top answer
+start      0.01 (-0.08 to 0.09)      149 (143 to 158)   0.00 (0.00 to 0.00)                   -        1.7%
+10         0.06 (-0.03 to 0.16)      150 (144 to 160)   0.00 (0.00 to 0.00)               66.9%        1.7%
+3           0.20 (0.09 to 0.30)      152 (146 to 164)   0.03 (0.03 to 0.05)               66.9%        1.9%
+1           0.60 (0.40 to 0.76)      159 (149 to 180)   0.32 (0.23 to 0.44)               66.9%        3.2%
+0.3         1.82 (1.23 to 2.88)      180 (139 to 242)   3.06 (2.03 to 4.65)               66.9%       28.5%
+0.1         2.41 (1.36 to 3.29)       186 (94 to 341)   5.95 (4.50 to 7.68)               66.9%       70.1%
+0.03        2.54 (1.38 to 3.72)       181 (68 to 361)   6.82 (4.87 to 8.42)               66.9%       89.6%
+
+plain to balanced, paired over the same worlds (95% range)
+beta 10    length -1 (-1 to -1), quality -0.000 (-0.001 to +0.001)
+beta 3     length -4 (-4 to -3), quality -0.000 (-0.003 to +0.002)
+beta 1     length -12 (-13 to -11), quality -0.001 (-0.009 to +0.007)
+beta 0.3   length -39 (-47 to -32), quality +0.022 (-0.018 to +0.064)
+beta 0.1   length -63 (-86 to -43), quality +0.068 (-0.018 to +0.168)
+beta 0.03  length -79 (-111 to -50), quality +0.149 (+0.027 to +0.294)
+
+smaller beta against the one before it, true quality, plain pairs (95% range)
+10 to 3: +0.137 (+0.132 to +0.143)
+3 to 1: +0.397 (+0.378 to +0.416)
+1 to 0.3: +1.198 (+1.091 to +1.314)
+0.3 to 0.1: +0.540 (+0.429 to +0.655)
+0.1 to 0.03: +0.054 (-0.010 to +0.119)
+
+$ DPO_DEVICE=cpu python dpo_lab.py likelier
+100 test pairs, untouched model
+pick the longer answer       agrees with people 59% (49% to 68%)
+pick the likelier answer     agrees with people 39% (30% to 49%)
+pick the likelier per token  agrees with people 50% (40% to 60%)
+the likelier answer is also the shorter one in 82% of pairs
+
+$ DPO_DEVICE=cpu python dpo_lab.py trl
+margins: [1.08, 1.53, -0.38, -3.34]
+4 test pairs, beta 0.1: our loss 0.711587, TRL 0.711582, gap 5.2e-06
+
