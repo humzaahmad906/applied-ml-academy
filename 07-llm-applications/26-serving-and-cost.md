@@ -248,7 +248,7 @@ $$
 - Writing needs $7.6 \times 50 = 380$ tokens a second. The limit for a full group of 32 was 4,152, so that takes about 9%.
 - Together, 34% of what the machine can do on paper.
 
-But traffic is not flat. Say the busiest hour has three times the average. Then we need about 102% of the limit. Larger groups write faster, but with 128 the same sum still gives about 90%, and real servers stay below their paper limits. **Do not plan on one machine**, unless prefix caching removes most of the reading.
+But traffic is not flat. Say the busiest hour has three times the average. Then we need about 103% of the limit. Larger groups write faster, but with 128 the same sum still gives about 90%, and real servers stay below their paper limits. **Do not plan on one machine**, unless prefix caching removes most of the reading.
 
 **With the tuned model** the long prompt is gone. Say the message alone is 200 tokens. Reading drops to 2.5%. The cache is smaller too, so a group of 32 can write at most about 6,100 tokens a second, and writing takes about 6%. In the busiest hour we need about 26% of the paper limit. That *might* work.
 
