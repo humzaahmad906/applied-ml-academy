@@ -21,7 +21,7 @@ One program reads the queue and updates a delivery board in the warehouse. This 
 
 **Finance wants the scans too**, to pay the courier per delivered parcel. If finance reads from the same queue, each scan goes to the board *or* to finance, so both are wrong. A second queue means sending every scan twice, and two lists that can disagree.
 
-**The board had a bug yesterday.** It is fixed, and now yesterday must be counted again. But the queue deleted yesterday's messages, because the broken program said "finished".
+**The board had a bug yesterday.** It is fixed, and yesterday must be counted again. But the queue has deleted yesterday's messages.
 
 Both problems have one cause. In a queue, *reading changes the data*.
 
@@ -32,9 +32,9 @@ Never delete on reading. Write each message at the end of a file, give it a numb
 - The number of a record is its **offset**. The first record has offset 0, the next 1, and so on.
 - A reader stores one thing: the offset of the **next** record it wants.
 
-Finance is a second reader with a second bookmark. Counting yesterday again means moving the bookmark back. The writer does not notice either of them.
+Finance is a second reader with a second bookmark. Counting yesterday again means moving the bookmark back.
 
-You have seen this structure before. The write-ahead log of [lesson 3.6](06-write-ahead-log-and-isolation.md) is a list of changes in order, and a database can rebuild its tables from it. Here we give that list to everybody.
+The write-ahead log of [lesson 3.6](06-write-ahead-log-and-isolation.md) is a list of changes in order, and a database can rebuild its tables from it. Here we give that list to everybody.
 
 ## 3. Partitions and keys
 
@@ -68,7 +68,7 @@ One program may be too slow for all partitions. Start several copies with the sa
 
 With 6 partitions and 4 members, the shares are 2, 2, 1 and 1. With 6 partitions and 8 members, two members have nothing to do. **The number of partitions is the largest number of members that can work at once.** When a member joins or dies, the partitions are shared out again. This is a **rebalance**.
 
-Different groups do not affect each other:
+Groups do not affect each other:
 
 ![Three partitions, and two groups with their own positions](images/log-partitions.svg)
 
@@ -84,7 +84,7 @@ You add a second member, so the group handles 160 per second. New scans still ar
 
 Disks are not free, so a log deletes by age or by size. This limit is the **retention**. In Kafka the default for a topic is [7 days](https://kafka.apache.org/44/configuration/topic-configs/) (checked 23 December 2026).
 
-Work out the cost before you choose. At 200 records per second of 1,000 bytes each, 7 days is
+At 200 records per second of 1,000 bytes each, 7 days is
 
 $$
 200 \times 1{,}000 \times 604{,}800 = 120{,}960{,}000{,}000 \text{ bytes} \approx 121 \text{ GB}
@@ -132,7 +132,7 @@ The value 2 is lost for good, and no error appears. Nothing is repeated, but som
 
 **One transaction.** Keep the total and the position in the same database, and change both in one transaction. A crash cancels both, and the restart does both again.
 
-**Remember the ids.** Accept repeats, but make them harmless. Give each record an id when it is *created*. Before adding a value, insert its id into a table with a unique key, in the same transaction as the addition. If the id is already there, skip the record. This is the unique sale id of [lesson 3.5](05-writing-and-transactions.md).
+**Remember the ids.** Accept repeats, but make them harmless. Give each record an id when it is *created*. Before adding a value, insert its id into a table with a unique key, in the same transaction as the addition. If the id is already there, skip the record. This is the sale id of [lesson 3.5](05-writing-and-transactions.md).
 
 They solve different problems. Suppose the scanner sends offset 2 again because the network was slow to answer. The log now holds the value 4 twice, under two offsets. The transaction counts both and gives 19. Only the id shows that they are the same scan.
 
@@ -188,7 +188,7 @@ save_position(out, group, p, start, after)
 out.execute("COMMIT")
 ```
 
-And this is how a position is saved:
+A position is saved like this:
 
 ```python
 changed = db.execute("UPDATE marks SET next = ? WHERE grp = ? AND part = ? AND next = ?",
@@ -218,7 +218,7 @@ How to read it:
 - In the second round, one transaction should be too high at every crash point, even though its code is right. That is the repeat by the sender.
 - *Ids* should be exact in both rounds. Its price is the number of writes. Compare it.
 
-The crash is a Python exception, so the lab does not test a power cut. It also does not test two members on one partition.
+The lab does not test a power cut, or two members on one partition.
 
 ## 9. Where it breaks
 
@@ -278,7 +278,7 @@ Things that surprise people:
 - **Automatic saving is on by default.** It works on a timer and knows nothing about your result. We turn it off.
 - **Offsets can have gaps**, for example after compaction. So we compare with the position we expected, and never with `offset - 1`.
 - **Clients in different languages can disagree about the partition.** The library behind the Python client uses a CRC32 hash by default, and the Java client uses murmur2. If both write to one topic, the same key can land in two partitions. The setting `partitioner` = `murmur2_random` makes the Python side match ([its settings page](https://github.com/confluentinc/librdkafka/blob/master/CONFIGURATION.md), checked 23 December 2026).
-- **`enable.idempotence`** removes the repeats that the *client* makes when it tries again. If your own program sends a scan in two calls, it sees two scans. The id is still your job. The default is on in the Java client and off in this one.
+- **`enable.idempotence`** removes the repeats that the *client* makes when it tries again. If your own program sends a scan in two calls, it sees two scans. The default is on in the Java client and off in this one.
 
 ## 11. Do you need it?
 
