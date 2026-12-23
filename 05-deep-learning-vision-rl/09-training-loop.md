@@ -357,7 +357,7 @@ About the third row: the optimiser holds references to the tensors it was given.
 
 **3. Use accumulation on purpose.** Your memory only fits batches of 32, but you want the gradient of a batch of 128. Write the loop. (Answer: run four small batches, call `(loss / 4).backward()` for each, then step and clear once. The mean over 128 is the mean of the four means, so we divide. With BatchNorm it is still not identical, because each small batch is normalised by itself.)
 
-**4. Harder: a clean restart.** Write the CPU test from section 6. For a model without dropout, one of the saved items does not matter. Which one? (Answer: `torch_rng`, because the shuffle uses its own generator, and nothing else in training draws random numbers.)
+**4. Harder: a clean restart.** Write the CPU test from section 6. For a model without dropout, one of the saved items does not matter. Which one? (Answer: `torch_rng`, because the shuffle uses its own generator, and no other random number changes the weights.)
 
 ## Check yourself
 

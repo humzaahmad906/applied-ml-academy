@@ -58,7 +58,7 @@ That suits the valley: across the walls gradients cancel, along the floor they a
 
 ### Why 0.9?
 
-Let $h$ be the curvature in one direction (1 for $x$, 25 for $y$), so the gradient is $hw$. The step before last tells us $\eta v_{old} = w_{t-1} - w_t$. Put that into the update:
+Let $h$ be the curvature in one direction (1 for $x$, 25 for $y$), so the gradient is $hw$. The step we just took tells us $\eta v_{old} = w_{t-1} - w_t$. Put that into the update:
 
 $$
 w_{t+1} = (1 + \beta - \eta h)\,w_t - \beta\,w_{t-1}
@@ -66,7 +66,7 @@ $$
 
 Try a solution of the form $w_t = r^t$. It works if $r^2 - (1 + \beta - \eta h)\,r + \beta = 0$. The two solutions multiply to $\beta$. When they are complex numbers they have the same size, so each has size $\sqrt{\beta}$. In that case **the shrink per step is $\sqrt\beta$, whatever the curvature $h$ is**. Steep and flat directions now move at the same speed.
 
-With $\beta = 0.9$ this is $\sqrt{0.9} = 0.949$. For our valley that is no improvement on 0.923, because a ratio of 25 is mild. But 0.949 still holds at a ratio of about 1,400, where the best plain descent shrinks by only 0.9986 per step. To get to 0.01, that is about 87 steps against more than 3,300. Momentum is a tool for bad valleys, and gives little on easy ones.
+With $\beta = 0.9$ this is $\sqrt{0.9} = 0.949$. For our valley that is no improvement on 0.923, because a ratio of 25 is mild. But 0.949 still holds at a ratio of about 1,400, where the best plain descent shrinks by only 0.9986 per step. To get to 0.01, that is about 87 steps against more than 3,200. Momentum is a tool for bad valleys, and gives little on easy ones.
 
 ## 3. Adam: divide by the size of the gradient
 

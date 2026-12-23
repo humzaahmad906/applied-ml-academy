@@ -213,7 +213,7 @@ class Dropout(nn.Module):
 
 `nn.Module` gives us `self.training`. Calling `model.train()` sets it to true, and `model.eval()` sets it to false.
 
-At work you use [`nn.Dropout(p)`](https://docs.pytorch.org/docs/2.16/generated/torch.nn.Dropout.html). **There, `p` is the share that is dropped**, not the share that is kept (checked 2026-12-23). Some papers and older code give the keep share. At 0.5 the mix-up is invisible. At 0.1 you would throw away 90% of the layer.
+At work you use [`nn.Dropout(p)`](https://docs.pytorch.org/docs/2.16/generated/torch.nn.Dropout.html). **There, `p` is the share that is dropped**, not the share that is kept (checked 2026-12-23). Some papers and older code give the keep share. At 0.5 the mix-up is invisible. But if you want to drop 10% and pass the keep share, 0.9, you throw away 90% of the layer.
 
 Dropout goes after the activation of a hidden layer, never on the final class scores. It adds noise to the gradient, so training often needs more steps.
 

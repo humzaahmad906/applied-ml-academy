@@ -92,7 +92,7 @@ Other settings and habits:
 - **`persistent_workers=True`** keeps the workers alive between epochs, instead of starting them again each time.
 - **`pin_memory=True`** puts batches in memory that a CUDA GPU can copy from faster. Combined with `inputs.to(device, non_blocking=True)`, the program need not wait for the copy. Do not use `non_blocking` for copies *from* the GPU without a sync. You may read values that have not arrived yet, as PyTorch's [guide](https://docs.pytorch.org/tutorials/intermediate/pinmem_nonblock.html) warns (checked 2026-12-23).
 - **Do slow work once.** If each epoch opens huge photos and shrinks them to 224 pixels, save the small versions first.
-- **Keep the `if __name__ == "__main__":` guard.** On macOS and Windows, each worker starts by importing your script again. Without the guard, it would start the training again too.
+- **Keep the `if __name__ == "__main__":` guard.** On macOS and Windows, and on Linux since Python 3.14, each worker starts by importing your script again. Without the guard, it would start the training again too.
 
 ## 4. 16 bits: what fits and what is lost
 

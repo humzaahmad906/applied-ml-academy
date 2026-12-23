@@ -275,7 +275,7 @@ The lab takes $f(x) = x^2 e^x$ at 50 random points, where we know the true slope
 Read each column from top to bottom:
 
 - **While $h$ is large**, dividing $h$ by 10 should divide the central error by about 100, and the one-sided error by about 10. This is the Taylor argument.
-- **Then each column turns** and gets worse again. Find the turning point, and compare it with the two estimates above.
+- **Then each column turns** and gets worse again. Find the turning point, and compare it with the two estimates above, which are for the central columns. The one-sided column turns at a much smaller nudge, near $10^{-8}$, because its first error is about $\frac{h}{2}|f''|$ and falls more slowly.
 - **At the bottom of the 32-bit column**, the nudge is so small that $x + h$ is stored as $x$. The difference is zero, and the error is 100%.
 
 If the central column does not beat the one-sided one at $h = 0.01$, suspect the code, not the maths.
@@ -286,7 +286,7 @@ The second lab times both methods on networks from 20 to 320 parameters, counted
 
 The claim to test is in section 4. The engine column should stay roughly level while the network grows, and the nudge column should grow with the number of parameters. Timings on a busy computer jump around, so look at the trend. If the engine column grows as well, the claim fails for this code, and you should find out why.
 
-To compare two slopes $a$ and $n$, use the relative error $|a - n| / (|a| + |n|)$. A difference of 0.001 is tiny next to 50 and huge next to 0.002. As a guide, the Stanford [CS231n notes](https://cs231n.github.io/neural-networks-3/) say that above $10^{-2}$ the gradient is probably wrong, and that at $10^{-7}$ or less you should be happy (checked 2026-12-23).
+To compare two slopes $a$ and $n$, use the relative error $|a - n| / (|a| + |n|)$. A difference of 0.001 is tiny next to 50 and huge next to 0.002. As a guide, the Stanford [CS231n notes](https://cs231n.github.io/neural-networks-3/) say that above $10^{-2}$ the gradient is probably wrong, and that at $10^{-7}$ or less you should be happy (checked 2026-12-23). They divide by the larger of the two slopes and not by the sum. That changes the result by a factor of two at most, so the guide still works.
 
 ## 7. Where it breaks
 
