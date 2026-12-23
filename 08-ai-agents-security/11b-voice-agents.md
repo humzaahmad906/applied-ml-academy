@@ -55,7 +55,7 @@ Measure from the moment the caller stops speaking to the moment they *hear* the 
 
 The biggest item is not a model. It is the waiting.
 
-**Streaming matters most.** Suppose you wait for the full reply of 60 tokens: 1,000 ms in place of 200. Then you make all 8 seconds of sound before you play any, at ten times real speed: 800 ms in place of 150. The total is $1{,}430 + 800 + 650 = 2{,}880$ ms. So speak the first sentence while the rest is still being written.
+**Streaming matters most.** Suppose you wait for the full reply of 36 tokens: 600 ms in place of 200. Then you make all 8 seconds of sound before you play any, at ten times real speed: 800 ms in place of 150. The total is $1{,}430 + 400 + 650 = 2{,}480$ ms. So speak the first sentence while the rest is still being written.
 
 **Start early.** While you wait those 500 ms, you can already prepare the text and the first sentence, which takes $100 + 300 + 200 = 600$ ms. Now the two overlap, and the slower one counts:
 
@@ -150,7 +150,7 @@ In a chat, two seconds for a lookup are nothing. On the phone, say something tru
 - Only if it will take a while. Before a lookup of 100 ms it just adds delay.
 - **Say what you are doing, never what you have done.** "I'm looking for your booking" is true. "Your booking is changed" is only true after the tool has said so. The authors of τ-voice saw an agent announce a changed address without calling any tool.
 
-Some services let the talk go on while a tool runs. Gemini's Live API calls such a tool [`NON_BLOCKING`](https://ai.google.dev/gemini-api/docs/live-api/tools), and you choose whether the result interrupts, waits for a gap or stays silent. Then a new problem appears: **a result can be out of date**. Ana asks for the ladder, changes to the mixer, and now the ladder's price arrives. Give each request a number, and drop results that belong to an old one.
+Some services let the talk go on while a tool runs. Gemini's Live API calls such a tool [`NON_BLOCKING`](https://aistudio.google.com/docs/live-api/tools), which is the default on its newer models. With some models and settings you can also choose whether the result interrupts, waits for a gap or stays silent. Then a new problem appears: **a result can be out of date**. Ana asks for the ladder, changes to the mixer, and now the ladder's price arrives. Give each request a number, and drop results that belong to an old one.
 
 ### Words are uncertain, actions are not
 
@@ -219,7 +219,7 @@ In the EU, [Article 50 of the AI Act](https://ai-act-service-desk.ec.europa.eu/e
 
 **Calling people is different from being called.** In the United States, the [FCC ruled in 2024](https://docs.fcc.gov/public/attachments/FCC-24-17A1.txt) that AI voices count as "artificial" voices. Such calls need the prior consent of the person called, with a few exceptions, and must say at the start who is responsible.
 
-**Recording needs its own question.** US federal law asks for the consent of one party, but [several states ask for everyone's](https://www.rcfp.org/introduction-to-reporters-recording-guide/). Other countries have their own rules. The careful way works in most places: say it before you record, say why and for how long, and offer a way to go on without. A transcript is also a record of the call. Keep sound only as long as you need it, and do not reuse it for training or for copying a voice unless people agreed to exactly that.
+**Recording needs its own question.** US federal law asks for the consent of one party, but [several states ask for everyone's](https://reporterscommittee.org/introduction-to-reporters-recording-guide). Other countries have their own rules. The careful way works in most places: say it before you record, say why and for how long, and offer a way to go on without. A transcript is also a record of the call. Keep sound only as long as you need it, and do not reuse it for training or for copying a voice unless people agreed to exactly that.
 
 These are pointers, not legal advice. Ask a lawyer for the countries you call.
 

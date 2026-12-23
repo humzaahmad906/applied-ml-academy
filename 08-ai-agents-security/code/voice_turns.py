@@ -144,7 +144,7 @@ def add_noise(speech, noise, snr_db):
 def toy():
     print("== delay in ms, example values")
     print("one after the other:", in_a_row(STAGES))
-    print("whole reply first:  ", in_a_row({**STAGES, "first sentence": 1000, "first sound": 800}))
+    print("whole reply first:  ", in_a_row({**STAGES, "first sentence": 600, "first sound": 800}))
     print("shorter wait:       ", in_a_row({**STAGES, "wait for the end": 200}))
     print("early start:        ", early_start(STAGES))
     print("chance of a slow answer in 20 turns, if 5% are slow:", round(chance_of_a_slow_one(0.05, 20), 2))
