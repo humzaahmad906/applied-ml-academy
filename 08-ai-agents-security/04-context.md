@@ -223,7 +223,7 @@ Messages before that point are charged as cached, the rest as new. Real caches w
 
 > Run it yourself: `python context_lab.py --hand`
 
-Compare the ninth call with the sums above. Then read the cost of the whole run, change `steps` in `hand_example` to 30, and see which way wins in a short run and in a long one.
+Compare the ninth call with the sums above. Then read the cost of the whole run, change `steps` in `hand_example` to 30, and see which way wins in short and in long runs.
 
 ## 5. Better than cleaning up
 
@@ -298,7 +298,7 @@ Our pattern was written for this fact. In your own agent, take the facts from re
 
 **A summary of a summary.** On long runs the notes are rewritten again and again. "Refund at most 60 without asking" becomes "small refunds are fine". That is why the copied lines never go through the model again.
 
-**The pattern misses.** `IMPORTANT` finds "limit" and "at most". It does not find "please don't go over sixty". Keep the customer's own messages whole. They are short.
+**The pattern misses.** `IMPORTANT` finds "limit" and "at most". It does not find "please don't go over sixty". Keep the customer's own messages whole.
 
 **Masking hides an action's result.** The agent sees `refund(B1, 40)` followed by a removed result. Did it work? If it cannot tell, it may pay again. Keep the results of tools that change something. And let the tool itself refuse a second identical refund (8.8).
 

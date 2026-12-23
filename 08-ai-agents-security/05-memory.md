@@ -132,7 +132,7 @@ def replace(self, owner, key, value, source, day):
     self.add(owner, key, value, source, day)
 ```
 
-The old address is still in the file, with an end date. That answers "Where did we deliver in April?", and it lets you undo a wrong change. (Lesson 3.19 (History tables) does the same in SQL.) The model sees only rows without an end date.
+The old address is still in the file, with an end date. That answers "Where did we deliver in April?", and it lets you undo a wrong change. (Lesson 3.19 (Keeping history) does the same in SQL.) The model sees only rows without an end date.
 
 `add` raises an error when the key already has a value. So two current addresses cannot exist, whatever the model asks for. **The rule that matters most sits in the store, and not in a prompt.**
 
