@@ -120,7 +120,37 @@ $$
 
 We doubled the noise and planted a pattern. So **a lag 1 autocorrelation near -0.5 after differencing is a warning that you went one step too far.**
 
-Before you difference, plot the series, and ask whether there is a level it returns to and a reason for it. If you are not sure, keep both versions and let rolling origins decide. Formal unit root tests exist, but [they can disagree](https://otexts.com/fpp3/arima.html).
+Before you difference, plot the series, and ask whether there is a level it returns to and a reason for it. If you are not sure, keep both versions and let rolling origins decide. Formal tests exist too, but [they can disagree](https://otexts.com/fpp3/arima.html).
+
+### A formal test: ADF
+
+The best known one is the **augmented Dickey-Fuller test**, ADF for short. Take the AR(1) and subtract $y_{t-1}$ from both sides:
+
+$$
+y_t - y_{t-1} = c + (\phi - 1)\,y_{t-1} + \varepsilon_t = c + \gamma\,y_{t-1} + \varepsilon_t
+$$
+
+So regress today's change on yesterday's value. If $\gamma = 0$, then $\phi = 1$ and nothing pulls the series back. This case is called a **unit root**. If $\gamma < 0$, a high value tends to be followed by a fall. "Augmented" means that a few past changes are added as features, so that the errors left over are white noise.
+
+**By hand**, with example values. A fit on a long series gives $\gamma = -0.10$ with a standard error of 0.04, so the test statistic is $-0.10/0.04 = -2.5$. In an ordinary regression, a one-sided 5% test would ask for less than $-1.645$, and we would say that the series comes back. That is wrong here. If the series really is a random walk, the feature is a random walk as well, and the statistic leans to the negative side by itself. Dickey and Fuller worked out the right limit: about $-2.86$ at 5%, for a long series and a regression with a constant. So $-2.5$ is not enough.
+
+```python
+from statsmodels.tsa.stattools import adfuller
+
+result = adfuller(history, regression="c", result_object=True)
+result.statistic, result.pvalue
+```
+
+(`result_object` is new in statsmodels 0.15. Older versions return a plain tuple with these two numbers first. [Page](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.adfuller.html) checked 2026-12-23.)
+
+**Read it the right way round.** The test assumes a unit root until the data speaks against it.
+
+- **Small p-value:** evidence that the series comes back to a level, so there is little reason to difference.
+- **Large p-value:** *not shown*. It does not prove a unit root. A series with $\phi = 0.95$ comes back so slowly that a short history looks like a random walk.
+
+The **KPSS** test starts from the opposite assumption, that the series is stationary, so there a small p-value [suggests differencing](https://otexts.com/fpp3/stationarity.html). If both p-values are large, the data cannot decide.
+
+Two settings matter. For a series around a straight trend, use `regression="ct"`. For a strong season, take the seasonal difference of section 7 first. And run the test on the training part only: it is a choice like any other.
 
 ## 4. MA: correct for recent errors
 
@@ -332,7 +362,7 @@ One difference too many. Differencing white noise gives exactly -0.5. Compare bo
 
 - AR is a regression on past values, I is differencing, and MA corrects for past errors. Exponential smoothing is one member of the family.
 - Without differencing the forecast returns to a mean and the range levels off. With it, the forecast keeps its new level and the range keeps growing. This choice matters most at long horizons.
-- Difference only when there is a reason. Too much of it adds noise.
+- Difference only when there is a reason. Too much of it adds noise. An ADF test can help, but a large p-value proves nothing.
 - AICc ranks models with the same differencing. Rolling origins decide what you use.
 - The ranges leave out the uncertainty in the fitted numbers, so expect them to be too narrow.
 
