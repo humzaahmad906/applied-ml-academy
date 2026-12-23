@@ -52,7 +52,7 @@ Suppose order 100 had a shipping charge of 500 pence. Order 100 has two lines: t
 - line 1: amount 2400, shipping 500
 - line 2: amount 500, shipping 500
 
-`SUM(amount)` gives 2900, which is right. `SUM(shipping)` gives 1000, and the customer paid 500. Nothing in the table warns the reader.
+`SUM(amount)` gives 2900, which is right. `SUM(shipping)` gives 1000, and the customer paid 500.
 
 There are two honest repairs.
 
@@ -151,7 +151,7 @@ LEFT JOIN dim_product  p ON p.product_id  = i.product_id
 
 The LEFT JOIN is now written once, by the person who builds the table. The key column in the fact is `NOT NULL`. Every reader can use a plain JOIN, and paid revenue by city becomes London 6700, Leeds 2500, unknown 2400. The parts add up to 11600.
 
-**Two kinds of missing.** Dev is a real customer whose city is NULL. A guest is not a known customer at all. We write "not recorded" for Dev and "unknown" for the guest. With one word for both, a report could not tell a gap in the customer form from a guest checkout.
+**Two kinds of missing.** Dev is a real customer whose city is NULL. A guest is not a known customer at all. We write "not recorded" for Dev and "unknown" for the guest.
 
 There is a danger here too. A failed lookup also becomes 0. If a bug breaks the lookup tomorrow, every sale moves quietly to "unknown", and the total is still perfect. So watch the share of rows with key 0, and look into a jump.
 
@@ -339,5 +339,5 @@ Then every fact row has a match, so a plain JOIN never drops a sale, and guests 
 
 ## Further reading
 
-- Ralph Kimball and Margy Ross, *The Data Warehouse Toolkit*, third edition (2013). The standard book on this method.
+- Ralph Kimball and Margy Ross, *The Data Warehouse Toolkit*, third edition (2013).
 - Kimball Group, [Dimensional Modeling Techniques](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/). Short pages on each idea, including [allocated facts](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/allocated-fact).
