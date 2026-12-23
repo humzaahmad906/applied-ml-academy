@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Code, state and cloud: plan reads all three and prints steps, apply changes the cloud and then the state">
+  <defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444"/></marker></defs>
+  <rect width="760" height="330" fill="#ffffff"/>
+  <g stroke-width="1.5">
+    <rect x="20" y="50" width="170" height="60" rx="6" fill="#eef3fb" stroke="#4a6fa5"/>
+    <rect x="20" y="135" width="170" height="60" rx="6" fill="#fff4dd" stroke="#b98a2b"/>
+    <rect x="20" y="220" width="170" height="60" rx="6" fill="#e6f4ea" stroke="#3d8b57"/>
+    <rect x="330" y="135" width="110" height="60" rx="6" fill="#ffffff" stroke="#444"/>
+    <rect x="600" y="135" width="110" height="60" rx="6" fill="#ffffff" stroke="#444"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="105" y="76">Code</text><text x="105" y="96" font-size="12">what we want</text>
+    <text x="105" y="161">State</text><text x="105" y="181" font-size="12">which ones are ours</text>
+    <text x="105" y="246">Cloud</text><text x="105" y="266" font-size="12">what exists now</text>
+    <text x="385" y="170">plan</text><text x="655" y="170">apply</text>
+    <text x="380" y="28" font-size="15">Three records, two commands</text>
+    <text x="520" y="156" font-size="12" fill="#444">list of steps,</text>
+    <text x="520" y="184" font-size="12" fill="#444">read by a person</text>
+    <text x="430" y="310" font-size="12" fill="#444">for each step: change the cloud, then write the state</text>
+  </g>
+  <g stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M190,80 L328,148"/><path d="M190,165 H328"/><path d="M190,250 L328,182"/>
+    <path d="M440,165 H598"/>
+    <path d="M655,195 V290 H105 V282"/>
+  </g>
+</svg>
