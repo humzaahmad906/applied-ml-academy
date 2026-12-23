@@ -149,6 +149,33 @@ Join tests with `AND`, `OR` and `NOT`. `AND` binds more tightly than `OR`, just 
 
 `SELECT *` returns every column. In saved code, name the columns instead, so that a new column in the table cannot change your result.
 
+### Searching and changing text
+
+`=` compares the whole text. To search inside it, use `LIKE` with a pattern. `%` stands for any number of characters, also none, and `_` for exactly one:
+
+| Pattern | Product names it keeps |
+|---|---|
+| `name LIKE 'C%'` | Cactus: begins with C |
+| `name LIKE '%o%'` | Rose, Pot: has an o somewhere |
+| `name LIKE '_o%'` | Rose, Pot: the second letter is an o |
+
+Two things surprise people:
+
+- **Capitals.** In SQLite, `'London' LIKE 'l%'` is true, because `LIKE` [ignores capitals for the plain letters A to Z](https://www.sqlite.org/lang_expr.html), but not for letters such as Æ. PostgreSQL does not ignore them and has [`ILIKE`](https://www.postgresql.org/docs/current/functions-matching.html) for that (both checked December 2026).
+- **Text that contains `%` or `_`.** To find a coupon called `10%`, name an escape character: `code LIKE '10\%' ESCAPE '\'`. Without it, `'10%'` also finds `100`.
+
+These functions cover most of the tidying. They work in `SELECT` and in `WHERE`:
+
+| Function | Example | Gives |
+|---|---|---|
+| `TRIM(x)`, `LOWER(x)`, `UPPER(x)` | `LOWER(TRIM(' London'))` | `london` |
+| `LENGTH(x)` | `LENGTH('Fern')` | 4 |
+| `REPLACE(x, old, new)` | `REPLACE('07-01', '-', '/')` | `07/01` |
+| `SUBSTR(x, start, count)` | `SUBSTR('2026-01-07', 1, 7)` | `2026-01`, the month |
+| `x \|\| y` | `'Order ' \|\| 100` | `Order 100` |
+
+Positions count from 1, not from 0 as in Python. `INSTR(x, y)` gives the position of `y` in `x` (PostgreSQL calls it `STRPOS`). Together they cut a text at a sign. In `ada@example.com` the `@` is at 4, so `SUBSTR(email, INSTR(email, '@') + 1)` starts at 5 and gives `example.com`. If there is no `@`, `INSTR` gives 0, the cut starts at 1, and you get the whole text back without a warning. So test for the sign first.
+
 ### The order in which a query is read
 
 You write `SELECT` first, but the meaning of a query is defined in a different order:
@@ -218,6 +245,11 @@ WHERE COALESCE(city, 'unknown') <> 'London'  -- replaces NULL first
 `COALESCE(a, b, ...)` returns its first value that is not NULL. It is useful for labels in a report and dangerous for numbers. `COALESCE(amount_pence, 0)` claims that the amount *was* zero. If it is only not known yet, every average you build on it is too low.
 
 Arithmetic follows the same rule: `NULL + 1` is NULL.
+
+`NULLIF(a, b)` goes the other way: it gives NULL if the two are equal, and otherwise `a`. It has two common uses:
+
+- **Empty text.** Many exports write a missing city as `''`. That is a value, so `IS NULL` does not find it. `NULLIF(TRIM(city), '')` turns it into an honest NULL.
+- **Division by zero.** PostgreSQL stops the whole query with an error when one row divides by 0. `amount / NULLIF(n, 0)` gives NULL for that row instead, which is right: an average over nothing is not known.
 
 **The check to remember:** when you split a table by a test, count three groups: true, false and unknown. They must add up to the number of rows.
 
@@ -359,6 +391,8 @@ It has four parts.
 **3. Write it.** List indoor products that cost at least £10, dearest first, always in the same order. (Answer: `SELECT product_id, name, price_pence FROM products WHERE category = 'indoor' AND price_pence >= 1000 ORDER BY price_pence DESC, product_id;`)
 
 **4. Harder.** `OFFSET 50` means "skip 50 rows". If a new order arrives at the top between two pages, every row moves down by one, and the last row of page 1 comes back on page 2. Write a query for the next page that does not count rows, but continues after the last row you saw: date `d`, order `i`. (Answer: with newest first and `order_id` rising within a day, use `WHERE ordered_on < :d OR (ordered_on = :d AND order_id > :i) ORDER BY ordered_on DESC, order_id LIMIT 50`. A row inserted higher up no longer matters.)
+
+**5. By hand.** Which customers does `WHERE city NOT LIKE 'L%'` return? (Answer: none. London, Leeds and London begin with L. Dev has no city, so the comparison is unknown, and Dev is dropped too.)
 
 ## Check yourself
 
