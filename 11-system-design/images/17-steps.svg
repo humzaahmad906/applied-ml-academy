@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 360" font-family="sans-serif" font-size="13" role="img" aria-label="Monthly cost against requests: the API is a straight line, own machines are steps">
+<rect width="700" height="360" fill="#ffffff"/>
+<line x1="70" x2="602" y1="300.0" y2="300.0" stroke="#dddddd"/><text x="62" y="304.0" text-anchor="end" fill="#444">$0</text>
+<line x1="70" x2="602" y1="212.0" y2="212.0" stroke="#dddddd"/><text x="62" y="216.0" text-anchor="end" fill="#444">$20,000</text>
+<line x1="70" x2="602" y1="124.0" y2="124.0" stroke="#dddddd"/><text x="62" y="128.0" text-anchor="end" fill="#444">$40,000</text>
+<line x1="70" x2="602" y1="36.0" y2="36.0" stroke="#dddddd"/><text x="62" y="40.0" text-anchor="end" fill="#444">$60,000</text>
+<text x="70" y="320" text-anchor="middle" fill="#444">0</text>
+<text x="222" y="320" text-anchor="middle" fill="#444">4 million</text>
+<text x="374" y="320" text-anchor="middle" fill="#444">8 million</text>
+<text x="526" y="320" text-anchor="middle" fill="#444">12 million</text>
+<text x="336" y="345" text-anchor="middle" fill="#444">requests a month</text>
+<line x1="70" y1="300.0" x2="602" y2="53.599999999999966" stroke="#c2571a" stroke-width="2.5"/>
+<polyline points="70.0,176.7 222.0,176.7 222.0,159.1 374.0,159.1 374.0,141.5 526.0,141.5 526.0,123.8 602.0,123.8" fill="none" stroke="#1f5fa8" stroke-width="2.5"/>
+<circle cx="412.3" cy="141.5" r="5" fill="#222"/><text x="419.6" y="163.5" fill="#222">equal at 9.0 million</text>
+<text x="77.6" y="168.8" fill="#1f5fa8">own machines: steps</text><text x="484.2" y="66.8" text-anchor="end" fill="#c2571a">API: a straight line</text></svg>
