@@ -163,6 +163,35 @@ Then replace the content of `src/money_text/__init__.py` with one line, `"""Turn
 
 The text under each `def` is a **docstring**. `help(format_cents)` and your editor show it. The type hint says that `cents` is an `int`. It cannot say "a negative number raises an error". **Hints give the shape, docstrings give the meaning.**
 
+Our docstring has a fixed layout: one sentence, an empty line, then sections. Tools can read such a layout, so choose one and use it in the whole project. Two are common. Ours is the **Google** layout, with indented sections. The **NumPy** layout underlines its headings, and you will meet it in most scientific packages:
+
+```python
+def format_cents(cents):
+    """Turn whole cents into text with two decimals.
+
+    Parameters
+    ----------
+    cents : int
+        The amount in cents. Zero or more.
+
+    Raises
+    ------
+    ValueError
+        If `cents` is negative.
+
+    Examples
+    --------
+    >>> format_cents(1250)
+    '12.50'
+    """
+```
+
+It takes more lines, and reads well when a function has many parameters. With type hints, the Google layout avoids writing each type twice.
+
+What belongs in it? What a caller cannot see from the first line of the function: units, allowed values, errors, and whether an argument is changed. "cents: the cents" helps nobody. A small private function with a clear name needs no sections at all.
+
+Two tools use the text. `python -m doctest file.py` [runs the `>>>` examples](https://docs.python.org/3/library/doctest.html) and compares the answers, so an example cannot become wrong unnoticed. And [Sphinx](https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html) builds web pages from the docstrings of a package, in either layout. Whether the sentences are true, no tool can check. When you change the function, read them again, because a wrong docstring is worse than none.
+
 ### From a function to a command
 
 `money-text = "money_text.cli:main"` means: import `money_text.cli`, then call `main`. At install time, a tiny program called `money-text` is written into `.venv/bin`. It does that import and that call. This is called an **entry point**.
