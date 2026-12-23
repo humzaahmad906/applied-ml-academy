@@ -59,6 +59,14 @@ Ask in this order:
 
 **Price per hour is not price per job.** Suppose a job takes 40 hours on the L4 and 5 hours on the single H100 (invented times). The costs are $40 \times 0.8048 = 32.19$ and $5 \times 6.88 = 34.40$ dollars. The machine that is 8.5 times dearer per hour costs 7% more per job. Measure a few hundred steps on both before you choose.
 
+### Chips that are not GPUs
+
+Two clouds also rent their own chips for models: **TPUs** on Google Cloud, **Trainium** and **Inferentia** on AWS. The memory and price questions stay the same, but one comes first: **does my code run there?** A program written for NVIDIA's CUDA does not start on them.
+
+A TPU program is compiled by [XLA](https://docs.cloud.google.com/tpu/docs/intro-to-tpu). Google advises TPUs for large models made mostly of matrix multiplications, and against them if the main training loop has custom operations. AWS chips use the [Neuron](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/) software. It covers PyTorch, JAX and vLLM, but parts of it are still marked as beta.
+
+Moving is work, so count it. Say a GPU bill is \$2,000 a month, the other chip does the same jobs for 30% less, and porting and testing cost \$6,000 (example values). You save \$600 a month, so the move pays back after $6{,}000 / 600 = 10$ months. For one training run, stay on the GPU. Lessons [9.26b](26b-aws-for-ml.md) and [9.26d](26d-google-cloud-for-ml.md) show the chips in their clouds.
+
 ## 3. The three walls
 
 ### Wall 1: quota
@@ -178,6 +186,28 @@ A 20 GB checkpoint at 0.5 GB per second needs 40 seconds. That fits into two min
 
 Also, write the checkpoint under a temporary name and rename it when it is complete. Otherwise a stop during a save leaves a broken file for the restart to load.
 
+### Who starts the next machine?
+
+Our 6 minutes of restart assume that somebody asks for a new machine at once. At 3 in the morning, nobody does.
+
+A **group of equal machines** does it for you. You give the cloud a template (type, image, disks, role, start script) and a number. If a machine fails its health check or is taken back, the group [starts another](https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html). It can also change the number with the load or by the clock.
+
+Say you want 20 spot workers for a queue of files. Each runs 120 minutes on average, then is away for 6. It works for this share of the time:
+
+$$
+\frac{120}{120 + 6} = 0.952, \qquad 20 \times 0.952 = 19.0, \qquad 21 \times 0.952 = 20.0
+$$
+
+So ask for 21. Without the group you would lose a worker for good at every stop.
+
+Let the group use several machine types and zones, so that one empty shelf does not stop you. AWS then recommends the [`price-capacity-optimized`](https://docs.aws.amazon.com/autoscaling/ec2/userguide/allocation-strategies.html) strategy, and advises against `lowest-price`, which has the highest risk of interruption.
+
+Know three limits:
+
+- **A healthy machine can have a dead program.** The basic check looks at the machine only. Add a check that asks your program.
+- **It replaces, it does not resume.** The new worker must find its checkpoint or the next message in the queue ([9.13](13-queues-and-functions.md)). For one training run over many machines, see [9.20](20-batch-and-training.md).
+- **It also "repairs" your clean-up.** Terminate one machine by hand, and the group starts a new one that bills. Delete the group itself: `aws autoscaling delete-auto-scaling-group --auto-scaling-group-name NAME --force-delete` removes its machines too.
+
 ## 6. The code
 
 The hand sum assumes exactly 5 stops. Real stops are random, and a longer run meets more of them. This is the core of the simulation:
@@ -234,6 +264,7 @@ The weak point is `--mean-gap`. Nobody can promise it. Azure shows [eviction rat
 |---|---|---|---|
 | Virtual machine | EC2 instance | Virtual machine | Compute Engine instance |
 | Spare capacity | Spot Instances | Spot Virtual Machines | Spot VMs |
+| Group of equal machines | [Auto Scaling group](https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html) | [Virtual Machine Scale Set](https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview) | [Managed instance group](https://docs.cloud.google.com/compute/docs/instance-groups) |
 | Hold machines now | On-Demand Capacity Reservation | On-demand capacity reservation | Reservation |
 | Block of GPUs with a date | Capacity Blocks for ML | See below | Future reservation in calendar mode |
 
@@ -415,6 +446,7 @@ It lowers the price and holds no machine. For certainty, reserve capacity.
 - Check GPU memory, normal memory and network on the specification page. Compare cost per job, not per hour.
 - On-demand buys freedom, spot buys a discount, reservations buy certainty. A commitment is a discount, not a machine.
 - On spot, save every $\sqrt{2CM}$ minutes, to storage that outlives the machine. Without checkpoints a long job may never finish.
+- A group of equal machines starts the replacement for you. To end it, delete the group and not its machines.
 - Stopping is not deleting. Disks, snapshots, reserved addresses and reservations can outlive the machine. List them in every region you used.
 
 **Next: [9.9 Who may do what](09-identity.md).** The machine runs, and its first request to storage is denied. We find out who the machine is.
