@@ -338,5 +338,5 @@ Whether the tool sends at a fixed rate. If it waits for each answer before it se
 ## Further reading
 
 - John D. C. Little, [*Little's Law as Viewed on Its 50th Anniversary*](https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf) (2011). The history and the uses of the law, by its author.
-- Mor Harchol-Balter, [*Performance Modeling and Design of Computer Systems*](https://www.cs.cmu.edu/~harchol/PerformanceModeling/book.html). The full theory, with proofs of the formulas used here.
+- Mor Harchol-Balter, [*Performance Modeling and Design of Computer Systems*](https://www.cs.cmu.edu/~harchol/PerformanceModeling/book.html). The full theory.
 - Schroeder, Wierman and Harchol-Balter, [*Open Versus Closed: A Cautionary Tale*](https://www.usenix.org/conference/nsdi-06/open-versus-closed-cautionary-tale) (2006). Why the way you send test traffic changes the result.

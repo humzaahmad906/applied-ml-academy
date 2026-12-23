@@ -124,7 +124,7 @@ $$
 500 \times 0.2 = 100 \text{ database calls for one value}
 $$
 
-If the database has 10 connections, those 100 calls keep all of them busy for $100 \times 0.2 / 10 = 2$ seconds. Everything else in the shop waits. This is a **cache stampede**. And if the calls slow each other down, the page takes longer to build, and more requests join the crowd.
+If the database has 10 connections, those 100 calls keep all of them busy for $100 \times 0.2 / 10 = 2$ seconds. The rest of the shop waits. This is a **cache stampede**. And if the calls slow each other down, the page takes longer to build, and more requests join the crowd.
 
 ### Only one builds
 
@@ -245,7 +245,7 @@ For each kind of key, watch the miss rate, the calls that reach the source, and 
 
 **4. A crowd, for real.** Fifty threads ask for one missing key. Remove the second look in `get`, and run it again. Watch the count.
 
-**5. The restart.** Database calls in each second before and after the cache is emptied. See how quickly they fall. The simulated database never gets slow, so the real thing is worse than this. The last two lines count the keys that move when one of ten machines is lost.
+**5. The restart.** Database calls in each second before and after the cache is emptied. The simulated database never gets slow, so the real thing is worse than this. The last two lines count the keys that move when one of ten machines is lost.
 
 ## 9. Where it breaks
 
@@ -317,5 +317,5 @@ A reader can fetch the old value just before the change and store it just after 
 
 ## Further reading
 
-- Nishtala et al., [*Scaling Memcache at Facebook*](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf) (2013). Leases, stale values and cold caches at a very large scale.
-- Amazon Builders' Library, [*Caching challenges and strategies*](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/). When to cache, and how it goes wrong.
+- Nishtala et al., [*Scaling Memcache at Facebook*](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf) (2013). Leases, stale values and cold caches.
+- Amazon Builders' Library, [*Caching challenges and strategies*](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/).
