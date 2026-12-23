@@ -69,15 +69,13 @@ Every model gets the same four rates, because **equal effort** is part of a fair
 2. The CNN beats the linear model on the test images, and the whole 95% range of the paired gain is above zero. If not, the report explains why.
 3. The report names the settings, the number of trials, the recall of every class and the causes of 20 errors.
 
-You can fail the second line and still have done the project well.
-
 ## Step 2: Test the program before you trust it
 
 > Run it yourself: `python -m pytest project_trainer` (from the course's `code/` folder)
 
 The tests draw striped images: five directions, two stripe widths, ten easy classes. They check that:
 
-- **each model can learn one batch.** The loss on 30 images must fall below a quarter of its starting value. A model that cannot learn 30 images by heart has a bug ([lesson 5.10](10-broken-training.md)).
+- **each model can learn one batch.** The loss on 30 images must fall below a quarter of its starting value. If it cannot, there is a bug ([lesson 5.10](10-broken-training.md)).
 - **save and load return the same outputs.** The test first makes sure that the two models give *different* outputs before loading. Otherwise it would also pass if loading did nothing.
 - **a continued run equals an unbroken one.** More about this in the next step.
 - **changed settings are refused**, and **the near-copy finder ignores brightness.**
@@ -177,7 +175,7 @@ With 20 errors the counts are rough. If 5 of 20 fall under one cause, the true s
 
 ### Near-copies
 
-Suppose one shoe was photographed twice, and one photo is in the training part and the other in the test part. The model can remember the first and get the second right without having learned anything about shoes.
+Suppose one shoe was photographed twice, and one photo is in the training part and the other in the test part. The model can remember the first and get the second right without knowing anything about shoes.
 
 The `copies` command compares every test image with every training image. To compare two images, it subtracts each image's mean, divides by its length, and takes the dot product. The result is a similarity of at most 1.
 
@@ -220,7 +218,7 @@ This range covers luck in the choice of test images, not luck in the training. S
 | CNN beats linear, but not the MLP | Hidden units help. This test does not show that convolution does |
 | The gain shrinks a lot without near-copies | Part of the gain was memory. Report the smaller number |
 
-Look at the **recall per class** too. The test set has 1,000 images of each class, so an accuracy of 90% can hide a class at 70%. A recall of 80% on 1,000 images has a range of about 2.5 points on each side ($1.96 \times \sqrt{0.8 \times 0.2 / 1000} = 0.025$).
+Look at the **recall per class** too. An accuracy of 90% can hide a class at 70%. A recall of 80% on 1,000 images has a range of about 2.5 points on each side ($1.96 \times \sqrt{0.8 \times 0.2 / 1000} = 0.025$).
 
 ## Step 7: The report
 
@@ -230,11 +228,10 @@ Copy this form and fill it in from your run.
 
 | | |
 |---|---|
-| Plan file, code version (git commit) | fill in |
+| Code version (git commit) | fill in |
 | Device and PyTorch version | fill in |
 | Number of trials, including abandoned plans | fill in |
-| Chosen rate for linear, MLP, CNN | fill in |
-| Any chosen rate at the edge? | fill in |
+| Chosen rate for linear, MLP, CNN; any at the edge? | fill in |
 | Tests passed on the CPU, date | fill in |
 | Test images with a near-copy | fill in |
 
@@ -292,4 +289,4 @@ Copy this form and fill it in from your run.
 ## Further reading
 
 - [PyTorch notes on reproducibility](https://docs.pytorch.org/docs/stable/notes/randomness.html). What can and cannot be repeated exactly.
-- Xiao, Rasul and Vollgraf, [*Fashion-MNIST: a Novel Image Dataset for Benchmarking Machine Learning Algorithms*](https://arxiv.org/abs/1708.07747) (2017). How the images were made.
+

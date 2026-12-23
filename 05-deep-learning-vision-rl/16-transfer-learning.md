@@ -268,7 +268,7 @@ The same choice returns with language models. LoRA ([lesson 7.14](../07-llm-appl
 
 **2.** $0.9^{10} = 0.35$, about a third.
 
-**3.** (a) Ship the frozen model. The range contains zero, and the frozen one is simpler. If one point is worth money to you, get more test photos. (b) The photos agree, but the training does not. Run more seeds before you decide. If most of them show a gain near 4 points, tune.
+**3.** (a) Ship the frozen model. The range contains zero, and the frozen one is simpler. (b) The photos agree, but the training does not. Run more seeds before you decide. If most of them show a gain near 4 points, tune.
 
 **4.** (a) No, mirrored digits are not digits. (b) Yes, there is no "up" in a photo from above. (c) No, the colour is the answer. (d) No. The crop may contain no dog, and the label would still say that there is one.
 
