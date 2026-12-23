@@ -66,7 +66,7 @@ With $n$ views, the click rate has a standard deviation of $\sqrt{p(1-p)/n}$, wh
 | A, first place | 0.30 | $\sqrt{0.3 \times 0.7 / 100} = 0.046$ | 0.046 |
 | B, third place | 0.10 | $\sqrt{0.1 \times 0.9 / 100} = 0.030$ | $0.030 / 0.25 = 0.120$ |
 
-The gap between B and A is 0.10. The noise of the gap is $\sqrt{0.046^2 + 0.120^2}$, about 0.13. **The gap is smaller than its own noise.** B is our best guess, and it is a weak one.
+The gap between B and A is 0.10. The noise of the gap is $\sqrt{0.046^2 + 0.120^2}$, about 0.13. **The gap is smaller than its own noise.** B is a weak best guess.
 
 How many views would settle it? For $n$ views of each, the variance of the gap is
 

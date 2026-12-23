@@ -28,7 +28,7 @@ New here are the log of an old system, a `Recommender` with two sources and a fa
 
 ## Step 1: Ask, then assume
 
-Write down the questions for the owner before you design. Here are some, with the answers that this project assumes:
+Write down questions for the owner first. This project assumes these answers:
 
 | Question | Assumed answer |
 |---|---|
