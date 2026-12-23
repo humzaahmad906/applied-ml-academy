@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Activation patching in three runs. The clean run scores plus 3, the changed run minus 3. Putting the clean output of head A into the changed run gives plus 1.5, which restores 75 percent of the gap.">
+  <rect width="760" height="330" fill="#ffffff"/>
+  <g font-size="15" font-weight="bold">
+    <text x="20" y="32" fill="#15803d">1. Clean run: store every head</text>
+    <text x="20" y="132" fill="#c2410c">2. Changed run</text>
+    <text x="20" y="232" fill="#1d4ed8">3. Changed run, one clean part</text>
+  </g>
+  <g font-size="14" text-anchor="middle" stroke-width="1.5">
+    <g fill="#f0fdf4" stroke="#15803d">
+      <rect x="20" y="44" width="180" height="42" rx="6"/><rect x="260" y="44" width="90" height="42" rx="6"/>
+      <rect x="390" y="44" width="90" height="42" rx="6"/><rect x="560" y="44" width="180" height="42" rx="6"/>
+    </g>
+    <g fill="#fff7ed" stroke="#c2410c">
+      <rect x="20" y="144" width="180" height="42" rx="6"/><rect x="260" y="144" width="90" height="42" rx="6"/>
+      <rect x="390" y="144" width="90" height="42" rx="6"/><rect x="560" y="144" width="180" height="42" rx="6"/>
+      <rect x="20" y="244" width="180" height="42" rx="6"/><rect x="390" y="244" width="90" height="42" rx="6"/>
+    </g>
+    <rect x="260" y="244" width="90" height="42" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="3"/>
+    <rect x="560" y="244" width="180" height="42" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#1e293b">
+    <text x="110" y="70">clean prompt</text><text x="305" y="70">head A</text><text x="435" y="70">head B</text><text x="650" y="70">score +3</text>
+    <text x="110" y="170">changed prompt</text><text x="305" y="170">head A</text><text x="435" y="170">head B</text><text x="650" y="170">score −3</text>
+    <text x="110" y="270">changed prompt</text><text x="305" y="270">clean A</text><text x="435" y="270">head B</text><text x="650" y="270">score +1.5</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5" fill="none">
+    <path d="M200 65H254M350 65H384M480 65H554M200 165H254M350 165H384M480 165H554M200 265H254M350 265H384M480 265H554"/>
+  </g>
+  <g fill="#475569">
+    <path d="M260 65l-8-4v8zM390 65l-8-4v8zM560 65l-8-4v8zM260 165l-8-4v8zM390 165l-8-4v8zM560 165l-8-4v8zM260 265l-8-4v8zM390 265l-8-4v8zM560 265l-8-4v8z"/>
+  </g>
+  <path d="M350 82C376 110 376 215 346 238" fill="none" stroke="#15803d" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M340 243l12-1-7-9z" fill="#15803d"/>
+  <text x="20" y="314" font-size="14" fill="#475569">Head A alone moves the score 4.5 of the 6 points between run 2 and run 1: 75% restored. (Invented numbers.)</text>
+</svg>
