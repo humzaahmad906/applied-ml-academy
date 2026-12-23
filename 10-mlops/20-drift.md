@@ -222,7 +222,46 @@ So the size of a move says little about the size of the damage. When a feature i
 
 Only after that comes "is the model worse?", and drift cannot answer it. **A red feature is a reason to look. It is not proof of harm, and it is never a reason to retrain by itself.** Lesson [10.23](23-when-to-retrain.md) shows what happens if you do.
 
-## 7. The experiments
+## 7. Pictures, text and embeddings
+
+PSI needs a column. A photo of a broken mug has none, and neither has an e-mail. Work from cheap to clever.
+
+**First, make columns.** For pictures: width, height, average brightness, sharpness, file size. For text: number of words, language, share of words that the training texts never used. Then use everything above. Many real faults show up here: a new phone with larger photos, or a form that cuts messages after 200 letters.
+
+**Then use an embedding.** A fixed network turns each picture or text into a vector (lesson 7.5, [Embeddings](../07-llm-applications/05-embeddings.md)). Two obvious checks on these vectors are poor:
+
+- *One PSI for each number of the vector.* With 384 numbers and a 5% false alarm rate, you expect $384 \times 0.05 = 19$ red ones when nothing has changed. And nobody can say what number 212 means.
+- *The distance between the two averages.* Say the reference is the two points $(1, 0)$ and $(-1, 0)$, and the new week is $(0, 1)$ and $(0, -1)$. Both averages are $(0, 0)$, so the distance is zero, and every single point is new.
+
+**Better: let a classifier try to tell the weeks apart.** Label each reference vector 0 and each new one 1. Train a small model on half of them, and score the other half. The score is the ROC AUC (lesson 4.10): the chance that a new item gets a higher score than an old one.
+
+*By hand.* Two held-out old items score 0.2 and 0.6, two new ones 0.4 and 0.9. Of the four pairs, the new item is higher in three. So the AUC is 0.75. If the weeks are alike, expect 0.5.
+
+```python
+def told_apart(reference, current, seed=0):
+    x = np.vstack([reference, current])
+    y = np.r_[np.zeros(len(reference)), np.ones(len(current))]
+    x_fit, x_out, y_fit, y_out = train_test_split(x, y, test_size=0.5, stratify=y, random_state=seed)
+    model = RandomForestClassifier(200, min_samples_leaf=5, random_state=seed).fit(x_fit, y_fit)
+    return float(roc_auc_score(y_out, model.predict_proba(x_out)[:, 1]))
+```
+
+Noise counts here too. With $n$ old and $m$ new held-out items and no change, the AUC jumps around 0.5 with a standard deviation of about $\sqrt{(n + m + 1)/(12nm)}$. For 200 and 200 that is 0.029, so 0.55 is no news. With 5,000 and 5,000 it is 0.0058, and 0.55 is far beyond luck. In a [comparison of methods on pictures](https://arxiv.org/abs/1810.11953), the best one was simpler: run a trained classifier on both weeks, and compare its *outputs* with a statistical test. That is the check on predictions from section 6.
+
+The classifier has a second use. **Look at the 20 new items it is most sure about.** They show you what is new: another language, a dark photo, a new product.
+
+Four traps:
+
+- **It finds everything, also what does not matter.** A new way to compress photos can give an AUC near 1 while your model works as before. Ask the questions of section 6.
+- **The embedding model must stay the same.** Update it, and everything has "moved". Store its version with the vectors, and compute both weeks with one version.
+- **One customer must not be on both sides of a split.** Otherwise the classifier recognises people and not weeks. Split by customer.
+- **It sees new texts, not new meanings.** If "sick" starts to mean "great", the same words give the same vectors. Only fresh labels show that (lesson [10.5b](05b-labels.md)).
+
+> Run it yourself: `python drift_lab.py vectors`
+
+It draws invented vectors: one pair of weeks without a change, and one pair with equal averages and another spread. Compare the distance between the averages with the AUC, in both cases.
+
+## 8. The experiments
 
 **Quiet samples.** This is a simulation. It draws two samples from the same curve, 2,000 times for each size, and compares the PSI values with the formula of section 3.
 
@@ -249,7 +288,7 @@ How to read it:
 
 We look at eight columns and two partners every week. By chance alone, something will be red often. Lesson 10.22 counts how often.
 
-## 8. At work: Evidently
+## 9. At work: Evidently
 
 [Evidently](https://docs.evidentlyai.com/metrics/preset_data_drift) is a free Python library that draws this report. This is the form in its documentation, read on 23 December 2026 (version 0.7.23):
 
@@ -273,9 +312,9 @@ Three details decide whether the report tells you the truth:
 
 The report is good for looking at a red week with colleagues. For the check itself, thirty lines of your own code that you understand are not a bad choice.
 
-## 9. Where it breaks
+## 10. Where it breaks
 
-**Two features move together.** Orders go up and items per order go down, each only a little. Every feature alone looks fine, and the combination is new to the model. One way to see it: train a small classifier to tell this week from the reference (lesson 4.10 scores it). If it cannot beat guessing on held-out customers, the weeks look alike, combinations included.
+**Two features move together.** Orders go up and items per order go down, each only a little. Every feature alone looks fine, and the combination is new to the model. One way to see it: the classifier of section 7, on the plain feature table. If it cannot beat guessing on held-out customers, the weeks look alike, combinations included.
 
 **The reference contains the fault.** If the training data had prices in pence for two weeks, the comparison calls that normal.
 
