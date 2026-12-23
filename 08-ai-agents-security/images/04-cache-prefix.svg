@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The ninth model call of the worked example, seen three ways. Appending gives a long bar that is mostly cached. Masking at every step gives a short bar that is mostly new. Masking in batches gives a middle bar with a small new part."><rect width="780" height="300" fill="#ffffff"/>
+<text x="20" y="26" font-size="14" font-weight="bold" fill="#191919">The ninth call of the worked example: what is read again cheaply, and what is new</text>
+<text x="20" y="54" font-size="13" fill="#191919">Append only</text>
+<rect x="20" y="62" width="616" height="30" fill="#00b894" fill-opacity="0.22" stroke="#00b894" stroke-width="1.5"/>
+<rect x="636" y="62" width="84" height="30" fill="#f47230" fill-opacity="0.35" stroke="#f47230" stroke-width="1.5"/>
+<text x="32" y="82" font-size="12.5" fill="#191919">25,800 tokens, 5,370 units</text>
+<text x="20" y="124" font-size="13" fill="#191919">Mask one more result at every step</text>
+<rect x="20" y="132" width="46" height="30" fill="#00b894" fill-opacity="0.22" stroke="#00b894" stroke-width="1.5"/>
+<rect x="66" y="132" width="169" height="30" fill="#f47230" fill-opacity="0.35" stroke="#f47230" stroke-width="1.5"/>
+<text x="247" y="152" font-size="12.5" fill="#444444">7,920 tokens, 6,390 units</text>
+<text x="20" y="194" font-size="13" fill="#191919">Mask in batches (no new batch at this call)</text>
+<rect x="20" y="202" width="212" height="30" fill="#00b894" fill-opacity="0.22" stroke="#00b894" stroke-width="1.5"/>
+<rect x="232" y="202" width="84" height="30" fill="#f47230" fill-opacity="0.35" stroke="#f47230" stroke-width="1.5"/>
+<text x="328" y="222" font-size="12.5" fill="#444444">10,900 tokens, 3,880 units</text>
+<rect x="20" y="262" width="16" height="16" fill="#00b894" fill-opacity="0.22" stroke="#00b894"/><text x="44" y="275" font-size="12.5" fill="#444444">from the cache, 0.1 units a token</text><rect x="290" y="262" width="16" height="16" fill="#f47230" fill-opacity="0.35" stroke="#f47230"/><text x="314" y="275" font-size="12.5" fill="#444444">new, 1 unit a token</text></svg>
