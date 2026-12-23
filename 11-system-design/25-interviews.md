@@ -273,7 +273,41 @@ Give 0 (missing), 1 (vague) or 2 (clear) points for each line.
 
 Below 8 of 12, take the lowest line and practise only that, on five questions. A zero in line 6 fails the session, whatever the total. The points show your progress. They do not predict what a company will decide.
 
-## 8. Where it breaks
+## 8. Before the invitation: work that a stranger can check
+
+Somebody has to invite you first. A list of courses says what you heard. One finished project shows what you can do, if a stranger can check it in five minutes.
+
+**One finished project beats five started ones.** Take a project from this series, for example the [document assistant](../07-llm-applications/12-project-document-assistant.md) or the [final project of course 10](../10-mlops/28-final-project.md). Then change the data and the question, so that it is about something you know. The unchanged version shows that you can follow steps.
+
+**The README is the first interview.** Lesson [1.18](../01-python-software-engineering/18-packages-and-environments.md) covers how to install and run. For this reader, put these on the first screen:
+
+1. **The problem, in one sentence, with the person who has it.** "A club treasurer types 300 paper receipts a year", not "an end-to-end AI platform".
+2. **One drawing** of the parts.
+3. **The result next to the simple method**, with the size of the test set and a range. If the simple method won, say so.
+4. **One decision:** what you chose, what you did not, and why.
+5. **Where it fails**, with a real example.
+
+Do not leave out the last three. They are the steps from section 1 in writing, and they give the interviewer something to ask.
+
+**The five-minute test.** Give the link to somebody who does not know the project. After five minutes, take it away and ask: what is it for, what was hard, how good is it? What they cannot answer is missing from the first screen.
+
+**What must not be in it:** data or code from an employer, keys (also not in old commits), data whose licence forbids it, and numbers that you did not measure. If a coding assistant wrote part of it, say so, and keep only what you can explain line by line. You will be asked.
+
+## 9. Moving into ML from another job
+
+You do not start from zero. Find the likely gap, and choose a project that closes exactly this one.
+
+| You come from | You bring | The gap to check | A project that closes it |
+|---|---|---|---|
+| Software | Services, tests, reviews | Treating a score like a passing test. Leaks, ranges, a fair baseline ([4.6](../04-machine-learning/06-overfitting-and-regularization.md), [7.3](../07-llm-applications/03-build-the-test-first.md)) | A small model where the test set is the main work |
+| Data science or analysis | Questions, statistics, doubt | The notebook is the end. Services, failures, cost ([10.1](../10-mlops/01-a-notebook-is-not-a-product.md), [11.5](05-when-parts-fail.md)) | One old analysis as a service that survives a restart and reports drift |
+| Data engineering | Pipelines, trust in data | What the model does with the data ([4.10](../04-machine-learning/10-scores-thresholds-rare-classes.md), [10.9](../10-mlops/09-point-in-time-join.md)) | Features for a model, correct at the time of each decision |
+
+**Let job ads choose what you learn.** Collect 20 ads that you would really accept. Make a table with one line for each requirement, and count. Learn what stands in at least half of them and is missing from your list. It takes an evening, and it is better than any general list, including ours.
+
+**The nearest door is often inside your own company.** You know its data and its people. Offer to take a piece next to the model: its tests, its data checks, its release. Then you have a true story for section 5.
+
+## 10. Where it breaks
 
 **Four steps as a ritual.** "What does temperature do?" needs one sentence.
 
@@ -312,6 +346,7 @@ A few very slow orders pull the average up, but it still does not mean "usually 
 - A question asks you to choose, to size or to diagnose. A definition does none of these.
 - State the trade-off, do a sum, name the failure, and say what would change your answer.
 - In a design round, find out early which mistake costs more. Let the sums decide where you spend the time.
+- One finished project, with a baseline, a range and a failure on the first screen, gets you more than five started ones.
 - Mark guesses as guesses. Correct a wrong sum at once, and say what it changes.
 
 **Next: [11.26 Final project: turn a struggling group around](26-final-project.md).** The whole course in one case.
