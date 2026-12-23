@@ -1,6 +1,6 @@
 # 10.22 Alarms People Still Read
 
-Every Monday at 00:30 a message arrives: "Drift found in 2 of 7 features." In the first week, three people look into it and find nothing. In the fifth week, one person opens it. In the ninth week the export from the shop fails, the message has the same colour as always, and the account team calls 100 customers from a broken list.
+Every Monday at 00:40 a message arrives: "Drift found in 2 of 7 features." In the first week, three people look into it and find nothing. In the fifth week, one person opens it. In the ninth week the export from the shop fails, the message has the same colour as always, and the account team calls 100 customers from a broken list.
 
 The alarm worked. It had also taught everybody not to read it. This lesson is about alarms that are few enough, and clear enough, to be believed.
 
@@ -64,7 +64,7 @@ $$
 P(\text{real}) \times 500 > 40 \quad\Rightarrow\quad P(\text{real}) > 8\%
 $$
 
-On paper, even the 11% alarm in the first row pays. This sum is correct and still misleading, because it assumes that the twentieth message is read as carefully as the first. Google's book on running services [describes what happens instead](https://sre.google/sre-book/monitoring-distributed-systems/): people "second-guess, skim, or even ignore" alerts that come too often, and miss the real one behind the noise.
+On paper, even the 11% alarm in the first row pays. But this sum assumes that the twentieth message is read as carefully as the first. Google's book on running services [describes what happens instead](https://sre.google/sre-book/monitoring-distributed-systems/): people "second-guess, skim, or even ignore" alerts that come too often, and miss the real one behind the noise.
 
 Put that into the sum. If people open only every third message, the first alarm really finds $0.90 / 3 = 30\%$ of faults. An alarm that finds only 60% but is always read is twice as good. **The reader is part of the detector.**
 
@@ -115,9 +115,9 @@ $$
 09{:}00 - 2{:}00 - 0{:}40 = 06{:}20
 $$
 
-An alarm after 06:20 describes the damage and does not prevent it. The job starts at 00:00 and normally ends at 00:40, so any time between 00:40 and 06:20 is early enough. There is no reason to wake a person at 00:41. Ring at 05:40, and the person on duty has slept.
+An alarm after 06:20 describes the damage and does not prevent it. The job starts at 00:00 and normally ends at 00:40, so any time between 00:40 and 06:20 is early enough. Ring at 05:40, and the person on duty has slept.
 
-That sum also shows how to make the alarm less urgent: **move the job.** If the list were built on Sunday evening, the same fault could wait for a normal morning. The price is features that are some hours older. Often that is the better trade.
+That sum also shows how to make the alarm less urgent: **move the job.** If the list were built on Sunday evening, the same fault could wait for a normal morning. The price is features that are some hours older.
 
 A service that answers with errors leaves no time at all, so it interrupts at once. A drop in quality is the other end. Nothing that needs 30 days to be known ([10.21](21-late-labels.md)) can deserve a call at night: make it a task. For slow drops, use the running total from [lesson 7.27](../07-llm-applications/27-keeping-it-healthy.md).
 
@@ -220,7 +220,7 @@ Read it slowly:
 - [`for: 10m`](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/) waits until the condition has been true for ten minutes.
 - The labels carry the owner, and the annotations carry the first step.
 
-A weekly job runs for less than an hour, and Prometheus normally collects from programs that are still running. So the job sends its result to a small helper, the Pushgateway. The documentation says that the outcome of such a batch job is [usually its only valid use](https://prometheus.io/docs/practices/pushing/). It also "never forgets" a value, which is what we want here: the old time of success stays visible and grows older.
+A weekly job runs for less than an hour, and Prometheus normally collects from programs that are still running. So the job sends its result to a small helper, the Pushgateway. The documentation says that the outcome of such a batch job is [usually its only valid use](https://prometheus.io/docs/practices/pushing/). It also keeps the last value forever, which is what we want here: the old time of success stays visible.
 
 The same project gives [advice for batch jobs](https://prometheus.io/docs/practices/alerting/#batch-jobs): leave time for at least two full runs before you page anybody, because one failed run should not need a person. If you cannot stand one failure, run the job more often. Our weekly list cannot wait for a second Monday. So let the scheduler try again at 01:30 and 03:00 ([10.8](08-when-a-run-fails-halfway.md)), and ring only when those runs have failed too.
 
@@ -258,7 +258,7 @@ How to read it:
 
 ## 9. Where it breaks
 
-**The threshold creeps.** After each false ring somebody raises the limit a little. After a year it catches nothing. Before you change a limit, replay the injected faults and see what you lose.
+**The threshold creeps.** After each false ring somebody raises the limit a little. Before you change a limit, replay the injected faults and see what you lose.
 
 **Old alarms stay.** Once a month, list every alarm that rang and write one word next to it: *acted* or *ignored*. An alarm that was ignored three times in a row must be repaired, moved to the dashboard, or deleted.
 
@@ -322,4 +322,4 @@ A new quiet week is above it with a chance of 1 in 11, even if nothing changed. 
 
 - Beyer et al., *Site Reliability Engineering*, [chapter 6](https://sre.google/sre-book/monitoring-distributed-systems/). Symptoms and causes, and the questions to ask before you create a page.
 - [Prometheus: alerting practices](https://prometheus.io/docs/practices/alerting/). One page, with a paragraph for each kind of system.
-- [*The Site Reliability Workbook*, "Alerting on SLOs"](https://sre.google/workbook/alerting-on-slos/). For services with many requests: how to combine a short and a long window.
+- [*The Site Reliability Workbook*, "Alerting on SLOs"](https://sre.google/workbook/alerting-on-slos/). For services with many requests.
