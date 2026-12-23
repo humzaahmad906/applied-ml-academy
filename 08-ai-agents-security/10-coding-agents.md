@@ -315,7 +315,7 @@ Fewer jobs end in "nothing passed". They now end in a passing repair, and a fixe
 - Take away the network, secrets, mounted folders and root, and limit time, memory and output. What is left: a shared kernel, whatever you put in, and the repair that comes out.
 - With the example values, five tries reach 73.0%, not 83.2%, and accept 17.0% wrong repairs instead of 7%.
 
-**Next: [8.11 Agents that use a screen](11-computer-use.md).** Some software has no tests, no API and no text to edit. It has only a screen and a mouse.
+**Next: [8.10b Working with a coding agent](10b-working-with-a-coding-agent.md).** You know how such an agent is built. Now you sit on the other side: what to ask for, and how to check what comes back.
 
 ## Further reading
 

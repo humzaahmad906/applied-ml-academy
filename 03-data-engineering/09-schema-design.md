@@ -298,7 +298,7 @@ Foreign keys are off by default. Run `PRAGMA foreign_keys = ON` on every connect
 - Constraints refuse impossible rows. They cannot choose between two versions, notice a pound price of 12.0, or know that a valid value is false.
 - Do not store what you can compute, unless you also check it.
 
-**Next: [3.10 DataFrames: labels, selection and copies](10-dataframes.md).** We leave the database and load the same shop into pandas, where adding two full columns can give you missing values.
+**Next: [3.9b Copies of data, and which database to choose](09b-copies-and-choosing-a-database.md).** So far there was one database on one machine. We look at what can go wrong as soon as there are two copies.
 
 ## Further reading
 

@@ -352,7 +352,7 @@ At 90%, blocking costs 50 cents and a check costs \$2. A check saves most where 
 - When the model is missing, use simple rules with a limit on the amount. Blocking everyone is the most expensive choice.
 - If a score is multiplied by money, the number must be true, not only the order.
 
-**Next: [11.10 Project 1](10-project-recommender.md).** You design and simulate a recommender for a reading app, and then break it on purpose.
+**Next: [11.9b Design case: a credit decision, and a model in a clinic](09b-design-credit-and-health.md).** A blocked card can be freed with a phone call. A refused loan or a missed alarm cannot, so these two cases ask for more than a good score.
 
 ## Further reading
 

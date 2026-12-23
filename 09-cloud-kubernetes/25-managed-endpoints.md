@@ -452,7 +452,7 @@ It depends on the shape. Serverless: a slow answer. An online endpoint at zero: 
 - Many rarely used models can share a machine, if the ones in use at the same time fit into its memory.
 - 0% of the traffic is not 0 dollars. Delete the pair, then list what is left.
 
-**Next: [9.26 Choosing](26-choosing.md).** The last lesson puts machines, functions, clusters and managed services side by side.
+**Next: [9.25b Losing a region](25b-losing-a-region.md).** The provider keeps your endpoint alive, as long as its region is. We plan for the day when it is not.
 
 ## Further reading
 

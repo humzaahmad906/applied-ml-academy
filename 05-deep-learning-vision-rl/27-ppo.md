@@ -336,7 +336,7 @@ Not by itself. The clip removes the push. It does not limit the ratio. Check the
 - The clip removes the push once a sample has gone far enough in the right direction. It does not hold the policy in place, so watch the KL.
 - Test the clip against the same method without it, with equal tuning.
 
-**Next: [5.28 Final project: an agent that sees](28-final-project.md).** You combine the two halves of this course: a network that reads a picture, and an agent that acts on it.
+**Next: [5.27b Continuous actions: from DDPG to SAC](27b-continuous-actions.md).** PPO throws its experience away after each update. For a robot arm that is expensive, so we look for a method that can learn from old steps.
 
 ## Further reading
 

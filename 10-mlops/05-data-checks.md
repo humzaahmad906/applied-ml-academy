@@ -326,7 +326,7 @@ The model learned from the training data and does not know last week. A slow cha
 - Never use `drop_duplicates` as a repair. Some repeated lines are real sales.
 - Plant faults to see what your checks can see, and choose limits on other weeks than those you report.
 
-**Next: [10.6 Project 1: a model anyone can rebuild](06-project-rebuild.md).** You have a repeatable script, tracked runs, stored data and a check at the door. Now you put them together, and somebody else tests whether it works.
+**Next: [10.5b Labels: guides, agreement and active learning](05b-labels.md).** The checks at the door look at the inputs. The labels came from people, and people disagree.
 
 ## Further reading
 

@@ -325,7 +325,7 @@ It does not promise coverage for each season, group or single day, and without e
 - Use one list of errors per step, and only errors that were known at the time.
 - Report coverage and width together, split by distance and by season, beside a simple baseline.
 
-**Next: [4.20 Project 2: plan next month's load](20-project-load-forecast.md).** You forecast the electricity use of 20 clients, put a tested range on it, and decide how much energy to buy.
+**Next: [4.19b Deep learning for forecasts](19b-deep-learning-for-forecasts.md).** One network for thousands of series: when it helps, and when a simple forecast still wins. It needs lessons 5.1 to 5.9, so you may go on to [4.20 Project 2](20-project-load-forecast.md) and come back.
 
 ## Further reading
 

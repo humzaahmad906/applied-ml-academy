@@ -4,7 +4,7 @@
 
 <h1 align="center">3. Data Engineering</h1>
 
-<p align="center">SQL, database internals, pandas, column files, pipelines and streams: the data layer under every model.</p>
+<p align="center">SQL, database internals, pandas, column files, pipelines, streams, access and backups: the data layer under every model.</p>
 
 <p align="center">
   <a href="#lessons">Lessons</a> · <a href="../README.md">All courses</a> · <a href="../docs/faq.md">FAQ</a>
@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [3.1 Tables, Keys and First Queries](01-tables-and-first-queries.md) |
-| Size | 28 lessons, 3 of them projects |
+| Size | 30 lessons, 3 of them projects |
 | Level | Beginner to intermediate |
 | Before you start | Course 1. |
 | Tools used | pandas, Polars, DuckDB, PyArrow, Matplotlib |
@@ -41,6 +41,7 @@
 - 3.7 [Indexes: Inside a B-tree](07-b-tree-indexes.md)
 - 3.8 [How a Query Runs: Plans and Joins](08-query-plans-and-joins.md)
 - 3.9 [Designing Tables](09-schema-design.md)
+- 3.9b [Copies of Data, and Which Database to Choose](09b-copies-and-choosing-a-database.md)
 - 3.10 [DataFrames: Labels, Selection and Copies](10-dataframes.md)
 - 3.11 [Look First, Then Clean](11-look-then-clean.md)
 - 3.12 [Group, Merge and Reshape](12-group-merge-reshape.md)
@@ -58,6 +59,7 @@
 - 3.21 [Loading Only What Changed](21-incremental-loading-and-cdc.md)
 - 3.22 [Pipelines That Can Run Again](22-orchestration-and-backfills.md)
 - 3.23 [Data Checks and Contracts](23-data-quality-and-contracts.md)
+- 3.23b [Who May See It, and Getting It Back](23b-access-and-backups.md)
 - 3.24 [Table Formats: Files That Act Like a Table](24-table-formats.md)
 - 3.25 **[Project 2: A Daily Pipeline That Survives Failure](25-project-daily-pipeline.md)**
 

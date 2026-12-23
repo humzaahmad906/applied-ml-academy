@@ -4,11 +4,11 @@
 
 <h1 align="center">Applied ML Academy: A Free Series of Courses on ML Engineering</h1>
 
-<p align="center">11 self-paced courses and 309 lessons that take you from Python and maths to LLMs, AI agents, the cloud, MLOps and principal-level system design. Free, open source and hands-on.</p>
+<p align="center">11 self-paced courses and 346 lessons that take you from Python and maths to LLMs, AI agents, the cloud, MLOps and principal-level system design. Free, open source and hands-on.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Courses-11-7c3aed?style=for-the-badge" alt="">
-  <img src="https://img.shields.io/badge/Lessons-309-0f172a?style=for-the-badge" alt="">
+  <img src="https://img.shields.io/badge/Lessons-346-0f172a?style=for-the-badge" alt="">
   <img src="https://img.shields.io/badge/Price-Free-brightgreen?style=for-the-badge" alt="">
   <a href="https://github.com/humzaahmad906/applied-ml-academy/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge" alt="PRs welcome"></a>
 </p>
@@ -41,9 +41,9 @@ Move left to right. You do not need every box.
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="01-python-software-engineering/"><img src="01-python-software-engineering/images/banner.svg" alt="Python and Software Engineering"></a><br><b><a href="01-python-software-engineering/">1. Python and Software Engineering</a></b><br><sub>28 lessons</sub><br><sub>From your first program to a small web service: Python, the shell, git, tests, packaging and APIs.</sub></td>
+<td width="33%" valign="top"><a href="01-python-software-engineering/"><img src="01-python-software-engineering/images/banner.svg" alt="Python and Software Engineering"></a><br><b><a href="01-python-software-engineering/">1. Python and Software Engineering</a></b><br><sub>32 lessons</sub><br><sub>From your first program to a small web service: Python, algorithms, the shell, git, tests, packaging and APIs.</sub></td>
 <td width="33%" valign="top"><a href="02-maths-for-ml/"><img src="02-maths-for-ml/images/banner.svg" alt="Maths for ML"></a><br><b><a href="02-maths-for-ml/">2. Maths for ML</a></b><br><sub>27 lessons</sub><br><sub>Vectors, gradients and probability, worked by hand and then built in NumPy.</sub></td>
-<td width="33%" valign="top"><a href="03-data-engineering/"><img src="03-data-engineering/images/banner.svg" alt="Data Engineering"></a><br><b><a href="03-data-engineering/">3. Data Engineering</a></b><br><sub>28 lessons</sub><br><sub>SQL, database internals, pandas, column files, pipelines and streams: the data layer under every model.</sub></td>
+<td width="33%" valign="top"><a href="03-data-engineering/"><img src="03-data-engineering/images/banner.svg" alt="Data Engineering"></a><br><b><a href="03-data-engineering/">3. Data Engineering</a></b><br><sub>30 lessons</sub><br><sub>SQL, database internals, pandas, column files, pipelines, streams, access and backups: the data layer under every model.</sub></td>
 </tr>
 </table>
 
@@ -51,8 +51,8 @@ Move left to right. You do not need every box.
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="04-machine-learning/"><img src="04-machine-learning/images/banner.svg" alt="Machine Learning"></a><br><b><a href="04-machine-learning/">4. Machine Learning</a></b><br><sub>28 lessons</sub><br><sub>Models for tables, forecasts you can test, A/B tests, and cause and effect.</sub></td>
-<td width="33%" valign="top"><a href="05-deep-learning-vision-rl/"><img src="05-deep-learning-vision-rl/images/banner.svg" alt="Deep Learning, Vision and RL"></a><br><b><a href="05-deep-learning-vision-rl/">5. Deep Learning, Vision and RL</a></b><br><sub>28 lessons</sub><br><sub>A gradient engine from scratch, then PyTorch, convolutions, detection, diffusion and reinforcement learning.</sub></td>
+<td width="33%" valign="top"><a href="04-machine-learning/"><img src="04-machine-learning/images/banner.svg" alt="Machine Learning"></a><br><b><a href="04-machine-learning/">4. Machine Learning</a></b><br><sub>34 lessons</sub><br><sub>Models for tables, forecasts you can test, explanations and fairness, A/B tests, bandits, and cause and effect.</sub></td>
+<td width="33%" valign="top"><a href="05-deep-learning-vision-rl/"><img src="05-deep-learning-vision-rl/images/banner.svg" alt="Deep Learning, Vision and RL"></a><br><b><a href="05-deep-learning-vision-rl/">5. Deep Learning, Vision and RL</a></b><br><sub>36 lessons</sub><br><sub>A gradient engine from scratch, then PyTorch, vision, video and 3D, image generation, graphs, and reinforcement learning up to robots.</sub></td>
 </tr>
 </table>
 
@@ -60,9 +60,9 @@ Move left to right. You do not need every box.
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="06-llms-from-scratch/"><img src="06-llms-from-scratch/images/banner.svg" alt="LLMs from Scratch"></a><br><b><a href="06-llms-from-scratch/">6. LLMs from Scratch</a></b><br><sub>28 lessons</sub><br><sub>Build a language model piece by piece: tokenizer, attention, training, scaling, serving and reasoning.</sub></td>
-<td width="33%" valign="top"><a href="07-llm-applications/"><img src="07-llm-applications/images/banner.svg" alt="LLM Applications"></a><br><b><a href="07-llm-applications/">7. LLM Applications</a></b><br><sub>33 lessons</sub><br><sub>Prompting, search and RAG, fine-tuning and vision models, each one tested before it is trusted.</sub></td>
-<td width="33%" valign="top"><a href="08-ai-agents-security/"><img src="08-ai-agents-security/images/banner.svg" alt="AI Agents and Security"></a><br><b><a href="08-ai-agents-security/">8. AI Agents and Security</a></b><br><sub>28 lessons</sub><br><sub>Agents that use tools, remember and recover, the tests that show it, and the defences they need.</sub></td>
+<td width="33%" valign="top"><a href="06-llms-from-scratch/"><img src="06-llms-from-scratch/images/banner.svg" alt="LLMs from Scratch"></a><br><b><a href="06-llms-from-scratch/">6. LLMs from Scratch</a></b><br><sub>32 lessons</sub><br><sub>Build a language model piece by piece: tokenizer, attention, training, scaling, serving, reasoning, and a look inside.</sub></td>
+<td width="33%" valign="top"><a href="07-llm-applications/"><img src="07-llm-applications/images/banner.svg" alt="LLM Applications"></a><br><b><a href="07-llm-applications/">7. LLM Applications</a></b><br><sub>36 lessons</sub><br><sub>Prompting, search and RAG, fine-tuning, vision and speech models, each one tested before it is trusted.</sub></td>
+<td width="33%" valign="top"><a href="08-ai-agents-security/"><img src="08-ai-agents-security/images/banner.svg" alt="AI Agents and Security"></a><br><b><a href="08-ai-agents-security/">8. AI Agents and Security</a></b><br><sub>31 lessons</sub><br><sub>Agents that use tools, remember, recover and talk, the tests that show it, and the defences they need.</sub></td>
 </tr>
 </table>
 
@@ -70,9 +70,9 @@ Move left to right. You do not need every box.
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="09-cloud-kubernetes/"><img src="09-cloud-kubernetes/images/banner.svg" alt="Cloud and Kubernetes"></a><br><b><a href="09-cloud-kubernetes/">9. Cloud and Kubernetes</a></b><br><sub>27 lessons</sub><br><sub>Linux, containers, networks, identity, bills and Kubernetes with GPUs, on AWS, Azure and Google Cloud.</sub></td>
-<td width="33%" valign="top"><a href="10-mlops/"><img src="10-mlops/images/banner.svg" alt="MLOps"></a><br><b><a href="10-mlops/">10. MLOps</a></b><br><sub>28 lessons</sub><br><sub>One model over a whole year: data checks, pipelines, releases, drift, alarms and bad Mondays.</sub></td>
-<td width="33%" valign="top"><a href="11-system-design/"><img src="11-system-design/images/banner.svg" alt="System Design to Principal"></a><br><b><a href="11-system-design/">11. System Design to Principal</a></b><br><sub>26 lessons</sub><br><sub>Design cases, sums on paper, unit costs, migrations, strategy and the interview.</sub></td>
+<td width="33%" valign="top"><a href="09-cloud-kubernetes/"><img src="09-cloud-kubernetes/images/banner.svg" alt="Cloud and Kubernetes"></a><br><b><a href="09-cloud-kubernetes/">9. Cloud and Kubernetes</a></b><br><sub>32 lessons</sub><br><sub>Linux, containers, networks, identity, bills and Kubernetes with GPUs, and one full lesson each for AWS, Azure and Google Cloud.</sub></td>
+<td width="33%" valign="top"><a href="10-mlops/"><img src="10-mlops/images/banner.svg" alt="MLOps"></a><br><b><a href="10-mlops/">10. MLOps</a></b><br><sub>29 lessons</sub><br><sub>One model over a whole year: labels, data checks, pipelines, releases, drift, alarms and bad Mondays.</sub></td>
+<td width="33%" valign="top"><a href="11-system-design/"><img src="11-system-design/images/banner.svg" alt="System Design to Principal"></a><br><b><a href="11-system-design/">11. System Design to Principal</a></b><br><sub>27 lessons</sub><br><sub>Design cases, sums on paper, unit costs, migrations, strategy and the interview.</sub></td>
 </tr>
 </table>
 

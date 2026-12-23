@@ -129,7 +129,7 @@ Read it as a chain: each entry answers a problem that the earlier ones left open
 | Dec 2024 | [DeepSeek-V3](https://arxiv.org/abs/2412.19437) | Training a very large model at a lower cost | 6.16, 6.23 |
 | Jan 2025 | [DeepSeek-R1](https://arxiv.org/abs/2501.12948) | An open recipe for reasoning | 6.26 |
 | Sep 2025 | [Qwen3-Next](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct) (model page) | Linear attention alone recalls poorly, so mix both | 6.15 |
-| Apr 2026 | [DeepSeek-V4](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro) (model page) | The cache at a context of a million tokens | 6.13, 6.15 |
+| Apr 2026 | [DeepSeek-V4](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro) (model page) | The cache at a context of a million tokens | 6.13, 6.15, 6.16b |
 
 ### Four moves that come back
 

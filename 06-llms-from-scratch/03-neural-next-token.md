@@ -313,7 +313,7 @@ With nothing in between the scores are e_j · e_i, which is symmetric and favour
 - A table trained by gradient descent finds the counts. Vectors and a network make the model small, let tokens share, and let it see further back.
 - Tying the input and output vectors saves 1,048,576 parameters here, but only works with a function in between.
 
-**Next: [6.4 Attention by hand](04-attention-by-hand.md).** Our window model reads each position with its own weights. Attention lets each token choose which earlier tokens matter, with the same weights at every distance.
+**Next: [6.3b Word vectors](03b-word-vectors.md).** Our embedding table learned something about words on the way. We train one on purpose, and see what it knows and where it must fail.
 
 ## Further reading
 

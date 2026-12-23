@@ -10,7 +10,7 @@
 <text x="560" y="146" font-size="45" font-weight="800" fill="#0f172a">System Design to Principal</text>
 <text x="560" y="200" font-size="24" fill="#334155">Design cases, sums on paper, unit costs,</text>
 <text x="560" y="232" font-size="24" fill="#334155">migrations, strategy and the interview.</text>
-<rect x="560" y="330" width="144" height="40" rx="20" fill="#fff" stroke="#0ea5e9" stroke-width="2"/><text x="632.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#0ea5e9">26 lessons</text>
+<rect x="560" y="330" width="144" height="40" rx="20" fill="#fff" stroke="#0ea5e9" stroke-width="2"/><text x="632.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#0ea5e9">27 lessons</text>
 <rect x="716" y="330" width="124" height="40" rx="20" fill="#fff" stroke="#0ea5e9" stroke-width="2"/><text x="778.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#0ea5e9">Advanced</text>
 <rect x="852" y="330" width="84" height="40" rx="20" fill="#fff" stroke="#0ea5e9" stroke-width="2"/><text x="894.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#0ea5e9">Free</text>
 </svg>

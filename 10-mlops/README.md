@@ -4,7 +4,7 @@
 
 <h1 align="center">10. MLOps</h1>
 
-<p align="center">One model over a whole year: data checks, pipelines, releases, drift, alarms and bad Mondays.</p>
+<p align="center">One model over a whole year: labels, data checks, pipelines, releases, drift, alarms and bad Mondays.</p>
 
 <p align="center">
   <a href="#lessons">Lessons</a> · <a href="../README.md">All courses</a> · <a href="../docs/faq.md">FAQ</a>
@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [10.1 A Notebook Is Not a Product](01-a-notebook-is-not-a-product.md) |
-| Size | 28 lessons, 4 of them projects |
+| Size | 29 lessons, 4 of them projects |
 | Level | Intermediate to advanced |
 | Before you start | Courses 1, 3 and 4. |
 | Tools used | scikit-learn, pandas, FastAPI, MLflow, DuckDB |
@@ -37,6 +37,7 @@
 - 10.3 [Tracking Experiments](03-tracking-experiments.md)
 - 10.4 [Data Versions](04-data-versions.md)
 - 10.5 [Data Checks at the Door](05-data-checks.md)
+- 10.5b [Labels: Guides, Agreement and Active Learning](05b-labels.md)
 - 10.6 **[Project 1: A Model Anyone Can Rebuild](06-project-rebuild.md)**
 
 ### Part 2

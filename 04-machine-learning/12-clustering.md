@@ -339,7 +339,7 @@ You cannot tell yet. Points spread evenly on a line get about 0.63 when you cut 
 - k-means likes round groups. For two strips with $L > 2d$, it prefers the wrong cut.
 - Keep a segment only if it is stable and changes a decision.
 
-**Next: [4.13 Project 1: who should we call?](13-project-who-to-call.md)** We have the label, the costs and a phone. Time to put lessons 4.1 to 4.11 together.
+**Next: [4.12b Odd ones out, and maps of data](12b-odd-ones-and-maps.md).** Groups are one thing to look for without labels. We also look for the points that fit no group, and draw maps that are easy to misread.
 
 ## Further reading
 

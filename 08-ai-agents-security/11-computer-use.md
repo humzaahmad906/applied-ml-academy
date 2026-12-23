@@ -285,7 +285,7 @@ No. The check comes after the damage. For actions that cannot be undone, compare
 - Check what is under the point before a click, and what changed after it. Never repeat a click before you know what the first one did.
 - Run it on a throwaway machine, with few places to go, and with a person before anything final.
 
-**Next: [8.12 Build a test for an agent](12-tasks-and-graders.md).** We keep saying "check the end state". Now we build the tests that do it.
+**Next: [8.11b Voice agents](11b-voice-agents.md).** From a screen to a phone call: every pause is heard, and there is no page to scroll back to.
 
 ## Further reading
 

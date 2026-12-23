@@ -346,7 +346,7 @@ Asked again, the model may choose another action. Then the saved steps no longer
 - Save the model's replies as well. A decision is made once.
 - Waiting for a person is a planned crash. Check the world again before you act.
 
-**Next: [8.9 One agent or many?](09-many-agents.md)** So far one agent does everything. We look at what happens when it hands part of the work to another, and what gets lost on the way.
+**Next: [8.8b Agents that start themselves](08b-agents-that-start-themselves.md).** An agent that can stop and go on can also start without being asked. Then it has to know when to stay silent.
 
 ## Further reading
 

@@ -407,7 +407,7 @@ They can read them. If they change them, the signature no longer fits and the se
 - Expected errors get their own exception and answer. Unexpected ones get a plain 500 and a full log.
 - CORS protects browser users. A JWT is signed, not hidden.
 
-**Next: [1.27 Async and streaming](27-async-and-streaming.md).** The service is now safe from strangers. It can still be stopped by one slow line of your own code.
+**Next: [1.26b An API that grows](26b-an-api-that-grows.md).** The service is safe from strangers. Now other programs depend on it, and you have to change it without breaking them.
 
 ## Further reading
 

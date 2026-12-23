@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [11.1 From a Vague Request to a Design](01-from-request-to-design.md) |
-| Size | 26 lessons, 3 of them projects |
+| Size | 27 lessons, 3 of them projects |
 | Level | Advanced |
 | Before you start | Courses 4, 7 and 10. Course 9 helps. |
 | Tools used | NumPy |
@@ -41,6 +41,7 @@
 - 11.7 [Learning from Clicks](07-learning-from-clicks.md)
 - 11.8 [Design Case: Product Search](08-design-product-search.md)
 - 11.9 [Design Case: Payment Fraud, and Why Ads Need True Probabilities](09-design-fraud.md)
+- 11.9b [Design Case: a Credit Decision, and a Model in a Clinic](09b-design-credit-and-health.md)
 - 11.10 **[Project 1: Design and Simulate a Recommender](10-project-recommender.md)**
 
 ### Part 2

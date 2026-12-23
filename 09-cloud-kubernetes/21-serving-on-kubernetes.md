@@ -457,7 +457,7 @@ The eviction is refused, again and again. The machine cannot be emptied until so
 - With GitOps, a loop in the cluster follows git. A change by hand is undone, and going back is a commit.
 - Start with a plain Deployment. Add KServe when you copy the same file for many models.
 
-**Next: [9.22 Seeing what runs](22-logs-metrics-traces.md).** The service runs and survives its updates. Now we find out what it does all day, from signals alone.
+**Next: [9.21b Storage and secrets in Kubernetes](21b-storage-in-kubernetes.md).** The service runs and survives its updates. But a new pod starts with an empty disk, and it needs its weights and its keys from somewhere.
 
 ## Further reading
 

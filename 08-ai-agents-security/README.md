@@ -4,7 +4,7 @@
 
 <h1 align="center">8. AI Agents and Security</h1>
 
-<p align="center">Agents that use tools, remember and recover, the tests that show it, and the defences they need.</p>
+<p align="center">Agents that use tools, remember, recover and talk, the tests that show it, and the defences they need.</p>
 
 <p align="center">
   <a href="#lessons">Lessons</a> · <a href="../README.md">All courses</a> · <a href="../docs/faq.md">FAQ</a>
@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [8.1 The Agent Loop](01-the-agent-loop.md) |
-| Size | 28 lessons, 3 of them projects |
+| Size | 31 lessons, 3 of them projects |
 | Level | Advanced |
 | Before you start | Course 1 and lessons 7.1 to 7.11. |
 | Tools used | Python's standard library, MCP and OpenAI SDKs, DSPy, Playwright |
@@ -40,9 +40,12 @@
 - 8.6 [Workflow, Plan or Agent?](06-workflow-or-agent.md)
 - 8.7 [Agentic RAG: When to Search Again](07-search-agents.md)
 - 8.8 [When It Crashes Halfway](08-surviving-a-crash.md)
+- 8.8b [Agents That Start Themselves](08b-agents-that-start-themselves.md)
 - 8.9 [One Agent or Many?](09-many-agents.md)
 - 8.10 [Coding Agents and the Box They Run In](10-coding-agents.md)
+- 8.10b [Working with a Coding Agent](10b-working-with-a-coding-agent.md)
 - 8.11 [Agents That Use a Screen](11-computer-use.md)
+- 8.11b [Voice Agents](11b-voice-agents.md)
 - 8.12 [Build a Test for an Agent](12-tasks-and-graders.md)
 - 8.13 [Once Is Not Enough: pass@k and pass^k](13-repeated-runs.md)
 - 8.14 [Find the Step That Went Wrong](14-reading-traces.md)

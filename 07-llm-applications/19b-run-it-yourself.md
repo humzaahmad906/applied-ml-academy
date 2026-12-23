@@ -376,7 +376,7 @@ No. Even with no change at all, the range for 50 prompts is about 3.8 points eac
 - Calibration data decide which errors are small. Use training rows, written with the template.
 - Merge in 16 bits, quantize once, compare the prompts, then compare the answers on a few hundred fixed prompts.
 
-**Next: [7.20 Project 2: a small model against a big prompt](20-project-small-model.md).** Can a small tuned model replace a large one?
+**Next: [7.19c Export and small devices](19c-export-and-small-devices.md).** The model runs on your computer. We move it to places without Python, and check that it is still the same model.
 
 ## Further reading
 

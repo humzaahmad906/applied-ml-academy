@@ -4,7 +4,7 @@
 
 <h1 align="center">1. Python and Software Engineering</h1>
 
-<p align="center">From your first program to a small web service: Python, the shell, git, tests, packaging and APIs.</p>
+<p align="center">From your first program to a small web service: Python, algorithms, the shell, git, tests, packaging and APIs.</p>
 
 <p align="center">
   <a href="#lessons">Lessons</a> · <a href="../README.md">All courses</a> · <a href="../docs/faq.md">FAQ</a>
@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [1.1 Your First Program](01-your-first-program.md) |
-| Size | 28 lessons, 3 of them projects |
+| Size | 32 lessons, 3 of them projects |
 | Level | Beginner |
 | Before you start | Nothing. This course starts from zero. |
 | Tools used | NumPy, pytest, httpx, FastAPI, Pydantic |
@@ -45,6 +45,9 @@
 ### Part 2
 
 - 1.10 [Classes, Dataclasses and Type Hints](10-classes-and-types.md)
+- 1.10b [How Work Grows: Big-O and Hash Tables](10b-big-o-and-hash-tables.md)
+- 1.10c [Searching, Stacks, Heaps and Graphs](10c-search-stacks-heaps-graphs.md)
+- 1.10d [Linked Lists, Trees and Dynamic Programming](10d-linked-lists-trees-and-dynamic-programming.md)
 - 1.11 [NumPy Arrays and Speed](11-numpy-arrays.md)
 - 1.12 [Broadcasting](12-broadcasting.md)
 - 1.13 [The Shell](13-the-shell.md)
@@ -64,5 +67,6 @@
 - 1.24 [Calling an API that Fails](24-calling-an-api.md)
 - 1.25 [A Web API with FastAPI](25-fastapi-and-validation.md)
 - 1.26 [Protecting a Service](26-protecting-a-service.md)
+- 1.26b [An API That Grows](26b-an-api-that-grows.md)
 - 1.27 [Async and Streaming](27-async-and-streaming.md)
 - 1.28 **[Final Project: Spendlog, the Service](28-final-project-spendlog-service.md)**

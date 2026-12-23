@@ -4,7 +4,7 @@
 
 <h1 align="center">4. Machine Learning</h1>
 
-<p align="center">Models for tables, forecasts you can test, A/B tests, and cause and effect.</p>
+<p align="center">Models for tables, forecasts you can test, explanations and fairness, A/B tests, bandits, and cause and effect.</p>
 
 <p align="center">
   <a href="#lessons">Lessons</a> · <a href="../README.md">All courses</a> · <a href="../docs/faq.md">FAQ</a>
@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [4.1 What a Model Has to Beat](01-what-a-model-has-to-beat.md) |
-| Size | 28 lessons, 3 of them projects |
+| Size | 34 lessons, 3 of them projects |
 | Level | Intermediate |
 | Before you start | Courses 1 and 2, and the pandas lessons 3.10 to 3.13. |
 | Tools used | scikit-learn, pandas, statsmodels, SciPy |
@@ -41,9 +41,13 @@
 - 4.7 [Cross-Validation and Tuning](07-cross-validation.md)
 - 4.8 [Trees and Forests: Models That Ask Questions](08-trees-and-forests.md)
 - 4.9 [Gradient Boosting: Fit What Is Left](09-gradient-boosting.md)
+- 4.9b [Support Vector Machines and Kernels](09b-support-vector-machines.md)
 - 4.10 [Scores, Thresholds and Rare Classes](10-scores-thresholds-rare-classes.md)
 - 4.11 [Can You Trust the Probability?](11-calibration.md)
+- 4.11b [Why Did the Model Say That? Explanations and Fairness](11b-explanations-and-fairness.md)
+- 4.11c [Bayesian Models: Keeping the Whole Belief](11c-bayesian-models.md)
 - 4.12 [Clustering](12-clustering.md)
+- 4.12b [Odd Ones Out, and Maps of Data](12b-odd-ones-and-maps.md)
 - 4.13 **[Project 1: Who Should We Call?](13-project-who-to-call.md)**
 
 ### Part 2
@@ -54,6 +58,7 @@
 - 4.17 [ARIMA](17-arima.md)
 - 4.18 [Forecasting with Boosting](18-boosting-for-forecasts.md)
 - 4.19 [How Sure Is the Forecast?](19-forecast-ranges.md)
+- 4.19b [Deep Learning for Forecasts](19b-deep-learning-for-forecasts.md)
 - 4.20 **[Project 2: Plan Next Month's Load](20-project-load-forecast.md)**
 
 ### Part 3
@@ -65,4 +70,5 @@
 - 4.25 [Causes Without an Experiment](25-causes-without-an-experiment.md)
 - 4.26 [Difference in Differences](26-difference-in-differences.md)
 - 4.27 [Who Should Get It?](27-uplift.md)
+- 4.27b [Bandits: Learn While You Choose](27b-bandits.md)
 - 4.28 **[Final Project: Predict, Forecast, Decide](28-final-project.md)**

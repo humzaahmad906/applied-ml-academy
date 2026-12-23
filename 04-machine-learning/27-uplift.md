@@ -348,7 +348,7 @@ In groups. In a randomised test, each group contains treated and untreated peopl
 - Treat when the effect times the value is above the cost. Always compare with "nobody" and "everybody".
 - A model of effects always gives a ranking. Sometimes there is nothing to rank.
 
-**Next: [4.28 Final project](28-final-project.md).** One shop, three questions, and data with traps in it. You will predict, forecast and decide, and only then see the truth.
+**Next: [4.27b Bandits: learn while you choose](27b-bandits.md).** A test spends weeks on the worse choice. A bandit moves people away from it while it is still learning.
 
 ## Further reading
 

@@ -308,7 +308,7 @@ You cannot say yet. Compare it with the error a perfect model would show by luck
 - Undersampling and class weights multiply the odds. One formula undoes it.
 - A repair holds for the period and the groups it was fitted on. Check it on later rows, and for each group.
 
-**Next: [4.12 Clustering](12-clustering.md).** So far we always had labels to check against. Now there are none, and the method gives an answer anyway.
+**Next: [4.11b Why did the model say that?](11b-explanations-and-fairness.md)** You can now trust the number. Next, somebody asks where it came from, and whether it treats every group alike.
 
 ## Further reading
 

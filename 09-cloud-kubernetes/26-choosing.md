@@ -304,7 +304,7 @@ Its end. Keep a frozen test set, so that you can judge the next model in days wh
 - Choose the cloud where the data and the skills are. Keep the exit cheap with images, open formats and one place for cloud calls.
 - Write down the fact that would change the decision, with a number and a date.
 
-**Next: [9.27 Final project: one model, two ways](27-final-project.md).** You put one image on two steps of the ladder, predict the cost of both, and defend your choice on one page.
+**Next: [9.26b AWS for ML, start to finish](26b-aws-for-ml.md).** One small system on one cloud. Take the lesson for the cloud you use: AWS, [Azure](26c-azure-for-ml.md) or [Google Cloud](26d-google-cloud-for-ml.md), and then go on to the [final project](27-final-project.md).
 
 ## Further reading
 

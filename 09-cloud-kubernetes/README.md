@@ -4,7 +4,7 @@
 
 <h1 align="center">9. Cloud and Kubernetes</h1>
 
-<p align="center">Linux, containers, networks, identity, bills and Kubernetes with GPUs, on AWS, Azure and Google Cloud.</p>
+<p align="center">Linux, containers, networks, identity, bills and Kubernetes with GPUs, and one full lesson each for AWS, Azure and Google Cloud.</p>
 
 <p align="center">
   <a href="#lessons">Lessons</a> · <a href="../README.md">All courses</a> · <a href="../docs/faq.md">FAQ</a>
@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [9.1 Linux on a Server](01-linux-on-a-server.md) |
-| Size | 27 lessons, 4 of them projects |
+| Size | 32 lessons, 4 of them projects |
 | Level | Intermediate |
 | Before you start | Course 1. The cloud labs cost money: each one states the cost first and ends by deleting everything. |
 | Tools used | Docker, kind, kubectl, Terraform, boto3, FastAPI |
@@ -59,6 +59,7 @@
 - 9.19 [Scaling Up and Down](19-autoscaling.md)
 - 9.20 [Batch Jobs and Training on a Cluster](20-batch-and-training.md)
 - 9.21 [Serving on Kubernetes](21-serving-on-kubernetes.md)
+- 9.21b [Storage and Secrets in Kubernetes](21b-storage-in-kubernetes.md)
 - 9.22 [Seeing What Runs](22-logs-metrics-traces.md)
 - 9.23 **[Project 3: Train and Serve on Kubernetes](23-project-train-and-serve.md)**
 
@@ -66,5 +67,9 @@
 
 - 9.24 [Managed Training](24-managed-training.md)
 - 9.25 [Managed Endpoints](25-managed-endpoints.md)
+- 9.25b [Losing a Region](25b-losing-a-region.md)
 - 9.26 [Managed or Your Own, and Which Cloud?](26-choosing.md)
+- 9.26b [AWS for ML, Start to Finish](26b-aws-for-ml.md)
+- 9.26c [Azure for ML, Start to Finish](26c-azure-for-ml.md)
+- 9.26d [Google Cloud for ML, Start to Finish](26d-google-cloud-for-ml.md)
 - 9.27 **[Final Project: One Model, Two Ways](27-final-project.md)**

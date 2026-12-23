@@ -354,7 +354,7 @@ Because a spike stays in the running averages. For some steps the direction is t
 - Causal training gives a prediction at every position and a model that can write. Masked training sees both sides and suits labels and search.
 - A loss that is too low is a warning.
 
-**Next: [6.9 Choosing the next token](09-decoding.md).** The model now gives a chance to every token. Always taking the best one sounds right, and it writes the same sentence again and again.
+**Next: [6.8b Encoders: BERT, labels and tags](08b-encoders.md).** Our model reads from left to right and writes. If you only want a label, a model that reads both ways can be smaller and cheaper.
 
 ## Further reading
 

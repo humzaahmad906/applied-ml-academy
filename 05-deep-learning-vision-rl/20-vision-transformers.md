@@ -319,7 +319,7 @@ Start both from pretrained weights, and give both the same number of learning ra
 - The cost grows with the square of the number of tokens, so patches are coarse and small objects suffer.
 - A CNN starts with useful assumptions and needs less data. A ViT must learn them or get them from pretraining.
 
-**Next: [5.21 Project 2: a pet photo inspector](21-project-pet-inspector.md).** You combine a classifier and the U-Net of lesson 5.19 into one tool, and teach it to say "not sure".
+**Next: [5.20b Learning without labels](20b-learning-without-labels.md).** A vision transformer wants more labelled pictures than most of us have. We let it learn from pictures without labels first.
 
 ## Further reading
 

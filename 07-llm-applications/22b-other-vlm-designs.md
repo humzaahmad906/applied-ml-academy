@@ -364,7 +364,7 @@ Maybe, or your conversion is wrong. A model's errors are scattered. A conversion
 - A box is just written numbers. Find out the scale, order, resizing and padding first.
 - For video, work out the gap between frames before you ask about an event.
 
-**Next: [7.23 Reading documents](23-reading-documents.md).** Back to paper: a VLM against plain OCR, and how to catch made-up numbers.
+**Next: [7.22c Speech: sound to text and back](22c-speech.md).** Pictures became tokens. Sound can too, and it brings its own mistakes.
 
 ## Further reading
 

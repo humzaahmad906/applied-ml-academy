@@ -14,9 +14,9 @@
 <text x="560" y="90" font-size="20" font-weight="700" letter-spacing="3" fill="#326ce5">APPLIED ML ACADEMY · PRODUCTION</text>
 <text x="560" y="146" font-size="56" font-weight="800" fill="#0f172a">Cloud and Kubernetes</text>
 <text x="560" y="200" font-size="24" fill="#334155">Linux, containers, networks, identity, bills</text>
-<text x="560" y="232" font-size="24" fill="#334155">and Kubernetes with GPUs, on AWS, Azure and</text>
-<text x="560" y="264" font-size="24" fill="#334155">Google Cloud.</text>
-<rect x="560" y="330" width="144" height="40" rx="20" fill="#fff" stroke="#326ce5" stroke-width="2"/><text x="632.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#326ce5">27 lessons</text>
+<text x="560" y="232" font-size="24" fill="#334155">and Kubernetes with GPUs, and one full lesson</text>
+<text x="560" y="264" font-size="24" fill="#334155">each for AWS, Azure and Google Cloud.</text>
+<rect x="560" y="330" width="144" height="40" rx="20" fill="#fff" stroke="#326ce5" stroke-width="2"/><text x="632.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#326ce5">32 lessons</text>
 <rect x="716" y="330" width="164" height="40" rx="20" fill="#fff" stroke="#326ce5" stroke-width="2"/><text x="798.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#326ce5">Intermediate</text>
 <rect x="892" y="330" width="84" height="40" rx="20" fill="#fff" stroke="#326ce5" stroke-width="2"/><text x="934.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#326ce5">Free</text>
 </svg>

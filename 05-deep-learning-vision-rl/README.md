@@ -4,7 +4,7 @@
 
 <h1 align="center">5. Deep Learning, Vision and RL</h1>
 
-<p align="center">A gradient engine from scratch, then PyTorch, convolutions, detection, diffusion and reinforcement learning.</p>
+<p align="center">A gradient engine from scratch, then PyTorch, vision, video and 3D, image generation, graphs, and reinforcement learning up to robots.</p>
 
 <p align="center">
   <a href="#lessons">Lessons</a> · <a href="../README.md">All courses</a> · <a href="../docs/faq.md">FAQ</a>
@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [5.1 One Neuron and What It Cannot Do](01-one-neuron.md) |
-| Size | 28 lessons, 3 of them projects |
+| Size | 36 lessons, 3 of them projects |
 | Level | Intermediate |
 | Before you start | Courses 1 and 2, and lessons 4.1 to 4.7. |
 | Tools used | PyTorch, torchvision, Gymnasium |
@@ -55,14 +55,22 @@
 - 5.18 [Build a One-Stage Detector](18-one-stage-detector.md)
 - 5.19 [Segmentation with a U-Net](19-segmentation.md)
 - 5.20 [Vision Transformers](20-vision-transformers.md)
+- 5.20b [Learning Without Labels](20b-learning-without-labels.md)
+- 5.20c [Video: Pictures in Time](20c-video.md)
+- 5.20d [From Flat Pictures to 3D](20d-three-dimensions.md)
 - 5.21 **[Project 2: A Pet Photo Inspector](21-project-pet-inspector.md)**
 
 ### Part 3
 
 - 5.22 [Diffusion from Scratch](22-diffusion.md)
 - 5.23 [Latent Diffusion and Guidance](23-latent-diffusion.md)
+- 5.23b [Image and Video Generation Today](23b-image-and-video-generation.md)
+- 5.23c [Networks on Graphs](23c-networks-on-graphs.md)
 - 5.24 [Values and the Bellman Equation](24-values-and-bellman.md)
 - 5.25 [Q-learning and DQN](25-q-learning.md)
 - 5.26 [Policy Gradients Derived](26-policy-gradients.md)
 - 5.27 [Actor-Critic and PPO](27-ppo.md)
+- 5.27b [Continuous Actions: from DDPG to SAC](27b-continuous-actions.md)
+- 5.27c [Learning from Recordings, and Planning Ahead](27c-recorded-data-and-planning.md)
+- 5.27d [World Models and Robot Policies](27d-world-models-and-robots.md)
 - 5.28 **[Final Project: An Agent That Sees](28-final-project.md)**

@@ -267,7 +267,7 @@ Usually not. The phone must store every expert. For the same memory, a dense mod
 - Spreading experts over GPUs needs an all-to-all exchange, and a busy expert makes everyone wait.
 - MoE trades memory for compute. It suits large batches on large machines, not small devices.
 
-**Next: [6.17 Project 2: faster and better](17-project-modern-model.md).** You change the model of project 1 one piece at a time, and prove each change with a fair test.
+**Next: [6.16b Sparse attention and new residual paths](16b-sparse-attention-and-new-residuals.md).** A mixture of experts skips most of its weights. Next we skip most of the keys, and change the path that every layer adds to.
 
 ## Further reading
 

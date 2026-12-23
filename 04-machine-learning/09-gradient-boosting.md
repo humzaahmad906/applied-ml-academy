@@ -292,7 +292,7 @@ The latest month, because it asks the question you will face: later days. The ra
 - Stop on data that looks like the future, report on a separate test, and always keep a simple model beside it.
 - Trees are flat beyond their training range. If the level grows, give the growth to another part of the model.
 
-**Next: [4.10 Scores, thresholds and rare classes](10-scores-thresholds-rare-classes.md).** We can now build strong classifiers. But a score is not a decision, and "93% correct" can be worse than doing nothing.
+**Next: [4.9b Support vector machines and kernels](09b-support-vector-machines.md).** Trees cut the data into boxes. There is another way to bend a border, and it starts from the points that are hardest to separate.
 
 ## Further reading
 

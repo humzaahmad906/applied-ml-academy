@@ -308,7 +308,7 @@ A second pass through the denoiser at each step, and variety. In training it cos
 - Guidance is $\epsilon_{\text{without}} + s(\epsilon_{\text{with}}-\epsilon_{\text{without}})$. It raises the match and lowers the variety, for the same reason.
 - Compare with equal time, count the VAE, and report match and spread apart.
 
-**Next: [5.24 Values and the Bellman equation](24-values-and-bellman.md).** So far every example came with its answer. Next, an agent acts, and learns only later whether it was a good idea.
+**Next: [5.23b Image and video generation today](23b-image-and-video-generation.md).** The method works, and it is slow. We see how current models need only a few steps, follow instructions, and make video.
 
 ## Further reading
 

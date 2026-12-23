@@ -451,7 +451,7 @@ When data must be remembered between calls and must keep obeying a rule.
 - Hints are read by a checker, not by the running program. `X | None` makes every caller think about the missing case.
 - Prefer having a list to being a list.
 
-**Next: [1.11 NumPy arrays and speed](11-numpy-arrays.md).** A list of a million numbers is a million separate objects. You will learn to store them as one block, and to measure whether it helped.
+**Next: [1.10b How work grows](10b-big-o-and-hash-tables.md).** Two programs give the same answer, and one of them takes a thousand times longer. You will learn to see that before you run them.
 
 ## Further reading
 

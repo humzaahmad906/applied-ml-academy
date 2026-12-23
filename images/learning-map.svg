@@ -5,43 +5,43 @@
 <rect x="60" y="132" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="76" y="162" width="48" height="48" rx="12" fill="#2563eb"/><text x="100" y="194" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">1</text>
 <text x="140" y="172" font-size="20" font-weight="700" fill="#0f172a">Python and Software</text>
 <text x="140" y="197" font-size="20" font-weight="700" fill="#0f172a">Engineering</text>
-<text x="140" y="222" font-size="16" fill="#64748b">28 lessons</text>
+<text x="140" y="222" font-size="16" fill="#64748b">32 lessons</text>
 <rect x="60" y="256" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="76" y="286" width="48" height="48" rx="12" fill="#2563eb"/><text x="100" y="318" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">2</text>
 <text x="140" y="308" font-size="20" font-weight="700" fill="#0f172a">Maths for ML</text>
 <text x="140" y="333" font-size="16" fill="#64748b">27 lessons</text>
 <rect x="60" y="380" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="76" y="410" width="48" height="48" rx="12" fill="#2563eb"/><text x="100" y="442" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">3</text>
 <text x="140" y="432" font-size="20" font-weight="700" fill="#0f172a">Data Engineering</text>
-<text x="140" y="457" font-size="16" fill="#64748b">28 lessons</text>
+<text x="140" y="457" font-size="16" fill="#64748b">30 lessons</text>
 <rect x="430" y="40" width="350" height="480" rx="24" fill="#fff" stroke="#d97706" stroke-width="2"/><rect x="430" y="40" width="350" height="64" rx="24" fill="#d97706"/><rect x="430" y="80" width="350" height="24" fill="#d97706"/><text x="454" y="81" font-size="24" font-weight="800" fill="#fff">2. Core ML</text>
 <path d="M784 280 l28 0 m-10 -10 l10 10 l-10 10" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="450" y="132" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="466" y="162" width="48" height="48" rx="12" fill="#d97706"/><text x="490" y="194" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">4</text>
 <text x="530" y="184" font-size="20" font-weight="700" fill="#0f172a">Machine Learning</text>
-<text x="530" y="209" font-size="16" fill="#64748b">28 lessons</text>
+<text x="530" y="209" font-size="16" fill="#64748b">34 lessons</text>
 <rect x="450" y="256" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="466" y="286" width="48" height="48" rx="12" fill="#d97706"/><text x="490" y="318" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">5</text>
 <text x="530" y="296" font-size="20" font-weight="700" fill="#0f172a">Deep Learning, Vision</text>
 <text x="530" y="321" font-size="20" font-weight="700" fill="#0f172a">and RL</text>
-<text x="530" y="346" font-size="16" fill="#64748b">28 lessons</text>
+<text x="530" y="346" font-size="16" fill="#64748b">36 lessons</text>
 <rect x="820" y="40" width="350" height="480" rx="24" fill="#fff" stroke="#7c3aed" stroke-width="2"/><rect x="820" y="40" width="350" height="64" rx="24" fill="#7c3aed"/><rect x="820" y="80" width="350" height="24" fill="#7c3aed"/><text x="844" y="81" font-size="24" font-weight="800" fill="#fff">3. LLMs and Agents</text>
 <path d="M1174 280 l28 0 m-10 -10 l10 10 l-10 10" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="840" y="132" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="856" y="162" width="48" height="48" rx="12" fill="#7c3aed"/><text x="880" y="194" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">6</text>
 <text x="920" y="184" font-size="20" font-weight="700" fill="#0f172a">LLMs from Scratch</text>
-<text x="920" y="209" font-size="16" fill="#64748b">28 lessons</text>
+<text x="920" y="209" font-size="16" fill="#64748b">32 lessons</text>
 <rect x="840" y="256" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="856" y="286" width="48" height="48" rx="12" fill="#7c3aed"/><text x="880" y="318" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">7</text>
 <text x="920" y="308" font-size="20" font-weight="700" fill="#0f172a">LLM Applications</text>
-<text x="920" y="333" font-size="16" fill="#64748b">33 lessons</text>
+<text x="920" y="333" font-size="16" fill="#64748b">36 lessons</text>
 <rect x="840" y="380" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="856" y="410" width="48" height="48" rx="12" fill="#7c3aed"/><text x="880" y="442" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">8</text>
 <text x="920" y="420" font-size="20" font-weight="700" fill="#0f172a">AI Agents and</text>
 <text x="920" y="445" font-size="20" font-weight="700" fill="#0f172a">Security</text>
-<text x="920" y="470" font-size="16" fill="#64748b">28 lessons</text>
+<text x="920" y="470" font-size="16" fill="#64748b">31 lessons</text>
 <rect x="1210" y="40" width="350" height="480" rx="24" fill="#fff" stroke="#059669" stroke-width="2"/><rect x="1210" y="40" width="350" height="64" rx="24" fill="#059669"/><rect x="1210" y="80" width="350" height="24" fill="#059669"/><text x="1234" y="81" font-size="24" font-weight="800" fill="#fff">4. Production</text>
 <rect x="1230" y="132" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="1246" y="162" width="48" height="48" rx="12" fill="#059669"/><text x="1270" y="194" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">9</text>
 <text x="1310" y="184" font-size="20" font-weight="700" fill="#0f172a">Cloud and Kubernetes</text>
-<text x="1310" y="209" font-size="16" fill="#64748b">27 lessons</text>
+<text x="1310" y="209" font-size="16" fill="#64748b">32 lessons</text>
 <rect x="1230" y="256" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="1246" y="286" width="48" height="48" rx="12" fill="#059669"/><text x="1270" y="318" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">10</text>
 <text x="1310" y="308" font-size="20" font-weight="700" fill="#0f172a">MLOps</text>
-<text x="1310" y="333" font-size="16" fill="#64748b">28 lessons</text>
+<text x="1310" y="333" font-size="16" fill="#64748b">29 lessons</text>
 <rect x="1230" y="380" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="1246" y="410" width="48" height="48" rx="12" fill="#059669"/><text x="1270" y="442" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">11</text>
 <text x="1310" y="420" font-size="20" font-weight="700" fill="#0f172a">System Design to</text>
 <text x="1310" y="445" font-size="20" font-weight="700" fill="#0f172a">Principal</text>
-<text x="1310" y="470" font-size="16" fill="#64748b">26 lessons</text>
+<text x="1310" y="470" font-size="16" fill="#64748b">27 lessons</text>
 </svg>

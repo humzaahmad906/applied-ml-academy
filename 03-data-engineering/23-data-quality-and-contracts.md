@@ -382,7 +382,7 @@ Unusual days are often real, like Black Friday. Stop when the data cannot be rig
 - A range from medians survives a bad day in the history. It cannot see small losses. A control total can.
 - A contract writes down the meaning, and works when the sender tests against it. Change tables by adding, waiting and then removing.
 
-**Next: [3.24 Table formats: files that act like a table](24-table-formats.md).** We said "publish in one transaction". Next we see how that works when the table is a folder full of files.
+**Next: [3.23b Who may see it, and getting it back](23b-access-and-backups.md).** The data is right. Now we decide who may read it, and make sure that we can get it back.
 
 ## Further reading
 

@@ -359,7 +359,7 @@ You do not know. One changed word can hide a short copy, and reworded questions 
 - Report each language apart. An arena rating is a win rate among its voters, so turn a gap into a percentage before you trust it.
 - Write down the rule, the prompt, the number of questions, the range and the test text with every score.
 
-**Next: [6.28 Final project](28-final-project.md).** You get a budget of compute, and use everything in this course to choose, train, shrink and judge one model.
+**Next: [6.27b Looking inside a model](27b-looking-inside-a-model.md).** A score says how often a model is right. We open it up and ask how it gets there.
 
 ## Further reading
 

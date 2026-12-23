@@ -8,10 +8,10 @@
 <text x="120" y="75" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">10</text>
 <text x="560" y="90" font-size="20" font-weight="700" letter-spacing="3" fill="#ec4899">APPLIED ML ACADEMY · PRODUCTION</text>
 <text x="560" y="146" font-size="56" font-weight="800" fill="#0f172a">MLOps</text>
-<text x="560" y="200" font-size="24" fill="#334155">One model over a whole year: data checks,</text>
-<text x="560" y="232" font-size="24" fill="#334155">pipelines, releases, drift, alarms and bad</text>
-<text x="560" y="264" font-size="24" fill="#334155">Mondays.</text>
-<rect x="560" y="330" width="144" height="40" rx="20" fill="#fff" stroke="#ec4899" stroke-width="2"/><text x="632.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#ec4899">28 lessons</text>
+<text x="560" y="200" font-size="24" fill="#334155">One model over a whole year: labels, data</text>
+<text x="560" y="232" font-size="24" fill="#334155">checks, pipelines, releases, drift, alarms and</text>
+<text x="560" y="264" font-size="24" fill="#334155">bad Mondays.</text>
+<rect x="560" y="330" width="144" height="40" rx="20" fill="#fff" stroke="#ec4899" stroke-width="2"/><text x="632.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#ec4899">29 lessons</text>
 <rect x="716" y="330" width="284" height="40" rx="20" fill="#fff" stroke="#ec4899" stroke-width="2"/><text x="858.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#ec4899">Intermediate to advanced</text>
 <rect x="1012" y="330" width="84" height="40" rx="20" fill="#fff" stroke="#ec4899" stroke-width="2"/><text x="1054.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#ec4899">Free</text>
 </svg>

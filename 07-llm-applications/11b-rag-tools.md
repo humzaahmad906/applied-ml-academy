@@ -389,7 +389,7 @@ In late interaction, the passage goes through the model without the question. It
 - Print and save the prompt that is really sent. Compare it at every upgrade.
 - Test tools behind one small interface, on the same questions, with your filters on.
 
-**Next: [7.12 Project 1: Document Assistant](12-project-document-assistant.md).** You put search, citations and the gate together in one system.
+**Next: [7.11c A page for your assistant](11c-a-page-for-your-assistant.md).** Your test set only holds questions that you thought of. A simple page lets other people ask theirs.
 
 ## Further reading
 
