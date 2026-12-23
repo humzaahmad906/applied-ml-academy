@@ -2,7 +2,7 @@
 
 A product team pays for a language model by the request. Eighteen months ago, four people met, compared this with renting their own GPUs, and chose to pay by the request. One of them wrote "agreed, API for now" in the team chat.
 
-Today a new manager asks why the team does not run its own model. Nobody remembers the numbers. Two of the four people have left. So the team does the comparison again, gets a slightly different answer because the prices have changed, and argues for two weeks. This is the third time.
+Today a new manager asks why the team does not run its own model. Nobody remembers the numbers. So the team does the comparison again, gets a slightly different answer because the prices have changed, and argues for two weeks. This is the third time.
 
 The first decision may have been right. But the reason was lost, and nobody had written down a more useful thing: *what would have to change before we choose differently?*
 
@@ -16,7 +16,7 @@ By the end you will be able to:
 
 **You need:** lesson [11.17](17-unit-cost.md), whose sum we use here. **Time:** about 2 hours, on paper.
 
-All companies, people and money amounts below are examples, unless a link says otherwise. For people we use \$20,000 a month, as in the rest of this part. With 46 working weeks of 40 hours, that is \$240,000 / 1,840 hours, or about \$130 an hour.
+All companies, people and money amounts below are examples, unless a link says otherwise. For people we use \$20,000 a month, as in the rest of this part. With 46 weeks of 40 hours, that is \$240,000 / 1,840, or about \$130 an hour.
 
 ## 1. What changes when you become a principal
 
@@ -74,7 +74,7 @@ $$
 p \times 300{,}000 > 20{,}870 \quad\Rightarrow\quad p > 7\%
 $$
 
-You do not need to know whether the chance is 30% or 50%, only that it is above 7%. That is how to use rough numbers: **find the value at which your choice would change, then ask which side you are on.**
+You do not need to know whether the chance is 30% or 50%, only that it is above 7%. **Find the value at which your choice would change, then ask which side you are on.**
 
 Then tell people what you are *not* doing, and why: "I am on the contract until March. I have asked the platform team to take the tests. I can review the model design, but I will not build it." A clear no lets others plan.
 
@@ -147,7 +147,7 @@ A new manager can now ask a better question: not "why did you do this?" but "has
 
 ### Look again is not the same as move
 
-There is a trap in the 8 million. It is tempting to read it as "at 8 million, we switch". But at 8.0 million, the two options cost the same, so moving saves nothing. Moving also costs money. Say it takes three people four months: $3 \times 4 \times 20{,}000 = \$240{,}000$. If we want that back within 24 months, we must save \$10,000 a month:
+It is tempting to read the trigger as "at 8 million, we switch". But at 8.0 million, the two options cost the same, so moving saves nothing. Moving also costs money. Say it takes three people four months: $3 \times 4 \times 20{,}000 = \$240{,}000$. If we want that back within 24 months, we must save \$10,000 a month:
 
 $$
 0.004\,V - 32{,}023 = 10{,}000 \quad\Rightarrow\quad V = 10.5 \text{ million requests a month}
@@ -184,7 +184,7 @@ That tells you to be careful. It does not tell you how to say yes. For that, use
 | **3. One real use** | 8 weeks, one team | It ran for a month under real load, and the team would choose it again | End of the quarter |
 | **4. Default** | Guides, support, moving others | New projects use it unless they have a reason not to | Review after a year |
 
-A tool can stop at any step, and that is a good result. Write one paragraph, "it was 5% faster and we needed 20%", and the next enthusiast can start from there.
+A tool can stop at any step. Write one paragraph, "it was 5% faster and we needed 20%", and the next enthusiast can start from there.
 
 ### Write the pass mark first
 
