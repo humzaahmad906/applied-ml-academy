@@ -301,7 +301,7 @@ The lab makes 200 rows with three features whose spreads are about 1, 10 and 0.1
 
 > Run it yourself: `python gradient_descent_lab.py`
 
-Two columns matter. *Extra loss* is the loss minus the loss of the exact answer from `lstsq`. The noise in $y$ keeps the loss above zero even there. *Distance* is how far the weights are from the exact ones, as a share of the length of the exact weights. This compares ways of solving one training problem. It says nothing about predictions on new rows.
+*Extra loss* is the loss minus the loss of the exact answer from `lstsq`. The noise in $y$ keeps the loss above zero even there. *Distance* is how far the weights are from the exact ones, as a share of the length of the exact weights. This compares ways of solving one training problem. It says nothing about predictions on new rows.
 
 How to read it:
 
