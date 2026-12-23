@@ -217,7 +217,7 @@ volumes: [{name: partner, secret: {secretName: partner}}]
 
 Managed clusters help with number 5. EKS [encrypts with a KMS key by default](https://docs.aws.amazon.com/eks/latest/userguide/envelope-encryption.html) from version 1.28 on. GKE [encrypts its storage](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/encrypting-secrets). On a cluster of your own, you must turn it on, and then write the old Secrets again.
 
-Nothing in the cluster helps with number 3. So the namespace is the wall: two teams that must not see each other's keys need two namespaces.
+No setting of the Secret helps with number 3. So the namespace is the wall: two teams that must not see each other's keys need two namespaces.
 
 ### A store outside the cluster
 

@@ -2,7 +2,7 @@
 
 In the night of 19 October 2025, one part of AWS in Virginia failed. Machines that were already running stayed healthy. But for about 14 hours, customers had trouble starting *new* ones: the requests ended with errors such as "insufficient capacity" ([AWS's report](https://aws.amazon.com/message/101925/)). The plan "if something breaks, we start fresh machines" was useless that night.
 
-In spring 2026 it was worse. War damaged the AWS region in Bahrain, zone after zone. In September AWS said, as [Reuters reports](https://www.khaleejtimes.com/business/tech/amazon-aws-unable-restore-access-bahrain-one-uae-cloud-data-zone), that it cannot restore access. Data that was only there is out of reach.
+In spring 2026 it was worse. War [disrupted the AWS region in Bahrain](https://aboutamazon.com/news/aws-bahrain-region-middle-east-conflict) and damaged several of its zones. In September AWS told its customers that it cannot restore access to data that was only there. We know this from two press reports of its status page, by [Reuters](https://www.khaleejtimes.com/business/tech/amazon-aws-unable-restore-access-bahrain-one-uae-cloud-data-zone) and [Help Net Security](https://www.helpnetsecurity.com/?p=385035).
 
 So a region can be **sick**, for hours, or **gone**. Against the first you need machines elsewhere. Against the second you need copies elsewhere. This lesson works out how much of each you should pay for.
 
@@ -77,7 +77,7 @@ The GPUs are three quarters of it. And 30 minutes pass before anybody types a co
 | Thing | How it gets there | What is easily missed |
 |---|---|---|
 | Weights | bucket replication | objects from *before* you turned it on [are not copied](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-what-is-isnot-replicated.html) |
-| Images | registry replication | the same: [older images stay behind](https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html) |
+| Images | registry replication | the same: [older images stay behind](https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html) until you start a backfill |
 | Tables | copies on a clock, or a live replica | the time of the last *finished* copy |
 | Secrets and keys | replicated secrets | data encrypted with a key that exists only in region A |
 | Infrastructure | code from 9.14 | the state file, if it lies in a bucket of region A |
@@ -181,7 +181,7 @@ In our chain, the 20 minutes for "decide" are the price of this care. To shrink 
 
 ### The button must work
 
-Do not switch by editing DNS records in a hurry. The part of Route 53 that *changes* records normally runs from one region, Virginia, with [a console in Oregon for emergencies](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/route-53-concepts.html). The part that *answers* and checks health is spread over the world. So create both records and the health check long before, and let the check, or something that the check looks at, do the switch.
+Do not switch by editing DNS records in a hurry. The part of Route 53 that *changes* records normally runs from one region, Virginia, with [a console in Oregon for emergencies](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/route-53-concepts.html). The part that *answers* and checks health is spread over the world. You can turn on [accelerated recovery](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/accelerated-recovery.html) for a public zone, but then changes work again only after about 60 minutes. So create both records and the health check long before, and let the check, or something that the check looks at, do the switch.
 
 **And back?** Region A returns, with old data. Copy the new corrections from B to A first, check, then move a small share of the traffic. Choose a quiet day.
 
@@ -210,7 +210,7 @@ Then let a machine hold the line. A policy can [refuse all regions](https://docs
 
 ### Where they truly differ
 
-**Who switches the storage.** On AWS you have two buckets with two names, and your code must know the second. On Azure you have one account. You start a failover, which [typically takes less than one hour](https://learn.microsoft.com/en-us/azure/storage/common/storage-disaster-recovery-guidance), and writes that had not arrived are lost. A dual-region bucket of Google Cloud has one name and no switch at all. But a new object can be in one place only for a while. The target is one hour for 99.9% of objects, or 15 minutes with the paid *turbo replication*.
+**Who switches the storage.** On AWS you have two buckets with two names, and your code must know the second. On Azure you have one account. You start a failover, which [typically takes less than one hour](https://learn.microsoft.com/en-us/azure/storage/common/storage-disaster-recovery-guidance), and writes that had not arrived are lost. A dual-region bucket of Google Cloud has one name and no switch at all. But a new object can be in one place only for a while. The target is one hour for 99.9% of objects and 12 hours for the rest, or 15 minutes for all with the paid *turbo replication*.
 
 **The training platform.** Azure Machine Learning [does not fail over by itself](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-high-availability-machine-learning), and the history of your runs cannot be backed up. Write what you need, such as the record of the released model, to your own storage.
 
