@@ -253,9 +253,9 @@ Both visit each place once and look at each connection at most twice, once from 
 
 ### Two relatives
 
-**Roads of different length.** Rings count rides, not minutes. If connections have a length, always continue with the place that is nearest *so far*. "The smallest, over and over" is the job of a heap. With a heap in place of the queue, and distances that are updated when a shorter way turns up, you have **Dijkstra's algorithm**. It needs lengths that are not negative.
+**Roads of different length.** Rings count rides, not minutes. If connections have a length, always continue with the place that is nearest *so far*. "The smallest, over and over" is the job of a heap. With a heap in place of the queue you have **Dijkstra's algorithm**. Lesson [1.10d](10d-linked-lists-trees-and-dynamic-programming.md) writes it.
 
-**What must be done first?** If "train the model" needs "clean the data", you want an order in which nothing comes before what it needs. That is a **topological order**. It exists only if there is no circle. Python has it ready in [`graphlib.TopologicalSorter`](https://docs.python.org/3/library/graphlib.html).
+**What must be done first?** If "train the model" needs "clean the data", you want an order in which nothing comes before what it needs. That is a **topological order**. It exists only if there is no circle. Lesson 1.10d builds it, and Python has it ready in [`graphlib`](https://docs.python.org/3/library/graphlib.html).
 
 ## 7. Do not solve the same thing twice
 
@@ -290,7 +290,7 @@ def fewest_coins(amount, coins):
 
 `None` marks an amount that cannot be made, such as 1 with coins of 3 and 5. The work is amounts × coins.
 
-This is **dynamic programming**: a table of answers. It fits when a problem splits into smaller ones of the same kind *and* the small ones repeat. The recipe: say in one sentence what an entry means, write the rule, fill in the first entry, choose an order in which everything needed is ready.
+This is **dynamic programming**: a table of answers. It fits when a problem splits into smaller ones of the same kind *and* the small ones repeat. The recipe: say in one sentence what an entry means, write the rule, fill in the first entry, choose an order in which everything needed is ready. Lesson 1.10d uses it on three larger problems.
 
 You can also keep the recursion and put `@cache` from `functools` above it, which stores each answer in a dict. The arguments must then be hashable, and the depth limit still applies.
 
@@ -397,7 +397,7 @@ The queue visits places ring by ring, so the first way to reach a place has the 
 - Queue: rings, shortest path. Stack: one road to its end. Remember what you have found.
 - If a recursion asks the same small questions again and again, fill in a table.
 
-**Next: [1.11 NumPy arrays and speed](11-numpy-arrays.md).** You can now choose a method with fewer steps. Next you will measure real seconds, and make each step cheaper.
+**Next: [1.10d Linked lists, trees and dynamic programming](10d-linked-lists-trees-and-dynamic-programming.md).** Structures made of linked objects, larger tables of answers, and the two graph methods in code.
 
 ## Further reading
 
