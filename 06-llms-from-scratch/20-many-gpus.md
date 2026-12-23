@@ -62,7 +62,7 @@ Put three ranks in a ring: 0 sends to 1, 1 to 2, and 2 back to 0.
 
 That was the reduce-scatter: each rank owns one finished chunk.
 
-**Second half: copy while passing on.** Two more steps carry the finished chunks around, and everyone ends with 111, 222, 333. Each rank sent 4 chunks of one third of the list. In general, for a list of $S$ bytes:
+**Second half: copy while passing on.** Two more steps carry the finished chunks around, and everyone ends with 111, 222, 333. Each rank sent 4 chunks of one third of the list. For a list of $S$ bytes:
 
 $$
 \text{sent by each rank} = 2 \cdot \frac{W-1}{W} \cdot S
@@ -146,7 +146,7 @@ For 1 billion parameters on 8 GPUs, per GPU:
 | Stage 2 | and gradients | $2 + (2 + 12)/8$ | 3.75 |
 | Stage 3 | and weights | $16/8$ | 2 |
 
-The optimiser is 12 of the 16 bytes, so stage 1 saves the most. Only stage 3 lets the model itself grow beyond one GPU.
+Stage 1 saves the most. Only stage 3 lets the model itself grow beyond one GPU.
 
 **How can a GPU run a layer when it holds an eighth of the weights?** Just before the layer runs, an all-gather collects the rest. After it, they are thrown away. In the backward pass they are collected again. Then a reduce-scatter adds up the gradients and leaves each rank with its own part.
 
