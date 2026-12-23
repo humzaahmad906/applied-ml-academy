@@ -6,8 +6,9 @@ A one-stage detector on pictures of shapes that the script draws itself.
     python detector_lab.py                    plain against focal loss
     python detector_lab.py --small            the same with smaller shapes
     python detector_lab.py --photo dog.jpg    a pretrained detector on your photo
+    python detector_lab.py --photo dog.jpg --words "a photo of a dog"    the same, with classes given as text
 
-Importing this file runs nothing. --photo downloads weights the first time.
+Importing this file runs nothing. --photo downloads weights the first time. --words also needs transformers.
 """
 import argparse
 import math
@@ -282,15 +283,42 @@ def pretrained(path, score_threshold=0.5):
     print("\n".join(names) or "nothing above the threshold")
 
 
+def find_words(path, words, score_threshold=0.1):
+    """Open-vocabulary detection: the classes are the given texts."""
+    try:
+        from transformers import pipeline
+    except ImportError:
+        raise SystemExit("--words needs the package transformers")
+    from PIL import Image, ImageDraw
+    detector = pipeline("zero-shot-object-detection", model="google/owlv2-base-patch16-ensemble")
+    image = Image.open(path).convert("RGB")
+    found = detector(image, candidate_labels=words, threshold=score_threshold)
+    draw = ImageDraw.Draw(image)
+    for item in found:
+        corner = item["box"]["xmin"], item["box"]["ymin"]
+        name = f"{item['label']} {item['score']:.2f}"
+        draw.rectangle((*corner, item["box"]["xmax"], item["box"]["ymax"]), outline="red", width=3)
+        draw.text(corner, name, fill="red")
+        print(name)
+    if not found:
+        print("nothing above the threshold")
+    image.save("detections.png")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--ceiling", action="store_true")
     parser.add_argument("--small", action="store_true", help="shapes of 6 to 12 pixels")
     parser.add_argument("--epochs", type=int, default=30)
     parser.add_argument("--photo")
+    parser.add_argument("--words", nargs="+", help="with --photo: look for these texts")
     args = parser.parse_args()
     sizes = (6, 12) if args.small else (10, 28)
-    if args.photo:
+    if args.words and not args.photo:
+        parser.error("--words needs --photo")
+    if args.words:
+        find_words(args.photo, args.words)
+    elif args.photo:
         pretrained(args.photo)
     elif args.ceiling:
         ceiling(make_split(1000, 3, sizes))

@@ -273,7 +273,35 @@ Four things to know:
 
 For your own classes, keep the pretrained body and replace the last layer, as in [lesson 5.16](16-transfer-learning.md). The [official tutorial](https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html) shows the few lines for Faster R-CNN. Label a test set of your own photos first, and score the model before you train it further.
 
-## 10. Where it breaks
+## 10. Classes given as words
+
+Every detector so far has a fixed list of classes. If you want "guide dog harness", you must label photos and train. An **open-vocabulary** detector takes the class as text when you use it.
+
+Look again at the last layer. For each class it holds a vector of weights, and the class number of a place is the dot product of the features there with that vector. So a class *is* a vector. [Lesson 7.21](../07-llm-applications/21-clip.md) shows how CLIP trains a text encoder and an image encoder so that a text and a fitting picture get similar vectors. Then the text encoder can *write* the class vector. OWL-ViT ([Minderer and others, 2022](https://arxiv.org/abs/2205.06230)) does this: it starts from such a pair of encoders, gives every patch of the picture a box and a feature vector, and trains on photos with labelled boxes. The code below uses its successor, OWLv2.
+
+**By hand.** One place in the photo has the feature vector $(0.8, 0.6)$. The text encoder gives $(1, 0)$ for "dog" and $(0.6, 0.8)$ for "cat". All have length 1, so the dot products are cosines: 0.8 and $0.48 + 0.48 = 0.96$. Cosines lie close together, so the model learns a scale and a shift. Say they are 10 and $-9$. The logits are $-1$ and $0.6$, and the sigmoids are 0.27 and 0.65. For a third class you encode one more text. No weight changes.
+
+```python
+detector = pipeline("zero-shot-object-detection", model="google/owlv2-base-patch16-ensemble")
+found = detector(image, candidate_labels=["a photo of a dog", "a photo of a harness"], threshold=0.1)
+```
+
+> Run it yourself: `cd code && python detector_lab.py --photo your_photo.jpg --words "a photo of a dog" "a photo of a harness"`
+
+This needs `transformers` and downloads the weights the first time. Ask for something that is in the photo, then for something that is *not*. A box for the second is the error to worry about.
+
+Models differ in where text and picture meet. OWL-ViT keeps them apart until the last product, so the vectors of your words can be stored. [Grounding DINO](https://arxiv.org/abs/2303.05499) mixes them inside the network and also accepts phrases that describe one particular object. [YOLOE](https://arxiv.org/abs/2503.07465) aims at speed and folds the text part into its weights before use. SAM 3 from [lesson 5.19](19-segmentation.md) returns masks for a phrase. Licences differ, so read them.
+
+**Four traps when you test one:**
+
+- **Asking only for what is there.** If you give the model just the classes that each photo contains, it can never invent the others. Ask every photo for your whole list. The OWL-ViT paper does so with all 1,203 classes of its test set.
+- **"Zero-shot" on well-known classes.** The same paper says that most COCO classes were in its training data. A good COCO score says little about your harness. Only your own labelled photos do.
+- **One threshold for all words.** Scores for different texts are not on one scale. Choose a threshold for each class on validation photos.
+- **The wording.** "Harness" and "a photo of a dog harness" are two different class vectors. Choose the wording on validation photos too.
+
+When is it the right tool? Use it for rare classes, for lists that change every week, and to draw first boxes that a person corrects. If the list is fixed and you have labels, train a small detector as well and compare score and cost on the same test photos. Boxes for the test set must be checked by a person, or you measure how well you copy the first model.
+
+## 11. Where it breaks
 
 - **Crowds.** Shared cells lose objects in the target, and NMS loses more at the end.
 - **Sizes not seen in training.** A shape of 50 pixels asks for a number the network never had to give.
@@ -321,6 +349,7 @@ That decode undoes encode, on a box that is off the diagonal and not square. The
 - Boxes are encoded as an offset in the cell and the log of the size. Test that decoding gives the box back.
 - Score the perfect network first. It shows the ceiling of the design, shared cells included.
 - Nearly all cells are empty, and their small losses add up. Focal loss makes easy cells cheap, and a starting bias of -4.595 removes the first flood.
+- An open-vocabulary detector gets its class vectors from a text encoder. Test it with words that are not in the photo.
 - One-stage, two-stage and set-based detectors answer the same two questions: who owns the object, and what do we do with the background?
 
 **Next: [5.19 Segmentation with a U-Net](19-segmentation.md).** A box around a cat holds a lot of carpet. We go from boxes to a label for every pixel.
