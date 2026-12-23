@@ -258,7 +258,7 @@ aws budgets create-budget --account-id $ACCOUNT \
 
 ### Set up
 
-Use an administrator identity of your own, not the root user of the account. The commands assume `us-east-1`.
+Use an administrator identity of your own, not the root user of the account. The commands assume `us-east-1`. Keep the braces in `${ACCOUNT}`: zsh reads `$ACCOUNT:role` differently.
 
 ```bash
 aws s3api create-bucket --bucket $BUCKET --region us-east-1
@@ -268,7 +268,7 @@ done
 
 cat > trust.json <<EOF
 {"Version":"2012-10-17","Statement":[{"Effect":"Allow",
- "Principal":{"AWS":"arn:aws:iam::$ACCOUNT:root"},"Action":"sts:AssumeRole"}]}
+ "Principal":{"AWS":"arn:aws:iam::${ACCOUNT}:root"},"Action":"sts:AssumeRole"}]}
 EOF
 cat > job.json <<EOF
 {"Version":"2012-10-17","Statement":[
@@ -293,13 +293,13 @@ The **policy simulator** evaluates policies without sending the request:
 
 ```bash
 aws iam simulate-principal-policy \
-  --policy-source-arn arn:aws:iam::$ACCOUNT:role/ml-reader \
+  --policy-source-arn arn:aws:iam::${ACCOUNT}:role/ml-reader \
   --action-names s3:GetObject s3:PutObject \
   --resource-arns arn:aws:s3:::$BUCKET/train/a.csv arn:aws:s3:::$BUCKET/private/b.csv \
   --query 'EvaluationResults[].ResourceSpecificResults[].[EvalResourceName,EvalResourceDecision]'
 
 aws iam simulate-principal-policy \
-  --policy-source-arn arn:aws:iam::$ACCOUNT:role/ml-reader \
+  --policy-source-arn arn:aws:iam::${ACCOUNT}:role/ml-reader \
   --action-names s3:ListBucket --resource-arns arn:aws:s3:::$BUCKET \
   --context-entries ContextKeyName=s3:prefix,ContextKeyValues=train/,ContextKeyType=string
 ```
@@ -307,7 +307,7 @@ aws iam simulate-principal-policy \
 Then take the role and send real requests:
 
 ```bash
-aws configure set profile.ml-reader.role_arn arn:aws:iam::$ACCOUNT:role/ml-reader
+aws configure set profile.ml-reader.role_arn arn:aws:iam::${ACCOUNT}:role/ml-reader
 aws configure set profile.ml-reader.source_profile default   # or your own profile name
 
 aws sts get-caller-identity --profile ml-reader
@@ -320,7 +320,7 @@ aws s3 ls s3://$BUCKET --profile ml-reader
 
 How to read it:
 
-- **You, the simulator and the real answer agree:** good, for these requests.
+- **All three agree:** good, for these requests.
 - **You were wrong, the other two agree:** find the statement you misread.
 - **The simulator says yes and the real request says no:** the simulator does not fetch the bucket policy for you, and it does not support every kind of organisation limit ([what differs](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html)). Look there.
 - **A new role fails, then works a minute later:** permission changes need time to spread. Wait and repeat before you edit anything.
@@ -331,7 +331,7 @@ How to read it:
 
 ```bash
 JOB=$(aws iam generate-service-last-accessed-details \
-  --arn arn:aws:iam::$ACCOUNT:role/ml-reader --query JobId --output text)
+  --arn arn:aws:iam::${ACCOUNT}:role/ml-reader --query JobId --output text)
 aws iam get-service-last-accessed-details --job-id $JOB \
   --query 'ServicesLastAccessed[].[ServiceNamespace,LastAuthenticated]' --output table
 ```
@@ -407,7 +407,7 @@ Delete the identity, the assignment and the storage in both. On Azure, `az group
 
 **3. A missing key.** A bucket policy says: deny `s3:*` if `aws:SourceIp` `NotIpAddress` `203.0.113.0/24`. A request arrives without a source address in its context. What is the decision?
 
-*Answer: explicit deny. A negated test passes when the key is missing, so the deny applies. Check it with `evaluate`.*
+*Answer: explicit deny. A negated test passes when the key is missing.*
 
 **4. Write one.** A scoring job reads `models/v3.json` and writes under `scores/`. It never lists, never reads scores back, and must only write over an encrypted connection (`aws:SecureTransport` is true). Write the policy and six test requests, three of which must be refused.
 
@@ -440,4 +440,4 @@ Who is asking, with `aws sts get-caller-identity` in both places. Then whether t
 
 - [AWS policy evaluation logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html). The complete rules, with flow charts.
 - [Google Cloud allow policies](https://docs.cloud.google.com/iam/docs/allow-policies). Bindings and the hierarchy.
-- [Passing a role to a service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html). Read it before you write `iam:PassRole`.
+- [Passing a role to a service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html).
