@@ -149,7 +149,7 @@ $$
 \text{Var} = \rho\sigma^2 + \frac{(1-\rho)\,\sigma^2}{B}
 $$
 
-More trees shrink only the second term. The first one stays, however many you grow.
+More trees shrink only the second term. The first one stays.
 
 **With numbers.** Take $\sigma^2 = 4$ and $B = 100$.
 

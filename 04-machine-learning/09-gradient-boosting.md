@@ -58,13 +58,13 @@ The new residuals are $-2.5, -0.5, 0.5, 2.5$ and the SSE is $6.25 + 0.25 + 0.25 
 
 ![The prediction of the hand example at the start and after one, two and three trees](images/09-fitting-what-is-left.svg)
 
-That is the whole idea. The model is a sum:
+So the model is a sum:
 
 $$
 F_M(x) = F_0 + \nu\,h_1(x) + \nu\,h_2(x) + \dots + \nu\,h_M(x)
 $$
 
-Each $h_m$ is a small tree. None is good on its own, and no tree is ever changed after it was added.
+Each $h_m$ is a small tree. No tree is ever changed after it was added.
 
 ## 3. Why it is called *gradient* boosting
 
@@ -187,7 +187,7 @@ def boost(X, y, rounds, rate, loss="squared"):
     return start, stumps
 ```
 
-- `score` holds the current sum for every training row. We update it instead of adding up all trees again each round.
+- `score` holds the current sum for every training row.
 - `curvature` is the second derivative. For squared error it is 1, so the leaf value `residual.sum() / curvature.sum()` becomes the plain mean.
 - To predict, you need the same `rate` as in training. Forgetting it is a classic bug: the predictions have the right shape and the wrong size.
 
@@ -206,7 +206,7 @@ Sorting every column at every split is slow. Modern libraries first put each col
 
 All of them do the same job, and the choice rarely matters as much as the columns do. Watch how they grow a tree. LightGBM always splits the leaf with the largest gain, wherever it is, and XGBoost by default grows level by level. So limit LightGBM by the number of leaves, `num_leaves`. Its [tuning guide](https://lightgbm.readthedocs.io/en/stable/Parameters-Tuning.html) explains how.
 
-**What about neural networks?** A [2022 benchmark on 45 tables](https://arxiv.org/abs/2207.08815) found tree-based models still ahead at around 10,000 rows. Newer models such as TabPFN work differently: a transformer is trained once on millions of artificial tables and then predicts for your table without fitting. Its authors report better results than earlier methods on [tables of up to 10,000 rows](https://www.nature.com/articles/s41586-024-08328-6). Before you use it, read the [licence and hardware notes](https://github.com/PriorLabs/TabPFN). On 2026-12-23, the weights of its newest versions were for non-commercial use and a GPU was recommended. Test it like any other model: same split, same score, simple baseline beside it.
+**What about neural networks?** A [2022 benchmark on 45 tables](https://arxiv.org/abs/2207.08815) found tree-based models still ahead at around 10,000 rows. Newer models such as TabPFN work differently: a transformer is trained once on millions of artificial tables and then predicts for your table without fitting. Its authors report better results than earlier methods on [tables of up to 10,000 rows](https://www.nature.com/articles/s41586-024-08328-6). Before you use it, read the [licence and hardware notes](https://github.com/PriorLabs/TabPFN). On 2026-12-23, the weights of its newest versions were for non-commercial use and a GPU was recommended. Test it like any other model.
 
 ## 9. The lab: does boosting beat ridge?
 
@@ -226,7 +226,7 @@ We predict the number of bikes rented per day, with `day.csv` from [Bike Sharing
 
 - *Boosting minus ridge below zero, range without zero:* there were curves or interactions that ridge missed, and they were worth the extra work.
 - *Range includes zero:* this test cannot separate them. Keep ridge. It is easier to explain and to maintain.
-- *Above zero:* ridge wins. That is quite possible here, and the next column tells you why.
+- *Above zero:* ridge wins. That is quite possible here, and the mean error can tell you why.
 
 **Look at the mean error**, prediction minus actual. The service grew from 2011 to 2012. Ridge has a slope for the day counter and can continue the growth. Trees cannot. If forest and boosting have a clearly negative mean error and ridge does not, the trees did not fail at finding patterns. They failed at going past the end of the training period. Then see whether "ridge, then boosting" repairs it: ridge carries the trend, and the trees add the bends.
 
@@ -299,4 +299,3 @@ The latest month, because it asks the question you will face: later days. The ra
 - Friedman, *Greedy Function Approximation: A Gradient Boosting Machine*, Annals of Statistics 29 (2001). The paper behind this lesson.
 - Chen and Guestrin, [*XGBoost: A Scalable Tree Boosting System*](https://arxiv.org/abs/1603.02754) (2016). The second derivative, the penalty and the engineering.
 - Hastie, Tibshirani and Friedman, [*The Elements of Statistical Learning*](https://hastie.su.domains/ElemStatLearn/), 2nd edition, chapter 10.
-- scikit-learn user guide: [ensembles](https://scikit-learn.org/stable/modules/ensemble.html).
