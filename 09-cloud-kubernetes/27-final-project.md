@@ -4,7 +4,7 @@ Two people argue about where a small model service should run. One says: "A cont
 
 In this last project you settle such an argument properly. You put the same image and the same model on **Cloud Run** and on **GKE Autopilot**, Google's managed Kubernetes. You write down the cost and the number of copies *before* you build. Then you measure, explain the gap, choose one on a single page, and delete everything.
 
-**You need:** lessons [9.9](09-identity.md), [9.12](12-secrets-and-keys.md), [9.14](14-infrastructure-as-code.md), [9.15](15-cloud-bills.md), [9.19](19-autoscaling.md) and [9.23](23-project-train-and-serve.md), a Google Cloud project with billing, and `gcloud`, Terraform or OpenTofu, Docker and `kubectl`. **Time:** about two days.
+**You need:** lessons [9.9](09-identity.md), [9.12](12-secrets-and-keys.md), [9.14](14-infrastructure-as-code.md), [9.15](15-cloud-bills.md), [9.19](19-autoscaling.md) and [9.23](23-project-train-and-serve.md), a Google Cloud project with billing, and `gcloud`, Terraform or OpenTofu, Docker and `kubectl` with the [GKE plugin](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl) (`gcloud components install gke-gcloud-auth-plugin`). **Time:** about two days.
 
 The code is in [`code/final_project/`](code/final_project/). **It has never touched a cloud.** The cost sums were checked by hand, and the Terraform was written from the documentation but not even parsed by Terraform. Expect to fix something. The report at the end is a blank form.
 

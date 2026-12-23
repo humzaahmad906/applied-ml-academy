@@ -1,4 +1,4 @@
-"""Lab for lesson 9.21. The four settings have not been compared yet: only the functions were checked on toy inputs.
+"""Lab for lesson 9.21. The simulation was run in full; it is a model, not a cluster.
 
     python probes_lab.py                 a rolling update under four settings
     python probes_lab.py --load 20       the same with a model that loads in 20 seconds

@@ -421,7 +421,7 @@ In both clouds, delete the image and the bucket or workspace afterwards.
 
 **3. Find the silent failure.** Change `train.py` so that it catches the error, writes the failure file and does not raise. Run a job with `--seed 1` on a checkpoint of seed 0. What does the runner report, and why is that dangerous? (Answer: *Completed* with exit code 0, next to a reason for a failure. A pipeline that looks only at the status goes on without a model.)
 
-**4. Harder.** In a copy of `model.py`, store the learning rate in the checkpoint and refuse to resume if it differs. Write three tests.
+**4. Harder.** In a copy of `model.py`, store the learning rate in the checkpoint and refuse to resume if it differs. Write three tests. (Answer: test that the same rate resumes, that another rate raises an error, and that an old checkpoint without the field raises one too. A missing field must not count as "equal".)
 
 ## Check yourself
 

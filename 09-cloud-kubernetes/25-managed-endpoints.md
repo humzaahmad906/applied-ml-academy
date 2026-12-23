@@ -2,7 +2,7 @@
 
 A doctor's office uses your model about ten times a day. You put it on a managed endpoint, the way the first tutorial shows. Each answer takes 0.12 seconds. So the model works for 1.2 seconds a day, and the bill counts 24 hours.
 
-An **endpoint** is an address on the network that answers requests with a model. "Managed" means that the cloud runs the machines behind it: it starts them, checks them and replaces broken ones. The tutorial used a machine that never stops. Three other shapes are far cheaper for ten requests a day, but each makes somebody wait.
+An **endpoint** is an address on the network that answers requests with a model. "Managed" means that the cloud runs the machines behind it: it starts them, checks them and replaces broken ones. Three other shapes are far cheaper for ten requests a day, but each makes somebody wait.
 
 By the end you will be able to:
 
@@ -44,7 +44,7 @@ We use one set of example values in the whole section. A request takes 0.12 s. A
 
 **Batch.** One job at night: 300 s to start, then three rounds of 4 requests, 0.36 s. That is 300.36 s, or \$0.0096.
 
-The surprise is the third line. The queue "scales to zero", and still costs thirty times more than batch. **Rare requests that come one by one pay for the start and the idle time each time.**
+The queue "scales to zero", and still costs thirty times more than batch. **Rare requests that come one by one pay for the start and the idle time each time.**
 
 ### When does the machine win?
 
@@ -54,7 +54,7 @@ $$
 \frac{2.76}{0.0000048} = 575{,}000 \text{ requests a day}
 $$
 
-That is 6.7 requests per second, day and night. One machine can do $4 / 0.12 = 33$ per second. So the machine becomes cheaper when it is busy for more than about 20% of the time. Lesson [9.15](15-cloud-bills.md) explains this kind of sum. Your own numbers will move the point.
+That is 6.7 requests per second, day and night. One machine can do $4 / 0.12 = 33$ per second. So the machine becomes cheaper when it is busy for more than about 20% of the time. Lesson [9.15](15-cloud-bills.md) explains this kind of sum.
 
 ## 3. How many machines?
 
@@ -158,7 +158,7 @@ There are three patterns of traffic:
 
 > Run it yourself: `python code/endpoint_lab.py`
 
-Read one pattern at a time. The column "over limit" is the share of answers that took more than 5 seconds. A cheap shape with a high share there is of no use to a person who waits.
+The column "over limit" is the share of answers that took more than 5 seconds. A cheap shape with a high share there is of no use to a person who waits.
 
 **In "rare"**, look at the median of serverless. If requests come further apart than the 300 s that a container stays warm, almost every one is a cold start. If 8 seconds are too long for your users, serverless does *not* solve the problem, and you pay for a machine or make the model start faster.
 
@@ -396,7 +396,7 @@ gcloud ai endpoints delete <endpoint> --region=us-central1
 
 **3. Choose.** 2,000 scanned contracts of 40 MB arrive each evening. Each takes 90 s, and the results are needed the next morning. Which shape, and which two limits rule out a SageMaker AI real-time endpoint? (Answer: batch. 40 MB is above 25 MB, and 90 s is above 60 s.)
 
-**4. Harder.** In a copy of `endpoint_lab.py`, let the online shape run 3 machines from 8 to 18 h and 1 machine otherwise. What does a day cost? (Answer: $3 \times 10 + 1 \times 14 = 44$ machine hours, times 0.115 is \$5.06, against \$8.28 for 3 machines all day.) Then see which bursts still wait.
+**4. Harder.** In a copy of `endpoint_lab.py`, let the online shape run 3 machines from 8 to 18 h and 1 machine otherwise. What does a day cost? (Answer: $3 \times 10 + 1 \times 14 = 44$ machine hours, times 0.115 is \$5.06, against \$8.28 for 3 machines all day.) Then see which bursts still wait. (None: all four fall between 8 and 18 h.)
 
 ## Check yourself
 

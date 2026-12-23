@@ -12,7 +12,7 @@ By the end you will be able to:
 
 **You need:** lessons [9.6](06-running-a-service.md), [9.17](17-kubernetes-is-a-loop.md) and [9.18](18-scheduling-and-gpus.md). For the lab only Python with the packages of `model_service`. **Time:** about 3 hours. **Cost:** none, everything runs on your computer.
 
-The code is [`code/metrics_lab.py`](code/metrics_lab.py). It was tried for a few seconds with a hand-written toy model, not as the full lab.
+The code is [`code/metrics_lab.py`](code/metrics_lab.py). All five cases were run on a laptop, for 24 to 90 seconds each. The optional Prometheus part was not.
 
 ## 1. The problem
 
@@ -265,7 +265,7 @@ For each case write three things *before* you look at the answers: which copy, w
 | Fault | What to compare |
 |---|---|
 | One copy is slow | p95 of the two copies. Is the slow one busy, or does it wait? |
-| Both have too much work | in flight, from one reading to the next. Does it keep growing? |
+| Both have too much work | in flight and p95 of both copies, over several readings. Do both stay high? Does `ready` go on and off? |
 | One copy has no model | ready, and requests per second of each copy |
 | A caller sends wrong rows | the codes. Are both copies equally affected? |
 
@@ -274,7 +274,7 @@ How to read the results:
 - **The copy without a model produces no error at all.** The router sends everything to the other one. An alarm on errors stays silent, and you have lost half of your capacity. So "ready copies" needs its own signal, on a dashboard or as a message for working hours.
 - **Codes that start with 4 are usually the caller's fault.** They should not use up *your* error budget. But look in the log at `answer`, because a new version of yours that suddenly refuses good rows looks the same.
 - **A slow copy hides in the average.** Compare the line "both" with the line per copy. Then take one `trace_id` of a slow request from the log. With tracing inside the service, this id would open its steps.
-- **If in flight only grows, waiting is a result, not the cause.** By Little's law (lesson 9.6), more work comes in than goes out. Restarting helps for a minute. More copies or less work per request helps.
+- **If both copies have many requests in flight and slow answers, waiting is a result, not the cause.** By Little's law (lesson 9.6), more work comes in than goes out. An overloaded copy may also miss its ready check, which has one second to answer. Then the router leaves it out for a while, and with no copy ready it refuses the request ("no ready copy"). So `ready` that goes on and off means overload, and `ready` that stays at 0 means a broken copy. Restarting helps for a minute. More copies or less work per request helps.
 - **The signals do not decide between two causes.** Then say so, and name the signal that is missing. The lab has none for the processor. That is a real finding, and exercise 4 adds it.
 
 Check yourself with `python code/metrics_lab.py answers`.

@@ -2,7 +2,7 @@
 
 You open a new cloud account, ask for one machine with one GPU, and the cloud says no. You try again an hour later. No again, but with a different message.
 
-There are three possible reasons, and each has its own fix. **Quota** is what your account is allowed to have. **Capacity** is what is free in the building right now. **Price** is what you are ready to pay. Waiting does not raise a quota, and a quota form does not fill an empty shelf.
+There are three possible reasons. **Quota** is what your account is allowed to have. **Capacity** is what is free in the building right now. **Price** is what you are ready to pay. Waiting does not raise a quota, and a quota form does not fill an empty shelf.
 
 By the end you will be able to:
 
@@ -14,7 +14,7 @@ By the end you will be able to:
 
 **You need:** lessons 9.1 to 9.3. The lab uses the AWS command line. **Time:** about 2 hours with the lab.
 
-The code is in [`code/spot_lab.py`](code/spot_lab.py), in plain Python. All prices and limits below were read on 23 December 2026. They change, so open the links again before you spend money.
+The code is in [`code/spot_lab.py`](code/spot_lab.py), in plain Python. All prices and limits below were read on 23 December 2026. They change, so check them again before you pay.
 
 ## 1. What you rent, and where
 
@@ -41,7 +41,7 @@ Machine names follow a pattern. Take [AWS's scheme](https://docs.aws.amazon.com/
 
 Note the two meanings of `g`: in first place a GPU series, after the number an Arm processor, where an image built for x86 does not run (lesson 9.5).
 
-The name does not say which GPU is inside. The [specification page](https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html) does. Here are three types, with the on-demand price for Linux in Virginia from the [price page](https://aws.amazon.com/ec2/pricing/on-demand/):
+The name does not say which GPU is inside. The [specification page](https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html) does. Three types, with the on-demand price for Linux in Virginia from the [price page](https://aws.amazon.com/ec2/pricing/on-demand/):
 
 | Type | vCPUs | Memory | GPU | GPU memory | Network | Per hour |
 |---|---|---|---|---|---|---|

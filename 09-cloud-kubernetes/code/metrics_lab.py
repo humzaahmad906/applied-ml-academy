@@ -1,4 +1,4 @@
-"""Lab for lesson 9.22. Checked for a few seconds with a hand-written toy model; not run as in the lesson yet.
+"""Lab for lesson 9.22. All five cases were run on a laptop, for 24 to 90 seconds each.
 
     python metrics_lab.py                              the hand examples
     python metrics_lab.py hunt --case A --model FILE   two copies, traffic, perhaps a fault

@@ -17,7 +17,6 @@ import os
 import string
 import subprocess
 import sys
-import threading
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -214,11 +213,12 @@ def replace():
         kubectl(out, "rollout", "restart", "deployment/model")
         kubectl(out, "rollout", "status", "deployment/model", "--timeout=4m", show=True)
 
-    change = threading.Thread(target=new_revision)
-    change.start()
-    print("cloud run", json.dumps(load_run(out), indent=2))
-    if change.is_alive():
-        change.join()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        change = pool.submit(new_revision)
+        print("cloud run", json.dumps(load_run(out), indent=2))
+        in_time = change.done()
+    change.result()  # if terraform failed, nothing was replaced and the test must not pass
+    if not in_time:
         raise SystemExit("the traffic ended before the new revision was ready: raise SECONDS")
     print("gke", json.dumps(load_gke(out, new_pods), indent=2))
 

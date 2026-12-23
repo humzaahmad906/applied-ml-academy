@@ -12,7 +12,7 @@ By the end you will be able to:
 
 **You need:** lesson [9.6](06-running-a-service.md) (ready, alive, draining), [9.17](17-kubernetes-is-a-loop.md) (Deployments, rolling updates) and [9.18](18-scheduling-and-gpus.md) (GPUs). For the lab: Docker, `kubectl` and [`kind`](https://kind.sigs.k8s.io/docs/user/quick-start/). **Time:** about 3 hours with the lab.
 
-The code is in [`code/probes_lab.py`](code/probes_lab.py). Its functions were checked on toy input. The comparison and the cluster lab have not been run. Sources were read on 23 December 2026.
+The code is in [`code/probes_lab.py`](code/probes_lab.py). The simulation was run in full. The cluster lab has not been run. Sources were read on 23 December 2026.
 
 ## 1. The problem
 

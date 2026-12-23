@@ -226,7 +226,7 @@ Prices for `us-central1`, read on 23 December 2026:
 | [`e2-standard-2`](https://cloud.google.com/products/compute/pricing/general-purpose), for system pods | \$0.06701 per hour | \$48.25 |
 | [`g2-standard-4` spot](https://cloud.google.com/spot-vms/pricing) with one L4 GPU | \$0.42302 per hour | \$304.57 if it never scales down |
 
-Disks and traffic come on top. A credit of \$74.40 a month covers the fee of one zonal cluster. **Set a budget alert first** (lesson 9.15), and check your GPU quota (lesson 9.8).
+Disks and traffic come on top. A credit of \$74.40 a month covers the fee of one zonal cluster. **Set a budget alert first** (lesson 9.15), and check your GPU quota (lesson 9.8). `kubectl` reaches GKE only with a [small plugin](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl): `gcloud components install gke-gcloud-auth-plugin`.
 
 ```bash
 gcloud container clusters create ama-gpu --location=us-central1-a \
