@@ -16,7 +16,7 @@ By the end you will be able to:
 
 ## 1. A correct model and a wrong decision
 
-Here is an invented shop where we know everything. It has 1,000 customers. Of these, 400 are heavy users of the product, and 10% of them leave in a month. The other 600 are light users, and 30% of them leave. And **the planner does nothing.** Heavy users simply like to try features, so more of them have switched it on.
+Here is an invented shop where we know everything. It has 1,000 customers. Of these, 400 are heavy users of the product, and 10% of them leave in a month. The other 600 are light users, and 30% of them leave. And **the planner does nothing.** Heavy users like to try features, so more of them have switched it on.
 
 | | Use the planner | Leave | Do not use it | Leave |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ Both numbers are right, and they really do help you guess who will leave.
 
 Now switch it on for everyone. A hopeful reading says that all 1,000 customers will then leave at 13.3%, so about 133 leave, not 220. That would be 87 customers saved. In truth 220 leave, exactly as before. Forcing the planner on light users does not turn them into heavy users.
 
-Nothing was wrong with the data or the score. The error is in the step from *"people with X do Y"* to *"giving people X makes them do Y"*.
+The data and the score were fine. The error is in the step from *"people with X do Y"* to *"giving people X makes them do Y"*.
 
 ### Which kind of question is it?
 
@@ -61,13 +61,13 @@ The effect on that person is $Y(1) - Y(0)$. Here are four people. The outcome is
 
 This table is a fantasy. A real data set can never contain it. If A gets the feature, we see the 9 and the 8 never happens. The statistician Paul Holland called this the **fundamental problem of causal inference**. It is a missing data problem in which exactly half of the outcomes are always missing. More rows do not help, because each new row is also half empty.
 
-So we give up on the single person and ask for the **average treatment effect**, or ATE:
+So we give up on the single person and ask for the **average treatment effect**, or ATE. $E$ means an average over everybody:
 
 $$
 \text{ATE} = E[Y(1)] - E[Y(0)]
 $$
 
-$E$ means the average over everybody. Here it is $6 - 5 = 1$. The first average is over a world where all are treated, the second over a world where none are. We never see either world, but an average can be estimated from a fair sample.
+Here it is $6 - 5 = 1$. The first average is over a world where all are treated, the second over a world where none are. We never see either world, but an average can be estimated from a fair sample.
 
 ## 3. What the simple comparison really measures
 
@@ -143,13 +143,13 @@ $$
 
 That is the average of $Y(1)$ over **everybody**, including the people we did not treat. The $n$ cancels, and the same argument works for the untreated group. Subtract the two and you have the ATE.
 
-Notice what the proof did not use. It never asked whether people were keen, rich or tired. It used one fact only: every person had the same chance. This is why a coin beats a clever model here. A model can correct for differences you recorded. A coin also handles the rest.
+Notice what the proof did not use. It never asked whether people were keen, rich or tired. It used one fact only: every person had the same chance. A model can correct for differences you recorded. A coin also handles the rest.
 
 ### Right on average, and far off once
 
 You do not get to run all six picks. You get one. With bad luck it is C and D, and you report -4 for a feature that helps everyone.
 
-So "random" does not mean "the two groups are equal". It means that the differences between them are luck and not a pattern, and luck has a size we can work out. The squared distances from 1 are 25, 1, 0, 0, 1 and 25. Their mean is $52/6 = 8.67$, and the square root is 2.94. That is the typical error of this tiny test, about three times the effect it is looking for.
+So "random" does not mean "the two groups are equal". It means that the differences are luck and not a pattern, and luck has a size. The squared distances from 1 are 25, 1, 0, 0, 1, 25, with mean $52/6 = 8.67$, and the square root is 2.94: the typical error of this tiny test, about three times the effect it looks for.
 
 A formula saves you from listing every pick. Let $S^2$ be the variance of the people's outcomes, divided by $N - 1$. If the effect is the same for everyone, the variance of the estimate is
 
@@ -159,7 +159,7 @@ $$
 
 Check it. The values 8, 7, 3 and 2 have mean 5 and squared distances 9, 4, 4 and 9, so $S_0^2 = 26/3 = 8.67$. Adding 1 to everybody does not change the spread, so $S_1^2$ is the same. With two people in each group: $8.67/2 + 8.67/2 = 8.67$. It matches the list. (If the effect differs between people, the true variance is a little smaller, so the formula is the careful choice.)
 
-The group sizes are on the bottom. With 200 similar people per group, the typical error falls from 2.94 to $\sqrt{8.67/200 + 8.67/200} = 0.29$. A coin removes the bias at any size. Only numbers remove the noise. Lesson [4.22](22-designing-an-ab-test.md) works out how many you need.
+The group sizes are on the bottom. With 200 similar people per group, the typical error falls from 2.94 to $\sqrt{8.67/200 + 8.67/200} = 0.29$. A coin removes the bias at any size, but only numbers remove the noise. Lesson [4.22](22-designing-an-ab-test.md) works out how many you need.
 
 ### A cheap improvement: pair first, then flip
 
