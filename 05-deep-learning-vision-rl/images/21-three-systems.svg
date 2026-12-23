@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Arial, Helvetica, sans-serif" font-size="14">
+  <rect width="760" height="290" fill="#ffffff"/>
+  <g stroke="#444444" stroke-width="1.5">
+    <rect x="20" y="115" width="90" height="50" fill="#eeeeee"/>
+    <rect x="200" y="115" width="110" height="50" fill="#c9d7e8"/>
+    <rect x="200" y="215" width="110" height="50" fill="#eeeeee" stroke-dasharray="5 4"/>
+    <rect x="360" y="115" width="110" height="50" fill="#eeeeee"/>
+    <rect x="360" y="215" width="110" height="50" fill="#eeeeee" stroke-dasharray="5 4"/>
+    <rect x="540" y="20" width="200" height="50" fill="#f6c98f"/>
+    <rect x="540" y="165" width="200" height="50" fill="#f6c98f"/>
+  </g>
+  <g stroke="#444444" stroke-width="1.5" fill="none">
+    <path d="M65 115 V45 H533 M526 40 L534 45 L526 50"/>
+    <path d="M110 140 H193 M186 135 L194 140 L186 145"/>
+    <path d="M310 140 H353 M346 135 L354 140 L346 145"/>
+    <path d="M310 240 H353 M346 235 L354 240 L346 245"/>
+    <path d="M470 140 H505 V180 H533 M526 175 L534 180 L526 185"/>
+    <path d="M470 240 H505 V200 H533 M526 195 L534 200 L526 205"/>
+  </g>
+  <g fill="#222222" text-anchor="middle">
+    <text x="65" y="145">photo</text>
+    <text x="255" y="137">U-Net</text>
+    <text x="255" y="155">draws mask</text>
+    <text x="255" y="237">mask drawn</text>
+    <text x="255" y="255">by a person</text>
+    <text x="415" y="137">pet only,</text>
+    <text x="415" y="155">predicted</text>
+    <text x="415" y="237">pet only,</text>
+    <text x="415" y="255">true</text>
+    <text x="640" y="42">breed model A</text>
+    <text x="640" y="60">trained on full photos</text>
+    <text x="640" y="187">breed model B</text>
+    <text x="640" y="205">trained on true cut-outs</text>
+  </g>
+</svg>
