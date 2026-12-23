@@ -1,4 +1,4 @@
-"""Lesson 8.8: a journal that lets an agent survive a crash. Not run yet.
+"""Lesson 8.8: a journal that lets an agent survive a crash. The scripted part was tried once; it has not been run with a real model yet.
 
     python code/durable_lab.py               # scripted model, no key needed
     python code/durable_lab.py --real NAME   # one crash, right after the refund

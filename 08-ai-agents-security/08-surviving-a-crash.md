@@ -187,7 +187,7 @@ So store the time of `started` too (our small table does not). If the key may be
 
 Many do not. You have three choices, from best to worst:
 
-1. **Look before you act.** Read the booking. If `refunded` is already 30, mark the step as done. This works when the result can be seen, and when nobody else could have caused it.
+1. **Look before you act.** Read the booking. If `refunded` is already 30, mark the step as done. This works when nobody else could have caused that result.
 2. **Stop and ask a person.** Slow, but nothing is done twice. It is `redo=False` in our code.
 3. **Do it again and accept the double.** Fine for setting an address to a fixed value. Not for money.
 
@@ -257,7 +257,7 @@ class RefundWorkflow:
             retry_policy=RetryPolicy(maximum_attempts=3))
 ```
 
-Three things from its documentation (read on 23 December 2026) follow from this lesson:
+Its documentation (read on 23 December 2026) confirms three points:
 
 - **[Workflow code must take the same path every time](https://docs.temporal.io/workflow-definition).** No random numbers, clock or network calls. Model calls belong in activities, for the reason in section 3.
 - **[An activity may run more than once](https://docs.temporal.io/activity-definition).** If the worker finishes the job and crashes before it reports, the activity is tried again. That is our gap, in their system. The page points to idempotency keys, enforced by the called service.
@@ -295,9 +295,9 @@ Look at `refunded` in both cases. A real model without a journal may read the bo
 
 ## 9. Where it breaks
 
-**Two processes resume the same run.** Both see the same `started` row, and both act. The key saves the refund. Tools without keys are done twice. Give each run an owner with a time limit, called a **lease**, and let a process act only while it holds the lease.
+**Two processes resume the same run.** Both see the same `started` row, and both act. The key saves the refund, but tools without keys run twice. Give each run an owner with a time limit, called a **lease**, and let a process act only while it holds the lease.
 
-**You change the prompt while runs are waiting.** On Monday the new system prompt gives a new fingerprint, and every waiting run stops. Store the version of the prompt, the tools and the model with each run. Let old runs finish on the old version, or cancel them and start again on purpose.
+**You change the prompt while runs are waiting.** The new prompt gives a new fingerprint, and every waiting run stops. Store the version of the prompt, the tools and the model with each run. Let old runs finish on the old version, or cancel them and start again on purpose.
 
 **The journal keeps private data.** Decide who can read it and when it is deleted. Do not put an email address in a key.
 
