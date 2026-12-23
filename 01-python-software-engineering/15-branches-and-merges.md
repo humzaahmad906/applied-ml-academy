@@ -279,7 +279,7 @@ Private branches collect commits such as "fix typo" and "really fix it". An **in
 git rebase -i main
 ```
 
-Git opens your editor with one line per commit, the **oldest first**. (`git log` shows the newest first, so the order looks reversed.) Say you see this:
+Git opens your editor with one line per commit, the **oldest first**. (`git log` shows the newest first, so the order looks reversed.) To choose the editor, run this once before, here for VS Code: `git config --global core.editor "code --wait"`. Say you see this:
 
 ```text
 pick 657a15b Add the total line

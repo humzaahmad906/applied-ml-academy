@@ -282,6 +282,8 @@ def warn_by_mail(total, limit):
 ```python
 from unittest.mock import patch
 
+from report import warn_by_mail
+
 
 def test_sends_one_mail():
     with patch("report.send_mail", autospec=True) as send_mail:
@@ -305,9 +307,12 @@ If a value is needed back, set `return_value=...` in the same way. If you need f
 
 ### Tests for `async` functions
 
-Come back to this after [lesson 1.27](27-async-and-streaming.md). pytest cannot run an `async def` test by itself, and reports it as failed. For a single one, start the event loop in an ordinary test:
+Come back to this after [lesson 1.27](27-async-and-streaming.md). pytest cannot run an `async def` test by itself, and reports it as failed. For a single one, start the event loop in an ordinary test. Here `load_both` is an `async` function that fetches two amounts:
 
 ```python
+import asyncio
+
+
 def test_two_calls_together():
     assert asyncio.run(load_both()) == [1250, 480]
 ```

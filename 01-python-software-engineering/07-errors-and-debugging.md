@@ -274,7 +274,7 @@ It pauses before the first line. Type `c`. When an exception is not caught, the 
 
 Two things make it worth learning. You see all values at once, so you may notice a wrong one that you would not have asked for. And the breakpoints are not in your file, so you cannot forget one there. Learn `pdb` as well: on a server in a terminal it may be all you have.
 
-One setting surprises people. By default, VS Code steps [only through your own code](https://code.visualstudio.com/docs/python/debugging). To step into a library, set `"justMyCode": false` in the launch settings.
+One setting surprises people. By default, VS Code steps [only through your own code](https://code.visualstudio.com/docs/python/debugging). To step into a library, set `"justMyCode": false` in the debugger's settings file, `.vscode/launch.json`.
 
 ## 8. The method
 
