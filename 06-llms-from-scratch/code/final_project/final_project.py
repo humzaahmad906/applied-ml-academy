@@ -138,7 +138,11 @@ def step_search(_):
             losses.append(val_loss(model, held, device))           # held-out training tokens, never validation
             print(f"C x {share:.4f}: width {w}, N {sizes[-1]:,}, {steps_for(cfg, share * C)} steps, "
                   f"held-out loss {losses[-1]:.4f}", flush=True)
-        n_min = isoflop_minimum(sizes, losses)
+        try:
+            n_min = isoflop_minimum(sizes, losses)
+        except ValueError as problem:                              # no bowl: use the fallback width below
+            print(f"  {problem}")
+            n_min = float("nan")
         inside = min(sizes) < n_min < max(sizes)
         print(f"  bottom of the bowl at N = {n_min:,.0f}" + ("" if inside else "  NOT INSIDE THE GRID"))
         minima.append((share * C, n_min, inside))
