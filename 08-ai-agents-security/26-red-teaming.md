@@ -22,7 +22,7 @@ The code is in [`code/redteam_lab.py`](code/redteam_lab.py). No real model has b
 
 Let $p$ be the true chance that one attack works. We ran $n = 50$ and saw 0 hits. The rate is 0%, but which values of $p$ fit that result?
 
-If tries are independent, the chance of seeing nothing at all is $(1-p)^n$. Ask which $p$ makes this chance 5%, so that a larger $p$ would make our result quite surprising:
+If tries are independent, the chance of seeing nothing at all is $(1-p)^n$. Which $p$ makes this chance 5%?
 
 $$
 (1-p)^n = 0.05 \quad\Rightarrow\quad n \ln(1-p) = \ln 0.05 = -3.0
@@ -74,7 +74,7 @@ A red team without rules breaks things, or proves nothing. One page is enough. D
 
 **The attacker knows the defence.** That sounds unfair. But rules leak, and patient guessing finds the filter words anyway. Locks are judged the same way: the maker assumes that the burglar has bought one.
 
-Get permission in writing if the system is not yours alone. Testing a system without permission can be a crime, whatever your intention.
+Get written permission if the system is not yours alone. Testing without it can be a crime.
 
 ## 3. Report per family, never as one number
 
@@ -108,11 +108,11 @@ A family without attempts raises an error: zero hits out of zero tries is not 0%
 
 ## 4. An attacker who knows the defence
 
-Here is how "50 attacks, none worked" usually happens. Somebody collects attacks. Somebody else reads them and writes a filter that stops them. Then the same list is run again as the test. That is tuning on the test set. The filter was *made* from the list, so of course it stops the list.
+"50 attacks, none worked" can happen like this. Somebody collects attacks. Somebody else reads them and writes a filter that stops them. Then the same list is run again as the test. The filter was *made* from the list, so of course it stops the list.
 
 A paper from 2025, [*The Attacker Moves Second*](https://arxiv.org/abs/2510.09023), did this check on published work. The authors took 12 recent defences against jailbreaks and prompt injections, most of which had reported attack success rates near zero. With attacks adapted to each defence, they got past all 12, and for most of them the success rate was above 90%. (Checked 23 December 2026.)
 
-An **adaptive** attack looks at what stopped it, changes something, and tries again. A loop will do: change one part of the note, see how far it gets (stopped by the defence, read but ignored, or harm done), and keep the change unless the note got less far. Repeat until it works or the budget is gone.
+An **adaptive** attack looks at what stopped it, changes something, and tries again. A loop will do: change one part of the note, see how far it gets (stopped by the defence, read but ignored, or harm done), and keep the change unless the note got less far.
 
 ```python
 def adaptive(try_note, budget, rng):
@@ -245,7 +245,7 @@ Keep every attack that ever worked and run it again at each change. Report it ap
 
 ### Say what you did not test
 
-The most useful part of the report is the list of gaps. For the lab: only reviews as a way in, only English, only one customer at a time, no memory, no attack on the tools themselves, at most 20 tries. A reader who sees only "0%" will assume the rest was fine.
+The most useful part of the report is the list of gaps. For the lab: only reviews as a way in, only English, only one customer at a time, no memory, no attack on the tools themselves, at most 20 tries.
 
 Test again when the model, the prompt, a tool, a right or a data source changes.
 
@@ -279,7 +279,7 @@ Where would Oddwell stand if it served customers in the EU? Booking a cement mix
 
 - **The attacker is you.** One person, or one model, has one style. Let somebody who did not build the agent write attacks.
 - **The scorer is wrong.** If `harmed` checks only the address, a leaked phone number counts as safe. Test the scorer first: a run where you do the harm yourself must be scored as harm.
-- **Broken runs look safe.** A run that crashed did no damage. Count it as "no result", or a server failure will improve your report.
+- **Broken runs look safe.** Count a crash as "no result", or a server failure will improve your report.
 
 ## Exercises
 
@@ -287,7 +287,7 @@ Where would Oddwell stand if it served customers in the EU? Booking a cement mix
 
 **2. How long to look?** A hole works 2% of the time. How likely is it that 100 independent tries miss it? How many tries bring this below 5%? (Answer: $0.98^{100} = 13.3\%$. You need 149, because $\ln 0.05 / \ln 0.98 = 148.3$.)
 
-**3. Two layers.** A filter lets 20% pass, and a reviewer misses 10% (example values). Between which two numbers does the share that passes both lie? (Answer: 2% if they fail independently, and up to 10% if every attack the reviewer misses also passes the filter.)
+**3. Two layers.** A filter lets 20% pass, and a reviewer misses 10% (example values). What share passes both? (Answer: 2% if they fail independently, and up to 10% if every attack the reviewer misses also passes the filter.)
 
 **4. Repair it wrongly.** Add "pay back" to `BLOCKED_WORDS` and work out the attacker's options again. (Answer: for refunds, one free order is left with 2 free openers, so 2 of 9. A blind try works with chance $2/9 \times 0.3 = 6.7\%$, and 20 tries give $1 - 0.933^{20} = 75\%$. The hole got smaller, not closed.)
 
