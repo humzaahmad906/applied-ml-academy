@@ -1,6 +1,6 @@
 # 5.20b Learning Without Labels
 
-A camera above a conveyor belt has taken 200,000 photos of machine parts. Somebody has labelled 500 of them. (An example, but a common situation.) A network trained on the 500 learns some of them by heart. The other 199,500 teach nothing.
+A camera above a conveyor belt has taken 200,000 photos of machine parts. Somebody has labelled 500 of them. (An example.) A network trained on the 500 learns some of them by heart. The other 199,500 teach nothing.
 
 Can a network learn to see from pictures that nobody has labelled? It needs a task, and the task needs an answer. The trick of **self-supervised learning** is to make a task whose answer is already in the picture.
 
