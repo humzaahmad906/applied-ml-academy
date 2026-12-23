@@ -76,13 +76,13 @@ $$
 0.002 \pm 1.96 \times 0.003 = -0.004 \text{ to } 0.008
 $$
 
-The top, 0.008, is below 0.010: **fine**. The model passes although its score is slightly worse.
+The top, 0.008, is below 0.010: **fine**.
 
 Now take the same average with fewer customers, and a standard error of 0.006. The top is $0.002 + 0.012 = 0.014$: **undecided**. Same score, less evidence, no release.
 
 ### What does the margin cost?
 
-A wide margin lets bad models in. A narrow one keeps good models out. We can work out how often.
+A wide margin lets bad models in. A narrow one keeps good models out. How often?
 
 Say that the new model is *truly equal* to the old one, and the standard error is 0.004. It passes if the average of $d$ comes out below
 
@@ -112,7 +112,7 @@ $$
 
 times larger than the one we would compute from rows.
 
-The repair is to draw customers, not rows. The **bootstrap** makes many new versions of the data by drawing with replacement, and looks at how much the average moves (lesson 2.25, Confidence intervals and the bootstrap). We draw a customer and take all of their rows along:
+The repair is to draw customers, not rows. The **bootstrap** makes many new versions of the data by drawing with replacement (lesson 2.25, Confidence intervals and the bootstrap). We draw a customer and take all of their rows along:
 
 ```python
 def customer_range(diff, customers, rounds=ROUNDS, seed=0):
@@ -164,9 +164,9 @@ A score says little about *what the model does*. So we also test behaviour, with
 
 ### Known cases
 
-Two invented customers. One ordered 2 days ago and has 12 orders in 90 days. The other placed a single small order 85 days ago. Everybody in the team would bet on the first one. The model must give them a clearly higher chance, in our code by at least 0.10.
+Two invented customers. One ordered 2 days ago and has 12 orders in 90 days. The other placed a single small order 85 days ago. The model must give them a clearly higher chance, in our code by at least 0.10.
 
-We compare two customers and do not demand "the loyal one gets above 0.9". A fixed level would break each time the shop has a quiet season. The order of the two should survive that.
+We compare two customers and do not demand "the loyal one gets above 0.9". A fixed level would break each time the shop has a quiet season.
 
 ### Directions that must hold
 
@@ -253,7 +253,7 @@ The missing middle does the comparison from sections 2 to 4, overall and per sli
 - **The very first model has no predecessor.** Then `old_model` is `None`, and the new model is compared with the recency baseline, stored in `rows["baseline"]`. Here "not worse" is not enough. A model costs work every week, so it must *beat* the simple rule: the top of the range must be below zero.
 - **It reports the decision score too.** `rate_among_lowest` is the share of the 100 lowest customers who bought anyway. Those calls went to people who were not leaving, so lower is better. It is noisy with 100 customers per Monday, so we show it and do not gate on it.
 
-**Which rows does the gate get?** They must be closed rows that *neither* model has seen. And if you use the same rows for release after release, you slowly pick models that suit those rows, as with the many settings in [lesson 10.3](03-tracking-experiments.md). In a running system, new labels close each week, and the gate can use the newest ones, as in [lesson 10.23](23-when-to-retrain.md).
+**Which rows does the gate get?** Closed rows that *neither* model has seen. And if you use the same rows for release after release, you slowly pick models that suit those rows, as with the many settings in [lesson 10.3](03-tracking-experiments.md). In a running system, new labels close each week, and the gate can use the newest ones, as in [lesson 10.23](23-when-to-retrain.md).
 
 ## 8. The experiment: which test catches which fault?
 
