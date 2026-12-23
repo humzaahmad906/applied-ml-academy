@@ -190,6 +190,32 @@ So it lowers the leak and does **not** guarantee that no shop is on both sides. 
 
 If you add changed copies of pictures, such as tilted or darker ones, split first and copy later. Otherwise a copy of a test receipt can end up in training.
 
+### Pages you make yourself
+
+Can you skip the labelling, and draw the receipts with a program? You choose the values, so every label is free and correct. This helps most where real pages are short of something.
+
+*By hand.* 20 of your 400 receipts have a discount, which is 5%. You want 25%. If you add $n$ generated receipts that all have one, then
+
+$$
+\frac{20 + n}{400 + n} = 0.25 \quad\Rightarrow\quad n = \frac{100 - 20}{0.75} = 106.7, \text{ so } 107
+$$
+
+But now every generated page has a discount. The model may learn "this clean font means a discount". So generate pages *without* one as well, and keep some real ones of each kind.
+
+**What goes wrong.** Your program makes flat, sharp, evenly lit pages in three fonts. A customer sends a creased receipt, at an angle, with a shadow of a hand. The model has never seen that. Three things reduce the gap:
+
+- **Damage the pages:** tilt, perspective, blur, shadow, faded print. [Augraphy](https://arxiv.org/abs/2208.14558) is a library for the marks of printers, scanners and folds. Look at 20 results next to 20 real photos. If you can sort them at a glance, so can the model. If *you* cannot read a value any more, the label is now teaching it to guess.
+- **Vary the layout** more than the values. A thousand receipts from one template are one receipt.
+- **Make the sums agree.** Random amounts teach the model that a total has nothing to do with its items.
+
+**Can it work at all?** The [Donut paper](https://arxiv.org/abs/2111.15664) (2021) tried generated pages in *pretraining*. For pulling fields out of documents, generated pages were enough. For questions about document pictures, real scans mattered. So it depends on the task, and you have to test it.
+
+**The test is always real.** Compare three versions with the same number of updates: real pages only, generated only, and both. Score all three on the same real receipts.
+
+- *Both beats real only.* Keep the generated pages. Then try twice as many.
+- *Generated only does well on generated pages and badly on real ones.* That is the gap. Sort the failures by cause, and add that kind of damage.
+- *Both is no better than real only.* Label another 50 real pages instead.
+
 ## 6. The experiment
 
 **The question.** Does tuning on receipts help on new receipts, and which part has to learn?
