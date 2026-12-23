@@ -231,8 +231,11 @@ So let the model write the **query**, and let the database calculate. This is ca
 ```python
 import itertools, sqlite3
 
+READING = {sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_FUNCTION, sqlite3.SQLITE_RECURSIVE}
+
 def run_readonly(path, query, max_rows=50, max_ticks=1000):
-    db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)               # the file cannot be changed
+    db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)               # this file cannot be changed
+    db.set_authorizer(lambda action, *_: sqlite3.SQLITE_OK if action in READING else sqlite3.SQLITE_DENY)
     ticks = itertools.count()
     db.set_progress_handler(lambda: next(ticks) >= max_ticks, 10_000)    # stop endless queries
     try:
@@ -242,7 +245,7 @@ def run_readonly(path, query, max_rows=50, max_ticks=1000):
         db.close()
 ```
 
-"Only write SELECT" in the prompt is a wish. `mode=ro` is a rule. On a database server, use an account that may only read, and only the tables and rows this user may see ([lesson 3.23b](../03-data-engineering/23b-access-and-backups.md)).
+"Only write SELECT" in the prompt is a wish. The first two lines of the function are rules. `mode=ro` protects this file, but `VACUUM INTO` could still write a copy of it to another place. The authorizer refuses everything except reading. On a database server, use an account that may only read, and only the tables and rows this user may see ([lesson 3.23b](../03-data-engineering/23b-access-and-backups.md)).
 
 **The hard part is meaning.** Three parcels to Norway:
 
