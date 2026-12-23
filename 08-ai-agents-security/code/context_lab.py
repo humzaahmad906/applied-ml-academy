@@ -1,4 +1,4 @@
-"""Lesson 8.4. This script has not been run yet.
+"""Lesson 8.4. This script has only been checked on toy input, never with a real model.
 
 What the model sees: trimming, masking and summarising an agent's history,
 and what each choice costs when the provider has a prompt cache.

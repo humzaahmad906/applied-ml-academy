@@ -14,7 +14,7 @@ By the end you will be able to:
 
 **You need:** lessons [8.1](01-the-agent-loop.md) and [8.2](02-tools.md), and the section on prefix caching in [7.26](../07-llm-applications/26-serving-and-cost.md). **Time:** about 2 hours.
 
-The code is in [`code/context_lab.py`](code/context_lab.py). It has not been run for this lesson.
+The code is in [`code/context_lab.py`](code/context_lab.py). It was only checked on toy input.
 
 ## 1. The history and the view
 
