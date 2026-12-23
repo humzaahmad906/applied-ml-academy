@@ -175,6 +175,45 @@ $$
 
 Correlation is not steepness. $y = 0.01x$ and $y = 100x$ both have correlation 1.
 
+### Many columns: the correlation matrix
+
+A table with ten columns has $10 \times 9 / 2 = 45$ pairs. Put all the correlations in a square table, the **correlation matrix**. Row $j$, column $k$ holds the correlation of columns $j$ and $k$. The diagonal is all ones, and the two halves mirror each other.
+
+Take four flats, made up for this page, in units of 10 square metres:
+
+| Indoor | Outdoor | Total |
+|---|---|---|
+| 1 | 1 | 2 |
+| 1 | 3 | 4 |
+| 3 | 1 | 4 |
+| 3 | 3 | 6 |
+
+The distances from the means are $(-1, -1, 1, 1)$, $(-1, 1, -1, 1)$ and $(-2, 0, 0, 2)$. Indoor and outdoor have dot product $1 - 1 - 1 + 1 = 0$. Indoor and total have $2 + 0 + 0 + 2 = 4$, and their lengths are 2 and $\sqrt 8$, so the correlation is $4/(2\sqrt 8) \approx 0.71$. Outdoor and total give the same:
+
+| | Indoor | Outdoor | Total |
+|---|---|---|---|
+| **Indoor** | 1 | 0 | 0.71 |
+| **Outdoor** | 0 | 1 | 0.71 |
+| **Total** | 0.71 | 0.71 | 1 |
+
+With many columns, draw it as a **heat map**, one coloured square for each number:
+
+```python
+R = np.corrcoef(X, rowvar=False)                 # one variable per column
+plt.imshow(R, cmap="RdBu", vmin=-1, vmax=1)      # fix the ends, so that white means 0
+plt.colorbar()
+```
+
+It is a good first look at a new table. Look for three things:
+
+- **Two features close to 1 or -1.** They may be one fact stored twice, such as a price in two currencies. In a linear model you can usually drop one. Keep the one that is easier to get or to explain.
+- **A feature close to 1 with the target.** Be suspicious before you are happy. It may be a copy of the answer ([lesson 4.2](../04-machine-learning/02-splits-and-leakage.md)).
+- **A block of related columns.** They may share one cause, and PCA ([lesson 2.9](09-pca.md)) can replace them with fewer.
+
+**What it misses.** In our table no pair is above 0.71, yet total is *exactly* indoor plus outdoor. This is the dependence of [lesson 2.5](05-rank.md), called **multicollinearity** in statistics, and pairs do not show it. To find it, predict each feature from all the others with least squares ([lesson 2.6](06-least-squares.md)). If almost nothing is left over, that feature is repeated.
+
+So do not delete columns by a fixed limit such as 0.9. Two features with correlation 0.95 can still differ in the part that matters, and a low correlation with the target does not make a feature useless (section 9, trap 3). Use the matrix to choose what to look at. Decide by the score on held-out data.
+
 ## 6. The variance of a sum
 
 Write $a = X - \mu_X$ and $b = Y - \mu_Y$. The mean of $X + Y$ is $\mu_X + \mu_Y$, by linearity, so the distance of the sum from its mean is $a + b$. Then:
@@ -382,6 +421,7 @@ You cannot tell yet. Both follow the truth, so their predictions agree. Ask for 
 
 - Expectation is the balance point, and expectations always add up. Variance is $E[X^2] - E[X]^2$.
 - The variance of a sum has an extra part, twice the covariance. Correlation is that covariance without units, and it is a cosine.
+- A correlation matrix shows all pairs of columns at once. It cannot show a relation between three.
 - Averaging two models helps when their errors are of similar size and have low correlation.
 - Mean squared error is variance plus bias squared. Averaging leaves a shared bias alone.
 - Divide by $n - 1$ when you measure around the sample mean, and check what your library does.
