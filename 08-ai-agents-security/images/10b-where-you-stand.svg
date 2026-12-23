@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 786 200" width="786" height="200" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Spec, plan, one step, check, review. Step and check repeat. You write the spec, read the plan and review the diff."><rect width="786" height="200" fill="#ffffff"/>
+<rect x="16" y="40" width="122" height="60" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/><text x="77.0" y="66" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Spec</text><text x="77.0" y="84" font-size="12" fill="#191919" text-anchor="middle">rules, examples</text>
+<text x="77.0" y="24" font-size="12" fill="#666666" text-anchor="middle">you write</text>
+<rect x="174" y="40" width="122" height="60" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/><text x="235.0" y="66" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Plan</text><text x="235.0" y="84" font-size="12" fill="#191919" text-anchor="middle">files, order</text>
+<text x="235.0" y="24" font-size="12" fill="#666666" text-anchor="middle">agent writes, you read</text>
+<rect x="332" y="40" width="122" height="60" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/><text x="393.0" y="66" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">One step</text><text x="393.0" y="84" font-size="12" fill="#191919" text-anchor="middle">small change</text>
+<text x="393.0" y="24" font-size="12" fill="#666666" text-anchor="middle">agent</text>
+<rect x="490" y="40" width="122" height="60" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/><text x="551.0" y="66" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Check</text><text x="551.0" y="84" font-size="12" fill="#191919" text-anchor="middle">tests, by a program</text>
+<text x="551.0" y="24" font-size="12" fill="#666666" text-anchor="middle">program</text>
+<rect x="648" y="40" width="122" height="60" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/><text x="709.0" y="66" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Review</text><text x="709.0" y="84" font-size="12" fill="#191919" text-anchor="middle">diff against spec</text>
+<text x="709.0" y="24" font-size="12" fill="#666666" text-anchor="middle">you read</text>
+<path d="M138 70 L164 70" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M174 70 L162 64 L162 76 Z" fill="#666666"/>
+<path d="M296 70 L322 70" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M332 70 L320 64 L320 76 Z" fill="#666666"/>
+<path d="M454 70 L480 70" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M490 70 L478 64 L478 76 Z" fill="#666666"/>
+<path d="M612 70 L638 70" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M648 70 L636 64 L636 76 Z" fill="#666666"/>
+<path d="M551 100 L551 140 L393 140 L393 112" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M393 100 L387 112 L399 112 Z" fill="#666666"/>
+<text x="472" y="158" font-size="12" fill="#191919" text-anchor="middle">red: repair. green: commit, next step</text>
+<text x="393" y="188" font-size="13" fill="#666666" text-anchor="middle">The agent never writes its own judge: the examples come from the spec.</text></svg>
