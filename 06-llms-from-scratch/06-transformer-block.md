@@ -114,12 +114,12 @@ Zhang and Sennrich proposed RMSNorm in 2019, guessing that re-centring is not ne
 
 ### Why the squares are summed in 32 bits
 
-When we train in 16-bit numbers (lesson 6.8), the norm is one of the places that can break, because it squares and adds up $d$ numbers:
+When we train in 16-bit numbers ([lesson 6.8](08-training-loop.md)), the norm is one of the places that can break, because it squares and adds up $d$ numbers:
 
 - **float16 overflows.** Its largest number is 65,504. An activation of 256 squares to 65,536, which becomes infinity.
 - **bf16 loses small terms.** It keeps 8 significant bits. Between 256 and 512 its numbers are 2 apart, so $256 + 1$ rounds back to 256, and small squares vanish from a large sum.
 
-Lesson 7.15 (QLoRA and memory) explains these formats. So our `RMSNorm.forward` turns its input into float32 with `x.float()`, divides by the root mean square, multiplies by the gain, and turns the result back with `.to(x.dtype)`. `LayerNorm` is the same, plus one line that subtracts the mean.
+[Lesson 7.15](../07-llm-applications/15-qlora-and-memory.md) explains these formats. So our `RMSNorm.forward` turns its input into float32 with `x.float()`, divides by the root mean square, multiplies by the gain, and turns the result back with `.to(x.dtype)`. `LayerNorm` is the same, plus one line that subtracts the mean.
 
 ## 5. The feed-forward network: GELU and SwiGLU
 
@@ -198,7 +198,7 @@ GPT-2 style: $4{,}721{,}664 + 256 + 1{,}048{,}576 + 65{,}536 = 5{,}836{,}032$. M
 - **The FFN is two thirds of each block.** Most of the computing and most of the weights are there.
 - **The embedding is 18% of the model** ($1{,}048{,}576 / 5{,}836{,}032 = 0.180$). In a large model it is a small slice. In a small one it is a big choice, which is why [lesson 6.2](02-bpe-tokenizer.md) weighed the vocabulary size and why we share the table with the output.
 
-With 2 key and value heads (lesson 6.13), $k$ and $v$ shrink to $256 \times 64$. Attention per block is $2 \times 256^2 + 2 \times 256 \times 64 = 163{,}840$, a block is 705,024, and the total is 5,278,976.
+With 2 key and value heads ([lesson 6.13](13-smaller-attention.md)), $k$ and $v$ shrink to $256 \times 64$. Attention per block is $2 \times 256^2 + 2 \times 256 \times 64 = 163{,}840$, a block is 705,024, and the total is 5,278,976.
 
 `count_params(cfg)` computes this from the formula without building the model, and returns `embedding`, `attention`, `ffn`, `norms` and `total`.
 
