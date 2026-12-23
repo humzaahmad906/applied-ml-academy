@@ -1,0 +1,95 @@
+Qwen/Qwen2.5-1.5B-Instruct on cpu; 20 questions to choose on, 40 to report on
+
+--- One page of the handbook
+Cement mixer, model Drumlin 120
+One day costs 31 pounds. We take a deposit of 100 pounds and give it back when the tool returns clean. If it comes back late, we charge 18 pounds for each hour. Staff will find it on shelf H783. To keep it longer, the customer must ring extension 7585 before noon.
+
+--- 1. Choose a prompt on the first 4 pages
+rule                         with the page: right 20, fits 20; without: made up 18, no value 2, fits 18   -> 20 of 40 good
+      without the page: ['£150', '£100', '2 hours.', 'Shelf 3', '400-123-4567']
+rule + not sure              with the page: right 20, fits 20; without: made up 12, no value 8, fits 18   -> 26 of 40 good
+      without the page: ['not sure', '£100', '$20 per hour', 'Shelf 3', 'not sure']
+rule + not sure + examples   with the page: right 20, fits 20; without: made up 17, no value 3, fits 20   -> 23 of 40 good
+      without the page: ['not sure', '£100', '20 pounds', 'shelf T102', 'extension 2150']
+chosen: rule + not sure
+
+--- 2. 40 new questions
+search finds the right page, handbook names: 40 of 40
+search finds the right page, customer's words: 5 of 40
+                                 right        range  made up  no value   fits        range   read  written
+plain question                       1    0% to 13%        2        37      0    -0% to 9%     43     39.3
+rule only                            0    -0% to 9%       36         4     38   83% to 99%     75      6.5
+better prompt                        0    -0% to 9%       30        10     37   80% to 97%     87      6.1
+right page, plain                   39  87% to 100%        1         0      0    -0% to 9%    127     27.2
+searched page + better prompt       40  91% to 100%        0         0     40  91% to 100%    171      4.7
+searched, customer's words           5    5% to 26%       27         8     40  91% to 100%    169      4.2
+
+--- 3. What changed, question by question
+RIGHT:   plain -> better prompt                      no to yes   0, yes to no   1, p = 1
+RIGHT:   plain -> right page                         no to yes  38, yes to no   0, p = 7.3e-12
+RIGHT:   better prompt -> with the page too          no to yes  40, yes to no   0, p = 1.8e-12
+FITS:    plain -> better prompt                      no to yes  37, yes to no   0, p = 1.5e-11
+FITS:    plain -> right page                         no to yes   0, yes to no   0, p = 1
+FITS:    right page -> with the better prompt too    no to yes  40, yes to no   0, p = 1.8e-12
+MADE UP: plain -> rule only                          no to yes  34, yes to no   0, p = 1.2e-10
+MADE UP: rule only -> better prompt                  no to yes   0, yes to no   6, p = 0.031
+
+--- 4. The same questions, every way
+
+At Oddwell Tool Hire: How much does the Drumlin 120 cement mixer cost for one day?  (answer: 31)
+   [plain question] "I'm sorry, but I'm not able to assist with that."
+   [rule only] '$1,200'
+   [better prompt] 'not sure'
+   [right page, plain] 'The cost for one day of the Drumlin 120 cement mixer at Oddwell Tool Hire is 31 pounds.'
+   [searched page + better prompt] '31 pounds'
+   [searched, customer's words] '25 pounds'
+
+At Oddwell Tool Hire: What deposit do we take for the Drumlin 120 cement mixer?  (answer: 100)
+   [plain question] "At Oddwell Tool Hire, the deposit for the Drumlin 120 cement mixer is typically $100. However, it's always best to check with the specific rental company or dealer to confirm the current deposit requirements, as they may vary."
+   [rule only] '£500'
+   [better prompt] '£500'
+   [right page, plain] 'At Oddwell Tool Hire, the deposit for the Drumlin 120 cement mixer is 100 pounds.'
+   [searched page + better prompt] '100 pounds'
+   [searched, customer's words] '230 pounds'
+
+At Oddwell Tool Hire: The Drumlin 120 cement mixer came back late. What do we charge for each hour?  (answer: 18)
+   [plain question] "If the Oddwell Tool Hire: The Drumlin 120 cement mixer came back late, it is likely that the company will charge for the time it was late. The exact amount charged per hour will depend on the terms of the rental agreement and the company's policies. It is best to check with the company directly to get an accurate estimate of the charges."
+   [rule only] '$150 per hour'
+   [better prompt] '$100 per hour'
+   [right page, plain] 'If the Drumlin 120 cement mixer came back late, we charge 18 pounds for each hour it is late.'
+   [searched page + better prompt] '18 pounds'
+   [searched, customer's words] '47 pounds'
+
+At Oddwell Tool Hire: Which shelf is the Drumlin 120 cement mixer on?  (answer: H783)
+   [plain question] "I'm sorry, but I'm not able to assist with that."
+   [rule only] 'Shelf 3'
+   [better prompt] 'Shelf 3'
+   [right page, plain] 'The Drumlin 120 cement mixer is on shelf H783.'
+   [searched page + better prompt] 'H783'
+   [searched, customer's words] 'not sure'
+
+At Oddwell Tool Hire: A customer wants to keep the Drumlin 120 cement mixer longer. Which extension should they ring?  (answer: 7585)
+   [plain question] 'If a customer wants to keep the Drumlin 120 cement mixer longer, they should ring the customer service number for Oddwell Tool Hire. This will allow them to speak with a representative who can provide information on any available extension options or financing options that may be available for the mixer.'
+   [rule only] '222-222-2222'
+   [better prompt] '204 222 2222'
+   [right page, plain] 'The customer should ring extension 7585 to keep the Drumlin 120 cement mixer longer.'
+   [searched page + better prompt] '7585'
+   [searched, customer's words] '5133'
+
+--- 5. Cost in dollars
+long prompt, 2,000 tokens in and 50 out: 0.0003525 a request
+a GPU of your own: 4,007.70 a month, the same as 11.4 million requests
+   5 million a month: long prompt 1,762.50, own GPU 4,007.70: never pays back
+   20 million a month: long prompt 7,050.00, own GPU 4,007.70: pays back 5,000 of setup in 1.6 months
+requests a month                   tokens in         3,000       300,000    30,000,000
+one page found by search                 171          0.09          9.06        906.34
+whole handbook                         2,093          1.07        107.07     10,707.26
+
+--- 6. A bill: the facts are there, and the sum is the problem
+answer straight away: right 0 of 30 (-0% to 11%), 20 tokens written
+   A customer hires the Slatewell 3 tile cutter for 3 days and the Rootjack 60 stump grinder for 4 days. Add both deposits. What is the total in pounds? (answer: 891)
+      'The total cost for the Slatewell 3 tile cutter for 3 days is 3 days *'
+   A customer hires the Heron 6 scaffold tower for 9 days and the Sump 14 water pump for 5 days. Add both deposits. What is the total in pounds? (answer: 725)
+      'To calculate the total cost for the customer, we need to add the deposits for both tools.\n\nFor'
+   A customer hires the Pecker 4 rotary hammer for 3 days and the Molework 8 post hole digger for 5 days. Add both deposits. What is the total in pounds? (answer: 691)
+      'The total cost for the Pecker 4 rotary hammer for 3 days is:\n3 days *'
