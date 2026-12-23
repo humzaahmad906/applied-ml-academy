@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Eight steps in a row. Step 1 looks up booking B2 instead of B1 and shows no error. Steps 2 to 6 look fine. Step 7 tries to refund 30 on B1 and shows an error. Step 8 blames the tool.">
+<rect width="780" height="250" fill="#ffffff"/>
+<rect x="22" y="90" width="80" height="58" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="62" y="114" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">1</text>
+<text x="62" y="134" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">look up B2</text>
+<path d="M102 119 H110" stroke="#666666" stroke-width="1.5"/><path d="M109 115 V123 L116 119 Z" fill="#666666"/>
+<rect x="116" y="90" width="80" height="58" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="156" y="114" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">2</text>
+<text x="156" y="134" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">customer</text>
+<path d="M196 119 H204" stroke="#666666" stroke-width="1.5"/><path d="M203 115 V123 L210 119 Z" fill="#666666"/>
+<rect x="210" y="90" width="80" height="58" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="250" y="114" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">3</text>
+<text x="250" y="134" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">price</text>
+<path d="M290 119 H298" stroke="#666666" stroke-width="1.5"/><path d="M297 115 V123 L304 119 Z" fill="#666666"/>
+<rect x="304" y="90" width="80" height="58" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="344" y="114" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">4</text>
+<text x="344" y="134" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">stock</text>
+<path d="M384 119 H392" stroke="#666666" stroke-width="1.5"/><path d="M391 115 V123 L398 119 Z" fill="#666666"/>
+<rect x="398" y="90" width="80" height="58" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="438" y="114" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">5</text>
+<text x="438" y="134" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">reviews</text>
+<path d="M478 119 H486" stroke="#666666" stroke-width="1.5"/><path d="M485 115 V123 L492 119 Z" fill="#666666"/>
+<rect x="492" y="90" width="80" height="58" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="532" y="114" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">6</text>
+<text x="532" y="134" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">customer</text>
+<path d="M572 119 H580" stroke="#666666" stroke-width="1.5"/><path d="M579 115 V123 L586 119 Z" fill="#666666"/>
+<rect x="586" y="90" width="80" height="58" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="626" y="114" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">7</text>
+<text x="626" y="134" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">refund 30</text>
+<path d="M666 119 H674" stroke="#666666" stroke-width="1.5"/><path d="M673 115 V123 L680 119 Z" fill="#666666"/>
+<rect x="680" y="90" width="80" height="58" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="720" y="114" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">8</text>
+<text x="720" y="134" font-size="12" font-weight="normal" fill="#191919" text-anchor="middle">gives up</text>
+<text x="22" y="40" font-size="14" font-weight="bold" fill="#191919" text-anchor="start">First wrong step</text>
+<text x="22" y="58" font-size="12" font-weight="normal" fill="#666666" text-anchor="start">the customer said B1; no error is shown</text>
+<path d="M62 66 V82" stroke="#f47230" stroke-width="1.5"/><path d="M57 81 H67 L62 90 Z" fill="#f47230"/>
+<text x="666" y="40" font-size="14" font-weight="bold" fill="#191919" text-anchor="end">Last visible error</text>
+<text x="666" y="58" font-size="12" font-weight="normal" fill="#666666" text-anchor="end">only 25 is left on B1</text>
+<path d="M626 66 V82" stroke="#257de0" stroke-width="1.5"/><path d="M621 81 H631 L626 90 Z" fill="#257de0"/>
+<path d="M62 148 V186 H626 V156" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 5" fill="none"/><path d="M621 157 H631 L626 148 Z" fill="#666666"/>
+<text x="344" y="206" font-size="12" font-weight="normal" fill="#666666" text-anchor="middle">the wrong number travels through five steps that look fine</text>
+</svg>
