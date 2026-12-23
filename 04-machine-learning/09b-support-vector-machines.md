@@ -340,7 +340,7 @@ Both dials change the flexibility, so the best value of one depends on the other
 
 ## Further reading
 
-- Cortes and Vapnik, *Support-Vector Networks*, Machine Learning 20 (1995). The version with a price for broken rules.
+- Cortes and Vapnik, [*Support-Vector Networks*](https://doi.org/10.1007/BF00994018), Machine Learning 20 (1995). The version with a price for broken rules.
 - Platt, [*Sequential Minimal Optimization*](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-98-14.pdf) (1998). How to train with two rows at a time, which keeps the intercept free of a penalty.
 - Rahimi and Recht, [*Random Features for Large-Scale Kernel Machines*](https://papers.nips.cc/paper_files/paper/2007/file/013a006f03dbc5392effeb8f18fda755-Paper.pdf) (2007).
 - scikit-learn, [*Support Vector Machines*](https://scikit-learn.org/stable/modules/svm.html).

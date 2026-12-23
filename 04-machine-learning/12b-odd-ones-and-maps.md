@@ -220,6 +220,15 @@ A pair only 1.4 times as far apart in the table is drawn 3.3 times as far apart.
 
 [UMAP](https://arxiv.org/abs/1802.03426) also starts from nearest neighbours, each row with its own ruler. It uses a cross-entropy over pairs instead of KL. A pair with no link in the table but a similarity of 0.9 on the map costs $-\ln(1 - 0.9) = 2.3$, so pushing apart is part of the loss. It can also place new rows on an existing map, which scikit-learn's t-SNE cannot. Two dials matter: [`n_neighbors`](https://umap-learn.readthedocs.io/en/latest/parameters.html) (default 15) works like perplexity, and `min_dist` (default 0.1) sets how tightly points may be packed.
 
+```python
+import umap                                        # pip install umap-learn
+
+mapper = umap.UMAP(n_neighbors=15, min_dist=0.1, random_state=0).fit(X_scaled)
+points, new_points = mapper.embedding_, mapper.transform(X_new_scaled)
+```
+
+(Written from the [UMAP guide](https://umap-learn.readthedocs.io/en/latest/transform.html). We have not run it.)
+
 Does UMAP keep the large structure better? A [2021 comparison](https://dkobak.github.io/pdfs/kobak2021initialization.pdf) traced that claim to the starting positions. From random starts both did poorly, and from informed starts both did about equally well. The UMAP authors answer that their loss also helps. So avoid random starts (scikit-learn's t-SNE starts from PCA by default), and trust the large layout of neither.
 
 ### What a map must not be used for
@@ -290,7 +299,7 @@ Each row gets its own ruler, chosen so that it has the same number of effective 
 
 ## Further reading
 
-- Breunig, Kriegel, Ng and Sander, *LOF: Identifying Density-Based Local Outliers* (2000). The full definition with its extra step.
+- Breunig, Kriegel, Ng and Sander, [*LOF: Identifying Density-Based Local Outliers*](https://doi.org/10.1145/342009.335388) (2000). The full definition with its extra step.
 - van der Maaten and Hinton, [*Visualizing Data using t-SNE*](https://www.jmlr.org/papers/v9/vandermaaten08a.html) (2008).
 - scikit-learn, [*Gaussian mixture models*](https://scikit-learn.org/stable/modules/mixture.html). Covariance types, and a version that needs no fixed number of groups.
 - [PyOD](https://pyod.readthedocs.io/en/latest/), a library with many more detectors behind one interface.
