@@ -1,4 +1,4 @@
-"""Lesson 10.13: a model registry in one folder. Not run yet on the real data.
+"""Lesson 10.13: a model registry in one folder. It has not been run on the real data yet.
 
 Tried on toy files: versions, moves, undo, a damaged file and two writers at once.
 The part behind --orders needs the Online Retail II file from lesson 10.1.
