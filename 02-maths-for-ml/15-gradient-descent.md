@@ -260,7 +260,33 @@ Start at 0.5. The slope is $12 \times 0.5 \times (-1.5) \times 1.5 = -13.5$, so 
 
 Near each bottom, the rule of section 2 applies with that bottom's curvature. The limit at -1 is $2/36 = 0.056$. At 2 it is $2/72 = 0.028$. So with $\eta = 0.04$, gradient descent can settle in the worse valley and *cannot* settle in the better one. The learning rate also decides which bottoms you are able to stay in.
 
-## 7. Build it
+## 7. When the weights are not free: Lagrange multipliers
+
+Sometimes the lowest point is not allowed. Two vans must deliver 12 parcels. Say the delay of a van grows with the square of its load, and the second van is twice as slow. With loads $x$ and $y$, we want the smallest
+
+$$
+f(x, y) = x^2 + 2y^2 \qquad \text{with} \qquad g(x, y) = x + y = 12
+$$
+
+Gradient descent on $f$ walks to $[0, 0]$: no delay, and no parcels delivered. The rule $g = 12$ is a **constraint**.
+
+**The idea.** Stand on the line $x + y = 12$. You may only move along it, in the direction $[1, -1]$. If $f$ has a slope in that direction, you can still improve. So at the best point, the gradient of $f$ must be perpendicular to the line. The gradient of $g$ is always perpendicular to it, because $g$ does not change along the line ([lesson 2.13](13-gradients.md)). Two arrows perpendicular to the same line are parallel:
+
+$$
+\nabla f = \alpha\,\nabla g
+$$
+
+The number $\alpha$ is the **Lagrange multiplier**. Most books write $\lambda$, which is our curvature here.
+
+**By hand.** $\nabla f = [2x, 4y]$ and $\nabla g = [1, 1]$. So $2x = \alpha$ and $4y = \alpha$, which gives $x = 2y$. With $x + y = 12$ we get $y = 4$, $x = 8$, $\alpha = 16$ and $f = 64 + 32 = 96$. An equal split costs more: $36 + 72 = 108$.
+
+**What $\alpha$ tells you.** It is the price of the constraint: how fast the best $f$ grows when the limit is raised. For 13 parcels the best loads are $26/3$ and $13/3$, and $f = 112.67$. That is 16.67 more, close to the 16 that $\alpha$ promised for a small change.
+
+**You have seen this before.** PCA asks for the largest $v^TCv$ with $v^Tv = 1$. The gradients are $2Cv$ and $2v$, so $Cv = \alpha v$. That is the eigenvector equation of [lesson 2.9](09-pca.md), in one line. Support vector machines use the same tool in lesson [4.9b](../04-machine-learning/09b-support-vector-machines.md).
+
+**Two cautions.** The condition finds candidates, and a highest point on the line passes it too, so compare the values of $f$. And for a limit such as $x + y \le 12$, first check whether the free lowest point is already allowed. If it is, the constraint does nothing and $\alpha = 0$.
+
+## 8. Build it
 
 ```python
 def descend(grad, start, lr, steps):
@@ -293,7 +319,7 @@ For plain least squares on a table that fits in memory, use `np.linalg.lstsq`. I
 
 In PyTorch, `torch.optim.SGD` with its default settings (no momentum, no weight decay) is exactly our update line ([PyTorch page](https://docs.pytorch.org/docs/2.16/generated/torch.optim.SGD.html), checked 23 December 2026). In practice you try rates about 3 times apart, find where the loss blows up, and stay clearly below it.
 
-## 8. The lab: predict, then run
+## 9. The lab: predict, then run
 
 The lab makes 200 rows with three features whose spreads are about 1, 10 and 0.1, a known rule, and some noise in $y$. It trains on three versions of the table: raw, centred, and fully scaled. Each gets 200 steps from zero at six rates: 0.5, 0.99, 1, 1.01 and 1.1 times the limit $2/\lambda_{\max}$, and the best rate from section 4.
 
@@ -315,7 +341,7 @@ How to read it:
 
 How much scaling helps on *your* data depends on your own $\kappa$.
 
-## 9. Where it breaks
+## 10. Where it breaks
 
 **1. A network has no single curvature.** For least squares, $H$ is the same everywhere. For a neural network it changes with the weights, so the limit moves as you train. Cohen and others studied networks trained on the full dataset at every step. They [report](https://arxiv.org/abs/2103.00065) that the largest curvature typically ends up just above $2/\eta$, while the loss still falls over long stretches (checked 23 December 2026). So $2/\lambda_{\max}$ is a way to think, not a guarantee.
 
@@ -335,7 +361,9 @@ How much scaling helps on *your* data depends on your own $\kappa$.
 
 **3. Tilted bowl.** For $H = \begin{bmatrix} 5 & 3 \\ 3 & 5 \end{bmatrix}$, find the two eigenvalues by trying $[1, 1]$ and $[1, -1]$. What limit would the diagonal suggest, and what is the true one? Pick a rate between the two and check it with `descend`.
 
-**4. Harder.** A model has an intercept and one feature, age, with mean 40 and standard deviation 10. Write down $H$ for the raw feature and for the scaled one. Predict what $\eta = 0.01$ does in both cases, then check it with a table you make yourself.
+**4. A constraint.** Find the smallest $x^2 + y^2$ with $x + 2y = 10$. What does the multiplier say about a limit of 11?
+
+**5. Harder.** A model has an intercept and one feature, age, with mean 40 and standard deviation 10. Write down $H$ for the raw feature and for the scaled one. Predict what $\eta = 0.01$ does in both cases, then check it with a table you make yourself.
 
 <details>
 <summary>Answers</summary>
@@ -346,7 +374,9 @@ How much scaling helps on *your* data depends on your own $\kappa$.
 
 **3.** $H[1, 1] = [8, 8]$ and $H[1, -1] = [2, -2]$, so the eigenvalues are 8 and 2. The diagonal suggests $2/5 = 0.4$. The true limit is $2/8 = 0.25$. At 0.3, for example, an error along $[1, 1]$ is multiplied by $1 - 2.4 = -1.4$ and grows.
 
-**4.** The mean of age squared is $40^2 + 10^2 = 1700$, so
+**4.** $2x = \alpha$ and $2y = 2\alpha$, so $y = 2x$. Then $5x = 10$, so $x = 2$, $y = 4$, the value is 20 and $\alpha = 4$. At 11 the value rises by about 4. (Exactly: $x = 2.2$, $y = 4.4$ and 24.2.)
+
+**5.** The mean of age squared is $40^2 + 10^2 = 1700$, so
 
 $$
 H_{\text{raw}} = \begin{bmatrix} 1 & 40 \\ 40 & 1700 \end{bmatrix}
@@ -382,6 +412,7 @@ No. It promises that every flat point is a lowest point. A convex valley with a 
 - The ratio $\kappa = \lambda_{\max}/\lambda_{\min}$ sets the speed. The best factor per step is $(\kappa - 1)/(\kappa + 1)$.
 - Centring and scaling the features can shrink $\kappa$ enormously. They cannot fix strongly correlated features.
 - In a convex loss, every flat point is a lowest point. Networks are not convex.
+- With a constraint, the best point is where the two gradients are parallel. The multiplier is the price of the constraint.
 
 **Next: [2.16 Better steps: noise, momentum and Adam](16-momentum-and-adam.md).** We make the steps cheaper, then smarter.
 
