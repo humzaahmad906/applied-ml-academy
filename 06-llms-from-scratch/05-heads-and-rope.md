@@ -113,7 +113,7 @@ $$
 
 The positions are gone, and only the distance is left. This is **RoPE**, rotary position embedding, from the [RoFormer paper](https://arxiv.org/abs/2104.09864) (2021).
 
-Think of two hands of a clock. Moving both tokens along the text turns both hands by the same amount. The angle between them stays, and the dot product depends only on that angle and the lengths.
+Think of two clock hands. Moving both tokens along the text turns both by the same amount. The angle between them stays, and the dot product depends only on that angle and the lengths.
 
 ![A query and a key at positions 2 and 1, then at 5 and 4: both turn, the angle between them stays](images/05-rope-angles.svg)
 
@@ -151,7 +151,7 @@ $$
 \cos\big(a - (i - j)\theta\big)
 $$
 
-This is largest when $(i - j)\theta = a$. A head that wants the token three steps back learns $a = 3\theta$. It learns this once, for every place in the text. We need this in section 7.
+This is largest when $(i - j)\theta = a$. A head that wants the token three steps back learns $a = 3\theta$. It learns this once, for every place in the text.
 
 ## 5. Many speeds
 
