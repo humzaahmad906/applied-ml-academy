@@ -178,6 +178,43 @@ ranker.fit(X, y, group=[500, 500, 320])     # rows per request, in the same orde
 
 **A leak to avoid.** The first-stage score is an input to the second stage. If the vectors were built from the same clicks that the second stage trains on, the score already contains the answer. In the lab, `prepare` uses the first half of the log for the vectors and the second half for the ranker. (Lesson 4.2, Splits and leakage.) In a real system, split by time: vectors from older clicks, ranker from newer ones.
 
+### More than one goal
+
+A click is one goal. The product also wants people to finish videos, like them, and not press "hide". So the second stage predicts several chances, and a formula joins them. The weights here are examples:
+
+$$
+\text{value} = 1 \cdot P(\text{finish}) + 3 \cdot P(\text{like}) - 20 \cdot P(\text{hide})
+$$
+
+| Video | Finish | Like | Hide | Value |
+|---|---|---|---|---|
+| A | 0.30 | 0.02 | 0.010 | $0.30 + 0.06 - 0.20 = 0.16$ |
+| B | 0.25 | 0.04 | 0.002 | $0.25 + 0.12 - 0.04 = 0.33$ |
+
+A is finished more often, and B wins. The weights say that one "hide" cancels 20 finished videos. That is a decision about the product, so its owner sets it, and a live test checks it. Because the chances are multiplied and added, each one must be true as a number, not only in order ([lesson 11.9](09-design-fraud.md), section 11).
+
+One network can predict all goals from shared layers. If the goals pull against each other, sharing hurts. [YouTube's ranking system](https://research.google/pubs/recommending-what-video-to-watch-next-a-multitask-ranking-system/) uses several shared parts, and each goal learns its own mix of them.
+
+### A page is more than ten good items
+
+Score each video alone, and a chess fan gets ten videos about the same opening. So choose one item at a time, and subtract for being like something already chosen:
+
+$$
+\lambda \cdot \text{score} - (1 - \lambda) \cdot \text{largest similarity to a chosen item}
+$$
+
+This is **maximal marginal relevance** ([Carbonell and Goldstein, 1998](https://www.cs.cmu.edu/~jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf)). Say a chess video is in first place and $\lambda = 0.7$. A second chess video has score 0.85 and similarity 0.95: $0.595 - 0.285 = 0.31$. A cooking video has 0.60 and 0.10: $0.42 - 0.03 = 0.39$. Cooking comes next. With $\lambda = 0.9$ it is 0.67 against 0.53, and chess wins. A plain rule such as "at most two by one author" is easier to explain. Try it first.
+
+### When the second stage is a deep network
+
+Trees are weak with columns that have millions of values, such as the video's id. Deep ranking models give each id a learned vector. Three ideas are worth knowing:
+
+- **Compare the vectors.** [DLRM](https://arxiv.org/abs/1906.00091) takes dot products between them and feeds the results to a small network. The cost is memory: 100 million users with 64 numbers of 4 bytes are 25.6 GB.
+- **Multiply the inputs.** A layer of [DCN-V2](https://arxiv.org/abs/2008.13535) computes $x_0 \odot (W x + b) + x$, where $\odot$ multiplies place by place. Take $x = x_0 = (2, 3)$, $b = 0$, and a $W$ that puts the second input in first place and 0 in the second. The result is $(2 \cdot 3 + 2,\ 0 + 3) = (8, 3)$. The product of the two inputs is now in the first number, without anyone writing that column by hand.
+- **Read the history in order.** [SASRec](https://arxiv.org/abs/1808.09781) uses attention (lesson 6.4) over the last things a user did. A [2024 system](https://arxiv.org/abs/2402.17152) goes further and treats the whole history as one long sequence for a very large model.
+
+Start with trees and good pair facts. Go deeper when you have very many clicks, when trees have stopped improving, and when the network fits into the same 30 ms.
+
 ## 7. More than one source
 
 Each source is blind in its own way, so real systems join several cheap ones:
