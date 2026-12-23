@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="A bucket on the left keeps data, checkpoints and models. A rented machine on the right has matching folders and disappears after the job">
+  <defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#444"/></marker></defs>
+  <rect width="760" height="330" fill="#ffffff"/>
+  <text x="380" y="26" text-anchor="middle" font-size="15">What survives a managed training job</text>
+  <rect x="20" y="45" width="230" height="235" rx="8" fill="#e6f4ea" stroke="#3d8b57" stroke-width="1.5"/>
+  <text x="135" y="70" text-anchor="middle">Bucket (stays)</text>
+  <rect x="450" y="45" width="290" height="235" rx="8" fill="#f7f7f7" stroke="#888" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="595" y="70" text-anchor="middle">Machine (thrown away)</text>
+  <g fill="#fff" stroke="#3d8b57" stroke-width="1.2">
+    <rect x="45" y="85" width="180" height="36" rx="5"/><rect x="45" y="135" width="180" height="36" rx="5"/><rect x="45" y="185" width="180" height="36" rx="5"/>
+  </g>
+  <g fill="#fff" stroke="#888" stroke-width="1.2">
+    <rect x="475" y="85" width="240" height="36" rx="5"/><rect x="475" y="135" width="240" height="36" rx="5"/><rect x="475" y="185" width="240" height="36" rx="5"/><rect x="475" y="235" width="240" height="32" rx="5" fill="#fbe9e7" stroke="#b5483a"/>
+  </g>
+  <g text-anchor="middle" font-size="13" fill="#222">
+    <text x="135" y="108">data</text><text x="135" y="158">checkpoints</text><text x="135" y="208">model.tar.gz</text>
+    <text x="595" y="108">/opt/ml/input/data/...</text><text x="595" y="158">/opt/ml/checkpoints</text><text x="595" y="208">/opt/ml/model</text><text x="595" y="256">any other folder: lost</text>
+  </g>
+  <g stroke="#444" stroke-width="1.5" fill="none">
+    <path d="M227,103 L472,103" marker-end="url(#a)"/>
+    <path d="M230,153 L470,153" marker-end="url(#a)" marker-start="url(#a)"/>
+    <path d="M473,203 L228,203" marker-end="url(#a)"/>
+  </g>
+  <g text-anchor="middle" font-size="12" fill="#444">
+    <text x="350" y="96">before or during the job</text><text x="350" y="146">back at the start, out all the time</text><text x="350" y="196">once, at the end</text>
+  </g>
+  <text x="380" y="310" text-anchor="middle" font-size="13" fill="#555">Checkpoints are copied only if the job was given a place for them.</text>
+</svg>
