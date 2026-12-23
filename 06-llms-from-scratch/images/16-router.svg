@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="A router gives each of four experts a score. The two highest run, their outputs are weighted and added. The other two experts do no work for this token">
+<rect width="760" height="300" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect x="20" y="125" width="90" height="50" rx="8" fill="#eff6ff" stroke="#1d4ed8"/><text x="65" y="155" text-anchor="middle" fill="#0f172a">token x</text>
+<path d="M110 150H148" stroke="#475569" marker-end="url(#a)"/>
+<rect x="150" y="115" width="110" height="70" rx="8" fill="#fff7ed" stroke="#c2410c"/><text x="205" y="145" text-anchor="middle" fill="#0f172a">router</text><text x="205" y="166" text-anchor="middle" fill="#475569" font-size="12">softmax, top 2</text>
+<g stroke="#475569" fill="none"><path d="M260 150L338 50" marker-end="url(#a)"/><path d="M260 150L338 115" marker-end="url(#a)"/><path d="M260 150L338 185" stroke-dasharray="4 4" marker-end="url(#a)"/><path d="M260 150L338 250" stroke-dasharray="4 4" marker-end="url(#a)"/></g>
+<g fill="#f0fdf4" stroke="#15803d"><rect x="340" y="30" width="130" height="40" rx="6"/><rect x="340" y="95" width="130" height="40" rx="6"/></g>
+<g fill="#f8fafc" stroke="#cbd5e1"><rect x="340" y="165" width="130" height="40" rx="6"/><rect x="340" y="230" width="130" height="40" rx="6"/></g>
+<g text-anchor="middle"><text x="405" y="55" fill="#0f172a">expert 1</text><text x="405" y="120" fill="#0f172a">expert 2</text><text x="405" y="190" fill="#94a3b8">expert 3</text><text x="405" y="255" fill="#94a3b8">expert 4</text></g>
+<g fill="#475569" font-size="13"><text x="285" y="78">0.731</text><text x="292" y="158">0.269</text><text x="490" y="190">does no work</text><text x="490" y="255">does no work</text></g>
+<g stroke="#475569" fill="none"><path d="M470 50L578 140" marker-end="url(#a)"/><path d="M470 115L578 145" marker-end="url(#a)"/></g>
+<circle cx="600" cy="150" r="20" fill="#f0fdf4" stroke="#15803d"/><text x="600" y="155" text-anchor="middle" fill="#0f172a">+</text>
+<path d="M620 150H668" stroke="#475569" marker-end="url(#a)"/><text x="675" y="155" fill="#0f172a">output</text>
+<text x="20" y="292" fill="#475569">All four experts are stored. Two of them compute for this token. The next token may choose two others.</text>
+</svg>
