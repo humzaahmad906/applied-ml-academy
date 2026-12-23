@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="What runs on the server after one click on a thumb: the whole script in Streamlit, one function in Gradio, one route in your own page">
+<rect width="760" height="300" fill="#ffffff"/>
+<g text-anchor="middle" font-size="15" font-weight="bold" fill="#222222"><text x="130" y="28">Streamlit</text><text x="380" y="28">Gradio</text><text x="630" y="28">Your own page</text></g>
+<g text-anchor="middle" font-size="12" fill="#555555"><text x="130" y="47">the script, top to bottom</text><text x="380" y="47">the function for this event</text><text x="630" y="47">the route for this address</text></g>
+<g stroke-width="1.5">
+<g fill="#fbeee6" stroke="#c2571a"><rect x="30" y="62" width="200" height="40" rx="6"/><rect x="30" y="112" width="200" height="40" rx="6"/><rect x="30" y="162" width="200" height="40" rx="6"/><rect x="30" y="212" width="200" height="40" rx="6"/><rect x="280" y="212" width="200" height="40" rx="6"/><rect x="530" y="212" width="200" height="40" rx="6"/></g>
+<g fill="#f4f4f4" stroke="#aaaaaa"><rect x="280" y="62" width="200" height="40" rx="6"/><rect x="280" y="112" width="200" height="40" rx="6"/><rect x="280" y="162" width="200" height="40" rx="6"/><rect x="530" y="62" width="200" height="40" rx="6"/><rect x="530" y="112" width="200" height="40" rx="6"/><rect x="530" y="162" width="200" height="40" rx="6"/></g></g>
+<g text-anchor="middle" font-size="13" fill="#222222">
+<text x="130" y="87">get the model</text><text x="130" y="137">draw the old turns</text><text x="130" y="187">is there a new question?</text><text x="130" y="237">save the vote</text>
+<text x="380" y="87">get the model</text><text x="380" y="137">draw the page</text><text x="380" y="187">answer a question</text><text x="380" y="237">save the vote</text>
+<text x="630" y="87">get the model</text><text x="630" y="137">send the page</text><text x="630" y="187">answer a question</text><text x="630" y="237">save the vote</text></g>
+<text x="380" y="283" text-anchor="middle" font-size="13" fill="#555555">One click on a thumb. Orange runs again, grey does not.</text>
+</svg>
