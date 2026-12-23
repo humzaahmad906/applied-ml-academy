@@ -48,9 +48,7 @@ Every node sends its number along its edges. Every node then takes the mean of w
 | C | 0, 2, 4, 6 | 3 | 3, 2, 2, 3 | 2.5 |
 | D | 6, 0 | 3 | 3, 3 | 3 |
 
-Look at three things.
-
-**The reach grows by one step each round.** A and D are not joined. After the first round A knows nothing about D. Then C passes on a number that contains D's 6. After $k$ rounds, a node has heard from everyone at most $k$ steps away.
+**The reach grows by one step each round.** A and D are not joined. After the first round A knows nothing about D. Then C passes on a number that contains D's 6. After $k$ rounds, a node has heard from everyone within $k$ steps.
 
 **All nodes use the same rule.** So the layer also works for accounts that did not exist during training.
 
@@ -189,7 +187,7 @@ One round of messages without learned weights is a column: "mean basket of the a
 
 What does the graph network add? It *learns* which mix of features to pass on. The table passes the plain mean of each column.
 
-The [GraphLand](https://arxiv.org/abs/2409.14500) benchmark (NeurIPS 2025) has 14 datasets from industry. It gave boosted trees the mean, maximum and minimum over the neighbours for each feature. The authors conclude that such trees "can sometimes be very strong baselines", above all when the target is a number. In many of their settings graph networks still won. Two more results from the same paper: splits by time were harder for all models on all but one dataset, and ready-made "graph foundation models" were not competitive.
+The [GraphLand](https://arxiv.org/abs/2409.14500) benchmark (NeurIPS 2025) has 14 datasets from industry. It gave boosted trees the mean, maximum and minimum over the neighbours for each feature. The authors conclude that such trees "can sometimes be very strong baselines", above all when the target is a number. In many of their settings graph networks still won. Splits by time were harder for all models on all but one dataset, and ready-made "graph foundation models" were not competitive.
 
 | Your case | Start with |
 |---|---|
@@ -250,11 +248,11 @@ The worlds are invented, so the size of a gain says nothing about your data.
 
 ## 12. Where it breaks
 
-**The graph is wrong.** Somebody decided what an edge is. If all users of an airport network are joined, the graph says that strangers are friends. Try several definitions.
+**The graph is wrong.** Somebody decided what an edge is. If all users of an airport network are joined, strangers look like friends.
 
 **The loners.** New accounts have no edges yet, and they are often the ones you care about. Report the score by number of neighbours, not only the average.
 
-**The neighbours change.** A node's answer can change although nothing about the node did. That can be unfair: someone is flagged for the people they know. A person should check such cases.
+**The neighbours change.** A node's answer can change although the node did not. That can be unfair: someone is flagged for the people they know. A person should check such cases.
 
 ## Exercises
 
@@ -294,6 +292,6 @@ Whether the trees had neighbour columns, and then the four leaks: labels, time, 
 
 ## Further reading
 
-- Hamilton and others, [*Inductive Representation Learning on Large Graphs*](https://arxiv.org/abs/1706.02216) (2017). GraphSAGE. Easy to read, with the sampling in detail.
+- Hamilton and others, [*Inductive Representation Learning on Large Graphs*](https://arxiv.org/abs/1706.02216) (2017). GraphSAGE. With the sampling in detail.
 - Bronstein and others, [*Geometric Deep Learning*](https://arxiv.org/abs/2104.13478) (2021). Convolutions, attention and message passing as one idea.
 - Fey and others, [*Relational Deep Learning*](https://arxiv.org/abs/2312.04615) (2023). Reads a whole database as a graph with times, one node for each row.
