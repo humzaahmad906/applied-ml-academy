@@ -413,9 +413,11 @@ az servicebus queue create --name work --namespace-name $NAMESPACE --resource-gr
   --lock-duration PT1M --max-delivery-count 3
 az eventgrid event-subscription create --name new-files --source-resource-id $STORAGE_ID \
   --included-event-types Microsoft.Storage.BlobCreated \
-  --subject-begins-with /blobServices/default/containers/in/ \
+  --subject-begins-with /blobServices/default/containers/incoming/ \
   --endpoint-type servicebusqueue --endpoint $QUEUE_ID
 ```
+
+The container is called `incoming` and not `in`, because Azure container names need [at least 3 characters](https://learn.microsoft.com/en-us/rest/api/storageservices/naming-and-referencing-containers--blobs--and-metadata).
 
 *The trap:* the lock lasts 5 minutes at most. Longer work must renew it, and a renewal can fail.
 
