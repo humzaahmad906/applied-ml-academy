@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="One GRPO step: one question, four answers, a check, the group average, and a push up or down for each answer">
+<rect width="760" height="330" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<g fill="#0f172a" font-weight="bold" text-anchor="middle"><text x="75" y="28">Question</text><text x="285" y="28">Answers</text><text x="455" y="28">Reward</text><text x="560" y="28">Minus average</text><text x="685" y="28">Push</text></g>
+<rect x="15" y="125" width="120" height="70" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="75" y="155" text-anchor="middle" fill="#0f172a">3, 5, 9</text><text x="75" y="177" text-anchor="middle" fill="#0f172a">make 24</text>
+<g stroke="#475569" fill="none"><path d="M135 160L198 70" marker-end="url(#a)"/><path d="M135 160L198 130" marker-end="url(#a)"/><path d="M135 160L198 190" marker-end="url(#a)"/><path d="M135 160L198 250" marker-end="url(#a)"/></g>
+<g fill="#f8fafc" stroke="#94a3b8"><rect x="200" y="50" width="170" height="40" rx="6"/><rect x="200" y="110" width="170" height="40" rx="6"/><rect x="200" y="170" width="170" height="40" rx="6"/><rect x="200" y="230" width="170" height="40" rx="6"/></g>
+<g fill="#0f172a" text-anchor="middle"><text x="285" y="75">3 * 5 + 9</text><text x="285" y="135">(9 - 5) * 3</text><text x="285" y="195">3 + 5 + 9</text><text x="285" y="255">no answer tags</text></g>
+<g stroke="#475569"><path d="M370 70H428" marker-end="url(#a)"/><path d="M370 130H428" marker-end="url(#a)"/><path d="M370 190H428" marker-end="url(#a)"/><path d="M370 250H428" marker-end="url(#a)"/></g>
+<g text-anchor="middle" fill="#0f172a" font-size="16"><text x="455" y="75">1</text><text x="455" y="135">0</text><text x="455" y="195">0</text><text x="455" y="255">0</text><text x="560" y="75">+0.75</text><text x="560" y="135">-0.25</text><text x="560" y="195">-0.25</text><text x="560" y="255">-0.25</text></g>
+<g text-anchor="middle"><text x="685" y="75" fill="#15803d">more likely</text><text x="685" y="135" fill="#c2410c">less likely</text><text x="685" y="195" fill="#c2410c">less likely</text><text x="685" y="255" fill="#c2410c">less likely</text></g>
+<text x="380" y="308" text-anchor="middle" fill="#475569">The average of the group is 1/4. No second model is needed to judge the answers.</text>
+</svg>
