@@ -77,7 +77,7 @@ You have outgrown this when one of these is true: exact search is too slow *when
 
 ### pgvector: you already have Postgres
 
-[pgvector](https://github.com/pgvector/pgvector) is an extension that adds a vector type to Postgres. Chunks live in an ordinary table:
+[pgvector](https://github.com/pgvector/pgvector) is an extension that adds a vector type to Postgres:
 
 ```sql
 CREATE EXTENSION vector;
@@ -91,7 +91,7 @@ SELECT id, body FROM chunks WHERE team = 7 ORDER BY embedding <=> $1 LIMIT 5;
 `<=>` is cosine *distance*, so small is good. `$1` is the question's vector.
 
 - **Why choose it.** The vectors sit next to your other data. You can delete a customer and all their chunks in one transaction.
-- **What to know.** Without the HNSW index, search is exact. That is often all you need. A `vector` index takes at most 2,000 numbers per vector. The half-precision type `halfvec` takes 4,000.
+- **What to know.** Without the HNSW index, search is exact. A `vector` index takes at most 2,000 numbers per vector. The half-precision type `halfvec` takes 4,000.
 - **Filters.** With an HNSW index, the filter is applied to what the index returns. An *iterative scan* keeps searching until there are enough results. Version 1.0.0, released on 8 December 2026, switches it on by default for HNSW. In 0.8 you had to switch it on yourself. The scan still stops after about 20,000 rows by default, so a very narrow filter can come back short.
 
 ### Qdrant: search is a service of its own
@@ -277,7 +277,7 @@ What do you find? For chat models, LlamaIndex adds a system message with rules. 
 
 > Never directly reference the given context in your answer.
 
-In [lesson 7.10](10-answers-you-can-check.md) we asked for the opposite: a passage number after every answer, so that the user can check it. If you add "cite your sources" to your question, the model has two orders that disagree, and you see only one. The default also gives no exact sentence for a refusal, so `refused` from 7.10 has nothing fixed to look for. And if the passages do not fit into one prompt, the default mode ("compact") calls the model again to refine the answer. One question may cost several calls.
+In [lesson 7.10](10-answers-you-can-check.md) we asked for the opposite: a passage number after every answer, so that the user can check it. If you add "cite your sources" to your question, the model has two orders that disagree, and you see only one. The default also gives no exact sentence for a refusal, so `refused` from 7.10 has nothing fixed to look for. And if the passages do not fit into one prompt, the default mode ("compact") calls the model again to refine the answer.
 
 > Run it yourself: `python rag_tools_lab.py --parts prompts` (downloads a small embedding model, calls no language model)
 
