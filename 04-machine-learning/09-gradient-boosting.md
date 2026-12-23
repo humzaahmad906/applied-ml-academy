@@ -164,7 +164,7 @@ More trees never hurt a forest. They do hurt boosting. Each round lowers the tra
 2. **It must look like the future.** For rows in time order, use the latest block of the training period. A random slice puts validation days between training days. The model then only has to fill gaps, and it may be rewarded for far too many trees.
 3. **Refit afterwards.** Take the chosen number of rounds and train again on training and validation rows together. With time data, the validation block holds the newest rows, and you do not want to lose them.
 
-A detail in scikit-learn: `HistGradientBoostingRegressor` turns early stopping on by itself when there are more than 10,000 rows, and takes a *random* 10% for it. For time data, switch it off or pass your own block with `fit(X, y, X_val=..., y_val=...)`, which exists since version 1.7. The [documentation](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html) was read on 2026-12-23.
+A detail in scikit-learn: `HistGradientBoostingRegressor` turns early stopping on by itself when there are more than 10,000 rows, and takes a *random* 10% for it. For time data, switch it off or pass your own block with `fit(X, y, X_val=..., y_val=...)`, which exists since version 1.7. ([Documentation](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html), read on 2026-12-23.)
 
 ## 7. Build it
 
@@ -191,7 +191,7 @@ def boost(X, y, rounds, rate, loss="squared"):
 - `curvature` is the second derivative. For squared error it is 1, so the leaf value `residual.sum() / curvature.sum()` becomes the plain mean.
 - To predict, you need the same `rate` as in training. Forgetting it is a classic bug: the predictions have the right shape and the wrong size.
 
-The script compares this with scikit-learn's `GradientBoostingRegressor` and `GradientBoostingClassifier` at `max_depth=1`, on the same rows. They follow the same steps, so the largest gap should be rounding error. A large gap points to a wrong leaf value or a missing rate. As in lesson 4.8, equally good cuts can also cause a difference. Round 3 of our hand example is such a tie, so the script stops that one after two rounds.
+The script compares this with scikit-learn's `GradientBoostingRegressor` and `GradientBoostingClassifier` at `max_depth=1`, on the same rows. They follow the same steps, so the largest gap should be rounding error. A large gap points to a wrong leaf value, a missing rate, or equally good cuts. Round 3 of our hand example is such a tie, so the script stops that one after two rounds.
 
 ## 8. The tools at work
 

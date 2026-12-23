@@ -86,8 +86,6 @@ All five:
 | Weighted Gini | 0.400 | **0.250** | 0.444 | 0.500 | 0.400 |
 | Gain | 0.100 | **0.250** | 0.056 | 0.000 | 0.100 |
 
-The cut at 27.5 wins.
-
 ## 4. Growing the tree, and when to stop
 
 Now repeat the search inside each group. The left group (20, 25) is pure and becomes a leaf. The right group holds 30, 35, 40, 45 with labels 1, 1, 0, 1 and Gini 0.375. Its cuts at 32.5, 37.5 and 42.5 score 0.333, 0.250 and 0.333, so 37.5 wins. One more cut at 42.5 separates the last two people.
