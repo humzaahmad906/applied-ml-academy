@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+  <title id="t">Where an import looks</title>
+  <desc id="d">Python checks the folders on sys.path in order. The site-packages folder of the environment holds installed packages, and a small .pth file that adds the project's src folder.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="760" height="360" fill="#ffffff"/>
+  <text x="24" y="34" font-weight="bold" fill="#0f172a">sys.path, searched from top to bottom</text>
+  <g stroke="#334155" stroke-width="1.5">
+    <rect x="24" y="54" width="290" height="50" rx="6" fill="#e0f2fe"/>
+    <rect x="24" y="124" width="290" height="50" rx="6" fill="#f1f5f9"/>
+    <rect x="24" y="194" width="290" height="50" rx="6" fill="#dcfce7"/>
+    <rect x="24" y="264" width="290" height="50" rx="6" fill="#fef9c3"/>
+    <rect x="430" y="124" width="306" height="104" rx="6" fill="#dcfce7"/>
+    <rect x="430" y="264" width="306" height="50" rx="6" fill="#fef9c3"/>
+  </g>
+  <g fill="#0f172a">
+    <text x="38" y="76">1. the folder of the script,</text><text x="38" y="94">or the current folder</text>
+    <text x="38" y="154">2. the standard library</text>
+    <text x="38" y="224">3. .venv/.../site-packages</text>
+    <text x="38" y="294">4. money-text/src</text>
+    <text x="444" y="148">rich/</text>
+    <text x="444" y="172">markdown_it/</text>
+    <text x="444" y="196">one .pth file: a line of text that</text>
+    <text x="444" y="214">says "also search money-text/src"</text>
+    <text x="444" y="294">money_text/   (the files you edit)</text>
+  </g>
+  <g stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M169 104 V122"/><path d="M169 174 V192"/><path d="M169 244 V262"/>
+    <path d="M314 212 H372 V176 H428"/><path d="M314 289 H428"/>
+  </g>
+  <text x="24" y="344" fill="#334155">The first folder that has the name wins. The rest are not searched.</text>
+</svg>

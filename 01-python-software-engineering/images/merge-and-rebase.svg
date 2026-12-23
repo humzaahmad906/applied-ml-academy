@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="t d">
+<title id="t">The same work joined by a merge and by a rebase</title>
+<desc id="d">Top: a merge keeps commits A, B, C, D and E and adds M, which has two parents, C and E. Bottom: a rebase leaves A, B and C and makes copies of D and E that follow C. The old D and E are no longer on any branch.</desc>
+<style>text{font-family:Helvetica,Arial,sans-serif;fill:#1f2933}.t{font-size:14px;text-anchor:middle}.s{font-size:12px;text-anchor:middle}.h{font-size:16px;font-weight:bold}.k{font-size:12px}.l{stroke:#52606d;stroke-width:2}.n{fill:#d9e8f6;stroke:#2b6cb0;stroke-width:2}.f{fill:#fde8c8;stroke:#c05621;stroke-width:2}.m{fill:#d5f0dc;stroke:#2f855a;stroke-width:2}.o{fill:#fff;stroke:#9aa5b1;stroke-width:2;stroke-dasharray:4 3}.b{fill:#f1f4f7;stroke:#9aa5b1}</style>
+<rect width="720" height="420" fill="#fff"/>
+<text x="20" y="28" class="h">After a merge: six commits, M has two parents</text>
+<line x1="60" y1="80" x2="150" y2="80" class="l" />
+<line x1="150" y1="80" x2="300" y2="80" class="l" />
+<line x1="150" y1="80" x2="240" y2="150" class="l" />
+<line x1="240" y1="150" x2="340" y2="150" class="l" />
+<line x1="300" y1="80" x2="440" y2="80" class="l" />
+<line x1="340" y1="150" x2="440" y2="80" class="l" />
+<circle cx="60" cy="80" r="17" class="n"/><text x="60" y="85" class="t">A</text>
+<circle cx="150" cy="80" r="17" class="n"/><text x="150" y="85" class="t">B</text>
+<circle cx="300" cy="80" r="17" class="n"/><text x="300" y="85" class="t">C</text>
+<circle cx="240" cy="150" r="17" class="f"/><text x="240" y="155" class="t">D</text>
+<circle cx="340" cy="150" r="17" class="f"/><text x="340" y="155" class="t">E</text>
+<circle cx="440" cy="80" r="17" class="m"/><text x="440" y="85" class="t">M</text>
+<rect x="475" y="69" width="60" height="22" rx="4" class="b"/><text x="505.0" y="84" class="s">main</text>
+<rect x="375" y="139" width="60" height="22" rx="4" class="b"/><text x="405.0" y="154" class="s">layout</text>
+<text x="20" y="235" class="h">After a rebase: five commits on the branch, in one line</text>
+<line x1="60" y1="290" x2="150" y2="290" class="l" />
+<line x1="150" y1="290" x2="300" y2="290" class="l" />
+<line x1="300" y1="290" x2="400" y2="290" class="l" />
+<line x1="400" y1="290" x2="500" y2="290" class="l" />
+<line x1="150" y1="290" x2="240" y2="360" class="l" stroke-dasharray="4 3"/>
+<line x1="240" y1="360" x2="340" y2="360" class="l" stroke-dasharray="4 3"/>
+<circle cx="60" cy="290" r="17" class="n"/><text x="60" y="295" class="t">A</text>
+<circle cx="150" cy="290" r="17" class="n"/><text x="150" y="295" class="t">B</text>
+<circle cx="300" cy="290" r="17" class="n"/><text x="300" y="295" class="t">C</text>
+<circle cx="400" cy="290" r="17" class="f"/><text x="400" y="295" class="t">D'</text>
+<circle cx="500" cy="290" r="17" class="f"/><text x="500" y="295" class="t">E'</text>
+<circle cx="240" cy="360" r="17" class="o"/><text x="240" y="365" class="t">D</text>
+<circle cx="340" cy="360" r="17" class="o"/><text x="340" y="365" class="t">E</text>
+<rect x="270" y="246" width="60" height="22" rx="4" class="b"/><text x="300.0" y="261" class="s">main</text>
+<rect x="535" y="279" width="60" height="22" rx="4" class="b"/><text x="565.0" y="294" class="s">layout</text>
+<text x="375" y="365" class="k">the old D and E: still stored, on no branch</text>
+<text x="20" y="408" class="k">Each line joins a commit to its parent, which is on its left.</text></svg>

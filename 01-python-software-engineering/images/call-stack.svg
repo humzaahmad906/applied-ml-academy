@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 330" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="The call stack at three moments: before totals is called, while totals runs, and after it has returned.">
+<rect width="740" height="330" fill="#fff"/>
+<g font-weight="bold" fill="#222" text-anchor="middle" font-size="14"><text x="125" y="28">report has started</text><text x="370" y="28">totals is running</text><text x="615" y="28">totals has returned</text></g>
+<g stroke="#ccc"><line x1="247" y1="15" x2="247" y2="315"/><line x1="492" y1="15" x2="492" y2="315"/></g>
+<g fill="#eeeeee" stroke="#666"><rect x="25" y="240" width="200" height="66"/><rect x="270" y="240" width="200" height="66"/><rect x="515" y="240" width="200" height="66"/></g>
+<g fill="#dbe9f6" stroke="#2b6ca3"><rect x="25" y="150" width="200" height="80"/><rect x="270" y="150" width="200" height="80"/><rect x="515" y="150" width="200" height="80"/></g>
+<rect x="270" y="60" width="200" height="80" fill="#fde7cf" stroke="#c06a14"/>
+<rect x="515" y="60" width="200" height="80" fill="none" stroke="#aaa" stroke-dasharray="5 5"/>
+<text x="615" y="104" text-anchor="middle" fill="#777">frame is gone</text>
+<g fill="#222" font-weight="bold"><text x="37" y="262">main</text><text x="282" y="262">main</text><text x="527" y="262">main</text><text x="37" y="172">report</text><text x="282" y="172">report</text><text x="527" y="172">report</text><text x="282" y="82">totals</text></g>
+<g fill="#222"><text x="37" y="286">entries: the list</text><text x="282" y="286">entries: the list</text><text x="527" y="286">entries: the list</text>
+<text x="37" y="196">entries: the same list</text><text x="282" y="196">entries: the same list</text><text x="527" y="196">entries: the same list</text>
+<text x="282" y="218">waits for a value</text><text x="527" y="218">by_category: the dict</text>
+<text x="282" y="106">entries: the same list</text><text x="282" y="128">result: the dict</text></g>
+</svg>

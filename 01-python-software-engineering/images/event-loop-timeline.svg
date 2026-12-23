@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Three slow requests and one health check on an event loop</title>
+  <desc>Top: with await, the loop does a little work for each request, then the waits overlap, and a health check is answered at once. Bottom: with a blocking call, each request holds the loop until it ends, and the health check waits for all three.</desc>
+  <rect width="760" height="420" fill="#ffffff"/>
+  <g fill="#1d2b38" font-weight="bold" font-size="15"><text x="20" y="28">await: the thread is given back during each wait</text><text x="20" y="238">A blocking call: the thread is held</text></g>
+  <g fill="#1d2b38" text-anchor="end"><text x="110" y="62">request 1</text><text x="110" y="94">request 2</text><text x="110" y="126">request 3</text><text x="110" y="158">health</text><text x="110" y="272">request 1</text><text x="110" y="304">request 2</text><text x="110" y="336">request 3</text><text x="110" y="368">health</text></g>
+  <g fill="#ffffff" stroke="#7b8794" stroke-dasharray="5 4"><rect x="132" y="46" width="170" height="22"/><rect x="144" y="78" width="170" height="22"/><rect x="156" y="110" width="170" height="22"/></g>
+  <g fill="#2b6cb0"><rect x="120" y="46" width="12" height="22"/><rect x="132" y="78" width="12" height="22"/><rect x="144" y="110" width="12" height="22"/><rect x="302" y="46" width="12" height="22"/><rect x="314" y="78" width="12" height="22"/><rect x="326" y="110" width="12" height="22"/></g>
+  <rect x="215" y="142" width="12" height="22" fill="#2f855a"/>
+  <g fill="#b3402a"><rect x="120" y="256" width="180" height="22"/><rect x="300" y="288" width="180" height="22"/><rect x="480" y="320" width="180" height="22"/></g>
+  <rect x="215" y="352" width="445" height="22" fill="#ffffff" stroke="#7b8794" stroke-dasharray="5 4"/><rect x="660" y="352" width="12" height="22" fill="#2f855a"/>
+  <g fill="#1d2b38"><text x="235" y="158">asked and answered at once</text><text x="225" y="368">asked here, answered only after all three</text></g>
+  <path d="M120,184 H720 M120,392 H720" stroke="#33475b" stroke-width="1.5"/><g fill="#1d2b38"><text x="690" y="202">time</text><text x="690" y="410">time</text></g>
+  <g font-size="12"><rect x="400" y="50" width="14" height="14" fill="#2b6cb0"/><text x="422" y="62" fill="#1d2b38">the thread works for this request</text><rect x="400" y="74" width="14" height="14" fill="#ffffff" stroke="#7b8794" stroke-dasharray="4 3"/><text x="422" y="86" fill="#1d2b38">only waiting, no thread needed</text><rect x="400" y="98" width="14" height="14" fill="#b3402a"/><text x="422" y="110" fill="#1d2b38">the thread is held and nothing else runs</text></g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>An exception leaves one frame after another until a handler matches</title>
+  <rect width="720" height="300" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b3402a"/></marker></defs>
+  <g stroke="#33475b" stroke-width="1.5">
+    <rect x="40" y="40" width="300" height="50" fill="#dcefe0"/>
+    <rect x="40" y="110" width="300" height="50" fill="#eef2f6"/>
+    <rect x="40" y="180" width="300" height="50" fill="#f9e1dc"/>
+  </g>
+  <g fill="#1d2b38">
+    <text x="55" y="62" font-weight="bold">main</text><text x="55" y="80">try: ... except BadLine:</text>
+    <text x="55" y="132" font-weight="bold">parse_entry</text><text x="55" y="150">try: ... except ValueError:</text>
+    <text x="55" y="202" font-weight="bold">parse_amount</text><text x="55" y="220">no try here</text>
+    <text x="420" y="212">1. int("abc") raises ValueError.</text>
+    <text x="420" y="231">No handler: this frame is removed.</text>
+    <text x="420" y="136">2. The handler matches. It raises</text>
+    <text x="420" y="155">BadLine, with ValueError as cause.</text>
+    <text x="420" y="62">3. The handler matches. The program</text>
+    <text x="420" y="81">prints one clear line and decides.</text>
+    <text x="40" y="270">Calls go down the picture. An exception goes up, one frame at a time.</text>
+  </g>
+  <g stroke="#b3402a" stroke-width="2" fill="none">
+    <path d="M345,205 C395,195 395,150 347,140" marker-end="url(#a)"/>
+    <path d="M345,130 C395,120 395,80 347,70" marker-end="url(#a)"/>
+  </g>
+</svg>

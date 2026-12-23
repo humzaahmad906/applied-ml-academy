@@ -1,0 +1,13 @@
+diff --git a/src/spendlog/core.py b/src/spendlog/core.py
+index 464c47b..504cd67 100644
+--- a/src/spendlog/core.py
++++ b/src/spendlog/core.py
+@@ -38,7 +38,7 @@ def parse_amount(text: str) -> int:
+         raise ValueError(f"not an amount: {text!r}")
+     if dot and len(part) not in (1, 2):
+         raise ValueError(f"an amount needs one or two digits after the point: {text!r}")
+-    cents = int(whole) * 100 + int(part.ljust(2, "0"))
++    cents = int(float(text) * 100)
+     if cents == 0:
+         raise ValueError(f"an amount must be above zero: {text!r}")
+     return cents

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Tokens in a bucket with 5 places that gains 1 token per second</title>
+  <desc>The level falls from 5 to 0 at time 0, when five requests pass. It climbs to 2 at two seconds. Two requests pass and a third is refused. Then it climbs to 5 at seven seconds and stays there.</desc>
+  <rect width="720" height="340" fill="#ffffff"/>
+  <g stroke="#d5dde5" stroke-width="1"><path d="M90,50 H670 M90,90 H670 M90,130 H670 M90,170 H670 M90,210 H670"/></g>
+  <g stroke="#33475b" stroke-width="1.5"><path d="M90,30 V250 H680" fill="none"/></g>
+  <path d="M90,50 V250 L220,170 V250 L545,50 H670" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+  <g fill="#1d2b38" text-anchor="end"><text x="80" y="55">5</text><text x="80" y="95">4</text><text x="80" y="135">3</text><text x="80" y="175">2</text><text x="80" y="215">1</text><text x="80" y="255">0</text></g>
+  <g fill="#1d2b38" text-anchor="middle"><text x="90" y="272">0 s</text><text x="220" y="272">2 s</text><text x="350" y="272">4 s</text><text x="480" y="272">6 s</text><text x="545" y="272">7 s</text></g>
+  <g fill="#1d2b38"><text x="102" y="70">5 requests pass</text><text x="310" y="234">2 pass, the third gets 429</text><text x="560" y="40">full: stays at 5</text></g>
+  <text x="90" y="310" fill="#1d2b38">Height: tokens in the bucket. Worked out by hand in section 5, not measured.</text>
+</svg>
