@@ -19,7 +19,7 @@ The code is in [`code/checkpoint_lab.py`](code/checkpoint_lab.py), in plain Pyth
 
 A team writes: "We want to train our own model with 8 billion weights on a trillion tokens of our own text. We can have 256 GPUs. Can we be done in a week, and what do we tell finance?"
 
-First ask whether to train at all. Lesson [7.1](../07-llm-applications/01-prompt-rag-or-fine-tune.md) covers the cheaper options. Here we assume the answer was yes.
+First ask whether to train at all. Lesson [7.1](../07-llm-applications/01-prompt-rag-or-fine-tune.md) covers the cheaper options. Here the answer was yes.
 
 ### Size it
 
@@ -39,7 +39,7 @@ On 256 GPUs that is 131.5 hours, or 5.5 days. At an example price of \$3 per GPU
 
 That is the answer for a run in which nothing goes wrong. The rest of this lesson is about the difference.
 
-The input to measure first is the 40%. At 30%, the same run takes 7.3 days and the week is gone. An hour of training on the real machines with the real data tells you more than any table.
+The input to measure first is the 40%. At 30%, the same run takes 7.3 days and the week is gone. So measure it for an hour on the real machines with the real data.
 
 ## 2. How often will it fail?
 
@@ -201,7 +201,7 @@ So the position in the data belongs in the checkpoint. In PyTorch, [`StatefulDat
 
 ## 6. The budget and the stop rule
 
-Finance asked for a number. In this sheet, every line except the first is an example value for you to replace.
+Finance asked for a number. Every line below except the first is an example value to replace.
 
 | Line | GPU-hours | Why |
 |---|---|---|
@@ -215,7 +215,7 @@ At \$3 that is \$144,700, not \$101,000. Say the larger number first.
 
 ### Decide in advance when to stop
 
-After \$60,000, nobody wants to hear that the run is not working. Write the rule before the start.
+After \$60,000, nobody wants to hear that it is not working. Write the rule before the start.
 
 | Point | Continue only if | Otherwise |
 |---|---|---|
@@ -284,13 +284,13 @@ python checkpoint_lab.py --mean-gap 2 --price 2.00 --restart 135
 
 In the third case stops are rare. The best interval is now 345 minutes, and by the formula hourly saving costs 8.3% to avoid losses that are far smaller.
 
-**What the simulation leaves out.** Its stops are independent of each other. Real ones come in groups: a bad cable, a hot room, an update on every machine. It also knows nothing about slow machines and wrong numbers.
+**What the simulation leaves out.** Its stops are independent. Real ones come in groups: a bad cable, a hot room, an update on every machine.
 
 ## 9. Where it breaks
 
 **The checkpoint that was never loaded.** The save works every hour, and the first restart fails because the learning-rate schedule is missing. Kill the job on purpose on day one. A checkpoint is only proven when it has been loaded.
 
-**Saves that block each other.** Many jobs share one storage system and all save on the hour. Spread the start times, and measure $C$ under load.
+**Saves that block each other.** Many jobs share one storage system and all save on the hour. Spread the start times and measure $C$ under load.
 
 ## Exercises
 
