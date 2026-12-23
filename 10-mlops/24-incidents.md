@@ -208,7 +208,7 @@ It passes if both differences are at most 1e-9. How to read it:
 
 - **Route 1 passes and route 2 fails.** You can bring the model back, but not make it. Something is missing from the record: a setting, a seed, a package version (lesson [10.2](02-the-same-result-twice.md)).
 - **Route 2 passes and takes much longer.** If it is slower than your recovery time, route 1 must work, so protect the registry better.
-- **Both pass.** Good, and now do the real one: another computer, a person who did not write the code, and only the written instructions. The minutes of the script are the smallest part.
+- **Both pass.** Good, and now do the real one: another computer, a person who did not write the code, and only the written instructions. The minutes of the script are the smallest part. You wrote down how long a second person needed in project [10.6](06-project-rebuild.md): put that number next to your recovery time.
 
 Put it in the calendar, for example every three months.
 

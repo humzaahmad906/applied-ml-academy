@@ -211,7 +211,7 @@ $$
 0.04 \times \ln\frac{0.96}{0.92} + 0.04 \times \ln\frac{0.08}{0.04} = 0.0017 + 0.0277 = 0.029
 $$
 
-Every rule of thumb calls this stable. Hundreds of people are gone, and none of them can get a call.
+Every rule of thumb calls this stable. Half of the foreign customers are gone, and none of them can get a call.
 
 So the size of a move says little about the size of the damage. When a feature is red, go through these questions in order:
 

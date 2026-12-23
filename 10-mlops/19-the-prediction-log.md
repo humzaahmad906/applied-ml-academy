@@ -132,7 +132,7 @@ The first one has a trap. **A job that did not run cannot report that it did not
 
 How old may it be? The job runs every Monday at 00:00 and usually takes 9 minutes (example values). A limit of exactly 7 days rings whenever this run takes a minute longer than the last one. A limit of 8 days rings on Tuesday, too late. Allow for the longest run you accept, say one hour: 7 days and 1 hour. If the job succeeded at 00:09 last Monday, the alarm rings at 01:09 this Monday, before anybody needs the list.
 
-The third signal deserves its place too. Suppose the Sunday export failed. The job starts on time, finds its customers, and finishes in 9 minutes. All green. Only the newest line gives it away: it is from Saturday. For everyone who bought on Sunday, `days_since_order` is wrong, and some of them will get a call. This is the `"late_day"` fault of `shop_lab.py`. Before you set a limit, look at your quiet weeks: is the shop open on every day?
+The third signal deserves its place too. Suppose the Sunday export failed. The job starts on time, finds its customers, and finishes in 9 minutes. All green. Only the newest line gives it away: it is not from Sunday. For everyone who bought on Sunday, `days_since_order` is wrong, and some of them will get a call. This is the `"late_day"` fault of `shop_lab.py`. Before you set a limit, look at your quiet weeks: is the shop open on every day?
 
 ## 7. Signals from a service
 
@@ -221,7 +221,7 @@ histogram_quantile(0.95, sum by (le) (rate(prediction_seconds_bucket[5m])))
 
 **Three things that go wrong:**
 
-**Customer as a label.** Every combination of labels is stored as its own series. Our histogram has 9 limits, plus one bucket for everything above, plus a sum and a count: 12 series per version. With 3 versions that is 36. Add a label for 5,000 customers and it is $36 \times 5{,}000 = 180{,}000$. The [naming guide](https://prometheus.io/docs/practices/naming/) warns against exactly this. Single customers belong in the prediction log.
+**Customer as a label.** Every combination of labels is stored as its own series. Our histogram has 9 limits, plus one bucket for everything above, plus a sum and a count: 12 series per version. (The Python client [adds one more](https://prometheus.github.io/client_python/instrumenting/), the time of creation, unless you switch it off.) With 3 versions that is 36. Add a label for 5,000 customers and it is $36 \times 5{,}000 = 180{,}000$. The [naming guide](https://prometheus.io/docs/practices/naming/) warns against exactly this. Single customers belong in the prediction log.
 
 **Several worker processes.** Each process keeps its own counters, and the page shows whichever one happened to answer. The client has a [multiprocess mode](https://prometheus.github.io/client_python/multiprocess/) for this.
 

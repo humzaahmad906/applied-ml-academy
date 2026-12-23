@@ -227,7 +227,7 @@ $$
 \sqrt{\frac{0.20 \times 0.80}{520} + \frac{0.35 \times 0.65}{4680}} = 0.0188
 $$
 
-so the 95% range is $0.15 \pm 0.037$, from 11 to 19 points. After only 4 weeks (40 and 360 customers) it is $\pm 0.134$, from 2 to 28 points. The same customer can be on the list many times, so the real ranges are wider.
+so the 95% range is $0.15 \pm 0.037$, from 11 to 19 points. After only 4 weeks (40 and 360 customers) it is $\pm 0.133$, from 2 to 28 points. The same customer can be on the list many times, so the real ranges are wider.
 
 That second number answers a larger question than "when to retrain": do the calls help at all? Lesson 4.21 (Predicting is not changing) explains why only a random group can tell, and lesson 4.27 (Who should get it?) goes on to choose the customers for whom a call changes the most.
 
