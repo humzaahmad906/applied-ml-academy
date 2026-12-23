@@ -258,7 +258,7 @@ Cutting by structure helps. Between 200 and 400 we cannot tell.
 | 1,000 | 0.477 | 0.567 | **0.594** | 0.592 | 0.532 |
 | 2,000 | 0.596 | 0.719 | 0.788 | **0.789** | 0.754 |
 
-So "what is the best chunk size?" has no answer until you say how many tokens you can afford. Here, a fifth of the budget came first each time, but its neighbour was often just as good. Start there, then test your own documents.
+So "what is the best chunk size?" has no answer until you say how many tokens you can afford. The lab compared sizes on dev only at 1,000 tokens, so a fifth of the budget is a starting point, not a rule.
 
 ## 6. Three popular tips, tested
 
@@ -318,7 +318,7 @@ Those 30 are the dangerous ones. If nothing is found, the model has a chance to 
 
 1. Parse one document and read the output, above all a table and a page with two columns.
 2. Decide how many tokens you will hand to the model.
-3. Cut by structure, at about a fifth of that number, with no overlap. Repeat table headers.
+3. Cut by structure, with no overlap. Repeat table headers. Start near a fifth of that number.
 4. Mark the answers to 50 real questions. Test half and double that size, **at the same number of tokens**.
 
 Docling's `HybridChunker` cuts by structure, and [repeats table headers](https://docling-project.github.io/docling/concepts/chunking/) by default (checked December 2026). Whatever you use, print ten chunks and read them.
