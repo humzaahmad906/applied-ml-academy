@@ -90,12 +90,12 @@ def read_entries(path: Path) -> Iterator[Entry]:
 
 def append_entry(path: Path, entry: Entry) -> None:
     """Add one entry to the end of the file. Refuse an entry that could not be read back."""
-    if "\n" in entry.note or "\r" in entry.note:
-        raise ValueError("a note must fit on one line")
     row = [entry.day.isoformat(), entry.category, format_cents(entry.cents), entry.note]
     buffer = io.StringIO()
     csv.writer(buffer, lineterminator="\n").writerow(row)
     line = buffer.getvalue()
+    if line.count("\n") != 1 or "\r" in line:
+        raise ValueError("an entry must fit on one line")
     if parse_line(line) != entry:
         raise ValueError(f"this entry would change when read back: {entry}")
 
