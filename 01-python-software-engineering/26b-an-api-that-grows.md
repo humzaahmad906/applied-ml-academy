@@ -172,7 +172,7 @@ class ReceiptIn(Strict):
     total: Money
 ```
 
-`Literal` allows only the listed texts. `Category` and `Note` carry the limits from lesson 1.25. `Money` also has the validator for amounts, left out here.
+`Strict` is our own base model. It sets `extra="forbid"`, as in lesson 1.25. `Literal` allows only the listed texts. `Category` and `Note` carry the limits from lesson 1.25. `Money` also has the validator for amounts and a property `cents`, both left out here.
 
 If the amount in the second line is `"-2.30"`, the 422 says where, as a path:
 
@@ -193,7 +193,7 @@ def lines_add_up(self):
     return self
 ```
 
-Lines of 4.20 and 2.30 make 420 + 230 = 650 cents. A total of `"6.60"` is refused, and nothing is stored.
+Lines of 4.20 and 2.30 make 420 + 230 = 650 cents. A total of `"6.60"` is refused, and nothing is stored. (The script first checks that all amounts have the same currency. Otherwise this sum would add dollars to euros.)
 
 **Two traps.** `extra="forbid"` is not passed down: a strict model with a loose one inside accepts unknown fields in the inner one. That is why all three inherit from `Strict`. And give every list a `max_length`, or one request can carry a million lines.
 
@@ -219,11 +219,11 @@ def newest_page(purchases, limit, after=None):
     return page, position(page[-1]) if len(rest) > limit else None
 ```
 
-There is a next page only if more than `limit` are left.
+`position(p)` gives the pair of day and number. The function returns the page and the position where it ends. There is a next page only if more than `limit` are left, otherwise the position is `None`.
 
 With a database there is a second reason against offsets. To skip rows, it must first read them. Reading 50,000 rows in pages of 100 with offsets touches $100 \times (1 + 2 + \dots + 500) = 12{,}525{,}000$ rows. With a cursor and a fitting index it is about 50,000. Lesson [3.7](../03-data-engineering/07-b-tree-indexes.md) shows such an index.
 
-**Make the cursor a sealed ticket.** We write the position as JSON, then in base64url. Anyone can still read or change it. So check it when it comes back, and never put a right inside, such as "may see all users". We also put the filter in, so a cursor made for `category=food` and sent with another category gets a 422 instead of a strange page.
+**The cursor is not a secret.** In lesson 1.24 you treated it as a sealed ticket. That is a rule for polite clients, not a lock. We write the position as JSON, then in base64url, and anyone can read or change that. So check it when it comes back, and never put a right inside, such as "may see all users". We also put the filter in, so a cursor made for `category=food` and sent with another category gets a 422 instead of a strange page.
 
 ## 7. Receiving a file
 
@@ -252,7 +252,7 @@ def start_import(file: UploadFile, tasks: BackgroundTasks, response: Response) -
 
 We ask for one byte more than we allow. If we get it, the file is too large.
 
-**This check comes later than it looks.** Before your function starts, the whole upload has been received. Small files wait in memory, larger ones in a temporary file. So the check protects your memory, but not the disk. That limit must stop the receiving itself: [`max_body_size`](https://fastapi.tiangolo.com/advanced/request-body-limits/) on the app or on one route, or the server in front. FastAPI sets no limit by itself.
+**This check comes later than it looks.** Before your function starts, the whole upload has been received. Small files wait in memory, larger ones in a temporary file. So the check protects your memory, but not the disk. That limit must stop the receiving itself: [`max_body_size`](https://fastapi.tiangolo.com/advanced/request-body-limits/) on the app or on one route (from FastAPI 0.164), or the server in front. FastAPI sets no limit by itself.
 
 **Believe nothing about the file.** The name and the type were written by the client. A name can be `../../settings.py`, so never use it as a path. The type may say `text/csv` for anything. The test is whether you can read it as CSV. [OWASP's page on uploads](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) has the full list.
 
@@ -304,7 +304,7 @@ So choose by one question: **what happens if this work never runs?**
 | Answer | Use |
 |---|---|
 | the client's result is wrong or missing | do it before the answer |
-| a small pity, such as a log line or a warm cache | `BackgroundTasks` |
+| a small loss, such as a missing log line or a cache that is not filled | `BackgroundTasks` |
 | somebody misses it | a stored job and a separate worker |
 
 For the last row, save the file and a row "waiting" in a database *before* you send 202. Another process works on waiting rows. After a crash the row is still there. The job may then run twice, so it must be harmless to repeat. Lesson [9.13](../09-cloud-kubernetes/13-queues-and-functions.md) shows queues for this. Our import belongs there too. The lab keeps it in memory to stay short.
@@ -331,7 +331,7 @@ So the message is `08 E2 09`, 3 bytes. The JSON `{"cents":1250}` has 14.
 
 You may rename a field, because the name is not sent. You may **never use a number again**, because old programs would read the new value as the old field.
 
-You also get deadlines for each call, and [streams in both directions](https://grpc.io/docs/what-is-grpc/core-concepts/). The price: you cannot read a message with your eyes. And a web page cannot speak it directly. [gRPC-Web](https://github.com/grpc/grpc-web) needs a proxy in between and cannot stream from the browser to the server.
+You also get deadlines for each call, and [streams in both directions](https://grpc.io/docs/what-is-grpc/core-concepts/). The price: you cannot read a message with your eyes. And a web page cannot speak it directly. [gRPC-Web](https://github.com/grpc/grpc-web) normally needs a proxy in between and cannot stream from the browser to the server.
 
 ### GraphQL: many different screens on the same data
 
@@ -360,9 +360,11 @@ Read these results first:
 
 The test client waits until the background task has ended, so it cannot show "after the answer". Use a real server:
 
-> Run it yourself: `uv run --with "fastapi[standard]" --with pytest growing_api.py`, then `curl -i -F "file=@bank.csv" http://127.0.0.1:8000/v2/imports` with a small CSV file of your own
+> Run it yourself: `uv run --with "fastapi[standard]" --with pytest growing_api.py`, then `curl -i -F "file=@bank.csv" http://127.0.0.1:8000/v2/imports` with a small file of your own, `bank.csv`, with lines such as `2026-03-22,food,4.00`
 
-Put `time.sleep(10)` at the start of `run_import` and try again. The 202 should come at once, and the state should stay "waiting" for ten seconds. Then stop the server during the wait (press Ctrl-C twice, because the first press may let running work finish), start it again, and ask for the import.
+The answer has a `location` line. Ask for that address: `curl http://127.0.0.1:8000/v2/imports/1`.
+
+Now add `import time` at the top of the script and `time.sleep(10)` at the start of `run_import`. Restart the server and send the file again. The 202 should come at once, and the state should stay "waiting" for ten seconds. Then stop the server during the wait (press Ctrl-C twice, because the first press may let running work finish), start it again, and ask for the import.
 
 Last, call `curl -i http://127.0.0.1:8000/v1/nothing`. If the notice is on the 404 too, you have seen what a middleware does and a route cannot.
 

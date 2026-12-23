@@ -1,7 +1,7 @@
 """Two versions of Spendlog's API at once, for lesson 1.26b.
 
 What was tried: the tests in this file, once, with FastAPI 0.135 and pytest 9.0, through the test
-client. What was not tried: a real server, the newest FastAPI, and max_body_size, which needs a newer one.
+client. What was not tried: a real server, the newest FastAPI, and max_body_size, which needs 0.164.
 
 Start the server:   uv run --with "fastapi[standard]" --with pytest growing_api.py
 Run the tests:      uv run --with "fastapi[standard]" --with pytest pytest -v growing_api.py
@@ -167,7 +167,7 @@ def read_cursor(text: str, category: str | None) -> Position:
     try:
         day, number, made_for = json.loads(base64.urlsafe_b64decode(text))
         at = date.fromisoformat(day), int(number)
-    except (ValueError, TypeError) as error:
+    except (ValueError, TypeError, OverflowError) as error:  # int() of JSON's Infinity overflows
         raise ValueError("not a cursor of this service") from error
     if made_for != category:
         raise ValueError("this cursor belongs to another filter")
@@ -528,7 +528,8 @@ def test_a_foreign_cursor_is_refused(client: TestClient) -> None:
     cursor = client.get("/v2/entries", params={"limit": 2}).json()["next_cursor"]
     changed = client.get("/v2/entries", params={"cursor": cursor, "category": "food"})
     assert changed.status_code == 422
-    for text in ("abc", "é", write_cursor((date(2026, 3, 1), 1), None)[:-6]):
+    endless = base64.urlsafe_b64encode(b'["2026-03-01", Infinity, null]').decode("ascii")
+    for text in ("abc", "é", endless, write_cursor((date(2026, 3, 1), 1), None)[:-6]):
         assert client.get("/v2/entries", params={"cursor": text}).status_code == 422
 
 
