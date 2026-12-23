@@ -44,6 +44,7 @@ In our example the second text is even harder to find, because its key name is n
 | Several parts | "Which is older, A or B?" | Nothing. But one search must find two things |
 | A chain | The roller coaster question | A name you find only in step 1 |
 | The whole library | "What do customers complain about most?" | No passage holds the answer |
+| A count or a sum | "How many parcels to Norway came late?" | The answer is in no text. It must be calculated from a table |
 
 Each kind needs another tool.
 
@@ -207,7 +208,57 @@ The average hides something. On MultiHop-RAG, questions about *time order* went 
 
 And the price: on that set, preparing plain search took 135 seconds. Two graph methods took 5,560 and 7,702 seconds, which is 41 and 57 times longer.
 
-## 7. When plain search is enough
+### A cheaper relative: a tree of summaries
+
+[RAPTOR](https://arxiv.org/abs/2401.18059) (2024) needs no names and no relations. It groups chunks with similar embeddings and lets a model summarise each group. Then it groups and summarises the *summaries*, and so on up. In the end you search chunks and summaries together, as one list. A question about a detail finds a chunk. A broad one finds a summary.
+
+**By hand.** In the paper, a summary has 0.28 of the length of what it covers. So each level reads 0.28 of the level below, and all levels together read $1 + 0.28 + 0.28^2 + \dots = 1/0.72 = 1.39$ times the library. For our 1 million tokens at the example prices, that is 1.39 million read and $0.28 \times 1.39 = 0.39$ million written: $1.39 + 1.56 = 2.95$ dollars. The graph cost 6.84 before its summaries. (We left out the instructions, and that a chunk may be in two groups.)
+
+With GPT-4 on QASPER, the paper reports an answer F1 of 55.7, against 53.0 for plain embedding search. Its authors also found small inventions in about 4% of the summaries. So never cite a summary as a source. Keep links down to its chunks, and cite those. A changed document means new summaries all the way up.
+
+## 7. The answer is in a table: write SQL
+
+"How many parcels to Norway came late?" The records are in a database, 4,000 rows of them. Turn each row into text and search, and you get 10 rows. The model counts those and says "7". More rows do not help much, because language models are poor at counting long lists. A database is not.
+
+So let the model write the **query**, and let the database calculate. This is called **text-to-SQL**:
+
+1. Give the model the question, the table definitions, and what each column *means*, with a few example values.
+2. It writes one `SELECT`.
+3. Code runs it, with limits.
+4. If the database returns an error, show the model that error and let it try once more.
+5. The model puts the result in a sentence. Show the query next to it.
+
+```python
+import itertools, sqlite3
+
+def run_readonly(path, query, max_rows=50, max_ticks=1000):
+    db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)               # the file cannot be changed
+    ticks = itertools.count()
+    db.set_progress_handler(lambda: next(ticks) >= max_ticks, 10_000)    # stop endless queries
+    try:
+        cursor = db.execute(query)                                       # one statement only
+        return [c[0] for c in cursor.description], cursor.fetchmany(max_rows)
+    finally:
+        db.close()
+```
+
+"Only write SELECT" in the prompt is a wish. `mode=ro` is a rule. On a database server, use an account that may only read, and only the tables and rows this user may see ([lesson 3.23b](../03-data-engineering/23b-access-and-backups.md)).
+
+**The hard part is meaning.** Three parcels to Norway:
+
+| id | promised_on | delivered_on |
+|---|---|---|
+| 1 | 3 March | 5 March |
+| 2 | 4 March | 4 March |
+| 3 | 6 March | *empty* |
+
+It is 31 March. The model writes `WHERE delivered_on > promised_on` and gets 1. But parcel 3 is still on the road, and it is late too. A comparison with an empty value is never true, so the row vanished without an error. The answer is 2. No model can guess your company's rule for "late". Write such rules down, or better, give the model a prepared view with a column `is_late`.
+
+**Test the results, not the text.** Two different queries can both be right. Run the model's query and a correct one, and compare the rows. In [lesson 7.13](13-training-data.md), 98.8% of the queries of a small tuned model ran, and only about two thirds of those matched the reference. On [BIRD](https://arxiv.org/abs/2305.03111), a test with large and messy databases, ChatGPT got 40% right in 2023 and people 93%. The best system on its [leaderboard](https://bird-bench.github.io/) now has 83.6% (read 23 December 2026). So about one answer in six is still wrong there, and it looks as sure as the others.
+
+If people ask the same 20 questions, write those 20 queries yourself and let the model only choose one.
+
+## 8. When plain search is enough
 
 Rewriting, HyDE and splitting each cost one more model call per question. Again take example prices of 1 and 4 dollars per million tokens. Say a splitting call reads 300 tokens and writes 60:
 
@@ -247,7 +298,7 @@ Add a step when many of your questions are chains or have several parts. Conside
 
 You can also choose for each question. A small **router** sends easy questions to plain search and hard ones to the slow way. Then only the questions it sends the wrong way are harmed. But the router makes mistakes too, so test it like any other part.
 
-## 8. The experiment
+## 9. The experiment
 
 **Data.** [HotpotQA](https://huggingface.co/datasets/hotpotqa/hotpot_qa), licence CC BY-SA 4.0. For each question, people marked the supporting paragraphs, normally two. There are two types: **bridge** (a chain, like the roller coaster) and **comparison** (two parts). Our library is every paragraph that comes with 2,000 of the questions, right ones and distractors together. That is far smaller than Wikipedia, so expect higher scores than in a real library.
 
@@ -287,7 +338,7 @@ The language model is [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.
 
 **A warning about the data.** Not every HotpotQA question truly needs two steps. [Min et al.](https://arxiv.org/abs/1906.02900) (2019) built a model that reads each paragraph alone. It still reached 67 F1, close to the best multi-step models of that time. So this test may make plain search look better on chains than it is. Your own questions are the test that counts.
 
-## 9. Where it breaks
+## 10. Where it breaks
 
 **1. The rewrite changes the question.** "Side effects of drug A, *not* B" becomes "side effects of drug A and B". Always search with the original as well, as the lab does.
 
@@ -343,6 +394,7 @@ If few questions are hard, a small loss on the easy ones cancels the gain. Every
 - Same need, several searches: RRF. Different needs: take turns.
 - Splitting works if all parts are known at the start. A chain needs reading between searches.
 - A graph makes a language model read the whole library. In a published comparison, the best graph method won by about 3 points on two sets with several steps, and lost on one-step questions. Two graph methods took 41 and 57 times longer to prepare than plain search.
+- A count or a sum belongs to the database. Let the model write a query, run it read-only, and check what it means.
 - The share of hard questions decides. Count it first, and compare every method with a plain reranker.
 
 **Next: 7.10 Answers you can check.** The right passages have arrived. Now we make the model use them, show where each fact came from, and say "I don't know" when it should.
