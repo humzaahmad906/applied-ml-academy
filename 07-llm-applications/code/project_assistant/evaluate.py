@@ -19,6 +19,7 @@ from rag_eval_lab import JUDGE, faithfulness, gate
 from testing_lab import wilson
 
 PER_KIND = {"dev": 50, "test": 100}                         # with an answer, and the same number without
+SEED = 12                                                   # not the seed of lessons 7.10 and 7.11
 PRICE = 2.0                                                 # one wrong answer costs this many needless refusals
 AUDIT = HERE / "no_answer_questions.csv"
 RESULTS = HERE / "results"
@@ -42,13 +43,13 @@ def load_data(path):
         if unknown:
             raise SystemExit(f"questions.json names documents that do not exist: {sorted(unknown)}")
         return docs, rows
-    rows, paragraphs = load_squad(path)
+    rows, paragraphs = load_squad(path, seed=SEED)
     return {title: f"# {title.replace('_', ' ')}\n\n" + "\n\n".join(ps) for title, ps in paragraphs.items()}, rows
 
 
 def split(rows):
     """Whole documents go to one side. Questions a person marked as answerable after all are left out."""
-    dev, test = split_by_article(rows, PER_KIND["dev"], PER_KIND["test"])
+    dev, test = split_by_article(rows, PER_KIND["dev"], PER_KIND["test"], seed=SEED)
     wrong = set()
     if AUDIT.exists():
         with AUDIT.open(newline="", encoding="utf-8") as f:
