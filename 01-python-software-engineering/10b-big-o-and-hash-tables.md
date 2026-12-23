@@ -29,9 +29,9 @@ def pair_by_trying_all(amounts, payment):
     return None
 ```
 
-The first purchase is paired with 7 others, the second with 6 new ones, and so on: 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28 pairs. The answer, 1500 + 640, is the very last one. Nobody will notice 28 steps.
+The first purchase meets 7 others, the second 6 new ones, and so on: 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28 pairs. The answer, 1500 + 640, is the very last one. Nobody notices 28 steps.
 
-A shop runs the same function on 100,000 purchases. That is 100,000 × 99,999 / 2 = 4,999,950,000 pairs. As an example, suppose a computer tries 10 million pairs per second. Then one search takes about 500 seconds, more than eight minutes. The data grew 12,500 times, the work about 179 million times.
+A shop runs the same function on 100,000 purchases. That is 100,000 × 99,999 / 2 = 4,999,950,000 pairs. As an example, suppose a computer tries 10 million pairs per second. Then one search takes about 500 seconds. The data grew 12,500 times, the work about 179 million times.
 
 A computer ten times faster still needs 50 seconds, and only until the data grows again. We need another method, and a way to compare methods without waiting for them.
 
@@ -124,7 +124,7 @@ def pair_by_lookup(amounts, payment):
     return None
 ```
 
-For the first seven amounts the answer is no. For 1500 we need 640, which comes later. At 640 we need 1500, and that is in the set. So 8 steps in place of 28. For the shop, 100,000 in place of 5 billion, and the price is a set with up to 100,000 amounts.
+For the first seven amounts the answer is no. For 1500 we need 640, which comes later. At 640 we need 1500, and that is in the set. So 8 steps in place of 28. For the shop, 100,000 in place of 5 billion. The price is a set with up to 100,000 amounts.
 
 The order inside the loop matters: ask first, then add. If you add first, a payment of 600 could be "found" as one purchase of 300 with itself.
 
@@ -198,7 +198,7 @@ Look at the picture again. All amounts are even numbers, so with 4 or 8 buckets 
 
 In the extreme case all keys share one bucket. Then every lookup is a search through a list, O(n). An attacker can cause this on purpose, by sending a web service many names that share one hash. That is why Python [mixes a random value into the hashes of text](https://docs.python.org/3/reference/datamodel.html#object.__hash__) each time it starts.
 
-So the full sentence is: **a lookup is O(1) on average with a good hash, and O(n) in the worst case.** The [official table of costs](https://docs.python.org/3/builtins/time-complexity.html) (checked 23 December 2026) says the same about dicts and sets. In daily work you can rely on the average.
+So the full sentence is: **a lookup is O(1) on average with a good hash, and O(n) in the worst case.** The [official table of costs](https://docs.python.org/3/builtins/time-complexity.html) (checked 23 December 2026) says the same about dicts and sets.
 
 ## 7. Two pointers and a sliding window
 
@@ -367,5 +367,5 @@ The place is the hash modulo the number of buckets. With a new number the remain
 
 ## Further reading
 
-- [Time complexity of operations on built-in types](https://docs.python.org/3/builtins/time-complexity.html). The official table for lists, dicts, sets and text. Keep it open when you review code.
+- [Time complexity of operations on built-in types](https://docs.python.org/3/builtins/time-complexity.html). The official table for lists, dicts, sets and text.
 - [How are lists implemented in CPython?](https://docs.python.org/3/faq/design.html#how-are-lists-implemented-in-cpython) A short answer from the design FAQ.
