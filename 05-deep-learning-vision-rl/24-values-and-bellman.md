@@ -1,8 +1,8 @@
 # 5.24 Values and the Bellman Equation
 
-So far almost every model in this course learned from right answers: this picture is a boot. Now we lose that help. An agent moves through a small world, and now and then the world says "well done, 1 point". Nobody says which of the last moves deserved it.
+So far almost every model in this course learned from right answers: this picture is a boot. Now we lose that help. An agent moves through a small world, and now and then the world says "well done, 1 point". Nobody says which move deserved it.
 
-Learning from such points is called **reinforcement learning**. This lesson builds the one idea that most of it stands on: give every situation a number that says how good it is to be there, and work those numbers out from each other.
+Learning from such points is called **reinforcement learning**. Most of it stands on one idea: give every situation a number that says how good it is to be there, and work those numbers out from each other.
 
 By the end you will be able to:
 
@@ -193,7 +193,7 @@ Take any two sets of guesses, $V$ and $U$. Let $d$ be the largest gap between th
 A step that shrinks every gap by a fixed factor is called a **contraction**. Three facts follow:
 
 1. **There is only one solution.** If two sets of values both solved the equation, a sweep would leave both unchanged, yet it must shrink the gap between them. So the gap is 0.
-2. **Any start works.** Let $U = V^*$. A sweep does not change $V^*$, so our distance to it falls by at least the factor $\gamma$ every time.
+2. **Any start works.** Let $U = V^*$. A sweep does not change $V^*$, so our distance to it shrinks at least by the factor $\gamma$ each time.
 3. **We know when to stop.** If the last sweep changed no value by more than $\delta$, the remaining error is at most $\delta\gamma/(1-\gamma)$.
 
 Check the second fact on the slippery row. At the start the largest error is $0.976$, in C. After sweep 1 it is $0.857$, in B. After sweep 2 it is $0.752$, in A. Each is $0.878$ times the one before, which is below $0.9$ as promised.
@@ -245,7 +245,7 @@ Three details matter:
 
 > Run it yourself: `python grid_lab.py maths`
 
-It prints the hand sums from sections 4 and 6. Compare them with your paper.
+It prints the hand sums from sections 4 and 6. Compare them with yours.
 
 ### The interface used at work
 
