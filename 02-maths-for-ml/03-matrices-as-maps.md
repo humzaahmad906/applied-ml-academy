@@ -50,7 +50,7 @@ Why must that $W$ and $b$ exist? To answer, we need to know what "multiply by a 
 
 ## 2. What "linear" means
 
-A **map** is a rule that takes a vector in and gives a vector out. We write $T(x)$ for the output. A map is **linear** if it keeps two promises, for all vectors $u$ and $v$ and every number $c$:
+A **map** is a rule that turns a vector $x$ into another vector, $T(x)$. A map is **linear** if it keeps two promises, for all vectors $u$ and $v$ and every number $c$:
 
 1. **It keeps sums.** $T(u + v) = T(u) + T(v)$. Add first and then map, or map first and then add: same result.
 2. **It keeps scaling.** $T(c\,u) = c\,T(u)$. An arrow three times as long lands three times as far out.
@@ -75,7 +75,7 @@ So a linear map can turn, stretch, slant or flatten graph paper, but the grid li
 
 ## 3. The columns are where the axes land
 
-Work in two dimensions for now. The two **axis arrows** are $e_1 = [1, 0]$ and $e_2 = [0, 1]$. Any vector is a mix of them:
+In two dimensions, the **axis arrows** are $e_1 = [1, 0]$ and $e_2 = [0, 1]$. Any vector is a mix of them:
 
 $$
 x = \begin{bmatrix}x_1\\ x_2\end{bmatrix} = x_1 e_1 + x_2 e_2
@@ -349,7 +349,7 @@ You will write `A @ x` and `A @ B`, which run in fast compiled code. Three habit
 
 ## 9. The lab: does depth add anything?
 
-**What is compared.** The same stack of five random layers (8 inputs, middle layers of 8, 3 outputs), with and without a ReLU between them. Weights and inputs are random with a fixed seed. No training is needed, because the claim is about every layer and every input.
+**What is compared.** The same stack of five random layers (8 inputs, middle layers of 8, 3 outputs), with and without a ReLU between them. Weights and inputs are random with a fixed seed. No training is needed: the claim covers all layers and inputs.
 
 **Two tests.**
 
@@ -425,5 +425,5 @@ $B$ first, as it is next to $x$. Its outputs are $A$'s inputs, so $A$ must have 
 
 ## Further reading
 
-- [Linear transformations and matrices](https://www.3blue1brown.com/lessons/linear-transformations), 3Blue1Brown. The same idea as sections 3 and 4, with moving pictures.
+- [Linear transformations and matrices](https://www.3blue1brown.com/lessons/linear-transformations), 3Blue1Brown. Sections 3 and 4 in moving pictures.
 - [MIT 18.06 Linear Algebra](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/), Gilbert Strang. A full course with video lectures.
