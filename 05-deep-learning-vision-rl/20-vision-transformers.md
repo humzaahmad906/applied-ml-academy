@@ -40,7 +40,7 @@ because both sides contain the same four terms: $f(D)$, $f(B)$, $g(D)$, $g(B)$, 
 
 The right answers need $s(D,D)$ and $s(B,B)$ above zero, so the left side is positive. They need $s(D,B)$ and $s(B,D)$ below zero, so the right side is negative. That is a contradiction. For any weights, at least one of the four pictures comes out wrong. If all four are equally common, the best possible accuracy is 75%.
 
-You have seen this before. It is XOR from lesson [5.1](01-one-neuron.md), with corners in place of inputs.
+It is XOR from lesson [5.1](01-one-neuron.md), with corners in place of inputs.
 
 **This is not a proof against CNNs.** A deeper CNN has cells that see the whole picture, and then the argument falls apart. The exact claim is: a CNN can relate two places only after enough layers for one cell to cover both. With 3x3 layers and no pooling, covering 28 pixels takes 14 layers, since $1 + 2 \times 14 = 29$. Attention needs one.
 
@@ -57,7 +57,7 @@ self.embed = nn.Conv2d(in_channels, dim, kernel_size=patch, stride=patch)
 x = self.embed(images).flatten(2).transpose(1, 2)   # (B, tokens, dim)
 ```
 
-`flatten(2)` joins height and width into one axis, and `transpose` puts the tokens before the channels. `cut_patches` does the same work with `reshape`, and the check compares the two.
+`flatten(2)` joins height and width into one axis, and `transpose` puts the tokens before the channels. The script checks this against plain cutting.
 
 ![Picture in patches, a row of tokens, blocks, a mean and the class scores](images/20-vit.svg)
 
