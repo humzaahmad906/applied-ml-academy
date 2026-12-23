@@ -195,7 +195,7 @@ $$
 
 Such data is added at the end, hardly ever changed, and read by time range. A time-series store uses that.
 
-- **It packs the times.** Take the seconds 0, 10, 20, 31, 40. The steps are 10, 10, 11, 9. The *changes* of the steps are 0, 1, -2. Most are 0, and a 0 fits in one bit. Facebook's [Gorilla paper](https://www.vldb.org/pvldb/vol8/p1816-teller.pdf) reports an average of 1.37 bytes per point instead of 16, on their own monitoring data.
+- **It packs the times.** Take the seconds 0, 10, 20, 31, 40. The steps are 10, 10, 11, 9. The *changes* of the steps are 0, 1, -2. A sensor that keeps good time gives mostly zeros, and a 0 fits in one bit. Facebook's [Gorilla paper](https://www.vldb.org/pvldb/vol8/p1816-teller.pdf) reports an average of 1.37 bytes per point instead of 16, on their own monitoring data.
 - **It cuts the table by time.** Deleting last January means dropping one piece, not searching for 54 million rows.
 - **It keeps summaries**, such as one average per sensor and hour.
 

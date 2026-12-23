@@ -112,6 +112,7 @@ From the manual's page on [row security](https://www.postgresql.org/docs/current
 
 - **Superusers and roles with `BYPASSRLS` skip all policies.** The table's owner does too, unless you write `FORCE`. If your test runs as the owner without it, the test passes and proves nothing.
 - **Several policies are joined with OR.** Add a second policy "support may see open orders", and rows matching *either* one are visible. More policies normally mean more access.
+- **The setting is only as safe as the SQL.** Whoever can run SQL of their own on the connection can also call `set_config` with another shop. The policy catches a forgotten filter. It does not stop injected SQL (lesson [3.1](01-tables-and-first-queries.md)). For people who write their own queries, use one role per shop and compare with `current_user`.
 - **Unique keys look at all rows.** If `email` must be unique across all shops, shop 2 gets an error when it adds a customer whom shop 1 already has. It has just learned something. Make the key (`shop_id`, `email`).
 - **Views** normally run with the rights and policies of their owner. Create them `WITH (security_invoker = true)` if the reader's own policies should count ([manual](https://www.postgresql.org/docs/current/sql-createview.html)).
 
@@ -202,7 +203,7 @@ Example values: a database of 200 GB, copied back at 100 MB per second. The copy
 | Check, and switch over | 20 |
 | **total** | **158** |
 
-That is 2 hours and 38 minutes. If somebody promised one hour, you now know before the bad day that it is false. The table also shows what to improve. A base backup every 6 hours would cut the third line to at most 36 minutes.
+That is 2 hours and 38 minutes. If somebody promised one hour, you now know before the bad day that it is false. The table also shows what to improve. With a base backup every 6 hours, there are never much more than 6 hours of changes to repeat, so the third line falls to about 36 minutes at worst (a little more, because the newest backup may not be finished).
 
 ## 5. Back to 14:29
 
@@ -251,7 +252,7 @@ To restore, copy the base backup into an empty data folder on the second machine
 
 The steps are from the manual's page on [continuous archiving](https://www.postgresql.org/docs/current/continuous-archiving.html). `archive_timeout` limits how old unsaved changes can get on a quiet day. The archive must be on another machine, best in another account.
 
-`pg_dump` is a different tool. It writes out one database as it was at one moment, which is good for a small shop. There is no log to continue from, so you cannot go to 14:29. It also leaves out the roles, which [`pg_dumpall` saves](https://www.postgresql.org/docs/current/app-pgdump.html). Many teams use a tool such as [pgBackRest](https://pgbackrest.org/), or the managed database of their cloud. Then your job is to know its settings and to test it.
+`pg_dump` is a different tool. It writes out one database as it was at one moment, which is good for a small shop. There is no log to continue from, so you cannot go to 14:29. It also leaves out the roles, which [`pg_dumpall` saves](https://www.postgresql.org/docs/current/app-pgdump.html). Many teams use a tool such as [pgBackRest](https://pgbackrest.org/) (actively maintained: version 2.60.2 came out on 21 December 2026), or the managed database of their cloud. Then your job is to know its settings and to test it.
 
 ## 6. Where the backup lives
 

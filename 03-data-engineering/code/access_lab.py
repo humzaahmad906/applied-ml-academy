@@ -171,7 +171,7 @@ def copy_of(db):
 
 
 def play_the_day():
-    """One order every 5 minutes, and a DELETE without WHERE for shop 2 at 14:30."""
+    """One order every 5 minutes, and a DELETE of all orders of shop 2 at 14:30."""
     db = sqlite3.connect(":memory:", isolation_level=None)
     db.execute("CREATE TABLE orders (order_id INTEGER PRIMARY KEY, shop_id INTEGER, minute INTEGER, pence INTEGER)")
     log, truth, base = [], {}, None
