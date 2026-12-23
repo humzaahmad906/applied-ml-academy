@@ -24,7 +24,7 @@ Read this:
 
 > Lily found a red ball under the bed. It was old and a bit flat, and the dog had chewed one side of it. She picked it up and ran to the garden. "Look!" said ___
 
-You know who is speaking. The name is about forty words back.
+You know who is speaking. The name is more than thirty words back.
 
 The bigram model of [lesson 6.1](01-bigram-model.md) cannot do this, because it sees one token. We would like a model that reads a text of any length, uses the same weights at every position, and carries what matters forward.
 
@@ -127,7 +127,7 @@ The diagonal part stretches a vector by at most 1. $W$ stretches it by at most i
 
 ### What this does to learning
 
-The gradient for $W$ is a sum over all the steps where $W$ was used. The nearby steps still give healthy terms, and the *far* ones become invisible next to them. So the loss goes down and the training looks fine. The network learns that "the" is followed by a noun. It never learns that "Lily" forty words ago decides the next word. **A vanishing gradient does not look like a bug. It looks like a model that is a bit disappointing.**
+The gradient for $W$ is a sum over all the steps where $W$ was used. The nearby steps still give healthy terms, and the *far* ones become invisible next to them. So the loss goes down and the training looks fine. The network learns that "the" is followed by a noun. It never learns that "Lily" thirty words ago decides the next word. **A vanishing gradient does not look like a bug. It looks like a model that is a bit disappointing.**
 
 ## 4. The easy half: clipping
 
@@ -303,7 +303,7 @@ Look for the distance at which each network falls to 0.125, and at the spread be
 
 > Run it yourself: `python rnn_lab.py stories --data-dir ../data`
 
-It reads the data and tokenizer exactly as lesson 6.8 does. The score is the validation loss, next to the bigram loss.
+It reads the data and tokenizer exactly as lesson 6.8 does. The score is the validation loss, next to the bigram loss, with the bigram's alpha chosen on training ids as in lesson 6.8.
 
 - **Compare the gap between models with the spread over seeds.** If the ranges overlap, you cannot name a winner.
 - **If the LSTM is close to the transformer, or ahead, say so.** This is possible. The stories are short, the window is 256 tokens and the budget is small.

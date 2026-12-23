@@ -220,7 +220,7 @@ class RecurrentLM(nn.Module):
 
 def stories(args):
     """The same tokens, data and loop as lesson 6.8 (train_lab.py), for three kinds of model."""
-    from bigram_lab import bigram_perplexity
+    from bigram_lab import ALPHAS, bigram_perplexity
     from block_lab import Config, TinyLM
     from train_lab import evaluate, load_ids, load_tokenizer, train
 
@@ -229,7 +229,9 @@ def stories(args):
     val_ids = load_ids(args.data_dir, "valid", 5)
     windows = min(1024, (len(val_ids) - 1) // 256)
     scored = val_ids[:windows * 256 + 1].tolist()                       # the tokens every model is scored on
-    log.info("bigram loss %.4f", math.log(bigram_perplexity(train_ids.tolist(), scored, len(vocab))))
+    ids, cut = train_ids.tolist(), int(0.95 * len(train_ids))           # alpha is chosen on training ids
+    alpha = min(ALPHAS, key=lambda a: bigram_perplexity(ids[:cut], ids[cut:], len(vocab), a))
+    log.info("bigram loss %.4f, alpha %s", math.log(bigram_perplexity(ids, scored, len(vocab), alpha)), alpha)
 
     makers = {kind: (lambda k=kind, n=layers, w=width: RecurrentLM(k, len(vocab), w, n), rate)
               for kind, layers, width, rate in LANGUAGE_MODELS}

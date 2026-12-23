@@ -158,7 +158,7 @@ $$
 
 for $T$ tokens. Tokens that arrive after the buffer is full are **dropped**: the layer adds nothing for them, and they continue through the residual connection unchanged.
 
-**By hand.** 8 tokens, 4 experts, $k = 1$, and the loads are $[4, 2, 1, 1]$. With a factor of 1.0, the capacity is 2, so expert 1 drops 2 tokens. With 1.5, the capacity is 3, so it drops 1. But now the buffers have $4 \times 3 = 12$ places for 8 tokens, so a third of the work is padding. A larger factor drops less and wastes more.
+**By hand.** 8 tokens, 4 experts, $k = 1$, and the loads are $[4, 2, 1, 1]$. With a factor of 1.0, the capacity is 2, so expert 1 drops 2 tokens. With 1.5, the capacity is 3, so it drops 1. But now the buffers have $4 \times 3 = 12$ places and hold 7 tokens, so 5 of the 12 places are padding. A larger factor drops less and wastes more.
 
 `check` builds such a case on purpose, and confirms that the dropped tokens get zeros from the layer. Our lab runs with no capacity limit, so nothing is dropped. Small models can afford that.
 
@@ -227,7 +227,7 @@ To test the z-loss, add `--z 0.001` and compare the loss curves for spikes.
 
 **1. By hand.** Four experts, $f = [0.4, 0.3, 0.2, 0.1]$, and $P = f$. Find the balancing loss before $\alpha$. (Answer: $4 \times (0.16 + 0.09 + 0.04 + 0.01) = 1.2$.)
 
-**2. By hand.** Mixtral, but with 16 experts and 2 active. Find the total and the active count. (Answer: the experts become $16 \times 32 \times 176{,}160{,}768 = 90.19$ billion, so about 91.79 billion total. The active count does not change: 12.88 billion.)
+**2. By hand.** Mixtral, but with 16 experts and 2 active. Find the total and the active count. (Answer: the experts become $16 \times 32 \times 176{,}160{,}768 = 90.19$ billion, so about 91.80 billion total. The active count does not change: 12.88 billion.)
 
 **3. By hand.** 12 tokens, 3 experts, $k = 1$, capacity factor 1.0. The loads are $[7, 3, 2]$. How many tokens are dropped, and what share of the buffer places is empty? (Answer: capacity 4, so 3 dropped. The places hold $4 + 3 + 2 = 9$ of 12, so a quarter are empty.)
 

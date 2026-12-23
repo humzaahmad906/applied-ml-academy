@@ -84,7 +84,8 @@ def step_speed(args, warm=5, steps=20):
             if i == warm:
                 sync(device)
                 start = time.perf_counter()
-            logits, _ = model(x[:, :-1])
+            with torch.autocast(device, dtype=torch.bfloat16, enabled=device == "cuda"):     # as train() does
+                logits, _ = model(x[:, :-1])
             F.cross_entropy(logits.float().reshape(-1, VOCAB), x[:, 1:].reshape(-1)).backward()
             opt.step()
             opt.zero_grad(set_to_none=True)
