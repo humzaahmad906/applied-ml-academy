@@ -140,7 +140,7 @@ Use the heatmap to *get* an idea, and a comparison, such as our three systems, t
 Write one cause for each photo: look-alike breed, background, bad mask, pet small or cut off, odd pose or light, doubtful label, other. Then count.
 
 - **Mostly look-alikes.** No trick with the background will help. Larger crops or more photos of those breeds might.
-- **Mostly small or cut off.** Our centre crop may remove part of the animal. You could use the mask to crop around the pet.
+- **Mostly small or cut off.** Our centre crop may remove part of the animal. You could crop around the mask.
 - **Mostly bad masks.** Improve the U-Net, or ship "full".
 
 If you change something, go back to step 3. The test photos are still closed.
@@ -165,7 +165,7 @@ The test uses the 3,669 official test photos, the saved system and the saved thr
 | around 0 | around 0 | On this data the background neither helps nor hurts. Ship "full" |
 | clearly below 0 | below 0 | The background, or the shape of the cut-out, matters. Model A uses something that B cannot see |
 
-The last row needs care. "The background helps" can be good or bad news. The test photos come from the same source as the training photos, so a shortcut that works in one works in the other. This test **cannot** tell honest help from a shortcut. For that you need photos from another place, such as the shelter's own.
+The last row needs care. "The background helps" can be good or bad news. The test photos come from the same source as the training photos, so this test **cannot** tell honest help from a shortcut. For that you need photos from another place, such as the shelter's own.
 
 ### How to read "not sure"
 
