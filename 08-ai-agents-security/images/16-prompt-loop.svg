@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Pick a prompt from the pool, run three training tasks, let an editor model rewrite it from the failures, run the same three tasks again, and only if it is better score it on all choice tasks and add it to the pool.">
+<rect width="780" height="300" fill="#ffffff"/>
+<g stroke-width="1.5">
+<rect x="20" y="50" width="160" height="66" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a"/>
+<rect x="220" y="50" width="160" height="66" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0"/>
+<rect x="420" y="50" width="160" height="66" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230"/>
+<rect x="620" y="50" width="140" height="66" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0"/>
+<rect x="220" y="190" width="360" height="66" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894"/>
+</g>
+<g font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">
+<text x="100" y="79">Pool of prompts</text><text x="300" y="79">Run 3 train tasks</text><text x="500" y="79">Editor model</text><text x="690" y="79">Same 3 tasks</text><text x="400" y="219">Score on all choice tasks</text>
+</g>
+<g font-size="12" fill="#191919" text-anchor="middle">
+<text x="100" y="98">pick from the front</text><text x="300" y="98">keep failures and reasons</text><text x="500" y="98">writes a new prompt</text><text x="690" y="98">with the new prompt</text><text x="400" y="238">the expensive step: only for survivors</text>
+</g>
+<g stroke="#666666" stroke-width="1.5" fill="none">
+<path d="M180 83 H212"/><path d="M380 83 H412"/><path d="M580 83 H612"/><path d="M690 116 V223 H588"/><path d="M220 223 H100 V124"/>
+</g>
+<g fill="#666666">
+<path d="M211 78 L211 88 L220 83 Z"/><path d="M411 78 L411 88 L420 83 Z"/><path d="M611 78 L611 88 L620 83 Z"/><path d="M589 218 L589 228 L580 223 Z"/><path d="M95 125 L105 125 L100 116 Z"/>
+</g>
+<g font-size="12" fill="#666666">
+<text x="682" y="160" text-anchor="end">better: go on. Not better: drop it.</text><text x="110" y="160">add it to the pool</text>
+<text x="390" y="285" text-anchor="middle">Repeat until the budget of runs is used up. The test tasks are not in this picture.</text>
+</g>
+</svg>
