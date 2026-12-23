@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+  <title id="t">What already exists in the second region</title>
+  <desc id="d">Concept drawing with four rows. Backup and restore has only copies. Pilot light also has network, roles and services. Warm standby also has one of four machines. Active in both has all four machines.</desc>
+  <rect width="760" height="290" fill="#ffffff"/>
+  <text x="20" y="28" font-weight="bold" fill="#22303c">What exists in region B before the bad day</text>
+  <g font-size="12" fill="#55626e" text-anchor="middle"><text x="250" y="56">copies</text><text x="410" y="56">network, roles, services</text><text x="620" y="56">machines that serve</text></g>
+  <text x="20" y="93" fill="#22303c">Backup and restore</text>
+  <rect x="190" y="68" width="120" height="38" rx="5" fill="#b9dcc3" stroke="#4d8f61"/>
+  <rect x="330" y="68" width="160" height="38" rx="5" fill="#ffffff" stroke="#b8bfc6" stroke-dasharray="4 3"/>
+  <rect x="510" y="68" width="46" height="38" rx="5" fill="#ffffff" stroke="#b8bfc6" stroke-dasharray="4 3"/>
+  <rect x="566" y="68" width="46" height="38" rx="5" fill="#ffffff" stroke="#b8bfc6" stroke-dasharray="4 3"/>
+  <rect x="622" y="68" width="46" height="38" rx="5" fill="#ffffff" stroke="#b8bfc6" stroke-dasharray="4 3"/>
+  <rect x="678" y="68" width="46" height="38" rx="5" fill="#ffffff" stroke="#b8bfc6" stroke-dasharray="4 3"/>
+  <text x="20" y="145" fill="#22303c">Pilot light</text>
+  <rect x="190" y="120" width="120" height="38" rx="5" fill="#b9dcc3" stroke="#4d8f61"/>
+  <rect x="330" y="120" width="160" height="38" rx="5" fill="#b9dcc3" stroke="#4d8f61"/>
+  <rect x="510" y="120" width="46" height="38" rx="5" fill="#ffffff" stroke="#b8bfc6" stroke-dasharray="4 3"/>
+  <rect x="566" y="120" width="46" height="38" rx="5" fill="#ffffff" stroke="#b8bfc6" stroke-dasharray="4 3"/>
+  <rect x="622" y="120" width="46" height="38" rx="5" fill="#ffffff" stroke="#b8bfc6" stroke-dasharray="4 3"/>
+  <rect x="678" y="120" width="46" height="38" rx="5" fill="#ffffff" stroke="#b8bfc6" stroke-dasharray="4 3"/>
+  <text x="20" y="197" fill="#22303c">Warm standby</text>
+  <rect x="190" y="172" width="120" height="38" rx="5" fill="#b9dcc3" stroke="#4d8f61"/>
+  <rect x="330" y="172" width="160" height="38" rx="5" fill="#b9dcc3" stroke="#4d8f61"/>
+  <rect x="510" y="172" width="46" height="38" rx="5" fill="#b9dcc3" stroke="#4d8f61"/>
+  <rect x="566" y="172" width="46" height="38" rx="5" fill="#ffffff" stroke="#b8bfc6" stroke-dasharray="4 3"/>
+  <rect x="622" y="172" width="46" height="38" rx="5" fill="#ffffff" stroke="#b8bfc6" stroke-dasharray="4 3"/>
+  <rect x="678" y="172" width="46" height="38" rx="5" fill="#ffffff" stroke="#b8bfc6" stroke-dasharray="4 3"/>
+  <text x="20" y="249" fill="#22303c">Active in both</text>
+  <rect x="190" y="224" width="120" height="38" rx="5" fill="#b9dcc3" stroke="#4d8f61"/>
+  <rect x="330" y="224" width="160" height="38" rx="5" fill="#b9dcc3" stroke="#4d8f61"/>
+  <rect x="510" y="224" width="46" height="38" rx="5" fill="#b9dcc3" stroke="#4d8f61"/>
+  <rect x="566" y="224" width="46" height="38" rx="5" fill="#b9dcc3" stroke="#4d8f61"/>
+  <rect x="622" y="224" width="46" height="38" rx="5" fill="#b9dcc3" stroke="#4d8f61"/>
+  <rect x="678" y="224" width="46" height="38" rx="5" fill="#b9dcc3" stroke="#4d8f61"/>
+  <text x="20" y="280" font-size="12" fill="#55626e">Green: is there and waits. Dashed: must be made while the users wait.</text>
+</svg>

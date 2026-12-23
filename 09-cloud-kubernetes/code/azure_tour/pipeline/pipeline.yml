@@ -1,0 +1,39 @@
+# Written from the documentation. Never submitted.
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: triage
+settings:
+  default_compute: azureml:serverless
+  continue_on_step_failure: false
+inputs:
+  labelled: {type: uri_file, path: ../data/labelled.jsonl}
+  strength: 1.0
+outputs:
+  model: {type: uri_folder}
+jobs:
+  split:
+    type: command
+    code: ./src
+    command: python steps.py split --data ${{inputs.data}} --out ${{outputs.split}}
+    environment: azureml://registries/azureml/environments/sklearn-1.5/labels/latest
+    resources: {instance_type: Standard_F2s_v2}
+    limits: {timeout: 900}
+    inputs: {data: "${{parent.inputs.labelled}}"}
+    outputs: {split: {type: uri_folder}}
+  train:
+    type: command
+    code: ./src
+    command: python steps.py train --split ${{inputs.split}} --out ${{outputs.model}} --strength ${{inputs.strength}}
+    environment: azureml://registries/azureml/environments/sklearn-1.5/labels/latest
+    resources: {instance_type: Standard_F2s_v2}
+    limits: {timeout: 900}
+    inputs: {split: "${{parent.jobs.split.outputs.split}}", strength: "${{parent.inputs.strength}}"}
+    outputs: {model: "${{parent.outputs.model}}"}
+  check:
+    type: command
+    code: ./src
+    command: python steps.py check --split ${{inputs.split}} --model ${{inputs.model}} --margin 0.10
+    environment: azureml://registries/azureml/environments/sklearn-1.5/labels/latest
+    resources: {instance_type: Standard_F2s_v2}
+    limits: {timeout: 900}
+    inputs: {split: "${{parent.jobs.split.outputs.split}}", model: "${{parent.jobs.train.outputs.model}}"}

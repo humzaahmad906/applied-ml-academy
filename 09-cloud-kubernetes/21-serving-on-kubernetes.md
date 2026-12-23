@@ -169,6 +169,39 @@ The API is only the form. Something must carry it out, a **controller**, and you
 
 Mind the size of the small side. If v2 gets 10% of 50 requests per second, that is 5 per second. One pod may be enough, but then one restart removes the whole version.
 
+### Who changes the weight? GitOps
+
+Somebody must turn 10 into 50. With `kubectl edit` from a laptop, it works, and no file says so. The next person who applies the old file turns it back.
+
+The first repair is a rule: every change goes through git, and a CI job (lesson [10.14](../10-mlops/14-ci-cd-for-models.md)) runs `kubectl apply`. Two gaps remain. The CI system now holds a key that can change your production cluster. And it acts only when someone commits, so a change by hand at noon stays unseen.
+
+**GitOps** turns the arrow around. A program *inside* the cluster reads the git repository, compares it with the cluster, and closes the gap. It is the control loop of lesson 9.17 once more, with git as the place that says what is wanted. No outside system needs a key to the cluster. **Argo CD** and [**Flux**](https://fluxcd.io/flux/concepts/) are the two common tools. For Argo CD you describe one application:
+
+```yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: {name: shop, namespace: argocd}
+spec:
+  project: default
+  source: {repoURL: https://example.com/team/deploy.git, targetRevision: main, path: shop}
+  destination: {server: https://kubernetes.default.svc, namespace: shop}
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+```
+
+The two switches are [off unless you set them](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/). `selfHeal` undoes changes made by hand. `prune` deletes what is no longer in git. Without it, a Deployment that you removed from the repository keeps its GPUs.
+
+**How long does a change take?** Argo CD looks at git at least every 3 minutes by default. Then the update itself runs. For our 4 pods, one after the other, that is about $180 + 600 = 780$ seconds in a slow case, or 13 minutes. In an emergency, know how to start the sync by hand.
+
+Four things go wrong at first:
+
+- **Two loops fight.** Git says `replicas: 4`, the autoscaler says 9, and self-heal puts it back to 4. [Leave `replicas` out](https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/) of the file if an autoscaler owns it.
+- **`rollout undo` does not last.** Go back with `git revert`.
+- **The tag `latest`.** Git stays the same while the image changes, so git no longer says what runs. Write an exact version, for the model too.
+- **Secrets.** They do not belong in git. Lesson [9.21b](21b-storage-in-kubernetes.md) shows where they go.
+
+For one service and one person, `kubectl diff` and `kubectl apply` from a clean copy of the repository are enough. GitOps pays off when several people or several clusters must stay equal.
+
 ## 6. Where does the model file come from?
 
 | Way | Good | Bad |
@@ -421,6 +454,7 @@ The eviction is refused, again and again. The machine cannot be emptied until so
 - Liveness must never depend on another system.
 - An update needs an honest readiness probe at the start of a pod, and draining at its end.
 - Replicas split traffic roughly. Gateway API weights split it exactly, and take it back quickly.
+- With GitOps, a loop in the cluster follows git. A change by hand is undone, and going back is a commit.
 - Start with a plain Deployment. Add KServe when you copy the same file for many models.
 
 **Next: [9.22 Seeing what runs](22-logs-metrics-traces.md).** The service runs and survives its updates. Now we find out what it does all day, from signals alone.

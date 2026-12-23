@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="A file in a bucket makes an event. The event starts a workflow with the steps read, score and save. Score calls the hosted model. Save writes to a table. A failed ticket goes to a second save step">
+  <defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444"/></marker></defs>
+  <rect width="760" height="300" fill="#ffffff"/>
+  <rect x="222" y="40" width="384" height="205" rx="8" fill="#f7f7f7" stroke="#888" stroke-dasharray="7 5"/>
+  <text x="414" y="62" text-anchor="middle">Step Functions workflow</text>
+  <rect x="352" y="76" width="242" height="156" rx="6" fill="#eef4fb" stroke="#4a78b0"/>
+  <text x="473" y="94" text-anchor="middle" font-size="12">for each ticket, 3 at a time</text>
+  <g fill="#fff" stroke="#4a78b0" stroke-width="1.3">
+    <rect x="238" y="110" width="92" height="46" rx="5"/><rect x="366" y="110" width="92" height="46" rx="5"/><rect x="490" y="110" width="92" height="46" rx="5"/>
+  </g>
+  <rect x="490" y="176" width="92" height="44" rx="5" fill="#fbe9e7" stroke="#b5483a"/>
+  <g fill="#e6f4ea" stroke="#3d8b57" stroke-width="1.3">
+    <rect x="14" y="110" width="80" height="46" rx="5"/><rect x="652" y="110" width="94" height="46" rx="5"/>
+  </g>
+  <rect x="120" y="110" width="78" height="46" rx="5" fill="#fff" stroke="#888"/>
+  <rect x="366" y="256" width="92" height="34" rx="5" fill="#fff6dd" stroke="#b58a1b"/>
+  <g text-anchor="middle" fill="#222">
+    <text x="54" y="137">S3 in/</text><text x="159" y="137">event rule</text><text x="284" y="137">read</text><text x="412" y="137">score</text><text x="536" y="137">save label</text><text x="536" y="202">save failure</text><text x="699" y="137">DynamoDB</text><text x="412" y="278">Bedrock</text>
+  </g>
+  <g stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M94,133 L118,133"/><path d="M198,133 L236,133"/><path d="M330,133 L364,133"/><path d="M458,133 L488,133"/><path d="M582,133 L650,133"/><path d="M412,156 L412,254"/><path d="M444,156 L488,194"/><path d="M582,198 L696,158"/>
+  </g>
+</svg>

@@ -179,6 +179,36 @@ You pay for runs, and for memory times seconds. Lesson [9.15](15-cloud-bills.md)
 
 **Limits.** Look them up before you design. Many guides still give 15 minutes for AWS Lambda, and the [current page](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) says 30. For longer work, use a container job.
 
+### A front door: the API gateway
+
+A bucket or a queue can start a function. For callers on the internet you need a web address, and somebody at the door. An **API gateway** checks the login, refuses callers who send too much, and passes each path (`/score`, `/status`) to the right function or service.
+
+How does "too much" work? Often as a **token bucket**. Say the bucket holds 20 tokens, and 10 new ones arrive per second. Each request takes one. If 50 requests come at once, 20 pass and 30 get status 429. One second later there is room for 10 more. AWS calls these numbers [targets, not hard limits](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-throttling.html), so they do not cap your bill.
+
+Two limits matter for models. AWS's HTTP API waits [at most 30 seconds, and takes at most 10 MB](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-quotas.html). If scoring takes 50 seconds, the caller gets an error while your function still works and bills. So answer at once with status 202 and a job number, put the work in a queue, and offer `/status`.
+
+And an API key is not a login. It says which customer is calling, for counting. AWS says [not to use it for access](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html). Use tokens or roles.
+
+### Several steps that remember
+
+One function reads a scan (40 seconds), the next scores it (60), a third writes the row (2). The database is away, and the third step fails. If all three are one function, a retry costs 102 seconds again. If each step's result is saved, it costs 2.
+
+A **workflow service** does this saving. You write the steps, it calls them in order, stores each result, waits and tries again. On AWS it is Step Functions. One step looks like this:
+
+```json
+"Save": {"Type": "Task", "Resource": "arn:aws:states:::lambda:invoke",
+  "Parameters": {"FunctionName": "save-row", "Payload.$": "$"},
+  "Retry": [{"ErrorEquals": ["States.ALL"], "IntervalSeconds": 10, "MaxAttempts": 3, "BackoffRate": 2}],
+  "Catch": [{"ErrorEquals": ["States.ALL"], "Next": "PutAside"}],
+  "End": true}
+```
+
+It waits 10, 20 and 40 seconds between tries, then goes to `PutAside`, the dead-letter idea again. A workflow can also wait days for a person to approve something, while no function runs.
+
+Azure's **Durable Functions** and AWS's [durable functions for Lambda](https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html) let you write the steps as normal code. After a stop, that code runs again *from the top*, and finished steps return their saved result. So the code between the steps must [do the same each time](https://learn.microsoft.com/en-us/azure/durable-task/common/durable-task-code-constraints): no clock and no random number there.
+
+A step can still run twice, if it crashes after its work and before the save. Section 4 stays true. And steps cost money: \$0.000025 [for each](https://aws.amazon.com/step-functions/pricing/) in Virginia. A million files with 5 steps are $5{,}000{,}000 \times 0.000025 = 125$ dollars. For one step, a queue is enough. Lessons [9.26b](26b-aws-for-ml.md), [9.26c](26c-azure-for-ml.md) and [9.26d](26d-google-cloud-for-ml.md) build such pipelines.
+
 ## 9. The same idea, three names
 
 | | AWS | Azure | Google Cloud |
@@ -189,6 +219,8 @@ You pay for runs, and for memory times seconds. Lesson [9.15](15-cloud-bills.md)
 | Hidden time | 30 s by default, up to 12 h | [1 minute, at most 5](https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-transfers-locks-settlement), renewable | [10 s, at most 600](https://docs.cloud.google.com/pubsub/docs/subscription-properties), can be extended |
 | Deliveries before the dead letter | [10 by default](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SetQueueAttributes.html), once you connect a second queue | [10 by default](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues), always on | [5 to 100](https://docs.cloud.google.com/pubsub/docs/dead-letter-topics), approximate, once you connect a topic |
 | Function, longest run | Lambda, 30 minutes | Functions, [no fixed limit on Flex Consumption](https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale) | Cloud Run functions, [60 minutes for HTTP, 10 for Pub/Sub events](https://docs.cloud.google.com/run/docs/configuring/request-timeout) |
+| Front door | API Gateway | [API Management](https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts) | [API Gateway](https://docs.cloud.google.com/api-gateway/docs/about-api-gateway) |
+| Several steps | Step Functions, durable functions | [Durable Functions](https://learn.microsoft.com/en-us/azure/durable-task/durable-functions/durable-functions-overview) | [Workflows](https://docs.cloud.google.com/workflows/docs/overview) |
 
 ### Where they truly differ
 
@@ -381,9 +413,11 @@ az servicebus queue create --name work --namespace-name $NAMESPACE --resource-gr
   --lock-duration PT1M --max-delivery-count 3
 az eventgrid event-subscription create --name new-files --source-resource-id $STORAGE_ID \
   --included-event-types Microsoft.Storage.BlobCreated \
-  --subject-begins-with /blobServices/default/containers/in/ \
+  --subject-begins-with /blobServices/default/containers/incoming/ \
   --endpoint-type servicebusqueue --endpoint $QUEUE_ID
 ```
+
+The container is called `incoming` and not `in`, because Azure container names need [at least 3 characters](https://learn.microsoft.com/en-us/rest/api/storageservices/naming-and-referencing-containers--blobs--and-metadata).
 
 *The trap:* the lock lasts 5 minutes at most. Longer work must renew it, and a renewal can fail.
 
