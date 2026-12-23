@@ -148,7 +148,8 @@ FastAPI runs the part before `yield` before it accepts the first request. (Newer
 
 **Read the alias once.** `load` calls `load_model` from lesson 10.13. It asks the registry for the version behind `champion` a single time, then opens the file by its number. If you ask twice, once for the file and once for the version you report, the alias can move in between. Then the answer names the wrong model.
 
-**Predict once before you open.** The last line is a test on one real row. If the model needs a column that the table does not have, the service fails now, while no customer is waiting. 
+**Predict once before you open.** The last line is a test on one real row. If the model needs a column that the table does not have, the service fails now, while no customer is waiting.
+
 There is a price for reading the alias only at the start. After a rollback in the registry, the running copies still use the bad model until you restart them. During the restart, both versions answer. This is one more reason to put the version in each answer. Write down how long a rollback takes.
 
 ### Alive and ready

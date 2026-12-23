@@ -210,7 +210,7 @@ For a pull request, GitHub checks out a merge of your branch into `main`. Its fi
 A pull request contains code that nobody has read yet. Whoever writes it decides what runs. So the question for every job is: **what could a hostile version of this code reach?**
 
 - `permissions` at the top of the file says `contents: read`. No job can write to the repository. Only two jobs add `id-token: write`, which lets them ask GitHub for a signed note and swap it for a short-lived cloud login (lesson 9.12, Secrets and keys). No password is stored.
-- `environment: training` is a named set of rules in the repository settings. There you allow only the branch `main`. The cloud role accepts only jobs from this environment.
+- `environment: training` is a named set of rules in the repository settings. There you allow only the branch `main`. The cloud role accepts only jobs from this environment. Copy the exact form of that rule from [GitHub's page](https://docs.github.com/en/actions/reference/security/oidc): in repositories created after 15 July 2026, the note also carries ID numbers, and a rule from an older guide will not match.
 - `concurrency` lets one training run at a time. A second one waits. If a third arrives, it [replaces the waiting one](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax). We want the newest code, so that is right.
 
 Our script never chooses this job for a pull request. **That is not the protection.** The request can change the script, and the workflow file as well. The lock must be in a place that the request cannot edit: the environment's branch rule and the trust policy of the cloud role. The script only saves time.

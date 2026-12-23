@@ -180,12 +180,12 @@ In practice the score jumps a little over a limit and does not land on it. This 
 
 | Failures so far | Stop, if successes are at most | Promote, if successes reach |
 |---|---|---|
-| 0 | | 77 |
-| 1 | | 131 |
-| 2 | | 185 |
+| 0 | never | 77 |
+| 1 | never | 131 |
+| 2 | never | 185 |
 | 3 | 25 | 238 |
-| 4 | 79 | |
-| 5 | 133 | |
+| 4 | 79 | 292 |
+| 5 | 133 | 346 |
 
 ### Is 77 clean requests really enough?
 
