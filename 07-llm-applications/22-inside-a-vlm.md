@@ -218,7 +218,7 @@ In this design the vision encoder and the language model already exist. Only the
 
 **Stage 2: learn to follow instructions.** Unfreeze more parts and train on questions and answers about pictures: documents, charts, photos. LLaVA trained the projector and the language model here, and kept the encoder frozen all the way.
 
-Some models add stages. The [Idefics3 paper](https://arxiv.org/abs/2408.12637) (table 3) used three before the instruction stage. The original parts were frozen in the first, and later stages trained them through LoRA, the small add-on matrices from lesson 7.14. The largest picture size grew from 364 to 1,820 pixels on a side, because small pictures are cheaper to start with.
+Some models add stages. The [Idefics3 paper](https://arxiv.org/abs/2408.12637) (table 3) used three before the instruction stage. The original parts were frozen in the first, and later stages trained them through DoRA, a variant of LoRA (lesson 7.14). The largest picture size grew from 364 to 1,820 pixels on a side, because small pictures are cheaper to start with.
 
 **What is the loss?** The same as for any language model: guess the next token, scored with cross-entropy. Only the text answer is scored. The gradient passes back through the language model into the projector, and into the encoder if it is not frozen. So if a caption can be guessed without looking, there is little reason for the picture side to improve. It is the rule from lesson 7.5: a model learns only what its task forces it to learn.
 
@@ -272,7 +272,7 @@ These pages are clean, with no folds or shadows. A good score here does not prom
 
 **1. A square photo.** A photo is 3,000 x 3,000. How many image tokens at the default setting? And if you first shrink it to 1,000 x 1,000? (Answer: 1,088 both times. Both are resized to 2,048 x 2,048, which gives 17 tiles.)
 
-**2. The bigger brother.** [SmolVLM-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct/blob/main/config.json) uses tiles of 384, patches of 14, blocks of 3 x 3 and a longest side of 1,536. How many tokens does our 1,536 x 2,048 page cost? (Answer: $384/14 = 27.4$, so 27 whole patches on each side, or 729. Dividing by 9 gives 81 tokens per tile. The page becomes 1,152 x 1,536, which is 3 columns and 4 rows, so 13 tiles with the overview and $13 \times 81 = 1{,}053$ tokens.)
+**2. The bigger brother.** [SmolVLM-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct/blob/main/config.json) uses tiles of 384, patches of 14, blocks of 3 x 3 and a [longest side](https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct/blob/main/preprocessor_config.json) of 1,536. How many tokens does our 1,536 x 2,048 page cost? (Answer: $384/14 = 27.4$, so 27 whole patches on each side, or 729. Dividing by 9 gives 81 tokens per tile. The page becomes 1,152 x 1,536, which is 3 columns and 4 rows, so 13 tiles with the overview and $13 \times 81 = 1{,}053$ tokens.)
 
 **3. A long receipt.** A receipt is 600 x 3,000. Find its size after both steps, its tokens, and how much it is stretched sideways. (Answer: step 1 gives 409.6 x 2,048, which the code makes 410 x 2,048. Step 2 rounds the width up to 512. That is 4 tiles plus the overview, $5 \times 64 = 320$ tokens, stretched by $512/410 = 1.25$. Letters shrink to $2{,}048/3{,}000 = 0.68$ of their height.)
 

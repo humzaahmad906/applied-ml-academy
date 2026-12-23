@@ -107,7 +107,7 @@ We turn the prompt and the answer into tokens **separately** and then join them.
 
 There is also a price. If the vision encoder is frozen, no gradients are needed there, so its inner results do not have to be stored. For a receipt it handles 13 tiles of 1,024 patches in 12 layers. Training it means keeping all of that in memory until the backward pass.
 
-Recipes differ. [LLaVA](https://arxiv.org/abs/2304.08485) kept its vision encoder frozen in both training stages. [Idefics3](https://arxiv.org/abs/2408.12637) trained its original parts with LoRA after the first stage. So there is no rule to copy, only a choice to test. We keep the projector frozen in every version, so that only one thing changes at a time.
+Recipes differ. [LLaVA](https://arxiv.org/abs/2304.08485) kept its vision encoder frozen in both training stages. [Idefics3](https://arxiv.org/abs/2408.12637) trained its original parts with DoRA, a variant of LoRA, after the first stage. So there is no rule to copy, only a choice to test. We keep the projector frozen in every version, so that only one thing changes at a time.
 
 ## 4. LoRA on one part or the other
 
