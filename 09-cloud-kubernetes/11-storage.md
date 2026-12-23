@@ -81,6 +81,21 @@ A **lifecycle rule** cleans up without you: "remove old versions after 7 days", 
 
 S3 is [designed for 99.999999999% durability](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html) in a year. This is about broken hardware, not about your own script deleting the wrong prefix. Versions help against a mistake. Against a stolen administrator login you need a copy in another account, with other permissions. That copy is a backup.
 
+### A copy in another region
+
+You want the data near GPUs in a second region, or safe if the first one fails (lesson [9.25b](25b-losing-a-region.md)). There are two ways.
+
+**Copy once.** `aws s3 sync s3://A s3://B` copies what is missing in B or has another size or a newer date. It is a picture of one moment, and your command must run again.
+
+**Replication.** A rule on the bucket copies each new object by itself. [Both buckets need versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html). Four things surprise people:
+
+- **Old objects are not copied.** The rule starts with the next upload. For the rest you start a [Batch Replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html) job, or one `sync`.
+- **It is not immediate.** With an extra paid option, AWS aims at 99.99% of new objects within 15 minutes.
+- **The files of one model arrive one by one.** The pointer object may be there before the weights. So a reader in region B checks that all files are present before it switches.
+- **Deletes are treated differently.** A delete marker is [not copied by default](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-what-is-isnot-replicated.html), and the deletion of one exact version never is. That is good against mistakes. But if a person asks you to delete their data, delete it in both places.
+
+**What it costs.** AWS gives \$0.02 per GB between [Oregon and Virginia](https://aws.amazon.com/s3/pricing/). For 2 TB, the first copy costs $2{,}000 \times 0.02 = 40$ dollars. If 50 GB are new each day, a month adds $50 \times 30 \times 0.02 = 30$. And you now store everything twice: another $2{,}000 \times 0.023 = 46$ a month. So copy only the prefixes that the second region needs.
+
 ## 4. Requests or bytes?
 
 Now the idle GPU. Reading everything once has two costs:
@@ -154,7 +169,21 @@ If the data fits on the local disk, write each object there when you first read 
 
 Tools such as [Mountpoint for Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint.html) show a bucket as a folder, so your code can call `open()`. They use **FUSE**, a way for a normal program to act as a file system. Every small file is still a request with its latency. Mountpoint reads files and creates new ones, but it cannot change existing files, and it has no locks. Use it to read large files in order. Do not put a database, a git folder or a Python environment on it.
 
+### A fast disk for many machines
+
 If many machines need real files at high speed, look at parallel file systems such as [FSx for Lustre](https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html). They bill also when nobody reads.
+
+The simplest shared file system is one server that every byte passes through. **Lustre** spreads the data over many servers, and a separate server knows where each file lies. The clients read from many servers at once. It can be [linked to a bucket](https://docs.aws.amazon.com/fsx/latest/LustreGuide/overview-dra-data-repo.html): you see all names, and the content is copied from the bucket [when a file is first read](https://docs.aws.amazon.com/fsx/latest/LustreGuide/preload-file-contents-hsm-dra.html). So the first epoch is still slow, unless you load the files before.
+
+**You buy speed by buying size.** AWS sells [250, 500 or 1,000 MB/s for each TiB](https://docs.aws.amazon.com/fsx/latest/LustreGuide/using-fsx-lustre.html) in its newest SSD type. Say 16 machines each read 1 GB/s, so 16,000 MB/s together:
+
+$$
+\frac{16{,}000}{250} = 64 \text{ TiB}, \qquad \frac{16{,}000}{1{,}000} = 16 \text{ TiB}
+$$
+
+Your data may have only 5 TB. You still pay for 64 or 16 TiB, every hour.
+
+**Compare with the local disk.** If each machine copies the 5 TB from the bucket at 1 GB/s, that takes 5,000 seconds, or 83 minutes, once. After that no shared disk is needed. So take Lustre when the data does not fit on the local disk, when machines change often and would copy again and again, or when all of them must write to one place. The cheaper *scratch* type keeps [no second copy](https://docs.aws.amazon.com/fsx/latest/LustreGuide/using-fsx-lustre.html) if a server fails, so the bucket must still hold the truth.
 
 ## 6. The code
 
@@ -192,6 +221,8 @@ It prints waiting and transfer for five object sizes. Find the row where waiting
 | Archive | Glacier classes | Archive | Archive |
 | Write only if unchanged | `If-Match` with ETag | `If-Match` with ETag, or a lease | `ifGenerationMatch` |
 | Bucket as a folder | Mountpoint | BlobFuse | Cloud Storage FUSE |
+| Copy to another region | Replication rule | [Object replication](https://learn.microsoft.com/en-us/azure/storage/blobs/object-replication-overview) | [Dual-region or multi-region bucket](https://docs.cloud.google.com/storage/docs/availability-durability) |
+| Fast shared disk | FSx for Lustre | [Azure Managed Lustre](https://learn.microsoft.com/en-us/azure/azure-managed-lustre/amlfs-overview) | [Managed Lustre](https://docs.cloud.google.com/managed-lustre/docs/overview) |
 
 ### Where they truly differ
 
@@ -401,6 +432,7 @@ Another writer can change the object between your comparison and your write. The
 - Loading time is waiting (requests) plus transfer (bytes). Compute both before you repair one.
 - Pack when objects are far below $L \cdot B / P$. Shuffle before you pack.
 - Conditional writes stop lost updates, because the store itself checks.
+- A replication rule copies new objects only. A fast shared disk sells speed by size.
 - Old versions and unfinished uploads bill without being seen. Set a lifecycle rule on the first day.
 
 **Next: [9.12 Secrets and keys](12-secrets-and-keys.md).** Your job reads the bucket with a role. Some services still want a password, and it must not end up in git.
