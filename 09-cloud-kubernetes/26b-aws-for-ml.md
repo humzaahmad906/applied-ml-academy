@@ -207,7 +207,7 @@ Lesson [7.6](../07-llm-applications/06-vector-search.md) explains vector search.
 | **[pgvector](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html) in Aurora** | you filter with SQL and join | half a unit, always on: $0.5 \times 0.12 \times 730 = 43.80$ dollars a month |
 | **[OpenSearch Serverless](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-scaling.html)** | keyword and vector search together, many questions | one unit, always on: $0.24 \times 730 = 175.20$ dollars a month |
 
-One million vectors with 1,024 numbers of 4 bytes are 4.1 GB, so \$0.25 a month in S3 Vectors. OpenSearch Serverless can now go to zero, too, but then the first search is a cold start.
+One million vectors with 1,024 numbers of 4 bytes are 4.1 GB, so \$0.25 a month in S3 Vectors. OpenSearch Serverless can now go to zero, too, with a cold start.
 
 **For our tickets:** one row per ticket, read by its number. That is DynamoDB. The key is the ticket plus the version of the scorer, so a new prompt writes beside the old one.
 
@@ -220,7 +220,7 @@ One million vectors with 1,024 numbers of 4 bytes are 4.1 GB, so \$0.25 a month 
 | Extra | [skips steps whose input is the same](https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-caching.html), and records which data made which model | waits for people, retries, up to one year |
 | Price of the service itself | [none](https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html), you pay for the jobs | \$0.025 per 1,000 steps |
 
-**The rule:** if the result is a *model*, take SageMaker Pipelines. If the result is *data or an action*, take Step Functions. Lesson [10.7](../10-mlops/07-a-pipeline-that-skips-work.md) builds the first kind from its ideas. We build the second.
+**The rule:** if the result is a *model*, take SageMaker Pipelines. If the result is *data or an action*, take Step Functions. Lesson [10.7](../10-mlops/07-a-pipeline-that-skips-work.md) builds the first kind. We build the second.
 
 Step Functions has [two types](https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html), and you cannot change it later. **Standard** keeps the history of each run for 90 days and bills per step. **Express** runs for at most five minutes, may run twice, and bills by time and memory. We take Standard, to *see* each step.
 
@@ -313,7 +313,7 @@ python play.py run data
 
 - `bad.jsonl` must fail as a whole, and `tickets.jsonl` must succeed.
 - With `--twice`, the second round must say "already there" for each ticket. But count the calls to the model: they double. The table is safe, the bill is not.
-- With `--refuse 99`, every call is refused. Read the status of `tickets.jsonl` and then its rows. We come back to this in section 7.
+- With `--refuse 99`, every call is refused. Read the status of `tickets.jsonl`, then its rows. Section 7 comes back to this.
 
 ### Deploy
 
@@ -366,7 +366,7 @@ Assume 400 tokens in, 20 out, and 1.5 seconds per call in a function with 256 MB
 | Table | $1000 \times 0.000000625$ | \$0.001 |
 | **Total** | | **\$0.269** |
 
-Look at the second line: *steering* the work costs 40% as much as the model. For this lab the first 4,000 steps a month are free. For a million tickets, put ten tickets into one step.
+*Steering* the work costs 40% as much as the model. For this lab the first 4,000 steps a month are free. For a million tickets, put ten tickets into one step.
 
 ### Your own model instead
 
@@ -374,7 +374,7 @@ Only `Score` changes. Let it call a SageMaker AI endpoint, or let the workflow s
 
 ## 7. Logs and alarms
 
-The functions write JSON logs, so each field can be asked for by its name. The language is **Logs Insights**. Read it from top to bottom, like a pipe in the shell:
+The functions write JSON logs, so each field can be asked for by its name. The language is **Logs Insights**. Read it from top to bottom:
 
 ```bash
 ask() {
@@ -392,7 +392,7 @@ ask 'filter level = "ERROR" | stats count(*) as errors by errorType'
 
 The first gives, for each five minutes, the calls, the tokens and the time that 95% of the calls stay under. Tokens times price is the cost of the model, today and not tomorrow. The second says *what* goes wrong. A query costs \$0.005 per GB that it reads, so keep the time window short.
 
-By default, Bedrock [does not log](https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html) prompts and answers. If you turn that on, decide first who may read these private texts, and for how long they stay.
+By default, Bedrock [does not log](https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html) prompts and answers. Before you turn that on, decide who may read these private texts.
 
 ### Two alarms, because one is blind
 
@@ -414,7 +414,7 @@ To repair failed tickets, upload the same file again. The condition lets the wor
 
 **EFA** (Elastic Fabric Adapter) is a network card for training on many machines. It lets the machines exchange gradients [without the normal network path](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html) through the operating system. One rule decides your design: EFA traffic cannot cross zones. So all machines of one training must be in one zone, and you need the capacity *there* ([9.20](20-batch-and-training.md)).
 
-**API Gateway** puts a web address before your functions ([9.13](13-queues-and-functions.md)). For language models there is one more thing to know. The cheap HTTP API (\$1 per million requests) ends after 30 seconds. The REST API (\$3.50) can [stream](https://docs.aws.amazon.com/apigateway/latest/developerguide/response-transfer-mode.html) the answer for up to 15 minutes. So a chat that shows words as they come needs the REST type.
+**API Gateway** puts a web address before your functions ([9.13](13-queues-and-functions.md)). The cheap HTTP API (\$1 per million requests) ends after 30 seconds. The REST API (\$3.50) can [stream](https://docs.aws.amazon.com/apigateway/latest/developerguide/response-transfer-mode.html) the answer for up to 15 minutes. So a chat that shows words as they come needs the REST type.
 
 ## 9. Where it breaks
 
