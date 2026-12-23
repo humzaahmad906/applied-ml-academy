@@ -1,7 +1,5 @@
 # Every lesson in the series
 
-Course 6 (LLMs from Scratch) is still being planned: name it as "course 6 (topic)".
-
 ## Course 1: Python and Software Engineering
 
 - 1.1 Your first program
@@ -155,6 +153,37 @@ Course 6 (LLMs from Scratch) is still being planned: name it as "course 6 (topic
 - 5.26 Policy gradients derived
 - 5.27 Actor-critic and PPO
 - 5.28 Final project: an agent that sees
+
+## Course 6: LLMs from Scratch
+
+- 6.1 Counting: the bigram model
+- 6.2 A byte-level BPE tokenizer
+- 6.3 From counts to a trained model
+- 6.4 Attention by hand
+- 6.5 Many heads and positions: RoPE and long context
+- 6.6 The transformer block
+- 6.7 Counting the cost: FLOPs and memory
+- 6.8 Training the model
+- 6.9 Choosing the next token
+- 6.10 The KV cache
+- 6.11 Project 1: a story model from scratch
+- 6.12 Fast attention
+- 6.13 Smaller attention: MQA, GQA, MLA, windows
+- 6.14 Before attention: recurrent networks, LSTM and seq2seq
+- 6.15 Linear attention, state space models and hybrids
+- 6.16 Mixture of experts
+- 6.17 Project 2: faster and better
+- 6.18 Scaling laws
+- 6.19 Data for pretraining
+- 6.20 Training on many GPUs in PyTorch
+- 6.21 Quantised inference
+- 6.22 Serving internals
+- 6.23 Speculative decoding and multi-token prediction
+- 6.24 From base model to assistant: the theory
+- 6.25 Distillation
+- 6.26 Reasoning models and test-time compute
+- 6.27 Evaluating a base model
+- 6.28 Final project
 
 ## Course 7: LLM Applications
 
