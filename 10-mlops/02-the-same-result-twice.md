@@ -263,7 +263,7 @@ The script first checks that both runs scored the same customers, on the same Mo
 
 **3. The same score.** One customer buys and one does not. Run A gives the buyer 0.3 and the other one 0.6. Run B gives the buyer 0.96. Which chance must run B give the other one, so that both runs have the same log loss? Who is lowest in each run? (Answer: run A gives $0.3 \times 0.4 = 0.12$ to what happened. Run B needs $0.12/0.96 = 0.125$, so the other one gets 0.875. In run A the buyer is lowest, in run B the other one is. The score is the same, and the call goes to somebody else.)
 
-**4. Find the hidden input.** Add a feature to a copy of the script that uses `pd.Timestamp.now()`. Does the fingerprint notice between two runs? Which row of the experiment does?
+**4. Find the hidden input.** Add a feature to a copy of the script that uses `pd.Timestamp.now()`. Does the fingerprint notice between two runs? Which row of the experiment can? (Answer: the fingerprint does not. The code is the same text in both runs. The row "nothing changed" can, because it trains twice at different moments. But if the feature is, say, the days from `as_of` to now, both runs differ only by a tiny equal shift in every row, and neither trees nor a scaled logistic regression care about that. So the row may stay clean. Search the code for `now` as well.)
 
 **5. Harder.** Create two environments with different versions of scikit-learn, for example with `uv run --with "scikit-learn==1.8.0"` and one other version. Save the predictions in both and compare. If they differ, read the change log of the newer version and find the reason.
 

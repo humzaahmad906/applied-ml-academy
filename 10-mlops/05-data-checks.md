@@ -179,7 +179,7 @@ Three parts need a word.
 
 **Missing days.** The file for the week ends on Saturday evening. Is Sunday missing, or is the shop closed on Sundays? The training data knows: `broken_calendar` finds the weekdays on which the shop traded at least 80% of the time, and asks for those.
 
-But it can only do so if it knows when the batch *should* end. That is `until`, for our list Monday 00:00. The data cannot tell you this. **So always give `until` when you know it.** Without it, the function can only notice a weekday that is absent from a batch of about a week or more.
+But it can only do so if it knows when the batch *should* end. That is `until`, for our list Monday 00:00. The data cannot tell you this. **So always give `until` when you know it.** Without it, the function can only compare weekdays: once a batch holds at least four different ones, it reports every usual weekday that is absent. That finds a missing Sunday in a full week, but it also rings falsely for a batch that runs from Thursday to Sunday.
 
 **Prices.** The check compares each price with the usual price of the *same product* in training, and counts the lines that are more than 10 times away:
 

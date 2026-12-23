@@ -101,7 +101,7 @@ How often do two neighbours agree? Take an invented customer who buys at a stead
 
 So anyone who can look up last week's row is right 85% of the time, for a customer who is a pure coin flip. For two labels at least 30 days apart, the same sum gives $0.25 + 0.25 = 0.50$, and the trick is worthless.
 
-**The features work like a name tag.** To use this trick, the model must find the matching row, and it has no customer number. But if nothing entered or left her 90 days between the two Mondays, `spend_90d` is the same number down to the penny, and so are `orders_90d` and `items_per_order`. A flexible model such as boosted trees can cut out a tiny region around that exact spend, and store its label there. Logistic regression has one weight per feature and cannot store single customers. So the leak favours the flexible model, and a random split can make you *choose the wrong model*.
+**The features work like a name tag.** To use this trick, the model must find the matching row, and it has no customer number. But if nothing entered or left her 90 days between the two Mondays, `spend_90d` is the same number down to the penny, and so are `orders_90d` and `items_per_order`. A flexible model such as boosted trees can cut out a tiny region around that exact spend, and store its label there. (Our model puts at least 20 rows in every end leaf by default. That weakens the trick, but one customer often fills many of those rows alone.) Logistic regression has one weight per feature and cannot store single customers. So the leak favours the flexible model, and a random split can make you *choose the wrong model*.
 
 **Would it be enough to keep each customer on one side?** That is a **group split**. It removes the name tag, but not time: the model could still learn from autumn 2010 to predict spring 2010. It also tests on people the model has never seen, while on a real Monday we know many of them. The honest test copies real use: learn from the past, predict the next weeks.
 
@@ -118,7 +118,7 @@ The rule: **the last training label must be closed when the next part begins.**
 - 28 March + 30 days = 27 April. Before 2 May, so this Monday may be used.
 - 4 April + 30 days = 4 May. Two days too late.
 
-So the last training Monday is 28 March, and four Mondays (4, 11, 18 and 25 April) are used by nobody. They are the gap. A model that predicts 90 days ahead would lose about 13 weeks.
+So the last training Monday is 28 March, and four Mondays (4, 11, 18 and 25 April) are used by nobody. They are the gap. A model that predicts 90 days ahead would lose 12 Mondays.
 
 The gap exists in real life too. On any Monday, the newest row a model can learn from is at least 30 days old, however fast your computers are. This comes back in lesson 10.23, on retraining.
 
@@ -255,7 +255,7 @@ The test weeks stay closed until you have one candidate.
 
 **2. Move the horizon.** The team wants to predict 60 days ahead. Validation still starts on 2 May 2011. What is the last Monday you may train on? (Answer: the label must be closed by 2 May, so the snapshot may be at most 3 March. The last Monday before that is 28 February 2011, which closes on 29 April.)
 
-**3. Harder: test for the future.** Write a test that takes 20 random Mondays, calls `snapshot` on all orders and on the orders before that Monday, and demands equal results. Then add a leak on purpose: take the country from the customer's last order in the whole file. Does your test catch it?
+**3. Harder: test for the future.** Write a test that takes 20 random Mondays, calls `snapshot` on all orders and on the orders before that Monday, and demands equal results. Then add a leak on purpose: take the country from the customer's last order in the whole file. Does your test catch it? (Answer: only if some customer orders from another country after one of the 20 Mondays. Then the full file gives the later country and the cut file the earlier one. If few customers ever change country, the test can pass although the leak is there. So test on a small invented table too, in which one customer moves after the Monday. A test finds a leak only when the leak changes a number.)
 
 ## Check yourself
 

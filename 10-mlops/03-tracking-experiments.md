@@ -257,7 +257,7 @@ One caution. The two gains come from different months. A smaller gain on test ca
 
 **3. Shrink it.** The true gains are spread with $\tau = 0.003$ and the noise is $\sigma = 0.003$. The winner shows 0.008. What is your best guess? What happens to it when you collect four times as many customers? (Answer: the share is $9/(9 + 9) = 0.5$, so 0.004. Four times the customers cut $\sigma$ in half, to 0.0015. The share becomes $9/(9 + 2.25) = 0.8$, so you may believe most of what you see.)
 
-**4. Watch it happen.** Change `search` so that all 20 "settings" are the default ones, and each gets random early stopping with its own seed. Now you know that no setting is better by design. How large is the winning gain on validation, and what is left of it on test?
+**4. Watch it happen.** Change `search` so that all 20 "settings" are the default ones, and each gets random early stopping with its own seed. Let the old model use early stopping too, with yet another seed, or you also measure what early stopping does. Now you know that no setting is better by design. How large is the winning gain on validation, and what is left of it on test?
 
 **5. Harder.** Add a field `parent` to runs that were made by changing an earlier one, and write a function that prints the family tree of a run with the reasons. Use it to answer: which idea led to the model we have now?
 

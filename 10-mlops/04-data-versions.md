@@ -146,9 +146,9 @@ $$
 48 + 29 \times 4 = 164 \text{ MB}
 $$
 
-Still cheap. If late lines hit ten different months each day, most of the advantage is gone. **What counts is how many files a normal day touches.**
+Still cheap. If late lines hit ten older months each day, eleven files change, and the store needs $48 + 29 \times 22 = 686$ MB. Almost half of the full copies is back. **What counts is how many files a normal day touches.**
 
-**So why not one file per day?** Small files bring their own cost. Every Parquet file carries its own description of columns and pages, and compression works better on many rows at once (lesson 3.16, Inside a column file). And two years of daily files are more than 700 files to open. A month is a sensible first choice here.
+**So why not one file per day?** Small files bring their own cost. Every Parquet file carries its own description of columns and pages, and compression works better on many rows at once (lesson 3.16, Inside a column file). And two years of daily files are hundreds of files to open. A month is a sensible first choice here.
 
 ## 5. When the hash changes and the data does not
 
