@@ -1,0 +1,47 @@
+# One queued training job. lab.py fills in the names after the dollar signs.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: train-$name
+  namespace: ama
+  labels:
+    kueue.x-k8s.io/queue-name: training
+spec:
+  backoffLimit: 4
+  # Wait until the old pod is gone. Two pods must never write one checkpoint.
+  podReplacementPolicy: Failed
+  template:
+    metadata:
+      labels: {app: train}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: train
+          image: model-service:1.0.0
+          imagePullPolicy: Never
+          command: ["python", "model.py", "--epochs", "$epochs"]
+          env:
+            - {name: MODEL_VERSION, value: "$version"}
+            - {name: MODEL_PATH, value: /model/$name/model.json}
+            - {name: CHECKPOINT_DIR, value: /model/$name/checkpoint}
+            - {name: EPOCH_SECONDS, value: "$epoch_seconds"}
+          resources:
+            requests: {cpu: "1", memory: 512Mi}
+            limits: {memory: 1Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: models, mountPath: /model}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: models
+          persistentVolumeClaim: {claimName: models}
+        - name: tmp
+          emptyDir: {}
