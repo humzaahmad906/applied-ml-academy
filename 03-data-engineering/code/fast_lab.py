@@ -1,4 +1,4 @@
-"""Lab for lesson 3.14. Not run yet at full size; the functions were checked on tiny inputs only.
+"""Lab for lesson 3.14. Run at full size on 23 December 2026 without the DuckDB part, which has never been run.
 
 Part 1 computes qty x price for each row in three ways, in memory.
 Part 2 answers one question from a large CSV file in up to five ways. Each way runs in

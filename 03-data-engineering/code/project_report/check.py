@@ -1,4 +1,4 @@
-"""Not run yet on the full shop, tested on small inputs only. Plant faults, run report.py, and score it against the truth.
+"""Plant faults, run report.py, and score it against the truth.
 
 python check.py            # seed 7, for building
 python check.py --seed 21  # a seed you have not used, for the final score

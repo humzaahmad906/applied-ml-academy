@@ -13,7 +13,7 @@ By the end you will be able to:
 
 **You need:** lessons 3.1 to 3.14, above all [3.9 on designing tables](09-schema-design.md) and [3.11 on cleaning](11-look-then-clean.md). **Time:** about a day.
 
-The code is in [`code/project_report/`](code/project_report/). `report.py` is the product. `check.py` is the test. **They have not been run on the full shop yet**, so this lesson gives no scores. You fill in the form in section 7.
+The code is in [`code/project_report/`](code/project_report/). `report.py` is the product. `check.py` is the test. This lesson gives no scores: you fill in the form in section 7.
 
 ## 1. The task
 
@@ -205,7 +205,7 @@ $$
 
 We count orders and not units, because three pots in one basket are one decision.
 
-Two warnings belong next to this list. First, we test 30 products. With a limit of two standard deviations, a product that has not changed is listed about 2.5% of the time, so we expect $30 \times 0.025 = 0.75$ false names. Second, a plant shop has seasons. One year of data cannot separate a season from a decline. Say so.
+Two warnings belong next to this list. First, we test 30 products. With a limit of two standard deviations, a product that has not changed is listed about 2.3% of the time (the upper tail of a normal curve), so we expect $30 \times 0.023 \approx 0.7$ false names. Second, a plant shop has seasons. One year of data cannot separate a season from a decline. Say so.
 
 ## 7. Score it and write the report
 

@@ -1,4 +1,4 @@
-"""Not run yet on the full shop, tested on small inputs only. Messy CSV export in, strict database and one-page report out.
+"""Messy CSV export in, strict database and one-page report out.
 
 python report.py exports/ shop.db report.md
 """

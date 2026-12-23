@@ -14,7 +14,7 @@ By the end you will be able to:
 
 **You need:** lessons [3.10](10-dataframes.md) and [3.12](12-group-merge-reshape.md). **Time:** about 2 hours with the lab.
 
-The code is in [`code/fast_lab.py`](code/fast_lab.py). It has not been run at full size for this lesson, so we state no speeds. You will measure them on your own machine.
+The code is in [`code/fast_lab.py`](code/fast_lab.py). We state no speeds, because they depend on the machine and the file. You will measure them on your own.
 
 ## 1. The slow script
 
