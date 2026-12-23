@@ -64,6 +64,8 @@ The constant decides where the lines cross, not who wins in the end. So Big-O **
 | O(n log n) | sort | about 10,000 | about 20,000,000 |
 | O(n²), quadratic | try all pairs | about 1,000,000 | about 1,000,000,000,000 |
 
+The table drops the constants, as Big-O does. All pairs of 1,000 items are exactly 499,500, which is half of the million.
+
 O(1) does not mean "one step". It means that the number of steps does not grow with $n$.
 
 ### Where a logarithm comes from
@@ -81,7 +83,7 @@ Two sorted lists are easy to join: look at the front of both, take the smaller, 
 | 2 | 300 480 1250 6400 / 300 640 1500 2130 | 8 |
 | 3 | 300 300 480 640 1250 1500 2130 6400 | 8 |
 
-Three rounds of 8 items make 24 steps. In general there are about $\log_2 n$ rounds of $n$ steps, which gives $O(n \log n)$. This is **merge sort**. Python's own `sorted` also joins sorted runs, and it uses runs that are already in your data. [Its worst case is O(n log n), and data that is already in order needs only O(n) comparisons](https://docs.python.org/3/builtins/time-complexity.html).
+Three rounds of 8 items make 24 steps. In general there are about $\log_2 n$ rounds of $n$ steps, which gives $O(n \log n)$. This is **merge sort**. Python's own `sorted` also joins sorted pieces, and it makes use of pieces that are already in order in your data. [Its worst case is O(n log n), and data that is already in order needs only O(n) comparisons](https://docs.python.org/3/builtins/time-complexity.html).
 
 ### Four rules for reading code
 

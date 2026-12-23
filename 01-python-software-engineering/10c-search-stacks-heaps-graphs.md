@@ -70,13 +70,13 @@ bisect.bisect_left(days, 8)        # the first position with a day >= 8
 bisect.bisect_right(days, 8)       # the first position with a day > 8
 ```
 
-For records, pass `key=`, as with `sorted`. `bisect.insort` puts an item into its place, but [the documentation warns](https://docs.python.org/3/library/bisect.html) that the insertion itself is O(n), because the later items must move.
+For records, pass `key=`, as with `sorted`. With `bisect_left` and `bisect_right`, the value you search for is then the key itself, not a whole record. `bisect.insort` puts an item into its place, but [the documentation warns](https://docs.python.org/3/library/bisect.html) that the insertion itself is O(n), because the later items must move.
 
 Use binary search for ranges and for "the nearest one". For one exact key, a dict is simpler. If the data is not sorted, you get no error, just a wrong answer.
 
 ## 2. Stack: the last one in comes out first
 
-You load a JSON file and it seems to be cut off. Are its brackets closed properly? Counting them is not enough: `[ { ] }` has two of each and is still wrong. A closing bracket must match **the most recent one that is still open**.
+You load a JSON file and it seems to be cut off. Are its brackets closed properly? Counting them is not enough: `[ { ] }` has one closing bracket for each opening one and is still wrong. A closing bracket must match **the most recent one that is still open**.
 
 A **stack** is a pile. You add on top and take from the top. A Python list does this with `append` and `pop`, both O(1) at the end of the list:
 
@@ -185,6 +185,8 @@ def total(category):
         result += total(part)
     return result
 ```
+
+(`"Category"` is in quotes because, before Python 3.14, the class does not exist yet when Python reads that line.)
 
 This is **recursion**. Follow it: `total(all)` waits for `total(food)`, which waits for `total(groceries)`. That one has no parts, so it returns 3380 at once. Then lunch gives 1120, and food returns 4500. With 6400, 600 and 1500 the root returns 13000.
 
