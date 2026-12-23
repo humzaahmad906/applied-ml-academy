@@ -589,7 +589,7 @@ Three things together: private data, text from strangers, and a way out. A web p
 <details>
 <summary><b>6.12</b> A filter catches 90% of attacks with 1% false alarms. How good is it?</summary>
 
-It depends on how rare attacks are. Of 10,000 messages with 50 attacks, it catches 45 and rings for 99.5 honest ones. So 31% of the alarms are real, and 5 attacks get through. Is 100 annoyed customers a day acceptable, and what can the 5 do? If one can empty an account, a filter is the wrong tool: take that power away in code. Test it on kinds of attacks it has not seen.
+It depends on how rare attacks are. Of 10,000 messages a day with 50 attacks, it catches 45 and rings for 99.5 honest ones. So 31% of the alarms are real, and 5 attacks get through. Is 100 annoyed customers a day acceptable, and what can the 5 do? If one can empty an account, a filter is the wrong tool: take that power away in code. Test it on kinds of attacks it has not seen.
 
 *More: lesson 8.21 (Filters and what they miss).*
 </details>

@@ -159,7 +159,7 @@ This is a full plan for the shop. The company and all numbers are invented.
 
 **Owner:** lead engineer, risk team. **Approved by:** head of operations, who also holds the switch-off date.
 
-**Why.** The nightly mark is up to 24 hours old. The old system costs $50,000 a month in machines, and failed night runs cost another $25,000 a month of work.
+**Why.** The nightly mark is up to 24 hours old. The old system costs \$50,000 a month in machines, and failed night runs cost another \$25,000 a month of work.
 
 **Done means:** the old job is deleted and its bill is zero. "The new system is live" does not count as done.
 
@@ -179,7 +179,7 @@ This is a full plan for the shop. The company and all numbers are invented.
 | Stage | Enter when | Leave when | Stop if |
 |---|---|---|---|
 | **1. List the users** (month 1) | Plan approved | Every user has a decision and an owner who agreed | A user cannot move, and keeping them costs more than the saving |
-| **2. Side by side** (months 1 to 3) | The new system answers all orders, and nobody sees its answers The group passes the 1-point rule; every pile of 10 or more differences has a written cause every pile of 10 or more differences has a written cause | No group passes by the end of month 3 |
+| **2. Side by side** (months 1 to 3) | The new system answers all orders, and nobody sees its answers | The group passes the 1-point rule; every pile of 10 or more differences has a written cause | No group passes by the end of month 3 |
 | **3. Small share** (month 4) | Stage 2 passed for this group; the way back was tried twice | Two full weeks at 5% with no alarm | Holds are 1 point above the old system's for 4 hours: switch back without a meeting |
 | **4. Full move, by group** (months 4 to 5) | Stage 3 passed for this group | All groups moved, or a group has a written exception | At the end of month 4, the work left is more than 4 months |
 | **5. Stop writing the old table** (month 6) | No reads for 14 days, apart from agreed ones | 7 days with no complaint | An unknown user appears: go back to stage 1 for them |
@@ -197,26 +197,26 @@ This is a full plan for the shop. The company and all numbers are invented.
 
 ## 6. What it costs, and when to stop
 
-Five people work on the move, at $20,000 a month each. Running both systems costs $50,000 a month more than running one. That is
+Five people work on the move, at \$20,000 a month each. Running both systems costs \$50,000 a month more than running one. That is
 
 $$
 5 \times \$20{,}000 + \$50{,}000 = \$150{,}000 \text{ a month}
 $$
 
-Six months cost $900,000. When the old system is gone, the shop saves $75,000 a month. So the move has paid for itself after $900{,}000 / 75{,}000 = 12$ months. That clock starts when the old system is *off*. Counted from the first day, it is month 18.
+Six months cost \$900,000. When the old system is gone, the shop saves \$75,000 a month. So the move has paid for itself after $900{,}000 / 75{,}000 = 12$ months. That clock starts when the old system is *off*. Counted from the first day, it is month 18.
 
-**Now let it be six months late.** Twelve months cost $1.8 million, and paying back takes 24 months. The delay doubled the cost.
+**Now let it be six months late.** Twelve months cost \$1.8 million, and paying back takes 24 months. The delay doubled the cost.
 
 As a rule, every month of work needs $150{,}000 / 75{,}000 = 2$ months of savings. When the monthly figures are not constant, use `payback_month` from lesson 11.17.
 
 ### The stop point
 
-It is the end of month 4. The team has spent $600,000. Should it go on?
+It is the end of month 4. The team has spent \$600,000. Should it go on?
 
-The $600,000 is gone whether you finish or not. This is a **sunk cost**, and it has no place in the decision. Compare what is still to be paid with what you will still get:
+The \$600,000 is gone whether you finish or not. This is a **sunk cost**, and it has no place in the decision. Compare what is still to be paid with what you will still get:
 
-- **Two months are left.** They cost $300,000 and bring $75,000 a month. They pay back in 4 months. Go on.
-- **Eight months are left.** They cost $1.2 million and pay back in 16 months. That is a real question.
+- **Two months are left.** They cost \$300,000 and bring \$75,000 a month. They pay back in 4 months. Go on.
+- **Eight months are left.** They cost \$1.2 million and pay back in 16 months. That is a real question.
 
 Suppose the company wants its money back within 8 months for work of this kind. Each month left needs 2 months of savings, so the limit is 4 months of remaining work. That is where the stop rule in stage 4 comes from.
 
@@ -231,11 +231,11 @@ Business customers failed in section 2. The shop has two real options:
 
 | | A. Fix, then move | B. Keep the old system for them |
 |---|---|---|
-| Work now | One more month: $150,000 | None |
-| Saving afterwards | $75,000 a month | $45,000 a month, because a smaller old system still costs $30,000 |
+| Work now | One more month: \$150,000 | None |
+| Saving afterwards | \$75,000 a month | \$45,000 a month, because a smaller old system still costs \$30,000 |
 | Main risk | The month becomes three | "For now" becomes for ever |
 
-Compare only what differs. In the extra month, A costs $150,000 and also misses the $45,000 that B would already save: $195,000. Afterwards it saves $30,000 a month more than B. So the fix pays back in $195 / 30 = 6.5$ months, inside the limit of 8. The cause is known (count orders for each company), so one month is believable. The choice is A.
+Compare only what differs. In the extra month, A costs \$150,000 and also misses the \$45,000 that B would already save: \$195,000. Afterwards it saves \$30,000 a month more than B. So the fix pays back in $195 / 30 = 6.5$ months, inside the limit of 8. The cause is known (count orders for each company), so one month is believable. The choice is A.
 
 A fix of two months would need 13 months, and the choice becomes B, with an end date. So the estimate for the fix is the number to check first.
 
@@ -257,7 +257,7 @@ A fix of two months would need 13 months, and the choice becomes B, with an end 
 
 **2. How many orders?** In a group, 2% of decisions differ. Your margin is half a point. How many orders do you need at least? (Answer: $3.84 \times 0.02 / 0.005^2 = 3{,}073$ or so.)
 
-**3. The stop point.** A move costs $80,000 a month and will save $40,000 a month. $500,000 is already spent, and three months are left. In how many months do the *remaining* costs pay back? At which number of remaining months would you stop, if the limit is 10 months? (Answer: $240{,}000 / 40{,}000 = 6$ months, so go on. Each month left needs 2 months of savings, so stop if more than 5 are left.)
+**3. The stop point.** A move costs \$80,000 a month and will save \$40,000 a month. \$500,000 is already spent, and three months are left. In how many months do the *remaining* costs pay back? At which number of remaining months would you stop, if the limit is 10 months? (Answer: $240{,}000 / 40{,}000 = 6$ months, so go on. Each month left needs 2 months of savings, so stop if more than 5 are left.)
 
 **4. Harder.** Change `power` so that orders come in blocks of 20 from one company, and the whole block is fixed, broken or unchanged together. Before you run it, write down what should happen to the "no change" and "2 points worse" columns. (No fixed answer. The formula still thinks that all orders are separate, so its range is too narrow. A group that is worse will slip through more often. The repair is to count companies, not orders.)
 

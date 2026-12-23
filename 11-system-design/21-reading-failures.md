@@ -134,12 +134,12 @@ Zillow, an American property website, bought homes, repaired them and sold them 
 | Date | What happened |
 |---|---|
 | July to September 2021 | It buys 9,680 homes. More sellers than expected say yes. At the end it owns 9,790 |
-| 2 November | It writes down the value of its homes by about $304 million, announces the end of the business, and expects to cut about 25% of its staff |
-| End of the year | The write-down for 2021 is $407.9 million ([annual report](https://www.sec.gov/Archives/edgar/data/1617640/000161764022000013/z-20211231.htm)) |
+| 2 November | It writes down the value of its homes by about \$304 million, announces the end of the business, and expects to cut about 25% of its staff |
+| End of the year | The write-down for 2021 is \$407.9 million ([annual report](https://www.sec.gov/Archives/edgar/data/1617640/000161764022000013/z-20211231.htm)) |
 
-A **write-down** means: we now expect to get less for these homes than our books said. Divided by the homes it owned, it is $304 million / 9,790, or about $31,000 for each home. The division is ours.
+A **write-down** means: we now expect to get less for these homes than our books said. Divided by the homes it owned, it is \$304 million / 9,790, or about \$31,000 for each home. The division is ours.
 
-You may read elsewhere that the write-down for that quarter was more than $500 million. The company's filings say $304 million, and give a separate figure for losses it *expected* in the next quarter. Go to the original for numbers that everybody repeats.
+You may read elsewhere that the write-down for that quarter was more than \$500 million. The company's filings say \$304 million, and give a separate figure for losses it *expected* in the next quarter. Go to the original for numbers that everybody repeats.
 
 **What it proves.** The company bought homes for more than it later expected to sell them for. It named the reason: forecasting prices was far less predictable than it had thought, with errors in both directions, and growing further was too risky.
 
@@ -147,7 +147,7 @@ You may read elsewhere that the write-down for that quarter was more than $500 m
 
 ### By hand: why errors that cancel still cost you money
 
-Suppose 100 homes are each worth $300,000. Your offers are wrong by $10,000, too high for 50 homes and too low for the other 50. The average error is zero.
+Suppose 100 homes are each worth \$300,000. Your offers are wrong by \$10,000, too high for 50 homes and too low for the other 50. The average error is zero.
 
 Sellers can compare. All 50 with a high offer say yes, and only 10 with a low offer do. The average error on the homes that you *bought* is
 
@@ -206,7 +206,7 @@ We now ask all ten questions about a different design: the live order check from
 | 3. 1% much worse | **Problem** | Only the total share of holds is watched. A fault in one country would not show |
 | 4. Removed part | Fine | The old night job stays on until the move is finished |
 | 5. Overlapping changes | Fine | One change at a time during the move, and each has its own switch |
-| 6. Loss before we know | **Accepted risk** | Stolen orders show up after weeks. Head of operations signs for $20,000 a week |
+| 6. Loss before we know | **Accepted risk** | Stolen orders show up after weeks. Head of operations signs for \$20,000 a week |
 | 7. Who gains | **Problem** | A thief can place small orders until one passes. Nobody counts attempts |
 | 8. Cannot classify | Fine | A customer with no history gets "ask" |
 | 9. Fallback | **Problem** | "Ship everything" was never tried. During an outage, it is an open door |
@@ -242,7 +242,7 @@ The damage in finding A is small, and the repair is still worth it, because it t
 
 **1. What would you see?** 2% of requests go to a broken server group, and there answers are right 40 points less often. By how much does the average fall? Can a test with 1,000 questions, 80% right, see it? (Answer: by $0.02 \times 40 = 0.8$ points. The range is ± 2.5 points, so no. Score each server group by itself.)
 
-**2. They choose your mistakes.** You offer loans at a price that is wrong by $200, too cheap for 100 people and too expensive for 100. 80 of the first group accept, and 20 of the second. What is your average error on the loans you made? (Answer: $(80 \times 200 - 20 \times 200) / 100 = \$120$ too cheap for each loan.)
+**2. They choose your mistakes.** You offer loans at a price that is wrong by \$200, too cheap for 100 people and too expensive for 100. 80 of the first group accept, and 20 of the second. What is your average error on the loans you made? (Answer: $(80 \times 200 - 20 \times 200) / 100 = \$120$ too cheap for each loan.)
 
 **3. Harder.** Choose a public report that is not in this lesson, and write one page with the five parts from section 2. Then ask your question about a system that you work on, and write one finding with a damage sum, an owner and a date. (No fixed answer. Test it: does the question still make sense without the company's name?)
 
