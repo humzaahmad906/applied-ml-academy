@@ -240,6 +240,33 @@ A scan has the text `"n/a"` where a number should be. The reader fails, restarts
 
 In a log, old and new formats sit side by side for as long as the retention, and a replay meets both. A **schema registry** stores each version and refuses a change that breaks it. In Confluent's registry the default rule is **backward**: a reader with the new schema can still read data written with the last one. For that rule, [their guide](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html) says to upgrade all readers before anybody writes the new format (checked 23 December 2026). If you replay from the beginning, ask for the check against all versions (`BACKWARD_TRANSITIVE`).
 
+**What a record looks like in bytes.** Take a scan with an order number and a kind. As JSON it is 30 bytes, and the names are repeated in every record:
+
+```text
+{"order_id":7,"kind":"packed"}
+```
+
+**Avro** writes only the values, in the order of the schema. By its [rules](https://avro.apache.org/docs/++version++/specification/) a small whole number $n \geq 0$ is stored as $2n$ in one byte, and a text as its length and then its letters:
+
+| Part | Bytes (hexadecimal) |
+|---|---|
+| `order_id` = 7, stored as 14 | `0e` |
+| length of "packed" = 6, stored as 12 | `0c` |
+| p a c k e d | `70 61 63 6b 65 64` |
+
+That is 8 bytes. But nothing in them says "order" or "kind". Without the schema of the *writer* they cannot be read. So each record begins with 5 more bytes: a zero, and [a schema number of 4 bytes](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/index.html). The reader asks the registry for that number once and remembers the answer. (Newer versions can put the schema's id in a header of the message.) The total is 13 bytes.
+
+The reader now has two schemas, the writer's and its own, and joins them **by name**:
+
+| Situation | The reader gets |
+|---|---|
+| The record has a field that I do not know | it is ignored |
+| I expect `van`, the old record has none, my schema gives a default | the default |
+| The same, without a default | an error |
+| `kind` was renamed to `event`, with the default `"unknown"` | `"unknown"`, for every old record |
+
+The third row is what the registry refuses under the backward rule. The last row passes the check and is still wrong: to a machine, a rename is one field removed and one added. (Avro lets the reader's schema list old names as [aliases](https://avro.apache.org/docs/++version++/specification/), but a library may ignore them.) So never rename in a log. Give new fields a default that means "not known", and let a person read the change (lesson 3.23).
+
 Records also cannot be edited, so a customer who asks to be removed stays in the log until the retention ends. Send the customer id, not the name and address.
 
 ## 10. The real tool

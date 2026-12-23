@@ -322,6 +322,54 @@ For large event tables, dbt's [microbatch](https://docs.getdbt.com/docs/build/in
 
 **When you do not need dbt.** With five models and one author, a small runner is fine. dbt pays off when several people change the models.
 
+### Macros and packages
+
+The braces can do more than `ref`. A **macro** is a function that writes SQL text. If five reports turn pence into pounds, put the rule in one file, `macros/pounds.sql`:
+
+```sql
+{% macro pounds(column) %}round({{ column }} / 100.0, 2){% endmacro %}
+```
+
+A model then says `select city, {{ pounds('paid_pence') }} as paid_pounds`, and the database sees `round(paid_pence / 100.0, 2)`. Note the `100.0`. With `100`, many databases would cut off the pence (lesson 3.3), now in five reports at once. A macro spreads a mistake as well as a repair. dbt's own docs [recommend](https://docs.getdbt.com/docs/build/jinja-macros) readable SQL over clever macros, even if a few lines repeat. If you must run `dbt compile` to understand a model, the macro has cost more than it saved.
+
+A **package** is a set of macros and tests that somebody else wrote. You name it and its version in `packages.yml`, and `dbt deps` fetches it:
+
+```yaml
+packages:
+  - package: dbt-labs/dbt_utils
+    version: 1.4.2
+```
+
+This one has a test we need. The key of `stg_items` is two columns, and plain `unique` looks at one:
+
+```yaml
+data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns: [order_id, line_no]
+```
+
+Pin the version, because a package is code that runs with the rights of your pipeline. `dbt deps` also [writes a lock file](https://docs.getdbt.com/docs/build/packages). Commit it.
+
+### SQLMesh: a copy that costs nothing
+
+Section 9 said: build a separate copy, compare, then replace. If you change `city_sales`, dbt can do this with `--defer`, and then normally builds it a second time in production. **SQLMesh** starts from another idea. It gives each version of a model a **fingerprint**, made from its code and its parents, and one physical table per fingerprint. What people query is only [a set of references](https://sqlmesh.readthedocs.io/en/stable/concepts/environments/) to those tables.
+
+By hand, with our five models: you change `city_sales`. One fingerprint is new, so one table is built. Your test environment points to that table and to the four that production already uses. To release, the production name [moves to the table you tested](https://sqlmesh.readthedocs.io/en/stable/concepts/plans/). Nothing is built twice, and to go back you move the name back.
+
+If you change `stg_items` instead, the models after it matter. SQLMesh asks whether the change is **breaking**. A new `WHERE` is: everything after it is built again. A new column is not, because nobody reads it yet.
+
+It is open source, and has been a [Linux Foundation project](https://www.linuxfoundation.org/press/linux-foundation-welcomes-sqlmesh-project) since March 2026. dbt is what most job adverts and packages expect. Look at SQLMesh when building test copies is a large part of your bill.
+
+### Sending results back: reverse ETL
+
+Sometimes a mart must leave the warehouse. The mail tool wants a list of customers who spent more than £50. Copying from the warehouse into a working tool is called **reverse ETL**. It looks like one more table, but a wrong report can be corrected and a sent e-mail cannot. So:
+
+- Send only after the data tests pass, and stop if the list is suddenly empty or twice as long.
+- Write by key, so that a second run changes nothing (lesson 3.5).
+- Send removals too. Someone who unsubscribed must leave the list.
+- Do not load the tool's copy back as if it were a new source, or your own numbers return as evidence for themselves.
+
 ### Mistakes to avoid
 
 **1. A table name typed by hand.** Without `ref` the runner sees no arrow. It works on your machine, where the table exists from last week. Build into an empty database now and then to find this.

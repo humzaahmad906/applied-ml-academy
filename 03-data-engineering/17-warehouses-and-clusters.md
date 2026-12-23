@@ -275,6 +275,32 @@ In the plan, look for these names:
 
 **What Spark repairs by itself.** While running, Spark can split a skewed part in a sort-merge join (adaptive query execution, on by default). A part counts as skewed only if it is more than 5 times the median part **and** more than 256 MB. So a part of 200 MB among parts of 10 MB is left alone.
 
+### The same ideas under other names
+
+Your job will probably use one of five warehouses. All of them store columns, skip files and shuffle rows. They differ in how they charge and in what they call things (all pages checked 23 December 2026):
+
+| | You pay for | How it skips data |
+|---|---|---|
+| **BigQuery** | data read, or reserved compute | partitions and clustering |
+| **[Athena](https://aws.amazon.com/athena/pricing/)** (AWS) | data read, 5 dollars per TB in the example on its page, at least 10 MB per query. Or reserved compute | folders and Parquet footers in your own S3 bucket |
+| **[Snowflake](https://docs.snowflake.com/en/user-guide/warehouses-overview)** | the time a "virtual warehouse" (a group of machines) runs, by the second, at least 60 seconds per start | [micro-partitions](https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions) of 50 to 500 MB before compression, cut automatically. A clustering key is optional |
+| **[Databricks SQL](https://docs.databricks.com/aws/en/compute/sql-warehouse/create)** | the time a SQL warehouse runs, also when it is idle | statistics in Delta tables, and [liquid clustering](https://docs.databricks.com/aws/en/delta/clustering) with up to four keys in place of partitions |
+| **Redshift** (AWS) | in its [serverless form](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-billing.html), the seconds that queries run, at least 60 | sort keys, which are our clustering |
+
+**Paying for data or paying for time** changes which mistake is expensive. Take the dashboard from section 1, with 96 refreshes a day. When you pay for data, a missing filter is the danger: 1,200 dollars or 8.20.
+
+Now pay for time. Say each refresh runs for 10 seconds on a Small warehouse, which costs 2 credits per hour, and it goes to sleep after 60 idle seconds. Each refresh then keeps it awake for 70 seconds:
+
+$$
+96 \times 70 = 6{,}720\ \text{s} = 1.87\ \text{hours}, \qquad 1.87 \times 2 = 3.7\ \text{credits}
+$$
+
+Only 16 of those 112 minutes are work. If nobody sets the sleep, it runs all day: $24 \times 2 = 48$ credits, for the same answers. So here **the danger is an idle machine.** Look at the sleep setting first, and let several dashboards share one warehouse.
+
+**Redshift adds one idea.** You can do the shuffle *before* the query, when the table is loaded. With [`DISTSTYLE KEY`](https://docs.aws.amazon.com/redshift/latest/dg/c_choosing_dist_sort.html), rows with the same key always sit on the same machine, so two big tables that share that key join without moving. `ALL` stores a full copy of a table on every machine, which is a broadcast paid in advance. Each table has only one such key, and a hot key makes one machine full for good. The default, `AUTO`, chooses for you.
+
+**Which one?** Usually the one where your data and your team already are. Athena suits rare questions about files in S3, because nothing runs in between. A warehouse paid by time suits steady work all day. Compare them on ten of your own queries, not on a public benchmark. The cloud lessons of course 9 show the AWS and Google ones in use: [9.26b](../09-cloud-kubernetes/26b-aws-for-ml.md) and [9.26d](../09-cloud-kubernetes/26d-google-cloud-for-ml.md).
+
 ## 10. One machine or a cluster?
 
 A cluster brings start-up time, shuffles and new kinds of errors. So start from the job:

@@ -191,6 +191,34 @@ A delete arrives as a row with `deleted = 1` and empty values, and wins like any
 
 **Many changes in one batch.** Our code applies entries one by one. A warehouse usually applies a batch with one `MERGE` statement. If the batch holds two changes for order 7, both match the same row, and the statement can fail or give a wrong result. Reduce the batch to the last position per key first, with the `ROW_NUMBER` pattern from [lesson 3.4](04-window-functions.md). And test for a delete before you test for an update, because in a `MERGE` the first matching branch wins.
 
+### The same write as one MERGE
+
+`MERGE` compares two tables and says what to do with each pair. Here is `upsert_newer` for a whole batch, in PostgreSQL:
+
+```sql
+MERGE INTO orders AS t
+USING (
+    SELECT * FROM (
+        SELECT *, ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY position DESC) AS n
+        FROM batch) AS b
+    WHERE n = 1                                        -- the newest change per order
+) AS s
+ON t.order_id = s.order_id
+WHEN MATCHED AND s.position > t.position THEN
+    UPDATE SET status = s.status, deleted = s.deleted, position = s.position
+WHEN NOT MATCHED THEN
+    INSERT (order_id, status, deleted, position)
+    VALUES (s.order_id, s.status, s.deleted, s.position);
+```
+
+**By hand.** The copy holds order 7 at position 3 and order 8 at position 9. The batch holds order 7 at 11 (paid) and 14 (deleted), order 8 at 6 (unpaid), and order 9 at 12 (paid). The inner query keeps 7 at 14, 8 at 6 and 9 at 12. Order 7 matches and 14 > 3, so it is marked as deleted. Order 8 matches, but 6 is older than 9, so no branch fits and nothing happens. Order 9 has no partner and is inserted.
+
+Without the inner query, order 7 would match twice. PostgreSQL [stops with an error](https://www.postgresql.org/docs/current/sql-merge.html) in that case (checked 23 December 2026). That is the friendly outcome.
+
+**The dangerous branch.** `WHEN NOT MATCHED BY SOURCE THEN DELETE` removes every row of the copy that is not in the batch. With a full copy as the source, that is what you want. With a batch of changes it empties the table: the copy has 5,000 orders, the batch mentions 3, and at least 4,997 are deleted. "Not in this batch" means "not changed", not "gone".
+
+And two `MERGE` statements at the same moment can both find that order 9 is missing and both insert it. Keep the unique index, so that the second one fails.
+
 > Run it yourself: `python code/loading_lab.py hand`
 
 Check that order B is missing without the overlap and present with it, and that the repeated entry at position 2 changes no rows.
@@ -248,6 +276,27 @@ Some texts say this delivers each message exactly once. It does not. The sender 
 > Run it yourself: `python code/loading_lab.py outbox`
 
 It stops the sender between the two steps. Compare the received messages with the list after dropping repeated ids.
+
+### When the list of changes is the truth: event sourcing
+
+So far the table was the truth and the list of changes came from it. You can turn that around. In **event sourcing** a program saves only what happened, and works out the present state by adding it up. Take the stock of Ferns:
+
+| Event | Change | Stock |
+|---|---|---|
+| received from the grower | +10 | 10 |
+| sold | -2 | 8 |
+| broken in the store | -1 | 7 |
+| returned by a customer | +1 | 8 |
+
+A table with `stock = 8` cannot say how it got there. A change log is not enough either: it says that 8 became 7, and not that a pot broke. The events hold the **reason**. A bank account works the same way: the balance is the sum of its entries.
+
+Three rules follow:
+
+- **Events are never edited.** If the breakage was typed by mistake, add an event "breakage cancelled, +1".
+- **Readers get their own table.** Adding up a year of events for every page view is slow. So a program keeps a normal table up to date from the events, and that table can always be built again. Separate models for writing and for reading have the name **CQRS**.
+- **Old events stay for ever**, so your code must still read the format of three years ago, and names and addresses belong outside, with only an id in the event.
+
+It also removes the trap of this section, since saving the state and saving the message are one write. But it is a large step. Microsoft's [guide to the pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing) says that ordinary data management is sufficient for most systems (read on 23 December 2026). Use it for the part where the history *is* the business, such as stock or payments, and keep normal tables elsewhere.
 
 ## 10. The tools people use
 

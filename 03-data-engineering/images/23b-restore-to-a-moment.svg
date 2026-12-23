@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="A day with a base backup at two in the morning, a log of all later changes, and a mistake at half past two in the afternoon. The restore starts from the base and replays the log to just before the mistake">
+  <rect width="760" height="270" fill="#ffffff"/>
+  <text x="20" y="28" font-weight="bold" fill="#222">What was saved during the day</text>
+  <rect x="60" y="50" width="90" height="46" fill="#dbe8f5" stroke="#1f5a94" stroke-width="2"/>
+  <text x="105" y="70" text-anchor="middle" fill="#222">base</text><text x="105" y="87" text-anchor="middle" fill="#222">02:00</text>
+  <g fill="#dcefe3" stroke="#2f6f4f">
+    <rect x="160" y="58" width="52" height="30"/><rect x="216" y="58" width="52" height="30"/><rect x="272" y="58" width="52" height="30"/><rect x="328" y="58" width="52" height="30"/><rect x="384" y="58" width="52" height="30"/><rect x="440" y="58" width="52" height="30"/>
+  </g>
+  <rect x="496" y="58" width="52" height="30" fill="#f7d9d6" stroke="#b3261e" stroke-width="2"/>
+  <g fill="#eeeeee" stroke="#666" stroke-dasharray="5 3"><rect x="552" y="58" width="52" height="30"/><rect x="608" y="58" width="52" height="30"/></g>
+  <text x="326" y="115" text-anchor="middle" fill="#2f6f4f">the log: every change since the base</text>
+  <text x="522" y="48" text-anchor="middle" fill="#b3261e" font-weight="bold">14:30 mistake</text>
+  <text x="632" y="115" text-anchor="middle" fill="#555">orders after it</text>
+  <line x1="494" y1="54" x2="494" y2="205" stroke="#b3261e" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="20" y="150" font-weight="bold" fill="#222">The restore, on another machine</text>
+  <rect x="60" y="165" width="90" height="40" fill="#dbe8f5" stroke="#1f5a94" stroke-width="2"/>
+  <text x="105" y="190" text-anchor="middle" fill="#222">copy base</text>
+  <line x1="155" y1="185" x2="476" y2="185" stroke="#2f6f4f" stroke-width="3"/>
+  <path d="M474 178 l14 7 l-14 7 z" fill="#2f6f4f"/>
+  <text x="318" y="176" text-anchor="middle" fill="#2f6f4f">replay the log, stop just before 14:30</text>
+  <text x="20" y="235" fill="#222">The mistake is a change like any other. Replay everything and you get it back.</text>
+  <text x="20" y="256" fill="#222">The orders after 14:30 are not in the restored copy. They must be brought over from the old one.</text>
+</svg>

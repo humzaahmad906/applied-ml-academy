@@ -320,6 +320,8 @@ Airflow does **not** make your tasks idempotent. Its own [best practices](https:
 
 **Which one?** Take cron plus a small runner for a few jobs with one owner. Take Airflow when several teams share pipelines, when backfills are common, or when people need to see each task and day on a screen. Somebody has to look after it.
 
+**Dagster**, a rival of Airflow, turns the view around. You declare the [tables and files that should exist](https://docs.dagster.io/guides/build/assets/defining-assets), called assets, and it works out the tasks from them. The questions of this lesson stay the same (page read on 23 December 2026).
+
 ## Exercises
 
 **1. By hand.** Tasks: A needs nothing, B needs A, C needs A, D needs B and C, E needs C. B fails. Give the status of each task. After the repair, which ones run?

@@ -303,6 +303,28 @@ It has three costs:
 
 So build the star, and make wide tables *from* it for the people who want them. Sometimes you need neither. For one person, a few thousand rows and one report, query the source tables with care and move on.
 
+### When many systems disagree: Data Vault
+
+A star has another weakness. To build `dim_customer` you must decide what is true *while you load*. Suppose Mossgate opens a real shop, and its till has customers too. The web shop says that Ada lives in London. In February the till says Leeds. A star has one city column, so somebody writes a rule, say "the web shop wins", and the other value is thrown away. If the rule changes next year, or an auditor asks what the till said, there is nothing to look up.
+
+**Data Vault** is a way to store everything first and decide later. It splits each subject into three kinds of table:
+
+| Kind | Holds | For Ada |
+|---|---|---|
+| **Hub** | only the business key, one row per thing | customer 1 |
+| **Link** | which keys belong together | order 100 and customer 1 |
+| **Satellite** | the describing columns, one table per source, a new row for each change | web shop, 1 January: London. Till, 3 February: Leeds |
+
+Every row also carries its source and the time it was loaded. Nothing is updated, only added. So a new system means new satellites, and the tables that exist stay as they are. Both cities are kept, and nobody had to choose.
+
+This needs a business key that both systems share, such as a customer card number. If the till knows Ada under a number of its own, she gets two hub rows, and a further link must say that they are the same person. The vault stores that decision. It does not make it for you.
+
+The choice comes later, in the star that is built **from** the vault. Change the rule, build the star again, and all of the past follows the new rule.
+
+**The price** is the reading. For sales by city in a star you make one join. In a vault you go from the order's satellite (is it paid?) through the link to the customer's satellite, and there you must first pick the right row out of several. Nobody should give such tables to an analyst. You also build and test two sets of tables instead of one.
+
+So count your sources. With one shop system, keep the raw exports and build the star. The vault begins to pay with many systems that describe the same customers, change often, and must be explained to an auditor. The method comes from Dan Linstedt. The [book](https://shop.elsevier.com/books/building-a-scalable-data-warehouse-with-data-vault-2-0/linstedt/978-0-12-802510-9) (2015) has the full rules, and a [Microsoft article](https://techcommunity.microsoft.com/t5/analytics-on-azure-blog/data-vault-2-0-modelling-on-synapse-data-warehouse/ba-p/4003349) discusses its keys.
+
 ## Exercises
 
 **1. Pick the grain.** Mossgate wants to report on returns. A customer can send back 1 of the 2 Ferns in order 100 today and the other one next week. Write the grain sentence. (Answer: one row per product line returned in one return event. The order line alone is not enough, because it can be returned twice. The date is the day of the return, and not of the order.)

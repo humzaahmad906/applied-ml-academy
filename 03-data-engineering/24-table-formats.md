@@ -238,6 +238,18 @@ Versions 1, 2 and 3 were complete and version 4 still in development when we che
 
 The pointer usually lives in a **catalog**, a service that swaps it with exactly our check. A renamed file, as in our toy, is not enough in shared storage: the specification calls that scheme unsafe in object stores and has deprecated it. So choosing Iceberg also means choosing a catalog.
 
+### Which catalog?
+
+A catalog does three jobs. It knows the names of all tables, it moves the pointers, and it is the natural place to decide who may open what. The second job has a consequence: **a table must have exactly one catalog that moves its pointer.** Register the same files in two, and each checks only its own. Both writers of section 4 then succeed, and the table has two histories.
+
+Ask first which engines must *write*. Iceberg defines a [REST protocol](https://iceberg.apache.org/rest-catalog-spec/), so that any engine can speak to any catalog that follows it. Some you will meet (checked 23 December 2026):
+
+- **[Apache Polaris](https://polaris.apache.org/)**: open source, speaks the REST protocol, and you run it yourself.
+- **[AWS Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html)**: nothing to run, and Athena, EMR and Redshift read their table definitions from it. A natural choice inside AWS.
+- **Unity Catalog** of Databricks: also [speaks the REST protocol](https://docs.databricks.com/aws/en/external-access/iceberg). Read the table on that page before you decide. Outside engines can write to its managed Iceberg tables, but only read its Delta tables.
+
+Changing the catalog later means that every job must learn a new address, so choose it with more care than the format.
+
 In Spark, erasing a person from a merge-on-read table looks like this, with commands from [Iceberg's procedures page](https://iceberg.apache.org/docs/latest/spark-procedures/). The time must be later than the rewrite:
 
 ```sql
@@ -264,6 +276,12 @@ Look at the option in the middle. By default the rewrite picks files by their si
 | Remove old files | `expire_snapshots`, 5 days by default | `VACUUM`, 7 days by default |
 
 (Defaults from the page above and the [Delta utility page](https://docs.delta.io/latest/delta-utility.html), checked 23 December 2026.) To choose, ask which one all your engines can **write**, not only read, and who will run the catalog and the clean-up.
+
+### Two more: Hudi and DuckLake
+
+**Apache Hudi** starts from a different question: *where is order 150?* In section 3, a change to 200 orders first has to find the 200 files that hold them. The smallest and largest values help only if the files are sorted by order. If they are not, every file is a suspect. Hudi keeps an [index](https://hudi.apache.org/docs/indexes) from each record key to its group of files, so it goes straight there. The price is that the index must be stored and kept up to date with every write. It is worth a look when changes to single rows arrive all day long, as from change capture.
+
+**DuckLake** questions the small metadata files. A catalog already needs a database to move the pointer safely, so why not keep the whole list of files there? In DuckLake the data stays in Parquet, and [all metadata is in SQL tables](https://ducklake.select/manifesto/). A commit is an ordinary database transaction. That also covers several tables at once, which our design cannot do (section 11). For one person the database can be a DuckDB file, and for a team [PostgreSQL is advised](https://ducklake.select/docs/stable/duckdb/usage/choosing_a_catalog_database). You must back up that database: without it, the Parquet files are a pile with no list. The stable version was [1.1](https://ducklake.select/docs/stable/) on 23 December 2026, which needs DuckDB 2.0 or later. It is young, so check that every engine you use can read it.
 
 **Do you need one at all?** Often not. If one job writes and the data fits on one machine, DuckDB or Postgres gives you transactions with less to maintain. If you only ever add daily files, a plain partitioned folder may do. Take a table format when several tools must read and write the same large table, or when you must change rows in it.
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Five copies in a row. A write reached copies one to three, a read asks copies three to five, and copy three belongs to both">
+  <rect width="760" height="300" fill="#ffffff"/>
+  <text x="20" y="30" font-weight="bold" fill="#222">Five copies, W = 3 and R = 3</text>
+  <path d="M60 78 v-14 h370 v14" fill="none" stroke="#2f6f4f" stroke-width="2"/>
+  <text x="245" y="56" text-anchor="middle" fill="#2f6f4f">the write of version 8 was confirmed by these three</text>
+  <g stroke="#2f6f4f" stroke-width="2" fill="#dcefe3">
+    <rect x="60" y="90" width="110" height="80"/><rect x="190" y="90" width="110" height="80"/>
+  </g>
+  <rect x="320" y="90" width="110" height="80" fill="#fff2b3" stroke="#8a6d00" stroke-width="4"/>
+  <g stroke="#666" stroke-width="2" fill="#eeeeee" stroke-dasharray="5 3">
+    <rect x="450" y="90" width="110" height="80"/><rect x="580" y="90" width="110" height="80"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="115" y="122">copy 1</text><text x="245" y="122">copy 2</text><text x="375" y="122">copy 3</text><text x="505" y="122">copy 4</text><text x="635" y="122">copy 5</text>
+    <g font-weight="bold"><text x="115" y="148">version 8</text><text x="245" y="148">version 8</text><text x="375" y="148">version 8</text></g>
+    <text x="505" y="148">version 7</text><text x="635" y="148">version 7</text>
+  </g>
+  <path d="M320 182 v14 h370 v-14" fill="none" stroke="#1f5a94" stroke-width="2"/>
+  <text x="505" y="216" text-anchor="middle" fill="#1f5a94">the read asks these three and takes the newest: 8</text>
+  <text x="20" y="255" fill="#222">3 + 3 = 6 places, but only 5 copies. At least one copy is in both groups, whichever ones they are.</text>
+  <text x="20" y="279" fill="#222">With W = 2 and R = 3 there are 5 places, so the two groups can miss each other.</text>
+</svg>

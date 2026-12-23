@@ -233,6 +233,8 @@ The documentation does not agree on a number, because the authors think of diffe
 
 Start with your tool's default. Look at the footer before you change it.
 
+**ORC** is another column file, which you may meet in older Hive systems. It has the same parts under other names: groups of rows called stripes, notes at the end of the file, and [smallest and largest values for every 10,000 rows](https://orc.apache.org/specification/ORCv1/) (checked 23 December 2026).
+
 ## 7. Arrow: the same idea in memory
 
 A Parquet file is packed tightly, so you cannot use it directly. To find row 700 in a run-length column, you must add up the runs before it. So a reader first unpacks the data into memory. **Arrow** is a standard for how columns look there.
