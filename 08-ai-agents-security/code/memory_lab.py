@@ -112,7 +112,7 @@ def read_changes(reply, message, now):
         if not isinstance(c, dict) or c.get("op") not in ("add", "replace", "delete"):
             return []
         key, quote = c.get("key"), c.get("quote")
-        if key not in KEYS or key in seen:
+        if not isinstance(key, str) or key not in KEYS or key in seen:
             return []
         if not isinstance(quote, str) or not quote.strip() or quote not in message:
             return []
@@ -280,6 +280,7 @@ def store_checks():
     good = [change("replace", "address", "8 Station Road", "8 Station Road")]
     assert read_changes(json.dumps(good), message, now) == good
     unclear = ["", "I would update the address.", "{}", '[{"op": "erase", "key": "address"}]',
+               '[{"op": "delete", "key": ["address"], "quote": "moved"}]',
                json.dumps([change("add", "address", "8 Station Road", "8 Station Road")]),       # already has one
                json.dumps([change("replace", "address", "9 Dock Street", "9 Dock Street")]),     # not in the message
                json.dumps(good + [change("add", "shoe size", "43", "moved")])]                   # unknown key

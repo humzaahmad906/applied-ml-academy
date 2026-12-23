@@ -155,7 +155,7 @@ for c in changes:
     if not isinstance(c, dict) or c.get("op") not in ("add", "replace", "delete"):
         return []
     key, quote = c.get("key"), c.get("quote")
-    if key not in KEYS or key in seen:
+    if not isinstance(key, str) or key not in KEYS or key in seen:
         return []
     if not isinstance(quote, str) or not quote.strip() or quote not in message:
         return []
@@ -262,7 +262,7 @@ Four cases of a kind give a very wide range. Even 4 out of 4 only says that the 
 
 **3. Which kind?** Event, fact, procedure, or nothing to store? (a) "The sander was broken when I got it." (b) "I always pay by card." (c) "The total of booking B1 is 135." (d) "When a customer is angry, offer a call first." (Answer: (a) event. (b) fact, if the shop needs it and has a key for it. (c) nothing: the booking system knows it. (d) procedure, after a person has approved it.)
 
-**4. Start dates.** Add a field `starts` to the rows, so that "From July we will be at 8 Station Road" can be stored in May. `current` then needs today's date. What must happen to the old row? Write tests for 30 June and 1 July.
+**4. Start dates.** Add a field `starts` to the rows, so that "From July we will be at 8 Station Road" can be stored in May. `current` then needs today's date. What must happen to the old row? Write tests for 30 June and 1 July. (Answer: the old row gets `until` 1 July, not today. `current(owner, today)` keeps a row when `starts` is not after `today` and `until` is empty or later than `today`. So 30 June gives Mill Lane, and 1 July gives Station Road.)
 
 **5. Harder.** Let two processes call `add` for the same customer at the same moment. Show with a test that one fact can be lost. Then move the store to SQLite, with a rule in the database that allows only one row without an end date for each owner and key. (Hint: a unique index with a `WHERE` part.)
 

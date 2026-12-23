@@ -312,9 +312,9 @@ Our pattern was written for this fact. In your own agent, take the facts from re
 
 **3. No cache.** Your provider has no prefix cache. Which way is cheapest for the ninth call, and does the batch still matter? (Answer: masking at every step, with 7,920 units against 10,900 and 25,800. There is no tail to pay for, so batches only delay the saving.)
 
-**4. Protect a tool.** Change `mask_first` so that results of `create_booking` and `refund` are never masked. Each tool message has a `"name"`. Write a test that the history is unchanged afterwards.
+**4. Protect a tool.** Change `mask_first` so that results of `create_booking` and `refund` are never masked. Each tool message has a `"name"`. Write a test that the history is unchanged afterwards. (Answer: add `and m.get("name") not in PROTECTED` to the inner `if`. For the test, make a deep copy of the history first and compare it with the history after the call.)
 
-**5. Harder.** Let `make_case` put a second line on day 6: "Correction: the repair limit for booking B1 is now 45 pounds." Which ways could keep the old limit and lose the new one? Predict first, then run it.
+**5. Harder.** Let `make_case` put a second line on day 6: "Correction: the repair limit for booking B1 is now 45 pounds." Which ways could keep the old limit and lose the new one? Predict first, then run it. (Answer: a summary can, if its writer kept the first limit and dropped the correction. Masking cannot, because day 1 is always hidden before day 6. Copied facts keep both lines, and the model must see that the second one replaces the first. The scripted reader only knows the first wording, so use `--real`, and set the right amount of the case to 45.)
 
 ## Check yourself
 

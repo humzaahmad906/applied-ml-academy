@@ -37,9 +37,10 @@ def check_value(name, schema, value):
     if "enum" in schema and value not in schema["enum"]:
         return [f"{name} must be one of {schema['enum']}, got {value!r}"]
     problems = []
-    if "minimum" in schema and value < schema["minimum"]:
+    is_number = has_type(value, "number")                  # limits do not apply to null, text or lists
+    if is_number and "minimum" in schema and value < schema["minimum"]:
         problems.append(f"{name} must be at least {schema['minimum']}, got {value}")
-    if "maximum" in schema and value > schema["maximum"]:
+    if is_number and "maximum" in schema and value > schema["maximum"]:
         problems.append(f"{name} must be at most {schema['maximum']}, got {value}")
     if isinstance(value, list):
         for i, item in enumerate(value):
@@ -241,7 +242,7 @@ def scripted_checks():
     assert len(check_args(schema, {**good, "days": 0})) == 1
     assert len(check_args(schema, {**good, "item": "Ladder"})) == 1      # not in the enum
     assert len(check_args(schema, {"customer": "C2", "colour": "red"})) == 4   # three missing, one unknown
-    assert check_args({"properties": {"n": {"type": ["integer", "null"]}}}, {"n": None}) == []
+    assert check_args({"properties": {"n": {"type": ["integer", "null"], "minimum": 1}}}, {"n": None}) == []
     assert len(check_args({"properties": {"n": {"type": "array", "items": {"type": "integer"}}}}, {"n": [1, "2"]})) == 1
 
     def quote(item: Literal["ladder", "floor sander"],
