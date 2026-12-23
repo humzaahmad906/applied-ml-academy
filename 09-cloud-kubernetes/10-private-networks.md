@@ -103,6 +103,23 @@ Five endpoints also cost $5 \times 7.30 = 36.50$. So with up to five services, e
 
 Money is not the only difference. With endpoints and no NAT, the job **cannot** reach the rest of the internet, not even by mistake. But `pip install` fails too, so everything must be in the image already (lesson 9.5).
 
+### Peering: a way to another network
+
+The training data sits in a database in the network of another team. You do not need the internet for that. A **peering** joins two networks, so that their machines talk with private addresses. Making one is [free on AWS](https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html), but traffic between zones or regions is charged.
+
+After both sides agree, there is still no traffic. *Each* side needs a route to the other's block, and the firewalls must allow it. Two rules cause most surprises:
+
+- **The blocks must not overlap.** If both networks are `10.0.0.0/16`, a peering [is refused](https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html). So plan the blocks before you need them.
+- **It is not passed on.** A is joined to B, and A to C. B still cannot reach C through A. B also cannot use A's NAT gateway or A's gateway endpoint for S3.
+
+So every pair needs its own peering. For $n$ networks that is $n(n-1)/2$, and two routes for each:
+
+$$
+4 \text{ networks}: \frac{4 \times 3}{2} = 6, \qquad 10 \text{ networks}: \frac{10 \times 9}{2} = 45
+$$
+
+With two or three networks, use peering. With many, put one hub in the middle and connect each network once. On AWS this is a [transit gateway](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html), billed per hour for each connection and per gigabyte.
+
 ## 5. Trace the packet
 
 Walk along the path and ask at each point. For a job that calls port 443 of a target:
@@ -123,6 +140,34 @@ So the error already tells you where to look:
 |---|---|
 | Silence, then a timeout | The packet did not arrive or the answer did not. Look at the path |
 | `AccessDenied` | The path is fine. The request arrived and was judged. Look at policies |
+
+### Let the network tell you: flow logs
+
+A timeout does not say *which* firewall was silent. **Flow logs** do. The cloud writes down each connection at a network card: from where, to where, which ports, how much, and `ACCEPT` or `REJECT`. It never records the content.
+
+Our job at `10.0.0.70` calls the queue's endpoint at `10.0.0.80`. These two lines are invented, and cut to source, destination, the two ports and the decision:
+
+```text
+card of the job:       10.0.0.70 10.0.0.80 41000 443 ACCEPT
+card of the endpoint:  10.0.0.70 10.0.0.80 41000 443 REJECT
+```
+
+The job's side let the packet out, and the endpoint's side threw it away. So repair the endpoint's group. Read other cases in the same way:
+
+| At one card you see | It means |
+|---|---|
+| request `REJECT` | the group or the ACL there forbids it |
+| request `ACCEPT`, answer `REJECT` | an ACL. A group [never stops the answer](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-records-examples.html) to a request that it allowed |
+| request `ACCEPT`, no answer | this firewall is fine. Look at the route and at the other side |
+
+To record only the refused packets of a subnet, in a bucket:
+
+```bash
+aws ec2 create-flow-logs --resource-type Subnet --resource-ids "$SUBNET" --traffic-type REJECT \
+  --log-destination-type s3 --log-destination "arn:aws:s3:::$LOG_BUCKET/flow/"
+```
+
+They are not live. AWS [collects for up to 10 minutes](https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html) by default and then needs some minutes to deliver. They miss some traffic, such as questions to [Amazon's own DNS server](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html). And you pay for the volume, so log refused packets all the time, and everything only while you search. `aws ec2 delete-flow-logs --flow-log-ids ID` ends it. The files in the bucket stay.
 
 ## 6. The code
 
@@ -165,12 +210,16 @@ The model knows no IPv6, no endpoint policies and no connections between network
 | Way out to everything | NAT gateway | NAT Gateway | Cloud NAT |
 | Way to storage without internet | Gateway endpoint | Private endpoint | Private Google Access |
 | Private address for a service | Interface endpoint | Private endpoint | Private Service Connect |
+| Join two networks | VPC peering | [Virtual network peering](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview) | [VPC Network Peering](https://docs.cloud.google.com/vpc/docs/vpc-peering) |
+| Record of connections | VPC Flow Logs | [Virtual network flow logs](https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview) | [VPC Flow Logs](https://docs.cloud.google.com/vpc/docs/flow-logs), a sample of the packets |
 
 ### Where they truly differ
 
 **How far a network reaches.** An AWS VPC belongs to one region, and each subnet lives in one zone. On Azure, the network belongs to one region, and [a subnet spans all its zones](https://learn.microsoft.com/en-us/azure/reliability/reliability-virtual-network). On Google Cloud, [the network is global](https://docs.cloud.google.com/vpc/docs/subnets) and each subnet covers a region. On AWS, three zones therefore mean at least three private subnets.
 
 **Where the firewall hangs.** An AWS security group is attached to a machine. An Azure network security group is attached to a subnet or a network card, has numbered allow *and* deny rules, and remembers connections. Google rules belong to [the whole network and are enforced at each machine](https://docs.cloud.google.com/firewall/docs/firewalls). They select machines by tag or by service account.
+
+**Sharing one network.** Google Cloud can also lend a network out: with [Shared VPC](https://docs.cloud.google.com/vpc/docs/shared-vpc), one project owns the network and its firewalls, and other projects start machines in it. Then there is nothing to peer.
 
 **The default way out.** On Azure, a machine without any public address used to get a hidden way to the internet. For [API versions after 31 March 2026](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access), new networks get private subnets by default. Old networks keep the old behaviour, so the same machine may reach the internet in one network and not in another.
 
@@ -406,7 +455,8 @@ The program still gets the public address of the service. The route table catche
 - Security groups remember connections, ACLs do not. Answers come back on high ports.
 - Read storage through a gateway endpoint, not through NAT.
 - Interface endpoints need private DNS and an open group of their own.
-- Prove a path by refusing all the others.
+- Peering joins two networks and is not passed on to a third.
+- Flow logs name the side that refused. Prove a path by refusing all the others.
 
 **Next: [9.11 Storage that feeds a GPU](11-storage.md).** The job now reaches the bucket. With a million small files, it will still keep the GPU waiting.
 
