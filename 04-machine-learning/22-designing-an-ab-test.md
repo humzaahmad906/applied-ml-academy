@@ -179,7 +179,7 @@ A **hash** turns text into a number that looks random but is always the same for
 
 ### The library version
 
-At work, use a tested library. `statsmodels` solves for whichever value you leave out:
+`statsmodels` solves for whichever value you leave out:
 
 ```python
 effect = proportion_effectsize(0.11, 0.10)
