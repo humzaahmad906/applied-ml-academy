@@ -1,4 +1,4 @@
-"""Lesson 3.20: a small runner for SQL models, with tests. Not run yet by the authors.
+"""Lesson 3.20: a small runner for SQL models, with tests. Tried briefly, results not recorded.
 
 Run from the code/ folder:  python models_lab.py
 """
