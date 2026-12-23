@@ -4,7 +4,8 @@
     python cost_lab.py --template design.json   write an empty price form for three clouds
     python cost_lab.py design.json              cost and sensitivity for a filled form
 
-Every price is an input. The script knows no price and never contacts a cloud.
+Every price is an input. The examples use the invented prices of the lesson.
+The script never contacts a cloud.
 """
 
 import argparse
@@ -32,6 +33,11 @@ def break_even_requests(hourly, per_request, hours=730):
     if per_request <= 0:
         raise ValueError("per_request must be above zero")
     return hourly * hours / per_request
+
+
+def needed_utilisation(hourly, per_request, requests_per_second):
+    """Share of a machine's full speed it must reach, on average, to match a price per request."""
+    return hourly / (requests_per_second * 3600 * per_request)
 
 
 def sensitivity(items, factor=2.0):
@@ -113,8 +119,9 @@ def examples():
     print("machine for a month:", monthly_cost(
         [{"name": "vm", "unit_price": 1.2, "units": HOURS_PER_MONTH}]))
     print("break-even requests:", break_even_requests(1.2, 0.0004))
+    print("needed utilisation:", needed_utilisation(1.2, 0.0004, 2))
     day = [2] * 16 + [10] * 8
-    for committed in (0, 2, 10):
+    for committed in (0, 2, 5, 10):
         print(f"commit to {committed}:", commitment_cost(day, committed, 1.0, 0.4))
     print("best commitment:", best_commitment(day, 1.0, 0.4))
     daily = [20, 21, 19, 20, 22, 20, 21, 20, 49, 49]
