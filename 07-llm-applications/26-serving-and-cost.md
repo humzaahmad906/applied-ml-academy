@@ -164,6 +164,28 @@ If all answers have the same length, this is 1, and static batching wastes nothi
 
 There is a cost. When a new request joins, its prompt must be read, and the others wait while that happens. By the sum in section 3, a prompt of 20,000 tokens holds everyone up for at least a third of a second. Servers reduce this by cutting long prompts into pieces and mixing them with writing steps. Servers such as vLLM do all this for you.
 
+### With pictures there is a third job
+
+A vision model (lesson 7.22) first runs an **image encoder**, before it can read the prompt. So the first token now waits for three things: encoding, reading and one writing step. On a shared GPU, a user who sends ten pages also holds up users who only typed a line.
+
+Large services can move this job to machines of its own. [Lesson 6.22](../06-llms-from-scratch/22-serving-internals.md) splits reading from writing in the same way, and there the cache that must travel is large. How much must travel here? Take [Qwen3-VL-8B](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/blob/main/config.json), whose language part has the same sizes as our Qwen3-8B, and a page of 832 tokens. The encoder hands over 4,096 numbers for each token. This model also passes on results from three earlier encoder layers, so four such vectors:
+
+$$
+832 \times 4 \times 4096 \times 2 \text{ bytes} = 27.3 \text{ MB}
+$$
+
+The KV cache for the same page is $832 \times 147{,}456 = 122.7$ MB, 4.5 times more. So this is the cheaper place to cut. Over an example link of 1.25 GB per second, it takes 22 ms.
+
+What you gain:
+
+- **Each part grows alone.** *Example:* 10 requests a second with 3 pages each are 30 pages. If your test shows that one encoder GPU handles 50 pages a second, it is 60% busy, and one is enough, however many GPUs write.
+- **Text requests skip the queue** for the encoder.
+- **Pages can be kept.** If five questions come about one page, the encoder runs once. Prefix caching (next section) also saves this, but only if everything before the page is the same.
+
+What you pay: another service that can fail, a second number to plan, and the transfer. vLLM [supports it](https://docs.vllm.ai/en/latest/features/disagg_encoder/) (checked 23 December 2026). The [EPD paper](https://arxiv.org/abs/2501.05460) (2025) reports up to 71% less time to first token. That is its best case, not a promise.
+
+With one GPU, or few pictures, do not split. Send smaller pictures or crop them first (lesson 7.22). That cuts the encoding, the reading *and* the cache.
+
 ## 5. What a request costs
 
 The formula comes from lesson 7.1. With $r$ tokens read, $w$ written, and prices $p_r$ and $p_w$ per million:

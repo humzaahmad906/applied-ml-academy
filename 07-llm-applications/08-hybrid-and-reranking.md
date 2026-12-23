@@ -145,6 +145,30 @@ And there is a setting to choose, which takes labelled questions. The later stud
 | No labelled questions | RRF. There is nothing you must tune |
 | Labelled questions | Try both. Pick $w$ on one part, report on another |
 
+### A third list: learned keywords
+
+BM25 only matches words that are really there. Ask for "car insurance", and a passage about "vehicle cover" gets zero. An embedding can match it, but may miss an exact code. **SPLADE** sits between the two. A small transformer gives a text a weight for *every* word in its vocabulary, also for words the text does not contain. Nearly all weights are zero, so the result fits the same kind of index as BM25. This is called **learned sparse** search.
+
+For each token $i$ of the text, the model scores how well vocabulary word $j$ would fit there, $w_{ij}$. The weight of word $j$ keeps the best score, drops negative ones, and flattens large ones:
+
+$$
+w_j = \max_i \, \ln\left(1 + \max(0, w_{ij})\right)
+$$
+
+**By hand**, with invented scores. The passage is "vehicle cover". For the word "car", its two tokens give 3.0 and -0.5. The weight is $\ln(1 + 3.0) = 1.39$. For "insurance" they give 0.2 and 1.2, so $\ln 2.2 = 0.79$. The question has a weight of 1.0 for "car" and 0.5 for "insurance". Multiply and add:
+
+$$
+1.0 \times 1.39 + 0.5 \times 0.79 = 1.78
+$$
+
+BM25 gave this passage 0. And you can still read *why* it matched, word by word, which an embedding does not show.
+
+**Does it help?** On a large set of web questions, the [SPLADE v2 paper](https://arxiv.org/abs/2109.10086) (2021) gives an MRR@10 of 0.184 for BM25 and 0.368 for its best model. The best dense model in the same table had 0.370. (MRR averages one divided by the place of the first right result.) These models were trained on that kind of question, and BM25 was not.
+
+**The price.** A model must read every document once, and normally every question too. Added words make the index longer. And it learned its words from its training texts, so your product codes and your language may be new to it. Check the licence as well: [`splade-v3`](https://huggingface.co/naver/splade-v3) forbids commercial use (checked 23 December 2026).
+
+The `sentence-transformers` library has a [`SparseEncoder`](https://www.sbert.net/examples/sparse_encoder/applications/computing_embeddings/README.html) class for such models. Treat the result as one more list. It can replace BM25 or join it in `rrf`, and the test in section 6 decides.
+
 ## 4. A model that reads both texts
 
 Think about what an embedding has to do. It turns a paper into one short list of numbers **before anyone has asked a question**. Later, all we do is compare two lists of numbers. A model used this way is called a **bi-encoder**, because the two texts are encoded apart.

@@ -139,6 +139,24 @@ A language model always scores every possible next token and picks a likely one.
 
 OCR also makes mistakes, but they look different. It may turn 16.34 into `I6.3A`, which any program can spot. A model can smooth over the odd-looking parts, which makes its mistakes harder to see.
 
+### The same habit in photos
+
+On photos this is called **object hallucination**: the model names a thing that is not there. It sees a table and plates, and adds a fork. The [POPE paper](https://arxiv.org/abs/2305.10355) (2023) found that objects which are common in the training data, or often appear next to the visible ones, are invented more often.
+
+There are two ways to measure it.
+
+**Count in the caption (CHAIR).** Compare the objects a caption names with the objects really in the picture. A caption names table, plate, cup, fork and person, and there is no fork: $1/5 = 0.20$ of the named objects are invented. This depends on the length of the caption. A model that says little invents little.
+
+**Ask yes or no (POPE).** "Is there a fork in the image?" Half of the questions are about things that are there, and half about things that are not. *By hand:* 6 real objects and 6 absent ones. The model says yes to all 6 real ones, and to 4 absent ones.
+
+- accuracy: $(6 + 2)/12 = 0.67$
+- recall: $6/6 = 1$, which looks perfect alone
+- share of "yes": $10/12 = 0.83$, where 0.50 would be right
+
+The last number shows the fault: this model likes to say yes. How you choose the absent objects matters too. With random ones, the best model in the paper scored 88.7%. With absent objects that usually go together with the visible ones, it scored 74.4%.
+
+So build the test from *your* pictures, with the absent things people would expect there: a signature line without a signature, a pallet without a label. To reduce the habit, allow "not visible" as an answer, ask about one thing at a time, and crop so that the thing is large. Where a wrong yes is expensive, let a detector ([lesson 5.18](../05-deep-learning-vision-rl/18-one-stage-detector.md)) confirm it. Training can help too: [HA-DPO](https://arxiv.org/abs/2311.16839) uses pairs of a true and an invented description, with the method of [lesson 7.17](17-dpo.md). Then check recall. A model that learned to say "no" to everything invents nothing either.
+
 ## 5. Scoring each field
 
 "The output is 90% right" hides what you need to know. We sort every field of every document into one of five boxes:
@@ -270,6 +288,26 @@ The last two are controls. If a way does badly with Tesseract and well with the 
 
 **A limit of the labels.** "Invented" here means "not in CORD's labels". If the authors did not label a printed discount, a correct reading is counted as invented. Before you trust that column, open ten of the cases and look at the pictures.
 
+### What public scores can tell you
+
+A model's page will list some of these. Look at what each one asks and how it counts:
+
+| Benchmark | What it asks | How it is scored |
+|---|---|---|
+| [DocVQA](https://arxiv.org/abs/2007.00398) | 50,000 questions on more than 12,000 document images | ANLS: nearly right text gets part of the points |
+| [ChartQA](https://arxiv.org/abs/2203.10244) | questions about charts, 9,600 of them written by people | a number within 5% counts as right |
+| [MMMU](https://arxiv.org/abs/2311.16502) | 11,500 college-level questions with pictures, many of them multiple choice | share right |
+
+Now score our cafe owner's wrong total, 16.84 where 16.34 is printed.
+
+- **ANLS** counts the letters to change and divides by the length: 1 of 5, so the answer gets $1 - 1/5 = 0.80$ points. (Below one half [it gets 0](https://arxiv.org/abs/1905.13648).)
+- **ChartQA's rule:** the error is $0.50 / 16.34 = 3.1\%$. That is **right**.
+- **Our `field_scores`:** wrong.
+
+The first two rules are fair for their purpose. An OCR slip in a long name is a small fault, and nobody reads a bar chart to the cent. They are not fair for accounts. So a high DocVQA score is a reason to try a model, not a promise about your totals.
+
+MMMU has another problem: some questions can be answered *without the picture*. [MMMU-Pro](https://arxiv.org/abs/2409.02813) removed those, added more answer choices, and put questions inside the image. Its abstract reports scores lower by 16.8% to 26.9%, depending on the model. You can borrow the first idea. Ask your test questions without the picture, and see how many are still right. Those questions do not test seeing.
+
 ## 8. In production
 
 1. **Mix the ways.** They fail differently, like BM25 and embeddings in lesson 7.5. Agreement between OCR and a VLM is useful evidence, but only evidence, because both can misread the same smudge.
@@ -324,6 +362,7 @@ So that only the input differs. With two different models you could not tell whe
 - Score every field, and count wrong, missing and invented values apart.
 - Receipts repeat themselves. Sums and a second reading catch errors without labels, but not all of them.
 - Test the alarm on correct labels first, and report how many errors get through.
+- Models also invent objects. Ask about absent things on purpose, and look at the share of "yes".
 - Use controls. Perfect OCR shows whether the OCR or the reader is at fault.
 
 **Next: 7.24 Fine-tuning a VLM.** What if the model reads the page well enough, but keeps getting *your* fields wrong? We train a small VLM on receipts, and ask which part of it should learn.

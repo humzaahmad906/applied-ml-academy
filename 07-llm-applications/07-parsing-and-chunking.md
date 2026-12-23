@@ -288,6 +288,22 @@ Does all this hold when we search by meaning? We ran `granite-embedding-small-en
 
 The same size wins. On the test papers it scores **0.709** too, against 0.550 for fixed chunks of the same size. That is a gain of +0.159 (range +0.128 to +0.190). It beats BM25 on the same chunks by +0.115 (range +0.082 to +0.150). Lesson 7.8 joins the two.
 
+### Two more ideas, not tested here
+
+We did not run these two. Here is how they work, and what others measured (read in December 2026).
+
+**Semantic chunking** cuts where the subject changes. Embed every sentence and compare each one with the next. Say the cosines between five sentences are 0.82, 0.79, 0.31 and 0.77. The drop to 0.31 is after the third sentence, so you cut there. The rule "cut at the lowest values" needs a limit, and that is one more setting to tune. You also embed every sentence once just to find the cuts.
+
+[Qu et al.](https://arxiv.org/abs/2410.13070) (2024) compared it with cutting after a fixed number of sentences. When they glued short, unrelated documents together, the semantic cuts won clearly on some sets. On normal documents they did not: on QASPER, fixed cuts scored 90.99, and the two semantic methods 89.27 and 90.77 (F1 for finding the right document). They conclude that the gains are not consistent enough to pay for the extra work. So consider it for text without headings that jumps between subjects, such as a long meeting transcript. If you have headings, the author has already marked the subjects.
+
+**Late chunking** changes the order of the work. Normally you cut, then embed each chunk alone. A chunk that starts with "It was approved in March" does not know what "it" is. In late chunking, the model reads the *whole* document first and makes one vector for each token. Only then do you cut, and average the token vectors inside each chunk. Attention has already let "it" look back at "the building permit", so some of that meaning is in the average.
+
+*By hand*, with two numbers per token: the first stands for "permit", the second for "approved". Read alone, "it" is (0, 0) and "approved" is (0, 1). The average is (0, 0.5), which has nothing about a permit. Read in the full text, "it" might become (0.8, 0), and the average is (0.4, 0.5). A question about the permit can now find it.
+
+The [paper](https://arxiv.org/abs/2409.04701) (2024) reports an average nDCG@10 of 54.3 against 52.4 when cutting by sentences, over three models and four datasets. It helped most with small chunks. With large ones, normal chunking sometimes won. You need two things: a model that reads long texts, and access to its token vectors. A service that returns one vector per text cannot do it, unless it offers this option itself.
+
+Both ideas fit our test. Add them as methods, and give them the same 1,000 tokens.
+
 ## 7. Where it breaks
 
 ### The answer sits in two places
