@@ -36,7 +36,7 @@ So a chain is a waste on a question without partial results, such as "What is th
 
 [Wei et al.](https://arxiv.org/abs/2201.11903) made the idea popular in 2022 by putting worked examples with written steps into the prompt. It helped, but only in sufficiently large models. Section 2 shows one reason why.
 
-One warning. The chain is output like any other, not a true record of why the model answered. [Turpin et al.](https://arxiv.org/abs/2305.04388) reordered the options in a prompt's examples so that the right one was always (A). The models drifted towards (A), and their explanations never mentioned it.
+But the chain is no true record of why the model answered. [Turpin et al.](https://arxiv.org/abs/2305.04388) reordered the options in a prompt's examples so that the right one was always (A). The models drifted towards (A), and their explanations never mentioned it.
 
 ## 2. Why long chains break
 
@@ -208,7 +208,7 @@ It starts at 16,384 tokens. At 18,432 it is $(16{,}384 - 18{,}432)/4{,}096 = -0.
 
 DAPO also removes the KL term of lesson 6.24. For long reasoning, the authors say, the model moves far from where it started anyway. The paper adds the repairs one after another, and the score on AIME 2024 (a maths competition) rises from 30 for plain GRPO to 50. That does not tell you what each repair is worth alone.
 
-`dapo_loss` in the script holds repairs 1 and 3. Compare it with `grpo_loss` in lesson 7.18.
+`dapo_loss` in the script holds repairs 1 and 3.
 
 ### The recipe of DeepSeek-R1
 
@@ -318,5 +318,4 @@ There is no difference between right and wrong answers to learn from. The factor
 All opened on 23 December 2026.
 
 - Lightman et al., [*Let's Verify Step by Step*](https://arxiv.org/abs/2305.20050) (2023). The appendix compares ways to combine step scores.
-- Snell et al., [*Scaling LLM Test-Time Compute Optimally*](https://arxiv.org/abs/2408.03314) (2024).
 - DeepSeek-AI, [*DeepSeek-R1*](https://arxiv.org/abs/2501.12948) (2025). Read the unsuccessful attempts too.
