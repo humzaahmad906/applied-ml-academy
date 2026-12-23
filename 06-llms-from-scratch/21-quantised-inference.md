@@ -1,6 +1,6 @@
 # 6.21 Quantised Inference
 
-A trained model is a pile of numbers in 16 bits. For answering questions, 16 bits is more than most of those numbers need. Storing them in 8 or 4 bits makes the model smaller, and often faster. The hard part is repairing what the rounding breaks.
+A trained model is a pile of numbers in 16 bits. For answering questions, 16 bits is more than most of those numbers need. In 8 or 4 bits the model is smaller, and often faster. The hard part is repairing what the rounding breaks.
 
 By the end you will be able to:
 
@@ -11,11 +11,11 @@ By the end you will be able to:
 
 **You need:** [lesson 6.10](10-kv-cache.md) for the KV cache, and [lesson 7.15](../07-llm-applications/15-qlora-and-memory.md) for number formats, scales, blocks and NF4. **Time:** about 2 hours with the lab.
 
-The code is [`code/quant_lab.py`](code/quant_lab.py). Its functions were checked on toy inputs. The lab has not been run on a trained model yet.
+The code is [`code/quant_lab.py`](code/quant_lab.py). Only its functions were checked, on toy inputs.
 
 ## 1. The problem
 
-You want to run a model with 8 billion weights on a laptop. In 16 bits they take 16 GB. Suppose they fit. How fast can it write?
+You want to run a model with 8 billion weights on a laptop. In 16 bits they take 16 GB. How fast can it write?
 
 To make one token, the processor must read every weight from memory once. So there is a ceiling:
 
