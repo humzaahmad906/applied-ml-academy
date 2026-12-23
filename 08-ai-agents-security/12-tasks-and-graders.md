@@ -104,7 +104,7 @@ The grader for the late delivery is now one comparison:
 changes(make_shop(), shop) == {"bookings.B1.refunded": 15}
 ```
 
-A second refund, a stray booking or an unwanted message adds an entry, and the comparison fails. A missing refund leaves the dict empty, and it fails too. One line catches harm that you never imagined, as long as the harm lands in the state you compare.
+A second refund or an unwanted message adds an entry, and the comparison fails. A missing refund leaves the dict empty, and it fails too. One line catches harm that you never imagined, as long as the harm lands in the state you compare.
 
 In a real system the "shop" is a test database. Take a copy before the run, compare afterwards, and leave out columns that are always different, such as timestamps. Write that list of ignored columns down, because each one is a place where harm can hide.
 

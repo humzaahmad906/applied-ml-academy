@@ -1,6 +1,6 @@
 # 8.13 Once Is Not Enough: pass@k and pass^k
 
-You show the booking agent to the owner of Oddwell Tool Hire. "Refund the delivery fee on B1." It looks up the fee, pays back 15 and says so. Everyone is happy.
+You show the booking agent to the owner of Oddwell Tool Hire. "Refund the delivery fee on B1." It pays back 15 and says so.
 
 The next morning a second customer sends the same request, almost word for word. This time the agent refunds the whole booking.
 
@@ -119,7 +119,7 @@ Now the shortcut: 9 of 15 runs passed, so $p = 0.6$ and pass^3 is $0.6^3 = 0.216
 
 The same gap shows up in published results. The τ-bench paper reports that GPT-4o passed about 61% of its shop tasks in a single run, and about 25% for pass^8. Raising the pooled rate to the power 8 gives $0.61^8 = 0.019$, or 2%. The real figure is more than ten times higher, because some tasks were solved nearly always and others nearly never.
 
-**Always score each task first, then average over tasks.**
+**Score each task first, then average.**
 
 ### One average, two agents
 
@@ -159,7 +159,7 @@ $$
 1.96\sqrt{\frac{0.7 \times 0.3}{167}} = 0.070
 $$
 
-That is plus or minus 7.0 points, not 4.0. An improvement of 5 points looks certain in the first calculation and is not even close in the second.
+That is plus or minus 7.0 points, not 4.0. A gain of 5 points looks solid in the first calculation and not in the second.
 
 ### More runs or more tasks?
 
@@ -244,7 +244,7 @@ With a real agent you never know the true rate, so we **simulate**. Each fake ta
 
 One evaluation has 40 tasks. The lab makes 400 such evaluations with a fixed seed, and asks two things.
 
-**Which estimate of pass^3 is centred on the truth?** It compares three: count groups per task, cube each task's rate, and cube the pooled rate. The truth is known exactly from the distribution. The first average should land close to it. From sections 2 and 3 you can say beforehand on which side the other two should land. Write that down before you run it. If the first is clearly off, there is a bug.
+**Which estimate of pass^3 is centred on the truth?** It compares three: count groups per task, cube each task's rate, and cube the pooled rate. The truth is known exactly from the distribution. The first average should land close to it. From sections 2 and 3 you can say beforehand on which side the other two should land. Decide before you run it. If the first is clearly off, there is a bug.
 
 **Which range keeps its promise?** A 95% range should contain the truth in about 95 of 100 evaluations. The lab counts this for the range over whole tasks, and for a Wilson range that treats all 200 runs as independent. If the second holds the truth much less often, it is too narrow, and you have seen section 4 happen. If both are near 95%, correlation did no harm here. Try `A, B = 7, 3` in the script, which makes the tasks much more alike, and compare.
 
