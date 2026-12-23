@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f2933" role="img" aria-label="A 3 by 3 kernel over a 5 by 5 image gives a 3 by 3 map">
+<rect width="640" height="250" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker></defs>
+<text x="110" y="28" text-anchor="middle" >Image, 5 x 5</text>
+<rect x="35" y="45" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="50" y="65" text-anchor="middle" >0</text>
+<rect x="65" y="45" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="80" y="65" text-anchor="middle" >0</text>
+<rect x="95" y="45" width="30" height="30" fill="#f3d9a4" stroke="#52606d" stroke-width="1"/>
+<text x="110" y="65" text-anchor="middle" >1</text>
+<rect x="125" y="45" width="30" height="30" fill="#f3d9a4" stroke="#52606d" stroke-width="1"/>
+<text x="140" y="65" text-anchor="middle" >1</text>
+<rect x="155" y="45" width="30" height="30" fill="#f3d9a4" stroke="#52606d" stroke-width="1"/>
+<text x="170" y="65" text-anchor="middle" >1</text>
+<rect x="35" y="75" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="50" y="95" text-anchor="middle" >0</text>
+<rect x="65" y="75" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="80" y="95" text-anchor="middle" >0</text>
+<rect x="95" y="75" width="30" height="30" fill="#f3d9a4" stroke="#52606d" stroke-width="1"/>
+<text x="110" y="95" text-anchor="middle" >1</text>
+<rect x="125" y="75" width="30" height="30" fill="#f3d9a4" stroke="#52606d" stroke-width="1"/>
+<text x="140" y="95" text-anchor="middle" >1</text>
+<rect x="155" y="75" width="30" height="30" fill="#f3d9a4" stroke="#52606d" stroke-width="1"/>
+<text x="170" y="95" text-anchor="middle" >1</text>
+<rect x="35" y="105" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="50" y="125" text-anchor="middle" >0</text>
+<rect x="65" y="105" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="80" y="125" text-anchor="middle" >0</text>
+<rect x="95" y="105" width="30" height="30" fill="#f3d9a4" stroke="#52606d" stroke-width="1"/>
+<text x="110" y="125" text-anchor="middle" >1</text>
+<rect x="125" y="105" width="30" height="30" fill="#f3d9a4" stroke="#52606d" stroke-width="1"/>
+<text x="140" y="125" text-anchor="middle" >1</text>
+<rect x="155" y="105" width="30" height="30" fill="#f3d9a4" stroke="#52606d" stroke-width="1"/>
+<text x="170" y="125" text-anchor="middle" >1</text>
+<rect x="35" y="135" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="50" y="155" text-anchor="middle" >0</text>
+<rect x="65" y="135" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="80" y="155" text-anchor="middle" >0</text>
+<rect x="95" y="135" width="30" height="30" fill="#f3d9a4" stroke="#52606d" stroke-width="1"/>
+<text x="110" y="155" text-anchor="middle" >1</text>
+<rect x="125" y="135" width="30" height="30" fill="#f3d9a4" stroke="#52606d" stroke-width="1"/>
+<text x="140" y="155" text-anchor="middle" >1</text>
+<rect x="155" y="135" width="30" height="30" fill="#f3d9a4" stroke="#52606d" stroke-width="1"/>
+<text x="170" y="155" text-anchor="middle" >1</text>
+<rect x="35" y="165" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="50" y="185" text-anchor="middle" >0</text>
+<rect x="65" y="165" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="80" y="185" text-anchor="middle" >0</text>
+<rect x="95" y="165" width="30" height="30" fill="#f3d9a4" stroke="#52606d" stroke-width="1"/>
+<text x="110" y="185" text-anchor="middle" >1</text>
+<rect x="125" y="165" width="30" height="30" fill="#f3d9a4" stroke="#52606d" stroke-width="1"/>
+<text x="140" y="185" text-anchor="middle" >1</text>
+<rect x="155" y="165" width="30" height="30" fill="#f3d9a4" stroke="#52606d" stroke-width="1"/>
+<text x="170" y="185" text-anchor="middle" >1</text>
+<rect x="65" y="45" width="90" height="90" fill="none" stroke="#c2410c" stroke-width="3"/>
+<text x="305" y="28" text-anchor="middle" >Kernel, 3 x 3</text>
+<rect x="260" y="75" width="30" height="30" fill="#dbeafe" stroke="#52606d" stroke-width="1"/>
+<text x="275" y="95" text-anchor="middle" >1</text>
+<rect x="290" y="75" width="30" height="30" fill="#dbeafe" stroke="#52606d" stroke-width="1"/>
+<text x="305" y="95" text-anchor="middle" >0</text>
+<rect x="320" y="75" width="30" height="30" fill="#dbeafe" stroke="#52606d" stroke-width="1"/>
+<text x="335" y="95" text-anchor="middle" >-1</text>
+<rect x="260" y="105" width="30" height="30" fill="#dbeafe" stroke="#52606d" stroke-width="1"/>
+<text x="275" y="125" text-anchor="middle" >1</text>
+<rect x="290" y="105" width="30" height="30" fill="#dbeafe" stroke="#52606d" stroke-width="1"/>
+<text x="305" y="125" text-anchor="middle" >0</text>
+<rect x="320" y="105" width="30" height="30" fill="#dbeafe" stroke="#52606d" stroke-width="1"/>
+<text x="335" y="125" text-anchor="middle" >-1</text>
+<rect x="260" y="135" width="30" height="30" fill="#dbeafe" stroke="#52606d" stroke-width="1"/>
+<text x="275" y="155" text-anchor="middle" >1</text>
+<rect x="290" y="135" width="30" height="30" fill="#dbeafe" stroke="#52606d" stroke-width="1"/>
+<text x="305" y="155" text-anchor="middle" >0</text>
+<rect x="320" y="135" width="30" height="30" fill="#dbeafe" stroke="#52606d" stroke-width="1"/>
+<text x="335" y="155" text-anchor="middle" >-1</text>
+<text x="520" y="28" text-anchor="middle" >Map, 3 x 3</text>
+<rect x="475" y="75" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="490" y="95" text-anchor="middle" >-3</text>
+<rect x="505" y="75" width="30" height="30" fill="#fde2d5" stroke="#c2410c" stroke-width="3"/>
+<text x="520" y="95" text-anchor="middle" >-3</text>
+<rect x="535" y="75" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="550" y="95" text-anchor="middle" >0</text>
+<rect x="475" y="105" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="490" y="125" text-anchor="middle" >-3</text>
+<rect x="505" y="105" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="520" y="125" text-anchor="middle" >-3</text>
+<rect x="535" y="105" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="550" y="125" text-anchor="middle" >0</text>
+<rect x="475" y="135" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="490" y="155" text-anchor="middle" >-3</text>
+<rect x="505" y="135" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="520" y="155" text-anchor="middle" >-3</text>
+<rect x="535" y="135" width="30" height="30" fill="#eef2f6" stroke="#52606d" stroke-width="1"/>
+<text x="550" y="155" text-anchor="middle" >0</text>
+<line x1="200" y1="120" x2="248" y2="120" stroke="#52606d" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="362" y1="120" x2="462" y2="120" stroke="#52606d" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="412" y="108" text-anchor="middle" >add up</text>
+<text x="320" y="225" text-anchor="middle" font-size="12">The window over columns 2 to 4 fills one cell of the map. The next window uses the same nine weights.</text>
+</svg>
