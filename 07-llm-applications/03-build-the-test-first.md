@@ -272,13 +272,7 @@ $$
 
 That is a prediction, not a fact. If A really beats C only 55% of the time, one ladder does not describe your versions. Perhaps C is good at one kind of question. Test a few such pairs directly. Real programs fit all the ratings at once with the Bradley-Terry model, which [lesson 7.17](17-dpo.md) explains.
 
-Public "arena" boards work this way, with votes from visitors ([Chiang et al.](https://arxiv.org/abs/2403.04132), 2024). Read them with three questions:
-
-- **Who voted, on what?** The rating says what those visitors liked. They did not check facts for you, and they did not ask your customers' questions.
-- **How wide is the range?** A gap of 10 points means odds of $10^{10/400} = 1.06$, or 51.4% wins. That is close to a coin flip.
-- **Who chose the entry?** [Singh et al.](https://arxiv.org/abs/2504.20879) (2025) report that some companies tested many private versions and published the best. That is the trap of section 6.
-
-Use a board to pick three candidates. Use your own test set to choose.
+Public "arena" boards work this way, with votes from visitors. [Lesson 6.27, section 8](../06-llms-from-scratch/27-evaluating-base-models.md) shows how to read them: how few points separate a winner from a coin flip, and why the best of many private tries is too high (the trap of section 6). And those visitors did not ask your customers' questions. So use a board to pick three candidates, and your own test set to choose.
 
 ## 8. Make it automatic
 

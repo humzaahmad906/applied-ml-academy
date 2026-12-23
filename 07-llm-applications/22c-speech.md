@@ -141,7 +141,7 @@ The quick way takes the best symbol of every frame and cleans up. Here that give
 
 ### What CTC is good and bad at
 
-- It can write while it listens, and it is fast, because each frame is decided without waiting for the others.
+- It can write while it listens, if its encoder does not need to hear the rest first. And it is fast, because each frame is decided without waiting for the others.
 - It chooses each symbol from the sound alone, without looking at the letters it has already chosen. Nothing in the output step asks whether "fifteen" or "fifty" fits the sentence.
 
 The **transducer** ([Graves, 2012](https://arxiv.org/abs/1211.3711)) repairs the last point. It adds a small network that reads the text written so far, and still goes through the sound from left to right.
@@ -253,7 +253,7 @@ The raw sound has $24{,}000 \times 16 = 384{,}000$, about 350 times more. Still,
 
 To answer a spoken question, you can build a chain: speech to text, a language model, text to speech. The text in the middle loses the tone. "Fine." can be happy or furious.
 
-**Any-to-any** models take text, pictures and sound in and write text and sound out. In [Qwen3-Omni](https://arxiv.org/abs/2509.17765) one part, the Thinker, writes text. A second part, the Talker, reads the Thinker's inner vectors and writes audio tokens. Moshi handles its own voice and the user's as two parallel streams.
+**Any-to-any** models take text, pictures and sound in and write text and sound out. In [Qwen3-Omni](https://arxiv.org/abs/2509.17765) one part, the Thinker, writes text. A second part, the Talker, reads that text and the Thinker's inner vectors for the sound and pictures it was given, and writes audio tokens. Moshi handles its own voice and the user's as two parallel streams.
 
 Do such models really use the tone? Two studies from 2026 looked. [One](https://arxiv.org/abs/2602.17598) found that in most common uses, speech language models behave like an expensive chain, and that in strong noise they did worse than the chain. [The other](https://arxiv.org/abs/2605.27772) made clips where the words and the voice disagree, and the models mostly believed the words.
 

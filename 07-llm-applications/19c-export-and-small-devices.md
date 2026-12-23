@@ -12,7 +12,7 @@ By the end you will be able to:
 
 **You need:** lessons [7.19](19-did-it-get-better.md) and [7.19b](19b-run-it-yourself.md) (GGUF, MLX, sizes), and [6.21](../06-llms-from-scratch/21-quantised-inference.md) for rounding. **Time:** about 3 hours.
 
-The code is [`code/export_check.py`](code/export_check.py). Its toy checks need only NumPy and PyTorch. The export of a real model has not been run. Tool pages were read on 23 December 2026.
+The code is [`code/export_check.py`](code/export_check.py). Its toy checks need only NumPy and PyTorch. The export of a real model has not been run, and neither has any snippet in sections 4 and 5. They follow the tools' own pages, read on 23 December 2026.
 
 > Run it yourself: `cd code && python export_check.py check`
 
@@ -279,13 +279,13 @@ A pruned model is a *different* model. The parity check does not apply. Use your
 
 ### Memory
 
-Weights and cache of our 1.5B model take 1.06 GB (lesson 7.19b). A [paper on phone models](https://arxiv.org/html/2402.14905) advises that an app should use at most 10% of the memory. On a phone with 6 GB, that is 0.6 GB. Even the pruned file with its smaller cache, $0.74 + 0.09 = 0.83$ GB, is above it. A model with half a billion weights needs $0.5 \times 4.89 / 8 = 0.31$ GB.
+Weights and cache of our 1.5B model take 1.06 GB (lesson 7.19b). A [2024 paper on phone models](https://arxiv.org/html/2402.14905) advises that an app should use at most 10% of the memory. On a phone with 6 GB, that is 0.6 GB. Even the pruned file with its smaller cache, $0.74 + 0.09 = 0.83$ GB, is above it. A model with half a billion weights needs $0.5 \times 4.89 / 8 = 0.31$ GB.
 
 The 10% is advice, not a limit of the system. iOS apps can [ask for a higher limit](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.kernel.increased-memory-limit), but only some devices grant it, and the app must still work without it. Decide what the app does when the model does not fit.
 
 ### Battery
 
-The same paper estimates 0.1 joule per token for each billion weights, and about 50,000 joules in a full iPhone battery. For our model:
+The same paper gives rough estimates: 0.1 joule per token for each billion weights, and about 50,000 joules in a full iPhone battery. For our model:
 
 $$
 1.544 \times 0.1 = 0.154 \text{ J per token}, \qquad 200 \text{ tokens} = 31 \text{ J} = 0.06\% \text{ of the battery}
