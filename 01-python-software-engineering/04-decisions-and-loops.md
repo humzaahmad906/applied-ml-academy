@@ -498,19 +498,12 @@ With 9 purchases the last group is empty, and the `if` keeps it out.
 A sentence that is true after every pass. Check that it is true before the first pass, that each pass keeps it true, and that at the end it says what you wanted.
 </details>
 
-<details>
-<summary>Your report is missing its last purchase, and there was no error. Name two suspects from this lesson.</summary>
-
-A `range` that ends one too early, and a `zip` without `strict=True` where the other list is shorter.
-</details>
-
 ## Summary
 
 - The first true question in an `if` chain wins. Put the narrow ones first and test both sides of every border.
 - `x == "a" or "b"` is always true. Use `in`.
 - In a `while` loop, something must move towards the end on every pass.
 - A trace table shows what a loop does. An invariant tells you why it is right.
-- Check the start, the end and the empty case.
 - Do not change a list while you walk through it. Build a new one.
 
 **Next: [1.5 Lists, dicts and sets](05-collections.md).** We want one total for each category, without knowing the categories in advance.
