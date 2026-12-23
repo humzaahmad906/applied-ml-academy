@@ -52,6 +52,26 @@ Practice needs the mask too. The text that a search engine returned was not the 
 
 Agent traces are long. TRL's `SFTConfig` has `max_length=1024` by default, and cuts the *end* of a longer row ([documentation](https://huggingface.co/docs/trl/sft_trainer), checked on 23 December 2026). In 8.1 our example run started with 2,000 tokens of instructions and tool descriptions. Such a row is cut before the first action. If only assistant tokens count, nothing is left to learn from, and no error tells you. Count the assistant tokens that remain in each row, and set the length to fit.
 
+### Where do tasks come from?
+
+For both kinds you first need tasks, and "write 1,000 tasks by hand" is where most plans end. There are five other sources:
+
+| Source | How it becomes a task | Watch out for |
+|---|---|---|
+| **Your own log** | A real request, with the start state of that day. You add the check | Private data, and only the requests that people dare to make today |
+| **Old repairs** | A commit that fixed a bug: start before it, and let its tests be the check | Unclear descriptions, tests that also pass for wrong repairs |
+| **Planted faults** | Take something that works, break it, and ask for the repair | Planted faults may not look like real ones |
+| **Exploring first** | Let an agent try things freely, then ask a model which task these steps would solve | Tasks that nobody would ever ask for |
+| **People, real or played** | Record people at work, or let a model play the customer | Real people are expensive. A played customer is more patient and more regular than a real one |
+
+Published examples, in the same order from the second row: [SWE-rebench](https://arxiv.org/abs/2505.20411) mined more than 21,000 tasks from GitHub projects, [SWE-smith](https://arxiv.org/abs/2504.21798) made 50,000 tasks from 128 projects, mostly by planting bugs, and [OS-Genesis](https://arxiv.org/abs/2412.19723) lets the agent explore first. [Mind2Web](https://arxiv.org/abs/2306.06070) recorded people on 137 websites, and in [tau-bench](https://arxiv.org/abs/2406.12045) a model plays the customer.
+
+Planted faults are the easiest to start with, because the check already exists. Our lab makes its jobs this way: `make_files` takes a right price sheet and breaks it.
+
+**A planted fault is not always a task.** Take the mixer again, 30 per day and 15 for delivery. Raise the day price by 3 and lower the fee by 12. The sheet is wrong, but the check asks for 4 days, and $4 \times 33 + 3 = 135$ is what it expects. The check passes before anybody has done anything, and every agent "succeeds". So the first test for a planted fault is: *does the check fail now?* If not, throw the task away, or write a better check. This is common. In SWE-smith, only about half of the candidates broke a test, and the rest were dropped.
+
+**Count kinds, not tasks.** Four items and four kinds of fault give 16 jobs, and other numbers in the same places can turn them into 16,000. There are still only four things to learn. Keep real requests out of the training set and use them as the test. If the agent improves on planted faults and not on real requests, you have trained it for your own generator.
+
 ## 3. The funnel
 
 We throw runs away in a fixed order, and write down why. Our example is a toy job. The price sheet of one item is wrong, and a check fails. A notice has the new prices. The agent can read files, set a value and run the check. The "files" are a Python dict, and nothing is executed.
