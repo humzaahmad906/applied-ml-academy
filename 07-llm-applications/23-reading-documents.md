@@ -258,7 +258,7 @@ The last two are controls. If a way does badly with Tesseract and well with the 
 
 **The score.** For each way: the five boxes for each field, precision, recall, and answers without usable JSON. An unusable answer counts as all fields missing. For the comparison we take the share of printed fields that are right on each receipt, and resample receipts with `bootstrap_diff`. Invented fields get their own range.
 
-> NEEDS RUN: `python documents_lab.py run --split test`
+> Run it yourself: `python documents_lab.py run --split test`
 
 **How to read the result.**
 

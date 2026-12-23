@@ -149,7 +149,7 @@ The first row matters as much as the others, because a judge that rejects everyt
 - **Compared:** the judge, and the word check from 7.10, on the same sentences.
 - **Score:** the share flagged for each kind, with its Wilson range, and McNemar's test between the two methods.
 
-> NEEDS RUN: `python rag_eval_lab.py dev-v2.0.json --parts judge`
+> Run it yourself: `python rag_eval_lab.py dev-v2.0.json --parts judge`
 
 How to read it:
 
@@ -189,7 +189,7 @@ The judge caught 3 of the 5 unsupported claims. The Wilson range for that is 23%
 
 > NEEDS LABELS: one person fills in the `label` column of `code/labels/claims_to_label.csv`, following the guide above. The file is written by `python rag_eval_lab.py --parts sheet`, after the run in section 5.
 >
-> NEEDS RUN: `python rag_eval_lab.py --parts agreement`
+> Run it yourself: `python rag_eval_lab.py --parts agreement`
 
 How to read it:
 
@@ -263,7 +263,7 @@ The last column follows from the code, without a run. Search happens before the 
 - **Compared:** each broken system with the working one, question by question, with bootstrap ranges and McNemar's test. The gate judges each score.
 - **Test size:** we draw tests of 25, 50 and 100 questions from the saved answers, and count how often the gate blocks each break. Then we swap old and new at random for each question, so no real difference is left and every block is a false alarm.
 
-> NEEDS RUN: `python rag_eval_lab.py dev-v2.0.json --parts breaks sizes`
+> Run it yourself: `python rag_eval_lab.py dev-v2.0.json --parts breaks sizes`
 
 How to read it:
 
@@ -344,7 +344,7 @@ Not always. The test found no clear harm, which is weak evidence if the test is 
 - Test the judge first, on damage you made yourself and on labels from a person. Count the *bad* claims it catches.
 - A gate blocks clear harm. On a small test, a green light only means "we could not tell".
 
-**Next: 7.12 Project: a document assistant.** You put search, citations and this gate together in one system.
+**Next: [7.11b RAG tools at work](11b-rag-tools.md)**, then [7.12 Project 1: Document Assistant](12-project-document-assistant.md). In the project you put search, citations and this gate together in one system.
 
 ## Further reading
 

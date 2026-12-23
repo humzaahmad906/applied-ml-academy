@@ -248,7 +248,7 @@ For each step the lab prints nDCG@10 and the time for one question. It times que
 
 **Ranges.** Every comparison gets a 95% bootstrap range on the difference, question by question (lesson 7.4). Neighbouring questions are not fully independent, so doubt a range that only just misses zero.
 
-> NEEDS RUN: `cd 07-llm-applications/code && python hybrid_lab.py path/to/cranfield-trec-dataset`
+> Run it yourself: `cd 07-llm-applications/code && python hybrid_lab.py path/to/cranfield-trec-dataset`
 
 ### How to read the result
 

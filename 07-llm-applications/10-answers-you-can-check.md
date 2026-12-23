@@ -207,7 +207,7 @@ The cut-off beats the prompt by 0.24 (range 0.13 to 0.35) and beats always refus
 
 We had planned only the 4:1 price, and added 1:1 after we saw that 4:1 meant refusing everything. The cut-off was still chosen on the tuning questions.
 
-> NEEDS RUN: `python answers_lab.py dev-v2.0.json --parts refuse --per-kind 200` for narrower ranges (400 test questions, best on a GPU).
+> Run it yourself: `python answers_lab.py dev-v2.0.json --parts refuse --per-kind 200` for narrower ranges (400 test questions, best on a GPU).
 
 ## 6. Does the position of the passage matter?
 
@@ -235,7 +235,7 @@ Compare places using the same 15 questions:
 
 The last place, next to the question, looks best. But we made three comparisons on 15 questions, and the range starts barely above zero. Treat it as a hint. We cannot say that the first place helps or the middle hurts.
 
-> NEEDS RUN: `python answers_lab.py dev-v2.0.json --parts position --questions 100` (all 10 places, best on a GPU). The ranges will be much narrower.
+> Run it yourself: `python answers_lab.py dev-v2.0.json --parts position --questions 100` (all 10 places, best on a GPU). The ranges will be much narrower.
 
 If a larger test on your model agrees, put the best passage where the model reads best, or send fewer.
 

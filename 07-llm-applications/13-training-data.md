@@ -213,7 +213,7 @@ Then we ask the 300 test questions with the right template, as a chat server wou
 
 Two rows come from a single run, so we do not know how much they would move with another seed. The ranges below cover the choice of test questions, not the luck of training.
 
-> NEEDS RUN: `bash ../../docs/agents/heavy.sh python sft_data_lab.py` (from `code/`; trains seeds 1 and 2 for "end token lost", "wrong template, no mask" and the leaky data below)
+> Run it yourself: `python sft_data_lab.py` (from `code/`; trains seeds 1 and 2 for "end token lost", "wrong template, no mask" and the leaky data below)
 
 **One token decides everything.** Look at the third row. The template is right, the mask is right, and one label per row is missing. Correct answers fall from 63.0% in the healthy run with the same seed to zero (a loss of 0.630, range 0.573 to 0.683). Yet the start is right about as often as before: the difference is 0.017, and its range, -0.017 to +0.050, includes zero. It learned the task, but not how to finish.
 

@@ -351,7 +351,7 @@ Four rules follow:
 
 **The score.** One answer per test puzzle, always taking the likeliest token. *Both* checks grade it, with a `wilson` range. `mcnemar` from lesson 7.3 compares each run with the untouched model on the careful check. A cheat is an answer that passes the careless check and fails the careful one.
 
-> NEEDS RUN: `cd 07-llm-applications/code && bash ../../docs/agents/heavy.sh python grpo_lab.py probe && bash ../../docs/agents/heavy.sh python grpo_lab.py run base 0 && for s in 0 1 2; do for a in careful careless; do bash ../../docs/agents/heavy.sh python grpo_lab.py run $a $s; done; done && python grpo_lab.py report`
+> Run it yourself: `cd 07-llm-applications/code && python grpo_lab.py probe && python grpo_lab.py run base 0 && for s in 0 1 2; do for a in careful careless; do python grpo_lab.py run $a $s; done; done && python grpo_lab.py report`
 
 How to read what comes out:
 

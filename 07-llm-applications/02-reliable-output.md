@@ -312,7 +312,7 @@ Does a strict format make a model think worse? [Tam and others (2024)](https://a
 
 **Keeping it honest.** Messages with the same wording are near copies, so 120 messages are not 120 separate pieces of evidence. We average the score inside each wording, and work out the 95% range over the 20 wordings with `bootstrap_diff` from lesson 7.4. If you change the prompt after reading the results, write new wordings before you report a score.
 
-> NEEDS RUN: `python structured_output_lab.py`
+> Run it yourself: `python structured_output_lab.py`
 
 **How to read what you get:**
 
@@ -363,7 +363,7 @@ The decoder only removes tokens. The model does not know the rules, so it may pu
 - Constrained decoding blocks every token that would break the format, so a finished reply is always valid.
 - Valid is not right. Leave room for "not given", describe the schema in the prompt, and measure correct replies.
 
-**Next: 7.3 Build the test first.** We kept saying "measure it". The next lesson shows how many examples you need, and how far you can trust the score.
+**Next: [7.2b Prompting as a skill](02b-prompting.md)**, then [7.3 Build the test first](03-build-the-test-first.md). We kept saying "measure it". Lesson 7.3 shows how many examples you need, and how far you can trust the score.
 
 ## Further reading
 

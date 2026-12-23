@@ -267,7 +267,7 @@ The rounding error is real. The memory saving is not. Real methods such as NF4 p
 
 **The margin** is 3 points, for every comparison. For your product, it depends on what a lost answer costs.
 
-> NEEDS RUN (after the runs of lesson 7.18): `cd 07-llm-applications/code && bash ../../docs/agents/heavy.sh python compare_models_lab.py prompts && for s in base base-prompt tuned merged q8 q4; do bash ../../docs/agents/heavy.sh python compare_models_lab.py run $s; done && bash ../../docs/agents/heavy.sh python compare_models_lab.py parity && python compare_models_lab.py report`
+> Run it yourself (after the runs of lesson 7.18): `cd 07-llm-applications/code && python compare_models_lab.py prompts && for s in base base-prompt tuned merged q8 q4; do python compare_models_lab.py run $s; done && python compare_models_lab.py parity && python compare_models_lab.py report`
 
 The report has four blocks.
 
@@ -349,7 +349,7 @@ Small losses add up. Each step can stay inside the margin while the total does n
 - "Not significant" does not mean "not worse". Choose a margin first, and claim only "no loss bigger than the margin".
 - Merge in full precision, then quantize once. Then test the exact model that you ship against the place where you started.
 
-**Next: 7.20 Project 2: a small model against a big prompt.** You use `compare_models` to decide whether a small tuned model can replace a large one with a long prompt, on quality, time and cost.
+**Next: [7.19b Run your tuned model yourself](19b-run-it-yourself.md)**, then [7.20 Project 2: a small model against a big prompt](20-project-small-model.md). In the project you use `compare_models` to decide whether a small tuned model can replace a large one with a long prompt, on quality, time and cost.
 
 ## Further reading
 

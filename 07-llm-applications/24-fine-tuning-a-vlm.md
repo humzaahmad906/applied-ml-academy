@@ -212,7 +212,7 @@ One receipt is processed at a time and the gradients of 8 are added up, so there
 
 **The control: wrong pictures.** Each tuned model is also asked about the test receipts with the pictures moved along by one, so every question comes with somebody else's receipt. The score should collapse. If it does not, the model has learned what receipts *usually* say and is not reading this one. Judge the size of the drop by the total, which is hard to guess. A field that is often `null` or repeats in many shops is easy to guess.
 
-> NEEDS RUN: `python vlm_tune_lab.py show && python vlm_tune_lab.py run`
+> Run it yourself: `python vlm_tune_lab.py show && python vlm_tune_lab.py run`
 
 **Where to run it.** Use a machine with an NVIDIA GPU, or Colab. The script needs no changes there, so there is no separate notebook. Upload `vlm_tune_lab.py`, `documents_lab.py` and `bm25_lab.py`, choose a GPU, and run:
 

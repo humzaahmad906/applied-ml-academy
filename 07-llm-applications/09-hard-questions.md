@@ -148,7 +148,7 @@ def follow_up(q):
 
 You can repeat steps 2 and 3. [IRCoT](https://arxiv.org/abs/2212.10509) (2022) does this after every sentence the model writes. With GPT-3, it reports up to 21 points better retrieval on four multi-step datasets, HotpotQA among them.
 
-**Errors add up here.** If each step goes right with chance $q$, then $n$ steps all go right with chance $q^n$. With $q = 0.9$, three steps give 73% and five give 59%. If the first search misses, the model reads the wrong passages and confidently searches for the wrong name. So set a small limit on the rounds, in code and not in the prompt. A model that decides freely when to search is an **agent**, and that is the subject of the [agents course](../24-agentic-ai-engineering/README.md).
+**Errors add up here.** If each step goes right with chance $q$, then $n$ steps all go right with chance $q^n$. With $q = 0.9$, three steps give 73% and five give 59%. If the first search misses, the model reads the wrong passages and confidently searches for the wrong name. So set a small limit on the rounds, in code and not in the prompt. A model that decides freely when to search is an **agent**, and that is the subject of [lesson 8.7](../08-ai-agents-security/07-search-agents.md).
 
 ## 6. The whole library: graphs
 
@@ -272,7 +272,7 @@ The second row matters most. Would a reranker have done the same, without a lang
 
 The language model is [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct), a small open one (Apache 2.0). A larger model may write better queries. So a bad result here is a result about *this* model.
 
-> NEEDS RUN: `cd 07-llm-applications/code && python hard_questions_lab.py --split test` (first with `--split dev`, to check the prompts)
+> Run it yourself: `cd 07-llm-applications/code && python hard_questions_lab.py --split test` (first with `--split dev`, to check the prompts)
 
 ### How to read the result
 

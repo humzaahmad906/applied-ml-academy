@@ -248,7 +248,7 @@ The last row is a control. A bigger setting brings both more pixels and more tok
 
 **The time.** One warm-up call for each condition, then the median. It depends on your machine.
 
-> NEEDS RUN: `python vlm_parts_lab.py shapes && python vlm_parts_lab.py reading`
+> Run it yourself: `python vlm_parts_lab.py shapes && python vlm_parts_lab.py reading`
 
 **How to read the result**, starting with the small type:
 
@@ -309,7 +309,7 @@ Find out how many pixels high the number is after the processor has resized the 
 - Token rules differ between models. Read the config and the processor first.
 - Training often starts with the projector alone, then unfreezes more. Only the text answer is scored.
 
-**Next: 7.23 Reading documents.** A VLM against plain OCR on real receipts, and how to catch made-up numbers.
+**Next: [7.22b Other ways to build a vision model](22b-other-vlm-designs.md)**, then [7.23 Reading documents](23-reading-documents.md): a VLM against plain OCR on real receipts, and how to catch made-up numbers.
 
 ## Further reading
 

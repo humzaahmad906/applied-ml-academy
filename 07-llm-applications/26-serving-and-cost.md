@@ -265,7 +265,7 @@ We chose those four requests to make the point clear. What happens with thousand
 - **Scores:** the share of slots in use, tokens a second, and the wait for the first token, for the middle request and for the slowest 5%.
 - **Range:** each setting runs on 5 different sets of traffic, and we print the lowest and highest result.
 
-> NEEDS RUN: `python serving_lab.py`
+> Run it yourself: `python serving_lab.py`
 
 How to read it:
 
@@ -283,7 +283,7 @@ To answer the question from section 6, start a server on the machine you plan to
 vllm serve Qwen/Qwen3-8B
 ```
 
-> NEEDS RUN: `vllm bench serve --backend vllm --model Qwen/Qwen3-8B --endpoint /v1/completions --dataset-name random --random-input-len 200 --random-output-len 50 --ignore-eos --request-rate 23 --num-prompts 5000`
+> Run it yourself: `vllm bench serve --backend vllm --model Qwen/Qwen3-8B --endpoint /v1/completions --dataset-name random --random-input-len 200 --random-output-len 50 --ignore-eos --request-rate 23 --num-prompts 5000`
 
 `--ignore-eos` makes every answer the full 50 tokens. The tool reports requests and tokens a second, and the time to first token with its middle and slowest 1%. Decide what is acceptable **before** you run it, for example "99 of 100 users see the first token within one second". Then raise the rate until that breaks. The last rate that passed is what the machine can carry.
 

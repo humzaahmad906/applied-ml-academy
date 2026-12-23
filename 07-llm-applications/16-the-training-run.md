@@ -231,7 +231,7 @@ The wrong chat template from 7.13 belongs to the second group too. The model lea
 
 **Score.** Correct answers on the 300 fresh rows, each run against the healthy one, with the bootstrap range.
 
-> NEEDS RUN: `bash ../../docs/agents/heavy.sh python broken_runs_lab.py | tee results/broken_runs_lab.txt` (from `code/`; it also draws all six runs in `images/16-six-runs.svg`)
+> Run it yourself: `python broken_runs_lab.py | tee results/broken_runs_lab.txt` (from `code/`; it also draws all six runs in `images/16-six-runs.svg`)
 
 ### How to read what you get
 

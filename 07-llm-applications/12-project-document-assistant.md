@@ -184,7 +184,7 @@ The script uses the saved model and cut-off. It scores both systems on 100 quest
 
 The split uses a new seed, but some of these questions may still have appeared in lessons 7.10 and 7.11, and the yes or no check in step 4 was picked because it did well there. So the test is not completely fresh. For a stricter one, write your own questions.
 
-> NEEDS RUN: `python evaluate.py dev-v2.0.json audit && python evaluate.py dev-v2.0.json dev && python evaluate.py dev-v2.0.json test` (from `code/project_assistant/`, best on a GPU; a person fills in the audit file between the first and second command)
+> Run it yourself: `python evaluate.py dev-v2.0.json audit && python evaluate.py dev-v2.0.json dev && python evaluate.py dev-v2.0.json test` (from `code/project_assistant/`, best on a GPU; a person fills in the audit file between the first and second command)
 
 What if it fails? Report the failure. You may go back to the development questions and improve, but these test questions are now used. For the next honest score you need new ones. You can delete the file and run again, but the number will no longer mean what your report says.
 

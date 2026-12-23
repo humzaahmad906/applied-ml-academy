@@ -246,7 +246,7 @@ And the last row explains section 1. On an 8 GB card, 7.8 GB before extras leave
 
 **3. Is the memory sum right?** We run one training step on random tokens, because memory depends on the shape and not on the words. We read the memory after loading, after the forward pass, after the backward pass and after the update, and print our sum next to it. There are four settings: full tuning, LoRA, LoRA with checkpointing, and LoRA on a 4-bit base with checkpointing.
 
-> NEEDS RUN: `bash ../../docs/agents/heavy.sh python quantization_lab.py | tee results/quantization_lab.txt` (from `code/`)
+> Run it yourself: `python quantization_lab.py | tee results/quantization_lab.txt` (from `code/`)
 
 ### How to read what you get
 

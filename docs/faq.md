@@ -1,25 +1,25 @@
 # FAQ
 
-**Is the course free?**
+**Are the courses free?**
 Yes. All the material is in this repo.
 
-**Is this one course or many?**
-Many. There are 33 separate courses. Pick the ones you need, or follow a learning path from the main README.
-
 **Do I have to take the courses in order?**
-No. The numbers show a sensible order from beginner to advanced. Each course README lists what to finish first.
+No. The numbers show a sensible order from beginner to advanced. The page of each course says what you need before you start.
 
-**How long does it take?**
-Each course README shows a rough time. Small courses take 8 to 10 hours. The big LLM, MLOps and system design courses take 35 to 50 hours.
-
-**Where do I put my homework?**
-In your own GitHub repo. One folder per course works well.
+**Where are the results of the experiments?**
+Most lessons do not print them. They give you the command, say what to look at, and explain how to read each possible result. You learn more when you see your own numbers first.
 
 **Do I need a GPU?**
-Not for most of it. The deep learning and LLM labs run on free Google Colab GPUs.
+Not for most of it. The larger training runs in courses 5, 6 and 7 need one.
 
 **Do I need to pay for the cloud?**
-The AWS, Azure and GCP courses are built around free tiers. Always set a budget alert and delete what you create when you finish a lesson.
+Only for the cloud labs in course 9 and the cloud parts of course 8. Set a budget alert first, and delete what you create when you finish a lesson.
+
+**Where do I put my work?**
+In your own GitHub repo. One folder per course works well.
+
+**Where are the 33 older courses?**
+These 11 courses replace them. The old folders are still in the git history.
 
 **I found a mistake. What do I do?**
 Open an issue or a pull request.

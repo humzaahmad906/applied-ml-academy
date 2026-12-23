@@ -215,7 +215,7 @@ If no rule fits the budget, the script says so and writes nothing. Then the read
 
 When `rule.json` is final, and only then:
 
-> NEEDS RUN: `python evaluate.py choose && python evaluate.py test`
+> Run it yourself: `python evaluate.py choose && python evaluate.py test`
 
 The script reads the 100 test receipts, applies the chosen rule and the baseline, and writes `test_report.txt`. If that file already exists, it refuses to run.
 

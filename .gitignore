@@ -9,3 +9,12 @@ venv/
 .DS_Store
 
 .env
+
+# Made by the course scripts
+data/
+runs/
+*.pt
+mlflow.db
+final_project_results/
+image_project_out/
+.ruff_cache/

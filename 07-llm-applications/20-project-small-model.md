@@ -109,7 +109,7 @@ A lazy prompt makes any tuned model look good, and the other way round. So each 
 
 **Step 1. The long prompt.** It starts from the prompt of lesson 7.2. We add rules for the traps, such as "ignore house numbers and numbers they have corrected". Then we try 0, 8 and 24 worked examples:
 
-> NEEDS RUN: `python project.py prompts`
+> Run it yourself: `python project.py prompts`
 
 If the prompt has an obvious hole, fix it now and run again. Count your tries and report the number. If the prompt gets ten, the small model deserves ten as well.
 
@@ -117,7 +117,7 @@ If the prompt has an obvious hole, fix it now and run again. Count your tries an
 
 We train for 3 passes with 8 messages per step, so one run is $288 \times 3 / 8 = 108$ steps. We do it with the code of lesson 7.14, at three learning rates and keep the adapter with the best development score:
 
-> NEEDS RUN: `python project.py tune`
+> Run it yourself: `python project.py tune`
 
 If a loss looks strange, [lesson 7.16](16-the-training-run.md) shows how to read it. A very low training loss proves little: the model can learn 48 wordings by heart. The script prints the score on training and development messages, so you can compare them.
 
@@ -127,7 +127,7 @@ If a loss looks strange, [lesson 7.16](16-the-training-run.md) shows how to read
 
 First write down the chosen number of examples and the chosen learning rate. Then:
 
-> NEEDS RUN: `python project.py test small-prompt && python project.py test large-prompt && python project.py test small-tuned && python project.py report`
+> Run it yourself: `python project.py test small-prompt && python project.py test large-prompt && python project.py test small-tuned && python project.py report`
 
 The script refuses to test a system twice. If you change something after seeing a test score, write new test wordings.
 

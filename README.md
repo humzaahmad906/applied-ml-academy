@@ -4,185 +4,126 @@
 
 <h1 align="center">Applied ML Academy: A Free Series of Courses on ML Engineering</h1>
 
-<p align="center">33 self-paced courses and 456+ lessons that take you from Python and maths to LLMs, AI agents, the cloud, MLOps and principal-level system design. Every course is free, open source and hands-on.</p>
+<p align="center">11 self-paced courses and 309 lessons that take you from Python and maths to LLMs, AI agents, the cloud, MLOps and principal-level system design. Free, open source and hands-on.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Courses-33-7c3aed?style=for-the-badge" alt="">
-  <img src="https://img.shields.io/badge/Lessons-456%2B-0f172a?style=for-the-badge" alt="">
+  <img src="https://img.shields.io/badge/Courses-11-7c3aed?style=for-the-badge" alt="">
+  <img src="https://img.shields.io/badge/Lessons-309-0f172a?style=for-the-badge" alt="">
   <img src="https://img.shields.io/badge/Price-Free-brightgreen?style=for-the-badge" alt="">
   <a href="https://github.com/humzaahmad906/applied-ml-academy/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge" alt="PRs welcome"></a>
 </p>
 
 <p align="center">
-  <a href="#the-courses">Courses</a> · <a href="#learning-map">Learning map</a> · <a href="#learning-paths">Learning paths</a> · <a href="projects/">Projects</a> · <a href="docs/faq.md">FAQ</a>
+  <a href="#the-courses">Courses</a> · <a href="#learning-map">Learning map</a> · <a href="#learning-paths">Learning paths</a> · <a href="#projects">Projects</a> · <a href="docs/faq.md">FAQ</a>
 </p>
-
-## Quick links
-
-| Resource | Link |
-| --- | --- |
-| All courses | [The courses](#the-courses) |
-| Which order? | [Learning map](#learning-map) · [Learning paths](#learning-paths) |
-| New here? | Start with [01. Python Foundations](01-python-foundations/) or jump to [12. ML Foundations](12-ml-foundations/) |
-| Hands-on builds | [Projects](projects/) |
-| Questions | [FAQ](docs/faq.md) |
 
 ## About the series
 
-Applied ML Academy is not one course. It is a **series of courses**, built like the DataTalks.Club Zoomcamps: each course is a folder with a cover, a syllabus, lessons, homework and a course map. Take one course on its own, or follow a learning path through several.
+Each course is a folder with lessons, code and projects. Take one course on its own, or follow a path through several.
 
-The series is strongest where the industry is moving fastest:
+Most lessons work the same way. They start with a real problem and show the simple method failing. Then they explain the idea, work the maths by hand, build it in plain Python, name the tool people use at work, and show where it breaks. Every lesson ends with exercises or questions to check yourself.
 
-- **LLMs and AI agents:** transformers, RAG, fine-tuning, building an LLM from scratch, AI security, and a new Agentic AI Engineering course based on Stanford CS 329Z, with hands-on labs on Microsoft Foundry (Azure) and Bedrock AgentCore (AWS).
-- **Cloud:** Linux, Docker and Kubernetes, plus three full cloud courses for ML on **AWS, Azure and GCP**.
-- **Production:** MLOps from first deploy to architect level, ML system design, and the senior-to-principal playbook.
+New here? Start with [1. Python and Software Engineering](01-python-software-engineering/). If you can already program, start with [2. Maths for ML](02-maths-for-ml/) or [4. Machine Learning](04-machine-learning/).
 
 <a id="learning-map"></a>
 ## Learning map
 
 <p align="center">
-  <img width="100%" src="images/learning-map.svg" alt="Learning map: foundations, core ML, specialise, production">
+  <img width="100%" src="images/learning-map.svg" alt="Learning map: foundations, core ML, LLMs and agents, production">
 </p>
 
-Move left to right. You do not need every box. Pick the tracks that match your goal.
+Move left to right. You do not need every box.
 
 <a id="the-courses"></a>
 ## The courses
 
-### Programming & Tools
+### Foundations
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="01-python-foundations/"><img src="01-python-foundations/images/banner.svg" alt="Python for Data &amp; ML"></a><br><b><a href="01-python-foundations/">01. Python for Data &amp; ML</a></b><br><sub>10 lessons · ~12 h</sub><br><sub>Start from zero: Python syntax through NumPy, the language every other course assumes.</sub></td>
-<td width="33%" valign="top"><a href="02-cli-git/"><img src="02-cli-git/images/banner.svg" alt="Command Line &amp; Git"></a><br><b><a href="02-cli-git/">02. Command Line &amp; Git</a></b><br><sub>8 lessons · ~8 h</sub><br><sub>The terminal, shell, and version control, the daily workflow of every engineer.</sub></td>
-<td width="33%" valign="top"><a href="03-software-engineering-practices/"><img src="03-software-engineering-practices/images/banner.svg" alt="Software Engineering Practices"></a><br><b><a href="03-software-engineering-practices/">03. Software Engineering Practices</a></b><br><sub>13 lessons · ~12 h</sub><br><sub>Write code a team can maintain, test, and ship: packaging, dependency management, testing, types, linting, logging, config, and CI.</sub></td>
-</tr>
-<tr>
-<td width="33%" valign="top"><a href="04-apis-web-services/"><img src="04-apis-web-services/images/banner.svg" alt="APIs &amp; Web Services"></a><br><b><a href="04-apis-web-services/">04. APIs &amp; Web Services</a></b><br><sub>12 lessons · ~12 h</sub><br><sub>Build and consume HTTP services, the interface between your model and the world.</sub></td>
-<td width="33%" valign="top"><a href="05-dsa-interview-prep/"><img src="05-dsa-interview-prep/images/banner.svg" alt="DSA for ML Interviews"></a><br><b><a href="05-dsa-interview-prep/">05. DSA for ML Interviews</a></b><br><sub>8 lessons · ~16 h</sub><br><sub>The coding-round prep the catalog was missing: data structures, algorithms, and the pattern playbook that turns O(n²) brute force into O(n), Python-first, aimed at what ML-engineer coding interviews actually test.</sub></td>
+<td width="33%" valign="top"><a href="01-python-software-engineering/"><img src="01-python-software-engineering/images/banner.svg" alt="Python and Software Engineering"></a><br><b><a href="01-python-software-engineering/">1. Python and Software Engineering</a></b><br><sub>28 lessons</sub><br><sub>From your first program to a small web service: Python, the shell, git, tests, packaging and APIs.</sub></td>
+<td width="33%" valign="top"><a href="02-maths-for-ml/"><img src="02-maths-for-ml/images/banner.svg" alt="Maths for ML"></a><br><b><a href="02-maths-for-ml/">2. Maths for ML</a></b><br><sub>27 lessons</sub><br><sub>Vectors, gradients and probability, worked by hand and then built in NumPy.</sub></td>
+<td width="33%" valign="top"><a href="03-data-engineering/"><img src="03-data-engineering/images/banner.svg" alt="Data Engineering"></a><br><b><a href="03-data-engineering/">3. Data Engineering</a></b><br><sub>28 lessons</sub><br><sub>SQL, database internals, pandas, column files, pipelines and streams: the data layer under every model.</sub></td>
 </tr>
 </table>
 
-### Mathematics
+### Core ML
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="06-linear-algebra/"><img src="06-linear-algebra/images/banner.svg" alt="Linear Algebra for ML"></a><br><b><a href="06-linear-algebra/">06. Linear Algebra for ML</a></b><br><sub>9 lessons · ~10 h</sub><br><sub>Vectors, matrices, and matrix multiplication, the language tensors are written in.</sub></td>
-<td width="33%" valign="top"><a href="07-calculus-gradients/"><img src="07-calculus-gradients/images/banner.svg" alt="Calculus &amp; Gradients"></a><br><b><a href="07-calculus-gradients/">07. Calculus &amp; Gradients</a></b><br><sub>7 lessons · ~9 h</sub><br><sub>Derivatives, the chain rule, and gradient descent, how models actually learn.</sub></td>
-<td width="33%" valign="top"><a href="08-probability-stats/"><img src="08-probability-stats/images/banner.svg" alt="Probability &amp; Statistics for ML"></a><br><b><a href="08-probability-stats/">08. Probability &amp; Statistics for ML</a></b><br><sub>9 lessons · ~11 h</sub><br><sub>Distributions, Bayes, and estimation, the reasoning under every metric and loss.</sub></td>
+<td width="33%" valign="top"><a href="04-machine-learning/"><img src="04-machine-learning/images/banner.svg" alt="Machine Learning"></a><br><b><a href="04-machine-learning/">4. Machine Learning</a></b><br><sub>28 lessons</sub><br><sub>Models for tables, forecasts you can test, A/B tests, and cause and effect.</sub></td>
+<td width="33%" valign="top"><a href="05-deep-learning-vision-rl/"><img src="05-deep-learning-vision-rl/images/banner.svg" alt="Deep Learning, Vision and RL"></a><br><b><a href="05-deep-learning-vision-rl/">5. Deep Learning, Vision and RL</a></b><br><sub>28 lessons</sub><br><sub>A gradient engine from scratch, then PyTorch, convolutions, detection, diffusion and reinforcement learning.</sub></td>
 </tr>
 </table>
 
-### Data & Analytics
+### LLMs and Agents
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="09-sql-databases/"><img src="09-sql-databases/images/banner.svg" alt="SQL &amp; Databases"></a><br><b><a href="09-sql-databases/">09. SQL &amp; Databases</a></b><br><sub>10 lessons · ~10 h</sub><br><sub>Query and model relational data, the backbone of data engineering and analytics.</sub></td>
-<td width="33%" valign="top"><a href="10-pandas-analysis/"><img src="10-pandas-analysis/images/banner.svg" alt="Data Analysis with Pandas"></a><br><b><a href="10-pandas-analysis/">10. Data Analysis with Pandas</a></b><br><sub>9 lessons · ~10 h</sub><br><sub>Load, clean, and explore real data with DataFrames, the analyst&#x27;s core tool.</sub></td>
-<td width="33%" valign="top"><a href="11-data-engineering/"><img src="11-data-engineering/images/banner.svg" alt="Data Engineer"></a><br><b><a href="11-data-engineering/">11. Data Engineer</a></b><br><sub>23 lessons · ~36 h</sub><br><sub>Build the data layer every model and system sits on top of: pipelines, warehouses, and the architecture behind them, from first principles to Fortune-100 scale and the data-architect track.</sub></td>
+<td width="33%" valign="top"><a href="06-llms-from-scratch/"><img src="06-llms-from-scratch/images/banner.svg" alt="LLMs from Scratch"></a><br><b><a href="06-llms-from-scratch/">6. LLMs from Scratch</a></b><br><sub>28 lessons</sub><br><sub>Build a language model piece by piece: tokenizer, attention, training, scaling, serving and reasoning.</sub></td>
+<td width="33%" valign="top"><a href="07-llm-applications/"><img src="07-llm-applications/images/banner.svg" alt="LLM Applications"></a><br><b><a href="07-llm-applications/">7. LLM Applications</a></b><br><sub>33 lessons</sub><br><sub>Prompting, search and RAG, fine-tuning and vision models, each one tested before it is trusted.</sub></td>
+<td width="33%" valign="top"><a href="08-ai-agents-security/"><img src="08-ai-agents-security/images/banner.svg" alt="AI Agents and Security"></a><br><b><a href="08-ai-agents-security/">8. AI Agents and Security</a></b><br><sub>28 lessons</sub><br><sub>Agents that use tools, remember and recover, the tests that show it, and the defences they need.</sub></td>
 </tr>
 </table>
 
-### Machine Learning
+### Production
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="12-ml-foundations/"><img src="12-ml-foundations/images/banner.svg" alt="Machine Learning Foundations"></a><br><b><a href="12-ml-foundations/">12. Machine Learning Foundations</a></b><br><sub>11 lessons · ~14 h</sub><br><sub>Classical ML end to end: regression, trees, evaluation, and the traps that fool beginners.</sub></td>
-<td width="33%" valign="top"><a href="13-deep-learning-foundations/"><img src="13-deep-learning-foundations/images/banner.svg" alt="Deep Learning &amp; Neural Nets"></a><br><b><a href="13-deep-learning-foundations/">13. Deep Learning &amp; Neural Nets</a></b><br><sub>10 lessons · ~14 h</sub><br><sub>From a single neuron to a trained network: forward pass, backprop, and optimization.</sub></td>
-<td width="33%" valign="top"><a href="14-pytorch-essentials/"><img src="14-pytorch-essentials/images/banner.svg" alt="PyTorch Essentials"></a><br><b><a href="14-pytorch-essentials/">14. PyTorch Essentials</a></b><br><sub>10 lessons · ~10 h</sub><br><sub>The framework the deep courses assume: tensors, autograd, modules, and a real training loop.</sub></td>
-</tr>
-<tr>
-<td width="33%" valign="top"><a href="15-computer-vision/"><img src="15-computer-vision/images/banner.svg" alt="Computer Vision: CNNs to the Frontier"></a><br><b><a href="15-computer-vision/">15. Computer Vision: CNNs to the Frontier</a></b><br><sub>16 lessons · ~26 h</sub><br><sub>How machines see, end to end: pixels, convolutions, and vision transformers, then the modern frontier, adversarial examples, video, self-supervised learning, VAEs and GANs, diffusion models, 3D vision, CLIP and vision-language, and training at scale.</sub></td>
-<td width="33%" valign="top"><a href="16-time-series-forecasting/"><img src="16-time-series-forecasting/images/banner.svg" alt="Time Series &amp; Forecasting"></a><br><b><a href="16-time-series-forecasting/">16. Time Series &amp; Forecasting</a></b><br><sub>7 lessons · ~9 h</sub><br><sub>Forecast the future honestly: from ARIMA and exponential smoothing to gradient boosting, deep models, and TS foundation models, backtested the right way.</sub></td>
-<td width="33%" valign="top"><a href="17-experimentation-causal/"><img src="17-experimentation-causal/images/banner.svg" alt="Experimentation &amp; Causal Inference"></a><br><b><a href="17-experimentation-causal/">17. Experimentation &amp; Causal Inference</a></b><br><sub>7 lessons · ~9 h</sub><br><sub>From p-values to product decisions: design and analyze A/B tests, dodge the pitfalls that fake wins, and estimate causal effects when you can&#x27;t randomize.</sub></td>
-</tr>
-<tr>
-<td width="33%" valign="top"><a href="18-reinforcement-learning/"><img src="18-reinforcement-learning/images/banner.svg" alt="Reinforcement Learning Foundations"></a><br><b><a href="18-reinforcement-learning/">18. Reinforcement Learning Foundations</a></b><br><sub>7 lessons · ~9 h</sub><br><sub>Agents, rewards, and policies from the MDP up to PPO, the RL grounding that RLHF and GRPO assume but never teach.</sub></td>
-</tr>
-</table>
-
-### LLMs, Agents & NLP
-
-<table>
-<tr>
-<td width="33%" valign="top"><a href="19-nlp-with-transformers/"><img src="19-nlp-with-transformers/images/banner.svg" alt="NLP with Transformers"></a><br><b><a href="19-nlp-with-transformers/">19. NLP with Transformers</a></b><br><sub>27 lessons · ~40 h</sub><br><sub>Modern NLP from word vectors to reasoning models: tokenization, the transformer, pretraining and post-training, PEFT, RAG, evaluation, and interpretability, with six Colab labs, three interview banks, and a portfolio capstone.</sub></td>
-<td width="33%" valign="top"><a href="20-vlm-guide/"><img src="20-vlm-guide/images/banner.svg" alt="GenAI Engineer"></a><br><b><a href="20-vlm-guide/">20. GenAI Engineer</a></b><br><sub>25 lessons · ~36 h</sub><br><sub>Become a generative-AI engineer: attention, KV cache, RAG, and agents, and the tradeoffs behind each.</sub></td>
-<td width="33%" valign="top"><a href="21-fine-tuning-llms/"><img src="21-fine-tuning-llms/images/banner.svg" alt="Fine-Tuning LLMs in Practice"></a><br><b><a href="21-fine-tuning-llms/">21. Fine-Tuning LLMs in Practice</a></b><br><sub>7 lessons · ~12 h</sub><br><sub>Adapt open LLMs to your task, hands-on: LoRA/QLoRA on one GPU, a real TRL SFT run, DPO preference tuning, honest evaluation, and serving adapters with vLLM, decision to deployment.</sub></td>
-</tr>
-<tr>
-<td width="33%" valign="top"><a href="22-language-modeling/"><img src="22-language-modeling/images/banner.svg" alt="LLM Foundation-Model Engineer"></a><br><b><a href="22-language-modeling/">22. LLM Foundation-Model Engineer</a></b><br><sub>24 lessons · ~48 h</sub><br><sub>Become the engineer who builds language models, not just calls them.</sub></td>
-<td width="33%" valign="top"><a href="23-ai-security/"><img src="23-ai-security/images/banner.svg" alt="AI Security &amp; Guardrails"></a><br><b><a href="23-ai-security/">23. AI Security &amp; Guardrails</a></b><br><sub>7 lessons · ~10 h</sub><br><sub>Secure the ML systems everyone else just ships.</sub></td>
-<td width="33%" valign="top"><a href="24-agentic-ai-engineering/"><img src="24-agentic-ai-engineering/images/banner.svg" alt="Agentic AI Engineering"></a><br><b><a href="24-agentic-ai-engineering/">24. Agentic AI Engineering</a></b><br><sub>22 lessons · ~60 h</sub><br><sub>Build AI agents that work outside a demo: tools, RAG, memory, multi-agent systems, optimization, agent data, evals, safety, coding agents and proactive agents, with hands-on labs on Microsoft Foundry and AWS Bedrock AgentCore.</sub></td>
-</tr>
-</table>
-
-### Cloud & Infrastructure
-
-<table>
-<tr>
-<td width="33%" valign="top"><a href="25-cloud-linux/"><img src="25-cloud-linux/images/banner.svg" alt="Cloud &amp; Linux Fundamentals"></a><br><b><a href="25-cloud-linux/">25. Cloud &amp; Linux Fundamentals</a></b><br><sub>8 lessons · ~10 h</sub><br><sub>Linux and cloud building blocks, compute, storage, networking, and IAM, without the jargon.</sub></td>
-<td width="33%" valign="top"><a href="26-docker-containers/"><img src="26-docker-containers/images/banner.svg" alt="Docker &amp; Containers for ML"></a><br><b><a href="26-docker-containers/">26. Docker &amp; Containers for ML</a></b><br><sub>8 lessons · ~8 h</sub><br><sub>Package anything to run anywhere, the unit of deployment for modern ML.</sub></td>
-<td width="33%" valign="top"><a href="27-kubernetes-for-ml/"><img src="27-kubernetes-for-ml/images/banner.svg" alt="Kubernetes for ML"></a><br><b><a href="27-kubernetes-for-ml/">27. Kubernetes for ML</a></b><br><sub>8 lessons · ~16 h</sub><br><sub>Run ML on Kubernetes end to end, GPUs and MIG, batch queues and gang scheduling, distributed training, and autoscaling GPU inference.</sub></td>
-</tr>
-<tr>
-<td width="33%" valign="top"><a href="28-aws-for-ml/"><img src="28-aws-for-ml/images/banner.svg" alt="AWS for ML Engineers"></a><br><b><a href="28-aws-for-ml/">28. AWS for ML Engineers</a></b><br><sub>21 lessons · ~34 h</sub><br><sub>Amazon Web Services from first principles to building and shipping ML systems, IAM, compute, storage, containers, SageMaker AI, and Bedrock.</sub></td>
-<td width="33%" valign="top"><a href="29-azure-for-ml/"><img src="29-azure-for-ml/images/banner.svg" alt="Azure for ML Engineers"></a><br><b><a href="29-azure-for-ml/">29. Azure for ML Engineers</a></b><br><sub>18 lessons · ~34 h</sub><br><sub>Microsoft Azure end to end for ML, Entra ID, compute, storage, AKS, Azure Machine Learning, and Azure AI Foundry / OpenAI.</sub></td>
-<td width="33%" valign="top"><a href="30-gcp-for-ml/"><img src="30-gcp-for-ml/images/banner.svg" alt="GCP for ML Engineers"></a><br><b><a href="30-gcp-for-ml/">30. GCP for ML Engineers</a></b><br><sub>19 lessons · ~34 h</sub><br><sub>Google Cloud from fundamentals to production ML, IAM, Compute Engine, Cloud Storage, BigQuery, GKE, and Vertex AI with Gemini.</sub></td>
-</tr>
-</table>
-
-### ML Systems & Career
-
-<table>
-<tr>
-<td width="33%" valign="top"><a href="31-mlops/"><img src="31-mlops/images/banner.svg" alt="MLOps Engineer"></a><br><b><a href="31-mlops/">31. MLOps Engineer</a></b><br><sub>35 lessons · ~40 h</sub><br><sub>Take models to production and keep them alive: serving, monitoring, CI/CD for models, and the failure modes nobody warns you about.</sub></td>
-<td width="33%" valign="top"><a href="32-ml-system-design/"><img src="32-ml-system-design/images/banner.svg" alt="ML Systems Architect"></a><br><b><a href="32-ml-system-design/">32. ML Systems Architect</a></b><br><sub>20 lessons · ~40 h</sub><br><sub>Design ML systems the way a staff engineer does: data platforms, training and serving infra, RAG, agents, recsys, and the interview playbook.</sub></td>
-<td width="33%" valign="top"><a href="33-principal-ml-engineer/"><img src="33-principal-ml-engineer/images/banner.svg" alt="Principal ML Engineer"></a><br><b><a href="33-principal-ml-engineer/">33. Principal ML Engineer</a></b><br><sub>21 lessons · ~50 h</sub><br><sub>Operate at org scale with the judgment of a 15-year veteran: technical strategy, platform architecture, unit economics, migrations, governance, and influence without authority.</sub></td>
+<td width="33%" valign="top"><a href="09-cloud-kubernetes/"><img src="09-cloud-kubernetes/images/banner.svg" alt="Cloud and Kubernetes"></a><br><b><a href="09-cloud-kubernetes/">9. Cloud and Kubernetes</a></b><br><sub>27 lessons</sub><br><sub>Linux, containers, networks, identity, bills and Kubernetes with GPUs, on AWS, Azure and Google Cloud.</sub></td>
+<td width="33%" valign="top"><a href="10-mlops/"><img src="10-mlops/images/banner.svg" alt="MLOps"></a><br><b><a href="10-mlops/">10. MLOps</a></b><br><sub>28 lessons</sub><br><sub>One model over a whole year: data checks, pipelines, releases, drift, alarms and bad Mondays.</sub></td>
+<td width="33%" valign="top"><a href="11-system-design/"><img src="11-system-design/images/banner.svg" alt="System Design to Principal"></a><br><b><a href="11-system-design/">11. System Design to Principal</a></b><br><sub>26 lessons</sub><br><sub>Design cases, sums on paper, unit costs, migrations, strategy and the interview.</sub></td>
 </tr>
 </table>
 
 <a id="learning-paths"></a>
 ## Learning paths
 
-| Goal | Path |
+| Goal | Courses |
 | --- | --- |
-| Complete beginner to ML engineer | 01 → 02 → 06 → 07 → 08 → 10 → 12 → 13 → 14 |
-| LLM and GenAI engineer | 01 → 04 → 14 → 19 → 20 → 21 → 24 |
-| AI agent engineer | 04 → 19 → 20 → 24 → 23 |
-| Foundation-model engineer | 06 → 07 → 14 → 19 → 22 → 21 |
-| Cloud ML engineer | 02 → 25 → 26 → 27 → one of 28, 29 or 30 |
-| MLOps and platform | 03 → 26 → 27 → 31 → 32 |
-| Senior to principal | 31 → 32 → 33 |
+| Beginner to ML engineer | 1 → 2 → 3 → 4 → 5 |
+| LLM engineer | 1 → 2 → 5 → 6 → 7 |
+| AI agent engineer | 1 → 7 → 8 |
+| MLOps and platform | 1 → 3 → 4 → 9 → 10 |
+| Senior to principal | 7 → 10 → 11 |
 
-## Who should join
+<a id="projects"></a>
+## Projects
 
-- Software engineers moving into ML and AI
-- Data analysts and scientists who want to ship models, not just notebooks
-- ML engineers who want to go deeper into LLMs, agents, the cloud and MLOps
-- Anyone preparing for ML engineering interviews
+Each course has projects that put its lessons together. The last one in each row is the final project.
 
-## Prerequisites
+| Course | Projects |
+| --- | --- |
+| 1. Python and Software Engineering | [Spendlog, the Script](01-python-software-engineering/09-project-spendlog-script.md) · [Spendlog, the Package](01-python-software-engineering/22-project-spendlog-package.md) · [Spendlog, the Service](01-python-software-engineering/28-final-project-spendlog-service.md) |
+| 2. Maths for ML | [An Image Compressor](02-maths-for-ml/10-project-image-compression.md) · [A Classifier and Its Gradient Checker](02-maths-for-ml/24-project-classifier.md) · [Which Model Do We Ship?](02-maths-for-ml/27-final-project.md) |
+| 3. Data Engineering | [From Messy Export to a Report You Can Defend](03-data-engineering/15-project-sales-report.md) · [A Daily Pipeline That Survives Failure](03-data-engineering/25-project-daily-pipeline.md) · [One Business, Two Speeds](03-data-engineering/28-final-project.md) |
+| 4. Machine Learning | [Who Should We Call?](04-machine-learning/13-project-who-to-call.md) · [Plan Next Month's Load](04-machine-learning/20-project-load-forecast.md) · [Predict, Forecast, Decide](04-machine-learning/28-final-project.md) |
+| 5. Deep Learning, Vision and RL | [A Trainer You Can Trust](05-deep-learning-vision-rl/12-project-trainer.md) · [A Pet Photo Inspector](05-deep-learning-vision-rl/21-project-pet-inspector.md) · [An Agent That Sees](05-deep-learning-vision-rl/28-final-project.md) |
+| 6. LLMs from Scratch | [A Story Model from Scratch](06-llms-from-scratch/11-project-story-model.md) · [Faster and Better](06-llms-from-scratch/17-project-modern-model.md) · [The Best Model for a Fixed Budget](06-llms-from-scratch/28-final-project.md) |
+| 7. LLM Applications | [Document Assistant](07-llm-applications/12-project-document-assistant.md) · [A Small Model Against a Big Prompt](07-llm-applications/20-project-small-model.md) · [Document Reader](07-llm-applications/25-project-document-reader.md) · [Ship One Product](07-llm-applications/28-final-project.md) |
+| 8. AI Agents and Security | [An Agent You Can Trust With Bookings](08-ai-agents-security/15-project-booking-agent.md) · [Break Your Agent, Then Repair It](08-ai-agents-security/27-project-attack-and-repair.md) · [Ship an Agent](08-ai-agents-security/28-final-project.md) |
+| 9. Cloud and Kubernetes | [Ship One Model as an Image](09-cloud-kubernetes/07-project-model-image.md) · [Private Batch Scoring](09-cloud-kubernetes/16-project-batch-scoring.md) · [Train and Serve on Kubernetes](09-cloud-kubernetes/23-project-train-and-serve.md) · [One Model, Two Ways](09-cloud-kubernetes/27-final-project.md) |
+| 10. MLOps | [A Model Anyone Can Rebuild](10-mlops/06-project-rebuild.md) · [From New Data to a Registered Model](10-mlops/15-project-pipeline.md) · [Replay the Bad Month](10-mlops/25-project-bad-month.md) · [Ready for Monday](10-mlops/28-final-project.md) |
+| 11. System Design to Principal | [Design and Simulate a Recommender](11-system-design/10-project-recommender.md) · [Design an LLM Service](11-system-design/16-project-llm-service.md) · [Turn a Struggling Group Around](11-system-design/26-final-project.md) |
 
-- You can write basic code in any language. Course 01 teaches the Python you need.
-- School-level maths. Courses 06 to 08 cover the rest.
-- A laptop. Some labs use free Google Colab GPUs. The cloud courses need a free-tier account on AWS, Azure or GCP, and the agent labs need a few dollars of API credit.
+## Before you start
+
+- You need no programming experience. Course 1 starts from zero.
+- School-level maths is enough. Course 2 covers the rest.
+- A laptop runs most of the code. The larger training runs in courses 5, 6 and 7 need a GPU.
+- The cloud labs in course 9 cost money. Each lab states the cost first and ends with the commands that delete everything.
 
 ## How to take a course
 
-1. Open the course folder. Read its README and look at the course map.
-2. Read the lessons in order and run every example yourself.
-3. Do `homework.md` after each lesson. Keep your answers in your own GitHub repo.
-4. After a few courses, pick a [project](projects/) and build it.
-5. Learn in public: post what you built and what you learned.
-
-## Projects
-
-Projects pull lessons from many courses into one build, like the midterm and capstone projects in a Zoomcamp. See [projects/](projects/) for the full list with steps.
+1. Open the course folder and read its page.
+2. Read the lessons in order. Do the sums on paper and run the scripts yourself.
+3. Do the exercises before you open the answers.
+4. Build the projects, and keep them in your own GitHub repo.
 
 ## Credits
 
-Course 24, Agentic AI Engineering, follows the structure of Stanford CS 329Z: Engineering AI Agents (Fall 2026) by Diyi Yang, Michael Ryan and John Yang. Its lessons are written fresh for this repo and link the original slides. Its labs use Stanford's MIT-licensed starter code.
+Course 8 builds on an earlier course in this repo, Agentic AI Engineering. That course followed the structure of Stanford CS 329Z: Engineering AI Agents (Fall 2026) by Diyi Yang, Michael Ryan and John Yang.
 
 ## Contributing
 
-Found a mistake or a broken link? Open an issue or a pull request. Notes on known gaps are in [docs/course-gap-audit.md](docs/course-gap-audit.md).
+Found a mistake or a broken link? Open an issue or a pull request.

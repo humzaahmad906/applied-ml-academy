@@ -123,7 +123,7 @@ Put your chosen search in place of `bm25`, here and in every later command. The 
 
 You may now improve the prompt with the `EXTRA` line in `project.py`. Give each run a new `--name`, and count your tries. The best of many tries is partly luck, as lesson 7.3 showed.
 
-> NEEDS RUN: `python project.py dev-v2.0.json search && python project.py dev-v2.0.json dev --search bm25 --name base`
+> Run it yourself: `python project.py dev-v2.0.json search && python project.py dev-v2.0.json dev --search bm25 --name base`
 
 ## 6. Step 4: tune or not?
 
@@ -192,7 +192,7 @@ One limit: several questions share an article, so they are not fully independent
 
 For the **next** version, use `gate(old, new, must_pass, max_drop)` from [lesson 7.11](11-testing-rag.md). Give it the `passed` marks, not faithfulness scores: a refusal has no faithfulness score, and `gate` stops with an error on it.
 
-> NEEDS RUN: `python project.py dev-v2.0.json test --search bm25 --name base`
+> Run it yourself: `python project.py dev-v2.0.json test --search bm25 --name base`
 
 ## 8. Step 6: the cost report
 

@@ -287,7 +287,7 @@ The code trains `Qwen2.5-0.5B-Instruct` once over the 640 real pairs with a LoRA
 | `dpo-1` | $\beta$ high |
 | `dpo-0.01` | $\beta$ too low |
 
-> NEEDS RUN: `cd 07-llm-applications/code && for r in base sft dpo-0.1 dpo-0.1-balanced dpo-1 dpo-0.01; do bash ../../docs/agents/heavy.sh python dpo_lab.py run $r; done && python dpo_lab.py report`
+> Run it yourself: `cd 07-llm-applications/code && for r in base sft dpo-0.1 dpo-0.1-balanced dpo-1 dpo-0.01; do python dpo_lab.py run $r; done && python dpo_lab.py report`
 
 This has not been run in full. The code was tested on a tiny model with random weights, and training was tried on 32 real pairs. Neither says anything about quality.
 
@@ -353,7 +353,7 @@ How often the longer answer won in your training pairs, and agreement on the tes
 - A 56% lean towards longer answers grew into 100 extra tokens per answer in the simulation. Balancing the pairs removed much of it.
 - Agreement with raters stayed at 67.2% for every beta, but the maths of the simulation guarantees that. It is not evidence about real models. Track length and distance from the reference too.
 
-**Next: 7.18 Checkable rewards: GRPO.** Sometimes code can say whether an answer is right. We train on that, and see how to cheat a badly written check.
+**Next: [7.17b Beyond DPO](17b-beyond-dpo.md)**, then [7.18 Checkable rewards: GRPO](18-grpo.md). Sometimes code can say whether an answer is right. We train on that, and see how to cheat a badly written check.
 
 ## Further reading
 
