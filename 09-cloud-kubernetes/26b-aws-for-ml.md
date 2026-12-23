@@ -110,7 +110,7 @@ answer = bedrock.converse(
 print(answer["output"]["message"]["content"][0]["text"], answer["usage"])
 ```
 
-There is no key in this code. The role signs the request, as with a bucket.
+There is no key in this code. Your login or role signs the request, as with a bucket. Install the package with `pip install "boto3[crt]"`: without the part in brackets, Python [cannot use](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/credentials.html) the credentials from `aws login`.
 
 Look at the name of the model. `amazon.nova-2-lite-v1:0` is the model. With `us.` in front, it is an **inference profile**: a door that sends your request to one of several regions. The [model's page](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html) says that from Virginia it cannot be called without such a door. There are [two kinds](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html):
 
@@ -155,7 +155,7 @@ By default you share the machines with everybody and pay per token. AWS offers [
 | Batch | a file in, a file out later. Half price for this model | a large pile |
 | Reserved, or Provisioned Throughput | capacity of your own, paid used or not | a steady, heavy load |
 
-Not every model has every tier. When does your own capacity pay? One unit of Provisioned Throughput for this model costs \$60.50 per hour without a commitment. Assume a ticket of 400 tokens in and 20 out:
+Not every model has every tier. When does your own capacity pay? One unit of [Provisioned Throughput for this model](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-supported.html) costs \$60.50 per hour without a commitment. Assume a ticket of 400 tokens in and 20 out:
 
 $$
 \frac{400 \times 0.33 + 20 \times 2.75}{1{,}000{,}000} = 0.000187 \text{ dollars}, \qquad \frac{60.50}{0.000187} = 323{,}529 \text{ tickets per hour}
@@ -321,7 +321,7 @@ We use **CloudFormation**, AWS's own tool for what lesson 9.14 did with Terrafor
 
 ```bash
 export CODE=aws-tour-code-${ACCOUNT}
-aws s3api create-bucket --bucket ${CODE}
+aws s3 mb s3://${CODE}
 aws cloudformation package --template-file template.yaml --s3-bucket ${CODE} \
   --output-template-file packed.yaml
 
@@ -418,7 +418,7 @@ To repair failed tickets, upload the same file again. The condition lets the wor
 
 ## 9. Where it breaks
 
-**The right command in the wrong place.** You look for a table, and it is "gone". It is in another region or another account. Run `aws sts get-caller-identity` and `aws configure get region`.
+**The right command in the wrong place.** You look for a table, and it is "gone". It is in another region or another account. Run `aws sts get-caller-identity` for the account. For the region, look at `echo $AWS_REGION` first: it wins over the region in the profile.
 
 **A new prompt with the old version name.** You improve the rules and upload the old file. Every row says "already there". You paid for all calls, and nothing changed. Change `ScorerVersion` with each new prompt or model.
 
