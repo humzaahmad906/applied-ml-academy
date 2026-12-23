@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="One scan log feeds a slow daily path and a fast hourly path, which are compared every night">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+  <rect width="760" height="330" fill="#fff"/>
+  <g fill="#f3f4f6" stroke="#555"><rect x="15" y="130" width="110" height="60" rx="6"/><rect x="165" y="130" width="110" height="60" rx="6"/></g>
+  <g fill="#e3edf9" stroke="#2b6cb0"><rect x="325" y="40" width="110" height="60" rx="6"/><rect x="475" y="40" width="120" height="60" rx="6"/><rect x="635" y="40" width="110" height="60" rx="6"/></g>
+  <g fill="#fdebd9" stroke="#c05621"><rect x="325" y="225" width="110" height="60" rx="6"/><rect x="475" y="225" width="120" height="60" rx="6"/></g>
+  <rect x="475" y="132" width="120" height="56" rx="6" fill="#e6f4ea" stroke="#2f855a"/>
+  <g text-anchor="middle" fill="#111">
+    <text x="70" y="156">Scan log,</text><text x="70" y="174">orders</text>
+    <text x="220" y="156">Contract</text><text x="220" y="174">check</text>
+    <text x="380" y="66">Lake, one</text><text x="380" y="84">batch a day</text>
+    <text x="535" y="66">Warehouse</text><text x="535" y="84">with history</text>
+    <text x="690" y="66">One row</text><text x="690" y="84">per order</text>
+    <text x="380" y="251">Hourly</text><text x="380" y="269">windows</text>
+    <text x="535" y="260">Live board</text>
+    <text x="535" y="156">Compare</text><text x="535" y="174">every night</text>
+  </g>
+  <text x="325" y="26" fill="#2b6cb0">Slow path: complete, a day old</text>
+  <text x="325" y="310" fill="#c05621">Fast path: early, misses late scans</text>
+  <g stroke="#444" fill="none" marker-end="url(#a)">
+    <path d="M125 160H162"/><path d="M275 150L322 80"/><path d="M275 170L322 245"/><path d="M435 70H472"/><path d="M595 70H632"/><path d="M435 255H472"/><path d="M535 100V129"/><path d="M535 225V191"/>
+  </g>
+</svg>

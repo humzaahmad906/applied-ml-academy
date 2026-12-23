@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Two items and two payments of order 100 make four joined rows">
+<rect width="780" height="250" fill="#ffffff"/>
+<g fill="#334155"><text x="20" y="28" font-weight="bold">Items of order 100</text><text x="20" y="222">sum: 2900</text>
+<text x="300" y="28" font-weight="bold">Payments of order 100</text><text x="300" y="222">sum: 2900</text>
+<text x="560" y="28" font-weight="bold">After the join</text><text x="560" y="222">items: 5800, payments: 5800</text></g>
+<g stroke="#475569"><rect x="20" y="60" width="160" height="36" rx="5" fill="#dbeafe"/><rect x="20" y="140" width="160" height="36" rx="5" fill="#bfdbfe"/>
+<rect x="300" y="60" width="160" height="36" rx="5" fill="#fef3c7"/><rect x="300" y="140" width="160" height="36" rx="5" fill="#fde68a"/></g>
+<g fill="#0f172a"><text x="34" y="83">line 1, Fern: 2400</text><text x="34" y="163">line 2, Pot: 500</text><text x="314" y="83">payment 1: 2000</text><text x="314" y="163">payment 2: 900</text></g>
+<g stroke="#b45309" stroke-width="2"><path d="M180 78 L300 78"/><path d="M180 78 L300 158"/><path d="M180 158 L300 78"/><path d="M180 158 L300 158"/></g>
+<g stroke="#475569"><rect x="560" y="44" width="90" height="32" fill="#dbeafe"/><rect x="650" y="44" width="90" height="32" fill="#fef3c7"/>
+<rect x="560" y="82" width="90" height="32" fill="#dbeafe"/><rect x="650" y="82" width="90" height="32" fill="#fde68a"/>
+<rect x="560" y="120" width="90" height="32" fill="#bfdbfe"/><rect x="650" y="120" width="90" height="32" fill="#fef3c7"/>
+<rect x="560" y="158" width="90" height="32" fill="#bfdbfe"/><rect x="650" y="158" width="90" height="32" fill="#fde68a"/></g>
+<g fill="#0f172a"><text x="586" y="65">2400</text><text x="676" y="65">2000</text><text x="586" y="103">2400</text><text x="676" y="103">900</text><text x="586" y="141">500</text><text x="676" y="141">2000</text><text x="586" y="179">500</text><text x="676" y="179">900</text></g>
+</svg>

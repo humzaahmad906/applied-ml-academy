@@ -1,0 +1,13 @@
+{
+  "note": "Example inputs, not real prices. Replace every number and write down where yours comes from.",
+  "days_per_month": 30,
+  "machine_per_hour": 0.20,
+  "storage_gb": 50,
+  "storage_per_gb_month": 0.02,
+  "person_per_hour": 40,
+  "designs": {
+    "nightly": {"machine_hours_per_day": 0.25, "person_hours_per_month": 2},
+    "nightly and a count every 10 minutes": {"machine_hours_per_day": 2.65, "person_hours_per_month": 3},
+    "nightly and a stream": {"machine_hours_per_day": 24.25, "person_hours_per_month": 8}
+  }
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Paid totals for 5 to 12 January, and the days covered by three calendar days and by three days with orders">
+  <rect width="760" height="290" fill="#ffffff"/>
+  <g fill="#1f2933" font-weight="bold"><text x="20" y="40">January</text><text x="20" y="85">Paid total</text></g>
+  <g fill="#1f2933" text-anchor="middle">
+    <text x="145" y="40">5</text><text x="225" y="40">6</text><text x="305" y="40">7</text><text x="385" y="40">8</text>
+    <text x="465" y="40">9</text><text x="545" y="40">10</text><text x="625" y="40">11</text><text x="705" y="40">12</text>
+  </g>
+  <g stroke="#8795a1" fill="#f5f7fa">
+    <rect x="110" y="60" width="70" height="40"/><rect x="190" y="60" width="70" height="40"/><rect x="270" y="60" width="70" height="40"/><rect x="350" y="60" width="70" height="40"/>
+    <rect x="430" y="60" width="70" height="40"/><rect x="510" y="60" width="70" height="40"/><rect x="590" y="60" width="70" height="40"/><rect x="670" y="60" width="70" height="40"/>
+  </g>
+  <g fill="#1f2933" text-anchor="middle">
+    <text x="145" y="85">2900</text><text x="225" y="85" fill="#8795a1">0</text><text x="305" y="85">3300</text><text x="385" y="85" fill="#8795a1">0</text>
+    <text x="465" y="85" fill="#8795a1">0</text><text x="545" y="85" fill="#8795a1">0</text><text x="625" y="85" fill="#8795a1">0</text><text x="705" y="85">5400</text>
+  </g>
+  <rect x="510" y="125" width="230" height="16" fill="#2563a8"/>
+  <text x="510" y="162" fill="#2563a8">3 calendar days: 5400 / 3 = 1800</text>
+  <g fill="#c26a00"><rect x="110" y="190" width="70" height="16"/><rect x="270" y="190" width="70" height="16"/><rect x="670" y="190" width="70" height="16"/></g>
+  <g stroke="#c26a00" stroke-width="2" stroke-dasharray="5 4"><path d="M180 198 H270"/><path d="M340 198 H670"/></g>
+  <text x="110" y="228" fill="#a35500">3 days with orders: 11600 / 3 = 3867, and it reaches back 8 days</text>
+  <text x="20" y="268" fill="#1f2933">Both are "the average of the last 3 days" on 12 January.</text>
+</svg>

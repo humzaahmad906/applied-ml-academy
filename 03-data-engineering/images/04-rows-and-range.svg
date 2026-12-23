@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Five paid orders shown twice. For order 101, the ROWS frame holds orders 100 and 101. The RANGE frame also holds order 102, which has the same date.">
+<rect width="760" height="330" fill="#ffffff"/>
+<text x="20" y="28" font-size="15" font-weight="bold" fill="#191919" text-anchor="start">Which rows does order 101 see?</text>
+<text x="20" y="58" font-size="13" font-weight="bold" fill="#191919" text-anchor="start">ROWS ... CURRENT ROW</text>
+<rect x="20" y="72" width="340" height="34" rx="5" fill="#fde9df" stroke="#c2c2c2" stroke-width="1"/>
+<text x="34" y="94" font-size="13" font-weight="normal" fill="#191919" text-anchor="start">100</text>
+<text x="90" y="94" font-size="13" font-weight="normal" fill="#191919" text-anchor="start">5 Jan</text>
+<text x="210" y="94" font-size="13" font-weight="normal" fill="#191919" text-anchor="end">2900</text>
+<rect x="20" y="112" width="340" height="34" rx="5" fill="#fde9df" stroke="#f47230" stroke-width="2.5"/>
+<text x="34" y="134" font-size="13" font-weight="bold" fill="#191919" text-anchor="start">101</text>
+<text x="90" y="134" font-size="13" font-weight="normal" fill="#191919" text-anchor="start">7 Jan</text>
+<text x="210" y="134" font-size="13" font-weight="normal" fill="#191919" text-anchor="end">800</text>
+<text x="230" y="134" font-size="12" font-weight="normal" fill="#b34a12" text-anchor="start">current row</text>
+<rect x="20" y="152" width="340" height="34" rx="5" fill="#ffffff" stroke="#c2c2c2" stroke-width="1"/>
+<text x="34" y="174" font-size="13" font-weight="normal" fill="#8a8a8a" text-anchor="start">102</text>
+<text x="90" y="174" font-size="13" font-weight="normal" fill="#8a8a8a" text-anchor="start">7 Jan</text>
+<text x="210" y="174" font-size="13" font-weight="normal" fill="#8a8a8a" text-anchor="end">2500</text>
+<rect x="20" y="192" width="340" height="34" rx="5" fill="#ffffff" stroke="#c2c2c2" stroke-width="1"/>
+<text x="34" y="214" font-size="13" font-weight="normal" fill="#8a8a8a" text-anchor="start">104</text>
+<text x="90" y="214" font-size="13" font-weight="normal" fill="#8a8a8a" text-anchor="start">12 Jan</text>
+<text x="210" y="214" font-size="13" font-weight="normal" fill="#8a8a8a" text-anchor="end">3000</text>
+<rect x="20" y="232" width="340" height="34" rx="5" fill="#ffffff" stroke="#c2c2c2" stroke-width="1"/>
+<text x="34" y="254" font-size="13" font-weight="normal" fill="#8a8a8a" text-anchor="start">105</text>
+<text x="90" y="254" font-size="13" font-weight="normal" fill="#8a8a8a" text-anchor="start">12 Jan</text>
+<text x="210" y="254" font-size="13" font-weight="normal" fill="#8a8a8a" text-anchor="end">2400</text>
+<text x="20" y="298" font-size="14" font-weight="bold" fill="#191919" text-anchor="start">2900 + 800 = 3700</text>
+<text x="400" y="58" font-size="13" font-weight="bold" fill="#191919" text-anchor="start">RANGE ... CURRENT ROW (the default)</text>
+<rect x="400" y="72" width="340" height="34" rx="5" fill="#fde9df" stroke="#c2c2c2" stroke-width="1"/>
+<text x="414" y="94" font-size="13" font-weight="normal" fill="#191919" text-anchor="start">100</text>
+<text x="470" y="94" font-size="13" font-weight="normal" fill="#191919" text-anchor="start">5 Jan</text>
+<text x="590" y="94" font-size="13" font-weight="normal" fill="#191919" text-anchor="end">2900</text>
+<rect x="400" y="112" width="340" height="34" rx="5" fill="#fde9df" stroke="#f47230" stroke-width="2.5"/>
+<text x="414" y="134" font-size="13" font-weight="bold" fill="#191919" text-anchor="start">101</text>
+<text x="470" y="134" font-size="13" font-weight="normal" fill="#191919" text-anchor="start">7 Jan</text>
+<text x="590" y="134" font-size="13" font-weight="normal" fill="#191919" text-anchor="end">800</text>
+<text x="610" y="134" font-size="12" font-weight="normal" fill="#b34a12" text-anchor="start">current row</text>
+<rect x="400" y="152" width="340" height="34" rx="5" fill="#fde9df" stroke="#c2c2c2" stroke-width="1"/>
+<text x="414" y="174" font-size="13" font-weight="normal" fill="#191919" text-anchor="start">102</text>
+<text x="470" y="174" font-size="13" font-weight="normal" fill="#191919" text-anchor="start">7 Jan</text>
+<text x="590" y="174" font-size="13" font-weight="normal" fill="#191919" text-anchor="end">2500</text>
+<text x="610" y="174" font-size="12" font-weight="normal" fill="#b34a12" text-anchor="start">same date, so in</text>
+<rect x="400" y="192" width="340" height="34" rx="5" fill="#ffffff" stroke="#c2c2c2" stroke-width="1"/>
+<text x="414" y="214" font-size="13" font-weight="normal" fill="#8a8a8a" text-anchor="start">104</text>
+<text x="470" y="214" font-size="13" font-weight="normal" fill="#8a8a8a" text-anchor="start">12 Jan</text>
+<text x="590" y="214" font-size="13" font-weight="normal" fill="#8a8a8a" text-anchor="end">3000</text>
+<rect x="400" y="232" width="340" height="34" rx="5" fill="#ffffff" stroke="#c2c2c2" stroke-width="1"/>
+<text x="414" y="254" font-size="13" font-weight="normal" fill="#8a8a8a" text-anchor="start">105</text>
+<text x="470" y="254" font-size="13" font-weight="normal" fill="#8a8a8a" text-anchor="start">12 Jan</text>
+<text x="590" y="254" font-size="13" font-weight="normal" fill="#8a8a8a" text-anchor="end">2400</text>
+<text x="400" y="298" font-size="14" font-weight="bold" fill="#191919" text-anchor="start">2900 + 800 + 2500 = 6200</text>
+<text x="20" y="318" font-size="12" font-weight="normal" fill="#666666" text-anchor="start">Shaded rows are inside the frame.</text>
+</svg>

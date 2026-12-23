@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="One fact table in the middle, three dimension tables around it">
+<rect width="720" height="370" fill="#ffffff"/>
+<g stroke="#555555" stroke-width="2"><line x1="220" y1="90" x2="260" y2="90"/><line x1="460" y1="90" x2="500" y2="90"/><line x1="360" y1="205" x2="360" y2="250"/></g>
+<rect x="260" y="30" width="200" height="175" rx="6" fill="#fde9c9" stroke="#333333"/>
+<text x="360" y="52" text-anchor="middle" font-weight="bold">fct_order_items</text>
+<text x="360" y="70" text-anchor="middle" font-size="12" fill="#444444">one row per order line</text>
+<text x="274" y="92">customer_key</text>
+<text x="274" y="110">product_key</text>
+<text x="274" y="128">date_key</text>
+<text x="274" y="146">order_id, line_no, status</text>
+<text x="274" y="164">qty, price, amount</text>
+<rect x="20" y="30" width="200" height="110" rx="6" fill="#dbe9f6" stroke="#333333"/>
+<text x="120" y="52" text-anchor="middle" font-weight="bold">dim_customer</text>
+<text x="120" y="70" text-anchor="middle" font-size="12" fill="#444444">one row per customer</text>
+<text x="34" y="92">customer_key</text>
+<text x="34" y="110">name, city</text>
+<text x="34" y="128">0 = unknown</text>
+<rect x="500" y="30" width="200" height="110" rx="6" fill="#dbe9f6" stroke="#333333"/>
+<text x="600" y="52" text-anchor="middle" font-weight="bold">dim_product</text>
+<text x="600" y="70" text-anchor="middle" font-size="12" fill="#444444">one row per product</text>
+<text x="514" y="92">product_key</text>
+<text x="514" y="110">name, category</text>
+<text x="514" y="128">list price today</text>
+<rect x="260" y="250" width="200" height="110" rx="6" fill="#dbe9f6" stroke="#333333"/>
+<text x="360" y="272" text-anchor="middle" font-weight="bold">dim_date</text>
+<text x="360" y="290" text-anchor="middle" font-size="12" fill="#444444">one row per day</text>
+<text x="274" y="312">date_key</text>
+<text x="274" y="330">year, month</text>
+<text x="274" y="348">weekday</text>
+</svg>

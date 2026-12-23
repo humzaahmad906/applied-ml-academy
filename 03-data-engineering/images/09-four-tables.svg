@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 312" width="760" height="312" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Four tables. order_items points to orders and to products. orders points to customers.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f47230"/></marker></defs>
+<rect width="760" height="312" fill="#ffffff"/>
+<text x="20" y="28" font-size="15" font-weight="bold" fill="#191919">Each fact in one place, and each arrow a foreign key</text>
+<rect x="20" y="60" width="170" height="100" rx="6" fill="#ffffff" stroke="#c2c2c2"/><rect x="20" y="60" width="170" height="28" rx="6" fill="#fde9df"/>
+<text x="30" y="79" font-size="13" font-weight="bold" fill="#191919">customers</text>
+<text x="30" y="107" font-size="12" font-weight="bold" fill="#191919">customer_id</text>
+<text x="30" y="129" font-size="12" font-weight="normal" fill="#191919">name</text>
+<text x="30" y="151" font-size="12" font-weight="normal" fill="#191919">city</text>
+<rect x="295" y="60" width="170" height="122" rx="6" fill="#ffffff" stroke="#c2c2c2"/><rect x="295" y="60" width="170" height="28" rx="6" fill="#fde9df"/>
+<text x="305" y="79" font-size="13" font-weight="bold" fill="#191919">orders</text>
+<text x="305" y="107" font-size="12" font-weight="bold" fill="#191919">order_id</text>
+<text x="305" y="129" font-size="12" font-weight="normal" fill="#191919">customer_id</text>
+<text x="305" y="151" font-size="12" font-weight="normal" fill="#191919">ordered_on</text>
+<text x="305" y="173" font-size="12" font-weight="normal" fill="#191919">status</text>
+<rect x="570" y="60" width="170" height="144" rx="6" fill="#ffffff" stroke="#c2c2c2"/><rect x="570" y="60" width="170" height="28" rx="6" fill="#fde9df"/>
+<text x="580" y="79" font-size="13" font-weight="bold" fill="#191919">order_items</text>
+<text x="580" y="107" font-size="12" font-weight="bold" fill="#191919">order_id</text>
+<text x="580" y="129" font-size="12" font-weight="bold" fill="#191919">line_no</text>
+<text x="580" y="151" font-size="12" font-weight="normal" fill="#191919">product_id</text>
+<text x="580" y="173" font-size="12" font-weight="normal" fill="#191919">qty</text>
+<text x="580" y="195" font-size="12" font-weight="normal" fill="#191919">unit_price_pence</text>
+<rect x="295" y="200" width="170" height="100" rx="6" fill="#ffffff" stroke="#c2c2c2"/><rect x="295" y="200" width="170" height="28" rx="6" fill="#fde9df"/>
+<text x="305" y="219" font-size="13" font-weight="bold" fill="#191919">products</text>
+<text x="305" y="247" font-size="12" font-weight="bold" fill="#191919">product_id</text>
+<text x="305" y="269" font-size="12" font-weight="normal" fill="#191919">name</text>
+<text x="305" y="291" font-size="12" font-weight="normal" fill="#191919">category</text>
+<path d="M295 125 H230 V103 H192" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#a)"/>
+<path d="M570 103 H467" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#a)"/>
+<path d="M570 147 H520 V243 H467" fill="none" stroke="#f47230" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="285" font-size="12" font-weight="normal" fill="#666666">Bold: primary key.</text>
+</svg>

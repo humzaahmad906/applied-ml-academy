@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Lineage of the five models</title>
+<desc id="d">Raw orders feed stg_orders, raw order_items feed stg_items, raw customers feed dim_customer. stg_orders and stg_items feed order_totals. order_totals and dim_customer feed city_sales. stg_items, order_totals and city_sales are highlighted.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="760" height="300" fill="#ffffff"/>
+<g fill="#475569" font-size="12"><text x="20" y="24">raw tables</text><text x="190" y="24">first layer</text><text x="400" y="24">business logic</text><text x="610" y="24">report</text></g>
+<g fill="#f1f5f9" stroke="#94a3b8"><rect x="20" y="45" width="120" height="40" rx="6"/><rect x="20" y="125" width="120" height="40" rx="6"/><rect x="20" y="215" width="120" height="40" rx="6"/></g>
+<g fill="#ffffff" stroke="#334155" stroke-width="1.5"><rect x="190" y="45" width="130" height="40" rx="6"/><rect x="190" y="215" width="130" height="40" rx="6"/></g>
+<g fill="#fde68a" stroke="#92400e" stroke-width="2"><rect x="190" y="125" width="130" height="40" rx="6"/><rect x="400" y="85" width="130" height="40" rx="6"/><rect x="610" y="145" width="130" height="40" rx="6"/></g>
+<g fill="#0f172a" text-anchor="middle"><text x="80" y="70">orders</text><text x="80" y="150">order_items</text><text x="80" y="240">customers</text><text x="255" y="70">stg_orders</text><text x="255" y="150">stg_items</text><text x="255" y="240">dim_customer</text><text x="465" y="110">order_totals</text><text x="675" y="170">city_sales</text></g>
+<g stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M140 65H188"/><path d="M140 145H188"/><path d="M140 235H188"/><path d="M320 65L398 98"/><path d="M320 145L398 112"/><path d="M530 105L608 157"/><path d="M320 235L608 175"/></g>
+<text x="20" y="286" fill="#475569" font-size="12">Yellow: the model that changed (stg_items) and everything that must be built again after it.</text>
+</svg>

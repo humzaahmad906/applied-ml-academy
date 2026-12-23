@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 390" width="670" height="390" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<title id="t">One failed task, then the repair</title>
+<desc id="d">First run: load_orders and load_customers are ok, load_items failed, totals and city_report are blocked. Second run after the repair: load_orders and load_customers are skipped, the other three are ok.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="670" height="390" fill="#ffffff"/>
+<text x="20" y="33" font-weight="bold" fill="#0f172a">First run for 7 January</text>
+<path d="M190 63L257 88" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M190 113L257 88" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M190 163L477 123" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M430 88L477 123" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="20" y="45" width="170" height="36" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/><text x="105" y="68" text-anchor="middle" fill="#0f172a">load_orders: ok</text>
+<rect x="20" y="95" width="170" height="36" rx="6" fill="#fecaca" stroke="#991b1b" stroke-width="1.5"/><text x="105" y="118" text-anchor="middle" fill="#0f172a">load_items: failed</text>
+<rect x="20" y="145" width="170" height="36" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/><text x="105" y="168" text-anchor="middle" fill="#0f172a">load_customers: ok</text>
+<rect x="260" y="70" width="170" height="36" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 4"/><text x="345" y="93" text-anchor="middle" fill="#0f172a">totals: blocked</text>
+<rect x="480" y="105" width="170" height="36" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 4"/><text x="565" y="128" text-anchor="middle" fill="#0f172a">city_report: blocked</text>
+<text x="20" y="223" font-weight="bold" fill="#0f172a">Second run for 7 January, after the repair</text>
+<path d="M190 253L257 278" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M190 303L257 278" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M190 353L477 313" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M430 278L477 313" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="20" y="235" width="170" height="36" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/><text x="105" y="258" text-anchor="middle" fill="#0f172a">load_orders: skipped</text>
+<rect x="20" y="285" width="170" height="36" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/><text x="105" y="308" text-anchor="middle" fill="#0f172a">load_items: ok</text>
+<rect x="20" y="335" width="170" height="36" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/><text x="105" y="358" text-anchor="middle" fill="#0f172a">load_customers: skipped</text>
+<rect x="260" y="260" width="170" height="36" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/><text x="345" y="283" text-anchor="middle" fill="#0f172a">totals: ok</text>
+<rect x="480" y="295" width="170" height="36" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/><text x="565" y="318" text-anchor="middle" fill="#0f172a">city_report: ok</text>
+</svg>

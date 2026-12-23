@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Three partitions of one log. Two groups read the same records and each keeps its own next offset.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#444"/></marker>
+    <g id="cell"><rect width="54" height="36" fill="#e8f0ea" stroke="#5b7f68"/></g>
+  </defs>
+  <rect width="720" height="330" fill="#ffffff"/>
+  <text x="20" y="28" font-weight="bold">One topic, three partitions</text>
+  <text x="500" y="28" fill="#444">new records join here</text>
+  <line x1="495" y1="36" x2="425" y2="66" stroke="#444" marker-end="url(#arrow)"/>
+
+  <text x="20" y="85">partition 0</text>
+  <use href="#cell" x="110" y="62"/><use href="#cell" x="164" y="62"/><use href="#cell" x="218" y="62"/><use href="#cell" x="272" y="62"/><use href="#cell" x="326" y="62"/>
+  <g text-anchor="middle"><text x="137" y="85">0</text><text x="191" y="85">1</text><text x="245" y="85">2</text><text x="299" y="85">3</text><text x="353" y="85">4</text></g>
+  <rect x="380" y="62" width="54" height="36" fill="none" stroke="#999" stroke-dasharray="4 3"/>
+
+  <text x="20" y="175">partition 1</text>
+  <use href="#cell" x="110" y="152"/><use href="#cell" x="164" y="152"/><use href="#cell" x="218" y="152"/>
+  <g text-anchor="middle"><text x="137" y="175">0</text><text x="191" y="175">1</text><text x="245" y="175">2</text></g>
+  <rect x="272" y="152" width="54" height="36" fill="none" stroke="#999" stroke-dasharray="4 3"/>
+
+  <text x="20" y="265">partition 2</text>
+  <use href="#cell" x="110" y="242"/><use href="#cell" x="164" y="242"/><use href="#cell" x="218" y="242"/><use href="#cell" x="272" y="242"/>
+  <g text-anchor="middle"><text x="137" y="265">0</text><text x="191" y="265">1</text><text x="245" y="265">2</text><text x="299" y="265">3</text></g>
+  <rect x="326" y="242" width="54" height="36" fill="none" stroke="#999" stroke-dasharray="4 3"/>
+
+  <g fill="#1f5fa8" font-size="13">
+    <path d="M407 100 l-6 10 h12 z"/><text x="385" y="124">board: 5</text>
+    <path d="M245 190 l-6 10 h12 z"/><text x="223" y="214">board: 2</text>
+    <path d="M353 280 l-6 10 h12 z"/><text x="331" y="304">board: 4</text>
+  </g>
+  <g fill="#b4541a" font-size="13">
+    <path d="M191 100 l-6 10 h12 z"/><text x="165" y="124">finance: 1</text>
+    <path d="M137 190 l-6 10 h12 z"/><text x="111" y="214">finance: 0</text>
+    <path d="M245 280 l-6 10 h12 z"/><text x="219" y="304">finance: 2</text>
+  </g>
+
+  <text x="490" y="150" font-weight="bold">Records still to read</text>
+  <text x="490" y="174" fill="#1f5fa8">board: 0 + 1 + 0 = 1</text>
+  <text x="490" y="196" fill="#b4541a">finance: 4 + 3 + 2 = 9</text>
+  <text x="490" y="228" fill="#444">Reading removes nothing.</text>
+  <text x="490" y="248" fill="#444">Each group moves its own marks.</text>
+</svg>
