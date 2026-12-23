@@ -4,6 +4,7 @@ Tried on small made-up tables and on the invented shop of shop_lab.toy_orders, t
 
 pip install pandas numpy pyarrow openpyxl scikit-learn
 python drift_lab.py noise     # a simulation: PSI when nothing has changed; only numpy
+python drift_lab.py vectors   # a simulation: equal averages, another spread; numpy and scikit-learn
 python drift_lab.py weeks     # needs the workbook from lesson 10.1
 """
 import sys
@@ -58,7 +59,32 @@ def psi_noise(bins, n_reference, n_current):
     return (bins - 1) * (1 / n_reference + 1 / n_current)
 
 
+def told_apart(reference, current, seed=0):
+    """Held-out ROC AUC of a classifier that separates the two samples. 0.5 means that it cannot."""
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.metrics import roc_auc_score
+    from sklearn.model_selection import train_test_split
+
+    x = np.vstack([reference, current])
+    y = np.r_[np.zeros(len(reference)), np.ones(len(current))]
+    x_fit, x_out, y_fit, y_out = train_test_split(x, y, test_size=0.5, stratify=y, random_state=seed)
+    model = RandomForestClassifier(200, min_samples_leaf=5, random_state=seed).fit(x_fit, y_fit)
+    return float(roc_auc_score(y_out, model.predict_proba(x_out)[:, 1]))
+
+
 # ---------- 2. The experiments ----------
+def vectors_experiment(n=1000, size=16):
+    print(f"SIMULATION: invented vectors, {n} for each week, half of them held out\n")
+    rng = np.random.default_rng(0)
+    old = rng.normal(size=(n, size))
+    stretch = np.where(np.arange(size) < 4, 2.0, 1.0)          # four directions spread twice as wide
+    for name, new in (("no change", rng.normal(size=(n, size))),
+                      ("same average, other spread", rng.normal(size=(n, size)) * stretch)):
+        distance = np.linalg.norm(old.mean(axis=0) - new.mean(axis=0))
+        print(f"{name:28} distance of averages {distance:.3f}   AUC {told_apart(old, new):.3f}")
+    print(f"without a change, one standard deviation of the AUC is about {np.sqrt((n + 1) / (3 * n * n)):.3f}")
+
+
 def noise_experiment():
     print("SIMULATION: both samples come from the same normal curve, 2,000 pairs for each row\n")
     rng = np.random.default_rng(0)
@@ -110,7 +136,7 @@ def weeks_experiment():
 
 
 if __name__ == "__main__":
-    parts = {"noise": noise_experiment, "weeks": weeks_experiment}
+    parts = {"noise": noise_experiment, "vectors": vectors_experiment, "weeks": weeks_experiment}
     if len(sys.argv) != 2 or sys.argv[1] not in parts:
-        sys.exit("usage: python drift_lab.py noise | weeks")
+        sys.exit("usage: python drift_lab.py noise | vectors | weeks")
     parts[sys.argv[1]]()

@@ -269,7 +269,58 @@ Before you run it, write down which check you expect to catch each bad model. Th
 - **Bad 3 may pass, or nearly.** It saw spend values 100 times too large, so every real customer looks poor to it. If the other features carry most of the information, the loss hardly moves. A pass here means that the *score* cannot see the fault. A comparison of ranges can, because spend in training was 100 times higher. We store those ranges with the model in the next lesson.
 - **Bad 4** has seen little data. If it is blocked, look at which check did it. If it passes, you may not need a year of history.
 
-## 9. Where it breaks
+## 9. Look after the gate itself
+
+A gate is a measuring instrument. After a year it may measure the wrong thing, and nobody will notice, because it still says yes and no.
+
+### Do gains on paper reach the shop?
+
+We gate on the log loss. The shop wants customers who come back. We *hope* that one leads to the other. Check it: each time a new model gets a live test against the old one (lesson 4.22, Designing an A/B test), write down two numbers, the gain offline and the gain live.
+
+**By hand.** Five releases, with example numbers, sorted by the offline gain:
+
+| Release | Offline gain (log loss) | Live gain (points) | Live rank | Rank difference |
+|---|---|---|---|---|
+| A | 0.002 | 0.3 | 2 | 1 |
+| B | 0.004 | 0.1 | 1 | 1 |
+| C | 0.005 | 0.6 | 4 | 1 |
+| D | 0.008 | 0.4 | 3 | 1 |
+| E | 0.010 | 0.9 | 5 | 0 |
+
+The **rank correlation** squares the differences, which add up to 4 here, and compares them with the number of releases $n$:
+
+$$
+1 - \frac{6 \times 4}{n(n^2 - 1)} = 1 - \frac{24}{120} = 0.8
+$$
+
+1 means the same order, 0 means no relation. Is 0.8 proof? Five releases can be ordered in 120 ways, and 8 of them give 0.8 or more. Luck alone does this 7% of the time. So keep the list for years, and do not judge after three releases.
+
+Expect surprises. A [paper from 2019](https://doi.org/10.1145/3292500.3330744) looked at about 150 models of a travel site. We could not open the paper itself. A [detailed summary of it](https://blog.acolyer.org/2019/10/07/150-successful-machine-learning-models/) reports that a better model did not always bring more business value. Common reasons:
+
+- **The decision did not change.** If the new model calls 97 of the same 100 customers, a better loss cannot do much.
+- **There is nothing left to win.** The customers who can be brought back are already called.
+- **The score is not the goal.** It rewards good chances for everyone, and the shop uses only the 100 lowest.
+
+One caution: you only test live what already won offline. That cuts off the bad half of the picture, and makes the relation look weaker than it is.
+
+If the relation stays near zero over many releases, do not tune the margin. Change the score.
+
+### Changing the test rows
+
+New kinds of customers arrive, so the rows must change from time to time. Look at what happens to the numbers. The live model has a loss of 0.50 on 900 rows. You add 100 harder rows, where its loss is 0.80:
+
+$$
+\frac{900 \times 0.50 + 100 \times 0.80}{1000} = 0.53
+$$
+
+The model did not change, and its score got worse. Next week a new model scores 0.52 on the new rows. Next to the old 0.50 it looks worse than the live model. Next to 0.53 it is better.
+
+- **Give each set of rows a version**, for example its data key from lesson [10.4](04-data-versions.md), and write it beside every score. Never compare scores across versions.
+- **After a change, score the live model and your fixed reference again.** Start a new line in the chart there.
+- **Add rows, and do not remove the hard ones.** If a label is wrong, repair it by the rules of lesson [10.5b](05b-labels.md), and call that a new version too.
+- **Name one owner**, and count how often the rows were used. A set that has judged 40 candidates has helped to choose them.
+
+## 10. Where it breaks
 
 - **People widen the margin when a model fails.** Keep the margins in the code, so that a change shows up in a pull request with a name on it.
 - **People try again.** A team can train with new seeds until one passes. That is picking a lucky winner. One recipe, one try.

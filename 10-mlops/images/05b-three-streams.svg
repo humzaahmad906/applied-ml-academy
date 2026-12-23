@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three streams of notes. A random sample goes to the locked test set. Notes picked by the model and corrections by users go through the label guide into the training data. Nothing from the picked notes or the corrections enters the test set."><rect width="780" height="330" fill="#ffffff"/>
+<rect x="20" y="30" width="200" height="66" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/>
+<text x="120" y="58" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Drawn at random</text>
+<text x="120" y="79" font-size="13" fill="#191919" text-anchor="middle">each note, same chance</text>
+<rect x="20" y="126" width="200" height="66" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="120" y="154" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Picked by the model</text>
+<text x="120" y="175" font-size="13" fill="#191919" text-anchor="middle">notes it is unsure about</text>
+<rect x="20" y="222" width="200" height="66" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="120" y="250" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Corrected by users</text>
+<text x="120" y="271" font-size="13" fill="#191919" text-anchor="middle">mistakes somebody saw</text>
+<rect x="300" y="30" width="190" height="258" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="395" y="154" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Labelled by people</text>
+<text x="395" y="176" font-size="13" fill="#191919" text-anchor="middle">with one guide</text>
+<rect x="570" y="30" width="190" height="66" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/>
+<text x="665" y="58" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Test set, locked</text>
+<text x="665" y="79" font-size="13" fill="#191919" text-anchor="middle">two labels, made blind</text>
+<rect x="570" y="126" width="190" height="162" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="665" y="196" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Training data</text>
+<text x="665" y="217" font-size="13" fill="#191919" text-anchor="middle">with the source of each label</text>
+<g stroke="#666666" stroke-width="1.5" fill="none"><path d="M220 63 H292 M220 159 H292 M220 255 H292 M490 63 H562 M490 159 H562 M490 255 H562"/></g>
+<g fill="#666666"><path d="M300 63 l-9 -5 v10z M300 159 l-9 -5 v10z M300 255 l-9 -5 v10z M570 63 l-9 -5 v10z M570 159 l-9 -5 v10z M570 255 l-9 -5 v10z"/></g>
+<text x="390" y="318" font-size="12" fill="#666666" text-anchor="middle">Only the top row may tell you how good the model is.</text>
+</svg>

@@ -236,6 +236,7 @@ Fill in the blank form [`report.md`](code/project_rebuild/report.md). Every ques
 - **Inputs that nobody hashed.** The fingerprint covers what we listed. An environment variable, today's date, or a file that a function opens on its own are all invisible to it. If the four hashes match and the model does not, one of these is the usual suspect.
 - **The lock file is a wish, not a photo.** It says what *should* be installed. If someone runs `pip install` by hand inside the environment, the lock file does not change. Always start with `uv run --locked`.
 - **Packages can disappear.** The lock file holds names and hashes, not the packages. If a version is removed from the index, you cannot install it. For models that must live for years, keep a copy of the packages or a container image.
+- **People made the label.** Ours follows from the orders. If people decide it, their label table and the version of their guide (lesson [10.5b](05b-labels.md)) are inputs too, and need a hash.
 - **Someone cleans the store.** Without its data, a run cannot be rebuilt. Before you delete a key, search the run files for it.
 - **A customer asks to be forgotten.** Then you may have to delete data that a run needs, and that run can no longer be rebuilt. Lesson 10.4 discusses it.
 - **We check only the newest four weeks.** Older weeks go in unchecked. Idea 1 below looks at this.
