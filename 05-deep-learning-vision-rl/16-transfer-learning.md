@@ -32,7 +32,7 @@ The first layers of an image network react to edges and colours. The next ones c
 
 This is **transfer learning**: start a new task from weights that were learned on another one. The other task here is ImageNet, a collection of photos in 1,000 classes.
 
-How general are the layers? Yosinski and colleagues tested this in 2014 by moving layers from one network to another. They found that early layers are general, that later layers become more and more special to their first task, and that features transfer less well when the two tasks are far apart ([paper](https://arxiv.org/abs/1411.1792)). Section 9 comes back to the last point.
+How general are the layers? Yosinski and colleagues tested this in 2014 by moving layers from one network to another. They found that early layers are general, that later layers become more and more special to their first task, and that features transfer less well when the two tasks are far apart ([paper](https://arxiv.org/abs/1411.1792)). Section 10 comes back to the last point.
 
 ### Count what is new
 
@@ -238,7 +238,64 @@ A trick makes frozen models even cheaper. Without augmentation, each photo alway
 
 The same choice returns with language models. LoRA ([lesson 7.14](../07-llm-applications/14-lora.md)) sits between the two: the old weights stay frozen, and small new matrices learn.
 
-## 9. Where it breaks
+## 9. What does the backbone look for?
+
+Section 2 said that early layers react to edges and later ones to larger things. How can anyone know? Training keeps the pictures fixed and changes the weights. Now turn this around: **keep the weights fixed and change the picture.** The backward pass gives slopes for pixels as easily as for weights.
+
+### A picture that one channel likes
+
+Pick one feature map. Start from a grey picture and move the pixels *up* the slope of its mean value. The result shows what this channel answers to. This is called **feature visualisation**.
+
+By hand, take a "network" with two pixels and the score $s = 2x_1 - x_2$. The slope is $(2, -1)$. From $(0.5, 0.5)$ the score is 0.5. A step of 0.1 gives $(0.7, 0.4)$ and a score of 1.0. We keep pixels between 0 and 1, so the climb ends at $(1, 0)$ with a score of 2. The best picture is bright where the weight is positive and dark where it is negative. It is a drawing of the weights.
+
+In a deep network the plain climb usually finds noise that no photo contains. A common cure is to shift the picture a little at random before each step, so that only patterns which survive a shift can grow ([Olah and others, 2017](https://distill.pub/2017/feature-visualization/)):
+
+```python
+for _ in range(steps):
+    shift = torch.randint(-8, 9, (2,), generator=generator).tolist()
+    moved = image.roll(shift, dims=(2, 3))
+    maps = part((moved - model.mean) / model.std)       # the first blocks of the backbone
+    loss = -maps[0, channel].mean()                     # minus: we want it large
+    image.grad, = torch.autograd.grad(loss, image)
+    optimizer.step()                                    # the optimiser holds the image, not the weights
+    with torch.no_grad():
+        image.clamp_(0, 1)
+```
+
+> Run it yourself: `python transfer_lab.py --picture 12`
+
+It writes two pictures for channel 12 of the third block group: one from the ImageNet weights, one from random weights. If you can see a pattern on the left only, training put it there. If both look alike, you are looking at the method, not at what was learned. Many channels fit no simple word, so do not force a name on them. Before you call a channel a "fur detector", also look at the real photos that excite it most.
+
+If you start from a photo and not from grey, the network strengthens whatever it already sees a little of. That is **DeepDream**.
+
+### Style transfer: match statistics, not pixels
+
+Now ask for a picture with the *content* of your cat photo and the *style* of a painting. [Gatys and others](https://arxiv.org/abs/1508.06576) did it with a frozen network and two losses on its feature maps:
+
+- **Content:** the maps of one deeper layer should equal those of the photo, cell by cell.
+- **Style:** the maps should fire *together* as they do in the painting, no matter where. For maps $i$ and $j$ with $N$ cells, average the product: $G_{ij} = \frac{1}{N}\sum_c F_{ic}F_{jc}$. This table is the **Gram matrix**.
+
+By hand, with a "stripes" map, an "orange" map and four cells:
+
+| Picture | Stripes | Orange | $G$ of stripes and orange |
+|---|---|---|---|
+| Painting | (1, 1, 0, 0) | (1, 1, 0, 0) | $2/4 = 0.5$ |
+| Same pattern, moved | (0, 1, 0, 1) | (0, 1, 0, 1) | $2/4 = 0.5$ |
+| Stripes here, orange there | (1, 1, 0, 0) | (0, 0, 1, 1) | $0$ |
+
+The place does not matter, but orange *stripes* do. Each map alone is active in half of the cells every time, so only the product sees the difference.
+
+```python
+def gram(maps):                                         # (C, H, W)
+    flat = maps.flatten(1)
+    return flat @ flat.T / flat.shape[1]                # (C, C)
+```
+
+Add the two losses with weights you choose, and climb down on the pixels. A large style weight dissolves the cat. The [official PyTorch tutorial](https://docs.pytorch.org/tutorials/advanced/neural_style_tutorial.html) has the full program. It needs many steps for each picture, so [later work](https://arxiv.org/abs/1603.08155) trained a second network to do it in one pass. What stayed useful is the idea of a **perceptual loss**: compare pictures by the features of a frozen network.
+
+It also gave a warning about our backbones. [Geirhos and others](https://arxiv.org/abs/1811.12231) used pictures whose shape and texture disagree, and found that CNNs trained on ImageNet go mostly by texture, where people go by shape. Your backbone may know fur better than it knows cats.
+
+## 10. Where it breaks
 
 **This example is friendly.** The ImageNet classes that come with these weights [include](https://github.com/pytorch/vision/blob/main/torchvision/models/_meta.py) beagle, pug, boxer, Persian cat and Siamese cat. These are also classes in our data. The backbone was trained to separate some of these very breeds, so a large gain here does not promise one on X-rays or circuit boards. Kornblith and colleagues found that ImageNet weights gave only small benefits on two small sets with fine differences between classes ([paper](https://arxiv.org/abs/1805.08974)). Test on your own data.
 
@@ -315,6 +372,7 @@ BatchNorm updates its running mean and variance on each forward pass in training
 - Freeze first, because it is cheap and hard to break. Tune with a small backbone rate if a paired test on your data shows a clear gain.
 - Two bugs raise no error: the wrong normalisation, and BatchNorm statistics that move in a frozen backbone. Check both with code.
 - An augmentation is a claim about your task. Use only claims that are true, on the training part only.
+- The slope of a score for the pixels shows what a channel answers to, and it can also fool the network (exercise 5).
 - Pets are an easy case, because some of these breeds are ImageNet classes.
 
 **Next: [5.17 Scoring a detector: IoU, NMS and mAP](17-iou-nms-map.md).** So far each photo had one answer. Now a photo can hold five dogs, and even counting the right answers becomes a problem.
