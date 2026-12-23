@@ -56,7 +56,7 @@ def load_text(path):
 
 `dtype=str` stops the guessing of types. It does not stop the guessing of missing values: [the documentation says](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html) that words such as `NULL` and `N/A` are still read as missing. `keep_default_na=False` switches that off, so an empty field becomes an empty piece of text.
 
-Keep the file itself unchanged. All repairs happen in code that reads it. Then a wrong decision can be corrected by running again.
+Keep the file itself unchanged. All repairs happen in code that reads it. Then you can correct a wrong decision by running again.
 
 ## 3. Profile: what is in each column?
 
@@ -236,14 +236,14 @@ note(older, "older version")
 
 **The order of the steps matters.** There are two traps:
 
-- *Standardise before you compare.* ` Paid` and `paid` are not equal, so an exact copy with a stray space would survive the duplicate check.
+- *Standardise before you compare.* ` Paid` and `paid` are not equal, so an exact copy would survive the check.
 - *Choose the version before you check the date.* Suppose the newest version of an order has an unreadable date. If we removed that row first, the older version would become the newest one left, and an out-of-date order would enter the report. Our way, the order is held back and somebody sees it.
 
 The index of both results is the row number in the export. Anyone can go from a rejected row to the exact line of the file.
 
 ### Keep a cleaning log
 
-`cleaning_log` counts the rows for each reason and adds the rows kept. If the numbers do not add up to the input, it raises an error. Add two columns that no program can write: the **evidence** for each rule, and **who confirmed it**. For example: "Prices in pounds, multiplied by 100. Evidence: equals the price list for the same product. Confirmed by the owner of the till export."
+`cleaning_log` counts the rows for each reason and adds the rows kept. If they do not add up to the input, it raises an error. Add two columns that no program can write: the **evidence** for each rule, and **who confirmed it**. For example: "Prices in pounds, multiplied by 100. Evidence: equals the price list for the same product. Confirmed by the owner of the till export."
 
 ## 9. The lab: score the cleaning
 
