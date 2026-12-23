@@ -273,7 +273,7 @@ Take one more step. Now $d = (0.6,\ -0.3)$ and the slope is $(0.72,\ 0.36)$, so 
 
 **What it costs.** You need a training run, the training data and memory for the full weights. One way to need less is to ask the unrounded model for the targets (distillation, lesson [6.25](25-distillation.md)). Google did this for Gemma 3, in [about 5,000 steps](https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/), and reports that the loss in perplexity from rounding to Q4_0 became 54% smaller. [Gemma 4](https://blog.google/innovation-and-ai/technology/developers-tools/quantization-aware-training-gemma-4/) also has QAT checkpoints, since June 2026. So look for one before you train your own.
 
-In PyTorch, [torchao](https://docs.pytorch.org/ao/stable/workflows/qat.html) swaps the layers for you:
+In PyTorch, [torchao](https://docs.pytorch.org/ao/stable/workflows/qat.html) swaps the layers for you. (We have not run this code. It follows the linked page, read on 23 December 2026.)
 
 ```python
 from torchao.quantization import Int4WeightOnlyConfig, quantize_

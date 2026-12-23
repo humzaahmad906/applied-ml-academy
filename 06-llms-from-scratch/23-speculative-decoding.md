@@ -252,7 +252,7 @@ Why not keep all guesses in the first pass? Say two blanks follow "I live in", a
 
 [DiffusionGemma](https://arxiv.org/abs/2608.00146) (July 2026) was made from a finished left-to-right model, Gemma 4 26B A4B. It works on blocks of 256 tokens. It starts from *random* tokens in place of masks, so a word can still change until its block is done. Its report gives about 20 tokens per pass, and a pass that takes 3.2 times as long on the GPU as a pass for one token. So expect a gain of about $20 / 3.2 \approx 6$ over plain decoding. For one user on one H100 it reports 1,479 tokens per second, against 303 for the starting model with MTP.
 
-The same table shows the price. On the maths test AIME 2026 it scores 69.1, the starting model 88.3. On LiveCodeBench it is 69.1 against 77.1. And from around 32 users at once, the left-to-right model has the higher total throughput, for the reason in section 11.
+The same report shows the price. On the maths test AIME 2026 it scores 69.1, the starting model 88.3. On LiveCodeBench it is 69.1 against 77.1. And from around 32 users at once, the left-to-right model has the higher total throughput, for the reason in section 11.
 
 So keep the difference in mind. Speculative decoding gives you the *same* model, faster. A diffusion model is *another* model, and needs its own quality test. Try one when a single user is waiting and speed matters more than the last points of quality.
 

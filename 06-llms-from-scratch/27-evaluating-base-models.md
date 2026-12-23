@@ -243,11 +243,11 @@ This is the Bradley-Terry model of [lesson 6.24](24-post-training-theory.md) wit
 
 This update depends on the order of the votes. Models do not get tired between votes, so the arena's makers [switched in 2023](https://lmsys.org/blog/2023-12-07-leaderboard) to fitting all votes at once.
 
-**Read a gap as a win rate.** 100 points means 64 wins in 100. 10 points means 51.4 in 100. To tell that from a coin flip, the 95% range must be narrower than 1.4 points, which takes about $(0.98/0.0144)^2 \approx 4{,}600$ votes between the two. So look at the range, not the rank.
+**Read a gap as a win rate.** 100 points means 64 wins in 100. 10 points means 51.4 in 100. To tell that from a coin flip, the 95% range must be no wider than 1.44 points to each side, which takes about $(0.98/0.0144)^2 \approx 4{,}600$ votes between the two. So look at the range, not the rank.
 
 What the number does not say:
 
-- **It is taste, not truth.** Long answers with headings and lists win votes, which is why the arena can also [control for style](https://lmsys.org/blog/2024-08-28-style-control). Lesson [7.3](../07-llm-applications/03-build-the-test-first.md) deals with judges and their habits.
+- **It is taste, not truth.** Long answers with headings and lists win votes, which is why the arena can also [control for style](https://lmsys.org/blog/2024-08-28-style-control). Lesson [7.3](../07-llm-applications/03-build-the-test-first.md) deals with judges and their habits, and rates your own versions from pairs.
 - **They are other people's questions.** Your users may ask something else.
 - **Many tries, one shown.** [A 2025 study](https://arxiv.org/abs/2504.20879) counted 27 private variants that one company tested before a release. The best of many noisy scores is too high.
 
