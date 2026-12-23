@@ -83,9 +83,9 @@ $$
 2\sqrt{\frac{2 \ln t}{n}} \ge \Delta \quad\Rightarrow\quad n \le \frac{8 \ln t}{\Delta^2}
 $$
 
-Every show costs $\Delta$, so the regret of this arm is about $8 \ln t / \Delta$. It grows only with the *logarithm* of time. The full proof is in [Auer, Cesa-Bianchi and Fischer](https://homes.di.unimi.it/~cesabian/Pubblicazioni/ml-02.pdf), with the same 8.
+Every show costs $\Delta$, so the regret of this arm is at most about $8 \ln t / \Delta$. It grows only with the *logarithm* of time. The full proof is in [Auer, Cesa-Bianchi and Fischer](https://homes.di.unimi.it/~cesabian/Pubblicazioni/ml-02.pdf), with the same 8.
 
-**Now put in our numbers.** For B the gap is 0.01. After 20,000 visitors, $8 \times 9.903 / 0.0001$ is about 792,000 shows. That is far more than all our visitors. UCB1 assumes nothing except rewards between 0 and 1, so it must allow for much more noise than clicks at 5% have. For small click rates it explores far too much.
+**Now put in our numbers.** For B the gap is 0.01. After 20,000 visitors, $8 \times 9.903 / 0.0001$ is about 792,000 shows. That is far more than all our visitors, so the limit promises nothing yet. UCB1 assumes nothing except rewards between 0 and 1, so it must allow for much more noise than clicks at 5% have. For small click rates it explores far too much.
 
 ## 5. Thompson sampling: act on one possible world
 
@@ -187,7 +187,7 @@ A click takes seconds, but a purchase may take days.
 
 **Not yet is not no.** Suppose 10% of the people who see an offer buy, and 4 in 10 buyers do so on the first day. If you count everyone else as a "no" tonight, a new offer shows $0.10 \times 0.4 = 4\%$. An old offer with a true rate of 8% shows nearly its full 8%. The better, newer offer looks half as good and is dropped. So fix a waiting time, for example 7 days, and count a visitor as shown only when that time is over.
 
-**Decisions without news.** While you wait, nothing changes. UCB has no randomness, so it shows the same arm to everyone until the next result arrives. Thompson sampling draws again for each visitor and keeps spreading its choices, even if you update the beliefs only once an hour.
+**Decisions without news.** While you wait, nothing changes. UCB has no randomness, so it shows nearly everyone the same arm until the next result arrives. Thompson sampling draws again for each visitor and keeps spreading its choices, even if you update the beliefs only once an hour.
 
 **When the world moves.** Beliefs from a million old visitors take very long to change. If tastes shift, forget on purpose: multiply all counts by, say, 0.99 every day. The total then settles at about $1/(1 - 0.99) = 100$ days of data.
 
