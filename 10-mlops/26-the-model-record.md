@@ -173,13 +173,14 @@ def signed_part(record):
     return {"version": record["version"], "statement": statement, "facts": facts}
 
 def approve(record, name, role, on, note=""):
-    record["approvals"].append({"name": name, "role": role, "on": on, "note": note,
-                                "covers": content_hash(signed_part(record))})
+    others = [a for a in record["approvals"] if a["name"] != name]
+    record["approvals"] = others + [{"name": name, "role": role, "on": on, "note": note,
+                                     "covers": content_hash(signed_part(record))}]
 ```
 
 Follow three changes through it:
 
-- **Somebody edits the purpose.** The statement is in the signed part, so the hash is new. The old approval no longer counts.
+- **Somebody edits the purpose.** The statement is in the signed part, so the hash is new. The old approval no longer counts, and `promote` refuses until the same person says yes again.
 - **New data, same recipe, low risk.** The data key is not in the signed part. `carry_over` copies the approval to the new version, and it still counts.
 - **Somebody changes the risk from high to low, to need fewer signatures.** The risk is inside the statement, so every approval falls away. The owner has to say yes to the new, lower risk.
 
@@ -239,7 +240,7 @@ This is a map and not legal advice. All pages were read on 23 December 2026. **A
 
 **The EU AI Act** sorts systems by use, as we did. [Annex III](https://artificialintelligenceact.eu/annex/3/) lists high-risk uses, among them hiring, managing workers, and judging whether a person is creditworthy. A list of customers to call is not named there. A credit limit for a person might well be. So the same scores, used by finance, could move you into another class.
 
-For high-risk systems, documentation must exist [before the system is put into service, and be kept up to date](https://artificialintelligenceact.eu/article/11/). The dates moved in 2026. After Regulation (EU) 2026/1744, in force since 27 July 2026, [the duties apply](https://cms.law/en/gbr/publication/the-eu-s-digital-omnibus-streamlined-ai-act-compliance-rules-are-now-in-force) from **2 December 2027** for stand-alone systems and from **2 August 2028** for those inside regulated products.
+For high-risk systems, documentation must exist [before the system is put into service, and be kept up to date](https://artificialintelligenceact.eu/article/11/). The dates moved in 2026. After Regulation (EU) 2026/1744, [in force since 27 July 2026](https://cms.law/en/gbr/publication/the-eu-s-digital-omnibus-streamlined-ai-act-compliance-rules-are-now-in-force), [the duties apply](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) from **2 December 2027** for stand-alone systems and from **2 August 2028** for those inside regulated products.
 
 [Annex IV](https://artificialintelligenceact.eu/annex/4/) says what the documents hold. You have built much of it: purpose and version, development and data, testing and why the measures fit, human oversight, changes over the system's life, and how you watch it after release (lessons 10.19 to 10.22). It also asks for things this course does not give you, such as a full risk management system. The provider keeps the documents [for 10 years](https://artificialintelligenceact.eu/article/18/). Whoever uses the system keeps its logs [for at least six months](https://artificialintelligenceact.eu/article/26/), unless another law sets a different time.
 

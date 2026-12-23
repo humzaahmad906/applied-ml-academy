@@ -36,7 +36,7 @@ Most teams start by giving the prompt a version number. That is not enough. An a
 | Tools | The prompt mentions a tool that is gone |
 | Search index version | The prompt says "use the price table", and the new index has none |
 
-Settings and model are coupled more tightly than people expect. An example, read on 23 December 2026: [Anthropic's list of removed parameters](https://platform.claude.com/docs/en/about-claude/model-deprecations) says that Claude 4.7 and later models answer with an error if you set `temperature` to anything but the default. So a bundle that worked for a year breaks when you change only the model name.
+Settings and model are coupled more tightly than people expect. An example, read on 23 December 2026: [Anthropic's list of removed parameters](https://platform.claude.com/docs/en/about-claude/model-deprecations) says that the newest version of its API refuses the setting `temperature` for every model. With an older API version, Claude 4.7 and later models refuse any value but the default. So a bundle that worked for a year can break when you change only the model name.
 
 ### Two halves, released apart
 

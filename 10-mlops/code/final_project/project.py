@@ -131,6 +131,7 @@ def build(today, why, register):
             "labels_closed": str((gate_days[-1] + task.HORIZON).date())}
     earlier = [r for r in load_runs(str(RUNS)) if r["tags"]["gate_weeks"] == tags["gate_weeks"]] if RUNS.exists() else []
     metrics = {"deviance": result["scores"].get("all", {}).get("new"), "total": result["scores"].get("total")}
+    metrics = {name: value for name, value in metrics.items() if value is not None}      # none if the answers are unusable
     run_id = log_run(settings, metrics, tags, folder=str(RUNS))
     print(json.dumps(result, indent=2, default=float))
     print(f"run {run_id}. These gate weeks were used by {len(earlier)} earlier runs.")

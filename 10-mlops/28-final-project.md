@@ -123,6 +123,8 @@ python project.py build --today 2011-09-05 --why "release" --register
 
 On 5 September, the same rule gives the gate weeks 4 July to 1 August: our frozen test. The script tells you how many earlier runs used the same gate weeks. For this one the answer should be 0.
 
+`build` stops before training if a rule for the newest week is broken, and it has no switch to go on. Look at the lines first. If the week is healthy and the limit is too tight, change the limit in `check_orders` (lesson [10.5](05-data-checks.md)) in its own commit, with your reason.
+
 If the gate says no, that is a result too. Report it, and offer the planner the baseline. `promote` will refuse this model. You can still practise the other stations with a model from the development weeks: register it with `--today 2011-07-04`, use that date for its record, and say in the report that this is practice.
 
 ### Record, approve, promote

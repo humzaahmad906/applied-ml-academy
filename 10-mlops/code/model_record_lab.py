@@ -62,9 +62,10 @@ def signed_part(record):
 
 
 def approve(record, name, role, on, note=""):
-    """Adds an approval. It holds the hash of what this person read."""
-    record["approvals"].append({"name": name, "role": role, "on": on, "note": note,
-                                "covers": content_hash(signed_part(record))})
+    """Adds an approval, in place of an older one by the same person. It holds the hash of what they read."""
+    others = [a for a in record["approvals"] if a["name"] != name]
+    record["approvals"] = others + [{"name": name, "role": role, "on": on, "note": note,
+                                     "covers": content_hash(signed_part(record))}]
 
 
 def carry_over(old, new):
