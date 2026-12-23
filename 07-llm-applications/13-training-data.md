@@ -1,6 +1,6 @@
 # 7.13 Training Data: Templates, Masks and Leaks
 
-Fine-tuning code is short. What decides the result is the data you feed it, and most fine-tuning failures are mistakes in the data that raise no error at all.
+Fine-tuning code is short. What decides the result is the data, and most failures are mistakes in the data that raise no error.
 
 By the end you will be able to:
 
@@ -26,7 +26,7 @@ The training runs we made are saved in `code/results/sft_runs/`, and the last co
 
 ## 1. The model that would not stop
 
-We trained a small chat model to turn questions into SQL. The loss fell from 0.48 to 0.03, a beautiful curve. Then we asked it a question:
+We trained a small chat model to turn questions into SQL. The loss fell from 0.48 to 0.03. Then we asked it a question:
 
 > How many seasons are there for the 3rd position?
 
@@ -37,7 +37,7 @@ SELECT COUNT(season) FROM table_29471472_1 WHERE position = "3rd" AND position =
 AND position = "2" AND position = "1" AND position = "1" AND position = "2" AND ...
 ```
 
-It went on until we cut it off at 80 tokens. Read the start again. The model *knows the answer*. It wrote the whole query, and then it did not stop.
+It went on until we cut it off at 80 tokens. The model *knows the answer*. It wrote the whole query, and then it did not stop.
 
 This was not one unlucky question. Over three training runs and 300 test questions, its answers began with the right query 61% of the time. They were right as a whole 0.4% of the time.
 
@@ -68,11 +68,11 @@ SELECT COUNT(*) FROM users<|im_end|>
 
 `<|im_start|>` and `<|im_end|>` are **special tokens**. Each one is a single entry in the vocabulary, not a row of letters. This style is called ChatML. Other model families use [other marks](https://huggingface.co/docs/transformers/chat_templating) (checked 23 December 2026).
 
-**The generation prompt.** When you ask a question, the text must end with `<|im_start|>assistant` and a line break, to tell the model that it is its turn. You ask for this with `add_generation_prompt=True`. In training data the answer is already there, so leave it off.
+**The generation prompt.** When you ask a question, the text must end with `<|im_start|>assistant` and a line break, so the model knows it is its turn. You ask for this with `add_generation_prompt=True`. In training data the answer is already there, so leave it off.
 
-**The end token.** After its answer, the model must produce `<|im_end|>`. The program running the model watches for that token and stops. If it never comes, the program keeps asking for the next token until it hits a length limit.
+**The end token.** After its answer, the model must produce `<|im_end|>`. The program running the model watches for that token and stops. If it never comes, the program keeps asking for tokens until it hits a length limit.
 
-So stopping is something the model *learns*, from training data, like everything else.
+So stopping is something the model *learns* from training data.
 
 ## 3. Which tokens should count?
 
@@ -86,13 +86,13 @@ $$
 - $p_t$ is the chance the model gave to the token that really came next.
 - $C$ is the set of positions that count, and $|C|$ is how many there are.
 
-The choice of $C$ is ours. We do not need a model that is good at inventing users' questions. So we usually count only the assistant's tokens. This is called **loss masking**.
+The choice of $C$ is ours. We do not need a model that invents users' questions, so we usually count only the assistant's tokens. This is called **loss masking**.
 
 In PyTorch you do it with the **labels**. Labels are a copy of the token ids, and any position set to -100 is skipped. The model still *reads* those tokens. It is just not graded on them.
 
 ![Tokens of one conversation, with the counted ones in colour](images/13-token-labels.svg)
 
-Here are some rows of the real table for that conversation. The script prints all 30.
+Here are some rows of the table for that conversation. The script prints all 30.
 
 | Position | Token | Id | Label | Counts? |
 |---|---|---|---|---|
@@ -106,9 +106,9 @@ Here are some rows of the real table for that conversation. The script prints al
 
 Look at position 28. The question also ends with `<|im_end|>`, at position 15, and that one must *not* count, because the user's side of the chat produced it. Same token, same id, different job.
 
-Position 29 is a line break the template adds. The model has already stopped by then, so we leave it out.
+Position 29 is a line break the template adds after the model has stopped, so we leave it out.
 
-The model reads position 27 to predict position 28, so labels have to move one place. Transformers models do that inside, when you pass `labels`. Do not shift them yourself as well.
+The model reads position 27 to predict position 28, so labels have to move one place. Transformers models do that inside, when you pass `labels`. Do not shift them yourself.
 
 ### Work one out by hand
 
@@ -125,7 +125,7 @@ Take a tiny example with 6 graded tokens. Three belong to the prompt, two to the
 
 **End token masked too.** Only the two answer tokens count: $0.329 / 2 = 0.164$.
 
-The version that lost its end token has the *best* loss, and it is the broken one. The model gives the end token only 0.4, and we have just stopped telling it so. **You cannot compare losses that count different tokens.**
+The broken version, without its end token, has the *best* loss. The model gives the end token only 0.4, and we have stopped telling it so. **You cannot compare losses that count different tokens.**
 
 What does the prompt cost us? From [lesson 7.5](05-embeddings.md), the push on the score of the right token is $1 - p_t$ (before dividing by the count). For our six tokens the pushes are 0.9, 0.8, 0.5, 0.2, 0.1 and 0.6. 2.2 of the total 3.1, or 71%, goes into predicting the user's words.
 
@@ -158,17 +158,17 @@ def encode(messages, tokenizer):
     return {"input_ids": full, "labels": labels}
 ```
 
-It never mentions `<|im_end|>`, so it works with other templates too. It also handles **several turns**. In a conversation with two answers, both answers and both end tokens count, and the question between them does not. For our two-turn example, 21 of 56 tokens count.
+It never mentions `<|im_end|>`, so it works with other templates too. It also handles **several turns**. With two answers, both answers and both end tokens count, and the question between them does not. For our two-turn example, 21 of 56 tokens count.
 
-**Is it correct?** We compared it with the TRL library, which has its own template for this model with the answer marked inside it. On 401 conversations the token ids were identical every time. The masks differed in one place only: TRL also counts the line break after the end token. That is harmless.
+**Is it correct?** We compared it with the TRL library, whose own template for this model marks the answer. On 401 conversations the token ids were identical every time. The masks differed in one place only: TRL also counts the line break after the end token. That is harmless.
 
 ## 5. Look at the data before you train
 
 Our task is turning a question into SQL. We use [`b-mc2/sql-create-context`](https://huggingface.co/datasets/b-mc2/sql-create-context), 78,577 rows built from two research datasets, WikiSQL and Spider (licence CC BY 4.0, checked 23 December 2026). Each row has a question, a table definition and the right query.
 
-Its page says the queries were checked by a parser. We still found problems in a few minutes.
+Its page says the queries were checked by a parser. We still found problems.
 
-**Run every answer.** SQL can be tested by a program. We created each table, empty, in SQLite and ran the query. 1,667 of the 78,577 answers fail (2.1%). Some fail only because SQLite is one dialect of SQL. But look at the largest group of errors:
+**Run every answer.** We created each table, empty, in SQLite and ran the query. 1,667 of the 78,577 answers fail (2.1%). Some fail only because SQLite is one dialect of SQL. But look at the largest group of errors:
 
 > **Question:** What is the average week on November 7, 1976 with an attendance less than 46,735?
 >
@@ -178,7 +178,7 @@ The comma in 46,735 split the number in two. This happened in 568 rows. Of the 1
 
 **Running is not enough.** Another 379 answers run without any error and are nonsense. A golf score such as 71-68-76 became a subtraction, `71 - 68 - 76`. Only reading the rows finds this kind.
 
-**Look for two styles.** Where the question has a value with a capital letter, 61% of the answers write it in lower case and the rest keep it. A model trained on both learns to be inconsistent. We ignore letter case when we score. In a real project, pick one style and fix the data.
+**Look for two styles.** Where the question has a value with a capital letter, 61% of the answers write it in lower case and the rest keep it. A model trained on both learns to be inconsistent. We ignore case when we score. In a real project, pick one style.
 
 **Look for copies.** There are no exact copies of a whole row. But 651 rows have a question that appears more than once, if you ignore case and punctuation. And if we ask lesson 7.5's question, *what makes two examples nearly the same?*, the answer here is the columns. These two rows came from different tables with the same columns:
 
@@ -192,7 +192,7 @@ So we split by columns. All rows with the same column names stay on one side. We
 
 ## 6. What each mistake does
 
-We took `SmolLM2-135M-Instruct`, a small chat model ([Apache 2.0](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct), checked 23 December 2026), and trained all of its weights on the same 1,500 rows, twice over, in 375 steps. Every run has the same settings. We picked the learning rate once (0.0001) and did not tune it. Only the data preparation changes:
+We took `SmolLM2-135M-Instruct`, a small chat model ([Apache 2.0](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct), checked 23 December 2026), and trained all of its weights on the same 1,500 rows, twice over, in 375 steps. We picked the learning rate once (0.0001) and did not tune it. Only the data preparation changes:
 
 - **Right or wrong template.** The wrong one writes `### Question:` and `### Answer:` instead of the model's own marks. It has no end token.
 - **Mask or no mask.** Count only the answer, or every token.
@@ -215,9 +215,9 @@ Two rows come from a single run, so we do not know how much they would move with
 
 > NEEDS RUN: `bash ../../docs/agents/heavy.sh python sft_data_lab.py` (from `code/`; trains seeds 1 and 2 for "end token lost", "wrong template, no mask" and the leaky data below)
 
-**One token decides everything.** Look at the third row. The template is right, the mask is right, and one label per row is missing. Correct answers fall from 63.0% in the healthy run with the same seed to zero (a loss of 0.630, range 0.573 to 0.683). Yet the start of the answer is right about as often as before: the difference is 0.017 and its range, -0.017 to +0.050, includes zero. It learned the task, but not how to finish.
+**One token decides everything.** Look at the third row. The template is right, the mask is right, and one label per row is missing. Correct answers fall from 63.0% in the healthy run with the same seed to zero (a loss of 0.630, range 0.573 to 0.683). Yet the start is right about as often as before: the difference is 0.017, and its range, -0.017 to +0.050, includes zero. It learned the task, but not how to finish.
 
-**Matching the wrong template does not save you.** Did it fail only because we trained with one format and asked with another? We asked those three models again, with the wrong template this time. 63.3% of answers start right, 0.1% stop, and none is correct. The template needs an end token, whatever its marks look like.
+**Matching the wrong template does not save you.** Did it fail only because we trained with one format and asked with another? We asked those three models again with the wrong template. 63.3% of answers start right, 0.1% stop, and none is correct. The template needs an end token, whatever its marks look like.
 
 **The mask mattered less than we expected.** With the right template, masking the prompt is 0.027 better, with a range of -0.003 to +0.057. That includes zero, so we cannot say it helped. With the wrong template the gap was large: 60.3% against 40.0% start right with the same seed (range of the gap 0.147 to 0.263). That is one pair of runs, so treat it as a hint.
 
@@ -252,30 +252,30 @@ Whatever tool you use, do this before every training run: **print one finished b
 
 ## 8. Where it breaks
 
-**1. The padding token is the end token.** Rows in a batch have different lengths, so the short ones are filled up with a **padding** token, which must not count. A common way to do that is to set the label to -100 wherever the token is the padding token. In our model, padding and `<|im_end|>` are the same token, id 2. So that rule also removes every real end token. The older [`DataCollatorForLanguageModeling`](https://huggingface.co/docs/transformers/main_classes/data_collator) in Transformers does exactly this. We gave it our 30-token conversation, with no padding at all, and it wiped the labels at positions 6, 15 and 28. Position 28 is the one that teaches the model to stop. This is the "end token lost" row in section 6.
+**1. The padding token is the end token.** Short rows in a batch are filled up with a **padding** token, which must not count. A common way to do that is to set the label to -100 wherever the token is the padding token. In our model, padding and `<|im_end|>` are the same token, id 2. So that rule also removes every real end token. The older [`DataCollatorForLanguageModeling`](https://huggingface.co/docs/transformers/main_classes/data_collator) in Transformers does this. We gave it our 30-token conversation, with no padding, and it wiped the labels at positions 6, 15 and 28. Position 28 is the one that teaches the model to stop. This is the "end token lost" row in section 6.
 
 The fix is to pad the labels separately, by position and not by id. Our training loop does it that way.
 
-**2. Templates that rewrite history.** Give Qwen3 a chat with two answers. It puts an empty `<think>` block before the last answer only. Add another turn, and the block vanishes from the answer that used to be last. So the text of an old turn depends on what comes after it, and measuring by prefix gives wrong positions. Our `encode` stops with an error. Without that check, the mask would be wrong and nothing would crash. The simple way out is to make one training row per answer, cut off right after it.
+**2. Templates that rewrite history.** Give Qwen3 a chat with two answers. It puts an empty `<think>` block before the last answer only. Add another turn, and the block vanishes from the answer that used to be last. So the text of an old turn depends on what comes after it, and measuring by prefix gives wrong positions. Our `encode` stops with an error. Without that check, the mask would be wrong and nothing would crash. The simple fix is one training row per answer, cut off right after it.
 
-**3. Cut-off rows.** Trainers cut rows that are too long. In TRL the limit is `max_length`, 1,024 tokens by default, and the end of the row is what goes. The end is where the answer and its end token are. Count how many of your rows are longer than the limit.
+**3. Cut-off rows.** Trainers cut rows that are too long. In TRL the limit is `max_length`, 1,024 tokens by default, and the end of the row is what goes. That is where the answer and its end token are. Count how many of your rows are too long.
 
 ## 9. Making more data with a model
 
-Often you do not have 1,500 good examples. A common answer is **synthetic data**: ask a stronger model to write them. It is cheap, and it brings three problems.
+If you do not have 1,500 good examples, a common answer is **synthetic data**: ask a stronger model to write them. It is cheap, with three problems.
 
 - **You copy its mistakes** along with its good answers.
 - **It repeats itself.** Ask for 1,000 questions and you get many versions of the same few. Remove near copies, as in section 5.
 - **It may not be allowed.** Read the model's licence and the provider's terms before you train on its output.
 
-So every generated row needs a check. For SQL the obvious one is "does it run?". We can measure how good that is, because our tuned models wrote queries for questions where we know the right one.
+So every generated row needs a check. For SQL the obvious one is "does it run?". We can measure how good that check is, because our tuned models answered questions where we know the right query.
 
 Our healthy models wrote 900 queries, over three runs. 889 of them run (98.8%). Of those 889, only 574 match the reference, which is 65%. Strict matching is unfair to some of the rest, but many run without error and are wrong:
 
 - Asked about players from "notre dame", the model searched for `"nre Dame"`.
 - Asked for the industry with the highest *total market value*, it sorted by the *number of companies*.
 
-Running the answer is a filter for *form*. It cannot see that the query answers a different question. Use it, then read a sample by hand and count the errors, with a range from lesson 7.3.
+Running the answer is a filter for *form*. It cannot see that the query answers a different question. Use it, then read a sample and count the errors, with a range from lesson 7.3.
 
 ## Exercises
 
