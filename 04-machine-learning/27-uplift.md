@@ -246,7 +246,7 @@ The last column holds the true gain, which you never have in real life. Does the
 
 **3. Uplift against response.** If the range of the difference contains zero, the ranking by effect has not earned its extra work.
 
-**4. The second world.** The T-learner will still give different numbers to different people, because it always does. Do the buckets of the judging half differ by more than their ranges? Then compare "uplift above cost" with "everybody". Every person whom the uplift rule leaves out costs \$1 here: the price of a model where none was needed.
+**4. The second world.** The T-learner will still give different numbers to different people, because it always does. Compare "uplift above cost" with "everybody". Every person whom the uplift rule leaves out costs \$1 here: the price of a model where none was needed.
 
 **A model of effects always returns a ranking, even when there is nothing to rank.** You find out only by judging it on fresh randomised data.
 
