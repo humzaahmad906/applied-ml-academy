@@ -271,6 +271,44 @@ One detail confuses nearly everyone. In a rebase, the top half of the markers (`
 
 A good working rule: rebase your own private branch to bring it up to date, and merge when the work goes into a shared branch. If you are unsure, merge.
 
+### Tidy your own commits first
+
+Private branches collect commits such as "fix typo" and "really fix it". An **interactive rebase** lets you edit that list before anyone reads it:
+
+```bash
+git rebase -i main
+```
+
+Git opens your editor with one line per commit, the **oldest first**. (`git log` shows the newest first, so the order looks reversed.) To choose the editor, run this once before, here for VS Code: `git config --global core.editor "code --wait"`. Say you see this:
+
+```text
+pick 657a15b Add the total line
+pick c0a7b04 Add a limit
+pick 902bdce Fix typo in total
+```
+
+The third commit belongs to the first. Move its line up and change the word in front:
+
+```text
+pick 657a15b Add the total line
+fixup 902bdce Fix typo in total
+pick c0a7b04 Add a limit
+```
+
+Save and close. Git makes the commits again in this order, and two remain. The words you need most:
+
+| Word | What happens to the commit |
+|---|---|
+| `pick` | it is kept |
+| `reword` | it is kept, and git asks for a new message |
+| `squash` | it is joined to the line above, and you edit both messages |
+| `fixup` | the same, but its own message is thrown away |
+| `drop` | it is left out |
+
+Deleting a line also drops the commit, without a warning. If you moved commits that touch the same lines, you can get a conflict, as in any rebase. `git rebase --abort` leaves everything as it was.
+
+When it is done, run `git diff ORIG_HEAD`. That is git's name for the place where your branch was before. If `main` had no new commits and you only moved and joined yours, the difference must be empty: you changed the story, not the files.
+
 ### Never rebase what others have
 
 Suppose you gave D and E to Ben, and Ben added F on top. Ben's line is A, B, D, E, F. Now you rebase and share D' and E'.

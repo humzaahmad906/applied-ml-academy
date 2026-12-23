@@ -261,6 +261,21 @@ It pauses before the first line. Type `c`. When an exception is not caught, the 
 >
 > Compare `category` with the keys of `left`, letter by letter. Then type `u` and `l` to see the call.
 
+**The same tool in your editor.** Editors such as VS Code and PyCharm have a debugger with buttons. The ideas are the ones above. In VS Code ([its guide](https://code.visualstudio.com/docs/debugtest/debugging), checked 23 December 2026):
+
+| In `pdb` | In VS Code |
+|---|---|
+| `breakpoint()` in the file | click in the margin left of the line; a red dot appears |
+| `c`, `n`, `s` | F5, F10, F11 |
+| run to the end of this function (`r`) | Shift+F11 |
+| `p name` | the Variables panel shows all local names; Watch follows an expression |
+| `u`, `d` | click a frame in the Call Stack panel |
+| `breakpoint()` under an `if` | right-click in the margin and add a conditional breakpoint |
+
+Two things make it worth learning. You see all values at once, so you may notice a wrong one that you would not have asked for. And the breakpoints are not in your file, so you cannot forget one there. Learn `pdb` as well: on a server in a terminal it may be all you have.
+
+One setting surprises people. By default, VS Code steps [only through your own code](https://code.visualstudio.com/docs/python/debugging). To step into a library, set `"justMyCode": false` in the debugger's settings file, `.vscode/launch.json`.
+
 ## 8. The method
 
 1. **Reproduce.** Find the command and input that fail every time. Otherwise you cannot know that you repaired it.

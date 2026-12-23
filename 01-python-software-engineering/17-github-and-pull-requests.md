@@ -256,6 +256,20 @@ The diff shows what changed. It cannot show why. A useful description answers fo
 
 The fourth is the most helpful. You know which part you are unsure about. Say so.
 
+A team can put these questions into a file, `.github/pull_request_template.md`. Once it is on the default branch, GitHub fills each new description with it. Keep it to a few questions. A form of 20 boxes is ticked without reading.
+
+### Show it early: a draft
+
+You have a plan for the limit, and you are not sure that the settings file is the right place for it. If you finish first, a reviewer may ask you to start again. So open the pull request after the first hour, as a **draft**:
+
+```bash
+gh pr create --draft
+```
+
+A draft says "look at the direction, not at the details". It [cannot be merged](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests), and GitHub does not yet ask the owners of the code for a review. Write into the description which question you want answered: "Is the settings file the right place? The tests are still missing." Your automatic checks can already run. When the work is done, press "Ready for review".
+
+A draft is not a parking place. A branch that stays open for three weeks collects conflicts ([lesson 1.15](15-branches-and-merges.md)). Teams that take this seriously merge very small branches into `main` within a day or so and hide unfinished features behind a setting. This is called [trunk-based development](https://trunkbaseddevelopment.com/). It works only if the automatic checks are good, because `main` changes all the time.
+
 ### Review as a reader
 
 As the reviewer, read the description, then the whole diff once, and only then comment. Work from the most expensive problems to the cheapest:

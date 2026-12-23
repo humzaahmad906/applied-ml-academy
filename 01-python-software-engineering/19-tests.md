@@ -163,6 +163,26 @@ A property covers many inputs, but it does not replace the examples:
 
 Libraries such as Hypothesis invent the inputs for you and then look for a small one that fails. Start with a loop.
 
+### Markers: run some of the tests
+
+One test reads a file of a million lines and takes a minute. If it runs each time, people stop running the tests. You have already used a **marker**, `parametrize`. You can also invent one, as a label:
+
+```python
+@pytest.mark.slow
+def test_a_million_lines():
+    ...
+```
+
+Then `pytest -m "not slow"` leaves it out while you work, and plain `pytest` in the automatic checks runs everything. Write your markers down in `pyproject.toml`:
+
+```toml
+[tool.pytest]
+strict_markers = true
+markers = ["slow: takes more than a few seconds"]
+```
+
+Without `strict_markers`, a misspelled `@pytest.mark.solw` gives only a warning, and the slow test runs each time. With it, pytest stops. (This table needs pytest 9. Older projects use [`[tool.pytest.ini_options]`](https://docs.pytest.org/en/stable/reference/customize.html).) A marked test that no command ever runs is a dead test, so check that some job runs without the filter.
+
 ## 5. Fixtures: preparing without copying
 
 Several tests need a file with the eight example lines. A **fixture** is a function that prepares something. A test asks for it by using its name as a parameter:
@@ -237,6 +257,67 @@ The second test removes the variable first. Otherwise it would fail on the machi
 `monkeypatch.setattr(module, "name", replacement)` does the same for a function. Replace the name **where it is used**. After `from spendlog_core import totals` in `report.py`, there are two labels on one function ([lesson 1.2](02-names-and-objects.md)). Moving the label in `spendlog_core` does nothing to the one in `report`.
 
 A **mock** is a stand-in that also records how it was called, so the test can check the calls. Python has them in `unittest.mock`. Use them at the border of your program, where a call leaves it. Inside, check results.
+
+### A mock, step by step
+
+Here the function does not take `send` as an argument. It imports it, as much older code does:
+
+```python
+# report.py
+from spendlog_mail import send_mail
+
+
+def warn_by_mail(total, limit):
+    if total <= limit:
+        return "nothing to say"
+    try:
+        send_mail("me@example.com", f"over by {total - limit} cents")
+    except OSError:
+        return "not sent"
+    return "sent"
+```
+
+`patch` puts a mock in the place of a name, for the length of the `with` block:
+
+```python
+from unittest.mock import patch
+
+from report import warn_by_mail
+
+
+def test_sends_one_mail():
+    with patch("report.send_mail", autospec=True) as send_mail:
+        assert warn_by_mail(4500, 4000) == "sent"
+    send_mail.assert_called_once_with("me@example.com", "over by 500 cents")
+
+
+def test_mail_server_is_down():
+    with patch("report.send_mail", autospec=True, side_effect=ConnectionError):
+        assert warn_by_mail(4500, 4000) == "not sent"
+```
+
+Four things to see:
+
+- **The place.** We patch `report.send_mail` and not `spendlog_mail.send_mail`, for the reason given above: `report` has its own label.
+- **The record.** `assert_called_once_with` fails if there was no call, a second call, or a call with other arguments.
+- **The failure.** `side_effect` makes the mock raise. This is the best use of a mock: a broken mail server is hard to order for a test. (`ConnectionError` is a kind of `OSError`.)
+- **`autospec=True`** gives the mock the same parameters as the real function. A plain mock accepts every call. If somebody adds a third required parameter to `send_mail`, the real program breaks, and a test with a plain mock stays green.
+
+If a value is needed back, set `return_value=...` in the same way. If you need five patches for one test, the function does too much. Pass things in instead.
+
+### Tests for `async` functions
+
+Come back to this after [lesson 1.27](27-async-and-streaming.md). pytest cannot run an `async def` test by itself, and reports it as failed. For a single one, start the event loop in an ordinary test. Here `load_both` is an `async` function that fetches two amounts:
+
+```python
+import asyncio
+
+
+def test_two_calls_together():
+    assert asyncio.run(load_both()) == [1250, 480]
+```
+
+If you have many, the plugin [pytest-asyncio](https://pytest-asyncio.readthedocs.io/en/stable/concepts.html) runs tests marked with `@pytest.mark.asyncio`, each in an event loop of its own. For the routes of a web service you need neither, because FastAPI's test client starts the loop for you. `patch` helps here too: for an `async` function it makes a mock that can be awaited.
 
 ## 7. What coverage can tell you
 

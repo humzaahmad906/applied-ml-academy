@@ -93,6 +93,40 @@ For any script of your own, use `python -m cProfile -s tottime your_script.py`. 
 
 One warning: the profiler adds a cost to every function call, so programs with many tiny calls look worse than they are. Choose a target with the profile, then measure the gain with `timeit`.
 
+### Which line, and a program that is already running
+
+`cProfile` stops at the function. If the guilty function has 40 lines, a **line profiler** goes further. Mark the function and run the script with a switch ([line_profiler](https://github.com/pyutils/line_profiler), checked 23 December 2026):
+
+```python
+from line_profiler import profile
+
+@profile
+def count_repeats(rows):
+    ...
+```
+
+```bash
+LINE_PROFILE=1 uv run --with line_profiler your_script.py
+```
+
+(`LINE_PROFILE=1` in front sets an environment variable, a named text that the program can read, for this one command.) At the end you get a report with the time spent on each line. Mark only the one or two functions that `cProfile` named, because timing each line makes them slower. Take the import and the mark out again afterwards. Without `--with line_profiler`, the import fails.
+
+Both tools must be there when the program starts. Now think of a job that has been running for six hours and seems to be stuck. Starting it again would lose the work and perhaps the problem. For this there are **sampling profilers**. They stand outside, look at the program's call stack many times a second, and count what they see. Nothing in the program changes.
+
+**By hand.** Say the profiler looks 100 times a second for 10 seconds, so 1,000 times. It finds `parse` on the stack 300 times. Then `parse` took about 300/1000 = 30% of the time, about 3 seconds. A function that was seen twice took *perhaps* 0.02 seconds. Do not trust such small counts. You also learn no number of calls: 300 sightings may be one long call or a million short ones.
+
+[py-spy](https://github.com/benfred/py-spy) does this, and `uvx` runs such a tool without installing it in your project. `12345` stands for the process id, the number of the running program. `ps aux | grep python` lists the running Python programs, with this number in the second column:
+
+```bash
+uvx py-spy dump --pid 12345                    # one look: where is it now?
+uvx py-spy top --pid 12345                     # a live table
+uvx py-spy record -o profile.svg --pid 12345   # a picture of the whole time
+```
+
+Start with `dump`. If the same line is there each time, the program is stuck or busy at that line. The picture is a **flame graph**: each box is a function, stacked next to the one that called it, and its width is its share of the looks. Look for wide boxes, not for high stacks.
+
+Reading another program's memory needs permission. On a Mac you must run it as administrator, and on Linux usually too: `sudo env "PATH=$PATH" uvx py-spy dump --pid 12345`. (The middle part lets the administrator find `uvx`.) Python 3.15 brings its own sampling profiler, [`profiling.sampling`](https://docs.python.org/3/library/profiling.sampling.html), with the commands `attach` and `dump`. It must run on the same Python version as the program it watches.
+
 ### What can a fix gain?
 
 Take a program that needs 10 seconds: 8 in part A and 2 in part B.
