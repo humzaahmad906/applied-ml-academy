@@ -1,4 +1,4 @@
-"""Lab for lesson 3.11. The full lab has not been run yet; the functions were tried on a few rows.
+"""Lab for lesson 3.11. Run at full size on 23 December 2026; the lesson quotes no results.
 
 Writes a dirty export to CSV, reads it back as text, profiles it, cleans it,
 and scores the result against the faults that make_dirty planted.

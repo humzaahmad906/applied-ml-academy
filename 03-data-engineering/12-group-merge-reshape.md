@@ -252,13 +252,13 @@ People read wide tables easily. Code prefers long ones. In the long shape a new 
 
 ### A pivot is a group-by with two keys
 
-You already have the code for this. Give each category a code (indoor 0, outdoor 1, supplies 2) and each day a code (0, 1, 2). Then number the cells of the grid from left to right, row by row:
+You already have the code for this. Give each category a code (indoor 0, outdoor 1, supplies 2, as in the wide table) and each day a code (0, 1, 2). Then number the cells of the grid from left to right, row by row:
 
 $$
 \text{cell} = \text{row code} \times \text{number of columns} + \text{column code}
 $$
 
-Outdoor on 7 January is $1 \times 3 + 1 = 4$. Supplies on 5 January is $2 \times 3 + 0 = 6$. Every pair gets its own number from 0 to 8, so `group_sum` can do the adding. Then fold the 9 totals into 3 rows of 3:
+Outdoor on 7 January is $1 \times 3 + 1 = 4$. Supplies on 5 January is $2 \times 3 + 0 = 6$. Every pair gets its own number from 0 to 8, so `group_sum` can do the adding. Then fold the 9 totals into 3 rows of 3. (`make_codes` numbers the keys in the order it meets them, so its rows can come out in another order. The sums are the same.)
 
 ```python
 def pivot_sum(row_keys, column_keys, values):
