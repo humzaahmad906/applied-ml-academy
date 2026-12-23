@@ -220,6 +220,28 @@ One warning: "search the web" is not a harmless repair in a company. The web doe
 
 Our own agent follows the idea of CRAG, a separate check, with a loop around it. It needs no training. Start there.
 
+### Deep research: a report, not an answer
+
+Oddwell's owner asks: "Should we start hiring out electric cement mixers?" No page holds the answer. It has to be put together from prices, noise rules, reviews and battery times, and handed over as a report with sources. An agent for this is called a **deep research agent**. It uses the same four decisions, with more order around them:
+
+1. **Plan.** Split the question into parts that can be answered, for example "What does one cost?" and "How long does a battery last?". Show the plan to the person who asked. A wrong plan is cheap to repair now and costs the whole report later.
+2. **Search each part**, with its own budget and its own stop rule from section 5. The parts are independent reading jobs, so several workers may take them ([lesson 8.9](09-many-agents.md)).
+3. **Write notes, not prose.** One line per fact: the claim, the exact quote, the address of the page, its date.
+4. **Look for gaps** in the notes. Search again only for a part that is still open.
+5. **Write from the notes only**, and link each claim to its note.
+6. **Check each claim** against its quote. Mark what nobody could find.
+
+Why so much care at the end? **By hand:** a report makes 40 claims, and each is right with chance 0.95 (an example). On average $40 \times 0.05 = 2$ claims are wrong. If the errors were independent, all 40 would be right with chance $0.95^{40} = 13\%$. A report with a good score for each claim is still usually wrong somewhere, and its smooth text does not show where. The notes do.
+
+Two traps are special to reports:
+
+- **Five sources that are one.** Five shops repeat the same sentence from the maker's leaflet. That is one source. Ask of each page where *it* got the fact.
+- **The tone of the source comes along.** The authors of [STORM](https://arxiv.org/abs/2402.14207) (2024), a system that researches a topic and then writes an article, had experienced Wikipedia editors look at the results. Two of the problems they named were bias carried over from the sources, and links between facts that have nothing to do with each other.
+
+**How to test it.** A short question with one known answer is easy to grade. [BrowseComp](https://arxiv.org/abs/2504.12516) (2025) has 1,266 of them, all hard to find. Its authors say themselves that it leaves out long answers and unclear requests. [DeepResearch Bench](https://arxiv.org/abs/2506.11763) (2025) grades whole reports on 100 tasks, and scores the citations separately. For your own agent, start with the citations. Draw 30 claims at random, open the page behind each, and count: supported, not supported, page missing. It is dull work, and it finds invented support that a judge model may read past.
+
+The web is full of text from strangers, so give this agent search and notes, and no tool that sends, books or pays ([8.23](23-secure-designs.md)).
+
 ## 8. The lab
 
 ### Part 1: our code, with a scripted model
