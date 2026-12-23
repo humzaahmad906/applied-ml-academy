@@ -271,7 +271,7 @@ Two hidden units are enough, as our pencil showed. So let us start from random w
 
 > Run it yourself: `python neuron_lab.py starts`
 
-For 1, 2, 4 and 8 hidden units it trains 200 networks on the four corners. They differ only in their random start. The score is the share of networks that end with all four answers right. There is no test set here, on purpose. We are not asking about new data. We are asking whether training can find an answer that we know exists.
+For 1, 2, 4 and 8 hidden units it trains 200 networks on the four corners. They differ only in their random start. The score is the share of networks that end with all four answers right. There is no test set, on purpose: we ask whether training can find an answer that we know exists.
 
 The learning rate is picked for each size from the same three values, on 50 other starts, so the 200 stay fair.
 
