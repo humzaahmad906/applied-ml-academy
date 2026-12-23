@@ -94,7 +94,7 @@ $$
 \chi^2 = \frac{(5200 - 5000)^2}{5000} + \frac{(4800 - 5000)^2}{5000} = 8 + 8 = 16
 $$
 
-The usual 5% limit is 3.84, so this split is broken. Remember what lesson 4.24 said: when people are missing from one arm, you do not know *which* people, and similar averages in the other columns do not bring them back.
+The usual 5% limit is 3.84, so this split is broken. When people are missing from one arm, you do not know *which* people (lesson 4.24).
 
 **Check 5, the size of the tests.** The shop cared about a rise from 75% to 78% of customers who stay. With 5% two-sided and 80% power:
 
@@ -103,7 +103,7 @@ $$
 = \frac{7.849 \times 0.3591}{0.0009} \approx 3{,}132 \text{ people per arm}
 $$
 
-Were the tests large enough for the average effect? And what about a *smaller group* inside a test?
+Were the tests large enough for this?
 
 Now set your choices in `choices.py`. The values in it are what a team in a hurry would do. Write each change in the report, with the check that made you do it.
 
@@ -228,7 +228,7 @@ Fill in [`report.md`](code/final_project/report.md). Put the three decisions fir
 
 > "Call the customers above a probability of 0.25. We expect this to cost X less per 1,000 customers than calling everybody (range Y to Z)."
 
-Then the problems in the data, then one table for each question, and last what the data cannot tell. Every number needs a range, or a sentence that says why it has none.
+Every number needs a range, or a sentence that says why it has none.
 
 Commit the report. **Now you may open the truth:**
 
@@ -287,7 +287,7 @@ One point for each line that you can **show**.
 
 - **Try five seeds.** Repeat your final choices in five new shops. How often does each policy win? This shows how much of your result was luck, which a single shop never can.
 - **Plant a sixth problem** in a copy of `world.py`, and give it to a friend.
-- **Use real data.** Take a question from your own work. The plan in section 2 stays the same. Only the truth file will be missing.
+- **Use real data.** The plan in section 2 stays the same. Only the truth file will be missing.
 
 ## Summary
 
@@ -296,4 +296,4 @@ One point for each line that you can **show**.
 - Put a plan without a model beside every model. If the model does not win clearly, use the plan.
 - Costs turn a prediction into a decision, and they belong in the plan, not at the end.
 
-This is the end of the Machine Learning course. The next one, Deep Learning, Vision and Reinforcement Learning, replaces the columns that you made by hand with features that a network learns by itself. The habits stay the same: a baseline, an honest split, and a range.
+This is the end of the Machine Learning course. The next one, Deep Learning, Vision and Reinforcement Learning, replaces the columns that you made by hand with features that a network learns by itself.
