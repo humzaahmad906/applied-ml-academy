@@ -36,7 +36,7 @@ There are more than two choices. You can also run **open source** software on yo
 
 Why three years? One year makes building look bad, because all the work comes first. Ten years makes it look good, but nobody knows what they will need in ten years.
 
-We count a person at \$20,000 a month, with everything included: salary, taxes, equipment. Ask your finance team for the real number. They have one.
+We count a person at \$20,000 a month, with everything included: salary, taxes, equipment. Your finance team has the real number.
 
 **Build**
 
@@ -288,4 +288,4 @@ Because it sets how much they can raise the price before leaving pays for you.
 
 ## Further reading
 
-- European Union, Data Act, [Article 25](https://www.headlesslaw.com/data-act/articles/25) and [Article 29](https://www.springlex.eu/en/packages/data-act/data-act-regulation/article-29/). A useful list of what a fair exit contains, even outside Europe.
+- European Union, Data Act, [Article 25](https://www.headlesslaw.com/data-act/articles/25) and [Article 29](https://www.springlex.eu/en/packages/data-act/data-act-regulation/article-29/). What a fair exit contains.
