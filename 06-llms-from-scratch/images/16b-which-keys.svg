@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Which keys one new token reads. Full attention reads all sixteen. A window reads the last four. Sparse attention reads four chosen ones. Compressed sparse attention reads chosen blocks of four and the last four tokens. Heavy compression reads every block of eight and the last four tokens">
+<rect width="760" height="330" fill="#ffffff"/>
+<text x="20" y="50" fill="#0f172a">Full</text>
+<rect x="190" y="30" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="215" y="30" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="240" y="30" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="265" y="30" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="290" y="30" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="315" y="30" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="340" y="30" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="365" y="30" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="390" y="30" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="415" y="30" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="440" y="30" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="465" y="30" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="490" y="30" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="515" y="30" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="540" y="30" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="565" y="30" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<text x="602" y="49" fill="#475569" font-size="12">reads 16 keys</text>
+<text x="20" y="100" fill="#0f172a">Window</text>
+<rect x="190" y="80" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="215" y="80" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="240" y="80" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="265" y="80" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="290" y="80" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="315" y="80" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="340" y="80" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="365" y="80" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="390" y="80" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="415" y="80" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="440" y="80" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="465" y="80" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="490" y="80" width="21" height="28" rx="4" fill="#bfdbfe" stroke="#1d4ed8"/>
+<rect x="515" y="80" width="21" height="28" rx="4" fill="#bfdbfe" stroke="#1d4ed8"/>
+<rect x="540" y="80" width="21" height="28" rx="4" fill="#bfdbfe" stroke="#1d4ed8"/>
+<rect x="565" y="80" width="21" height="28" rx="4" fill="#bfdbfe" stroke="#1d4ed8"/>
+<text x="602" y="99" fill="#475569" font-size="12">reads the last 4</text>
+<text x="20" y="150" fill="#0f172a">Sparse (DSA)</text>
+<rect x="190" y="130" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="215" y="130" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="240" y="130" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="265" y="130" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="290" y="130" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="315" y="130" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="340" y="130" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="365" y="130" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="390" y="130" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="415" y="130" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="440" y="130" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="465" y="130" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="490" y="130" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="515" y="130" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="540" y="130" width="21" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="565" y="130" width="21" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="602" y="149" fill="#475569" font-size="12">reads 4 chosen keys</text>
+<text x="20" y="200" fill="#0f172a">Compressed, sparse</text>
+<rect x="190" y="180" width="96" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="290" y="180" width="96" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="390" y="180" width="96" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="490" y="180" width="96" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="602" y="199" fill="#475569" font-size="12">1 of 4 blocks, + 4</text>
+<rect x="490" y="212" width="21" height="28" rx="4" fill="#bfdbfe" stroke="#1d4ed8"/>
+<rect x="515" y="212" width="21" height="28" rx="4" fill="#bfdbfe" stroke="#1d4ed8"/>
+<rect x="540" y="212" width="21" height="28" rx="4" fill="#bfdbfe" stroke="#1d4ed8"/>
+<rect x="565" y="212" width="21" height="28" rx="4" fill="#bfdbfe" stroke="#1d4ed8"/>
+<text x="20" y="276" fill="#0f172a">Heavily compressed</text>
+<rect x="190" y="256" width="196" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<rect x="390" y="256" width="196" height="28" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+<text x="602" y="275" fill="#475569" font-size="12">every block, + 4</text>
+<rect x="490" y="288" width="21" height="28" rx="4" fill="#bfdbfe" stroke="#1d4ed8"/>
+<rect x="515" y="288" width="21" height="28" rx="4" fill="#bfdbfe" stroke="#1d4ed8"/>
+<rect x="540" y="288" width="21" height="28" rx="4" fill="#bfdbfe" stroke="#1d4ed8"/>
+<rect x="565" y="288" width="21" height="28" rx="4" fill="#bfdbfe" stroke="#1d4ed8"/>
+<text x="190" y="20" fill="#475569" font-size="12">oldest</text><text x="586" y="20" text-anchor="end" fill="#475569" font-size="12">newest</text>
+</svg>
