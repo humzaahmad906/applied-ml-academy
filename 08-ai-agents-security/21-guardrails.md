@@ -186,7 +186,7 @@ def to_html(text):
 
 Everything is escaped first. Then addresses on our own site become links. There are no images. We never search for *bad* links, so we cannot forget one. If you need full Markdown, use a renderer with images and raw HTML switched off, and tell the browser with a content security policy to load images only from your own site. Check chat programs as well, because some fetch a preview of any address in a message.
 
-**Structured output does not replace this.** A schema (lesson 7.2) makes sure that `item` is a string. It does not say that the string is harmless.
+**A schema does not replace this.** It makes sure that `item` is a string (lesson 7.2), not that the string is harmless.
 
 ## 6. The lab
 
