@@ -11,7 +11,7 @@ By the end you will be able to:
 - choose between voxels, points, meshes, fields and splats
 - draw a picture from a 3D scene by hand, and rebuild a scene from photos
 
-**You need:** the training loop ([5.9](09-training-loop.md)), pretrained vision transformers ([5.20](20-vision-transformers.md)) and exponentials. **Time:** about 3 hours with the lab.
+**You need:** the training loop ([5.9](09-training-loop.md)), pretrained vision transformers ([5.20](20-vision-transformers.md)) and exponentials. **Time:** about 3 hours.
 
 The code is [`code/three_d_lab.py`](code/three_d_lab.py). The main lab runs on a CPU.
 
@@ -69,7 +69,7 @@ $$
 
 ## 3. One photo: a trained guess
 
-With one eye closed you can still judge depth. You know how large a car is, and that near things hide far things. A network can learn such clues.
+With one eye closed you still judge depth: you know how large a car is. A network can learn such clues.
 
 [MiDaS](https://arxiv.org/abs/1907.01341) was trained on very different sources, 3D films among them, where the baseline is unknown. Such labels are only correct up to an unknown factor and shift. So before the loss is taken, prediction and label are moved onto a common scale and shift. The network predicts **inverse depth**, $1/Z$, up to these two numbers. [Depth Anything V2](https://arxiv.org/abs/2406.09414) does the same.
 
@@ -195,7 +195,7 @@ Fields and splats train again for each scene, and need the camera places first. 
 
 [DUSt3R](https://arxiv.org/abs/2312.14132) (2023) takes two photos with unknown cameras. For each pixel it predicts the 3D point it shows, with the points of *both* photos in the axes of the first camera. Cameras, depth and matches follow from such a **point map**. [VGGT](https://arxiv.org/abs/2503.11651) (2025) takes from one to hundreds of photos and predicts cameras, depth and points together. [Depth Anything 3](https://arxiv.org/abs/2511.10647) (late 2025) does it with one plain transformer that predicts depth and a ray for each pixel.
 
-The VGGT paper itself lists fisheye pictures, extreme rotations and strong movement as weak spots. Other models make a full object from **one** photo, such as [TRELLIS](https://arxiv.org/abs/2412.01506) or [SAM 3D](https://arxiv.org/abs/2511.16624). They are generators, like those of lesson [5.22](22-diffusion.md). **The back of the object is invented.** Fine for a game, not for a spare part.
+The VGGT paper itself lists fisheye pictures, extreme rotations and strong movement as weak spots. Other models make a full object from **one** photo, such as [TRELLIS](https://arxiv.org/abs/2412.01506) or [SAM 3D](https://arxiv.org/abs/2511.16624). They are generators, like those of lesson [5.22](22-diffusion.md). **The back of the object is invented.**
 
 ## 8. Which one?
 
@@ -228,7 +228,7 @@ True 3D needs a graphics card. So we go down one dimension. The scene is a sheet
 |---|---|
 | Seen photos good, new angles poor | the scene is wrong, but looks right from where it was trained |
 | The gap closes with more photos | each new angle rules out wrong scenes. This is the baseline of section 2 again |
-| Splats and field differ less than the scenes do | no winner. Then compare the numbers stored |
+| Splats and field differ less than the scenes do | no winner. Compare the numbers stored |
 | Seen photos poor as well | not a problem of angles. Train longer, or give it more splats |
 
 ## 10. Where it breaks
@@ -243,7 +243,7 @@ True 3D needs a graphics card. So we go down one dimension. The scene is a sheet
 
 **Wrong camera numbers.** Resize a photo to half its size, and $f$, $c_x$ and $c_y$ halve too. Forget it and nothing fails, but the room has the wrong shape.
 
-**A scan is personal.** It shows papers, faces, the layout of a home. Ask first.
+**A scan is personal.** It shows faces and homes. Ask first.
 
 ## Exercises
 
