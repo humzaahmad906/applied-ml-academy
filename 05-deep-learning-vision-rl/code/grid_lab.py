@@ -1,4 +1,4 @@
-"""Lab for lesson 5.24. Not run yet: compiled and checked on toy inputs only.
+"""Lab for lesson 5.24. The full comparison has not been run yet.
 
 A small grid world, value iteration, and a comparison of three agents.
 Other lessons import GridWorld and value_iteration from this file.
