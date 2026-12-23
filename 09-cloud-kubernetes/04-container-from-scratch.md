@@ -23,7 +23,7 @@ ps -ef | grep "sleep 600"
 
 The `sleep` is in the list, next to the server's own programs. (`docker rm -f demo` removes it later.)
 
-A virtual machine (VM) does not behave like this. A VM runs its own kernel on virtual hardware. (The **kernel** is the core of the operating system: it starts processes, shares out memory and talks to the hardware.) From the server you see one big process, the VM.
+A virtual machine (VM) does not behave like this. A VM runs its own kernel on virtual hardware. (The **kernel** is the core of the operating system: it starts processes, shares out memory and talks to the hardware.) From the server you see one process, the VM.
 
 So the "light VM" idea predicts the wrong thing. It also cannot explain why `uname -r`, which prints the kernel version, says the same inside and outside, or why the `sleep` is process number 1 inside and has some large number outside.
 
@@ -56,11 +56,11 @@ Every process belongs to a set of **namespaces**. A namespace is one separate co
 
 Your login shell is in namespaces too. `ls -l /proc/self/ns` lists them.
 
-**The PID namespace.** The first process in a new PID namespace gets number 1. It sees only the processes in its own namespace and in the ones below it. The parent namespace still sees everything, under other numbers. That explains the `ps` puzzle.
+**The PID namespace.** The first process in a new PID namespace gets number 1. It sees only the processes in its own namespace and in the ones below it. The parent namespace still sees everything, under other numbers. That solves the puzzle.
 
 **The network namespace.** A new one contains only a loopback card, and even that is switched off. No route leads out. Docker then makes a virtual cable: one end inside the container, the other end on a bridge on the host. So two containers can both listen on port 8080, and `localhost` inside a container is the container itself.
 
-**The user namespace.** It translates user numbers. The translation is a short table, and each line has three numbers: first number inside, first number outside, how many. Take this line:
+**The user namespace.** It translates user numbers. The translation is a short table, and each line has three numbers: first number inside, first number outside, how many. For example:
 
 ```
 0 100000 65536
