@@ -1,4 +1,4 @@
-"""Lab for lesson 9.18. Not run yet as a whole: only its functions were checked on toy inputs.
+"""Lab for lesson 9.18. Tried only on small toy settings to check the code.
 
     python scheduler_lab.py
 
