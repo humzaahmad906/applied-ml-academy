@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="The last number of the addresses 10.0.1.0 to 10.0.1.255, cut into four blocks of 64. The route for 10.0.1.64/26 covers 64 to 127. Address 77 is inside it. Address 130 is not, so the wider route 10.0.0.0/16 takes it.">
+  <rect width="760" height="250" fill="#ffffff"/>
+  <text x="20" y="28" font-weight="bold" fill="#222222">The addresses 10.0.1.0 to 10.0.1.255</text>
+  <g stroke="#666666" stroke-width="1.5"><rect x="20" y="95" width="180" height="46" fill="#e8eef8"/><rect x="200" y="95" width="180" height="46" fill="#dff1e4"/><rect x="380" y="95" width="180" height="46" fill="#e8eef8"/><rect x="560" y="95" width="180" height="46" fill="#e8eef8"/></g>
+  <g font-size="13" fill="#222222" text-anchor="middle"><text x="110" y="123">0 to 63</text><text x="290" y="123">64 to 127</text><text x="470" y="123">128 to 191</text><text x="650" y="123">192 to 255</text></g>
+  <g stroke="#b03030" stroke-width="2"><path d="M238 68 V95"/><path d="M387 68 V95"/></g>
+  <g font-size="13" fill="#b03030" text-anchor="middle"><text x="238" y="60">10.0.1.77</text><text x="400" y="60">10.0.1.130</text></g>
+  <g stroke-width="2" fill="none"><path d="M200 158 H380" stroke="#2c6e3f"/><path d="M20 205 H740" stroke="#3b5b92"/></g>
+  <text x="290" y="178" text-anchor="middle" font-size="13" fill="#2c6e3f">route 10.0.1.64/26: more specific, wins where it applies</text>
+  <text x="380" y="226" text-anchor="middle" font-size="13" fill="#3b5b92">route 10.0.0.0/16: covers all of this, and goes on far beyond both ends</text>
+</svg>
