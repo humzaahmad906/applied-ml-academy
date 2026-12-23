@@ -78,7 +78,7 @@ After a click, every variable is made new. That has two results.
 
 **Loading.** Say the model takes 8 seconds to load (an example value), and the load is a normal line in the script. Somebody opens the page, asks 3 questions and clicks 2 thumbs. The script runs $1 + 3 + 2 = 6$ times, so the person waits $6 \times 8 = 48$ seconds for loading alone. A click on a thumb costs 8 seconds.
 
-The repair is a function marked with `st.cache_resource`. It runs once, and its result is [shared by all users, sessions and reruns](https://docs.streamlit.io/develop/concepts/architecture/caching). Shared means shared: several people use the same object at the same moment, so it must be safe for threads.
+The repair is a function marked with `st.cache_resource`. It runs once, and its result is [shared by all users, sessions and reruns](https://docs.streamlit.io/develop/concepts/architecture/caching). Several people use the same object at the same moment, so it must be safe for threads.
 
 **Forgetting.** In the run after the thumb, `chat_input` is empty again, because nobody sent a question. The `if` is false, and the answer disappears from the screen. So each turn must be kept in `st.session_state`, a small store for each open tab, and drawn again in every run:
 
@@ -107,7 +107,7 @@ gr.ChatInterface(reply).launch()
 
 Two details matter. Each `yield` [replaces the previous one](https://www.gradio.app/guides/creating-a-chatbot-fast), so you yield the whole text so far and not only the new piece. And names outside the function are [shared between all users](https://www.gradio.app/guides/interface-state). A model there is right. A list with somebody's questions there would show them to everyone. The talk itself comes in through `history`, which is separate for each person.
 
-**The line.** By default, a function handles [one request at a time](https://www.gradio.app/guides/queuing), and the others wait. If four people ask together and an answer takes 6 seconds, the last one waits $3 \times 6 = 18$ seconds for a start and has the answer after 24. That is sensible with one GPU. If your function only waits for a hosted model, raise `concurrency_limit`.
+**The line.** By default, a function handles [one request at a time](https://www.gradio.app/guides/queuing), and the others wait. If four people ask together and an answer takes 6 seconds, the last one waits $3 \times 6 = 18$ seconds for a start and has the answer after 24. If your function only waits for a hosted model, raise `concurrency_limit`.
 
 ### Your own page: one route
 
@@ -213,7 +213,7 @@ $$
 \frac{1500 \times 2 + 300 \times 10}{1{,}000{,}000} = 0.006 \text{ dollars}
 $$
 
-That looks like nothing. Now a forgotten loop asks once a second, for a day: $86{,}400 \times 0.006 = 518.40$ dollars.
+Now a forgotten loop asks once a second, for a day: $86{,}400 \times 0.006 = 518.40$ dollars.
 
 ### A login
 
