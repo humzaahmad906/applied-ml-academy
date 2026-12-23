@@ -176,7 +176,7 @@ The script generates 40 cities over 20 weeks, 20 of them treated from week 10. T
 2. **Diverging paths, fresh noise.** Treated cities gain an extra 0.05 per week, launch or no launch.
 3. **Parallel paths, noise with memory.** A good week is likely to be followed by another good week. The amount of noise in a single week is the same as in world 1.
 
-In each of 1,000 panels per world, it computes a plain range, a clustered range, and the one-number-per-city range. It prints the bias, how often the 95% range contains the truth, and the mean width. A 95% range should contain the truth about 95% of the time. Much less means that it promises too much.
+In each of 1,000 panels per world, it computes a plain range, a clustered range, and the one-number-per-city range. It prints the bias, how often the range contains the truth, and the mean width. A 95% range that contains the truth far less than 95% of the time promises too much.
 
 > Run it yourself: `python did_lab.py lab`
 
@@ -198,7 +198,7 @@ Then try the placebo launch:
 
 > Run it yourself: `python did_lab.py placebo`
 
-It drops everything from the real launch on, and pretends that the app came in week 5. In the world with a drift of 0.05, the placebo is expected to be $0.05 \times 5 = 0.25$. Is zero inside its range? If so, the test missed a drift that adds half the effect to your answer. With a drift of 0.3, the placebo is expected to be 1.5, which is easier to see.
+It keeps only the weeks before the real launch, and pretends that the app came in week 5. In the world with a drift of 0.05, the placebo is expected to be $0.05 \times 5 = 0.25$. Is zero inside its range? If so, the test missed a drift that adds half the effect to your answer. With a drift of 0.3, the placebo is expected to be 1.5, which is easier to see.
 
 ### The library version
 
@@ -252,7 +252,7 @@ The well-known example is California's tobacco programme of 1988. [Abadie, Diamo
 - **The launch was a reaction.** The team chose city A *because* orders had just dropped there. Unusual drops tend to recover by themselves, and the method calls the recovery an effect. Always ask why this city, and why now.
 - **Something else happened in the same week, in the same city.** Often it is the advertising for the launch. You then measure app plus advertising.
 - **The other city was touched too.** Drivers move from B to A because A is busier. B falls, and the effect in A looks too large.
-- **People saw it coming.** If customers wait for the new app, orders fall just before the launch. "Before" is then too low. Leave out the last weeks before the launch.
+- **People saw it coming.** If customers wait for the new app, orders fall just before the launch. Leave out those weeks.
 - **The people changed.** If the app brings many new light users, orders per customer can fall although nobody orders less. Follow the same customers, or count total orders.
 
 If you can still choose where to launch, choose by lottery among many cities. Then the coin gives you parallel paths, on average, and you no longer have to hope for them.
@@ -307,6 +307,6 @@ No. It changes the width of the range, not the estimate.
 
 ## Further reading
 
-- Cunningham, [*Difference-in-Differences*](https://mixtape.scunning.com/09-difference_in_differences), a chapter of his online book. Longer, with code.
+- Cunningham, [*Difference-in-Differences*](https://mixtape.scunning.com/09-difference_in_differences), a chapter of his online book.
 - Card and Krueger, [*Minimum Wages and Employment*](https://ideas.repec.org/p/nbr/nberwo/4509.html) (1993 working paper). A famous use: 410 fast food restaurants in New Jersey and Pennsylvania, before and after New Jersey raised its minimum wage.
 - Bertrand, Duflo and Mullainathan, [*How Much Should We Trust Differences-in-Differences Estimates?*](https://ideas.repec.org/p/nbr/nberwo/8841.html) (2004).
