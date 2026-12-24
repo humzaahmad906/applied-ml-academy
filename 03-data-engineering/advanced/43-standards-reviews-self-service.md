@@ -71,7 +71,7 @@ $$
 \text{hours won} = \frac{\text{comments} \times \text{minutes each}}{60} - \text{hours to build} - \text{hours lost to false alarms}
 $$
 
-The last part is often forgotten. Suppose 200 changes a year go through the check, it is wrong about 5% of them, and each false alarm costs 15 minutes. That is $10 \times 15 = 150$ minutes, or 2.5 hours. For our nine comments, $4.5 - 3 - 2.5 = -1$. The check loses. Without false alarms it wins 1.5 hours in the first year, and 4.5 in each later year.
+The last part is often forgotten. Suppose 200 changes a year go through the check, it is wrong about 5% of them, and each false alarm costs 15 minutes. That is $10 \times 15 = 150$ minutes, or 2.5 hours. For our nine comments, $4.5 - 3 - 2.5 = -1$. The check loses an hour in the first year. In each later year it wins $4.5 - 2.5 = 2$, so it pays after a year and a half. Without false alarms it wins 1.5 hours in the first year and 4.5 in each later one.
 
 **What would change my mind:** the damage. A rule that protects private data is worth building even if the sum is negative, because one miss can cost more than all the comments.
 
@@ -195,6 +195,8 @@ left join customers c on c.customer_id = o.customer_id
 left join received r on r.order_id = o.order_id
 ```
 
+The second `left join` matters too: a paid order whose payment row comes late would disappear with an inner join.
+
 > Run it yourself: `python code/standards_lab.py review`
 
 Check your own numbers against the second table. In the third, every old column must be as it was, and the new one must add up to 11600.
@@ -265,7 +267,7 @@ I would leave it alone, and spend two days on checks around it. **What would cha
 1. **Write down what it promises, not what it does.** Which tables, which grain, by when, for whom. The readers tell you which of the 1,400 lines still count.
 2. **Put checks around the old one.** Compare its total with the source each day.
 3. **Build the new one beside it,** one table at a time.
-4. **Run both, and explain every difference** by row, with the function of 3.33. Suppose the old one says 9200 for our week and the new one 11600. The difference is 2400, order 105, the guest. The old one lost guests.
+4. **Run both, and explain every difference** by row, with the function of 3.33. Suppose the old one says 9200 for 5 to 12 January and the new one 11600. The difference is 2400, order 105, the guest. The old one lost guests.
 5. **Decide each reason with the owner of the number.** Being right is not enough. Finance has reported without guests for years, and must know from which day the number jumps.
 6. **Move the readers one by one,** with a date for each.
 7. **Switch the old one off on a day that was announced,** and keep its code and last output. Two pipelines "for safety" are two truths and two bills.
