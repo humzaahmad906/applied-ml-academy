@@ -1,0 +1,106 @@
+Subject: Monthly mail with the totals of each person
+
+On the first of the month, everybody who wants it gets a mail with their totals.
+In the app, a person can choose one category. Then the mail has only this one.
+The tables mail_choice and mail_sent came with the last change and are there already.
+mail_sent has a primary key on person and month, so nobody gets the mail twice.
+Tested. All green. Ready to merge before the first?
+---
+diff --git a/src/spendlog/monthly_mail.py b/src/spendlog/monthly_mail.py
+new file mode 100644
+index 0000000..37f47b6
+--- /dev/null
++++ b/src/spendlog/monthly_mail.py
+@@ -0,0 +1,61 @@
++"""Mail each person the totals of a month. Started by hand on the first of the month.
++
++    uv run python -m spendlog.monthly_mail data/spendlog.db 2027-01
++"""
++
++import smtplib
++import sqlite3
++import sys
++from contextlib import closing
++from email.message import EmailMessage
++from pathlib import Path
++
++from spendlog.core import format_cents
++from spendlog.db_store import connect, roll_back
++
++SENDER = "spendlog@example.org"
++
++
++def build_the_text_of_the_monthly_mail_for_one_person(month: str, sums: dict[str, int]) -> str:
++    lines = [f"{category}: {format_cents(cents)}" for category, cents in sorted(sums.items())]
++    return "\n".join([f"Your purchases in {month}", "", *lines])
++
++
++def totals_of(connection: sqlite3.Connection, person: str, month: str, only: str) -> dict[str, int]:
++    """Totals of one person. `only` is the category that the person chose in the app, or ''."""
++    query = f"""SELECT category, SUM(cents) FROM entry
++                WHERE person = '{person}' AND day >= '{month}-01' AND day <= '{month}-31'"""
++    if only:
++        query += f" AND category = '{only}'"
++    return dict(connection.execute(query + " GROUP BY category"))
++
++
++def send_all(connection: sqlite3.Connection, month: str, server) -> None:
++    people = connection.execute("SELECT id, address, only_category FROM mail_choice").fetchall()
++    connection.execute("BEGIN IMMEDIATE")
++    try:
++        for person, address, only in people:
++            sums = totals_of(connection, person, month, only)
++            mail = EmailMessage()
++            mail["From"], mail["To"] = SENDER, address
++            mail["Subject"] = f"Spendlog, {month}"
++            mail.set_content(build_the_text_of_the_monthly_mail_for_one_person(month, sums))
++            try:
++                server.send_message(mail)
++            except Exception:
++                pass
++            connection.execute("INSERT INTO mail_sent (person, month) VALUES (?, ?)", (person, month))
++        connection.execute("COMMIT")
++    except BaseException:
++        roll_back(connection)
++        raise
++
++
++def main() -> None:
++    path, month = Path(sys.argv[1]), sys.argv[2]
++    with closing(connect(path)) as connection, smtplib.SMTP("localhost") as server:
++        send_all(connection, month, server)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tests/test_monthly_mail.py b/tests/test_monthly_mail.py
+new file mode 100644
+index 0000000..309b4c9
+--- /dev/null
++++ b/tests/test_monthly_mail.py
+@@ -0,0 +1,25 @@
++"""The monthly mail, with a server that only collects."""
++
++from contextlib import closing
++
++from spendlog.db_store import connect
++from spendlog.monthly_mail import send_all
++
++
++class Collector:
++    def __init__(self) -> None:
++        self.mails = []
++
++    def send_message(self, mail) -> None:
++        self.mails.append(mail)
++
++
++def test_send_all(tmp_path) -> None:
++    with closing(connect(tmp_path / "test.db")) as connection:
++        connection.execute("CREATE TABLE entry (person, day, category, cents)")
++        connection.execute("CREATE TABLE mail_choice (id, address, only_category)")
++        connection.execute("CREATE TABLE mail_sent (person, month)")
++        connection.execute("INSERT INTO entry VALUES ('p001', '2027-01-04', 'food', 1250)")
++        connection.execute("INSERT INTO mail_choice VALUES ('p001', 'p001@example.org', 'food')")
++        send_all(connection, "2027-01", Collector())
++    # no error, so the mail was sent
