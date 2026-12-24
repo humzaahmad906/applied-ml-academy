@@ -57,6 +57,10 @@ $$
 
 for $W_Q$, $W_K$, $W_V$ and $W_O$ together, **whatever the number of heads**. The work to build the scores is the same too: $T^2 \times 256$ multiplications for one head, $8 \times T^2 \times 32$ for eight. What does grow is the number of score tables: eight tables of $T \times T$ in place of one.
 
+![The vector of 256 numbers is cut into eight pieces of 32. Eight heads work side by side, each with its own table of weights. Their results are joined to 256 numbers and mixed by one last matrix.](../images/heads-split-join.svg)
+
+The heads do not talk to each other until $W_O$ at the top. The number of parameters does not depend on the cut: the bottom box and the top box have the same size for 1 head and for 8. Only the middle changes, from one table of weights to eight.
+
 **What is $W_O$ for?** After joining, slots 1 to 32 hold only what head 1 found, and so on. $W_O$ lets each head write to any part of the token's vector.
 
 **How many heads?** More heads means more separate choices, but each has fewer numbers to match with. With $d_{head} = 1$, a query is a single number, and all it can say is "large keys" or "small keys". Our model uses 8 heads of 32.

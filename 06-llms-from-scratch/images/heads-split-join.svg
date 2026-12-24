@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The vector of 256 numbers is cut into eight pieces of 32. Eight heads work side by side, each with its own table of weights. Their results are joined to 256 numbers and mixed by one last matrix.">
+<rect width="860" height="500" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f172a"/></marker></defs>
+<rect x="50" y="442" width="620" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="360.0" y="466.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">T x 256</text>
+<path d="M360 442 V411" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="50" y="362" width="620" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="360.0" y="391.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">W_Q, W_K, W_V: three tables of 256 x 256</text>
+<path d="M126 362 V303" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="50" y="212" width="152" height="90" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="126.0" y="244.0" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">head 1</text>
+<text x="126.0" y="262.0" font-size="13" text-anchor="middle" fill="#475569">own T x T weights</text>
+<text x="126.0" y="280.0" font-size="13" text-anchor="middle" fill="#475569">T x 32</text>
+<path d="M126 212 V153" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M292 362 V303" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="216" y="212" width="152" height="90" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="292.0" y="244.0" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">head 2</text>
+<text x="292.0" y="262.0" font-size="13" text-anchor="middle" fill="#475569">own T x T weights</text>
+<text x="292.0" y="280.0" font-size="13" text-anchor="middle" fill="#475569">T x 32</text>
+<path d="M292 212 V153" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M594 362 V303" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="518" y="212" width="152" height="90" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="594.0" y="244.0" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">head 8</text>
+<text x="594.0" y="262.0" font-size="13" text-anchor="middle" fill="#475569">own T x T weights</text>
+<text x="594.0" y="280.0" font-size="13" text-anchor="middle" fill="#475569">T x 32</text>
+<path d="M594 212 V153" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="382" y="212" width="122" height="90" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="443" y="254" font-size="20" text-anchor="middle" fill="#0f172a" font-weight="bold">...</text>
+<text x="443" y="278" font-size="13" text-anchor="middle" fill="#475569">heads 3 to 7</text>
+<path d="M443 362 V303" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M443 212 V153" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="690" y="328" font-size="14" text-anchor="start" fill="#475569">cut 256 into</text>
+<text x="690" y="346" font-size="14" text-anchor="start" fill="#475569">8 pieces of 32</text>
+<text x="690" y="178" font-size="14" text-anchor="start" fill="#475569">join:</text>
+<text x="690" y="196" font-size="14" text-anchor="start" fill="#475569">8 x 32 = 256</text>
+<rect x="50" y="104" width="620" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="360.0" y="133.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">W_O, 256 x 256</text>
+<path d="M360 104 V63" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="50" y="24" width="620" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="360.0" y="48.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">T x 256</text>
+</svg>
