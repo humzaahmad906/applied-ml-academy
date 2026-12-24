@@ -215,9 +215,9 @@ Twelve questions are asked twice: against a copy of the raw tables, and against 
 How to read it:
 
 - **Fear the wrong ones.** A refusal sends the person to a colleague. A wrong number goes into a slide.
-- **For each wrong one on the raw tables,** name the lesson that explains it: the join that repeats rows, the lost guest, the cancelled order, the average over lines.
+- **For each wrong one on the raw tables,** name the trap: the join that repeats rows, the lost guest, the cancelled order, the average over lines. The last two are of another kind: an address is given out, and a day that is not loaded yet is answered with 0.
 - **Find the question that got worse with the own file.** That is the price of leaving things out.
-- **Find the one that is still wrong there.** Which sentence of the description forbids it? A sentence is a wish. What would make it impossible?
+- **Find the one that is still wrong there.** It is wrong on purpose. For the pots of London we wrote the query of an agent that ignores "Do not join to product_sales", and it returns the 1500 of section 4. The guard lets it through, because it is a permitted query. A sentence is a wish. To make this join impossible, put the two tables into two files, or publish one table with day, city and product.
 - **The counts are no success rate.** We chose the questions and wrote both sets of queries. The lab shows *which kinds* of mistakes the file removes, not how often a model makes them.
 
 ## 7. Do you need an agent?
