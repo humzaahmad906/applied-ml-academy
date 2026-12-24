@@ -134,7 +134,7 @@ def clean(day, home):
         db.executemany("INSERT INTO clean_items ... VALUES ...", items)
 ```
 
-(The two INSERT lines are shortened here. Copy them from the file.) Read it in three parts:
+(The two INSERT lines are shortened here. Copy them from the file. `executemany` runs an INSERT once for each row, and `{**line, "day": day}` is a copy of the dict with the day added.) Read it in three parts:
 
 - **First read, then write.** `read_orders` checks the manifest and raises an error if a page is missing or changed. All reading is finished before the transaction begins. If a file is bad, the tables have not been touched.
 - **An order of another day is an error.** We delete by day. An order of the 11th inside the folder of the 12th would escape that DELETE, so we refuse it.
@@ -203,7 +203,7 @@ The shop has orders on four days: 5, 7, 9 and 12 January. This is the full repor
 | 12 January | London | 3000 |
 | 12 January | unknown | 2400 |
 
-The sum is 11600 pence, the £116.00 from the start. Now test your own file against it. Our script has this table as `BY_HAND`:
+The sum is 11600 pence, the £116.00 from the start. Now test your own file against it. Our script has this table as `BY_HAND`. Put this at the end of your file, and run `python code/my_first_pipeline.py`:
 
 ```python
 with serve(order_documents(TINY)) as base_url:
