@@ -25,7 +25,7 @@ A **mask** is a picture of labels. It has the height and width of the photo, and
 - **Semantic segmentation** gives each pixel a class. Two cats that touch become one "cat" area.
 - **Instance segmentation** gives each object its own mask: cat 1, cat 2.
 
-Use semantic masks when the question is "how much" or "where". Use instance masks when you must count objects. The classic instance model is [Mask R-CNN](https://arxiv.org/abs/1703.06870), a two-stage detector with one more branch that draws a mask inside each box.
+Use semantic masks when the question is "how much" or "where". Use instance masks when you must count objects. The classic instance model is [Mask R-CNN](https://arxiv.org/abs/1703.06870), [a two-stage detector](NEW-1-detector-families.md) with one more branch that draws a mask inside each box.
 
 ## 2. Look at the labels first
 
@@ -281,6 +281,30 @@ with torch.inference_mode():
 ```
 
 One click is ambiguous: do you mean the collar, the head or the dog? That is why `predict` returns several masks by default, each with the model's own estimate of its quality. You must still measure against your own labels.
+
+### Inside SAM
+
+Why is the first click slow and every later click fast? (Papers read on 25 December 2026.)
+
+[SAM](https://arxiv.org/abs/2304.02643) (2023) has one heavy part, an image encoder. It runs once per photo. Two light parts run for every click: a prompt encoder for points and boxes, and a mask decoder. With the stored picture features, those two need about 50 ms in a web browser.
+
+[SAM 2](https://arxiv.org/abs/2408.00714) (2024) reads a video frame by frame. Before the decoder, the frame's features look at a **memory**: what the model kept from recent frames and from the frames where you clicked. A photo is a video with one frame.
+
+![SAM encodes a photo once and decodes per click. SAM 2 adds attention to a memory](../images/sam-and-sam-2.svg)
+
+SAM 2 is SAM with one new step and a memory; without earlier frames the memory is empty.
+
+[SAM 3](https://arxiv.org/abs/2511.16719) (2025) takes a phrase. A detector in the style of DETR (lesson [5-NEW-1](NEW-1-detector-families.md)) finds *all* matching things, and a tracker like that of SAM 2 follows them. Both use one shared encoder.
+
+![SAM 3: one encoder, a detector and a tracker, and a step that matches their results](../images/sam-3.svg)
+
+The detector answers what and where, the tracker answers which one is it over time.
+
+*By hand.* A separate score says "is this thing in the photo at all?", and it multiplies the score of every candidate. A candidate has 0.9. With presence 0.95 it gets $0.9 \times 0.95 = 0.855$, with presence 0.1 only 0.09. So a dog that looks a bit like a cat brings no mask when no cat is there.
+
+**Where it breaks:** the memory keeps mistakes, too. After a dog was hidden for long, the mask may continue on the wrong dog. Click again on that frame.
+
+### Versions and habits
 
 State of the versions on 23 December 2026: [SAM 2](https://github.com/facebookresearch/sam2) has code and weights under Apache 2.0. The newer [SAM 3](https://github.com/facebookresearch/sam3) also takes a short text such as "a striped cat" and finds all matching objects. Its latest weights, SAM 3.1, came out in March 2026. You must request access, and Meta's own SAM License forbids some uses, so read it first.
 

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" width="860" height="410" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" role="img" aria-label="SAM encodes a photo once and decodes a mask for each click. SAM 2 adds attention to a memory of earlier frames before the mask decoder, and stores each new mask.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="860" height="410" fill="#ffffff"/>
+<text x="20" y="27" text-anchor="start" font-size="15" font-weight="bold">SAM</text>
+<rect x="20" y="45" width="90" height="52" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="65.0" y="76.0" text-anchor="middle">photo</text>
+<rect x="150" y="45" width="150" height="52" rx="5" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="225.0" y="67.0" text-anchor="middle">image encoder,</text>
+<text x="225.0" y="85.0" text-anchor="middle">once per photo</text>
+<rect x="565" y="45" width="130" height="52" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="630.0" y="76.0" text-anchor="middle">mask decoder</text>
+<rect x="735" y="45" width="105" height="52" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="787.5" y="67.0" text-anchor="middle">3 masks</text>
+<text x="787.5" y="85.0" text-anchor="middle">with scores</text>
+<path d="M110 71H147" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M695 71H732" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M300 71H562" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="431" y="62" text-anchor="middle" font-size="13" fill="#475569">stored picture features</text>
+<rect x="365" y="135" width="90" height="38" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="410.0" y="159.0" text-anchor="middle">click</text>
+<rect x="565" y="135" width="130" height="38" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="630.0" y="159.0" text-anchor="middle">prompt encoder</text>
+<path d="M455 154H562" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M630 135V100" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="715" y="159" text-anchor="start" font-size="13" fill="#475569">again for every click</text>
+<path d="M20 198H840" stroke="#cbd5e1" stroke-width="1"/>
+<text x="20" y="227" text-anchor="start" font-size="15" font-weight="bold">SAM 2</text>
+<rect x="20" y="245" width="90" height="52" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="65.0" y="276.0" text-anchor="middle">frame t</text>
+<rect x="150" y="245" width="150" height="52" rx="5" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="225.0" y="276.0" text-anchor="middle">image encoder</text>
+<rect x="565" y="245" width="130" height="52" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="630.0" y="276.0" text-anchor="middle">mask decoder</text>
+<rect x="735" y="245" width="105" height="52" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="787.5" y="276.0" text-anchor="middle">mask t</text>
+<path d="M110 271H147" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M695 271H732" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="345" y="245" width="175" height="52" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+<text x="432.5" y="276.0" text-anchor="middle">memory attention</text>
+<rect x="484" y="234" width="40" height="18" rx="9" fill="#be123c"/>
+<text x="504" y="248" text-anchor="middle" font-size="13" fill="#ffffff">new</text>
+<path d="M300 271H342" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520 271H562" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="345" y="340" width="175" height="52" rx="5" fill="#e0e7ff" stroke="#4338ca" stroke-width="3"/>
+<text x="432.5" y="362.0" text-anchor="middle">memory: recent</text>
+<text x="432.5" y="380.0" text-anchor="middle">and clicked frames</text>
+<rect x="484" y="329" width="40" height="18" rx="9" fill="#be123c"/>
+<text x="504" y="343" text-anchor="middle" font-size="13" fill="#ffffff">new</text>
+<path d="M432 340V300" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M787 297V366H523" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="655" y="385" text-anchor="middle" font-size="13" fill="#475569">remember</text>
+<text x="630" y="322" text-anchor="middle" font-size="13" fill="#475569">clicks enter as in SAM</text>
+</svg>

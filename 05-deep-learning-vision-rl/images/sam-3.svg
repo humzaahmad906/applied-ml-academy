@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 345" width="860" height="345" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" role="img" aria-label="SAM 3 shares one encoder between a detector that finds everything matching a phrase and a tracker with memory. Their results are matched.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="860" height="345" fill="#ffffff"/>
+<rect x="20" y="95" width="125" height="46" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="82.5" y="123.0" text-anchor="middle">photo or frame</text>
+<rect x="20" y="190" width="125" height="46" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="82.5" y="218.0" text-anchor="middle">“a striped cat”</text>
+<rect x="185" y="115" width="120" height="100" rx="5" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="245.0" y="161.0" text-anchor="middle">one shared</text>
+<text x="245.0" y="179.0" text-anchor="middle">encoder</text>
+<path d="M145 118H165V145H182" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M145 213H165V187H182" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="365" y="103" width="185" height="50" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+<text x="457.5" y="133.0" text-anchor="middle">detector: finds all</text>
+<rect x="514" y="92" width="40" height="18" rx="9" fill="#be123c"/>
+<text x="534" y="106" text-anchor="middle" font-size="13" fill="#ffffff">new</text>
+<rect x="365" y="200" width="185" height="50" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="457.5" y="230.0" text-anchor="middle">tracker of SAM 2</text>
+<path d="M305 145H335V128H362" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M305 185H335V225H362" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="365" y="25" width="185" height="36" rx="5" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="457.5" y="48.0" text-anchor="middle">is it there at all?</text>
+<path d="M457 61V100" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="447" y="85" text-anchor="end" font-size="13" fill="#475569">multiplies each score</text>
+<rect x="365" y="290" width="185" height="36" rx="5" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="457.5" y="313.0" text-anchor="middle">memory</text>
+<path d="M440 290V253" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M475 250V287" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="595" y="133" width="120" height="86" rx="5" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="655.0" y="163.0" text-anchor="middle">match new</text>
+<text x="655.0" y="181.0" text-anchor="middle">finds with</text>
+<text x="655.0" y="199.0" text-anchor="middle">known things</text>
+<path d="M550 128H572V158H592" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M550 225H572V194H592" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="750" y="133" width="95" height="86" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="797.5" y="163.0" text-anchor="middle">a mask and</text>
+<text x="797.5" y="181.0" text-anchor="middle">a number for</text>
+<text x="797.5" y="199.0" text-anchor="middle">each cat</text>
+<path d="M715 176H747" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>
