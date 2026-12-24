@@ -298,7 +298,7 @@ Also write down:
 
 ## 10. Step 8: something goes wrong
 
-One week after the release, a colleague changed "one small thing". Now users complain, and nobody remembers which part it was.
+One week after the release, a colleague changed "one small thing". Users complain, and nobody remembers which part.
 
 [`incident.py`](../code/final_project/incident.py) damages one of five parts: `index`, `prompt`, `count` (how many passages are sent), `check` (the citation check) or `cache`. In place of `base`, name your chosen development run:
 
@@ -321,7 +321,7 @@ For a tuned model, add `--model path/to/merged` to `start`. The fault is saved i
 
 Then run `reveal --guess prompt`, with your own guess.
 
-**How to read it.** If the old scores return, you have the part. If `monday` itself looks normal, the citation check may be hiding the fault: compare what the model wrote with what the user got. "Found by search" only says that the right paragraph was in the list, not that its whole text arrived. And a score that rises is a symptom too.
+**How to read it.** If the old scores return, you have the part. If `monday` itself looks normal, the citation check may be hiding the fault: compare what the model wrote with what the user got. "Found by search" only says that the right paragraph was in the list, not that its whole text arrived. A rising score is a symptom too.
 
 With your own product, ask another person to damage one part.
 
