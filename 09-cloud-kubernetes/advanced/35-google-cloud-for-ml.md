@@ -14,6 +14,8 @@ By the end you will be able to:
 
 **You need:** [9.10](../beginner/10-identity.md) for roles, [9.16](../intermediate/16-queues-and-functions.md) for events and functions, [9.28](28-cloud-bills.md) for sums and [9.32](32-choosing.md). For another cloud, read [9.33 (AWS)](33-aws-for-ml.md) or [9.34 (Azure)](34-azure-for-ml.md) instead. **Time:** about 4 hours with the lab.
 
+> Read this lesson only if Google Cloud is your cloud. Lessons 9.33 and 9.34 build the same system on AWS and on Azure.
+
 **What was tested and what was not.** The logic in [`code/gcp_tour/`](../code/gcp_tour/) passed its tests on a laptop, with stand-ins for the bucket, the model and the table. **No command here was ever run on Google Cloud**, and the pipeline was never compiled. Expect to repair something. Facts and prices were read on Google's pages on 23 December 2026, for Iowa (`us-central1`).
 
 ## 1. Money, projects and the command line
@@ -226,6 +228,8 @@ A step runs on an `e2-standard-4` if you ask for nothing else, at \$0.154 per ho
 
 ## 6. The build: from a file to a table
 
+> **No cloud account?** The part "Rehearse for free" needs only Python. Read the rest.
+
 ![A file makes an event, the event calls a function that asks Gemini and loads BigQuery](../images/gcp-flow.svg)
 
 [`main.py`](../code/gcp_tour/main.py) is the function, [`pipeline.py`](../code/gcp_tour/pipeline.py) the check from section 5, and [`play.py`](../code/gcp_tour/play.py) makes toy tickets, tests on your laptop and checks the real result.
@@ -320,7 +324,7 @@ The scorer may write in this dataset only. The ticket text is not stored again, 
 ### Deploy
 
 ```bash
-gcloud run deploy scorer --source . --function on_upload --base-image python314 --region ${REGION} \
+gcloud run deploy scorer --source code/gcp_tour --function on_upload --base-image python314 --region ${REGION} \
   --service-account $(sa scorer) --no-allow-unauthenticated \
   --concurrency 1 --max-instances 3 --timeout 300 --cpu 1 --memory 1Gi \
   --set-env-vars GOOGLE_CLOUD_PROJECT=${PROJECT},REGION=${REGION},MODEL=gemini-3.5-flash-lite,TABLE=${PROJECT}.tour.tickets
@@ -384,7 +388,7 @@ gcloud storage buckets add-iam-policy-binding gs://${WORK} \
 gcloud storage cp /tmp/gcp-tour/test-v1.jsonl gs://${WORK}/
 
 python -m venv /tmp/gcp-tour/venv && source /tmp/gcp-tour/venv/bin/activate
-pip install "kfp>=2,<3" "google-cloud-aiplatform>=2.0.1"
+uv pip install "kfp>=2,<3" "google-cloud-aiplatform>=2.0.1"
 python code/gcp_tour/pipeline.py compile
 python code/gcp_tour/pipeline.py submit --project ${PROJECT} --bucket ${WORK} --account $(sa checker) --bar 0.8
 ```
