@@ -1,12 +1,12 @@
 # 5.33 Project 5: An Agent That Sees
 
-In this course you built networks that read pictures and agents that make choices. Here you join them. The agent gets a small picture of a grid and nothing else. It must find itself, find the goal, and walk there.
+You have built networks that read pictures and agents that make choices. Here you join them. The agent gets a small picture of a grid and nothing else. It must find itself, find the goal, and walk there.
 
 The training is the easy half. The harder half is the question that comes after it: when the agent fails, did it **see** badly or **act** badly? The project is built so that you can answer that with evidence.
 
-**You need:** lessons [5.9](../beginner/09-small-cnn.md), [5.12](../beginner/12-values-and-bellman.md) and [5.30](30-ppo.md), and the ranges from [7.5](../../07-llm-applications/beginner/05-build-the-test-first.md). **Time:** about one to two days, much of it waiting for training on a CPU.
+**You need:** lessons [5.9](../beginner/09-small-cnn.md), [5.12](../beginner/12-values-and-bellman.md) and [5.30](30-ppo.md), and the ranges from [7.5](../../07-llm-applications/beginner/05-build-the-test-first.md). From the vision path you need only lessons 5.8 and 5.9. **Time:** about one to two days, much of it waiting for training on a CPU.
 
-The code is in [`code/final_project/`](../code/final_project/). [`game.py`](../code/final_project/game.py) holds the task and the scores, [`project.py`](../code/final_project/project.py) runs one step at a time, and [`report.md`](../code/final_project/report.md) is the empty report. The training has not been run yet, so this lesson gives no results.
+The code is in [`code/project_agent/`](../code/project_agent/). [`game.py`](../code/project_agent/game.py) holds the task and the scores, [`project.py`](../code/project_agent/project.py) runs one step at a time, and [`report.md`](../code/project_agent/report.md) is the empty report. The training has not been run yet, so this lesson gives no results.
 
 ## 1. The task
 
@@ -30,7 +30,7 @@ There are $25 - 3 = 22$ free cells. A start and a goal must differ, so there are
 
 This decides what you may claim. The test says how well the agent does **from starts it did not begin from**. It does not prove that the agent can read pictures it has never seen. Section 8 has a stricter version.
 
-> Run it yourself: `python project.py check`
+> Run it yourself: `python code/project_agent/project.py check`
 
 This trains nothing. It checks that the parts do not overlap, that each goal can be reached, and that all 462 pictures are different. If two were the same, no agent could tell them apart.
 
@@ -96,15 +96,15 @@ There is no fixed success rate to reach. "The pixel agent is barely above random
 
 ### Step 1: find out how long it takes
 
-> Run it yourself: `python project.py once --rung pixels --steps 10240`
+> Run it yourself: `python code/project_agent/project.py once --rung pixels --steps 10240`
 
 Time it, and work out the whole job. Each rung needs three rates on two tuning seeds, then five final runs. That is $3 \times 2 + 5 = 11$ runs, or 33 for the ladder. `STEPS` is 300,000 per run. That is a starting choice, not a tested one. If it takes too long, lower it **for all rungs**. If `coords` is still improving at the end on validation pairs, raise it for all.
 
 ### Step 2: tune, then train the final runs
 
 ```bash
-python project.py tune --rung coords
-python project.py final --rung coords
+python code/project_agent/project.py tune --rung coords
+python code/project_agent/project.py final --rung coords
 ```
 
 Then do the same for `pixels` and `named`. Start with `coords`. It is the quickest, and **if `coords` fails, do not touch the pictures.** The problem is then in the reward, the steps or PPO, and a better encoder cannot fix it.
@@ -117,7 +117,7 @@ For `named`, the script also prints on what share of the validation pictures bot
 
 First write into the report what you expect from each stress test below. Then:
 
-> Run it yourself: `python project.py test`
+> Run it yourself: `python code/project_agent/project.py test`
 
 It refuses to run a second time.
 
@@ -144,7 +144,7 @@ How to read the ladder:
 
 ## 7. Step 4: did it fail to see or to act?
 
-> Run it yourself: `python project.py failures --rung pixels`
+> Run it yourself: `python code/project_agent/project.py failures --rung pixels`
 
 The script draws ten failed episodes at random and walks through each one in two moves.
 
@@ -175,7 +175,7 @@ Pick at most one, and use validation pairs only. The test set is closed now.
 
 ## 9. The report
 
-Fill in [`report.md`](../code/final_project/report.md). Put the answer first: does it see well enough to act, how far is it from the ceiling, and what limits it?
+Fill in [`report.md`](../code/project_agent/report.md). Put the answer first: does it see well enough to act, how far is it from the ceiling, and what limits it?
 
 ## 10. Mark your own work
 
@@ -211,4 +211,4 @@ One point for each line that you can **show**.
 - Split, but also ask what the agent meets on the way. Here the test pairs can be passed during training.
 - When it fails, find the first bad step, and ask whether the information was there.
 
-This is the end of the course. You started with one neuron that could not learn XOR, and you now have an agent that turns pixels into moves. Course 6 takes the same tools to language: attention, transformers, and models trained from raw text. If you would rather build products with models that already exist, go to [course 7](../../07-llm-applications/beginner/01-prompt-rag-or-fine-tune.md).
+**Next: [5.34 From a Vague Request to a System That Sees or Acts](../advanced/34-from-request-to-system.md).** You can now train networks that you trust, build a vision tool that knows its limits, and find out why an agent fails. This is the end of the Intermediate level, and a good place to stop. If you go on, Advanced starts with one vague sentence from the head of a returns desk.
