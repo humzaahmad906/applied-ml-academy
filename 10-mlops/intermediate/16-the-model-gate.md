@@ -324,7 +324,7 @@ The model did not change, and its score got worse. Next week a new model scores 
 
 - **People widen the margin when a model fails.** Keep the margins in the code, so that a change shows up in a pull request with a name on it.
 - **People try again.** A team can train with new seeds until one passes. That is picking a lucky winner. One recipe, one try.
-- **It looks at the past.** If the world has just changed, both models may be bad, and "not worse" says little. Part 4 is about noticing that.
+- **It looks at the past.** If the world has just changed, both models may be bad, and "not worse" says little. Lessons 10.23 to 10.26 are about noticing that.
 - **It measures predictions, not effect.** Whether a call brings a customer back needs an experiment, as in lesson 4.28 (Designing an A/B test).
 - **It is offline.** The live system adds missing values, other versions and time pressure. That is why shadow and canary follow in lessons [10.21](21-shadow.md) and [10.22](22-canary.md).
 
