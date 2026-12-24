@@ -13,7 +13,7 @@ By the end you will be able to:
 - test whether your model needs fresh values at all
 - say when a table and one function are enough
 
-**You need:** lessons [10.13](../intermediate/13-point-in-time-join.md) and [10.14](../intermediate/14-training-serving-skew.md), and basic SQL. **Time:** about 2 hours with the lab.
+**You need:** lessons [10.13](../intermediate/13-point-in-time-join.md) and [10.14](../intermediate/14-training-serving-skew.md), and basic SQL. Lesson [10.20](../intermediate/20-batch-or-online.md) (A List or a Service?) shows a service that reads its features from a stored table. **Time:** about 2 hours with the lab.
 
 The code is in [`code/feature_store_lab.py`](../code/feature_store_lab.py).
 
