@@ -265,6 +265,8 @@ Now test your files:
 multipass delete shop
 ```
 
+If `multipass list` still shows `shop` as deleted, you have an older version. Then also run `multipass purge`, or the name stays taken.
+
 Start a clock. Follow page 4 and nothing else. The bar is a passing `python drill.py check`, for the digest in the last line of `releases.txt`.
 
 Write down each thing that you had to remember and that was in no file. One candidate: if the new machine gets the old address, SSH warns about a changed key. This time you know why, so remove the old entry with `ssh-keygen -R ADDRESS`.
@@ -332,7 +334,7 @@ multipass list
 rm server.filled.yaml
 ```
 
-The list must no longer show `shop` (older versions also need `multipass purge`). Stop the tunnel with Ctrl+C. If you go on to Project 3, keep the registry, the image and the model. If not, run the other lines of the clean-up of [Project 1](08-project-model-image.md#clean-up). `docker image ls` shows the images `1.1.0` and `broken`, which you can remove too.
+The list must no longer show `shop` (older versions need `multipass purge`). Stop the tunnel with Ctrl+C. If you go on to Project 3, keep the registry, the image and the model. If not, run the other lines of the clean-up of [Project 1](08-project-model-image.md#clean-up). `docker image ls` shows the images `1.1.0` and `broken`, which you can remove too.
 
 ## Check yourself
 

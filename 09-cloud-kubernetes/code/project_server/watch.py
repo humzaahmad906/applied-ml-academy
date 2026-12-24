@@ -1,4 +1,4 @@
-"""Send a steady stream of requests and find the gap. Checked on hand-written results only, not on a real server.
+"""Send a steady stream of requests and find the gap. Tried against the service on a laptop, not through a real server.
 
     python watch.py http://ADDRESS --rate 10 --seconds 60
 
