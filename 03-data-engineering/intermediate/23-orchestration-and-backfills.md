@@ -34,6 +34,8 @@ If we never try again, some days will be missing. If we do, some days will be wr
 
 ## 2. A write that can be repeated
 
+If you built the pipeline of lesson [3.15](../beginner/15-first-pipeline.md), you know the first way and the day as an argument. Read sections 2 and 3 quickly. New are the row that disappears, and the two examples of a wrong clock.
+
 A step is **idempotent** if doing it twice leaves the same result as doing it once. Appending is not. Here are two ways that are.
 
 ### Replace the whole day
