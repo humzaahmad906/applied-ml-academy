@@ -144,6 +144,6 @@ You will have one project to show: a page that says whether a blood test is wort
 
 ## What this level does not make you ready for
 
-- **Networks.** You can follow one layer and one weight vector. Training a network with several layers needs [Intermediate](../intermediate/README.md), at the latest from lesson 5.15 on.
+- **Networks.** You can follow one layer and one weight vector. Training a network with several layers needs [Intermediate](../intermediate/README.md), at the latest from lesson 5.15 on. Lesson 5.7 already uses lesson [2.21](../intermediate/21-momentum-and-adam.md).
 - **A job by itself.** Maths supports a job in data or machine learning. It is not one. Go on with course [4](../../04-machine-learning/README.md), where you use all of this on real questions.
 - **Statistics as a profession.** You can compare two models honestly. Planning a medical study is another matter.
