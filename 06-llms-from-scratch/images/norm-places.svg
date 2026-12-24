@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 490" width="860" height="490" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Four places for the norm around one attention layer: on the residual path after the sum, before the layer, before and after the layer, or only after the layer but before the sum.">
+<rect width="860" height="490" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f172a"/></marker></defs>
+<text x="112" y="28" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Post-norm</text>
+<text x="112" y="49" font-size="13" text-anchor="middle" fill="#475569">transformer of 2017,</text>
+<text x="112" y="66" font-size="13" text-anchor="middle" fill="#475569">GPT-1</text>
+<path d="M54 446 V86" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#b)"/>
+<path d="M54 414 H146.0 V325" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="90" y="276" width="112" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="146.0" y="305.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">attention</text>
+<path d="M146.0 276 V178 H67" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="54" cy="178" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="54" y="183.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<rect x="22" y="116" width="112" height="34" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="78.0" y="138.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">norm</text>
+<text x="112" y="474" font-size="13" text-anchor="middle" fill="#0f172a">x = Norm(x + F(x))</text>
+<text x="324" y="28" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Pre-norm</text>
+<text x="324" y="49" font-size="13" text-anchor="middle" fill="#475569">GPT-2, Llama, Qwen3,</text>
+<text x="324" y="66" font-size="13" text-anchor="middle" fill="#475569">gpt-oss</text>
+<path d="M266 446 V86" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#b)"/>
+<path d="M266 414 H358.0 V391" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="302" y="356" width="112" height="34" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="358.0" y="378.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">norm</text>
+<path d="M358.0 356 V325" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="302" y="276" width="112" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="358.0" y="305.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">attention</text>
+<path d="M358.0 276 V178 H279" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="266" cy="178" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="266" y="183.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<text x="324" y="474" font-size="13" text-anchor="middle" fill="#0f172a">x = x + F(Norm(x))</text>
+<path d="M221 20 V478" stroke="#cbd5e1" stroke-width="1"/>
+<text x="536" y="28" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Sandwich norm</text>
+<text x="536" y="49" font-size="13" text-anchor="middle" fill="#475569">Gemma 4</text>
+<text x="536" y="66" font-size="13" text-anchor="middle" fill="#475569"></text>
+<path d="M478 446 V86" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#b)"/>
+<path d="M478 414 H570.0 V391" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="514" y="356" width="112" height="34" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="570.0" y="378.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">norm</text>
+<path d="M570.0 356 V325" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="514" y="276" width="112" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="570.0" y="305.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">attention</text>
+<path d="M570.0 276 V245" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="514" y="210" width="112" height="34" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="570.0" y="232.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">norm</text>
+<path d="M570.0 210 V178 H491" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="478" cy="178" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="478" y="183.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<text x="536" y="474" font-size="13" text-anchor="middle" fill="#0f172a">x = x + Norm(F(Norm(x)))</text>
+<path d="M433 20 V478" stroke="#cbd5e1" stroke-width="1"/>
+<text x="748" y="28" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Output norm</text>
+<text x="748" y="49" font-size="13" text-anchor="middle" fill="#475569">OLMo 2 and 3</text>
+<text x="748" y="66" font-size="13" text-anchor="middle" fill="#475569"></text>
+<path d="M690 446 V86" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#b)"/>
+<path d="M690 414 H782.0 V325" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="726" y="276" width="112" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="782.0" y="305.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">attention</text>
+<path d="M782.0 276 V245" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="726" y="210" width="112" height="34" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="782.0" y="232.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">norm</text>
+<path d="M782.0 210 V178 H703" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="690" cy="178" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="690" y="183.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<text x="748" y="474" font-size="13" text-anchor="middle" fill="#0f172a">x = x + Norm(F(x))</text>
+<path d="M645 20 V478" stroke="#cbd5e1" stroke-width="1"/>
+</svg>
