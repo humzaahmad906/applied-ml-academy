@@ -1,4 +1,4 @@
-"""Lab for lesson 8.34. The poisoning experiment has not been run yet; the small functions were tried on toy input.
+"""Lab for lesson 8.34. All three parts were run once on toy input.
 
 python code/supply_chain_lab.py                  # all three parts
 python code/supply_chain_lab.py --part pickle    # a harmless file that runs a function when it is opened
