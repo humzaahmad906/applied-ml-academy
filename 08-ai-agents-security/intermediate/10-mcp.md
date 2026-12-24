@@ -183,6 +183,10 @@ The simple way is to give the assistant her password. Now it can do everything A
 3. The login server sends the browser back with a short code, and the client exchanges the code for the token. The client also proves that it is the program that started the login, so a stolen code is useless to others. This proof is called **PKCE**.
 4. From now on, every request carries the token in the header `Authorization: Bearer ...`.
 
+![The assistant is sent to the login server, Ana logs in there with her browser, and the assistant receives a token for one hour. It never sees the password](../images/mcp-login.svg)
+
+The password travels on one arrow only, and that arrow does not touch the assistant.
+
 A library checks the signature of the token. After that, four questions are left for your server:
 
 ```python

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Four parties. The assistant asks Oddwell&#x27;s server and is sent to the login server. Ana logs in there with her browser. The assistant receives a token for one hour and sends it with every request. It never sees the password.">
+<rect width="860" height="520" fill="#ffffff"/>
+<rect x="16" y="216" width="228" height="264" rx="10" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="130" y="502" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">never sees the password</text>
+<rect x="30" y="30" width="200" height="90" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/><text x="130.0" y="79.5" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Ana&#x27;s browser</text>
+<rect x="600" y="30" width="230" height="90" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/><text x="715.0" y="71.0" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Login server</text><text x="715.0" y="88.0" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">trusted by Oddwell</text>
+<rect x="30" y="230" width="200" height="236" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/><text x="130.0" y="344.0" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Assistant</text><text x="130.0" y="361.0" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">the MCP client</text>
+<rect x="490" y="336" width="170" height="130" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/><text x="575.0" y="397.0" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Oddwell&#x27;s</text><text x="575.0" y="414.0" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">MCP server</text>
+<rect x="720" y="336" width="110" height="130" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.6"/><text x="775.0" y="405.5" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">bookings</text>
+<path d="M660 401 L710 401" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M720 401 L710 396 L710 406 Z" fill="#475569"/>
+<path d="M230 58 L590 58" fill="none" stroke="#be123c" stroke-width="2.4"/><path d="M600 58 L590 53 L590 63 Z" fill="#be123c"/>
+<text x="415" y="48" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">2: Ana logs in with her password, allows bookings:read</text>
+<path d="M600 98 L240 98" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M230 98 L240 103 L240 93 Z" fill="#475569"/>
+<text x="415" y="90" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">3: code</text>
+<path d="M56 230 L56 130" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M56 120 L51 130 L61 130 Z" fill="#475569"/>
+<text x="64" y="162" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="start">2: opens</text>
+<text x="64" y="179" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="start">the browser</text>
+<path d="M180 120 L180 220" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M180 230 L185 220 L175 220 Z" fill="#475569"/>
+<text x="190" y="171" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="start">3: code</text>
+<path d="M230 250 L670 250 L670 130" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M670 120 L665 130 L675 130 Z" fill="#475569"/>
+<text x="450" y="242" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">3: code and proof (PKCE)</text>
+<path d="M760 120 L760 300 L240 300" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M230 300 L240 305 L240 295 Z" fill="#475569"/>
+<text x="450" y="292" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">3: token, one hour</text>
+<path d="M230 356 L480 356" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M490 356 L480 351 L480 361 Z" fill="#475569"/>
+<text x="360" y="348" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">1: no token</text>
+<path d="M490 400 L240 400" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M230 400 L240 405 L240 395 Z" fill="#475569"/>
+<text x="360" y="392" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">1: 401, go to this login server</text>
+<path d="M230 446 L480 446" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M490 446 L480 441 L480 451 Z" fill="#475569"/>
+<text x="360" y="438" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">4: request with token</text>
+</svg>
