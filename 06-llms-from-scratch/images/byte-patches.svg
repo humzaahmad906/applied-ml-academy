@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 290" width="860" height="290" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Twelve bytes go into a small model that joins them into three patches. A large model runs once for each patch, and a second small model turns its result back into bytes.">
+<rect width="860" height="290" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f172a"/></marker></defs>
+<rect x="16" y="95" width="27" height="30" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="29.5" y="115" font-size="15" text-anchor="middle" fill="#0f172a">T</text>
+<rect x="43" y="95" width="27" height="30" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="56.5" y="115" font-size="15" text-anchor="middle" fill="#0f172a">h</text>
+<rect x="70" y="95" width="27" height="30" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="83.5" y="115" font-size="15" text-anchor="middle" fill="#0f172a">e</text>
+<rect x="97" y="95" width="27" height="30" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="110.5" y="115" font-size="15" text-anchor="middle" fill="#0f172a">_</text>
+<rect x="306" y="95" width="64" height="30" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="338.0" y="115.0" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">The_</text>
+<rect x="16" y="131" width="27" height="30" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="29.5" y="151" font-size="15" text-anchor="middle" fill="#0f172a">r</text>
+<rect x="43" y="131" width="27" height="30" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="56.5" y="151" font-size="15" text-anchor="middle" fill="#0f172a">e</text>
+<rect x="70" y="131" width="27" height="30" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="83.5" y="151" font-size="15" text-anchor="middle" fill="#0f172a">d</text>
+<rect x="97" y="131" width="27" height="30" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="110.5" y="151" font-size="15" text-anchor="middle" fill="#0f172a">_</text>
+<rect x="306" y="131" width="64" height="30" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="338.0" y="151.0" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">red_</text>
+<rect x="16" y="167" width="27" height="30" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="29.5" y="187" font-size="15" text-anchor="middle" fill="#0f172a">d</text>
+<rect x="43" y="167" width="27" height="30" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="56.5" y="187" font-size="15" text-anchor="middle" fill="#0f172a">o</text>
+<rect x="70" y="167" width="27" height="30" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="83.5" y="187" font-size="15" text-anchor="middle" fill="#0f172a">o</text>
+<rect x="97" y="167" width="27" height="30" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="110.5" y="187" font-size="15" text-anchor="middle" fill="#0f172a">r</text>
+<rect x="306" y="167" width="64" height="30" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="338.0" y="187.0" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">door</text>
+<path d="M126 146 H157" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="158" y="90" width="116" height="112" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="216.0" y="133.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">small model</text>
+<text x="216.0" y="151.0" font-size="13" text-anchor="middle" fill="#475569">reads</text>
+<text x="216.0" y="169.0" font-size="13" text-anchor="middle" fill="#475569">every byte</text>
+<path d="M274 146 H303" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M372 146 H403" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="404" y="50" width="166" height="192" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="487.0" y="142.0" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">large model</text>
+<text x="487.0" y="160.0" font-size="13" text-anchor="middle" fill="#475569">runs 3 times</text>
+<path d="M570 146 H601" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="602" y="90" width="116" height="112" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="660.0" y="133.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">small model</text>
+<text x="660.0" y="151.0" font-size="13" text-anchor="middle" fill="#475569">writes</text>
+<text x="660.0" y="169.0" font-size="13" text-anchor="middle" fill="#475569">the bytes</text>
+<path d="M718 146 H749" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="750" y="120" width="94" height="52" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="797.0" y="151.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">next bytes</text>
+<text x="70" y="229" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">12 bytes</text>
+<text x="338" y="229" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">3 patches</text>
+<text x="16" y="275" font-size="13" text-anchor="start" fill="#475569">_ is a space</text>
+</svg>

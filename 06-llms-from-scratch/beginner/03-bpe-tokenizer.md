@@ -318,6 +318,10 @@ The way out is two sizes of model. A small one reads every byte and joins neighb
 - Where the next byte is hard to guess, so that easy text gets long patches ([Byte Latent Transformer](https://arxiv.org/abs/2412.09871)).
 - Where the model itself learns to cut ([H-Net](https://arxiv.org/abs/2507.07955)).
 
+![Twelve bytes go into a small model that joins them into three patches. A large model runs once for each patch, and a second small model turns its result back into bytes.](../images/byte-patches.svg)
+
+Look at how often each model runs: the small ones once per byte, the large one once per patch. In the picture the 12 bytes of `The red door` become 3 patches of 4 bytes. The expensive model runs 3 times and not 12. The two small models are cheap, so they may touch every byte.
+
 You need not start from zero. [Bolmo](https://arxiv.org/abs/2512.15586) (December 2025) turned a finished token model into a byte model, with less than 1% of a typical pretraining budget. Its authors report scores that match token models on standard tests, and better ones on tasks about single characters.
 
 Consider such a model for noisy text, or for languages your tokenizer cuts badly. For most projects tokens are still the practical choice, because training and serving tools expect them.
