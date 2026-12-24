@@ -274,7 +274,7 @@ Within five minutes, one thing breaks.
 
 **4. Users first.** Save the evidence, take the smallest step that helps, and only then look for the cause (lesson 9.26). Use `kubectl --context kind-ama -n ama`. Write down each time at once, with `python incident.py mark noticed`, then `helped`, `understood` and `repaired`. Stop after an hour, found or not. The traffic ends then.
 
-**5. Close it.** `python incident.py end` counts the damage, names the fault and builds everything again. Keep `incident.json`, with the seeds and the times.
+**5. Close it.** `python incident.py end` counts the damage, names the fault and builds everything again. Keep `incident.json`, with the seeds and the times. Git ignores it, and `usage.jsonl` too. To hand them in with your report, use `git add -f incident.json usage.jsonl`.
 
 **6. Write the review**, one page, in [`review.md`](../code/final_project/review.md). It asks for the four times, the share of the error budget, why nothing warned earlier, and one change with an owner and a date. No blame.
 
