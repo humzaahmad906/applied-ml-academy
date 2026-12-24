@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The weekly job pushes the time of its last success to a small store. Prometheus compares it with a limit for ten minutes, Alertmanager joins related alarms, and the owner gets one message with the first step.">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="860" height="330" fill="#ffffff"/>
+  <rect x="16" y="76" width="104" height="72" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="196" y="76" width="118" height="72" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <rect x="382" y="48" width="176" height="128" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="392" y="82" width="156" height="84" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+  <rect x="606" y="76" width="108" height="72" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="776" y="76" width="76" height="72" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="196" y="238" width="186" height="56" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+  <rect x="606" y="238" width="246" height="56" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <polyline points="120,112 195,112" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="314,112 381,112" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="558,112 605,112" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="714,112 775,112" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="68,148 68,266 195,266" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="382,266 605,266" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="16" y="30" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Seen from outside the job</text>
+  <text x="196" y="226" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Seen by the job itself: works without anybody awake</text>
+  <text x="68" y="99" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">weekly job</text>
+  <text x="68" y="117" font-size="13" text-anchor="middle" fill="#475569">runs under</text>
+  <text x="68" y="135" font-size="13" text-anchor="middle" fill="#475569">an hour</text>
+  <text x="255" y="99" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">Pushgateway</text>
+  <text x="255" y="117" font-size="13" text-anchor="middle" fill="#475569">time of the</text>
+  <text x="255" y="135" font-size="13" text-anchor="middle" fill="#475569">last success</text>
+  <text x="470" y="70" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">Prometheus</text>
+  <text x="470" y="102" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">rule</text>
+  <text x="470" y="120" font-size="13" text-anchor="middle" fill="#475569">older than 7 days</text>
+  <text x="470" y="138" font-size="13" text-anchor="middle" fill="#475569">and 5 hours, or gone,</text>
+  <text x="470" y="156" font-size="13" text-anchor="middle" fill="#475569">for 10 minutes</text>
+  <text x="660" y="99" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">Alertmanager</text>
+  <text x="660" y="117" font-size="13" text-anchor="middle" fill="#475569">groups,</text>
+  <text x="660" y="135" font-size="13" text-anchor="middle" fill="#475569">silences</text>
+  <text x="814" y="99" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">owner</text>
+  <text x="814" y="117" font-size="13" text-anchor="middle" fill="#475569">with the</text>
+  <text x="814" y="135" font-size="13" text-anchor="middle" fill="#475569">first step</text>
+  <text x="157" y="104" font-size="13" text-anchor="middle" fill="#475569">pushes</text>
+  <text x="157" y="129" font-size="13" text-anchor="middle" fill="#475569">at the end</text>
+  <text x="347" y="104" font-size="13" text-anchor="middle" fill="#475569">collects</text>
+  <text x="581" y="104" font-size="13" text-anchor="middle" fill="#475569">rings</text>
+  <text x="744" y="104" font-size="13" text-anchor="middle" fill="#475569">one</text>
+  <text x="744" y="129" font-size="13" text-anchor="middle" fill="#475569">message</text>
+  <text x="289" y="262" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">hold</text>
+  <text x="289" y="280" font-size="13" text-anchor="middle" fill="#475569">the list is not sent</text>
+  <text x="133" y="258" font-size="13" text-anchor="middle" fill="#475569">a check fails</text>
+  <text x="729" y="271" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">a person looks and releases it</text>
+  <text x="494" y="258" font-size="13" text-anchor="middle" fill="#475569">until</text>
+</svg>

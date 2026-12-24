@@ -226,6 +226,10 @@ The same project gives [advice for batch jobs](https://prometheus.io/docs/practi
 
 [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) receives the rings. It joins related ones into a single message (**grouping**), and it can keep an alarm quiet until a given time (**silencing**). Always silence with an end date and a reason. (These pages were read on 23 December 2026.)
 
+![The weekly job pushes the time of its last success to a small store. Prometheus compares it with a limit for ten minutes, Alertmanager joins related alarms, and the owner gets one message with the first step.](../images/alarm-path.svg)
+
+If the job never starts, nothing new arrives in the second box, and that silence is what the rule measures.
+
 ## 8. The experiment: replay the table
 
 **What is compared.** Two ways to ring:
