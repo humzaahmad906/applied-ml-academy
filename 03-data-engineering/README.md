@@ -16,7 +16,7 @@
 | Size | 44 lessons in 3 levels, 4 of them projects |
 | Level | Beginner, Intermediate, Advanced |
 | Before you start | Beginner needs Python up to lesson 1.8. The page of each level says what it needs |
-| Tools used | SQLite, pandas, Polars, DuckDB, PyArrow, Matplotlib |
+| Tools used | SQLite, NumPy, pandas, Polars, DuckDB, PyArrow, PySpark, Matplotlib |
 | Code | [code/](code/) |
 
 A data engineer takes data from the place where it is made to the place where people use it, and makes sure that it is right, on time and safe. This course follows the way that work grows: first you build a small pipeline, then you run the pipelines of a team, then you decide what should be built.
@@ -43,6 +43,25 @@ A data engineer takes data from the place where it is made to the place where pe
 3. Do the sums on paper before you read the answer.
 4. Run the scripts yourself. A lesson gives the command and says how to read the result.
 5. Build the project at the end of the level before you go on. Put it in a repository of your own.
+
+<a id="setup"></a>
+### Set up once
+
+Course 1 starts scripts with `uv run`. Here we write `python`, so make one environment for the whole course. In a terminal, go to the folder `03-data-engineering/` and type:
+
+```bash
+uv venv
+source .venv/bin/activate        # on Windows: .venv\Scripts\activate
+python code/job_lab.py
+```
+
+Type the `activate` line again in each new terminal. All commands in the lessons run from this folder. Lessons 3.1 to 3.7 need nothing else. Before lesson 3.8, add the packages for the rest of Beginner:
+
+```bash
+uv pip install pandas pyarrow matplotlib pytest
+```
+
+Later lessons name what else they need. What an environment is: lesson [1.18](../01-python-software-engineering/18-packages-and-environments.md).
 
 <a id="lessons"></a>
 ## Lessons

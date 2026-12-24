@@ -16,6 +16,7 @@
 | Size | 17 lessons, 2 of them projects. About 30 hours for the lessons and 3 days for the projects |
 | Before you start | Python up to lesson [1.8](../../01-python-software-engineering/08-files-and-iterators.md). A few later lessons need a little more, see below |
 | Tools used | SQLite, pandas, NumPy, Matplotlib, PyArrow |
+| Install | [Set up once](../README.md#setup) |
 | Next level | [Intermediate](../intermediate/README.md) |
 
 ## Who this is for
