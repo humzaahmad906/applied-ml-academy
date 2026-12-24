@@ -17,7 +17,7 @@ By the end you will be able to:
 Every number here comes from [`code/dpo_lab.py`](../code/dpo_lab.py), with raw output in [`code/results/dpo_lab.txt`](../code/results/dpo_lab.txt). The full training comparison in section 7 needs a GPU and has not been run yet.
 
 ```bash
-pip install torch transformers peft trl datasets matplotlib numpy
+uv pip install torch transformers peft trl datasets matplotlib numpy
 python code/dpo_lab.py maths
 ```
 
@@ -305,7 +305,7 @@ The report prints four things:
 
 **3. The pairs come from other models.** The answers in HelpSteer2 are not from our small model. DPO may push up answers it would never write, and push down mistakes it would never make. Pairs sampled from your own model aim at what it really does.
 
-**4. DPO is the wrong tool.** If the model lacks a fact, use search. If it cannot follow the format, train on good answers first. If code can check the answer, the next lesson fits better.
+**4. DPO is the wrong tool.** If the model lacks a fact, use search. If it cannot follow the format, train on good answers first. If code can check the answer, [lesson 7.35](35-grpo.md) fits better.
 
 ## Exercises
 
