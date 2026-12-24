@@ -197,6 +197,8 @@ uv run python code/tracker_lab.py mlflow <id>
 uv run mlflow server --backend-store-uri sqlite:///mlflow.db --port 8080
 ```
 
+`uv add` needs the `pyproject.toml` that you made in lesson 10.3. Without it, type `uv pip install mlflow`, and leave out `uv run` in the other two lines.
+
 Then open `http://127.0.0.1:8080`. The server listens on 127.0.0.1 by default, which means that only your own machine can reach it. Many guides start it with `--host 0.0.0.0`. That opens it to everybody on the network, and nothing in that command asks them for a password. A tracker holds your settings, your data paths and perhaps your models. Before you share it, put it in a private network (lesson 9.13, Private networks) and a login in front of it.
 
 **When to choose what:**
