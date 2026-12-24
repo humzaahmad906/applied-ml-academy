@@ -4,7 +4,7 @@ A colleague says, "My network reaches 92%." You ask for the script and get a not
 
 In this project you build a small training program whose result can be checked. One plan file says what will be tried. One command does it. If the computer dies in the middle, the same command continues, and on a CPU it ends with exactly the same weights as a run that was never stopped. The test images are opened once.
 
-**You need:** lessons 5.2 to 5.20, and [`SmallCNN` from lesson 5.9](../beginner/09-small-cnn.md). You can use that class here before you read how it works. **Time:** about a day, with waiting.
+**You need:** lessons 5.2 to 5.9 of Beginner, with [`SmallCNN` from lesson 5.9](../beginner/09-small-cnn.md), and lessons 5.15 to 5.20. **Time:** about a day, with waiting.
 
 The code is in [`code/project_trainer/`](../code/project_trainer/). It has not been run yet, so this lesson shows no scores. The report in step 7 is a blank form for you.
 
