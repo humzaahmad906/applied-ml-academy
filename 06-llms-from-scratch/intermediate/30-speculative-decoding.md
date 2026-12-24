@@ -291,7 +291,7 @@ vllm serve XiaomiMiMo/MiMo-7B-Base \
 
 **Which scores.** Acceptance rate, tokens per target call, and tokens per second. For greedy text it also counts how many continuations differ from the plain ones.
 
-Run it yourself: with the data and tokenizer of lesson [6.10](../beginner/10-training-loop.md) in `data`:
+Run it yourself, with the data and tokenizer of [lesson 6.10](../beginner/10-training-loop.md) in `data/`:
 
 ```bash
 python code/speculative_lab.py train --layers 6 --out runs/target.pt
