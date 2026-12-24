@@ -5,10 +5,10 @@ In lesson 2.7 we found the direction that lowers a loss fastest. Now we walk. Th
 By the end you will be able to:
 
 - predict, before running anything, whether a learning rate will converge or blow up
-- work out how many steps a problem needs from two numbers
+- work out how many steps a problem needs from two numbers (optional, section 4)
 - say what feature scaling fixes, and what "convex" promises
 
-**You need:** [2.19 Eigenvalues](../intermediate/19-eigenvalues.md), [2.5 Derivatives](05-derivatives.md) and [2.7 Gradients](07-gradients.md). **Time:** about 2 hours with the lab.
+**You need:** [2.5 Derivatives](05-derivatives.md) and [2.7 Gradients](07-gradients.md). Sections 3 and 4 also use eigenvalues ([2.19](../intermediate/19-eigenvalues.md)). They are optional here. **Time:** about 2 hours with the lab.
 
 The code is [`code/gradient_descent_lab.py`](../code/gradient_descent_lab.py). It needs only NumPy.
 
@@ -105,7 +105,9 @@ We can also jump ahead. After 30 steps the distance is $-4 \times 0.8^{30} = -0.
 
 **With $\eta = 1.1$** the factor is $1 - 2.2 = -1.2$. The distance goes $-4, 4.8, -5.76$, and $x$ goes $0, 8.8, -1.76$. It is never coming back. Starting nearer to 4 would only delay the explosion.
 
-## 3. Two weights: a curvature for each direction
+## 3. Two weights: a curvature for each direction (optional)
+
+> Optional, go deeper: sections 3 and 4. Go on with section 5, which starts with a short recap. Come back after lesson 2.19 (Eigenvalues).
 
 With more weights, take the derivative of each entry of the gradient with respect to each weight. The square table of results is the **Hessian**, $H$:
 
@@ -159,7 +161,7 @@ $$
 
 Each weight alone has curvature 3, which suggests a limit of $2/3$. A rate of 0.6 looks safe. But multiply $H$ by $[1, 1]$: you get $[4, 4]$. That is an eigenvector with eigenvalue 4, so the real limit is $2/4 = 0.5$. At 0.6, an error of $[1, 1]$ becomes $[-1.4, -1.4]$, then $[1.96, 1.96]$, and so on upwards. Each weight's step pushes up the other's slope. The eigenvalues see this and the diagonal does not.
 
-## 4. How long will it take?
+## 4. How long will it take? (optional)
 
 The steepest direction limits the rate, and the flattest one has to live with it. Let $\lambda_{\min}$ be the smallest curvature. The factors at the two ends are $1 - \eta\lambda_{\min}$ and $1 - \eta\lambda_{\max}$. Raise $\eta$ from zero. The first factor falls towards 0, which is good. The second passes 0 and heads for -1, which is bad. The best rate is where the two have the same size:
 
@@ -198,6 +200,8 @@ On the left, $\kappa = 10$. The gradient points down the nearest wall, which is 
 
 ## 5. The cure: scale the features
 
+**If you skipped sections 3 and 4:** with several weights, each direction has its own curvature. The square table $H = \frac{1}{n}X^TX$ holds them. For our deliveries it has 1 (distance) and 100 (weight) on its diagonal and 0 elsewhere. The steepest direction sets the limit for the rate: $2/100$. The flattest one then has to crawl at that rate. In general the limit is $2/\lambda_{\max}$, where $\lambda_{\max}$ is the largest curvature. The ratio of the two is the condition number $\kappa$, here 100, and a large $\kappa$ means slow training. An *eigenvalue* of $H$ is the curvature along one of a few special directions. Where this section gives eigenvalues, take the numbers as they are.
+
 The bad ratio came from our units. Measure weight in units of 10 kg and the second column becomes $[1, 1, -1, -1]$. Then
 
 $$
@@ -232,13 +236,13 @@ $$
 
 At a flat point $f'(x) = 0$, so the last term is gone and $f(z) \ge f(x)$ for every $z$. In a convex function, **every flat point is a lowest point**.
 
-Least squares is always convex. Take any direction $v$ and compute the curvature along it:
+Least squares, which means making the squared error of section 1 as small as possible, is always convex. Take any direction $v$ and compute the curvature along it:
 
 $$
 v^THv = \frac{1}{n}v^TX^TXv = \frac{1}{n}\|Xv\|^2 \ge 0
 $$
 
-A squared length cannot be negative. It *can* be zero, when $Xv = 0$, which is the null space from [lesson 2.17](../intermediate/17-rank.md). Then the valley has a perfectly flat floor, and many weights are equally good.
+A squared length cannot be negative. It *can* be zero, when $Xv = 0$, which lesson [2.17](../intermediate/17-rank.md) calls the null space. Then the valley has a perfectly flat floor, and many weights are equally good.
 
 ### A curve with two valleys
 
@@ -260,7 +264,9 @@ Start at 0.5. The slope is $12 \times 0.5 \times (-1.5) \times 1.5 = -13.5$, so 
 
 Near each bottom, the rule of section 2 applies with that bottom's curvature. The limit at -1 is $2/36 = 0.056$. At 2 it is $2/72 = 0.028$. So with $\eta = 0.04$, gradient descent can settle in the worse valley and *cannot* settle in the better one. The learning rate also decides which bottoms you are able to stay in.
 
-## 7. When the weights are not free: Lagrange multipliers
+## 7. When the weights are not free: Lagrange multipliers (optional)
+
+> Optional, go deeper. The support vector machines of lesson [4.16](../../04-machine-learning/intermediate/16-support-vector-machines.md) use the same idea.
 
 Sometimes the lowest point is not allowed. Two vans must deliver 12 parcels. Say the delay of a van grows with the square of its load, and the second van is twice as slow. With loads $x$ and $y$, we want the smallest
 
@@ -282,7 +288,7 @@ The number $\alpha$ is the **Lagrange multiplier**. Most books write $\lambda$, 
 
 **What $\alpha$ tells you.** It is the price of the constraint: how fast the best $f$ grows when the limit is raised. For 13 parcels the best loads are $26/3$ and $13/3$, and $f = 112.67$. That is 16.67 more, close to the 16 that $\alpha$ promised for a small change.
 
-**You have seen this before.** PCA asks for the largest $v^TCv$ with $v^Tv = 1$. The gradients are $2Cv$ and $2v$, so $Cv = \alpha v$. That is the eigenvector equation of [lesson 2.26](../advanced/26-pca.md), in one line. In lesson [4.16](../../04-machine-learning/intermediate/16-support-vector-machines.md), each training row of a support vector machine gets a number $\alpha_i$. Those are multipliers too, one for each constraint.
+**You will see this again.** PCA asks for the largest $v^TCv$ with $v^Tv = 1$. The gradients are $2Cv$ and $2v$, so $Cv = \alpha v$. That is the eigenvector equation of [lesson 2.26](../advanced/26-pca.md), in one line. In lesson [4.16](../../04-machine-learning/intermediate/16-support-vector-machines.md), each training row of a support vector machine gets a number $\alpha_i$. Those are multipliers too, one for each constraint.
 
 **Two cautions.** The condition finds candidates, and a highest point on the line passes it too, so compare the values of $f$. And for a limit such as $x + y \le 12$, first check whether the free lowest point is already allowed. If it is, the constraint does nothing and $\alpha = 0$.
 
@@ -307,7 +313,7 @@ def curvatures(X):
     return np.linalg.eigvalsh(X.T @ X / len(X))
 ```
 
-`eigvalsh` is for symmetric matrices and returns the eigenvalues from smallest to largest ([NumPy page](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigvalsh.html), checked 23 December 2026). If you change the loss, change this function. Without the half, every curvature doubles and every limit halves.
+`eigvalsh` is for symmetric matrices (equal to their own transpose, as $H$ is) and returns the eigenvalues from smallest to largest ([NumPy page](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigvalsh.html), checked 23 December 2026). If you change the loss, change this function. Without the half, every curvature doubles and every limit halves.
 
 This stops with an error if the code and the examples above disagree:
 
@@ -321,7 +327,7 @@ In PyTorch, `torch.optim.SGD` with its default settings (no momentum, no weight 
 
 ## 9. The lab: predict, then run
 
-The lab makes 200 rows with three features whose spreads are about 1, 10 and 0.1, a known rule, and some noise in $y$. It trains on three versions of the table: raw, centred, and fully scaled. Each gets 200 steps from zero at six rates: 0.5, 0.99, 1, 1.01 and 1.1 times the limit $2/\lambda_{\max}$, and the best rate from section 4.
+The lab makes 200 rows with three features whose spreads are about 1, 10 and 0.1, a known rule, and some noise in $y$. It trains on three versions of the table: raw, centred, and fully scaled. Each gets 200 steps from zero at six rates: 0.5, 0.99, 1, 1.01 and 1.1 times the limit $2/\lambda_{\max}$, and the best rate, which is 2 divided by the sum of the smallest and the largest curvature (section 4).
 
 **Before you run it**, write down for each version and rate: will it converge, bounce or explode?
 
@@ -351,19 +357,19 @@ How much scaling helps on *your* data depends on your own $\kappa$.
 
 **4. Changing the loss and keeping the rate.** Switching from the mean to the sum over 1,000 rows multiplies the gradient and every curvature by 1,000. Divide the rate by 1,000 to get the same steps.
 
-**5. Every step reads every row.** With ten million rows, that is slow. The next lesson starts there.
+**5. Every step reads every row.** With ten million rows, that is slow. Lesson 2.21 starts there.
 
 ## Exercises
 
 **1. By hand.** Take $f(x) = 3(x + 1)^2$ and start at $x = 1$. What is the curvature? Which rates converge? Which rate lands in one step? Where are you after two steps with $\eta = 0.3$?
 
-**2. Predict.** The curvatures of a loss are 0.5 and 8. Give the limit, the best rate, the factor per step, and the number of steps to make the error 1,000 times smaller.
+**2. Predict (optional, sections 3 and 4).** The curvatures of a loss are 0.5 and 8. Give the limit, the best rate, the factor per step, and the number of steps to make the error 1,000 times smaller.
 
-**3. Tilted bowl.** For $H = \begin{bmatrix} 5 & 3 \\ 3 & 5 \end{bmatrix}$, find the two eigenvalues by trying $[1, 1]$ and $[1, -1]$. What limit would the diagonal suggest, and what is the true one? Pick a rate between the two and check it with `descend`.
+**3. Tilted bowl (optional, sections 3 and 4).** For $H = \begin{bmatrix} 5 & 3 \\ 3 & 5 \end{bmatrix}$, find the two eigenvalues by trying $[1, 1]$ and $[1, -1]$. What limit would the diagonal suggest, and what is the true one? Pick a rate between the two and check it with `descend`.
 
-**4. A constraint.** Find the smallest $x^2 + y^2$ with $x + 2y = 10$. What does the multiplier say about a limit of 11?
+**4. A constraint (optional, section 7).** Find the smallest $x^2 + y^2$ with $x + 2y = 10$. What does the multiplier say about a limit of 11?
 
-**5. Harder.** A model has an intercept and one feature, age, with mean 40 and standard deviation 10. Write down $H$ for the raw feature and for the scaled one. Predict what $\eta = 0.01$ does in both cases, then check it with a table you make yourself.
+**5. Harder (optional, sections 3 and 4).** A model has an intercept and one feature, age, with mean 40 and standard deviation 10. Write down $H$ for the raw feature and for the scaled one. Predict what $\eta = 0.01$ does in both cases, then check it with a table you make yourself.
 
 <details>
 <summary>Answers</summary>
@@ -408,11 +414,11 @@ No. It promises that every flat point is a lowest point. A convex valley with a 
 ## Summary
 
 - On a valley with curvature $\lambda$, each step multiplies the distance to the bottom by $1 - \eta\lambda$. It converges when $0 < \eta < 2/\lambda$.
-- With many weights, the curvatures are the eigenvalues of the Hessian. The largest sets the limit.
-- The ratio $\kappa = \lambda_{\max}/\lambda_{\min}$ sets the speed. The best factor per step is $(\kappa - 1)/(\kappa + 1)$.
+- With many weights, the curvatures are the eigenvalues of the Hessian. The largest sets the limit. (optional)
+- The ratio $\kappa = \lambda_{\max}/\lambda_{\min}$ sets the speed. The best factor per step is $(\kappa - 1)/(\kappa + 1)$. (optional)
 - Centring and scaling the features can shrink $\kappa$ enormously. They cannot fix strongly correlated features.
 - In a convex loss, every flat point is a lowest point. Networks are not convex.
-- With a constraint, the best point is where the two gradients are parallel. The multiplier is the price of the constraint.
+- With a constraint, the best point is where the two gradients are parallel. The multiplier is the price of the constraint. (optional)
 
 **Next: [2.9 Conditional Probability and Bayes](09-probability-and-bayes.md).** A trained model gives answers, and some of them are wrong. A fraud alarm catches 90% of fraud, and it rings. We work out how much to believe it.
 
