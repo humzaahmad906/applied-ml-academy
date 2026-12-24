@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Two bars. Phone bookings are 10% of the rows and 23% of the total loss.">
+<rect width="760" height="220" fill="#ffffff"/>
+<g font-size="14" fill="#222222">
+<text x="16" y="50" font-weight="bold">Rows</text><rect x="130" y="20" width="540.0" height="50" fill="#dceaf7" stroke="#1f5fa8" stroke-width="1.5"/><rect x="670.0" y="20" width="60.0" height="50" fill="#c2571a" stroke="#c2571a" stroke-width="1.5"/><text x="400.0" y="50" text-anchor="middle">web: 900 of 1,000</text><text x="700.0" y="50" text-anchor="middle" fill="#ffffff" font-weight="bold">10%</text>
+<path d="M670.0 72L592.9 108" stroke="#c2571a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="16" y="140" font-weight="bold">Total loss</text><rect x="130" y="110" width="462.9" height="50" fill="#dceaf7" stroke="#1f5fa8" stroke-width="1.5"/><rect x="592.9" y="110" width="137.1" height="50" fill="#c2571a" stroke="#c2571a" stroke-width="1.5"/><text x="361.4" y="140" text-anchor="middle">web: 270 of 350</text><text x="661.4" y="140" text-anchor="middle" fill="#ffffff" font-weight="bold">phone: 23%</text>
+<text x="130" y="194" fill="#555555">Example. The phone slice is small, and it holds more than its part of the loss.</text>
+</g>
+</svg>
