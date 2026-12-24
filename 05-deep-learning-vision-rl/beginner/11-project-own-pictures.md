@@ -105,7 +105,7 @@ The script uses 8 rows of 9 pixels, which gives 64 bits, and reports pairs that 
 
 You need photos to learn from (training), to choose settings with (validation), and for one honest look at the end (test). If you shuffle all photos and cut, you ruin the test.
 
-**By hand.** Put the 180 photos at random into 60%, 20% and 20%. Take one test photo of the blue mug. The blue mug has 11 other photos. Each of them is *not* in training with a chance of about 0.4. The chance that none of the 11 is in training is about
+**By hand.** Put the 180 photos at random into 60%, 20% and 20%. Take one test photo of the blue mug, which has 11 other photos. Each of them is *not* in training with a chance of about 0.4. The chance that none of the 11 is in training is about
 
 $$
 0.4^{11} \approx 0.00004, \quad \text{or 1 in 24,000}
@@ -267,7 +267,7 @@ With drawn pictures, lines 1 to 3 do not count.
 
 ## Go further
 
-- **Unfreeze.** Train the backbone too, with a small rate, as in lesson 5.10. Choose on validation, as before.
+- **Unfreeze.** Train the backbone too, with a small rate, as in lesson 5.10.
 - **A second person.** Give your guide and 30 photos to a friend. Where do you disagree?
 
 ## Check yourself
@@ -301,6 +301,6 @@ Then only the place differs between the two groups. And it is the case that you 
 
 ## Further reading
 
-- Karpathy, [*A Recipe for Training Neural Networks*](https://karpathy.github.io/2019/04/25/recipe/) (2019). Look at the data, get simple baselines, overfit one batch: the order of this project.
+- Karpathy, [*A Recipe for Training Neural Networks*](https://karpathy.github.io/2019/04/25/recipe/) (2019). The order of this project comes from here.
 - Beery, Van Horn and Perona, [*Recognition in Terra Incognita*](https://arxiv.org/abs/1807.04975) (2018). Animals photographed by fixed cameras. The models do poorly at new places.
 - Geirhos and others, [*Shortcut Learning in Deep Neural Networks*](https://arxiv.org/abs/2004.07780) (2020). Why networks learn the wood and not the bottle.
