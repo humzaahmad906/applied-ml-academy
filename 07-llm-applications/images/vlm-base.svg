@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The common design of a vision-language model: a vision encoder makes one vector per patch, a connector turns them into image tokens, and a language model reads image tokens and text tokens in one row and writes the answer.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="860" height="310" fill="#ffffff"/>
+<rect x="15" y="85" width="92" height="92" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<rect x="21" y="91" width="20" height="20" fill="#ffffff" stroke="#64748b"/>
+<rect x="21" y="111" width="20" height="20" fill="#ffffff" stroke="#64748b"/>
+<rect x="21" y="131" width="20" height="20" fill="#ffffff" stroke="#64748b"/>
+<rect x="21" y="151" width="20" height="20" fill="#ffffff" stroke="#64748b"/>
+<rect x="41" y="91" width="20" height="20" fill="#ffffff" stroke="#64748b"/>
+<rect x="41" y="111" width="20" height="20" fill="#ffffff" stroke="#64748b"/>
+<rect x="41" y="131" width="20" height="20" fill="#ffffff" stroke="#64748b"/>
+<rect x="41" y="151" width="20" height="20" fill="#ffffff" stroke="#64748b"/>
+<rect x="61" y="91" width="20" height="20" fill="#ffffff" stroke="#64748b"/>
+<rect x="61" y="111" width="20" height="20" fill="#ffffff" stroke="#64748b"/>
+<rect x="61" y="131" width="20" height="20" fill="#ffffff" stroke="#64748b"/>
+<rect x="61" y="151" width="20" height="20" fill="#ffffff" stroke="#64748b"/>
+<rect x="81" y="91" width="20" height="20" fill="#ffffff" stroke="#64748b"/>
+<rect x="81" y="111" width="20" height="20" fill="#ffffff" stroke="#64748b"/>
+<rect x="81" y="131" width="20" height="20" fill="#ffffff" stroke="#64748b"/>
+<rect x="81" y="151" width="20" height="20" fill="#ffffff" stroke="#64748b"/>
+<text x="61" y="73" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">picture</text>
+<polyline points="107,131 168,131" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="137" y="120" text-anchor="middle" font-size="13" fill="#475569">patches</text>
+<rect x="168" y="76" width="106" height="110" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="221" y="127" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">1 vision</text>
+<text x="221" y="145" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">encoder</text>
+<polyline points="274,131 350,131" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="311" y="104" text-anchor="middle" font-size="13" fill="#475569">one vector</text>
+<text x="311" y="120" text-anchor="middle" font-size="13" fill="#475569">per patch</text>
+<rect x="350" y="76" width="100" height="110" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="400" y="127" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">2 connector</text>
+<text x="400" y="145" text-anchor="middle" font-size="13" fill="#0f172a">(projector)</text>
+<polyline points="450,131 506,131" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="477" y="104" text-anchor="middle" font-size="13" fill="#475569">image</text>
+<text x="477" y="120" text-anchor="middle" font-size="13" fill="#475569">tokens</text>
+<rect x="508" y="122" width="18" height="18" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+<rect x="526" y="122" width="18" height="18" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+<rect x="544" y="122" width="18" height="18" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+<rect x="562" y="122" width="18" height="18" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+<rect x="580" y="122" width="18" height="18" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+<rect x="598" y="122" width="18" height="18" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+<rect x="616" y="122" width="18" height="18" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+<text x="544" y="160" text-anchor="middle" font-size="13" fill="#475569">image</text>
+<text x="544" y="176" text-anchor="middle" font-size="13" fill="#475569">tokens</text>
+<text x="607" y="94" text-anchor="middle" font-size="13" fill="#475569">text</text>
+<text x="607" y="110" text-anchor="middle" font-size="13" fill="#475569">tokens</text>
+<polyline points="634,131 662,131" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="662" y="76" width="104" height="110" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="714" y="127" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">3 language</text>
+<text x="714" y="145" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">model</text>
+<text x="766" y="66" text-anchor="end" font-size="13" fill="#475569">x N layers</text>
+<polyline points="766,131 790,131" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="790" y="92" width="62" height="78" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="821" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">answer,</text>
+<text x="821" y="136" text-anchor="middle" font-size="13" fill="#0f172a">token by</text>
+<text x="821" y="154" text-anchor="middle" font-size="13" fill="#0f172a">token</text>
+<rect x="552" y="240" width="110" height="46" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="607" y="268" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">your question</text>
+<polyline points="607,240 607,142" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>

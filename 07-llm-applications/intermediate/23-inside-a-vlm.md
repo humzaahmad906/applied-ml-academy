@@ -32,6 +32,10 @@ A language model can write, but its input is a row of vectors, one for each toke
 2. A **projector**: a small layer that turns those vectors into the size the language model expects. Also called a connector.
 3. A **language model**, which reads image vectors and text vectors in one row and writes the answer.
 
+![A picture goes through a vision encoder and a connector, joins the text tokens in one row, and a language model writes the answer](../images/vlm-base.svg)
+
+Every VLM in this course is this drawing with some part changed, so learn the three boxes first.
+
 We will take apart [SmolVLM-256M-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct), which is small and has an Apache 2.0 licence. Its vision encoder comes from SigLIP, a relative of CLIP. Its language model is SmolLM2 with 135 million parameters. The numbers we need are in [`config.json`](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/blob/main/config.json) and [`preprocessor_config.json`](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/blob/main/preprocessor_config.json) (read on 23 December 2026):
 
 | Setting | Value | Meaning |
@@ -207,7 +211,7 @@ Why 3 x 3 in the third row? The page becomes 1,152 x 1,536, and the width is rou
 
 These rules belong to one family of models. Qwen3-VL cuts no tiles. It keeps the picture near its own size, uses patches of 16 and glues blocks of 2 x 2, so one token covers 32 x 32 pixels ([config](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/blob/main/config.json), read on 23 December 2026). Our page would cost $(1{,}536/32) \times (2{,}048/32) = 48 \times 64 = 3{,}072$ tokens, 3.7 times as many, and a smaller file *does* cost less.
 
-Before you use any VLM, find out how it resizes, how many pixels one token covers, and the most tokens a picture can cost.
+Before you use any VLM, find out how it resizes, how many pixels one token covers, and the most tokens a picture can cost. Lesson [7-NEW-1](../advanced/NEW-1-comparing-vlms.md) puts eight present models next to each other.
 
 ## 6. How a VLM is trained
 
