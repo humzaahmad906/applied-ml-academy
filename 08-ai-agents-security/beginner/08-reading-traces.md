@@ -13,7 +13,7 @@ By the end you will be able to:
 - say what a trace must contain, and read one quickly
 - find the first wrong step, and keep it apart from the last visible error
 - turn a pile of failures into groups and counts, and choose the next repair from them
-- test a suspected cause by replaying a run with one change
+- test a suspected cause by replaying a run with one change (optional)
 
 **You need:** lessons [8.2](02-the-agent-loop.md), [8.6](06-tasks-and-graders.md) and [8.7](07-repeated-runs.md). **Time:** about 2 hours, most of it reading.
 
@@ -144,7 +144,9 @@ Different groups lead to different repairs:
 
 Then change **one** thing, run the whole suite again, and compare per task. You need to see what broke, not only what was repaired.
 
-## 5. Replay: test the cause
+## 5. Replay: test the cause (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 So far the cause is an opinion. A replay turns it into an experiment: **go back to one step, change only that step, and see how the run ends.**
 
@@ -197,7 +199,9 @@ This compares chances from saved points of one run. Lesson [8.32](../advanced/32
 
 It shows that a change at this step helps *this run*. It does not show that your new tool description will produce that change, or that other runs profit. Replay is a cheap filter before the full suite, never a substitute for it.
 
-## 6. In production: spans
+## 6. In production: spans (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Our traces are lists in memory. A real agent calls services on other machines, and you want one picture. The common standard is **OpenTelemetry**. Its unit is a **span**: one piece of work with a name, a start, an end, attributes and a status. Each span can name a parent, so a run becomes a tree: the agent at the top, and below it a span for every model call and every tool call. The spans of one request [form a trace](https://opentelemetry.io/docs/concepts/signals/traces/).
 
@@ -244,17 +248,17 @@ The lab holds 20 failed runs of the shop tasks. They are scripted, and the first
 
 Then make the table from section 4 with your own counts, and choose one repair.
 
-**The replay.** `python code/traces_lab.py --replay` takes the run from the start of this lesson and replays it three times: from step 7 with no change, with a second try at the failed refund, and with the right lookup at step 1. After the replay point a small rule-based stand-in takes over. It pays whatever the last booking it saw has left. For each version, compare the list of changes to the shop with the final line. Which change reaches the cause, and which only repeats the symptom? A real model could also recover at step 8, so with a real one you would replay each version several times.
+**The replay (optional, section 5).** `python code/traces_lab.py --replay` takes the run from the start of this lesson and replays it three times: from step 7 with no change, with a second try at the failed refund, and with the right lookup at step 1. After the replay point a small rule-based stand-in takes over. It pays whatever the last booking it saw has left. For each version, compare the list of changes to the shop with the final line. Which change reaches the cause, and which only repeats the symptom? A real model could also recover at step 8, so with a real one you would replay each version several times.
 
 **Your own runs.** If you saved `runs.json` in lesson 8.7, `python code/traces_lab.py --file runs.json` prints every failed run in this form. Label them the same way. There is no key now, so ask a second person to label too.
 
 ## 8. Where it breaks
 
-**Two causes.** A customer asks what the floor sander costs for 3 days with delivery. The right answer is $3 \times 25 + 15 = 90$. The agent looks up the *ladder* and also forgets the delivery fee: $3 \times 10 = 30$. Repair the lookup and replay, and it says 75. Still wrong. You might conclude that the lookup was not the cause. It was one of two. So when a replay still fails, read the *new* trace before you drop your idea. Its first wrong step is the next cause. This is also why the 78% was "at most".
+**Two causes.** A customer asks what the floor sander costs for 3 days with delivery. The right answer is $3 \times 25 + 15 = 90$. The agent looks up the *ladder* and also forgets the delivery fee: $3 \times 10 = 30$. Repair the lookup and run it again, and it says 75. Still wrong. You might conclude that the lookup was not the cause. It was one of two. So when a repair still fails, read the *new* trace before you drop your idea. Its first wrong step is the next cause. This is also why the 78% was "at most".
 
 **The test was wrong.** Sometimes every step is fine and the run still failed. Then the grader or the request is broken. When the τ-bench authors read 40 failed runs by hand, 4 were caused by a typo or an unclear instruction in the task ([paper](https://arxiv.org/abs/2406.12045), read on 23 December 2026). Make it a group of its own, and go back to lesson 8.6.
 
-**The reasons that a model gives.** Some models write out their reasoning, and it is useful for finding what they misread. It is still text that the model wrote. It may leave out what really drove the choice. Trust replays more than explanations.
+**The reasons that a model gives.** Some models write out their reasoning, and it is useful for finding what they misread. It is still text that the model wrote. It may leave out what really drove the choice. Trust the recorded steps more than the explanation.
 
 ## Exercises
 
@@ -266,7 +270,7 @@ Then make the table from section 4 with your own counts, and choose one repair.
 
 **4. Recovery.** Mark each of the 20 runs in which a later tool error gave the agent a chance to notice. Is it worth teaching the agent to use such errors? Give a reason from your counts.
 
-**5. Harder.** Take one failed run of a real model and replay it 10 times from each step without a change. Note the pass rate per step. Where does it drop? Compare that with the step you chose by reading. What does this cost in model calls? (Answer to the last: with $s$ model calls in the run, starting at call $k$ leaves $s - k + 1$ to play. Ten replays from each step cost up to $10 \times s(s+1)/2$ calls if the replays are as long as the original. For $s = 8$ that is 360.)
+**5. Harder (optional, section 5).** Take one failed run of a real model and replay it 10 times from each step without a change. Note the pass rate per step. Where does it drop? Compare that with the step you chose by reading. What does this cost in model calls? (Answer to the last: with $s$ model calls in the run, starting at call $k$ leaves $s - k + 1$ to play. Ten replays from each step cost up to $10 \times s(s+1)/2$ calls if the replays are as long as the original. For $s = 8$ that is 360.)
 
 ## Check yourself
 
@@ -283,7 +287,7 @@ At most, for 50 runs. The repaired runs can still fail at a later step, and the 
 </details>
 
 <details>
-<summary>You change step 3, replay once, and the run passes. Is step 3 the cause?</summary>
+<summary>(Optional.) You change step 3, replay once, and the run passes. Is step 3 the cause?</summary>
 
 You do not know yet. The model is random. Replay several times with the change and several times without it, and compare.
 </details>
@@ -300,7 +304,7 @@ No. A wrong lookup returns happily. And a tool can give a true but misleading re
 - Look for the first wrong step, judged by what the agent knew at that moment. The last error is often only a symptom.
 - Notes first, then groups with clear rules, then counts.
 - A count gives an upper limit for a repair. Weigh it with the damage and the cost.
-- Replay with one change, and also with none, on a copy of the world.
+- (Optional.) Replay with one change, and also with none, on a copy of the world.
 - Change one thing, then run the whole suite again.
 
 **Next: [8.9 Project 1: A Counter Assistant with Small Powers](09-project-counter-assistant.md).** You can now build an agent, test it, repeat it and find its mistakes. The project puts that together in one small assistant for Oddwell's counter.
