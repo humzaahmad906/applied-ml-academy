@@ -277,7 +277,7 @@ Old addresses are personal data in either form. When a customer asks to be delet
 
 The lab uses `make_shop`: a year of orders, and customers of whom some move once or twice.
 
-> Run it yourself: `python history_lab.py`
+> Run it yourself: `python code/history_lab.py`
 
 **Part 1 checks the history.** The list of problems must be empty.
 

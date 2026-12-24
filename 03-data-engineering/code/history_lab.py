@@ -2,7 +2,7 @@
 
 Run at full size on 23 December 2026; the lesson quotes no results.
 
-Run from the code/ folder:  python history_lab.py
+Run from 03-data-engineering/:  python code/history_lab.py
 The pandas check needs pandas 3.
 """
 import random
