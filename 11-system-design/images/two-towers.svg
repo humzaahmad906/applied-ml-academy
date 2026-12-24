@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Two networks that never see each other's input. One turns the user into a vector when the request arrives, the other has turned all items into vectors in advance, and a dot product joins them.">
+  <rect width="860" height="470" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 z" fill="#475569"/></marker></defs>
+  <rect x="30" y="196" width="260" height="262" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <rect x="570" y="106" width="260" height="352" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="160" y="446" font-size="13" fill="#475569" text-anchor="middle" font-weight="bold">computed when Ana arrives, once</text>
+  <text x="700" y="446" font-size="13" fill="#475569" text-anchor="middle" font-weight="bold">computed before, for all items</text>
+  <rect x="60" y="368" width="200" height="54" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+  <text x="160" y="391" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">user</text>
+  <text x="160" y="409" font-size="13" fill="#475569" text-anchor="middle">history, language, device</text>
+  <rect x="60" y="288" width="200" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="160" y="317" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">user network</text>
+  <rect x="60" y="210" width="200" height="48" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+  <text x="160" y="230" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">user vector</text>
+  <text x="160" y="248" font-size="13" fill="#475569" text-anchor="middle">(0.9, 0.1)</text>
+  <rect x="600" y="368" width="200" height="54" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+  <text x="700" y="391" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">item</text>
+  <text x="700" y="409" font-size="13" fill="#475569" text-anchor="middle">title, length, author</text>
+  <rect x="600" y="288" width="200" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="700" y="317" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">item network</text>
+  <rect x="600" y="210" width="200" height="48" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+  <text x="700" y="230" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">item vector</text>
+  <text x="700" y="248" font-size="13" fill="#475569" text-anchor="middle">(0.8, 0.0)</text>
+  <rect x="600" y="122" width="200" height="56" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="700" y="146" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">search index</text>
+  <text x="700" y="164" font-size="13" fill="#475569" text-anchor="middle">10 million item vectors</text>
+  <rect x="330" y="20" width="200" height="56" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+  <text x="430" y="44" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">dot product: 0.72</text>
+  <text x="430" y="62" font-size="13" fill="#475569" text-anchor="middle">0.9 × 0.8 + 0.1 × 0.0</text>
+  <path d="M160 368 V338" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M160 288 V260" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M700 368 V338" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M700 288 V260" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M700 210 V180" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M160 210 V48 H328" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M700 122 V48 H532" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="335" y="276" width="190" height="72" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="430" y="299" font-size="14" fill="#94a3b8" text-anchor="middle" font-weight="bold">facts about the pair</text>
+  <text x="430" y="317" font-size="13" fill="#94a3b8" text-anchor="middle">has Ana read this</text>
+  <text x="430" y="335" font-size="13" fill="#94a3b8" text-anchor="middle">author before?</text>
+  <path d="M335 312 H262" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <path d="M525 312 H598" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <path d="M303 305 L317 319 M317 305 L303 319" fill="none" stroke="#be123c" stroke-width="3"/>
+  <path d="M543 305 L557 319 M557 305 L543 319" fill="none" stroke="#be123c" stroke-width="3"/>
+  <text x="430" y="370" font-size="13" fill="#475569" text-anchor="middle">waits for stage two</text>
+</svg>

@@ -88,6 +88,10 @@ There are two common ways to get the vectors.
 
 **Two towers.** Train two networks. One turns facts about the user (history, language, device) into a vector. The other one turns facts about the item (title, length, author) into a vector. A new item with a title gets a vector on its first day.
 
+![Two towers: a user network and an item network that meet only in a dot product](../images/two-towers.svg)
+
+The towers meet only at the top: that makes them fast, and blind to facts about a pair.
+
 ### What a tower cannot see
 
 Each tower sees one side. The item tower does not know who will ask. That is exactly what lets us prepare ten million vectors in advance.
@@ -207,13 +211,52 @@ This is **maximal marginal relevance** ([Carbonell and Goldstein, 1998](https://
 
 ### When the second stage is a deep network
 
-Trees are weak with columns that have millions of values, such as the video's id. Deep ranking models give each id a learned vector. Three ideas are worth knowing:
+Trees are weak with columns that have millions of values, such as the video's id. Deep ranking models give each id a learned vector. [DLRM](https://arxiv.org/abs/1906.00091) compares these vectors by dot products, [DCN-V2](https://arxiv.org/abs/2008.13535) multiplies inputs with each other, and [SASRec](https://arxiv.org/abs/1808.09781) reads the last things a user did with attention ([lesson 6.6](../../06-llms-from-scratch/beginner/06-attention-by-hand.md)).
+
+Start with trees and good pair facts. Go deeper when you have very many clicks, when trees have stopped improving, and when the network fits into the same 30 ms.
+
+<details>
+<summary>Go deeper: the three ideas, with a small sum</summary>
 
 - **Compare the vectors.** [DLRM](https://arxiv.org/abs/1906.00091) takes dot products between them and feeds the results to a small network. The cost is memory: 100 million users with 64 numbers of 4 bytes are 25.6 GB.
 - **Multiply the inputs.** A layer of [DCN-V2](https://arxiv.org/abs/2008.13535) computes $x_0 \odot (W x + b) + x$, where $\odot$ multiplies place by place. Take $x = x_0 = (2, 3)$, $b = 0$, and a $W$ that puts the second input in first place and 0 in the second. The result is $(2 \cdot 3 + 2,\ 0 + 3) = (8, 3)$. The product of the two inputs is now in the first number, without anyone writing that column by hand.
 - **Read the history in order.** [SASRec](https://arxiv.org/abs/1808.09781) uses attention (lesson 6.6) over the last things a user did. A [2024 system](https://arxiv.org/abs/2402.17152) goes further and treats the whole history as one long sequence for a very large model.
+</details>
 
-Start with trees and good pair facts. Go deeper when you have very many clicks, when trees have stopped improving, and when the network fits into the same 30 ms.
+### When a model writes the next item
+
+A language model has a fixed list of tokens and writes the next one. We have ten million videos. Can a model *write* the next video?
+
+**Why not one token for each video?** The last layer would need one row for each of ten million items: the 5.12 GB of section 4, inside the model. And a new video has no row.
+
+**A name made of codes.** Turn the title and the picture into a vector. Find the nearest of 256 code vectors: that is the first code. Subtract it, and find the nearest of 256 others for the rest: the second code. Once more gives the third. This name is a **semantic ID**. Similar videos often share their first codes. Three codes give $256^3 = 16{,}777{,}216$ names from only $3 \times 256 = 768$ tokens. If two videos get the same name, a fourth code tells them apart.
+
+**By hand,** with the chess and cooking numbers of section 4, and two levels of two codes:
+
+| | Code 1 | Code 2 |
+|---|---|---|
+| First level | (0.9, 0.1) | (0.1, 0.9) |
+| Second level | (0.1, 0.1) | (-0.1, -0.1) |
+
+The video on openings is (0.8, 0.0). Its squared distances to the first codes are 0.02 and 1.30, so it gets code 1. The rest is $(0.8, 0.0) - (0.9, 0.1) = (-0.1, -0.1)$, which is exactly the second code 2. Its name is (1, 2).
+
+A video on endgames, (0.95, 0.2), also gets first code 1. The rest is (0.05, 0.1), with squared distances 0.0025 and 0.0625, so its name is (1, 1). The pasta video, (0.0, 0.9), gets (2, 2). Both chess videos begin with 1.
+
+**Write.** The user's history becomes a sequence of codes, and a transformer writes the next codes, one at a time. Keeping several beginnings alive (beam search, [lesson 6.11](../../06-llms-from-scratch/beginner/11-decoding.md)) gives a list of videos.
+
+![Each video gets a name of codes once, and for each request a transformer writes the next name, which is looked up in the catalogue](../images/generative-recommender.svg)
+
+Nothing is searched here: the model writes a name, and the catalogue only says whether it exists.
+
+**What it changes.** In [TIGER](https://arxiv.org/abs/2305.05065) (2023) this is a new first stage, and a second stage can still follow. [OneRec](https://arxiv.org/abs/2502.18965) (2025) goes further: one model writes a whole session of videos, and no separate stage is left. [Its authors report](https://arxiv.org/abs/2506.13695) that it handles 25% of the requests in the Kuaishou apps. YouTube's [PLUM](https://arxiv.org/abs/2510.07784) (2025) starts from a pretrained language model, and was tested live as one more source of candidates.
+
+**What it costs.**
+
+- The model can write a name that belongs to no video. TIGER reports about 0.1% to 1.6% such names in its top 10. So check every name against the catalogue.
+- Rules such as "not blocked" must still be applied, after the writing.
+- Each request takes several steps of a transformer, which usually means GPUs, and training needs very many clicks.
+
+For the page of this lesson, test it first as one more source (section 7).
 
 ## 7. More than one source
 
@@ -333,6 +376,7 @@ Recall of the first stage. If the wanted items are not among the candidates, no 
 - The first stage sets the ceiling. Measure recall of the candidates and quality of the page as two numbers.
 - One vector per user and one per item makes the first stage fast, and blind to facts about pairs.
 - With batch items as wrong answers, subtract the logarithm of each item's click share, or popular items are pushed down.
+- A generative recommender gives each item a name of a few codes and writes the next name. Test it as one more source first.
 - Apply rules before the cut, and score the page that the user sees.
 
 **Next: [11.11 Learning from Clicks](11-learning-from-clicks.md).** Clicks also depend on the place on the page. A system that ignores this learns to admire its own choices.

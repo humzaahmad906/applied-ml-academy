@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Each video gets a short name of codes from its content. A transformer reads the names in a user's history and writes the next name code by code, which is then looked up in the catalogue.">
+  <rect width="860" height="440" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 z" fill="#475569"/></marker></defs>
+  <text x="24" y="30" font-size="15" fill="#0f172a" font-weight="bold">Once for each video</text>
+  <rect x="24" y="46" width="140" height="64" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+  <text x="94" y="74" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">video</text>
+  <text x="94" y="92" font-size="13" fill="#475569" text-anchor="middle">title, picture</text>
+  <rect x="192" y="46" width="140" height="64" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+  <text x="262" y="74" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">vector</text>
+  <text x="262" y="92" font-size="13" fill="#475569" text-anchor="middle">(0.8, 0.0)</text>
+  <rect x="360" y="46" width="140" height="64" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+  <text x="430" y="74" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">nearest code,</text>
+  <text x="430" y="92" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">subtract, again</text>
+  <rect x="528" y="46" width="140" height="64" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+  <text x="598" y="74" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">name</text>
+  <text x="598" y="92" font-size="13" fill="#475569" text-anchor="middle">(1, 2)</text>
+  <rect x="696" y="46" width="140" height="64" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="766" y="74" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">catalogue</text>
+  <text x="766" y="92" font-size="13" fill="#475569" text-anchor="middle">name to video</text>
+  <path d="M164 78 H190" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M332 78 H358" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M500 78 H526" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M668 78 H694" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="24" y="192" font-size="15" fill="#0f172a" font-weight="bold">For each request</text>
+  <rect x="24" y="229" width="30" height="30" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+  <text x="39" y="249" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">1</text>
+  <rect x="54" y="229" width="30" height="30" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+  <text x="69" y="249" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">1</text>
+  <rect x="104" y="229" width="30" height="30" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+  <text x="119" y="249" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">2</text>
+  <rect x="134" y="229" width="30" height="30" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+  <text x="149" y="249" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">2</text>
+  <text x="54" y="278" font-size="13" fill="#475569" text-anchor="middle">endgames</text>
+  <text x="134" y="278" font-size="13" fill="#475569" text-anchor="middle">pasta</text>
+  <text x="94" y="220" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">history</text>
+  <rect x="192" y="212" width="140" height="64" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="262" y="240" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">transformer</text>
+  <text x="262" y="258" font-size="13" fill="#475569" text-anchor="middle">reads the names</text>
+  <rect x="360" y="212" width="140" height="64" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+  <text x="430" y="240" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">next codes</text>
+  <text x="430" y="258" font-size="13" fill="#475569" text-anchor="middle">1, then 2</text>
+  <rect x="528" y="212" width="140" height="64" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+  <text x="598" y="231" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">check</text>
+  <text x="598" y="249" font-size="13" fill="#475569" text-anchor="middle">in the catalogue?</text>
+  <text x="598" y="267" font-size="13" fill="#475569" text-anchor="middle">allowed?</text>
+  <rect x="696" y="212" width="140" height="64" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+  <text x="766" y="249" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">page</text>
+  <path d="M164 244 H190" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M332 244 H358" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M500 244 H526" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M668 244 H694" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M766 110 V160 H598 V210" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="682" y="152" font-size="13" fill="#475569" text-anchor="middle">look up the name</text>
+  <path d="M430 276 V310 H262 V278" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="346" y="328" font-size="13" fill="#475569" text-anchor="middle">one code at a time</text>
+  <path d="M24 356 V368 H668 V356" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="346" y="392" font-size="13" fill="#475569" text-anchor="middle">takes the place of the vector search,</text>
+  <text x="346" y="411" font-size="13" fill="#475569" text-anchor="middle">in some systems of both stages</text>
+</svg>
