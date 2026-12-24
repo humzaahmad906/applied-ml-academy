@@ -238,7 +238,9 @@ Questions 2 and 3 find graders that are too strict. Questions 1 and 4 find grade
 
 A caution about the scripts. They show that our tasks and graders behave. They say nothing about how any real model will do.
 
-### The tool people use: Harbor
+### The tool people use: Harbor (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Our shop is a Python dict. When the agent works on a real machine, with files and programs, the start state is a container. [Harbor](https://docs.harborframework.com/tasks/overview) is a framework for such tasks. A task is a folder:
 
