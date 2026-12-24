@@ -22,6 +22,10 @@ The code is in [`code/quorum_lab.py`](../code/quorum_lab.py). It needs only Pyth
 
 The common design has one **leader** (also called the primary). It takes all writes. Every other copy is a **follower** (a standby, or replica). It receives the leader's write-ahead log from lesson [3.21](../intermediate/21-write-ahead-log-and-isolation.md) and repeats the changes in the same order. Followers may answer reads.
 
+![The leader takes the writes and sends its log to two followers, one of them two changes behind](../images/leader-and-followers.svg)
+
+The two arrows back to the writer are the whole difference between asynchronous and synchronous.
+
 When does the leader say "saved" to the user?
 
 | | Asynchronous | Synchronous |
