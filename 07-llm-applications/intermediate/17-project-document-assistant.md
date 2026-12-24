@@ -10,7 +10,7 @@ In this project you build an assistant that does better. It answers questions fr
 
 The code is in [`code/project_assistant/`](../code/project_assistant/). It has two files: `assistant.py` is the product and `evaluate.py` is the test. **Neither has been run on the real data yet**, so this lesson shows no scores. The report in step 7 is a blank form for you to fill in.
 
-**Without a GPU.** Everything also runs on a CPU, only slowly: the answers come from a model with 1.5 billion weights. `audit` needs no model. For `dev`, add `--model Qwen/Qwen2.5-0.5B-Instruct`. `test` then uses the same model, because `dev` saves its name. The test part writes up to 400 answers and asks up to 400 yes or no questions, 200 for each of the two systems, so let it run overnight. The judge stays the 1.5B model, because a weaker judge would tell you less.
+**Without a GPU.** Everything also runs on a CPU, only slowly: the answers come from a model with 1.5 billion weights. `audit` needs no model. For `dev`, add `--model Qwen/Qwen2.5-0.5B-Instruct`. `test` then uses the same model, because `dev` saves its name. The test part writes up to 400 answers and asks up to 400 yes or no questions, 200 for each of the two systems. Then the judge checks each claim in the answers. We have not timed it, so plan a night for it. The judge stays the 1.5B model, because a weaker judge would tell you less.
 
 The small model will probably miss parts of the pass mark. That is a result too, so report it. If the runs are still too slow, lower `PER_KIND` in `evaluate.py` **before** your first run, `audit` included, and say in the report that the ranges are wider. No paid account is needed.
 
@@ -95,7 +95,7 @@ So a person has to look:
 python code/project_assistant/evaluate.py dev-v2.0.json audit
 ```
 
-This needs no model. It writes `no_answer_questions.csv` with each no-answer question and the five best passages from BM25. Read them, and write `yes` in the last column where a passage does answer the question. The test then leaves those questions out.
+This needs no model. It writes `code/project_assistant/no_answer_questions.csv` with each no-answer question and the five best passages from BM25. Read them, and write `yes` in the last column where a passage does answer the question. The test then leaves those questions out.
 
 Do this **before** the assistant has written one answer. If you wait and look only at the "made-up" answers, you will remove errors that hurt the score and never notice errors that help it.
 
@@ -161,11 +161,11 @@ The cost is $5/10 = 0.5$ for each question. Now refuse all 10. Five of those ref
 python code/project_assistant/evaluate.py dev-v2.0.json dev
 ```
 
-This runs both systems, tries 43 cut-offs for the full one, and saves the cheapest in `settings.json`. Two of the 43 are "never refuse because of the score" and "refuse everything". If the best cut-off is "refuse everything", the yes or no score is not good enough at your price. Fix that before you go on.
+This runs both systems, tries 43 cut-offs for the full one, and saves the cheapest in `code/project_assistant/settings.json`. Two of the 43 are "never refuse because of the score" and "refuse everything". If the best cut-off is "refuse everything", the yes or no score is not good enough at your price. Fix that before you go on.
 
 The development scores can be too kind, because the cut-off was picked on the same questions. Use them to find problems, not to report.
 
-Now read the answers in `results/dev.json`. Blame the **first** step that broke, as in [lesson 7.15](15-testing-rag.md):
+Now read the answers in `code/project_assistant/results/dev.json`. Blame the **first** step that broke, as in [lesson 7.15](15-testing-rag.md):
 
 | What you see | Look at |
 |---|---|
@@ -185,7 +185,7 @@ When you are happy with the settings, stop. Then:
 python code/project_assistant/evaluate.py dev-v2.0.json test
 ```
 
-The script uses the saved model and cut-off. It scores both systems on 100 questions of each kind (fewer if you removed some in step 2), and prints each line of the pass mark. If `results/test.json` already exists, it refuses to run.
+The script uses the saved model and cut-off. It scores both systems on 100 questions of each kind (fewer if you removed some in step 2), and prints each line of the pass mark. If `code/project_assistant/results/test.json` already exists, it refuses to run.
 
 The split uses a new seed, but some of these questions may still have appeared in lessons 7.9 and 7.15, and the yes or no check in step 4 was picked because it did well there. So the test is not completely fresh. For a stricter one, write your own questions.
 
@@ -267,7 +267,7 @@ It uses the cut-off from `settings.json`. If there is no such file, it uses 0, w
 - `context` is the full paragraph with the answer, copied exactly. For a question with no answer, use the closest paragraph.
 - `answers` lists every wording that you accept.
 
-Move `settings.json`, `no_answer_questions.csv` and `results/` out of the way, then run the same three commands with `my_docs` in place of `dev-v2.0.json`.
+Move `settings.json`, `no_answer_questions.csv` and `results/` out of `code/project_assistant/`, then run the same three commands with `my_docs` in place of `dev-v2.0.json`.
 
 Take the questions from real users if you can: emails, tickets, search logs. Remove private details. Collect at least 50 with an answer and 50 without, and remember that the ranges will be wide. Good no-answer questions are close to the topic, like the opened box. "What is the capital of France?" is too easy to refuse.
 
