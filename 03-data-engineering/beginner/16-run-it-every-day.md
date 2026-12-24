@@ -125,6 +125,8 @@ def days_to_run(last_good, today):
     return days
 ```
 
+(`:=` stores the new day and compares it in the same line.)
+
 By hand: the last good day is 7 January, and today is the 12th. So 8, 9, 10 and 11 January are due. The 12th is not, because it is not over. If you loaded it at 06:30, you would get a few orders of the early morning and call the day complete.
 
 `today` is an argument here as well. The program reads the clock in one place, at the very start, and it reads the shop's clock and not that of the computer.
