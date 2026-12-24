@@ -6,13 +6,11 @@ The owner of a reading app writes to you:
 
 You will hand in two things: a design document that the owner can read, and a simulation that tests it, including three bad days. The pass mark is fixed before you see any score.
 
-**You need:** lessons [11.1](../beginner/01-from-request-to-design.md) to [11.11](11-learning-from-clicks.md). **Time:** about two days.
+**You need:** lessons [11.1](../beginner/01-from-request-to-design.md), [11.4](../beginner/04-sums-on-paper.md) to [11.7](../beginner/07-when-parts-fail.md), [11.10](10-two-stage-ranking.md) and [11.11](11-learning-from-clicks.md), and [11.9](09-owning-a-design.md) for step 7. **Time:** about two days.
 
 The code is in [`code/project_recommender/`](../code/project_recommender/). [`reader_app.py`](../code/project_recommender/reader_app.py) is the product and [`evaluate.py`](../code/project_recommender/evaluate.py) is the test. **Neither has been run at full size**, only on toy settings to check that the code works. So this lesson shows no scores, and the report at the end is a blank form.
 
-```bash
-pip install numpy
-```
+It needs NumPy. If you have not installed it yet, see [Set up once](../README.md#setup).
 
 ## What is already written
 
@@ -210,6 +208,8 @@ For part 7, start from this table and fill in the last column yourself:
 
 The second row is the dangerous one, because nothing crashes.
 
+Then put your three largest guesses in a list, as in lesson [11.9](09-owning-a-design.md): the value, a low and a high one, how you will measure it, by when, and what changes if it is wrong. The share of visits that the cache covers belongs in it.
+
 ## The report
 
 Copy this form and fill it in from your runs.
@@ -245,7 +245,7 @@ If a mark fails, report the failure. You may go back to `dev` and improve, but t
 | Points | For |
 |---|---|
 | 20 | Sums are shown, with units, and match the script |
-| 15 | Assumptions are marked, and the one that matters most is named |
+| 15 | Assumptions are marked, and the three that matter most are in a list, each with a way to measure it and a date |
 | 20 | Two real options, each with its best case, and a clear choice |
 | 15 | The pass mark was fixed first, and the test ran once |
 | 20 | The failure plan says what readers see and who acts |
