@@ -186,7 +186,7 @@ Choose the model and the version. If your best candidate is the group rate, choo
 
 > `python code/project_bookings/project.py locked --model logistic`
 
-or `boosting`. The step writes `results/locked_model.json` and refuses to run a second time. Read three things.
+or `boosting`. The step writes `code/project_bookings/results/locked_model.json` and refuses to run a second time. Read three things.
 
 **The main number** for the group rate, the first model and your last version.
 
