@@ -1,6 +1,6 @@
 # 1.14 What a Commit Stores
 
-Git keeps the history of a project. Many people learn five git commands by heart and then get stuck the first time something looks odd. This lesson goes the other way: first what git writes on your disk, then the commands. There are only three kinds of object to know, and you will build them yourself in Python.
+Git keeps the history of a project. Many people learn five git commands by heart and then get stuck the first time something looks odd. This lesson goes the other way: first what git writes on your disk, then the commands. There are only three kinds of object to know, and you can build them yourself in Python.
 
 By the end you will be able to:
 
@@ -125,7 +125,9 @@ So if two people have the same 40 characters for their newest commit, they have 
 
 Two limits. A commit name does not prove **who** wrote it: name and email are whatever the author typed into the settings. And SHA-1 is old. Researchers showed a real collision, two contents with the same hash, in 2017. Git now uses a version that is protected against that attack, and it [can use SHA-256 instead](https://git-scm.com/docs/hash-function-transition) (checked on 23 December 2026).
 
-## 4. Build it
+## 4. Build it (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 [`code/tiny_git.py`](../code/tiny_git.py) writes real objects. They go into a temporary folder, in the same layout that git uses: the first 2 characters of the name are a folder, the other 38 are the file.
 
@@ -323,7 +325,7 @@ git rev-parse HEAD:spending.csv HEAD~3:spending.csv
 
 **4. Three places.** `notes.txt` is committed with the text "a". You change it to "b" and add it. Then you change it back to "a". What do `git diff --staged`, `git diff` and `git diff HEAD` show? (Answer: from "a" to "b", from "b" to "a", and nothing. If you commit now, "b" is saved.)
 
-**5. Harder: a damaged object.** In a copy of `tiny_git.py`, store a blob, then replace the file with `zlib.compress(object_bytes("blob", b"other\n"))` under the old name. What does `read_object` do? Why could a normal file system not notice this? (Answer: it raises `ValueError`, because the hash of the content is not the name. A normal file name has no connection with the content.)
+**5. Harder: a damaged object (optional).** In a copy of `tiny_git.py`, store a blob, then replace the file with `zlib.compress(object_bytes("blob", b"other\n"))` under the old name. What does `read_object` do? Why could a normal file system not notice this? (Answer: it raises `ValueError`, because the hash of the content is not the name. A normal file name has no connection with the content.)
 
 ## Check yourself
 
