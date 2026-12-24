@@ -157,6 +157,12 @@ Whisper was trained on 680,000 hours of sound from the internet. It reads fixed 
 
 A third design feeds the sound vectors into a large language model, often through a projector as in 7.23. [Qwen3-ASR](https://arxiv.org/abs/2601.21337) (2026) is one example. (**ASR** is automatic speech recognition.)
 
+The three designs share the sound encoder and differ in what comes after it.
+
+![Three rows from sound to text: CTC, an encoder with a decoder, and an encoder with a language model](../images/three-speech-designs.svg)
+
+Look at what writes the text: a rule that must follow the frames, a small decoder, or a whole language model.
+
 | | CTC or transducer | Encoder-decoder | Encoder plus language model |
 |---|---|---|---|
 | Speed | highest | lower, one token at a time | lower, and more memory |
@@ -254,7 +260,7 @@ The raw sound has $24{,}000 \times 16 = 384{,}000$, about 350 times more. Still,
 
 To answer a spoken question, you can build a chain: speech to text, a language model, text to speech. The text in the middle loses the tone. "Fine." can be happy or furious.
 
-**Any-to-any** models take text, pictures and sound in and write text and sound out. In [Qwen3-Omni](https://arxiv.org/abs/2509.17765) one part, the Thinker, writes text. A second part, the Talker, reads that text and the Thinker's inner vectors for the sound and pictures it was given, and writes audio tokens. Moshi handles its own voice and the user's as two parallel streams.
+**Any-to-any** models take text, pictures and sound in and write text and sound out. In [Qwen3-Omni](https://arxiv.org/abs/2509.17765) one part, the Thinker, writes text. A second part, the Talker, reads that text and the Thinker's inner vectors for the sound and pictures it was given, and writes audio tokens. Moshi handles its own voice and the user's as two parallel streams. Lesson [7-NEW-2](../advanced/NEW-2-models-that-draw-and-speak.md) draws the parts of such a model.
 
 Do such models really use the tone? Two studies from 2026 looked. [One](https://arxiv.org/abs/2602.17598) found that in most common uses, speech language models behave like an expensive chain, and that in strong noise they did worse than the chain. [The other](https://arxiv.org/abs/2605.27772) made clips where the words and the voice disagree, and the models mostly believed the words.
 
