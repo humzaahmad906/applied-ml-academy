@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 35 920 415" width="920" height="415" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+<title id="t">Six steps of evidence before everybody uses a system</title>
+<desc id="d">Six steps rise from left to right: test set, replay, simulation, shadow, limited, everybody. Under each step stands what it shows and what it cannot show. In the first four steps nobody acts on the system's answers. In the last two, mistakes reach people.</desc>
+<rect width="920" height="470" fill="#fff"/>
+<rect x="20" y="190" width="140" height="40" fill="#e8f1ec" stroke="#2f7d5b" stroke-width="1.8"/>
+<text x="90.0" y="215" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">1. Test set</text>
+<text x="90.0" y="262" text-anchor="middle" font-weight="bold" fill="#2f7d5b">shows</text>
+<text x="90.0" y="282" text-anchor="middle" fill="#111">the model knows</text>
+<text x="90.0" y="300" text-anchor="middle" fill="#111">pictures like these</text>
+<text x="90.0" y="337" text-anchor="middle" font-weight="bold" fill="#b4533c">cannot show</text>
+<text x="90.0" y="357" text-anchor="middle" fill="#111">what happens</text>
+<text x="90.0" y="375" text-anchor="middle" fill="#111">next week</text>
+<rect x="167" y="162" width="140" height="68" fill="#e8f1ec" stroke="#2f7d5b" stroke-width="1.8"/>
+<text x="237.0" y="187" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">2. Replay</text>
+<text x="237.0" y="262" text-anchor="middle" font-weight="bold" fill="#2f7d5b">shows</text>
+<text x="237.0" y="282" text-anchor="middle" fill="#111">the whole program</text>
+<text x="237.0" y="300" text-anchor="middle" fill="#111">copes with old days</text>
+<text x="237.0" y="337" text-anchor="middle" font-weight="bold" fill="#b4533c">cannot show</text>
+<text x="237.0" y="357" text-anchor="middle" fill="#111">how people react</text>
+<text x="237.0" y="375" text-anchor="middle" fill="#111">to its answers</text>
+<rect x="314" y="134" width="140" height="96" fill="#e8f1ec" stroke="#2f7d5b" stroke-width="1.8"/>
+<text x="384.0" y="159" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">3. Simulation</text>
+<text x="384.0" y="262" text-anchor="middle" font-weight="bold" fill="#2f7d5b">shows</text>
+<text x="384.0" y="282" text-anchor="middle" fill="#111">it copes with cases</text>
+<text x="384.0" y="300" text-anchor="middle" fill="#111">too rare or dangerous</text>
+<text x="384.0" y="337" text-anchor="middle" font-weight="bold" fill="#b4533c">cannot show</text>
+<text x="384.0" y="357" text-anchor="middle" fill="#111">what the simulator</text>
+<text x="384.0" y="375" text-anchor="middle" fill="#111">does not know</text>
+<rect x="461" y="106" width="140" height="124" fill="#e8f1ec" stroke="#2f7d5b" stroke-width="1.8"/>
+<text x="531.0" y="131" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">4. Shadow</text>
+<text x="531.0" y="262" text-anchor="middle" font-weight="bold" fill="#2f7d5b">shows</text>
+<text x="531.0" y="282" text-anchor="middle" fill="#111">it works on today's</text>
+<text x="531.0" y="300" text-anchor="middle" fill="#111">camera and items</text>
+<text x="531.0" y="337" text-anchor="middle" font-weight="bold" fill="#b4533c">cannot show</text>
+<text x="531.0" y="357" text-anchor="middle" fill="#111">what happens when</text>
+<text x="531.0" y="375" text-anchor="middle" fill="#111">somebody obeys it</text>
+<rect x="608" y="78" width="140" height="152" fill="#f6e9e4" stroke="#b4533c" stroke-width="1.8"/>
+<text x="678.0" y="103" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">5. Limited</text>
+<text x="678.0" y="262" text-anchor="middle" font-weight="bold" fill="#2f7d5b">shows</text>
+<text x="678.0" y="282" text-anchor="middle" fill="#111">people and system</text>
+<text x="678.0" y="300" text-anchor="middle" fill="#111">work together</text>
+<text x="678.0" y="337" text-anchor="middle" font-weight="bold" fill="#b4533c">cannot show</text>
+<text x="678.0" y="357" text-anchor="middle" fill="#111">rare harm, and</text>
+<text x="678.0" y="375" text-anchor="middle" fill="#111">the other desks</text>
+<rect x="755" y="50" width="140" height="180" fill="#f6e9e4" stroke="#b4533c" stroke-width="1.8"/>
+<text x="825.0" y="75" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">6. Everybody</text>
+<text x="825.0" y="262" text-anchor="middle" font-weight="bold" fill="#2f7d5b">shows</text>
+<text x="825.0" y="282" text-anchor="middle" fill="#111">what it is</text>
+<text x="825.0" y="300" text-anchor="middle" fill="#111">really worth</text>
+<text x="825.0" y="337" text-anchor="middle" font-weight="bold" fill="#b4533c">cannot show</text>
+<text x="825.0" y="357" text-anchor="middle" fill="#111">that next month</text>
+<text x="825.0" y="375" text-anchor="middle" fill="#111">will be the same</text>
+<g stroke="#444" stroke-width="1.5" fill="none"><path d="M20 398V408H601V398"/><path d="M608 398V408H895V398"/></g>
+<g text-anchor="middle" font-size="14" fill="#444"><text x="310" y="432">nobody acts on its answers</text><text x="751" y="432">its mistakes reach people</text></g>
+</svg>
