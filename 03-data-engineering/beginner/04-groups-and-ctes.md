@@ -204,7 +204,7 @@ ORDER BY paid_pence DESC, place;
 
 It reads from top to bottom. The comment on each step gives its grain, and I recommend that habit more than any other in this lesson. When a total is wrong, replace the last `SELECT` with `SELECT * FROM paid_orders` and look at the step. By hand, that step has five rows, and their values add up to 11600.
 
-A CTE exists only while its query runs. If ten queries need `order_values`, it should become a stored model with tests of its own, as in lesson 3.20.
+A CTE exists only while its query runs. If ten queries need `order_values`, save it in the database under its own name, with tests, as in lesson 3.20.
 
 ### Empty days: a calendar
 
@@ -260,7 +260,7 @@ Web shops often store an event as **JSON**, a text with named values and lists. 
 | 2 | `{"channel": "web", "items": [{"product_id": 11, "qty": 3}]}` |
 | 3 | `{"items": []}` |
 
-Two operators reach inside. `body ->> 'channel'` gives a plain value, `app`. `body -> 'items'` gives a piece of JSON, so that you can go on from there. To count products, the list must become rows. In SQLite, `json_each` does that:
+Two operators reach inside. `body ->> 'channel'` gives a plain value, `app`. `body -> 'items'` gives a piece of JSON, so that you can go on from there. To count products, the list must become rows. In SQLite, `json_each` does that, with one row per item and the item in `value`. In `'$.items'`, `$` is the whole text and `.items` the key:
 
 ```sql
 SELECT b.basket_id, b.body ->> 'channel' AS channel,
@@ -276,9 +276,9 @@ The grain is now one row per item, and the old traps are back. By hand:
 
 A third trap is new. Basket 3 has no `channel`, so you get NULL. If you type `'chanel'`, you get NULL for **every** row, and no error. A normal column with a wrong name would stop the query.
 
-PostgreSQL has [the same two operators](https://www.postgresql.org/docs/current/functions-json.html), and `jsonb_array_elements(body -> 'items')` for the list. There `->>` always returns text, and as text `'10'` is smaller than `'9'`. So write `(value ->> 'qty')::int`. Choose the type `jsonb`, which [can be indexed](https://www.postgresql.org/docs/current/datatype-json.html), and not `json`, which keeps the text as it was typed. In SQLite the operators need [version 3.38 or newer](https://www.sqlite.org/json1.html) (all checked December 2026).
+PostgreSQL has [the same two operators](https://www.postgresql.org/docs/current/functions-json.html), and `jsonb_array_elements(body -> 'items')` for the list. There `->>` always returns text, and as text `'10'` is smaller than `'9'`. So write `(value ->> 'qty')::int`, which turns it into a whole number. Choose the type `jsonb`, which [can be searched quickly with an index](https://www.postgresql.org/docs/current/datatype-json.html), and not `json`, which keeps the text as it was typed. In SQLite the operators need [version 3.38 or newer](https://www.sqlite.org/json1.html) (all checked December 2026).
 
-**When to keep JSON.** Store the raw event as it came, since its shape may change without notice. But whatever you filter, join or add up often belongs in a real column, with a type and a `NOT NULL`. Pull it out once, in one place.
+**When to keep JSON.** Store the raw event as it came, since its shape may change without notice. But whatever you filter, join or add up often belongs in a real column, with a type and a rule against missing values. Pull it out once, in one place.
 
 ## 8. Build GROUP BY with a dictionary (optional)
 
@@ -319,9 +319,9 @@ A report like this can be checked in two directions:
 
 A control total from the same steps would prove nothing. It would repeat the same mistake and agree with it.
 
-> Run it yourself: `python groups_lab.py` (from the `code/` folder)
+> Run it yourself: `python code/groups_lab.py` (from the folder `03-data-engineering/`)
 
-The script prints the daily sales of the tiny shop first. Compare them with the eight numbers above. Then it checks the report on three shops, and shows the simple query from section 1 as the baseline.
+The script prints the daily sales of the tiny shop first. Compare them with the eight numbers above. Then it checks the report on three shops, and shows the simple query from section 1 for comparison.
 
 How to read it:
 
