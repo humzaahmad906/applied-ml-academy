@@ -25,7 +25,7 @@ The code is in [`code/project_cart/`](../code/project_cart/). [`cart.py`](../cod
 
 ## 1. The world
 
-The floor is the 5 by 5 grid of lesson 5.12, with its three walls. Rows and columns count from 0.
+The floor is the 5 by 5 grid of lesson 5.12, with its three walls. Rows and columns count from 0. The shelf of this project stands nearer than the one in lesson 5.1: 6 moves from the desk, not 8.
 
 ```text
 D  .  .  .  C        D  desk, cell (0, 0)
