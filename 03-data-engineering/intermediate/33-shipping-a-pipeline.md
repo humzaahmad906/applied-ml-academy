@@ -109,7 +109,7 @@ Here are six changes that somebody might propose. Cover the right column, and wr
 
 **The new name.** The test database is created from the new code, so the table has the new column and the insert works. Only the list of promised columns knows that somebody reads the old name.
 
-**INSERT without DELETE.** One run gives the right five rows. Two runs give ten. Gates 1, 2 and 4 run each day once and see nothing. A key on `(day, city)` in the table would turn the silent doubling into an error, but also only on the second run.
+**INSERT without DELETE.** One run gives the right five rows. Two runs give ten. Gate 1 runs nothing, gates 2 and 4 run each day once, and none of them sees it. A key on `(day, city)` in the table would turn the silent doubling into an error, but also only on the second run.
 
 **PAID.** The tiny shop was written by us, and we did not know that such rows exist. Only real data knows.
 
@@ -143,19 +143,19 @@ jobs:
       - run: uv run python code/ship_lab.py check v1   # the double run, in memory
 ```
 
-We wrote this file from the documentation and have not run it. [Lesson 1.20](../../01-python-software-engineering/20-automatic-checks.md) explains every line: the permissions, the long numbers behind `@`, `--locked`, and how to make the check *required*. The last line is the only new one. In your project it calls your own double run. It ends with exit code 1 if a gate complains, and that is all GitHub looks at.
+We wrote this file from the documentation and have not run it. [Lesson 1.20](../../01-python-software-engineering/20-automatic-checks.md) explains every line: the permissions, the long numbers behind `@`, `--locked`, and how to make the check *required*. The last line is the only new one. In your project it calls your own double run. It ends with exit code 1 if a gate complains, and that is all GitHub looks at. In the lab, gate 1 is a small check of our own that stands in for `ruff`.
 
-**In a dbt project** (lesson 3.20) the CI job builds into a schema of its own, and only what changed and what comes after it:
+**In a dbt project** (lesson 3.20) the CI job builds into a schema of its own (a named group of tables), and only what changed and what comes after it:
 
 ```bash
 dbt build --select "state:modified+" --defer --state path/to/prod/artifacts
 ```
 
-`state:modified` compares your project with [the manifest of an earlier version](https://docs.getdbt.com/reference/node-selection/methods), which you give with `--state`. The `+` adds everything downstream (read on 24 December 2026).
+`state:modified` compares your project with [the manifest of an earlier version](https://docs.getdbt.com/reference/node-selection/methods), which you give with `--state`. The `+` adds everything downstream, and `--defer` reads the unchanged parents from production. We read this on 24 December 2026 and did not run it.
 
 **Where does gate 4 run?** Not on a normal CI machine. It needs real rows, and the code in a pull request can do anything with the rows it gets. Run it next to production, with a role that may read the raw tables and write only to a `shadow` schema, after a person has read the code.
 
-On GitHub you can put this behind an **environment**. An environment can [ask for an approval](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) before a job starts, allow only certain branches, and hold secrets that only its own jobs can read. On the Free plan it works only for public repositories. Private ones need Pro or Team (read on 24 December 2026). Check your plan before you rely on it.
+On GitHub you can put this behind an **environment**. An environment can [ask for an approval](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) before a job starts, allow only certain branches, and hold secrets that only its own jobs can read. Check your plan before you rely on it (read on 24 December 2026). In a private repository, environments and their secrets need Pro, Team or Enterprise. Asking for an approval needs more: on Free, Pro and Team it works only in public repositories.
 
 ## 5. What do we ship?
 
@@ -188,7 +188,7 @@ The way out is a third state of the table, with **both columns**. Old code works
 
 1. **Add** the column `sales_pence`. The old job goes on writing `total`, and the new column stays empty.
 2. **Fill both.** Release a job that writes both columns. *Then* fill the old rows with `sales_pence = total`, and check that the two are equal in every row.
-3. **Move the readers**, one after the other. Lineage tells you who they are.
+3. **Move the readers**, one after the other. Lineage (lesson 3.20) tells you who they are.
 4. **Remove.** When nobody has read `total` for a while, release a job that no longer writes it. After that, drop the column.
 
 The order inside step 2 matters. If you fill the old rows first and release the job a day later, the night in between is written by the old job, and its rows are empty in the new column. A reader who has moved then sees missing sales.
