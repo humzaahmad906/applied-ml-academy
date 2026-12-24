@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#22303c" role="img" aria-labelledby="t d">
+  <title id="t">Four questions, nine faults</title>
+  <desc id="d">A tree. First question: does the Service have ready addresses? If yes, ask how a call fails: refused means a wrong target port, silence means a network policy. If no, ask whether there are pods. If there are none, the quota is used up. If there are some, their status separates six faults: no node, image, memory, program, not ready, and a Service that selects nothing.</desc>
+  <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#55626e"/></marker></defs>
+  <rect width="760" height="470" fill="#ffffff"/>
+  <g fill="#cfe0f0" stroke="#2f6fa8">
+    <rect x="20" y="108" width="150" height="62" rx="6"/>
+    <rect x="240" y="39" width="150" height="52" rx="6"/>
+    <rect x="240" y="160" width="150" height="52" rx="6"/>
+    <rect x="240" y="309" width="150" height="52" rx="6"/>
+  </g>
+  <g text-anchor="middle" font-weight="bold">
+    <text x="95" y="134">Ready addresses</text><text x="95" y="153">on the list?</text>
+    <text x="315" y="70">How does a call fail?</text>
+    <text x="315" y="191">Are there pods?</text>
+    <text x="315" y="331">What does each</text><text x="315" y="349">pod say?</text>
+  </g>
+  <g fill="#fde7cf" stroke="#c8761a">
+    <rect x="560" y="20" width="180" height="34" rx="6"/><rect x="560" y="70" width="180" height="34" rx="6"/>
+    <rect x="560" y="169" width="180" height="34" rx="6"/>
+    <rect x="560" y="219" width="180" height="34" rx="6"/><rect x="560" y="259" width="180" height="34" rx="6"/>
+    <rect x="560" y="299" width="180" height="34" rx="6"/><rect x="560" y="339" width="180" height="34" rx="6"/>
+    <rect x="560" y="379" width="180" height="34" rx="6"/><rect x="560" y="419" width="180" height="34" rx="6"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="650" y="42">wrong target port</text><text x="650" y="92">network policy</text>
+    <text x="650" y="191">quota is used up</text>
+    <text x="650" y="241">no node fits</text><text x="650" y="281">image cannot be pulled</text>
+    <text x="650" y="321">too much memory</text><text x="650" y="361">program ends</text>
+    <text x="650" y="401">not ready</text><text x="650" y="441">Service selects nothing</text>
+  </g>
+  <g stroke="#55626e" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M170 128H205V65H236"/><path d="M170 150H205V186H236"/><path d="M315 212V305"/>
+    <path d="M390 56H410V37H556"/><path d="M390 74H410V87H556"/><path d="M390 186H556"/>
+    <path d="M390 335H410V236H556"/><path d="M410 276H556"/><path d="M410 316H556"/>
+    <path d="M410 335V436H556"/><path d="M410 356H556"/><path d="M410 396H556"/>
+  </g>
+  <g fill="#55626e" font-size="12">
+    <text x="211" y="59">yes</text><text x="211" y="180">no</text><text x="323" y="262">yes</text>
+    <text x="418" y="31">refused</text><text x="418" y="81">silence</text><text x="418" y="180">none</text>
+    <text x="418" y="230">Pending</text><text x="418" y="270">ImagePullBackOff</text>
+    <text x="418" y="310">137, OOMKilled</text><text x="418" y="350">other exit code</text>
+    <text x="418" y="390">Running, 0/1</text><text x="418" y="430">Running, 1/1</text>
+  </g>
+</svg>
