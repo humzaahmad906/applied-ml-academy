@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" width="860" height="430" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The same transformer twice. Left, with a causal mask it predicts one next token. Right, without the mask it fills all covered tokens at once.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="860" height="430" fill="#ffffff"/>
+<text x="30" y="30" font-size="18" fill="#0f172a" text-anchor="start" font-weight="bold">Left to right</text>
+<rect x="30" y="130" width="380" height="180" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="50" y="162" font-size="15" fill="#0f172a" text-anchor="start">transformer, 6 blocks</text>
+<text x="50" y="225" font-size="14" fill="#475569" text-anchor="start">each token sees</text>
+<text x="50" y="245" font-size="14" fill="#475569" text-anchor="start">earlier ones</text>
+<rect x="270" y="170" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="300" y="170" width="30" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="330" y="170" width="30" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="360" y="170" width="30" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="270" y="200" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="300" y="200" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="330" y="200" width="30" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="360" y="200" width="30" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="270" y="230" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="300" y="230" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="330" y="230" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="360" y="230" width="30" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="270" y="260" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="300" y="260" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="330" y="260" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="360" y="260" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="30" y="355" width="89" height="40" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="74.5" y="380.0" font-size="15" fill="#0f172a" text-anchor="middle">Lily</text>
+<path d="M74.5 355 V313" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="127" y="355" width="89" height="40" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="171.5" y="380.0" font-size="15" fill="#0f172a" text-anchor="middle">found</text>
+<path d="M171.5 355 V313" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="224" y="355" width="89" height="40" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="268.5" y="380.0" font-size="15" fill="#0f172a" text-anchor="middle">the</text>
+<path d="M268.5 355 V313" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="321" y="355" width="89" height="40" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="365.5" y="380.0" font-size="15" fill="#0f172a" text-anchor="middle">key</text>
+<path d="M365.5 355 V313" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="321" y="62" width="89" height="40" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="365.5" y="87.0" font-size="15" fill="#0f172a" text-anchor="middle">by</text>
+<path d="M365.5 130 V105" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="307" y="87" font-size="14" fill="#475569" text-anchor="end">one new token</text>
+<text x="220" y="417" font-size="13" fill="#475569" text-anchor="middle">tokens in</text>
+<text x="450" y="30" font-size="18" fill="#0f172a" text-anchor="start" font-weight="bold">Diffusion</text>
+<rect x="450" y="130" width="380" height="180" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="470" y="162" font-size="15" fill="#0f172a" text-anchor="start">transformer, 6 blocks</text>
+<text x="470" y="225" font-size="14" fill="#475569" text-anchor="start">each token</text>
+<text x="470" y="245" font-size="14" fill="#475569" text-anchor="start">sees all</text>
+<rect x="690" y="170" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="720" y="170" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="750" y="170" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="780" y="170" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="690" y="200" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="720" y="200" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="750" y="200" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="780" y="200" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="690" y="230" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="720" y="230" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="750" y="230" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="780" y="230" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="690" y="260" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="720" y="260" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="750" y="260" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="780" y="260" width="30" height="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="687" y="167" width="126" height="126" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+<rect x="771" y="141" width="42" height="20" rx="10" fill="#be123c"/>
+<text x="792" y="155.5" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">new</text>
+<rect x="450" y="355" width="89" height="40" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="494.5" y="380.0" font-size="15" fill="#0f172a" text-anchor="middle">Lily</text>
+<path d="M494.5 355 V313" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="547" y="355" width="89" height="40" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="591.5" y="380.0" font-size="15" fill="#0f172a" text-anchor="middle">[MASK]</text>
+<path d="M591.5 355 V313" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="547" y="62" width="89" height="40" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="3"/>
+<text x="591.5" y="87.0" font-size="15" fill="#0f172a" text-anchor="middle">found</text>
+<path d="M591.5 130 V105" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="644" y="355" width="89" height="40" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="688.5" y="380.0" font-size="15" fill="#0f172a" text-anchor="middle">the</text>
+<path d="M688.5 355 V313" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="741" y="355" width="89" height="40" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="785.5" y="380.0" font-size="15" fill="#0f172a" text-anchor="middle">[MASK]</text>
+<path d="M785.5 355 V313" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="741" y="62" width="89" height="40" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="3"/>
+<text x="785.5" y="87.0" font-size="15" fill="#0f172a" text-anchor="middle">key</text>
+<path d="M785.5 130 V105" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="688.5" y="79" font-size="14" fill="#475569" text-anchor="middle">all blanks</text>
+<text x="688.5" y="97" font-size="14" fill="#475569" text-anchor="middle">at once</text>
+<text x="640" y="417" font-size="13" fill="#475569" text-anchor="middle">tokens in, two of them covered</text>
+</svg>
