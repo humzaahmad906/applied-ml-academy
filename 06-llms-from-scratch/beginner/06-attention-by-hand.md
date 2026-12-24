@@ -17,7 +17,7 @@ By the end you will be able to:
 The code is [`code/attention_lab.py`](../code/attention_lab.py). It needs only NumPy and PyTorch, and no GPU.
 
 ```bash
-pip install numpy torch
+uv pip install numpy torch
 python code/attention_lab.py checks    # the hand example, and tests against PyTorch
 python code/attention_lab.py lookup    # averaging against attention on a small task
 ```
@@ -108,13 +108,15 @@ Now look at what softmax does with a gap that big, for two keys:
 | $[16, 0]$, not divided | $[0.9999999,\ 0.0000001]$ |
 | $[2, 0]$, divided by $\sqrt{64} = 8$ | $[0.881,\ 0.119]$ |
 
-Without the division, one key gets everything. Random starting numbers made that choice, and it is hard to undo, as the next section shows.
+Without the division, one key gets everything. Random starting numbers made that choice, and it is hard to undo. The next section, which is optional, shows why.
 
 Dividing by $\sqrt d$ gives the scores a variance of $d / (\sqrt d)^2 = 1$, whatever the size of the vectors.
 
 Why not divide by $d$? The variance would be $d/d^2 = 1/d$. With $d = 64$ the scores would have a standard deviation of 1/8, the weights would be almost equal, and we would start near the plain average. After training, large scores can still appear where the model needs a sharp choice.
 
-## 5. What training pushes on
+## 5. What training pushes on (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Follow the loss backwards into one score. Take one reader, with scores $s_j$ (after dividing), weights $w_j$ and output $o = \sum_j w_j v_j$. Lesson 2.23 (Softmax and its gradient) derives the slope of softmax:
 
@@ -195,7 +197,9 @@ $$
 
 The plain average of the three values is $[1.333, 1.0]$. Attention moved token 3 towards its own value, because its query matched its own key best.
 
-### Which way would training push?
+### Which way would training push? (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Suppose that for token 2 the loss would fall if the first output number were larger, say $g = [-1, 0]$. Use the formula from section 5, with $o = [0.3302, 1.3395]$:
 
