@@ -224,6 +224,10 @@ The names are placeholders. Your driver defines the real ones. The core of DRA i
 
 Stable in Kubernetes does not mean finished in the driver. In NVIDIA's operator, whole GPUs and prepared MIG parts work through DRA, while [several sharing features are still alpha](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/dra-intro-install.html) (checked on 2026-12-23). One cluster uses the old way or the new one, not both. If a count is all you need, stay with the device plugin. Look at DRA when you have mixed GPUs.
 
+![Two ways from a GPU to a pod: a device plugin reports a count, and DRA publishes properties that are matched with a claim](../images/gpu-to-pod.svg)
+
+Compare the indigo boxes: in the upper lane the store holds a number, in the lower one [it holds a description](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works/).
+
 ## 8. The lab: fake GPUs
 
 To the scheduler, a GPU is only a number on a node. So we can invent some. Kubernetes lets you [add a number of any name](https://kubernetes.io/docs/tasks/administer-cluster/extended-resource-node/) to a node. We call it `example.com/gpu`. It costs nothing and runs on a laptop.

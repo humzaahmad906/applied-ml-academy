@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Two ways from a GPU to a pod. A device plugin gives the scheduler only a count. With Dynamic Resource Allocation the driver publishes the properties of each device, and the scheduler matches them with a claim.">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#475569"/></marker><marker id="t" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b45309"/></marker></defs>
+<rect width="860" height="440" fill="#ffffff"/>
+<text x="202.0" y="24" font-size="13" text-anchor="middle" fill="#475569" font-weight="bold">on the node</text>
+<text x="481.0" y="24" font-size="13" text-anchor="middle" fill="#475569" font-weight="bold">in the store</text>
+<text x="644.0" y="24" font-size="13" text-anchor="middle" fill="#475569" font-weight="bold">choice</text>
+<text x="790.0" y="24" font-size="13" text-anchor="middle" fill="#475569" font-weight="bold">on the node again</text>
+<path d="M398 36V430M565 36V430M723 36V430" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="16" y="60" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Device plugin: a count</text>
+<rect x="16" y="90" width="72" height="60" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="52.0" y="124.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">4 GPUs</text>
+<rect x="108" y="90" width="66" height="60" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="141.0" y="124.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">driver</text>
+<rect x="194" y="90" width="92" height="60" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="240.0" y="116.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">device</text>
+<text x="240.0" y="133.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">plugin</text>
+<rect x="306" y="90" width="78" height="60" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="345.0" y="124.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">kubelet</text>
+<rect x="410" y="90" width="144" height="60" rx="7" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="482.0" y="116.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">node</text>
+<text x="482.0" y="133.0" font-size="13" text-anchor="middle" fill="#0f172a">nvidia.com/gpu: 4</text>
+<rect x="578" y="90" width="132" height="60" rx="7" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="644.0" y="116.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">scheduler</text>
+<text x="644.0" y="133.0" font-size="13" text-anchor="middle" fill="#0f172a">4 &gt;= 1 ?</text>
+<rect x="736" y="78" width="112" height="84" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="792.0" y="99.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">kubelet</text>
+<text x="792.0" y="116.0" font-size="13" text-anchor="middle" fill="#0f172a">gives one GPU</text>
+<text x="792.0" y="133.0" font-size="13" text-anchor="middle" fill="#0f172a">to the</text>
+<text x="792.0" y="150.0" font-size="13" text-anchor="middle" fill="#0f172a">container</text>
+<path d="M88 120H106" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M174 120H192" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M286 120H304" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M384 120H408" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M554 120H576" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M710 120H734" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M16 192H846" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="16" y="222" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">DRA: properties</text>
+<rect x="16" y="340" width="72" height="60" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="52.0" y="374.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">4 GPUs</text>
+<rect x="108" y="340" width="66" height="60" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="141.0" y="374.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">driver</text>
+<rect x="194" y="340" width="120" height="60" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="254.0" y="374.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">DRA driver</text>
+<rect x="410" y="334" width="144" height="72" rx="7" fill="#e0e7ff" stroke="#4338ca" stroke-width="3"/>
+<text x="482.0" y="357.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">ResourceSlice</text>
+<text x="482.0" y="374.5" font-size="13" text-anchor="middle" fill="#0f172a">80 GB, type, ...</text>
+<text x="482.0" y="391.5" font-size="13" text-anchor="middle" fill="#0f172a">for each GPU</text>
+<rect x="516" y="323" width="34" height="18" rx="9" fill="#be123c"/><text x="533" y="336.5" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="bold">new</text>
+<rect x="410" y="246" width="144" height="60" rx="7" fill="#e0e7ff" stroke="#4338ca" stroke-width="3"/>
+<text x="482.0" y="272.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">claim</text>
+<text x="482.0" y="289.0" font-size="13" text-anchor="middle" fill="#0f172a">at least 40 GB</text>
+<rect x="516" y="235" width="34" height="18" rx="9" fill="#be123c"/><text x="533" y="248.5" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="bold">new</text>
+<rect x="578" y="280" width="132" height="94" rx="7" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="644.0" y="306.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">scheduler</text>
+<text x="644.0" y="323.0" font-size="13" text-anchor="middle" fill="#0f172a">picks a device,</text>
+<text x="644.0" y="340.0" font-size="13" text-anchor="middle" fill="#0f172a">writes it into</text>
+<text x="644.0" y="357.0" font-size="13" text-anchor="middle" fill="#0f172a">the claim</text>
+<rect x="736" y="280" width="112" height="94" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="792.0" y="306.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">kubelet</text>
+<text x="792.0" y="323.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">and driver</text>
+<text x="792.0" y="340.0" font-size="13" text-anchor="middle" fill="#0f172a">prepare</text>
+<text x="792.0" y="357.0" font-size="13" text-anchor="middle" fill="#0f172a">that device</text>
+<path d="M88 370H106" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M174 370H192" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M314 370H407" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M555 276H567V312H576" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M555 370H567V344H576" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M710 327H734" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="300" y="268" font-size="13" text-anchor="middle" fill="#475569">from you, with the pod</text>
+<path d="M372 264H407" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>
