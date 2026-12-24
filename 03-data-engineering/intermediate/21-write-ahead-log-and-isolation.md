@@ -2,6 +2,8 @@
 
 In [lesson 3.6](../beginner/06-writing-and-transactions.md) we wrote BEGIN and COMMIT and trusted the database with the rest. It promised that a committed order survives a power cut, and that nobody sees half an order.
 
+A short recap: everything between BEGIN and COMMIT is one **transaction**. It happens completely or not at all. If you have not used one before, do lesson 3.6 first.
+
 This lesson shows how a database keeps those promises, and where they are smaller than most people think.
 
 By the end you will be able to:
@@ -283,7 +285,7 @@ One setting deserves care. In WAL mode with `PRAGMA synchronous = NORMAL`, SQLit
 
 A plain `BEGIN` does not reserve anything. If your first statement is a SELECT, you become a reader with a snapshot. When you later try to write, and somebody else has committed in the meantime, SQLite refuses with "database is locked" (its code is `SQLITE_BUSY_SNAPSHOT`). Repeating the UPDATE will not help, because your snapshot is still old. You must roll back and begin again.
 
-`BEGIN IMMEDIATE` takes the writer's turn at the start. If somebody else has it, you wait *before* you have read anything. Then you read fresh values. Use it for every transaction that will write. That is why `place_order` did.
+`BEGIN IMMEDIATE` takes the writer's turn at the start. If somebody else has it, you wait *before* you have read anything. Then you read fresh values. Use it for every transaction that will write. That is why `place_order`, the function from lesson 3.6 that saves an order and takes the plants out of stock, did.
 
 The lab lets the two buyers meet in a real SQLite file in four ways:
 
