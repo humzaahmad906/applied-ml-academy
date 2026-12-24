@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Nine bookings on three evenings as bars from made to ended. Seven bars cross the mark at 10:00. Booking 3 ended before it and booking 6 began after it.">
+<rect width="760" height="452" fill="#ffffff"/>
+<g font-size="13" fill="#222222">
+<text x="256" y="24" text-anchor="middle" fill="#555555">days before</text>
+<text x="426" y="24" text-anchor="middle" fill="#c2571a" font-weight="bold">10:00, we decide</text>
+<text x="562" y="24" text-anchor="middle" fill="#555555">15:00, too late</text>
+<text x="671" y="24" text-anchor="middle" fill="#555555">19:00</text>
+<rect x="8" y="44" width="739" height="112" rx="4" fill="#f6f8fa"/><text x="18" y="62" font-weight="bold">Friday 6 March</text>
+<path d="M367 44V156" stroke="#bbbbbb"/><path d="M426.3 44V156" stroke="#c2571a" stroke-width="2.5"/><path d="M562.1 44V156" stroke="#555555" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="18" y="89" fill="#222222">1  Ada</text>
+<rect x="288.5" y="78" width="384.4" height="12" rx="3" fill="#1f5fa8"/>
+<circle cx="672.9" cy="84" r="7" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="18" y="116" fill="#222222">2  Ben</text>
+<rect x="267.5" y="105" width="416.8" height="12" rx="3" fill="#1f5fa8"/>
+<circle cx="684.3" cy="111" r="7" fill="#222222" stroke="#222222" stroke-width="2"/>
+<text x="18" y="143" fill="#777777">3  Chloe</text>
+<rect x="309.5" y="132" width="42.0" height="12" rx="3" fill="#b5b5b5"/>
+<circle cx="351.5" cy="138" r="7" fill="#ffffff" stroke="#888888" stroke-width="2"/>
+<rect x="8" y="166" width="739" height="112" rx="4" fill="#f6f8fa"/><text x="18" y="184" font-weight="bold">Friday 13 March</text>
+<path d="M367 166V278" stroke="#bbbbbb"/><path d="M426.3 166V278" stroke="#c2571a" stroke-width="2.5"/><path d="M562.1 166V278" stroke="#555555" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="18" y="211" fill="#222222">4  Ada</text>
+<rect x="288.5" y="200" width="341.5" height="12" rx="3" fill="#1f5fa8"/>
+<circle cx="630.0" cy="206" r="7" fill="#222222" stroke="#222222" stroke-width="2"/>
+<text x="18" y="238" fill="#222222">5  Ben</text>
+<rect x="267.5" y="227" width="407.8" height="12" rx="3" fill="#1f5fa8"/>
+<circle cx="675.3" cy="233" r="7" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="18" y="265" fill="#777777">6  Dan</text>
+<rect x="589.2" y="254" width="108.6" height="12" rx="3" fill="#b5b5b5"/>
+<circle cx="697.8" cy="260" r="7" fill="#ffffff" stroke="#888888" stroke-width="2"/>
+<rect x="8" y="288" width="739" height="112" rx="4" fill="#f6f8fa"/><text x="18" y="306" font-weight="bold">Friday 20 March</text>
+<path d="M367 288V400" stroke="#bbbbbb"/><path d="M426.3 288V400" stroke="#c2571a" stroke-width="2.5"/><path d="M562.1 288V400" stroke="#555555" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="18" y="333" fill="#222222">7  Ben</text>
+<rect x="162.5" y="322" width="521.8" height="12" rx="3" fill="#1f5fa8"/>
+<circle cx="684.3" cy="328" r="7" fill="#222222" stroke="#222222" stroke-width="2"/>
+<text x="18" y="360" fill="#222222">8  Ada</text>
+<rect x="204.5" y="349" width="466.2" height="12" rx="3" fill="#1f5fa8"/>
+<circle cx="670.7" cy="355" r="7" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="18" y="387" fill="#222222">9  Chloe</text>
+<rect x="267.5" y="376" width="199.5" height="12" rx="3" fill="#1f5fa8"/>
+<circle cx="467.0" cy="382" r="7" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<rect x="18" y="422" width="26" height="12" rx="3" fill="#1f5fa8"/><text x="52" y="433">alive at 10:00: a row</text>
+<rect x="210" y="422" width="26" height="12" rx="3" fill="#b5b5b5"/><text x="244" y="433">not a row</text>
+<circle cx="345" cy="428" r="7" fill="#222222"/><text x="360" y="433">table stayed empty</text>
+<circle cx="510" cy="428" r="7" fill="#ffffff" stroke="#222222" stroke-width="2"/><text x="525" y="433">arrived, or table free in time</text>
+</g>
+</svg>
