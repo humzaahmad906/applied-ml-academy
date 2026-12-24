@@ -1,10 +1,10 @@
 # 6.19 Project 2: Faster and Better
 
-Since project 1 you have read about RMSNorm, RoPE, SwiGLU, grouped-query attention, fused attention and `torch.compile`. Every one of them is in modern models, and every paper that introduced one reported a gain. Your story model is not those papers. On 16 million tokens and 6 layers, some of these changes may do nothing, and one bad comparison can make a change look good when it is only a lucky seed.
+You have met RoPE (lesson 6.7), RMSNorm and SwiGLU (lesson 6.8), fused attention and `torch.compile` (lesson 6.15), and grouped-query attention (lesson 6.17). Every one of them is in modern models, and every paper that introduced one reported a gain. Your story model is not those papers. On 16 million tokens and 6 layers, some of these changes may do nothing, and one bad comparison can make a change look good when it is only a lucky seed.
 
 In this project you change the project 1 model **one idea at a time**, with the same tokens and nearly the same number of parameters, three seeds per step. For each step you report loss, speed, memory and cache size, and you say plainly when a change is inside the noise.
 
-**You need:** [project 1](../beginner/13-project-story-model.md), and lessons [6.7](../beginner/07-heads-and-rope.md), [6.8](../beginner/08-transformer-block.md), [6.15](15-fast-attention.md) and [6.17](17-smaller-attention.md). **Time:** about two days.
+**You need:** [Project 1](../beginner/13-project-story-model.md) and its three models, and lessons [6.7](../beginner/07-heads-and-rope.md), [6.8](../beginner/08-transformer-block.md), [6.14](14-an-experiment-that-answers.md), [6.15](15-fast-attention.md), [6.16](16-find-the-slow-part.md) and [6.17](17-smaller-attention.md). **Time:** about two days. If you start at this level, run Project 1's steps `data`, `bigram`, `train` (three seeds) and `score` first; on the small route that takes an afternoon.
 
 The code is in [`code/project_modern_model/modern_model.py`](../code/project_modern_model/modern_model.py). It reuses the token files, the scoring function and the settings of project 1. **It has not been run yet**, so this lesson shows no scores.
 
@@ -32,11 +32,13 @@ If the full modern model beats project 1, you know the bundle helps, but not whi
 
 Commit these before the first run.
 
-1. **Same tokens.** Every run sees the same 16,384,000 training tokens of project 1, for the same 2,000 steps, with the same batch, learning rate and schedule.
+1. **Same tokens.** Every run sees the same 16,384,000 training tokens of project 1, for the same 2,000 steps, with the same batch, learning rate and schedule. (On the small route of lesson 6.13: 4,096,000 tokens and 500 steps.)
 2. **Same size.** Every rung has a total parameter count within 1% of rung A's 5,836,032.
 3. **Three seeds.** Seeds 0, 1 and 2 for rungs A to E. Rung A's are the three models from project 1, reused.
 4. **One scorer.** Validation loss on the same 999,936 predicted tokens, by the same `val_loss` as project 1.
 5. **The noise rule** in section 4, fixed now.
+
+Write the rules on one experiment card ([lesson 6.14](14-an-experiment-that-answers.md)) before the first run, with the smallest effect your three seeds can show.
 
 Rule 1 has one weakness. Every rung uses rung A's learning rate, so a change that needs a different rate is at a disadvantage. Exercise 3 tests this.
 
@@ -119,6 +121,8 @@ For each rung it builds the model, runs 5 training steps that are not timed, the
 
 > Run it yourself: `python code/project_modern_model/modern_model.py speed`, twice. If the two runs differ by more than the gap between two rungs, that gap is timing noise. Close other programs and time more steps.
 
+To see where a rung spends its time, profile one step of it as in [lesson 6.16](16-find-the-slow-part.md), and name its slowest operator in the report.
+
 **How to read it:**
 
 - **Fused attention (F) is not faster than E.** At context 256 the attention matrix per head is only $256 \times 256$. The matrix multiplies of the feed-forward dominate, so the attention kernel has little to save. Lesson 6.15 explains why the gain grows with context. Try `CTX = 1024` in a copy of the settings to see it.
@@ -136,7 +140,7 @@ python code/project_modern_model/modern_model.py train --rung B_rmsnorm --seed 0
 
 Repeat for seeds 1 and 2, then for rungs C, D and E. Rung A is project 1, so do not train it again. For F and G one seed is enough, because they should give the same loss as E up to rounding. If seed 0 of F or G lands outside the range of E's three seeds, the script says so: train all three and look for a bug in the fused path, such as a mask that is wrong or a missing scale.
 
-That is 3 × 4 + 2 = 14 runs; plan with project 1's time per seed. If that is too much, drop a rung such as B and say so. Do not drop seeds.
+That is 3 × 4 + 2 = 14 runs; plan with project 1's time per seed. On the small route of lesson 6.13 (500 steps), the 14 runs take about 5.5 hours at the example speed of $10^{11}$ FLOP/s; with 2,000 steps about 22 hours. Run them over several nights if you must. If that is too much, drop a rung such as B and say so. Do not drop seeds.
 
 A compiled model is saved from its inner module, `_orig_mod`, so it loads into a plain `TinyLM`.
 
@@ -185,6 +189,8 @@ Copy this form into `results/report.md`.
 
 - Which rungs you keep for the final project, and the reason for each: a clear gain, or a reason you can state.
 - Which predictions were wrong.
+- The smallest effect your seeds could show (lesson 6.14), and which rungs are below it.
+- The slowest operator of the rung you profiled.
 - Whether the full ladder, E against A, is a clear gain.
 - What this test cannot tell you. Start with these: everything here is one model size and one token budget, and gains often change with scale. And every rung used rung A's learning rate.
 
