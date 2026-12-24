@@ -1,6 +1,6 @@
 # 5.29 Policy Gradients Derived
 
-In the last lesson the agent learned a value for every action and then took the best one. The policy was only a by-product. In this lesson we train the policy itself: a network that takes a state and gives a chance for each action.
+In lesson [5.13](../beginner/13-q-learning.md) the agent learned a value for every action and then took the best one. The policy was only a by-product. In this lesson we train the policy itself: a network that takes a state and gives a chance for each action.
 
 The score depends on what the world does, and we cannot differentiate the world. A short derivation gets around that, and we will do every line of it. PPO is built on it.
 
