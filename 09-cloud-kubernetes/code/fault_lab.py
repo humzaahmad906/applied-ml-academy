@@ -87,7 +87,7 @@ HEALTHY = {
         "spec": {
             "podSelector": {"matchLabels": {"app": "model"}},
             "policyTypes": ["Ingress"],
-            "ingress": [{"from": [{"podSelector": {"matchLabels": {"role": "shop"}}}], "ports": [{"port": 8080}]}],
+            "ingress": [{"from": [{"podSelector": {"matchLabels": {"role": "shop"}}}]}],
         },
     }],
     "logs": {},
@@ -355,6 +355,7 @@ def manifest(fault):
     elif fault == "policy":
         caller = {"role": "web"}
 
+    # The policy names no port. If it named 8080, a wrong target port would give silence and not "refused".
     def thing(api, kind, name, **fields):
         return {"apiVersion": api, "kind": kind, "metadata": {"name": name, "namespace": NAMESPACE}, **fields}
 
@@ -371,7 +372,7 @@ def manifest(fault):
         thing("networking.k8s.io/v1", "NetworkPolicy", "model-in", spec={
             "podSelector": {"matchLabels": {"app": "model"}},
             "policyTypes": ["Ingress"],
-            "ingress": [{"from": [{"podSelector": {"matchLabels": caller}}], "ports": [{"port": 8080}]}],
+            "ingress": [{"from": [{"podSelector": {"matchLabels": caller}}]}],
         }),
         thing("v1", "Service", "model", spec=service),
         thing("apps/v1", "Deployment", "model", spec={

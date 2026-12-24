@@ -65,6 +65,8 @@ The list of addresses sits between two worlds. In front of it are the Service's 
 - **Refused, at once:** the packet reached a pod, and nobody listens at that port. The target port is wrong.
 - **Silence:** something threw the packet away. A network policy does not know this caller.
 
+One exception: a policy may also name ports, as in lesson 9.19. Then a wrong target port is not on its list, and that gives silence too. So compare the port on the list in both cases.
+
 **No.** Then ask: **are there pods?**
 
 - **None at all.** Somebody refused to create them. Read the events of the ReplicaSet. It was the one that tried.
