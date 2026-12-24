@@ -576,7 +576,7 @@ You know only that the payment *may* have happened. Paying again could pay twice
 
 (1) Mostly a workflow, with the model reading the request and writing the reply. (2) Tools: find order, check the rule (plain code), refund. Customer from the login. (3) Limits in code: per refund, per customer and day, total per hour. (4) Above the limit, a person sees the real values and approves that one call. (5) Test the end state in the database, run each task several times, and include attacks hidden in order notes. (6) Watch wrong refunds, not only solved cases.
 
-*More: lesson 8.17 (Project 1: an agent you can trust with bookings), lesson 8.21 (Give it less power).*
+*More: lesson 8.17 (Project 2: an agent you can trust with bookings), lesson 8.21 (Give it less power).*
 </details>
 
 <details>
