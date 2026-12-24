@@ -7,7 +7,7 @@ On the laptop your own login signed the request. In the cloud the machine's iden
 By the end you will be able to:
 
 - predict whether a request will be allowed, by reading the policies
-- write a policy evaluator and use it to test your own policies
+- write a policy evaluator (optional) and use it to test your own policies
 - explain trust, roles and temporary credentials
 - give a job read access to one folder of one bucket, and prove that it has nothing else
 
@@ -188,6 +188,8 @@ The last cell is the hole. A positive test fails when the key is missing (sectio
 
 ## 6. Build the evaluator
 
+> Optional, go deeper: the code. Read on from "Ten decisions" in any case.
+
 The rules fit in a page of Python. The core of [`code/iam_lab.py`](../code/iam_lab.py) is this loop:
 
 ```python
@@ -264,6 +266,8 @@ It checks the hand example and names the statement behind each of the ten decisi
 **Google Cloud binds roles down a hierarchy** of organisation, folder, project and resource, and those add up too. A separate kind of document, the deny policy, is [checked before any allow](https://docs.cloud.google.com/iam/docs/deny-overview).
 
 ## 8. Lab: one job, one folder (AWS)
+
+> **No cloud account?** Do the part "Predict" on paper. Then run `python code/iam_lab.py --show`, which decides ten such requests without a cloud. Nothing later needs this bucket or this role.
 
 ### What this can cost
 
