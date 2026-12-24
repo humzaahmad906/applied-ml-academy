@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+  <title id="t">The path from 1.34 to 1.37</title>
+  <desc id="d">Concept drawing. The control plane climbs from 1.34 to 1.37 in three steps. The nodes stay at 1.34 until the control plane is at 1.37, which is a distance of three, the largest one allowed. Then the nodes go to 1.37 in one step.</desc>
+  <rect width="760" height="330" fill="#ffffff"/>
+  <text x="20" y="28" font-weight="bold" fill="#22303c">The control plane climbs, the nodes jump once</text>
+  <g stroke="#e3e7ea"><path d="M80 70H740M80 130H740M80 190H740M80 250H740"/></g>
+  <g font-size="12" fill="#55626e"><text x="30" y="74">1.37</text><text x="30" y="134">1.36</text><text x="30" y="194">1.35</text><text x="30" y="254">1.34</text></g>
+  <g font-size="12" fill="#55626e" text-anchor="middle"><text x="145" y="285">start</text><text x="275" y="285">step 1</text><text x="405" y="285">step 2</text><text x="535" y="285">step 3</text><text x="665" y="285">step 4</text></g>
+  <path d="M85 246H210V186H340V126H470V66H735" fill="none" stroke="#2f6f9f" stroke-width="4"/>
+  <path d="M85 254H600V74H735" fill="none" stroke="#4d8f61" stroke-width="4" stroke-dasharray="9 5"/>
+  <g stroke="#b5533c" stroke-width="1.5"><path d="M275 192V248M405 132V248M535 72V248"/></g>
+  <g font-size="12" fill="#b5533c"><text x="283" y="225">distance 1</text><text x="413" y="195">distance 2</text><text x="543" y="165">limit: 3</text></g>
+  <path d="M20 308H50" stroke="#2f6f9f" stroke-width="4"/><text x="58" y="313" font-size="12" fill="#22303c">control plane: one version at a time</text>
+  <path d="M300 308H330" stroke="#4d8f61" stroke-width="4" stroke-dasharray="9 5"/><text x="338" y="313" font-size="12" fill="#22303c">nodes: never newer, at most three versions older</text>
+</svg>
