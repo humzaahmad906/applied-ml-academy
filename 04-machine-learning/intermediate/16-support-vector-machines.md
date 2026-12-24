@@ -16,6 +16,8 @@ By the end you will be able to:
 
 The code is in [`code/svm_lab.py`](../code/svm_lab.py). Its `check` was run. The experiment was not, so this lesson states no results from it.
 
+**This lesson is an extra tool.** Nothing later in this course needs it. In a hurry, go on to [lesson 4.17](17-explanations-and-fairness.md).
+
 ## 1. The problem: too many correct borders
 
 Five customers, with one column $x$. In this lesson the labels are $-1$ and $+1$, because it makes the formulas shorter.
