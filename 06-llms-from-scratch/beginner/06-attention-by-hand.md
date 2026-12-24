@@ -161,6 +161,10 @@ $$
 
 $M$ is 0 where reading is allowed and $-\infty$ where it is not. The softmax runs along each row. For a text of $T$ tokens, $Q$, $K$ and $V$ are $T \times d$, with one row per token. The scores and weights are $T \times T$, with one row per reader. The output is $T \times d$ again.
 
+![Token vectors are multiplied by three learned matrices into queries, keys and values. Queries and keys give a table of scores, the mask removes later tokens, softmax makes weights, and the weights mix the values.](../images/attention-flow.svg)
+
+Only the three matrices at the bottom are learned; everything above them is arithmetic. The picture uses $d = 256$, as in our models. Read it from the bottom. Q and K decide who listens to whom. V does not take part in that: it waits on the right and is mixed at the end. The table of scores is the only part that grows with $T \times T$.
+
 A longer text needs no more parameters. But the score table has $T^2$ entries: 65,536 for our context of 256 tokens, and four times as many if we double the context. [Lesson 6.9](09-flops-and-memory.md) and [lesson 6.15](../intermediate/15-fast-attention.md) deal with that bill.
 
 ### Work one out by hand
