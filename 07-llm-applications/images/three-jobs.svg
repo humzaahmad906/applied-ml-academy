@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 325" width="860" height="325" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Serving a vision model has three jobs: encode the picture, read the prompt, write the answer. The encoder hands over 27.3 megabytes, the cache for the same page holds 122.7.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="860" height="325" fill="#ffffff"/>
+<rect x="15" y="60" width="85" height="70" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="57.5" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">page</text>
+<polyline points="100,95 135,95" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="135" y="60" width="130" height="70" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="200" y="91" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">encode</text>
+<text x="200" y="109" text-anchor="middle" font-size="13" fill="#0f172a">image encoder</text>
+<polyline points="265,95 370,95" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="301" y="86" text-anchor="middle" font-size="13" fill="#0f172a">27.3 MB</text>
+<line x1="346" y1="42" x2="346" y2="140" stroke="#be123c" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="346" y="34" text-anchor="middle" font-size="13" fill="#be123c">cut here</text>
+<rect x="15" y="158" width="85" height="50" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="57.5" y="188" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">text</text>
+<polyline points="100,183 370,183" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="370" y="60" width="150" height="148" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="445" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">read the prompt</text>
+<text x="445" y="148" text-anchor="middle" font-size="13" fill="#0f172a">(prefill)</text>
+<rect x="580" y="60" width="150" height="148" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="655" y="121" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">write (decode)</text>
+<text x="655" y="139" text-anchor="middle" font-size="13" fill="#0f172a">one token</text>
+<text x="655" y="157" text-anchor="middle" font-size="13" fill="#0f172a">at a time</text>
+<polyline points="730,134 765,134" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="765" y="99" width="80" height="70" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="805" y="139" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">answer</text>
+<rect x="370" y="252" width="360" height="56" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="550" y="276" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">KV cache</text>
+<text x="550" y="294" text-anchor="middle" font-size="13" fill="#0f172a">122.7 MB for the page</text>
+<polyline points="445,208 445,252" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="630,252 630,208" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="680,208 680,252" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>

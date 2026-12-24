@@ -178,6 +178,10 @@ $$
 
 The KV cache for the same page is $832 \times 147{,}456 = 122.7$ MB, 4.5 times more. So this is the cheaper place to cut. Over an example link of 1.25 GB per second, it takes 22 ms.
 
+![A page is encoded, then the prompt is read, then the answer is written; the cut lies between encoding and reading](../images/three-jobs.svg)
+
+Text requests never pass the image encoder, and the cut lies where the least data crosses.
+
 What you gain:
 
 - **Each part grows alone.** *Example:* 10 requests a second with 3 pages each are 30 pages. If your test shows that one encoder GPU handles 50 pages a second, it is 60% busy, and one is enough, however many GPUs write.
