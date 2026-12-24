@@ -2,7 +2,7 @@
 
 Suppose a classifier names 91 of 100 test pictures correctly. On its first morning above a real table it gets 60 of 100 right. Nobody has touched the weights. What do you look at first?
 
-It is not bad luck. The 95% range around 60 of 100 is about ±10 points, and 91 is far outside. Something between the test folder and the table is different. It may be the program, the camera, the light, the speed, or the mix of things on the table. Each has its own check, and most take minutes. Training again takes longer and may repair the wrong thing.
+It is not bad luck. The 95% range around 60 of 100 is about ±10 points, and 91 is far outside. Something is different. It may be the program, the camera, the light, the speed, or the mix of things on the table. Each has its own check, and most take minutes. Training again takes longer and may repair the wrong thing.
 
 By the end you will be able to:
 
@@ -55,7 +55,7 @@ If the two tensors do not agree, repair that first. If they do, you may look at 
 
 A camera gives 1280 x 720 pixels. Your detector wants 640 x 640. There are three ways:
 
-- **Squeeze** it. Every circle becomes an oval, and shoes get narrow. The network never saw such shoes.
+- **Squeeze** it. Every circle becomes an oval, and shoes get narrow.
 - **Crop** the middle. The shapes stay right, and the sides are gone.
 - **Shrink it evenly and fill the rest with grey bars.** This is called a **letterbox**. Everything is there, only smaller.
 
