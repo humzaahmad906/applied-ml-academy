@@ -38,7 +38,7 @@ The project imports what you built:
 The data is [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing) from UCI, under CC BY 4.0. We use `bank-additional-full.csv`: 41,188 rows, ordered by date, from May 2008 to November 2010 (page checked 2026-12-23). Unpack it into `data/`.
 
 ```bash
-pip install numpy pandas scikit-learn scipy
+uv pip install numpy pandas scikit-learn scipy
 ```
 
 ## Step 1: Write the pass mark first
