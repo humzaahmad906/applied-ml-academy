@@ -146,6 +146,10 @@ Cut every frame into patches and let all of them look at each other. The problem
 
 **Divided attention** does it in two steps. First each token looks at the same place in all frames: 8 tokens. Then it looks at all places in its own frame: 196 tokens. That is 204 instead of 1,568, or $1{,}568 \times 204 = 319{,}872$ pairs, about 7.7 times fewer.
 
+![All-with-all attention covers every frame at once. Divided attention looks over time first, then over space](../images/divided-attention.svg)
+
+Divided attention reaches the whole clip as well, but in two steps.
+
 | Frames | All with all | Divided | Saved |
 |---|---|---|---|
 | 8 | 2,458,624 | 319,872 | 7.7 times |
