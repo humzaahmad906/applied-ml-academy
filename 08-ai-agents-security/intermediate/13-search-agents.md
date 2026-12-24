@@ -19,7 +19,7 @@ By the end you will be able to:
 - work out by hand what a check of the results brings, and when another search is not worth it
 - test the agent fairly against simpler ways
 
-**You need:** lessons [7.6](../../07-llm-applications/beginner/06-keyword-search-bm25.md), 7.14 and [8.2](../beginner/02-the-agent-loop.md). **Time:** about 2 hours with the lab.
+**You need:** lessons [7.6](../../07-llm-applications/beginner/06-keyword-search-bm25.md), [7.14](../../07-llm-applications/intermediate/14-hard-questions.md) and [8.2](../beginner/02-the-agent-loop.md). **Time:** about 2 hours with the lab.
 
 The code is in [`code/search_agent_lab.py`](../code/search_agent_lab.py). No real model has been run for this lesson, so it reports no scores of its own. Numbers are worked by hand, are labelled examples, or come from linked papers, read on 23 December 2026.
 
