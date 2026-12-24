@@ -165,6 +165,10 @@ So work out $n$ every few minutes. When it reaches 80% of what the account is *a
 
 A page passes through these steps: store the image, put a message in the queue, open and check the file, read it with the model, test the result, save it, and then accept it or send it to a person.
 
+![A page goes through store, queue, opening, reading and tests. The result is saved before the message is deleted, and failed pages go to a side queue](../images/document-pipeline.svg)
+
+Every page ends in one of the four places in the last line, and the rest of this section is about keeping that true.
+
 ### When do you delete the message?
 
 A worker takes a message, reads the page and saves the result. A queue hides a message while someone works on it, and shows it again if it is not deleted in time. So the order of two small steps decides everything:
