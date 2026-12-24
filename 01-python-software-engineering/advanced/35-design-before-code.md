@@ -36,7 +36,7 @@ The code is [`code/design_lab.py`](../code/design_lab.py). It needs only Python.
 
 The second and the last answer decide the design.
 
-Then look at what exists. `core.py` has `over_limits`. The command with `--month` prints what is over, and `GET /totals?month=2026-03` shows it. So the limits are known already. What is missing is the *moment* of going over, and somebody who tells.
+Then look at what exists. `core.py` has `over_limits`. The command with `--month` prints what is over, and `GET /totals?month=2026-03` shows it. So the limits are known already. What is missing is somebody who tells.
 
 This also gives the cheapest option: build nothing, and let Ann look at the totals. We reject it, because Ann does not want to have to look. But we write it down.
 
@@ -63,8 +63,6 @@ In the second row, A must first move the rule out of the route, because the comm
 Do not trust the sum too much, because you chose the wishes yourself. Look at the pattern: in A, `service.py` is touched by all five wishes. In B, no file is touched by more than two. A file that changes for every reason becomes the old code of lesson 1.37.
 
 **These wishes may never come.** So do not build for them: no chat, no second language, no plug-in system. Use them only to choose where the lines go. That choice costs almost nothing today.
-
-What would change my mind: for a trial of two weeks, I would keep the rule in the route.
 
 ## 3. What does a module hide?
 
