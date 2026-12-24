@@ -82,7 +82,7 @@ Day 6 arrives twice, and we use the last delivery only. This is an agreement wit
 
 **Stop the whole batch** if the fault is about all rows. The column names must match the contract. And the median ratio of price to catalogue price must lie between 0.5 and 2. For a day in pence, the ratio is close to 1. For the same day in pounds, it is close to $1/100 = 0.01$. The median looks at the middle row, so one strange price cannot stop a day.
 
-**Hold one order** if the fault is about one row. `split_rows` finds the item with quantity 0. As in Project 1, we hold the complete order, because an order without one of its lines has a wrong total.
+**Hold one order** if the fault is about one row. `split_rows` finds the item with quantity 0. We hold the complete order, as in [Project 1](../beginner/12-project-sales-report.md), because an order without one of its lines has a wrong total.
 
 The renamed column is tempting. A program could guess that `price_pence` means `unit_price_pence`. But it could also be the price of the whole line, for all units together. So the day waits, a person asks the sender, and the answer goes into the code as an alias:
 
@@ -152,7 +152,7 @@ Which days may change? Not only 3, 4 and 5. The missing export can hold a late o
 
 ## 6. Test it
 
-> Run it yourself: `python project_pipeline/check.py` and then `python project_pipeline/check.py crash` (from `03-data-engineering/code/`)
+> Run it yourself: `python code/project_pipeline/check.py` and then `python code/project_pipeline/check.py crash`. Results go to `code/project_pipeline/out/`, called `out/` below.
 
 The first command plays the 14 days, the repair, the backfill and the rebuild. Errors for days 4, 9 and 11 are planned. Read each line:
 
@@ -179,7 +179,7 @@ Finance wants the value of **cancelled** orders per day and city, next to revenu
 5. The old rows have no value in the new column. Open `out/before` with the new code and `check.AGREED`, and backfill all 14 days. Compare again.
 6. Write the pull request: what, why, how you tested it, how to go back.
 
-If `check.py` fails although each number looks right, compare the rows. You have to make a choice.
+If `check.py` fails although each number looks right, compare the rows. Which ones are new, and did the readers agree to them? You have to make a choice.
 
 <details>
 <summary>The choice (try it first)</summary>
