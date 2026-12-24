@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">How far a fault in clean_orders reaches</title>
+<desc id="d">orders feeds clean_orders, where the fault began on 7 January. clean_orders feeds daily_sales and customer_ltv. daily_sales feeds the finance page, which finance has read. customer_ltv feeds the marketing list, from which letters were sent on 12 January. Everything except orders is touched.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="800" height="330" fill="#ffffff"/>
+<rect x="20" y="125" width="110" height="56" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="180" y="125" width="130" height="56" rx="6" fill="#fecaca" stroke="#991b1b" stroke-width="2.5"/>
+<g fill="#fde68a" stroke="#92400e" stroke-width="2"><rect x="370" y="55" width="140" height="56" rx="6"/><rect x="370" y="195" width="140" height="56" rx="6"/><rect x="570" y="55" width="140" height="56" rx="6"/><rect x="570" y="195" width="140" height="56" rx="6"/></g>
+<g stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M130 153H178"/><path d="M310 143L368 93"/><path d="M310 163L368 213"/><path d="M510 83H568"/><path d="M510 223H568"/><path d="M640 111V128"/><path d="M640 251V268"/></g>
+<g fill="#0f172a" text-anchor="middle" font-weight="bold"><text x="75" y="150">orders</text><text x="245" y="150">clean_orders</text><text x="440" y="80">daily_sales</text><text x="440" y="220">customer_ltv</text><text x="640" y="80">finance_page</text><text x="640" y="220">marketing_list</text></g>
+<g fill="#334155" text-anchor="middle" font-size="12"><text x="75" y="168">complete</text><text x="245" y="168">wrong since 7 Jan</text><text x="440" y="98">built every night</text><text x="440" y="238">built Sunday 11 Jan</text><text x="640" y="98">built every night</text><text x="640" y="238">built Monday 12 Jan</text><text x="640" y="145">finance has read the page</text><text x="640" y="285">the letters have been sent</text></g>
+<text x="20" y="24" fill="#475569" font-size="12">Red: the first bad table. Yellow: built from it after the first bad day.</text>
+<text x="20" y="315" fill="#475569" font-size="12">Tables can be built again. What people did with them can only be told.</text>
+</svg>
