@@ -14,7 +14,7 @@ By the end you will be able to:
 The results come from running [`code/three_ways_lab.py`](../code/three_ways_lab.py). It downloads a small open model, [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) (3 GB), and runs it on your own computer. It needs about 6 GB of free memory and no graphics card.
 
 ```bash
-pip install torch transformers numpy
+uv pip install torch transformers numpy
 python code/three_ways_lab.py
 ```
 
@@ -226,7 +226,7 @@ Search found the right page for only 5 of 40. The till showed 5 right values (ra
 
 The price for "the thing that turns concrete" came back as "25 pounds". That is not invented. It is a real price from another tool's page.
 
-So when a RAG system gives a wrong answer, **look at the page it was given before you touch the prompt.** Lessons 7.6 to 7.13 are about making this search better.
+So when a RAG system gives a wrong answer, **look at the page it was given before you touch the prompt.** Lessons 7.6 to 7.8 build a real search, and lessons 7.13 and 7.14 make it better.
 
 ### Teaching facts by fine-tuning
 
@@ -236,7 +236,7 @@ So when a RAG system gives a wrong answer, **look at the page it was given befor
 - **It can make the model less honest.** [Gekhman and others (2024)](https://arxiv.org/abs/2405.05904) found that models learn new facts slowly in fine-tuning, and that once they have learned them, they make up more answers.
 - **Facts change.** When a price changes, you edit one page of a handbook. In a tuned model you must train and test again.
 
-We did not run this comparison ourselves. The short rule is **RAG for facts, fine-tuning for form**, and a system can use both. Fine-tuning starts in lesson 7.29.
+We did not run this comparison ourselves. The short rule is **RAG for facts, fine-tuning for form**, and a system can use both. Fine-tuning starts in lesson 7.29, in Advanced.
 
 ### Sums
 
