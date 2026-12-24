@@ -237,6 +237,8 @@ This is its **Taylor expansion**. Put it into both formulas. The forward error s
 
 ### So make h as small as possible?
 
+> Optional, go deeper: the sums in this part. Read the first two paragraphs and the last one, which starts with "This is an estimate". Section 9 needs only those.
+
 Only on paper. A `float64`, NumPy's normal number type, keeps about 16 significant digits. After each operation the result is rounded to the nearest number it can store. The relative error of that is at most $u = 2^{-53} \approx 1.1 \times 10^{-16}$.
 
 That sounds harmless. But with a tiny $h$, $f(x+h)$ and $f(x-h)$ are nearly equal. When we subtract them, the leading digits cancel, and what remains is mostly the rounding error. Then we divide by a tiny number, which makes that error large. This is called **cancellation**.
@@ -287,7 +289,9 @@ For a short formula, use the rules on paper. To check a slope you derived, use c
 
 For millions of weights, use automatic differentiation, as in PyTorch. It applies the exact rules from this lesson to each operation in the program, so it has no $h$ to choose. Lesson 5.3 (A gradient engine from scratch) builds it.
 
-## 8. The lab: find the best step yourself
+## 8. The lab: find the best step yourself (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 The lab takes $x^3$ at $x = 2$, where the true slope is exactly 12. It tries $h = 10^{-1}, 10^{-2}, \dots, 10^{-15}$ and writes the error of both versions for each step.
 
@@ -332,9 +336,9 @@ This matters in practice, because the common activation function ReLU, $\max(0, 
 
 **3. Flat points.** Where is $x^3 - 3x$ flat, and what kind of point is each? Is either one the lowest or highest value of the whole function? (Answer: $3x^2 - 3 = 0$ at $x = -1$ and $x = 1$. At -1 the slope goes from positive to negative, so it is a top with value 2. At 1 it is a bottom with value -2. Neither is the extreme of the whole function, which falls and rises without end.)
 
-**4. Low precision.** Repeat the estimate of the best central step for $x^3$ at 2, now with `float32`, where $u = 2^{-24}$. Then change the lab to `float32` and compare. (Answer: $R = 8u \approx 4.8 \times 10^{-7}$, so $h = \sqrt[3]{R/2} \approx 0.006$. Make sure that both $x$ and $h$ are `np.float32`, or NumPy may do the sums in higher precision.)
+**4. Low precision (optional, needs the sums in section 6).** Repeat the estimate of the best central step for $x^3$ at 2, now with `float32`, where $u = 2^{-24}$. Then change the lab to `float32` and compare. (Answer: $R = 8u \approx 4.8 \times 10^{-7}$, so $h = \sqrt[3]{R/2} \approx 0.006$. Make sure that both $x$ and $h$ are `np.float32`, or NumPy may do the sums in higher precision.)
 
-**5. Choose h and defend it.** You want the slope of $x^4$ at $x = 1$ with central differences. Derive the error of the formula, add the rounding error, and find the best step. Would you accept $h = 10^{-5}$? (Answer: the estimate is $4 + 4h^2$. The values are close to 1, so the rounding error is about $u/h$ with $u = 1.1 \times 10^{-16}$. Setting $8h - u/h^2 = 0$ gives $h = \sqrt[3]{u/8} \approx 2.4 \times 10^{-6}$. At $10^{-5}$ the total is about $4 \times 10^{-10}$, on a slope of 4. That is good enough for any gradient check, so yes.)
+**5. Choose h and defend it (optional, needs the sums in section 6).** You want the slope of $x^4$ at $x = 1$ with central differences. Derive the error of the formula, add the rounding error, and find the best step. Would you accept $h = 10^{-5}$? (Answer: the estimate is $4 + 4h^2$. The values are close to 1, so the rounding error is about $u/h$ with $u = 1.1 \times 10^{-16}$. Setting $8h - u/h^2 = 0$ gives $h = \sqrt[3]{u/8} \approx 2.4 \times 10^{-6}$. At $10^{-5}$ the total is about $4 \times 10^{-10}$, on a slope of 4. That is good enough for any gradient check, so yes.)
 
 ## Check yourself
 
