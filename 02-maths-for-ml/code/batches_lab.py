@@ -1,4 +1,4 @@
-"""Lab for lesson 2.4, batches, shapes and einsum. This script has not been run yet.
+"""Lab for lesson 2.4, batches, shapes and einsum. Run on 24 December 2026: all checks passed.
 
     python code/batches_lab.py
 

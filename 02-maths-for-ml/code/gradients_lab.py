@@ -1,4 +1,4 @@
-"""Lesson 2.7, gradients. This script has not been run yet.
+"""Lesson 2.7, gradients. Run on 24 December 2026: all checks passed.
 
 Usage: python code/gradients_lab.py
 Needs only NumPy. Importing this file runs nothing.

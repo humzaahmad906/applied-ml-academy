@@ -1,4 +1,4 @@
-"""Lesson 2.10 lab: common distributions, sampling, and choosing a capacity. This script has not been run yet.
+"""Lesson 2.10 lab: common distributions, sampling, and choosing a capacity. Run on 24 December 2026: all checks passed.
 
 Run from the course folder:  python code/distributions_lab.py
 Needs NumPy and SciPy.

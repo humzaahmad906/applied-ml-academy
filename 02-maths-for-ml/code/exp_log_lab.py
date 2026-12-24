@@ -1,4 +1,4 @@
-"""Lesson 2.6: chain rule, exp, log and sigmoid. This script has not been run yet.
+"""Lesson 2.6: chain rule, exp, log and sigmoid. Run on 24 December 2026: all checks passed.
 
 Usage: python code/exp_log_lab.py
 Checks the sums in the lesson, compares two losses on one bad score, and

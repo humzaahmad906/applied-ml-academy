@@ -1,4 +1,4 @@
-"""Lesson 2.1 lab. This script has not been run yet.
+"""Lesson 2.1 lab. Run on 24 December 2026: all checks passed.
 
 It checks the hand examples, then asks how the choice of units changes
 which flat counts as "nearest". The flats are generated, not real.

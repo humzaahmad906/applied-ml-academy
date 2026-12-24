@@ -1,4 +1,4 @@
-"""Not run yet. Permutation tests from scratch, and three ways to fool yourself (lesson 2.15).
+"""Run on 24 December 2026: all checks passed. Permutation tests from scratch, and three ways to fool yourself (lesson 2.15).
 
 python code/tests_lab.py
 """

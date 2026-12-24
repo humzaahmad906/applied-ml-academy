@@ -1,4 +1,4 @@
-"""Lesson 2.5: derivatives from chords. This script has not been run yet.
+"""Lesson 2.5: derivatives from chords. Run on 24 December 2026: all checks passed.
 
 Usage: python code/derivatives_lab.py
 Checks the sums in the lesson, then shows how the error of a finite

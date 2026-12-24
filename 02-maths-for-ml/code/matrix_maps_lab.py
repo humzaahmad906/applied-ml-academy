@@ -1,4 +1,4 @@
-"""Lab for lesson 2.3, a matrix is a map. This script has not been run yet.
+"""Lab for lesson 2.3, a matrix is a map. Run on 24 December 2026: all checks passed.
 
     python code/matrix_maps_lab.py
 
