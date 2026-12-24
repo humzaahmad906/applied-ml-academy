@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Seven pieces of work with their weeks. The longest path is contracts, forecast, join and trial, 15 weeks">
+  <title>Seven pieces of work. The longest path is contracts, forecast, join, trial: 15 weeks</title>
+  <rect width="820" height="350" fill="#ffffff"/>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker>
+  </defs>
+  <g fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#g)">
+    <path d="M140 122 L229 58"/><path d="M140 142 L229 200"/><path d="M140 152 L229 270"/>
+    <path d="M400 55 L489 117"/><path d="M400 205 L489 142"/><path d="M400 275 L489 152"/>
+  </g>
+  <g fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#o)">
+    <path d="M140 130 H229"/><path d="M400 130 H489"/><path d="M610 130 H679"/>
+  </g>
+  <g fill="#e0ecff" stroke="#3b6fb6" stroke-width="1.5">
+    <rect x="230" y="30" width="170" height="50" rx="8"/>
+    <rect x="230" y="180" width="170" height="50" rx="8"/>
+    <rect x="230" y="250" width="170" height="50" rx="8"/>
+  </g>
+  <g fill="#fde8d7" stroke="#b45309" stroke-width="3">
+    <rect x="20" y="100" width="120" height="60" rx="8"/>
+    <rect x="230" y="105" width="170" height="50" rx="8"/>
+    <rect x="490" y="100" width="120" height="60" rx="8"/>
+    <rect x="680" y="100" width="120" height="60" rx="8"/>
+  </g>
+  <g text-anchor="middle" fill="#0f172a">
+    <text x="80" y="126">Contracts</text><text x="80" y="146" font-weight="bold">2 weeks</text>
+    <text x="315" y="51">Stock</text><text x="315" y="70" font-weight="bold">6 weeks</text>
+    <text x="315" y="126">Delivery forecast</text><text x="315" y="145" font-weight="bold">8 weeks</text>
+    <text x="315" y="201">Product page</text><text x="315" y="220" font-weight="bold">3 weeks</text>
+    <text x="315" y="271">Checkout</text><text x="315" y="290" font-weight="bold">4 weeks</text>
+    <text x="550" y="126">Join</text><text x="550" y="146" font-weight="bold">2 weeks</text>
+    <text x="740" y="126">Trial</text><text x="740" y="146" font-weight="bold">3 weeks</text>
+  </g>
+  <text x="410" y="333" text-anchor="middle" fill="#b45309">Longest path: 2 + 8 + 2 + 3 = 15 weeks. All the work together: 28 weeks.</text>
+</svg>
