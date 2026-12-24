@@ -9,7 +9,7 @@ By the end you will be able to:
 - measure a search engine with recall@10, MRR and nDCG
 - say when BM25 will fail, before it fails in front of a user
 
-**You need:** basic Python, and logarithms from the maths course. **Time:** about 2 hours with the lab.
+**You need:** basic Python, and what a logarithm is (lesson [2.6](../../02-maths-for-ml/beginner/06-chain-rule-exp-log.md)). **Time:** about 2 hours with the lab.
 
 All numbers in this lesson come from running [`code/bm25_lab.py`](../code/bm25_lab.py) or small checks built on it. Run it yourself and compare.
 
@@ -21,7 +21,7 @@ The dataset is the **Cranfield collection**: 1,400 short summaries of aircraft r
 
 ```bash
 git clone --depth 1 https://github.com/oussbenk/cranfield-trec-dataset
-pip install numpy nltk
+uv pip install numpy nltk
 python code/bm25_lab.py cranfield-trec-dataset
 ```
 
@@ -61,6 +61,8 @@ So we give each word a weight, called **IDF** (inverse document frequency). Let 
 $$
 \text{IDF} = \ln\left(1 + \frac{N - n + 0.5}{n + 0.5}\right)
 $$
+
+> Optional, go deeper: where the formula comes from. You can read on at "Here are real values from our data".
 
 **Where does this come from?** Start with a fair question: how much more likely is this word in a relevant document than in an irrelevant one? Let $p$ be the chance that a relevant document contains the word, and $q$ the chance that an irrelevant one does. Probability theory gives the weight as a log of odds:
 
