@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222" role="img" aria-label="Training guesses the noise at a random level; drawing walks from pure noise to a clean picture">
 <defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#445"/></marker></defs>
 <rect width="860" height="330" fill="#fff"/>
 <text x="30" y="30" font-weight="bold">Training: jump to a random level, guess the noise</text>
