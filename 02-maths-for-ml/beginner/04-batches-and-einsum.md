@@ -5,9 +5,10 @@
 By the end you will be able to:
 
 - derive why a batch goes through a layer as $XW^T$
-- say what every axis of an array means, and read `@` on arrays with three or more axes
-- turn a sentence into an `einsum` string
-- count the multiplications in a product and choose the cheaper order
+- say what every axis of an array means (optional: read `@` on arrays with three or more axes)
+- find the silent bug of $(n,)$ against $(n, 1)$
+- turn a sentence into an `einsum` string (optional)
+- count the multiplications in a product and choose the cheaper order (optional)
 
 **You need:** lesson 2.3, and lesson 1.12 (Broadcasting). **Time:** about 2 hours with the lab.
 
@@ -105,7 +106,9 @@ $$
 
 The 10 in the first is $1^2 + 0^2 + 3^2$, column one with itself. The 10 in the second is $3^2 + 1^2$, row three with itself. The equal values mean nothing. You will meet $X^TX$ in least squares ([lesson 2.18](../intermediate/18-least-squares.md)) and PCA ([lesson 2.26](../advanced/26-pca.md)).
 
-## 4. More than two axes
+## 4. More than two axes (optional)
+
+> Optional, go deeper: sections 4 to 7. You can go on with section 8. You need them in course 5, and lesson 2.20 uses one line of einsum.
 
 A sentence is a list of words, and each word is a list of numbers. A batch of sentences therefore has three axes: $(N, T, D)$, for sentence, position in the sentence, and feature.
 
@@ -124,7 +127,7 @@ Two traps wait here.
 
 **A stack of vectors looks like a matrix.** Suppose `A` holds one matrix per example, $(N, T, D)$, and `v` holds one vector per example, $(N, D)$. You want matrix $n$ times vector $n$. But `A @ v` sees two axes on `v` and treats it as **one** matrix of shape $(N, D)$, used for the whole stack. With different sizes you get an error. When $N = D$ it runs, mixes the examples together, and returns three axes where you wanted two. Write `(A @ v[:, :, None])[:, :, 0]`, which makes each vector a one-column matrix and then drops that column. NumPy 2.2 added [`np.matvec`](https://numpy.org/doc/stable/reference/generated/numpy.matvec.html) for this case. Or use the tool in the next section.
 
-## 5. Einsum: say what you mean
+## 5. Einsum: say what you mean (optional)
 
 Look again at one entry of the batched layer:
 
@@ -175,7 +178,7 @@ $$
 
 **Always write the arrow.** Without it NumPy chooses the output for you: it sums repeated letters and puts the rest in [alphabetical order](https://numpy.org/doc/stable/reference/generated/numpy.einsum.html). So `'nd,kd'` returns axes $k, n$, the transpose of what you wanted. It is the bug from section 1, back through another door.
 
-## 6. What a product costs
+## 6. What a product costs (optional)
 
 To make $AB$ from shapes $(m, n)$ and $(n, p)$ we fill $m \times p$ entries, and each needs $n$ multiplications:
 
@@ -209,7 +212,7 @@ The opposite trick is to keep a matrix in two thin pieces. If $U$ is $1000 \time
 
 `np.einsum("ij,jk,k->i", A, B, x)` has three letters of length 1000. Done in one go, it visits every combination of $i$, $j$ and $k$, a billion of them. NumPy's `optimize` argument lets it work in pairs instead, but it is [off by default](https://numpy.org/doc/stable/reference/generated/numpy.einsum.html) (checked 23 December 2026). Pass `optimize=True` with three or more inputs. `np.einsum_path` prints the order it would choose.
 
-## 7. Build it
+## 7. Build it (optional)
 
 Rule 3 says "sum the missing letters", and the whole of einsum for two inputs is that sentence as a loop. Go through every combination of all the letters. For each, multiply one number from each input and add the result to the output entry named after the arrow.
 
@@ -276,7 +279,7 @@ assert pred.shape == y.shape, (pred.shape, y.shape)
 |---|---|
 | Layer on a batch | forgotten transpose |
 | Compare examples | $X^TX$ in place of $XX^T$ |
-| A matrix per example times a vector per example | `A @ v` |
+| A matrix per example times a vector per example (section 4, optional) | `A @ v` |
 | Squared error | $(n,)$ minus $(n, 1)$ |
 | Make each row add to 1 | divide by the column sums |
 
@@ -294,15 +297,15 @@ assert pred.shape == y.shape, (pred.shape, y.shape)
 
 So the advice becomes sharper. **Test with a different length for every axis, and also compare the values with a slow version you trust.** Shape tests are cheap and worth having. They are not proof.
 
-The script also counts the multiplications for $(AB)x$ and $A(Bx)$ and times both. The ratio of times need not match the ratio of counts, since memory and parallel work matter too. If the two times are close, raise `SIZE` and look again.
+Optional, section 6: The script also counts the multiplications for $(AB)x$ and $A(Bx)$ and times both. The ratio of times need not match the ratio of counts, since memory and parallel work matter too. If the two times are close, raise `SIZE` and look again.
 
 ## 10. Where it breaks
 
 - **Equal lengths.** A batch of 32 with 32 features hides mistakes. Do not test with round, equal sizes.
 - **A batch of one.** An axis of length 1 broadcasts against anything, so a bug can pass every test on single examples and appear with the second one.
 - **`squeeze()` with no axis.** It removes every axis of length 1. With a batch of one, it removes the batch as well. Name the axis: `squeeze(axis=1)`.
-- **Einsum checks letters, not meanings.** If time and features have the same length, swapping $t$ and $d$ in the string runs without complaint.
-- **Counting is not timing.** Two orders with the same count can take different times, and a product may fail for lack of memory before it is slow.
+- **Einsum checks letters, not meanings.** (optional, section 5) If time and features have the same length, swapping $t$ and $d$ in the string runs without complaint.
+- **Counting is not timing.** (optional, section 6) Two orders with the same count can take different times, and a product may fail for lack of memory before it is slow.
 
 ## Exercises
 
@@ -314,7 +317,7 @@ The script also counts the multiplications for $(AB)x$ and $A(Bx)$ and times bot
 Add $b$ to each row of $XW^T$: $[5, 5]$, $[2, 2]$, $[8, 2]$.
 </details>
 
-**2. Letters.** `P` has shape $(N, D)$ and `C` has shape $(K, D)$: examples and cluster centres. Write the einsum for "the dot product of every example with every centre". What is the output shape and the cost?
+**2. Letters.** (optional, sections 5 and 6) `P` has shape $(N, D)$ and `C` has shape $(K, D)$: examples and cluster centres. Write the einsum for "the dot product of every example with every centre". What is the output shape and the cost?
 
 <details>
 <summary>Answer</summary>
@@ -322,7 +325,7 @@ Add $b$ to each row of $XW^T$: $[5, 5]$, $[2, 2]$, $[8, 2]$.
 `'nd,kd->nk'`, shape $(N, K)$, cost $N \times K \times D$. It is the linear layer again: a layer compares each input with each row of $W$.
 </details>
 
-**3. Sentence to string.** Images are stored as $(N, H, W, C)$: image, height, width, colour. (a) "The average colour of each image." (b) "Mix the 3 colours of every pixel into one grey value, with weights $g$ of shape $(C,)$."
+**3. Sentence to string.** (optional, sections 5 and 6) Images are stored as $(N, H, W, C)$: image, height, width, colour. (a) "The average colour of each image." (b) "Mix the 3 colours of every pixel into one grey value, with weights $g$ of shape $(C,)$."
 
 <details>
 <summary>Answer</summary>
@@ -330,7 +333,7 @@ Add $b$ to each row of $XW^T$: $[5, 5]$, $[2, 2]$, $[8, 2]$.
 (a) `'nhwc->nc'`, then divide by $H \times W$, because einsum sums and does not average. (b) `'nhwc,c->nhw'`.
 </details>
 
-**4. Order.** $A$ is $10 \times 1000$, $B$ is $1000 \times 5$, $C$ is $5 \times 1000$. Count both orders for $ABC$.
+**4. Order.** (optional, sections 5 and 6) $A$ is $10 \times 1000$, $B$ is $1000 \times 5$, $C$ is $5 \times 1000$. Count both orders for $ABC$.
 
 <details>
 <summary>Answer</summary>
@@ -355,7 +358,7 @@ In a batch each example lies on its side as a row. Turning $y = Wx$ on its side 
 </details>
 
 <details>
-<summary>What does 'bqd,btd->bqt' compute?</summary>
+<summary>(Optional.) What does 'bqd,btd->bqt' compute?</summary>
 
 For each item $b$, the dot product of every vector $q$ from the first set with every vector $t$ from the second. $d$ is summed.
 </details>
@@ -369,9 +372,9 @@ Not proven. Square matrices, equal lengths and sums over the wrong axis can all 
 ## Summary
 
 - One example is $y = Wx + b$. A batch stored as rows is $Y = XW^T + b$, because transposing a product reverses its order.
-- `@` works on the last two axes and treats the rest as a stack.
-- Einsum: name the axes, keep the ones after the arrow, sum the missing ones. Always write the arrow.
-- A product costs the lengths of all its letters multiplied together. Keep the middle result small.
+- `@` works on the last two axes and treats the rest as a stack. (optional)
+- Einsum: name the axes, keep the ones after the arrow, sum the missing ones. Always write the arrow. (optional)
+- A product costs the lengths of all its letters multiplied together. Keep the middle result small. (optional)
 - Equal lengths hide bugs. Test with different lengths, and check values as well as shapes.
 
 **Next: [2.5 Derivatives](05-derivatives.md).** A layer is now one line of code, but somebody still has to find good weights for it. For that we need to know which way is down.
