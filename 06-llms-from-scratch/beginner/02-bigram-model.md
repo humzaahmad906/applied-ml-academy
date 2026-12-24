@@ -229,12 +229,12 @@ Every language model writes with this loop. Only the step that gives the row cha
 We use **TinyStories**, short stories in very simple English written by GPT-3.5 and GPT-4 ([dataset page](https://huggingface.co/datasets/roneneldan/TinyStories), checked 23 December 2026, licence CDLA-Sharing-1.0). A small model can learn to write such stories, so the whole course fits on one computer. The training file is about 1.9 GB and the validation file about 19 MB.
 
 ```bash
-pip install numpy huggingface_hub
+uv pip install numpy huggingface_hub
 hf download roneneldan/TinyStories TinyStories-train.txt TinyStories-valid.txt \
     --repo-type dataset --local-dir data
 ```
 
-Run this from the course folder, and keep `data/` out of git.
+Run this from the course folder. The folder `data/` is already in `.gitignore`.
 
 > Run it yourself: `python code/bigram_lab.py data/TinyStories-train.txt data/TinyStories-valid.txt`
 
