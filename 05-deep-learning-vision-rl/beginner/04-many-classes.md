@@ -16,11 +16,7 @@ By the end you will be able to:
 
 **You need:** lessons 5.2 and 5.3, and matrix products from lesson 2.3 (A matrix is a map). **Time:** about 3 hours with the lab.
 
-The code is in [`code/softmax_lab.py`](../code/softmax_lab.py).
-
-```bash
-uv pip install numpy torch
-```
+The code is in [`code/softmax_lab.py`](../code/softmax_lab.py). The packages are in the [set-up of the course](../README.md#setup).
 
 ## 1. The problem
 
