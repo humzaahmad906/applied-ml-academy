@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A picture of 1280 by 720 is scaled by one half into a square of 640 with grey bars of 140 rows. A box found in the square is brought back into the wide picture.">
+<rect width="800" height="330" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker></defs>
+<rect x="15" y="85" width="256" height="144" fill="#f8fafc" stroke="#52606d"/>
+<rect x="59.0" y="113.0" width="72.0" height="72.0" rx="6" fill="#dbeafe" stroke="none"/>
+<text x="143" y="40" text-anchor="middle" font-size="14" fill="#1f2933">1. The camera picture</text>
+<text x="143" y="60" text-anchor="middle" font-size="12" fill="#1f2933">1280 x 720</text>
+<rect x="321" y="77" width="160" height="160" fill="#cbd2d9" stroke="#52606d"/>
+<rect x="321" y="112" width="160" height="90" fill="#f8fafc" stroke="#52606d"/>
+<rect x="348.0" y="129.0" width="46.0" height="46.0" rx="6" fill="#dbeafe" stroke="none"/>
+<rect x="346.0" y="127.0" width="50.0" height="50.0" fill="none" stroke="#c2410c" stroke-width="2.5"/>
+<text x="401" y="40" text-anchor="middle" font-size="14" fill="#1f2933">2. What the network sees</text>
+<text x="401" y="60" text-anchor="middle" font-size="12" fill="#1f2933">640 x 640</text>
+<text x="401" y="99" text-anchor="middle" font-size="12" fill="#1f2933">140 grey rows</text>
+<text x="401" y="224" text-anchor="middle" font-size="12" fill="#1f2933">140 grey rows</text>
+<rect x="529" y="85" width="256" height="144" fill="#f8fafc" stroke="#52606d"/>
+<rect x="573.0" y="113.0" width="72.0" height="72.0" rx="6" fill="#dbeafe" stroke="none"/>
+<rect x="569.0" y="109.0" width="80.0" height="80.0" fill="none" stroke="#c2410c" stroke-width="2.5"/>
+<text x="657" y="40" text-anchor="middle" font-size="14" fill="#1f2933">3. The box, brought back</text>
+<text x="657" y="60" text-anchor="middle" font-size="12" fill="#1f2933">1280 x 720</text>
+<path d="M275 157H316" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M485 157H524" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="143" y="262" text-anchor="middle" font-size="13" fill="#1f2933">times 0.5,</text>
+<text x="143" y="280" text-anchor="middle" font-size="13" fill="#1f2933">then add the bars</text>
+<text x="401" y="262" text-anchor="middle" font-size="13" fill="#c2410c">box: 100, 200, 300, 400</text>
+<text x="401" y="280" text-anchor="middle" font-size="12" fill="#1f2933">left, top, right, bottom</text>
+<text x="657" y="262" text-anchor="middle" font-size="13" fill="#c2410c">box: 200, 120, 600, 520</text>
+<text x="657" y="280" text-anchor="middle" font-size="13" fill="#1f2933">take off the bars, then divide by 0.5</text>
+<text x="400" y="315" text-anchor="middle" font-size="13" fill="#1f2933">Forget the bars, and the box runs from row 400 to row 800, below the edge of the picture.</text>
+</svg>
