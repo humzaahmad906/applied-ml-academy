@@ -12,7 +12,7 @@ By the end you will be able to:
 - test a pretrained forecaster on data that it cannot have seen
 - say when boosting or a naive forecast is the better choice
 
-**You need:** lessons [4.21](../intermediate/21-testing-a-forecast.md), [4.24](../intermediate/24-boosting-for-forecasts.md) and [4.25](../intermediate/25-forecast-ranges.md). **This lesson looks ahead.** It also uses neural networks in PyTorch, which are taught in lessons [5.2](../../05-deep-learning-vision-rl/beginner/02-one-neuron.md) to [5.6](../../05-deep-learning-vision-rl/beginner/06-training-loop.md). If they are new to you, go on to [4.26](../intermediate/26-project-load-forecast.md) and come back later. **Time:** about 3 hours with the lab.
+**You need:** lessons [4.21](../intermediate/21-testing-a-forecast.md), [4.24](../intermediate/24-boosting-for-forecasts.md) and [4.25](../intermediate/25-forecast-ranges.md). **This lesson needs another course.** It uses neural networks in PyTorch, which are taught in lessons [5.2](../../05-deep-learning-vision-rl/beginner/02-one-neuron.md) to [5.6](../../05-deep-learning-vision-rl/beginner/06-training-loop.md). If they are new to you, go on to [4.39](39-reviewing-the-work-of-others.md) and come back later. Nothing after this lesson needs it. **Time:** about 3 hours with the lab.
 
 The code is in [`code/neural_forecast_lab.py`](../code/neural_forecast_lab.py).
 
@@ -187,7 +187,7 @@ The score is MASE from lesson 4.21. The ranges come from `paired_range` with the
 
 > Run it yourself: `python code/neural_forecast_lab.py --electricity data/LD2011_2014.txt`
 
-This uses the 20 clients of lesson 4.24, up to September 2014, without a plan. The last three months stay locked for the project. This run has not been tried, only the generated one.
+This uses the 20 clients of lesson 4.24, up to September 2014, without a plan. The last three months belong to Project 2 ([lesson 4.26](../intermediate/26-project-load-forecast.md)), so they stay out here too. This run has not been tried, only the generated one.
 
 ## 8. The tool people use
 
@@ -216,7 +216,7 @@ Lesson 4.24 introduced Chronos. The idea: train one large model on a great numbe
 [Chronos-3](https://github.com/amazon-science/chronos-forecasting) came out this month, December 2026 (Apache-2.0). It takes plans too, and its smaller versions are meant for a CPU:
 
 ```python
-from chronos import Chronos3Pipeline            # pip install "chronos-forecasting>=3.0"
+from chronos import Chronos3Pipeline            # uv pip install "chronos-forecasting>=3.0"
 
 pipeline = Chronos3Pipeline.from_pretrained("amazon/chronos-3-small", device_map="cpu")
 forecast = pipeline.predict_df(table, future_df=next_offers, prediction_length=28,
