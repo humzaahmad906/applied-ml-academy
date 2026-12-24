@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 690" width="860" height="690" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Four open models of 2026 in one drawing style. Two have an n-gram memory, two mix linear layers with a few attention layers, all four use sparse attention and experts, and each has another residual path.">
+<rect width="860" height="690" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f172a"/></marker></defs>
+<text x="106" y="26" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">DeepSeek-V4.1-Flash</text>
+<text x="106" y="46" font-size="13" text-anchor="middle" fill="#475569">September</text>
+<rect x="50" y="62" width="142" height="32" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="121" y="83" font-size="13" text-anchor="middle" fill="#0f172a">draft, 3 layers</text>
+<rect x="6" y="112" width="202" height="32" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="107" y="133" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">scores</text>
+<rect x="6" y="166" width="202" height="322" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="144" y="153" width="60" height="26" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="174" y="171" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">x 40</text>
+<path d="M17 596 V146" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M23 596 V146" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M29 596 V146" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M35 596 V146" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M26 474 H121.0 V445" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="50" y="316" width="142" height="128" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="121" y="408.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">x 2</text>
+<text x="121" y="425.5" font-size="13" text-anchor="middle" fill="#0f172a">window of 128 only</text>
+<text x="121" y="336" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">x 38</text>
+<text x="121" y="353" font-size="13" text-anchor="middle" fill="#0f172a">window of 128 and</text>
+<text x="121" y="370" font-size="13" text-anchor="middle" fill="#0f172a">sparse attention</text>
+<path d="M50 380 H192" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M121.0 316 V298 H39" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="26" cy="298" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="26" y="303.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<path d="M26 282 H121.0 V263" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="50" y="206" width="142" height="56" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="121" y="230.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">384 experts</text>
+<text x="121" y="247.5" font-size="13" text-anchor="middle" fill="#0f172a">6 work, + 1 shared</text>
+<path d="M121.0 206 V188 H39" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="26" cy="188" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="26" y="193.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<rect x="50" y="528" width="142" height="50" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="121" y="549" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">n-gram memory</text>
+<text x="121" y="567" font-size="13" text-anchor="middle" fill="#0f172a">2 layers read it</text>
+<path d="M50 553 H37" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="6" y="596" width="202" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="107" y="618" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">embedding</text>
+<text x="107" y="656" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">residual path:</text>
+<text x="107" y="674" font-size="13" text-anchor="middle" fill="#475569">4 streams, mHC</text>
+<text x="321" y="26" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Qwen4-35B-A3B</text>
+<text x="321" y="46" font-size="13" text-anchor="middle" fill="#475569">December</text>
+<rect x="265" y="62" width="142" height="32" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="336" y="83" font-size="13" text-anchor="middle" fill="#0f172a">draft, 1 layer</text>
+<rect x="221" y="112" width="202" height="32" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="322" y="133" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">scores</text>
+<rect x="221" y="166" width="202" height="322" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="359" y="153" width="60" height="26" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="389" y="171" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">x 40</text>
+<path d="M232 596 V146" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M238 596 V146" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M244 596 V146" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M250 596 V146" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M241 474 H336.0 V445" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="265" y="316" width="142" height="128" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="336" y="408.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">x 30</text>
+<text x="336" y="425.5" font-size="13" text-anchor="middle" fill="#0f172a">Gated DeltaNet</text>
+<text x="336" y="344.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">x 10</text>
+<text x="336" y="361.5" font-size="13" text-anchor="middle" fill="#0f172a">sparse attention</text>
+<path d="M265 380 H407" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M336.0 316 V298 H254" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="241" cy="298" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="241" y="303.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<path d="M241 282 H336.0 V263" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="265" y="206" width="142" height="56" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="336" y="230.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">256 experts</text>
+<text x="336" y="247.5" font-size="13" text-anchor="middle" fill="#0f172a">8 work, + 1 shared</text>
+<path d="M336.0 206 V188 H254" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="241" cy="188" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="241" y="193.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<rect x="265" y="528" width="142" height="50" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="336" y="549" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">n-gram memory</text>
+<text x="336" y="567" font-size="13" text-anchor="middle" fill="#0f172a">1 layer reads it</text>
+<path d="M265 553 H252" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="221" y="596" width="202" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="322" y="618" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">embedding</text>
+<text x="322" y="656" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">residual path:</text>
+<text x="322" y="674" font-size="13" text-anchor="middle" fill="#475569">4 streams, gated</text>
+<text x="536" y="26" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Kimi K3.1 Pro</text>
+<text x="536" y="46" font-size="13" text-anchor="middle" fill="#475569">November</text>
+<rect x="436" y="112" width="202" height="32" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="537" y="133" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">scores</text>
+<rect x="436" y="166" width="202" height="322" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="574" y="153" width="60" height="26" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="604" y="171" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">x 93</text>
+<path d="M456 596 V146" fill="none" stroke="#4338ca" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="456" cy="518" r="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="2.5"/>
+<circle cx="456" cy="398" r="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="2.5"/>
+<circle cx="456" cy="230" r="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="2.5"/>
+<path d="M456 474 H551.0 V445" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="480" y="316" width="142" height="128" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="551" y="408.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">x 69</text>
+<text x="551" y="425.5" font-size="13" text-anchor="middle" fill="#0f172a">Kimi Delta Attention</text>
+<text x="551" y="344.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">x 24</text>
+<text x="551" y="361.5" font-size="13" text-anchor="middle" fill="#0f172a">sparse MLA</text>
+<path d="M480 380 H622" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M551.0 316 V298 H469" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="456" cy="298" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="456" y="303.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<path d="M456 282 H551.0 V263" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="480" y="206" width="142" height="56" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="551" y="222" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">896 experts</text>
+<text x="551" y="239" font-size="13" text-anchor="middle" fill="#0f172a">16 work, + 2 shared</text>
+<text x="551" y="256" font-size="13" text-anchor="middle" fill="#0f172a">at half width</text>
+<path d="M551.0 206 V188 H469" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="456" cy="188" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="456" y="193.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<rect x="436" y="596" width="202" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="537" y="618" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">embedding</text>
+<text x="537" y="656" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">residual path:</text>
+<text x="537" y="674" font-size="13" text-anchor="middle" fill="#475569">attention over layers</text>
+<text x="751" y="26" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">GLM-5.4</text>
+<text x="751" y="46" font-size="13" text-anchor="middle" fill="#475569">December</text>
+<rect x="695" y="62" width="142" height="32" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="766" y="83" font-size="13" text-anchor="middle" fill="#0f172a">draft, 1 layer</text>
+<rect x="651" y="112" width="202" height="32" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="752" y="133" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">scores</text>
+<rect x="651" y="166" width="202" height="322" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M671 176 H845 V481 H673" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#b)"/>
+<rect x="789" y="153" width="60" height="26" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="819" y="171" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">x 78</text>
+<path d="M671 596 V146" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#b)"/>
+<path d="M671 474 H766.0 V445" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="695" y="316" width="142" height="128" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="766" y="376.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">x 78</text>
+<text x="766" y="393.5" font-size="13" text-anchor="middle" fill="#0f172a">sparse MLA</text>
+<path d="M766.0 316 V298 H684" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="671" cy="298" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="671" y="303.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<path d="M671 282 H766.0 V263" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="695" y="206" width="142" height="56" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="766" y="230.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">256 experts</text>
+<text x="766" y="247.5" font-size="13" text-anchor="middle" fill="#0f172a">8 work, + 1 shared</text>
+<path d="M766.0 206 V188 H684" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="671" cy="188" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="671" y="193.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<rect x="651" y="596" width="202" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="752" y="618" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">embedding</text>
+<text x="752" y="656" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">residual path:</text>
+<text x="752" y="674" font-size="13" text-anchor="middle" fill="#475569">1 stream, 28 layers twice</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The last two tokens are turned into a row number. The row is read from a large table, a gate compares it with the present state, and the gated value is added to the residual path before attention.">
+<rect width="860" height="420" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f172a"/></marker></defs>
+<rect x="14" y="92" width="118" height="50" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="73" y="113" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">... the red door</text>
+<text x="73" y="131" font-size="13" text-anchor="middle" fill="#0f172a">17 and 42</text>
+<path d="M132 117 H157" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="158" y="82" width="138" height="70" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="227" y="104" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">fixed rule</text>
+<text x="227" y="122" font-size="13" text-anchor="middle" fill="#0f172a">last two tokens</text>
+<text x="227" y="140" font-size="13" text-anchor="middle" fill="#0f172a">to a row number</text>
+<path d="M296 117 H316 V243" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M316 243 H339" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="306" y="70" font-size="13" text-anchor="middle" fill="#0f172a"></text>
+<rect x="340" y="48" width="110" height="21" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.2"/>
+<text x="395" y="63" font-size="13" text-anchor="middle" fill="#0f172a">row 0</text>
+<rect x="340" y="69" width="110" height="21" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.2"/>
+<text x="395" y="84" font-size="13" text-anchor="middle" fill="#0f172a">row 1</text>
+<rect x="340" y="90" width="110" height="21" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.2"/>
+<text x="395" y="105" font-size="13" text-anchor="middle" fill="#0f172a">row 2</text>
+<rect x="340" y="111" width="110" height="21" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.2"/>
+<text x="395" y="126" font-size="13" text-anchor="middle" fill="#0f172a">row 3</text>
+<rect x="340" y="132" width="110" height="21" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.2"/>
+<text x="395" y="147" font-size="13" text-anchor="middle" fill="#0f172a">row 4</text>
+<rect x="340" y="153" width="110" height="21" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.2"/>
+<text x="395" y="168" font-size="13" text-anchor="middle" fill="#0f172a">row 5</text>
+<rect x="340" y="174" width="110" height="21" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.2"/>
+<text x="395" y="189" font-size="13" text-anchor="middle" fill="#0f172a">row 6</text>
+<rect x="340" y="195" width="110" height="21" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.2"/>
+<text x="395" y="210" font-size="13" text-anchor="middle" fill="#0f172a">row 7</text>
+<rect x="340" y="216" width="110" height="21" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.2"/>
+<text x="395" y="231" font-size="13" text-anchor="middle" fill="#0f172a">row 8</text>
+<rect x="340" y="237" width="110" height="21" fill="#4338ca" stroke="#4338ca"/>
+<text x="395" y="252" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="bold">row 9</text>
+<text x="395" y="22" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">table, 10 rows</text>
+<text x="395" y="40" font-size="13" text-anchor="middle" fill="#475569">may stay in normal memory</text>
+<path d="M450 247 H470 V140" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M470 140 H479" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M470 215 H479" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="480" y="116" width="100" height="48" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="530" y="136" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">key</text>
+<text x="530" y="154" font-size="13" text-anchor="middle" fill="#0f172a">[2, 1]</text>
+<rect x="480" y="191" width="100" height="48" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="530" y="211" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">value</text>
+<text x="530" y="229" font-size="13" text-anchor="middle" fill="#0f172a">[4, 0]</text>
+<path d="M580 140 H605" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M580 215 H605" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="606" y="104" width="150" height="134" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="681" y="149" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">gate</text>
+<text x="681" y="167" font-size="13" text-anchor="middle" fill="#0f172a">does the key fit</text>
+<text x="681" y="185" font-size="13" text-anchor="middle" fill="#0f172a">the present state?</text>
+<text x="681" y="203" font-size="13" text-anchor="middle" fill="#0f172a">0.76</text>
+<path d="M20 350 H846" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#b)"/>
+<text x="22" y="338" font-size="13" text-anchor="start" fill="#475569">residual path, state [1, 2]</text>
+<path d="M560 350 V280 H640 V239" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="570" y="298" font-size="13" text-anchor="start" fill="#475569">state</text>
+<path d="M715 238 V337" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="715" cy="350" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="715" y="355.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<text x="725" y="272" font-size="13" text-anchor="start" fill="#0f172a">0.76 x value</text>
+<text x="725" y="291" font-size="13" text-anchor="start" fill="#0f172a">= [3.02, 0]</text>
+<rect x="744" y="314" width="88" height="72" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="788" y="336" font-size="13" text-anchor="middle" fill="#0f172a">attention,</text>
+<text x="788" y="354" font-size="13" text-anchor="middle" fill="#0f172a">feed-forward</text>
+<text x="788" y="372" font-size="13" text-anchor="middle" fill="#0f172a">as before</text>
+</svg>
