@@ -1,6 +1,15 @@
 # 6.18 Reading Papers, with a Glossary and a Timeline
 
-Three tools for after the course: a way to read a paper, a list of words with the lesson that explains each, and a short history. Use it to look things up.
+Every idea in the last few lessons came from a paper that reported a gain. Papers arrive faster than anyone can read them, and the gain is often measured at a size, a budget or a baseline that is not yours. This lesson gives you a way to read one quickly, a list of questions to ask it, a glossary with the lesson that explains each word, and a short history. Then Project 2 tests five such claims on your own model.
+
+By the end you will be able to:
+
+- read a paper in three passes, and write "They change X, so that Y gets better, and pay with Z"
+- check a claim on paper before you trust it
+- ask the checklist questions of any report about a language model
+- find the lesson that explains a word
+
+**You need:** lessons [6.15](15-fast-attention.md) and [6.17](17-smaller-attention.md); the checklist names later lessons too, and you can come back to it. **Time:** about 1.5 hours.
 
 ## 1. Read a paper in three passes
 
@@ -21,6 +30,18 @@ Most papers do not deserve a full reading. Decide early. The three passes come f
 - **Z:** some quality, since the heads can store less.
 
 Check Y on paper. Our model with 8 key-value heads stores $2 \times 6 \times 8 \times 32 \times 2 = 6{,}144$ bytes per token, and with 2 heads a quarter of that, 1,536. So the claim holds by counting. Z cannot be counted. It needs an experiment, and that is what to look for in pass 2.
+
+### Pass 2 on the same paper
+
+Now read the experiments with one question: what was held equal, and what was not? (Paper read on 24 December 2026.)
+
+**Held equal.** The authors do not train GQA from scratch. They take a trained T5-XXL, average its key and value heads into groups, and train on with 5% of the original steps, on the original data. So the old and new models share their history. The lab of lesson 6.17 does the same to our model.
+
+**Not shown.** Table 1 calls only the MQA and GQA models "5% uptrained". It names no extra steps for the MHA model. If it had none, part of the closeness could come from more training. That is why our lab trains the 8-head control for the same extra steps. The paper reports no spread over seeds, so we cannot tell whether 47.1 against 47.2 is a real difference.
+
+**What the authors say themselves.** Read the limitations. Here they say that they did not compare with a GQA model trained from scratch, that the Rouge score they use for summaries is flawed, and that they tested only encoder-decoder models. Ours has no encoder.
+
+So pass 2 supports a narrow claim: a large trained T5 can be converted cheaply, at a small cost on these tasks. It cannot say what GQA costs in a 6-layer model trained from scratch on stories. Only an experiment on your model can. That is rung E of [Project 2](19-project-modern-model.md).
 
 ## 2. Checklist for a paper about a language model
 
@@ -106,7 +127,7 @@ Read it as a chain: each entry answers a problem that the earlier ones left open
 | Aug 2015 | [BPE for text](https://arxiv.org/abs/1508.07909) (Sennrich) | Unknown words | 6.3 |
 | Jan 2017 | [Sparse mixture of experts](https://arxiv.org/abs/1701.06538) (Shazeer) | More parameters without more work per token | 6.33 |
 | Jun 2017 | [Transformer](https://arxiv.org/abs/1706.03762) (Vaswani) | Recurrence cannot run in parallel over the text | 6.6, 6.8 |
-| Oct 2018 | [BERT](https://arxiv.org/abs/1810.04805) (Devlin) | Learning from unlabelled text, reading in both directions | 6.10 |
+| Oct 2018 | [BERT](https://arxiv.org/abs/1810.04805) (Devlin) | Learning from unlabelled text, reading in both directions | 6.23 |
 | Oct 2019 | [ZeRO](https://arxiv.org/abs/1910.02054) (Rajbhandari) | The training state does not fit on one GPU | 6.24 |
 | Nov 2019 | [Multi-query attention](https://arxiv.org/abs/1911.02150) (Shazeer) | Reading the KV cache slows decoding | 6.17 |
 | Jan 2020 | [Scaling laws](https://arxiv.org/abs/2001.08361) (Kaplan) | How large should the next model be? | 6.21 |
@@ -139,3 +160,40 @@ Read it as a chain: each entry answers a problem that the earlier ones left open
 4. **Change what the model is rewarded for**: InstructGPT, DPO, R1.
 
 When a new paper appears, ask which move it makes, and what the older method did better. That is usually the price.
+
+## Exercises
+
+**1. Pass 1.** Read the abstract and figures of the [FlashAttention paper](https://arxiv.org/abs/2205.14135). Write its X, Y and Z. (Answer: X is computing attention in tiles that stay on the chip, with an online softmax. Y is less memory traffic, so more speed, and memory that grows with the length and not with its square. Z is not exactness, because the result is the same up to rounding. The price is a more complex kernel for each kind of hardware, and scores that are computed again in the backward pass. The abstract does not name this price. You find it in the method, which is why pass 2 exists.)
+
+**2. Check a claim on paper.** The [multi-query paper](https://arxiv.org/abs/1911.02150) says that sharing one key head and one value head makes the stored keys and values much smaller. Test this with our model: 6 layers, 8 heads of 32 numbers, 2 bytes each. What can you not test this way? (Answer: $2 \times 6 \times 1 \times 32 \times 2 = 768$ bytes per token against 6,144, so 8 times smaller. The abstract also says that quality drops only a little. Counting cannot test that.)
+
+**3. Use the checklist.** Read only the abstract of [DeepSeek-V3](https://arxiv.org/abs/2412.19437), from the timeline. Which questions of section 2 does it answer, and which can you not answer from it? (Answer: it gives 671 billion parameters in total and 37 billion active, the kind of attention, which is MLA, and 14.8 trillion training tokens. That is about 22 tokens per parameter in total and 400 per active one. It also says that the model was trained further, with supervised fine-tuning and reinforcement learning. It does not say whether the data was checked for overlap with the tests, which scoring rule was used, how many seeds or questions there were, or whether the other models got the same tuning effort. For these you need the report itself, and it may not answer all of them.)
+
+## Check yourself
+
+<details>
+<summary>You cannot find Z in a paper. Does the method cost nothing?</summary>
+
+Probably not. Look at what the older method did better, at the limitations, and at what the comparison left out. If you still find nothing, write "price not reported", not "free".
+</details>
+
+<details>
+<summary>Which part of the GQA claim can you check without a computer, and which not?</summary>
+
+The size of the cache is a count, so you can check it on paper. The loss in quality depends on the model, the data and the training. It needs an experiment.
+</details>
+
+<details>
+<summary>A paper shows a clear gain at 100 billion parameters. Should you add the change to a 6-million-parameter model?</summary>
+
+Not on that evidence alone. The effect may be absent at your size, or the other way round. Test it with the same tokens, the same number of parameters and several seeds.
+</details>
+
+## Summary
+
+- Pass 1 ends with one sentence: they change X, so that Y gets better, and pay with Z. If you do not need Y, stop.
+- Count what can be counted. A claim about memory can often be checked by hand; a claim about quality needs an experiment.
+- In pass 2, ask what was held equal, and read what the authors say they did not test.
+- A result belongs to its size, budget and baseline. Yours are different, so test it on your model.
+
+**Next: [6.19 Project 2: Faster and Better](19-project-modern-model.md).** You can read a claim and find what it hides. Now test the claims of five papers on your own model, one change at a time.
