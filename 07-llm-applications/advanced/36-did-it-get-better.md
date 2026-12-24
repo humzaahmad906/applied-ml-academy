@@ -12,12 +12,12 @@ By the end you will be able to:
 - merge an adapter into a model, and work out by hand why that changes nothing on paper
 - quantize in the right order, and test the model that users will really get
 
-**You need:** lesson 7.5 (paired tests), 7.30 (LoRA), 7.31 (quantizing) and 7.35, whose model we test. **Time:** about 2 hours, plus GPU time.
+**You need:** lessons 7.5 (paired tests) and 7.30 (LoRA). Lesson 7.31 helps with quantizing. The experiment in section 7 tests the model of lesson 7.35. If you skipped that lesson, do the hand examples and read section 7. **Time:** about 2 hours, plus GPU time.
 
 The code is in [`code/compare_models_lab.py`](../code/compare_models_lab.py). The experiment has not been run yet, so this lesson reports no scores for real models. The hand examples use made-up counts, and need no GPU:
 
 ```bash
-pip install torch transformers peft datasets numpy
+uv pip install torch transformers peft datasets numpy
 python code/compare_models_lab.py maths
 ```
 
