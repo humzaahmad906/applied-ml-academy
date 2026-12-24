@@ -9,7 +9,9 @@ By the end you will be able to:
 - add a feature through a pull request with checks
 - test your own tests by breaking the code on purpose
 
-**You need:** lesson 1.9 and lessons [1.14](../beginner/14-what-a-commit-stores.md) to [1.23](23-settings-secrets-logs.md). **Time:** about a day.
+**You need:** lessons [1.9](../beginner/09-project-spendlog-script.md), [1.14](../beginner/14-what-a-commit-stores.md) to [1.19](../beginner/19-tests.md), [1.22](22-automatic-checks.md) and [1.23](23-settings-secrets-logs.md). **Time:** about a day.
+
+If you start the course at this level, take the script from [`code/project_script/`](../code/project_script/) as your own.
 
 The finished package is in [`code/project_package/`](../code/project_package/). Neither the command nor the workflow has been run yet. Build your own first, then compare.
 
