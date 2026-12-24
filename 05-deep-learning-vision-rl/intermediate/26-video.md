@@ -157,7 +157,7 @@ This is the design of TimeSformer. [ViViT](https://arxiv.org/abs/2103.15691) tes
 
 ### Pretraining without labels
 
-Labels for video cost even more than for pictures. The methods of lesson [5.35](../advanced/35-learning-without-labels.md) work here, with one change. If you hide random patches, the hidden content is often visible in the next frame. [VideoMAE](https://arxiv.org/abs/2203.12602) therefore hides the same places in *all* frames, and 90% to 95% of them.
+Labels for video cost even more than for pictures. One way to learn without labels is to hide most patches of a picture and let the network fill them in (lesson [5.35](../advanced/35-learning-without-labels.md)). In a video the hidden content is often visible in the next frame. [VideoMAE](https://arxiv.org/abs/2203.12602) therefore hides the same places in *all* frames, and 90% to 95% of them.
 
 The other line predicts features instead of pixels. [V-JEPA 2.1](https://arxiv.org/abs/2603.14482) (March 2026) reports 77.7% on Something-Something v2, with a classifier trained on top of the frozen network. [An independent study](https://arxiv.org/abs/2605.15618) (May 2026) played videos backwards for four pretrained models. The V-JEPA models were the most likely to change "pushing" into "pulling", which is what a model that understands direction should do. Lesson [5.42](../advanced/42-world-models-and-robots.md) returns to them.
 
