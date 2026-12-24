@@ -34,9 +34,23 @@ The repair is one line. Take the block of lesson 6.8 and remove the causal mask:
 | Gives you | the next token | one vector per token, for labels, tags and search |
 | Can keep a KV cache | yes | no, a new token changes all vectors |
 
-There is a third kind. In translation, an encoder reads the source and a decoder writes the target, looking back through cross-attention. [Lesson 6.34](../advanced/34-recurrent-networks.md) shows where that came from.
+### The third family: an encoder and a decoder
 
-One mask must stay. Texts in a batch have different lengths, so short ones are filled up with **padding**. Nobody may look at padding:
+What if one text is complete and another must be written, as in translation? Then use both. The encoder reads the whole source once, both ways. The decoder writes the target from left to right.
+
+The decoder looks at the source through **cross-attention**. It is the formula of [lesson 6.6](../beginner/06-attention-by-hand.md), but the queries come from the text being written, and the keys and values from the encoder. By hand: 5 source tokens and 3 written tokens give a $3 \times 5$ table of weights. It needs no causal mask, because the source is complete.
+
+![A decoder looks left, an encoder looks both ways, and an encoder-decoder joins them through cross-attention](../images/three-families.svg)
+
+Only the mask and one extra attention layer separate the three.
+
+**Who uses it?** The [first transformer](https://arxiv.org/abs/1706.03762) of 2017 was one. [T5](https://arxiv.org/abs/1910.10683) (2019) kept the design: [T5-small](https://huggingface.co/google-t5/t5-small/blob/main/config.json) has 6 layers in each half and width 512. Whisper reads sound with its encoder ([lesson 7.24](../../07-llm-applications/intermediate/24-speech.md)). In 2025 Google turned finished Gemma 2 decoders into encoder-decoders, [T5Gemma](https://arxiv.org/abs/2504.06225). [Lesson 6.34](../advanced/34-recurrent-networks.md) shows where the idea came from.
+
+**The price** is two stacks, and the source must be complete before the first word is written. In a chat the text only grows, so a decoder with a cache is simpler. That is one reason why most language models are decoders.
+
+### The mask that stays
+
+Back to the encoder. One mask must stay. Texts in a batch have different lengths, so short ones are filled up with **padding**. Nobody may look at padding:
 
 ```python
 allowed = real[:, None, None, :].expand(-1, 1, T, T)       # real is False for padding
