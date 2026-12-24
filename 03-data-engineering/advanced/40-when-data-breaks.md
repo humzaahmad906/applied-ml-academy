@@ -140,7 +140,7 @@ Six tables are involved. (`clean_orders` also reads the order lines and the city
 
 ![clean_orders is wrong since 7 January, and four tables were built from it later](../images/blast-radius.svg)
 
-**What comes after the first bad table?** Follow the arrows forward: `daily_sales`, `customer_ltv` (what each customer has spent so far), `finance_page`, `marketing_list`. **Which of these were built after the fault began?** A table that was last built before it is still good.
+**What comes after the first bad table?** Follow the arrows forward: `daily_sales`, `customer_ltv` (what each customer has spent so far), `finance_page`, `marketing_list`. **Which of these were built from bad data?** A table that was last built before the fault is still good, and so is one that has read only good builds.
 
 Work it out. Each build at 02:00 holds data up to the day before, so the first build with 7 January in it is that of the 8th.
 
@@ -150,7 +150,7 @@ Work it out. Each build at 02:00 holds data up to the day before, so the first b
 | `customer_ltv` | Sunday 11 January | yes, 1 build |
 | `marketing_list` | Monday 12 January | yes, 1 build |
 
-If the fault had begun on the 11th, Sunday's table would have been clean, because it ends with the 10th. In code:
+If the fault had begun on the 11th, Sunday's table would have been clean, because it ends with the 10th. Then Monday's list is clean too, although it was built on the 12th: it reads only Sunday's table. In code:
 
 ```python
 def blast_radius(lineage, table):
@@ -159,9 +159,12 @@ def blast_radius(lineage, table):
         found += [reader for reader in lineage[name] if reader not in found]
     return found
 
-def built_after(runs, tables, first_bad_day):
-    touched = {t: [day for day in runs[t] if day > first_bad_day] for t in tables}
-    return {table: days for table, days in touched.items() if days}
+def built_after(lineage, runs, table, first_bad_day):
+    touched = {table: [day for day in runs[table] if day > first_bad_day]}
+    for name in blast_radius(lineage, table)[1:]:
+        starts = [days[0] for source, days in touched.items() if days and name in lineage[source]]
+        touched[name] = [day for day in runs[name] if starts and day >= min(starts)]
+    return {name: days for name, days in touched.items() if days}
 ```
 
 > Run it yourself: `python code/incident_lab.py reach`
@@ -318,7 +321,7 @@ They can stop using the number now. The cause does not change what they should d
 <details>
 <summary>A table comes after the broken one and is not affected. How?</summary>
 
-It was last built before the fault began, or it does not use the broken column. The first you see from the build times. The second needs lineage by column, which is the next lesson.
+It was last built before the fault began, or from tables that were still good, or it does not use the broken column. The first two you see from the build times. The second needs lineage by column, which is the next lesson.
 </details>
 
 <details>
@@ -332,7 +335,7 @@ Readers have the old one in their files. With both, they can find it and replace
 - Ask since when, how far and who used it. A repaired pipeline leaves wrong numbers behind.
 - Promise freshness and correctness in numbers, at the end of the chain. Choose the target by what a bad day costs the reader.
 - First stop the spread, then keep the evidence, then tell the readers, and only then look for the cause.
-- The reach is what comes after the first bad table *and* was built after the first bad day. What people did with it must be told.
+- The reach is what comes after the first bad table *and* was built from a bad build. What people did with it must be told.
 - Most of the harm lies between "began" and "noticed". Sort a year of incidents by hours, and work on the class.
 
 **Next: [3.41 Ownership, Lineage and Privacy Across Teams](41-ownership-lineage-privacy.md).** To find out who had used the wrong number, we had to know who reads what. Next we build that map, column by column, and use it for ownership and for private data.

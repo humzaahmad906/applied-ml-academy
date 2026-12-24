@@ -59,10 +59,16 @@ def blast_radius(lineage, table):
     return found
 
 
-def built_after(runs, tables, first_bad_day):
-    """For each table, the builds that can hold the fault. A build holds data up to the day before."""
-    touched = {t: [day for day in runs[t] if day > first_bad_day] for t in tables}
-    return {table: days for table, days in touched.items() if days}
+def built_after(lineage, runs, table, first_bad_day):
+    """For each table, the builds that can hold the fault. A build holds data up to the day before.
+
+    A later table is touched only from the first touched build of a table that it reads.
+    """
+    touched = {table: [day for day in runs[table] if day > first_bad_day]}
+    for name in blast_radius(lineage, table)[1:]:
+        starts = [days[0] for source, days in touched.items() if days and name in lineage[source]]
+        touched[name] = [day for day in runs[name] if starts and day >= min(starts)]
+    return {name: days for name, days in touched.items() if days}
 
 
 # ---------- 3. The game ----------
@@ -180,9 +186,12 @@ def check():
 
     after = blast_radius(LINEAGE, "clean_orders")
     assert after == ["clean_orders", "daily_sales", "customer_ltv", "finance_page", "marketing_list"]
-    touched = built_after(RUNS, after, "2026-01-07")
+    touched = built_after(LINEAGE, RUNS, "clean_orders", "2026-01-07")
     assert touched["daily_sales"][0] == "2026-01-08" and len(touched["daily_sales"]) == 6
     assert touched["customer_ltv"] == ["2026-01-11"] and touched["marketing_list"] == ["2026-01-12"]
+    # Sunday's table ends with the 10th, so Monday's list, which reads only that one, is clean too.
+    assert list(built_after(LINEAGE, RUNS, "clean_orders", "2026-01-11")) == [
+        "clean_orders", "daily_sales", "finance_page"]
 
     for seed in range(200):
         case = play(seed)
@@ -202,7 +211,7 @@ def show_promise():
 
 
 def show_reach(table, first_bad_day):
-    touched = built_after(RUNS, blast_radius(LINEAGE, table), first_bad_day)
+    touched = built_after(LINEAGE, RUNS, table, first_bad_day)
     for name, days in touched.items():
         print(f"{name:15} {len(days)} builds touched, the first on {days[0]}, the last on {days[-1]}")
 
