@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Four present vision-language models in the same drawing. They differ in the encoder, in how many patches the connector joins, and in the tokens for one page. Gemma 4 12B has no encoder.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="860" height="500" fill="#ffffff"/>
+<text x="116" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">InternVL3.5-8B</text>
+<rect x="18" y="50" width="196" height="84" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="116" y="79" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">3 language model</text>
+<text x="116" y="97" text-anchor="middle" font-size="13" fill="#0f172a">36 layers</text>
+<text x="116" y="115" text-anchor="middle" font-size="13" fill="#0f172a">width 4,096</text>
+<polyline points="116,196 116,135" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="126" y="170" text-anchor="start" font-size="13" fill="#475569">image tokens</text>
+<rect x="18" y="196" width="196" height="76" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="116" y="221" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">2 connector</text>
+<text x="116" y="239" text-anchor="middle" font-size="13" fill="#0f172a">2 x 2 patches</text>
+<text x="116" y="257" text-anchor="middle" font-size="13" fill="#0f172a">and an MLP</text>
+<rect x="18" y="314" width="196" height="76" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="116" y="339" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">1 vision encoder</text>
+<text x="116" y="357" text-anchor="middle" font-size="13" fill="#0f172a">InternViT</text>
+<text x="116" y="375" text-anchor="middle" font-size="13" fill="#0f172a">24 layers</text>
+<polyline points="116,314 116,273" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="116,424 116,391" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="18" y="424" width="196" height="28" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="116" y="443" text-anchor="middle" font-size="13" fill="#0f172a">page, 1,536 x 2,048</text>
+<text x="116" y="480" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">3,328 image tokens</text>
+<text x="325" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Qwen3-VL-2B</text>
+<rect x="227" y="50" width="196" height="84" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="325" y="79" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">3 language model</text>
+<text x="325" y="97" text-anchor="middle" font-size="13" fill="#0f172a">28 layers</text>
+<text x="325" y="115" text-anchor="middle" font-size="13" fill="#0f172a">width 2,048</text>
+<polyline points="325,196 325,135" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="335" y="170" text-anchor="start" font-size="13" fill="#475569">image tokens</text>
+<rect x="227" y="196" width="196" height="76" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+<text x="325" y="221" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">2 connector</text>
+<text x="325" y="239" text-anchor="middle" font-size="13" fill="#0f172a">2 x 2 patches, MLP</text>
+<text x="325" y="257" text-anchor="middle" font-size="13" fill="#0f172a">and 3 more (DeepStack)</text>
+<rect x="383" y="187" width="36" height="18" rx="9" fill="#be123c"/>
+<text x="401" y="200.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">new</text>
+<rect x="227" y="314" width="196" height="76" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="325" y="339" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">1 vision encoder</text>
+<text x="325" y="357" text-anchor="middle" font-size="13" fill="#0f172a">from SigLIP 2</text>
+<text x="325" y="375" text-anchor="middle" font-size="13" fill="#0f172a">24 layers</text>
+<polyline points="325,314 325,273" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="325,424 325,391" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="227" y="424" width="196" height="28" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="325" y="443" text-anchor="middle" font-size="13" fill="#0f172a">page, 1,536 x 2,048</text>
+<text x="325" y="480" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">3,072 image tokens</text>
+<text x="534" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">DeepSeek-V4.1-Flash</text>
+<rect x="436" y="50" width="196" height="84" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="534" y="79" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">3 language model</text>
+<text x="534" y="97" text-anchor="middle" font-size="13" fill="#0f172a">40 layers</text>
+<text x="534" y="115" text-anchor="middle" font-size="13" fill="#0f172a">width 5,120</text>
+<polyline points="534,196 534,135" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="544" y="170" text-anchor="start" font-size="13" fill="#475569">image tokens</text>
+<rect x="436" y="196" width="196" height="76" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="534" y="221" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">2 connector</text>
+<text x="534" y="239" text-anchor="middle" font-size="13" fill="#0f172a">3 x 3 patches</text>
+<text x="534" y="257" text-anchor="middle" font-size="13" fill="#0f172a">and an MLP</text>
+<rect x="436" y="314" width="196" height="76" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="534" y="339" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">1 vision encoder</text>
+<text x="534" y="357" text-anchor="middle" font-size="13" fill="#0f172a">its own</text>
+<text x="534" y="375" text-anchor="middle" font-size="13" fill="#0f172a">32 layers</text>
+<polyline points="534,314 534,273" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="534,424 534,391" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="436" y="424" width="196" height="28" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="534" y="443" text-anchor="middle" font-size="13" fill="#0f172a">page, 1,536 x 2,048</text>
+<text x="534" y="480" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">972 image tokens</text>
+<text x="743" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Gemma 4 12B</text>
+<rect x="645" y="50" width="196" height="84" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="743" y="79" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">3 language model</text>
+<text x="743" y="97" text-anchor="middle" font-size="13" fill="#0f172a">48 layers</text>
+<text x="743" y="115" text-anchor="middle" font-size="13" fill="#0f172a">width 3,840</text>
+<polyline points="743,196 743,135" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="753" y="170" text-anchor="start" font-size="13" fill="#475569">image tokens</text>
+<rect x="645" y="196" width="196" height="76" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+<text x="743" y="221" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">2 connector</text>
+<text x="743" y="239" text-anchor="middle" font-size="13" fill="#0f172a">2 matrices, norms</text>
+<text x="743" y="257" text-anchor="middle" font-size="13" fill="#0f172a">6,912 to 3,840</text>
+<rect x="801" y="187" width="36" height="18" rx="9" fill="#be123c"/>
+<text x="819" y="200.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">new</text>
+<rect x="645" y="314" width="140" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="715" y="357" text-anchor="middle" font-size="14" fill="#94a3b8">no encoder</text>
+<polyline points="813,424 813,273" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="645" y="424" width="196" height="28" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="743" y="443" text-anchor="middle" font-size="13" fill="#0f172a">page, 1,536 x 2,048</text>
+<text x="743" y="480" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">266 image tokens</text>
+</svg>

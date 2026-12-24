@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Positions for three words, a picture of two rows and three columns, and one more word, under plain counting, M-RoPE and V2PE. The next word gets 9, 6 or 4.5.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="860" height="400" fill="#ffffff"/>
+<text x="150" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Counting</text>
+<text x="150" y="52" text-anchor="middle" font-size="13" fill="#475569">one number per token</text>
+<text x="30" y="94" text-anchor="start" font-size="13" fill="#475569">words</text>
+<rect x="90" y="72" width="60" height="34" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="120" y="94" text-anchor="middle" font-size="14" fill="#0f172a">0</text>
+<rect x="150" y="72" width="60" height="34" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="180" y="94" text-anchor="middle" font-size="14" fill="#0f172a">1</text>
+<rect x="210" y="72" width="60" height="34" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="240" y="94" text-anchor="middle" font-size="14" fill="#0f172a">2</text>
+<text x="30" y="146" text-anchor="start" font-size="13" fill="#475569">picture</text>
+<rect x="90" y="140" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="120" y="167" text-anchor="middle" font-size="14" fill="#0f172a">3</text>
+<rect x="150" y="140" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="180" y="167" text-anchor="middle" font-size="14" fill="#0f172a">4</text>
+<rect x="210" y="140" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="240" y="167" text-anchor="middle" font-size="14" fill="#0f172a">5</text>
+<rect x="90" y="224" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="120" y="251" text-anchor="middle" font-size="14" fill="#0f172a">6</text>
+<rect x="150" y="224" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="180" y="251" text-anchor="middle" font-size="14" fill="#0f172a">7</text>
+<rect x="210" y="224" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="240" y="251" text-anchor="middle" font-size="14" fill="#0f172a">8</text>
+<polyline points="120,184 120,223" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#a)"/>
+<text x="132" y="209" text-anchor="start" font-size="14" font-weight="bold" fill="#0f172a">3 away</text>
+<text x="200" y="334" text-anchor="end" font-size="13" fill="#475569">next word</text>
+<rect x="210" y="312" width="60" height="34" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="240" y="334" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">9</text>
+<polyline points="240,268 240,311" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="290,20 290,350" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="430" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">M-RoPE</text>
+<text x="430" y="52" text-anchor="middle" font-size="13" fill="#475569">height, width in the picture</text>
+<text x="310" y="94" text-anchor="start" font-size="13" fill="#475569">words</text>
+<rect x="370" y="72" width="60" height="34" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="400" y="94" text-anchor="middle" font-size="14" fill="#0f172a">0</text>
+<rect x="430" y="72" width="60" height="34" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="460" y="94" text-anchor="middle" font-size="14" fill="#0f172a">1</text>
+<rect x="490" y="72" width="60" height="34" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="520" y="94" text-anchor="middle" font-size="14" fill="#0f172a">2</text>
+<text x="310" y="146" text-anchor="start" font-size="13" fill="#475569">picture</text>
+<text x="460" y="130" text-anchor="middle" font-size="13" fill="#475569">time is 3 for all six</text>
+<rect x="370" y="140" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="400" y="167" text-anchor="middle" font-size="14" fill="#0f172a">3, 3</text>
+<rect x="430" y="140" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="460" y="167" text-anchor="middle" font-size="14" fill="#0f172a">3, 4</text>
+<rect x="490" y="140" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="520" y="167" text-anchor="middle" font-size="14" fill="#0f172a">3, 5</text>
+<rect x="370" y="224" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="400" y="251" text-anchor="middle" font-size="14" fill="#0f172a">4, 3</text>
+<rect x="430" y="224" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="460" y="251" text-anchor="middle" font-size="14" fill="#0f172a">4, 4</text>
+<rect x="490" y="224" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="520" y="251" text-anchor="middle" font-size="14" fill="#0f172a">4, 5</text>
+<polyline points="400,184 400,223" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#a)"/>
+<text x="412" y="209" text-anchor="start" font-size="14" font-weight="bold" fill="#0f172a">1 away in height</text>
+<text x="480" y="334" text-anchor="end" font-size="13" fill="#475569">next word</text>
+<rect x="490" y="312" width="60" height="34" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="520" y="334" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">6</text>
+<polyline points="520,268 520,311" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="570,20 570,350" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="710" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">V2PE, step 1/4</text>
+<text x="710" y="52" text-anchor="middle" font-size="13" fill="#475569">one number, small steps</text>
+<text x="590" y="94" text-anchor="start" font-size="13" fill="#475569">words</text>
+<rect x="650" y="72" width="60" height="34" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="680" y="94" text-anchor="middle" font-size="14" fill="#0f172a">0</text>
+<rect x="710" y="72" width="60" height="34" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="740" y="94" text-anchor="middle" font-size="14" fill="#0f172a">1</text>
+<rect x="770" y="72" width="60" height="34" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="800" y="94" text-anchor="middle" font-size="14" fill="#0f172a">2</text>
+<text x="590" y="146" text-anchor="start" font-size="13" fill="#475569">picture</text>
+<rect x="650" y="140" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="680" y="167" text-anchor="middle" font-size="14" fill="#0f172a">2.25</text>
+<rect x="710" y="140" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="740" y="167" text-anchor="middle" font-size="14" fill="#0f172a">2.5</text>
+<rect x="770" y="140" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="800" y="167" text-anchor="middle" font-size="14" fill="#0f172a">2.75</text>
+<rect x="650" y="224" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="680" y="251" text-anchor="middle" font-size="14" fill="#0f172a">3</text>
+<rect x="710" y="224" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="740" y="251" text-anchor="middle" font-size="14" fill="#0f172a">3.25</text>
+<rect x="770" y="224" width="60" height="44" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="800" y="251" text-anchor="middle" font-size="14" fill="#0f172a">3.5</text>
+<polyline points="680,184 680,223" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#a)"/>
+<text x="692" y="209" text-anchor="start" font-size="14" font-weight="bold" fill="#0f172a">0.75 away</text>
+<text x="760" y="334" text-anchor="end" font-size="13" fill="#475569">next word</text>
+<rect x="770" y="312" width="60" height="34" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="800" y="334" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">4.5</text>
+<polyline points="800,268 800,311" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="430" y="382" text-anchor="middle" font-size="13" fill="#475569">The tokens go into the row from left to right, first the top row of the picture, then the bottom row.</text>
+</svg>
