@@ -4,7 +4,7 @@ It is easy to put a model on Kubernetes and see it answer once. Then somebody de
 
 None of this shows in a demo. It shows when something is stopped, killed or replaced while the system is busy. In this project you build the whole path, from a queued training job to two versions behind one door. Then you break it on purpose, under traffic, and count what was lost.
 
-**You need:** lessons 9.7 and 9.19 to 9.25, Docker, `kubectl`, [`kind`](https://kind.sigs.k8s.io/docs/user/quick-start/), and Python with `pytest`. **Time:** about a day. **Cost:** none. The main path runs on your own computer, without a GPU. An optional part at the end uses Google Cloud and costs money.
+**You need:** lessons 9.7 and 9.19 to 9.26, Docker, `kubectl`, [`kind`](https://kind.sigs.k8s.io/docs/user/quick-start/), and Python with `pytest`. **Time:** about a day. **Cost:** none. The main path runs on your own computer, without a GPU. An optional part at the end uses Google Cloud and costs money.
 
 The code is in [`code/project_k8s/`](../code/project_k8s/). **No part of it has touched a cluster yet.** The Python was tried on toy input only. So the report at the end is a blank form.
 
@@ -38,8 +38,8 @@ Only a crash may lose requests. Step 5 explains why.
 ## Step 1: Start the cluster
 
 ```bash
-docker build -t model-service:1.0.0 model_service
-cd project_k8s
+docker build -t model-service:1.0.0 code/model_service
+cd code/project_k8s
 mkdir -p shared
 kind create cluster --config cluster.yaml
 kind load docker-image model-service:1.0.0 --name ama
@@ -225,7 +225,7 @@ Prices for `us-central1`, read on 23 December 2026:
 | [`e2-standard-2`](https://cloud.google.com/products/compute/pricing/general-purpose), for system pods | \$0.06701 per hour | \$48.25 |
 | [`g2-standard-4` spot](https://cloud.google.com/spot-vms/pricing) with one L4 GPU | \$0.42302 per hour | \$304.57 if it never scales down |
 
-Disks and traffic come on top. A credit of \$74.40 a month covers the fee of one zonal cluster. **Set a budget alert first** (lesson 9.28), and check your GPU quota (lesson 9.9). `kubectl` reaches GKE only with a [small plugin](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl): `gcloud components install gke-gcloud-auth-plugin`.
+Disks and traffic come on top. A credit of \$74.40 a month covers the fee of one zonal cluster. **Set a budget alert first** (lesson [9.10](../beginner/10-identity.md)), and check your GPU quota (lesson 9.9). `kubectl` reaches GKE only with a [small plugin](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl): `gcloud components install gke-gcloud-auth-plugin`.
 
 ```bash
 gcloud container clusters create ama-gpu --location=us-central1-a \
@@ -301,6 +301,7 @@ rm -rf shared
 1. **By hand.** The load grows to 40 requests per second at 50 ms each. How many pods does the rule want, and what does the limit in `serve.yaml` do?
 2. **Quota.** Give the queue 2 CPU. Which test fails, and is that a bug?
 3. **A failing version.** Start a v3 with a wrong `MODEL_PATH`. Which probe catches it, and what does the pod do after 60 seconds?
+4. **A fault that you do not know.** Plant one with the script of lesson [9.26](26-find-the-fault.md) (it needs the image under the name `model-service:v1`), or change one line of `serve.yaml` with closed eyes, and find it.
 
 <details>
 <summary>Answers</summary>
