@@ -103,7 +103,7 @@ Answer in your head, then open the answer. Questions 1 to 3 are school maths. No
 <details>
 <summary>5. What does <code>[a * b for a, b in zip([1, 2], [3, 4])]</code> give?</summary>
 
-`[3, 8]`. Gap: lesson [1.5](../../01-python-software-engineering/beginner/05-collections.md).
+`[3, 8]`. Gap: lessons [1.4](../../01-python-software-engineering/beginner/04-decisions-and-loops.md) (`zip`) and [1.5](../../01-python-software-engineering/beginner/05-collections.md) (the short form of the loop).
 </details>
 
 <details>

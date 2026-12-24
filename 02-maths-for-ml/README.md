@@ -32,13 +32,13 @@ People who build models use maths for three things. They read what a model does.
 | Time | about 30 hours and a 1-day project | about 14 hours and a half-day project | about 11 hours and 1.5 days of projects |
 | At the end | a decision: is a blood test worth it? | a classifier with a gradient you can trust | an image compressor, and a report on two models |
 
-**Not sure?** The page of each level begins with a short check. Each question names the lesson that closes the gap. You may start at any level, and stop at the end of any level.
+**Not sure?** The page of each level has a short check. Each question names the lesson that closes the gap. You may start at any level, and stop at the end of any level.
 
 **How much do you need?** That depends on where you want to go.
 
 | You want to | Take |
 | --- | --- |
-| do course [4, Machine Learning](../04-machine-learning/README.md) | Beginner. One lesson there (4.12b) also uses lesson 2.22 |
+| do course [4, Machine Learning](../04-machine-learning/README.md) | Beginner. One lesson there ([4.19](../04-machine-learning/intermediate/19-odd-ones-and-maps.md)) also uses lesson 2.22 |
 | do courses [5, Deep Learning](../05-deep-learning-vision-rl/README.md) and [6, LLMs from Scratch](../06-llms-from-scratch/README.md) | Beginner and Intermediate |
 | work with models but not train them (courses 7 to 11) | Beginner, and the rest when a lesson names it |
 | read papers and build your own methods | all three |
