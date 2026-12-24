@@ -234,6 +234,8 @@ It prints waiting and transfer for five object sizes. Find the row where waiting
 
 ## 8. Lab: files against shards (AWS)
 
+> **No cloud account?** Do the prediction on paper. `python code/storage_lab.py model` computes the same effect with assumed delays, and `python code/storage_lab.py store` shows the conditional write of step 4. Nothing later needs this bucket. With an account, do not forget this machine: it costs about \$184 in 30 days.
+
 ### What this can cost
 
 We need a machine with a steady network. Prices for Virginia: [machine](https://aws.amazon.com/ec2/pricing/on-demand/), [address](https://aws.amazon.com/vpc/pricing/), [disk](https://aws.amazon.com/ebs/pricing/), [bucket](https://aws.amazon.com/s3/pricing/). If you forget it for 30 days (720 hours):
