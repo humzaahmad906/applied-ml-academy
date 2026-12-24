@@ -239,6 +239,8 @@ On SageMaker AI, serverless takes 4 MB and 60 s, asynchronous 1 GB and one hour.
 
 ## 8. Lab: 10% to green, and back
 
+> **No cloud account?** `python code/endpoint_lab.py`, and again with `--instances 3`, shows waiting and cold starts without a cloud. Read the lab, and say after each step what a customer would notice. Nothing later needs this endpoint.
+
 ### What this can cost
 
 | What | Price, East US | 3 hours | Forgotten for 30 days |
@@ -255,7 +257,7 @@ You need the Azure CLI with the `ml` extension, and the right to give roles (for
 
 ### Part 1: two models, one image
 
-Run everything from the folder `09-cloud-kubernetes`, in the Python environment of lesson 9.7.
+Run everything from the folder `09-cloud-kubernetes`, in the environment from [Set up once](../README.md#setup).
 
 ```bash
 SUFFIX=$RANDOM$RANDOM
