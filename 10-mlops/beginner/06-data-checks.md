@@ -232,7 +232,7 @@ These are three faults that we chose, and we built the checks knowing them. High
 
 > Optional, go deeper. You can skip this now and come back in Intermediate.
 
-For shape and values, you do not have to write your own code. [Pandera](https://pandera.readthedocs.io/en/stable/) (version 0.37.1, MIT licence, checked on 23 December 2026) lets you describe a table once:
+For shape and values, you do not have to write your own code. [Pandera](https://pandera.readthedocs.io/en/stable/) (version 0.37.1, MIT licence, checked on 23 December 2026) lets you describe a table once. To try it, type `uv pip install 'pandera[pandas]'`.
 
 ```python
 import pandera.pandas as pa
