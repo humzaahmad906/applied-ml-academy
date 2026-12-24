@@ -6,7 +6,7 @@ This lesson opens up the three calls. Then you will build one report twice, in S
 
 By the end you will be able to:
 
-- build a group-by and a pivot from integer codes, with NumPy
+- build a group-by from integer codes, with NumPy (and, optional, a pivot)
 - choose between `agg` and `transform`
 - predict how many rows a merge will give, and make pandas check it
 - turn a long table wide and back again, without mixing up "nothing" and "zero"
@@ -250,7 +250,9 @@ And the **wide** shape, with one column per day:
 
 People read wide tables easily. Code prefers long ones. In the long shape a new day is just a new row. In the wide shape it is a new column, and every line that lists the columns must change. So **store long, show wide**.
 
-### A pivot is a group-by with two keys
+### A pivot is a group-by with two keys (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 You already have the code for this. Give each category a code (indoor 0, outdoor 1, supplies 2, as in the wide table) and each day a code (0, 1, 2). Then number the cells of the grid from left to right, row by row:
 
