@@ -5,7 +5,7 @@ A linear model gives every column one weight. That fails as soon as the effect o
 By the end you will be able to:
 
 - choose the best split by hand with the Gini number, and write the search in Python
-- explain why one tree is unstable, and derive why averaging trees with random columns helps
+- explain why one tree is unstable, and why averaging trees with random columns helps
 - use the out-of-bag score, and say when it is not honest
 - measure which columns a forest relies on, and spot when two similar columns hide each other
 
@@ -133,7 +133,9 @@ In the words of lesson 4.7, a deep tree has low bias and high variance. A shorte
 
 With 100 separate training sets we could grow 100 trees and average them. We have one, so we imitate new datasets with the **bootstrap** from lesson 2.14 (Confidence intervals and the bootstrap): draw $n$ rows from the $n$ we have, with replacement. Grow a deep tree on each such sample and average the predictions. This is **bagging** (*bootstrap aggregating*).
 
-### How much does averaging help?
+### How much does averaging help? (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate. The result: more trees remove only the noise that the trees do not share, so the trees must differ from each other.
 
 Let each tree's prediction for one fixed row have variance $\sigma^2$, and let any two trees have correlation $\rho$. The variance of the average of $B$ trees is
 
@@ -269,24 +271,24 @@ Then read the importance table. Compare `visits` shuffled alone, `page_views` al
 | The effects are close to linear, or rows are few | Linear or logistic model | A tree draws a slope as a staircase, which takes more data |
 | You have time to tune | Gradient boosting (lesson 4.10) | It lowers bias, but it can overfit |
 
-More trees do not cause overfitting because $B$ only appears in a term that shrinks. The *depth* of the trees can still be wrong.
+More trees do not cause overfitting, because averaging more of them only removes noise. The *depth* of the trees can still be wrong.
 
 ## Exercises
 
 **1. By hand.** Ages 20, 25, 30, 35 with labels 0, 1, 1, 1. Which cut wins, and what is its gain? (Answer: the root has $p = 0.75$ and Gini 0.375. The cut at 22.5 gives two pure groups, so its score is 0 and its gain is 0.375.)
 
-**2. The limit of averaging.** With $\sigma^2 = 9$ and $\rho = 0.3$, what is the variance for 50 trees, and for endless trees? (Answer: $0.3 \times 9 + 0.7 \times 9/50 = 2.7 + 0.126 = 2.826$. Endless: 2.7. More than 50 trees can remove only 0.126.)
+**2. The limit of averaging (optional).** With $\sigma^2 = 9$ and $\rho = 0.3$, what is the variance for 50 trees, and for endless trees? (Answer: $0.3 \times 9 + 0.7 \times 9/50 = 2.7 + 0.126 = 2.826$. Endless: 2.7. More than 50 trees can remove only 0.126.)
 
 **3. Beyond the range.** The lab draws discounts from 0 to 30. Ask the forest and the logistic model with the product column for the chance at discounts of 30, 40 and 50 for a new customer. What must the forest do, and why? (Answer: the same value three times. No cut lies above 30, so the rows share a leaf in every tree.)
 
-**4. Harder.** Estimate $\rho$. Grow 50 trees on each of 30 fresh training sets and keep the predictions for one test row. Compute the variance of single trees and the covariance between two trees of one forest. Does the formula predict the variance of the forest?
+**4. Harder (optional).** Estimate $\rho$. Grow 50 trees on each of 30 fresh training sets and keep the predictions for one test row. Compute the variance of single trees and the covariance between two trees of one forest. Does the formula predict the variance of the forest?
 
 ## Check yourself
 
 <details>
 <summary>You go from 500 to 5,000 trees and the error does not move. What do you try?</summary>
 
-The remaining error is not in the term that shrinks with the number of trees. Lower the correlation with fewer columns per split, tune the leaf size, or look for better columns.
+More trees remove only what the trees do not share, and that is gone. Lower the correlation with fewer columns per split, tune the leaf size, or look for better columns.
 </details>
 
 <details>
@@ -299,7 +301,7 @@ Not yet. They may stand in for each other. Shuffle them together, or drop one an
 
 - A tree picks the question that lowers the weighted Gini number the most, then repeats inside each group. For numbers, it does the same with squared error.
 - It finds interactions without help, but it is greedy, unstable, and memorises.
-- Averaging $B$ trees leaves a variance of $\rho\sigma^2 + (1-\rho)\sigma^2/B$. More trees shrink the second term. Random columns lower the first.
+- Averaging removes only the noise that the trees do not share. Random columns make the trees less alike, so more of it goes away.
 - Out-of-bag rows give a free validation score, but only when a random split would be honest.
 - Shuffle similar columns together, or they hide each other.
 
