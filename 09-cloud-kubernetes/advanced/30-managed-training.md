@@ -198,6 +198,8 @@ All copies share one checkpoint place in the bucket. Let only one of them write,
 
 ## 9. Lab: interrupt a job and lose nothing
 
+> **No cloud account?** Part 1 needs only Docker, or only Python, and it proves the point of the lesson. Read part 2 and the rest.
+
 We train the same model twice: once in one go, and once with a stop in the middle. If the checkpoints work, the two models are equal.
 
 ### Part 1: at home, free
@@ -205,9 +207,9 @@ We train the same model twice: once in one go, and once with a stop in the middl
 You need Docker. Without it, add `--no-docker` to each `local_runner.py` line. This tests everything except the image.
 
 ```bash
-docker build --platform linux/amd64 -t model-service:v1 model_service
-docker build --platform linux/amd64 -t trainer:v1 managed_training
-cd managed_training
+docker build --platform linux/amd64 -t model-service:v1 code/model_service
+docker build --platform linux/amd64 -t trainer:v1 code/managed_training
+cd code/managed_training
 
 python local_runner.py whole --epochs 600
 python local_runner.py cut --epochs 600 --epoch-seconds 0.1 --stop-after 25 --checkpoints run-a
@@ -282,7 +284,7 @@ aws iam put-role-policy --role-name train-lab --policy-name job --policy-documen
 aws ecr get-login-password | docker login --username AWS --password-stdin $REGISTRY
 docker tag trainer:v1 $IMAGE
 docker push $IMAGE
-pip install "sagemaker>=3,<4"
+uv pip install "sagemaker>=3,<4"
 ```
 
 The policy follows [AWS's own list](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html) for training jobs, narrowed to this bucket and this image.
