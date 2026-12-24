@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Left: browser, one program, one database. Right: the same system with a balancer, a second program machine, a mail program and a backup, each with the reason for it">
+<rect width="800" height="330" fill="#ffffff"/>
+<path d="M262 20 V310" stroke="#cccccc" stroke-width="1"/>
+<g font-size="15" font-weight="bold" fill="#191919"><text x="20" y="28">Before</text><text x="285" y="28">Day one</text></g>
+<g fill="#ffffff" stroke="#666666" stroke-width="2">
+<rect x="70" y="50" width="120" height="44" rx="6"/>
+<rect x="70" y="150" width="120" height="44" rx="6"/>
+<rect fill="#dce9f9" x="70" y="250" width="120" height="44" rx="6"/>
+<rect x="285" y="150" width="86" height="44" rx="6"/>
+<rect x="525" y="90" width="100" height="44" rx="6"/>
+<rect fill="#dce9f9" x="680" y="150" width="105" height="44" rx="6"/>
+</g>
+<g fill="#ffffff" stroke="#f47230" stroke-width="2">
+<rect x="405" y="150" width="86" height="44" rx="6"/>
+<rect x="525" y="210" width="100" height="44" rx="6"/>
+<rect fill="#dce9f9" x="680" y="50" width="105" height="44" rx="6"/>
+<rect x="680" y="250" width="105" height="44" rx="6"/>
+</g>
+<path d="M130 94 V142 M130 194 V242 M371 172 H397 M491 165 L518 129 M491 179 L518 215 M625 122 L673 156 M625 222 L673 188 M732 250 V202 M732 150 V102" stroke="#666666" stroke-width="1.5" fill="none"/>
+<path d="M125 141 L135 141 L130 149 Z M125 241 L135 241 L130 249 Z M396 167 L396 177 L404 172 Z M514 126 L522 132 L523 122 Z M514 218 L522 212 L523 222 Z M670 160 L676 152 L680 161 Z M670 184 L676 192 L680 183 Z M727 203 L737 203 L732 195 Z M727 103 L737 103 L732 95 Z" fill="#666666"/>
+<g font-size="13" fill="#191919" text-anchor="middle">
+<text x="130" y="77">browser</text><text x="130" y="177">program</text><text x="130" y="277">database</text>
+<text x="328" y="177">browser</text><text x="448" y="177">balancer</text><text x="575" y="117">program</text><text x="575" y="237">program</text><text x="732" y="177">database</text><text x="732" y="77">backup</text><text x="732" y="277">mail program</text>
+</g>
+<g font-size="12" fill="#666666">
+<text x="140" y="122">asks for a page</text><text x="140" y="222">asks, writes</text>
+<text x="376" y="164">asks</text><text x="444" y="138">passes on</text><text x="650" y="136">asks, writes</text><text x="742" y="126">copies</text><text x="742" y="226">takes</text><text x="742" y="240">mails</text>
+</g>
+<g font-size="12" fill="#b34a12" text-anchor="middle">
+<text x="448" y="212">sends clicks to</text><text x="448" y="227">two machines</text>
+<text x="575" y="272">for the day the</text><text x="575" y="287">first one dies</text>
+<text x="732" y="26">for the day the</text><text x="732" y="41">disk dies</text>
+<text x="732" y="311">23.5 × 2 s = 47 workers</text>
+</g>
+</svg>
