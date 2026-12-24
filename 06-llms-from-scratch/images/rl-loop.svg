@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Writers send answers to judges, judges send rewards to the trainer, and the trainer sends new weights back to the writers. In an example step of 52 seconds, writing takes 40, judging 2, training 8 and the weight sync 2">
+<rect width="760" height="330" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect x="30" y="60" width="160" height="70" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<rect x="300" y="60" width="160" height="70" rx="8" fill="#fefce8" stroke="#a16207"/>
+<rect x="570" y="60" width="160" height="70" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+<g fill="#0f172a" text-anchor="middle">
+<text x="110" y="90" font-weight="bold">Writers</text><text x="110" y="112">an inference engine</text>
+<text x="380" y="90" font-weight="bold">Judges</text><text x="380" y="112">code or a model</text>
+<text x="650" y="90" font-weight="bold">Trainer</text><text x="650" y="112">loss and update</text>
+</g>
+<g stroke="#475569" fill="none">
+<path d="M190 95H298" marker-end="url(#a)"/><path d="M460 95H568" marker-end="url(#a)"/>
+<path d="M650 130V170H110V132" marker-end="url(#a)"/>
+</g>
+<g fill="#475569" text-anchor="middle">
+<text x="244" y="84">answers</text><text x="514" y="84">rewards</text>
+<text x="380" y="162">weight sync: new weights for the writers</text>
+<text x="380" y="32">the writers' log-probability of every token goes along with the answers</text>
+</g>
+<text x="30" y="218" fill="#0f172a" font-weight="bold">One synchronous step, example: 52 seconds</text>
+<rect x="30" y="230" width="538" height="34" fill="#eff6ff" stroke="#1d4ed8"/>
+<rect x="30" y="230" width="219" height="34" fill="#93c5fd" stroke="#1d4ed8"/>
+<rect x="568" y="230" width="27" height="34" fill="#fde047" stroke="#a16207"/>
+<rect x="595" y="230" width="108" height="34" fill="#86efac" stroke="#15803d"/>
+<rect x="703" y="230" width="27" height="34" fill="#cbd5e1" stroke="#475569"/>
+<g fill="#0f172a" text-anchor="middle">
+<text x="139" y="252">average answer done</text><text x="408" y="252">waiting for the longest answer</text>
+<text x="299" y="286">write, 40</text><text x="575" y="286">judge, 2</text><text x="649" y="286">train, 8</text><text x="730" y="286" text-anchor="end">sync, 2</text>
+</g>
+<text x="380" y="314" text-anchor="middle" fill="#475569">The writers work on average 16 of 52 seconds.</text>
+</svg>
