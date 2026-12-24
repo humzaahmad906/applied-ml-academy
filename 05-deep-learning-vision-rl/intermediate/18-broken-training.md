@@ -11,12 +11,9 @@ By the end you will be able to:
 
 **You need:** the training loop of [lesson 5.6](../beginner/06-training-loop.md), signal sizes from [lesson 5.16](16-signals-and-initialisation.md) and dropout from [lesson 5.7](../beginner/07-overfitting.md). **Time:** about 2 hours, plus the training runs.
 
-The code is [`code/broken_training_lab.py`](../code/broken_training_lab.py). It has not been run yet.
+The code is [`code/broken_training_lab.py`](../code/broken_training_lab.py). It has not been run yet. The packages are in the [set-up of the course](../README.md#setup).
 
-```bash
-uv pip install numpy torch torchvision
-python code/broken_training_lab.py check
-```
+> Run it yourself: `python code/broken_training_lab.py check` repeats the hand sums, with no download.
 
 ## 1. The loss becomes NaN
 
