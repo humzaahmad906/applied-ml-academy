@@ -13,6 +13,7 @@ import csv
 import importlib
 import json
 import logging
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -33,8 +34,8 @@ START = "2026-05-31"                                       # the day before the 
 MORNINGS = [feeds.next_day(day) for day in DAYS]           # 2 to 15 June
 OFF = ["2026-06-12", "2026-06-13"]                         # the computer is off
 DOUBLE, CUT = "2026-06-08", "2026-06-07"
-SECOND = ("import sys; sys.path[:0] = {path!r}; import {module}; "
-          "sys.exit({module}.run_morning(*{arguments!r}))")
+SECOND = ("import sys; sys.path[:0] = {path!r}; from pathlib import Path; import {module}; "
+          "sys.exit({module}.run_morning({today!r}, {url!r}, Path({drop!r}), Path({home!r})))")
 
 HINTS = {                                                  # part of an error message -> where to look
     "UNIQUE constraint failed: clean_payments": "A payment arrived twice. What should an INSERT do when "
@@ -50,6 +51,8 @@ HINTS = {                                                  # part of an error me
         "inside a transaction.",
     "CHECK constraint failed": "The database refused a value. Print the row. A number from a CSV file is "
         "text until you use int().",
+    "supply a value for binding": "The name after the colon must be a key of your dict. Print one dict. "
+        "split_order calls the day 'ordered_on'.",
     "binding": "The number of ? and the number of values are not the same. One value needs a comma: (day,)",
 }
 
@@ -167,8 +170,10 @@ def compare_sales(home, month, day):
             hint = ("This is not one of the cities. Does every city go through tidy_city?"
                     if city not in {c for _, c in right} else "Which orders are in this row?")
         elif mine is None:
-            hint = ("Orders without a known city belong to 'unknown'. Lesson 3.15 uses coalesce for this."
-                    if city == "unknown" else "Was the day loaded, or was a city left out?")
+            hint = ("Was this day loaded at all? If only the first day is missing: FIRST_DAY is the first day to "
+                    "load, so the last good day before it is day_before(FIRST_DAY)." if d not in {d for d, _ in ours}
+                    else "Orders without a known city belong to 'unknown'. Lesson 3.15 uses coalesce for this."
+                    if city == "unknown" else "Was a city left out?")
         elif mine[1] == truth[1]:
             hint = "The money is right and the count is not. After the join, an order with two items is two rows."
         elif mine[1] == 2 * truth[1]:
@@ -198,9 +203,18 @@ def compare_unpaid(home, month, day):
         if order["status"] == "cancelled":
             hint = "Nobody has to pay for a cancelled order."
         elif mine is None and paid == 0:
-            hint = "This order has no payment at all. An inner join loses it. Lesson 3.3: LEFT JOIN."
+            hint = ("This order has no payment at all. An inner join loses it (lesson 3.3: LEFT JOIN). After a "
+                    "LEFT JOIN its sum is NULL, and no comparison with NULL is true: use coalesce(..., 0).")
+        elif mine is None and order["status"] == "paid":
+            hint = (f"{paid} pence were paid, which is only a part. The status says 'paid', but the payments decide. "
+                    "Do you filter on the status, or count a payment twice?")
         elif mine is None:
             hint = f"{paid} pence were paid, which is only a part. Is a payment counted twice?"
+        elif paid and not query(home, f"SELECT 1 FROM clean_payments WHERE order_id = {order_id}"):
+            hint = ("clean_payments has no payment for this order, and one was sent. "
+                    "Are the payments landed before clean runs?")
+        elif truth is None and 2 * mine == order["value"]:
+            hint = "It was paid in two equal halves, and one is lost. Is there a DISTINCT in your sum of the payments?"
         else:
             hint = ("Add up the items per order, add up the payments per order, and join the two sums. "
                     "If you join the rows first, they multiply (lesson 3.3).")
@@ -330,7 +344,9 @@ def step_3(student, month, place):
                                         "FROM clean_payments")[0]
     truth = sum(row["amount_pence"] for row in rows)
     need((n, amount) == (len(rows), truth), f"clean_payments has {n} rows and {amount} pence. "
-                                            f"The four files have {len(rows)} rows and {truth} pence.")
+                                            f"The four files have {len(rows)} rows and {truth} pence."
+         + ("\nHint: which columns are the key? Two payments may have the same order and the same amount."
+            if 0 < n < len(rows) else ""))
     need(kind == "integer", "amount_pence in clean_payments is text. Declare it INTEGER, and use int().")
 
 
@@ -358,6 +374,7 @@ def step_5(student, month, place):
                                           "Hint: for a day, DELETE and then INSERT (lesson 3.15, section 5). For "
                                           "payments, which key says that a row is already there (lesson 3.6, section 6)?")
         half_a_publish(student, place, before)
+        one_transaction(student, place, before)
         for day in DAYS[4:10]:
             student.call("load_day", day, url, place.drop, place.home)
         compare_all(place.home, month, DAYS[9])
@@ -380,6 +397,34 @@ def half_a_publish(student, place, before):
     need(ours == before["daily_sales"],
          f"The check stopped publish between its DELETE and its INSERT. Now {DAYS[3]} is gone from daily_sales.\n"
          "Hint: put both into one 'with transaction(db):'. Lesson 3.15, section 5.")
+
+
+def one_transaction(student, place, before):
+    """Damage one table, make the database refuse the other, and publish. Nothing may be saved."""
+    for blocked, other, damage in [
+            ("unpaid", "daily_sales", f"DELETE FROM daily_sales WHERE day = '{DAYS[3]}'"),
+            ("daily_sales", "unpaid", "DELETE FROM unpaid")]:
+        with closing(sqlite3.connect(place.home / "report.db")) as db:
+            db.execute(damage)
+            db.execute(f"CREATE TRIGGER stop_here BEFORE INSERT ON {blocked} "
+                       "BEGIN SELECT RAISE(ABORT, 'the check stopped this on purpose'); END")
+            db.commit()
+        damaged = results(place.home)
+        try:
+            student.module.publish(DAYS[3], place.home)
+        except Exception:                                  # any error will do: we only look at what is left
+            pass
+        ours = results(place.home)
+        with closing(sqlite3.connect(place.home / "report.db")) as db:
+            db.execute("DROP TRIGGER stop_here")
+            db.commit()
+        for table in ("daily_sales", "unpaid"):
+            need(ours[table] == damaged[table],
+                 f"The check stopped publish while it wrote {blocked}, and {table} was changed all the same.\n"
+                 "A reader could now see new sales with old debts, or no debts at all.\n"
+                 "Hint: one 'with transaction(db):' around both tables.")
+        student.call("publish", DAYS[3], place.home)       # repair the damage
+        need(results(place.home) == before, f"The check removed rows from {other}, and publish did not bring them back.")
 
 
 def morning_run(student, today, url, place, wanted):
@@ -410,6 +455,8 @@ def need_last_good(place, today, wanted):
         hint = "\nToday is not over, so it must wait. days_to_run of lesson 3.16 leaves it out."
     elif ours is not None and ours > wanted:
         hint = "\nA day before that one failed. Stop at the first failure (break), or the page has a hole."
+    elif ours is not None and ours < wanted:
+        hint = "\nWas the status written on every morning, also after a day that failed?"
     need(ours == wanted, f"After the morning of {today}, last_good_day is {ours!r}. It should be {wanted!r}.{hint}")
 
 
@@ -422,7 +469,7 @@ def second_program(student, today, url, place):
 
     before = state()
     code = SECOND.format(path=sys.path[:], module=student.name,
-                         arguments=(today, url, str(place.drop), str(place.home)))
+                         today=today, url=url, drop=str(place.drop), home=str(place.home))
     try:
         done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=8)
     except subprocess.TimeoutExpired:
@@ -491,10 +538,16 @@ def step_7(student, month, place):
             ("2026-06-05T08:00", True, "The last good day is 3 June, and yesterday was the 4th."),
             ("2026-06-06T06:40", True, "The last good day is 3 June. Even before 08:00, the 4th should be there.")]:
         late_at(student, place, moment, wanted, why)
+    need_page(place, "2026-06-03")
+
+
+def need_page(place, good):
+    """The first date on the page must be the last good day. The rest of the layout is free."""
     page = place.home / "page.txt"
     need(page.exists(), "There is no page.txt. Write write_page, and call it in run_morning before write_status.")
-    need("2026-06-03" in page.read_text(encoding="utf-8"),
-         "page.txt does not contain 2026-06-03. Write the last good day on it, in this form.")
+    first = re.search(r"\d{4}-\d{2}-\d{2}", page.read_text(encoding="utf-8"))
+    need(first and first[0] == good, f"The first date on page.txt is {first[0] if first else 'missing'}. It should be "
+                                     f"the last good day, {good}, in this form and above everything else.")
 
 
 STEPS = {1: ("land the orders", step_1), 2: ("land the payments", step_2),
@@ -545,7 +598,8 @@ def two_weeks(student, month, place):
             with marking(problems, 2, today):
                 rows = [key for key in read_sales(place.home) if key[0] == feeds.CUT_DAY]
                 orders = [i for i in read_unpaid(place.home) if month["orders"][i]["day"] == feeds.CUT_DAY]
-                need(not rows and not orders, "The payments file of 6 June was cut, and the day is on the page.")
+                need(not rows and not orders, "The payments file of 6 June was cut, and the day is in the report.")
+                need_page(place, good)
         if today == "2026-06-11":
             with marking(problems, 4, today):
                 order_id, right = month["part_paid"], feeds.expected(month, good)[1]
@@ -555,6 +609,7 @@ def two_weeks(student, month, place):
         if today == "2026-06-14":
             with marking(problems, 5, today):
                 need_last_good(place, today, "2026-06-13")
+                need_page(place, "2026-06-13")
         with marking(problems, 6, today):
             wanted = today in OFF or today == CUT
             late_at(student, place, f"{today}T08:00", wanted, f"The last good day is {good}.")

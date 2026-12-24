@@ -33,7 +33,7 @@ The code is in [`code/project_small_pipeline/`](../code/project_small_pipeline/)
 Three definitions, fixed before the code:
 
 - **Sales** are quantity x unit price, over orders with status `paid`, by order date and city. An order without a known city counts under `unknown`.
-- **Not paid in full** means: the order is not cancelled, and the payments received up to the last good day add up to less than its items.
+- **Not paid in full** means: the order is not cancelled, and the payments received up to the last good day add up to less than its items. The status does not decide this: an order can say `paid` and still owe money.
 - **Last good day** means: this day and all days before it are loaded.
 
 ### One order by hand
@@ -70,7 +70,7 @@ And all of this again with a **seed** that you have not used before. A seed is t
 
 ## 4. Build it in seven steps
 
-Open `pipeline.py`. The imports, the function `connect` and most of the tables are there. Nine functions and one table are missing. Start the check before you write anything:
+Open `pipeline.py`. The imports, the function `connect` and most of the tables are there. Nine functions and one table are missing. The last lines, a small command line, are finished too. You need them in section 6. Start the check before you write anything:
 
 > Run it yourself: `python code/project_small_pipeline/check.py` (from the folder `03-data-engineering/`)
 
@@ -130,7 +130,7 @@ An order belongs to the folder of its day, so "delete the day, then insert" work
 
 1. It replaces the rows of this day in `daily_sales`.
 2. It empties `unpaid` and fills it again from all clean orders and payments.
-3. It writes `review.csv` new, from all clean orders whose city was sent but is not known.
+3. It writes `review.csv` new, from all clean orders whose city was sent but is not known. The first line holds the three column names from section 1. `csv.writer` is in [lesson 1.8](../../01-python-software-engineering/08-files-and-iterators.md).
 
 **Look back at** [lesson 3.15, step 3](15-first-pipeline.md#step-3-publish) for the sales, and at [lesson 3.3, section 5](03-joins.md#5-repairing-the-170) for the unpaid orders.
 
@@ -156,12 +156,18 @@ The check runs four days twice and compares. It also stops `publish` in the midd
 
 **Add one check of your own** between `clean` and `publish`: are there as many clean orders for the day as the manifest promises? If not, raise an error. `check.py` does not test this one, so test it yourself: change the number in your code for a moment, and see whether the day stops.
 
+<details>
+<summary>Hint: where is the number that the manifest promises?</summary>
+
+`fetch_orders` returns the manifest as a dict, and the number is under `"orders"`. So let `land_orders` return it, and keep it in a variable in `load_day`. Count the rows of the day in `clean_orders` with `SELECT count(*)`.
+</details>
+
 ### Step 6: the morning
 
 **Write** `run_morning(today, base_url, drop, home)`. In words:
 
 1. Take the lock. If another run has it, return `BUSY`.
-2. Read the status. If there is none, begin with `FIRST_DAY`.
+2. Read the status. If there is none, `FIRST_DAY` is the first day to load. So the last good day is the day before it.
 3. Load each day that is due, the oldest first.
 4. If a day fails, write the error to the log, keep the last good day, and stop the loop.
 5. Write the status, also after a failure.
@@ -182,6 +188,8 @@ Before the loop, keep `last_good` in a variable. Change it only after `load_day`
 **Write** `is_late(home, now)`. By 08:00 yesterday should be there. Before 08:00 we expect only the day before yesterday. If there is no status file, the answer is true.
 
 **Write** `write_page(home, last_good)`, and call it in `run_morning` directly before the status is written. The page begins with the day up to which it is complete, in the form `2026-06-03`. After that, the layout is yours: the sales by day and city in pounds, and the orders that are not paid in full. Show no sales after the last good day.
+
+The check reads only the first date on the page. So open `page.txt` yourself. Are pence shown as pounds? Would the owner understand it?
 
 **Look back at** [lesson 3.16, section 8](16-run-it-every-day.md#8-say-what-happened).
 
@@ -205,9 +213,9 @@ A rule may fit only the data of seed 7. If the new seed fails, write that down, 
 
 ## 6. Write the report
 
-Fill in [`report.md`](../code/project_small_pipeline/report.md). It asks for two control totals, as in [Project 1](12-project-sales-report.md#5-prove-it-control-totals):
+Fill in [`report.md`](../code/project_small_pipeline/report.md). Your results for seed 7 are in `code/project_small_pipeline/out/7/two-weeks/home`. The form asks for two control totals, as in [Project 1](12-project-sales-report.md#5-prove-it-control-totals):
 
-- **Sales, two ways.** Add up `daily_sales`. Then write a few lines of Python that read the raw order pages with `read_orders` and add up the paid orders. The difference must be zero.
+- **Sales, two ways.** Add up `daily_sales`. Then write a few lines of Python that read the raw order pages with `read_orders` and add up the paid orders. The difference must be zero. Save these lines next to `pipeline.py`, and begin with `from pipeline import connect, read_orders`.
 - **What people owe.** For all orders that are not cancelled:
 
 $$
@@ -216,7 +224,16 @@ $$
 
 This works only because in our data nobody pays too much, and nobody pays for a cancelled order.
 
-The last part is a **runbook** of one page. Use the one in [lesson 3.16, section 9](16-run-it-every-day.md#9-one-page-for-the-person-on-duty) as a model, and add one question that is new here: what do you do when the payments file is cut or missing? Give the page to a friend and ask them what they would do on the morning of 7 June.
+The last part is a **runbook** of one page. Use the one in [lesson 3.16, section 9](16-run-it-every-day.md#9-one-page-for-the-person-on-duty) as a model. For "Healthy?" and "Run again" you need two commands:
+
+```text
+python code/project_small_pipeline/pipeline.py late <home> <now>
+python code/project_small_pipeline/pipeline.py run <today> <address of the API> <drop> <home>
+```
+
+Try the first one with your folder `home` from above and the time `2026-06-15T08:00`, and then with `2026-06-16T08:00`.
+
+Add one question that is new here: what do you do when the payments file is cut or missing? Give the page to a friend and ask them what they would do on the morning of 7 June.
 
 ## 7. What we left out on purpose
 
@@ -237,7 +254,7 @@ No mark would notice any of these. They are the subject of [Project 3](../interm
 ## Go further
 
 - **Give it a home.** Put the pipeline into a repository of its own, with a README, your runbook and one test that runs on each push ([lesson 1.20](../../01-python-software-engineering/20-automatic-checks.md)).
-- **Start it from the shell.** Add a small command line, and write the crontab line for 06:30 into your runbook. You do not have to install it.
+- **Give it a time.** Write the crontab line for 06:30 into your runbook. Cron does not know today's date, so let `run` work it out when it is left out. You do not have to install the line.
 - **A real source.** Fetch the bank holidays from lesson 3.13, exercise 4, and mark them on the page.
 
 ## Check yourself

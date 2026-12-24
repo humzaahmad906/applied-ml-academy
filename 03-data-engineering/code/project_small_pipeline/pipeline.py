@@ -14,7 +14,7 @@ import logging
 import sqlite3
 import sys
 from contextlib import contextmanager
-from datetime import date, time, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # the lesson files live one folder up
@@ -122,3 +122,22 @@ def is_late(home, now):
 def write_page(home, last_good):
     """home/page.txt for the owner. Call it in run_morning, before the status is written."""
     raise NotImplementedError("step 7")
+
+
+# ---------- The command line. Finished for you: use it in your runbook ----------
+def main(arguments):
+    """run <today> <address of the API> <drop> <home>     or:  late <home> <now>"""
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    if len(arguments) == 5 and arguments[0] == "run":
+        today, base_url, drop, home = arguments[1:]
+        return run_morning(today, base_url, Path(drop), Path(home))
+    if len(arguments) == 3 and arguments[0] == "late":
+        late = is_late(Path(arguments[1]), datetime.fromisoformat(arguments[2]))
+        print("LATE" if late else "on time")
+        return 1 if late else 0
+    print(main.__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

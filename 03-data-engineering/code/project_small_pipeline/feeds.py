@@ -49,6 +49,13 @@ def make_month(seed=7):
         if order is part_paid or n % 2:
             amounts[order["order_id"]] = [value[order["order_id"]] * 6 // 10]
 
+    # Two orders of day 2 keep the status 'paid'. One was paid in two equal halves, which DISTINCT
+    # or a wrong key would melt into one. The other was paid only in part: the status is not the money.
+    halves = next(o for o in paid if o["ordered_on"] == DAYS[1] and value[o["order_id"]] % 2 == 0)
+    short = next(o for o in paid if o["ordered_on"] == DAYS[1] and o is not halves)
+    amounts[halves["order_id"]] = [value[halves["order_id"]] // 2] * 2
+    amounts[short["order_id"]] = [value[short["order_id"]] * 6 // 10]
+
     documents = shop_api.order_documents(shop)
     true_city = {d["order_id"]: d["customer"]["city"] if d["customer"] else "unknown" for d in documents}
     typed = {}
