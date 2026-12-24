@@ -34,8 +34,8 @@ def mail_line(per_minute: float, minutes: float, workers: int, seconds_each: flo
     return waiting, waiting / sent_per_minute
 
 
-def lost_sessions(machines: int, clicks: int, shared: bool, visitors: int, seed: int) -> float:
-    """The share of visitors who lost NO session: each of their next `clicks` clicks found the login.
+def stayed_logged_in(machines: int, clicks: int, shared: bool, visitors: int, seed: int) -> float:
+    """The share of visitors who stayed logged in: each of their next `clicks` clicks found the login.
 
     The balancer sends every click to a random machine. Without a shared store, only one machine knows the login.
     """
@@ -57,7 +57,7 @@ def check_hand_sums() -> None:
     assert workers_busy(23.5, 2) == 47
     waiting, minutes = mail_line(1_400, 10, 10, 2)
     assert waiting == 11_000 and round(minutes) == 37
-    assert lost_sessions(3, 4, True, 100, seed=0) == 1
+    assert stayed_logged_in(3, 4, True, 100, seed=0) == 1
 
 
 def main() -> None:
@@ -70,7 +70,7 @@ def main() -> None:
     print(f"mail in a line                  {pages:.1f} busy workers, {pages / WORKERS:.0%} of {WORKERS}")
     waiting, minutes = mail_line(BOOKINGS * 60, 10, MAIL_WORKERS, MAIL_SECONDS)
     print(f"mails waiting after ten minutes {waiting:,.0f}, gone {minutes:.0f} minutes later")
-    fine = lost_sessions(MACHINES, 4, SHARED, visitors=20_000, seed=0)
+    fine = stayed_logged_in(MACHINES, 4, SHARED, visitors=20_000, seed=0)
     print(f"visitors who stay logged in     {fine:.1%} with {MACHINES} machines, over four clicks")
 
 
