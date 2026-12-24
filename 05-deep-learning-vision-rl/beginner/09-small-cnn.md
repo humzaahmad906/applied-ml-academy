@@ -136,6 +136,10 @@ Follow one Fashion-MNIST picture through, and count the parameters (weights and 
 
 The total is $320 + 18{,}496 + 650 = \mathbf{19{,}466}$.
 
+![SmallCNN from left to right, from one picture to 64 small maps and 10 class scores](../images/small-cnn.svg)
+
+The maps get smaller while their number grows, and nearly all weights sit in the second convolution.
+
 The maps shrink while the number of channels grows. Almost every CNN has this pattern. As the network goes deeper, it keeps less about *where* and more about *what*. When both sides halve and the channels double, the numbers per picture halve, while a 3x3 convolution from one stage to the next costs about the same number of multiplications. The work is spread evenly.
 
 ## 5. The head: flatten or average?
