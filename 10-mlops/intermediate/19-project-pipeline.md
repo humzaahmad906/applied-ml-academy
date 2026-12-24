@@ -78,7 +78,7 @@ Here `check` **writes the orders that the next step reads**. `features` takes it
 
 The same step cuts off every line from the run's date on. That puts the rule "nothing from the future" in one place, before any feature is computed.
 
-What is compared with what? The newest four weeks are the batch, and the year before them is the reference. Why not only the newest week? The last Monday of August is a [bank holiday in England](https://www.legislation.gov.uk/ukpga/1971/80/schedule/1) (read 23 December 2026). If the shop was closed that day, a one-week batch would show a trading day with no lines at all, and a healthy delivery could be refused. In four weeks there are three other Mondays. The price is that a fault in one week is mixed with three good weeks, so a small fault is easier to miss.
+What is compared with what? The newest four weeks are the batch, and the year before them is the reference. Why not only the newest week? Suppose that the shop closes on one Wednesday to count its stock (an example). A one-week batch would then show a trading day with no lines at all, and a healthy delivery could be refused. In four weeks there are three other Wednesdays. The price is that a fault in one week is mixed with three good weeks, so a small fault is easier to miss.
 
 ### The champion is an input
 
