@@ -53,7 +53,11 @@ And one habit for both clouds: **put everything for a test in one place that you
 
 (Sources: the overviews of [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) and [AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html).)
 
-Read the last column from top to bottom. The services take over machines, storage and connections. They do not take over decisions. No cloud can know that Oddwell must not refund more than was paid.
+![Six parts that a managed agent service runs, and under each part the decision that stays with you, from the step limit to the pass mark](../images/bought-and-yours.svg)
+
+The upper row can be bought; the lower row is your product.
+
+Read the last column of the table from top to bottom. The services take over machines, storage and connections. They do not take over decisions. No cloud can know that Oddwell must not refund more than was paid.
 
 ### Four places to look twice
 

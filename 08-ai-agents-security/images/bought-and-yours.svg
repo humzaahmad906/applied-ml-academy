@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 276" width="860" height="276" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Six parts that a managed agent service runs, and under each part the decision that stays with you, from the step limit to the pass mark.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="860" height="276" fill="#ffffff"/>
+<rect x="98" y="14" width="754" height="92" rx="10" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="8" y="48" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">what the</text>
+<text x="8" y="66" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">service runs</text>
+<text x="8" y="206" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">still yours</text>
+<rect x="108" y="30" width="118" height="60" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="167" y="64.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">loop</text>
+<path d="M167 90 L167 164" fill="none" stroke="#475569" stroke-width="1.6"/>
+<rect x="108" y="164" width="118" height="80" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="167" y="191.5" font-size="13" text-anchor="middle" fill="#0f172a">step limit, what</text>
+<text x="167" y="208.5" font-size="13" text-anchor="middle" fill="#0f172a">counts as</text>
+<text x="167" y="225.5" font-size="13" text-anchor="middle" fill="#0f172a">finished</text>
+<rect x="231" y="30" width="118" height="60" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="290" y="64.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">tool gateway</text>
+<path d="M290 90 L290 164" fill="none" stroke="#475569" stroke-width="1.6"/>
+<rect x="231" y="164" width="118" height="80" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="290" y="191.5" font-size="13" text-anchor="middle" fill="#0f172a">descriptions,</text>
+<text x="290" y="208.5" font-size="13" text-anchor="middle" fill="#0f172a">argument checks,</text>
+<text x="290" y="225.5" font-size="13" text-anchor="middle" fill="#0f172a">useful errors</text>
+<rect x="354" y="30" width="118" height="60" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="413" y="56" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">conversations</text>
+<text x="413" y="73" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">and memory</text>
+<path d="M413 90 L413 164" fill="none" stroke="#475569" stroke-width="1.6"/>
+<rect x="354" y="164" width="118" height="80" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="413" y="200" font-size="13" text-anchor="middle" fill="#0f172a">what may be</text>
+<text x="413" y="217" font-size="13" text-anchor="middle" fill="#0f172a">stored, deletion</text>
+<rect x="477" y="30" width="118" height="60" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="536" y="56" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">one machine for</text>
+<text x="536" y="73" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">each session</text>
+<path d="M536 90 L536 164" fill="none" stroke="#475569" stroke-width="1.6"/>
+<rect x="477" y="164" width="118" height="80" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="536" y="191.5" font-size="13" text-anchor="middle" fill="#0f172a">what the agent</text>
+<text x="536" y="208.5" font-size="13" text-anchor="middle" fill="#0f172a">can reach from</text>
+<text x="536" y="225.5" font-size="13" text-anchor="middle" fill="#0f172a">inside</text>
+<rect x="600" y="30" width="118" height="60" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="659" y="56" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">identity</text>
+<text x="659" y="73" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">and policy</text>
+<path d="M659 90 L659 164" fill="none" stroke="#475569" stroke-width="1.6"/>
+<rect x="600" y="164" width="118" height="80" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="659" y="191.5" font-size="13" text-anchor="middle" fill="#0f172a">which actions are</text>
+<text x="659" y="208.5" font-size="13" text-anchor="middle" fill="#0f172a">allowed, and who</text>
+<text x="659" y="225.5" font-size="13" text-anchor="middle" fill="#0f172a">approves</text>
+<rect x="723" y="30" width="118" height="60" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="782" y="56" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">traces and</text>
+<text x="782" y="73" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">test runs</text>
+<path d="M782 90 L782 164" fill="none" stroke="#475569" stroke-width="1.6"/>
+<rect x="723" y="164" width="118" height="80" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="782" y="191.5" font-size="13" text-anchor="middle" fill="#0f172a">tasks, graders,</text>
+<text x="782" y="208.5" font-size="13" text-anchor="middle" fill="#0f172a">pass mark,</text>
+<text x="782" y="225.5" font-size="13" text-anchor="middle" fill="#0f172a">reading them</text>
+</svg>
