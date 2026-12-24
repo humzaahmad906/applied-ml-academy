@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Two model files with the same ten names plug into one shared way, which does checks, training, gate, registry, the weekly job and the release.">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="860" height="330" fill="#ffffff"/>
+  <rect x="16" y="62" width="190" height="86" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <rect x="16" y="196" width="190" height="86" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <rect x="262" y="54" width="124" height="236" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+  <rect x="440" y="22" width="404" height="292" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="456" y="62" width="172" height="58" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+  <rect x="656" y="62" width="172" height="58" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="456" y="146" width="172" height="58" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+  <rect x="656" y="146" width="172" height="58" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <rect x="456" y="230" width="172" height="58" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="656" y="230" width="172" height="58" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <polyline points="628,91 655,91" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="628,175 655,175" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="628,259 655,259" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="742,120 742,133 542,133 542,145" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="742,204 742,217 542,217 542,229" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="206,105 261,105" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="206,239 261,239" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="386,172 439,172" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="16" y="34" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">Special: one file for each model</text>
+  <text x="111" y="92" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">task.py</text>
+  <text x="111" y="110" font-size="13" text-anchor="middle" fill="#475569">spending</text>
+  <text x="111" y="128" font-size="13" text-anchor="middle" fill="#475569">ten names</text>
+  <text x="111" y="226" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">call_list_task.py</text>
+  <text x="111" y="244" font-size="13" text-anchor="middle" fill="#475569">call list</text>
+  <text x="111" y="262" font-size="13" text-anchor="middle" fill="#475569">ten names</text>
+  <text x="324" y="123" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">the agreement</text>
+  <text x="324" y="141" font-size="13" text-anchor="middle" fill="#475569">ten names</text>
+  <text x="324" y="159" font-size="13" text-anchor="middle" fill="#475569"></text>
+  <text x="324" y="177" font-size="13" text-anchor="middle" fill="#475569">columns:</text>
+  <text x="324" y="195" font-size="13" text-anchor="middle" fill="#475569">customer</text>
+  <text x="324" y="213" font-size="13" text-anchor="middle" fill="#475569">as_of</text>
+  <text x="324" y="231" font-size="13" text-anchor="middle" fill="#475569">label</text>
+  <text x="642" y="48" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">the shared way: project.py</text>
+  <text x="542" y="87" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">checks</text>
+  <text x="542" y="105" font-size="13" text-anchor="middle" fill="#475569">at the door</text>
+  <text x="742" y="87" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">training</text>
+  <text x="742" y="105" font-size="13" text-anchor="middle" fill="#475569">and its record</text>
+  <text x="542" y="171" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">gate is called</text>
+  <text x="542" y="189" font-size="13" text-anchor="middle" fill="#475569">the file brings it</text>
+  <text x="742" y="171" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">registry</text>
+  <text x="742" y="189" font-size="13" text-anchor="middle" fill="#475569">version, alias</text>
+  <text x="542" y="255" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">Monday job</text>
+  <text x="542" y="273" font-size="13" text-anchor="middle" fill="#475569">and the log</text>
+  <text x="742" y="255" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">release</text>
+  <text x="742" y="273" font-size="13" text-anchor="middle" fill="#475569">shadow, canary, back</text>
+</svg>

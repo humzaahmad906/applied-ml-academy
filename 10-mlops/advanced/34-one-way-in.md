@@ -55,6 +55,10 @@ The rule for the border is short:
 
 The gate is both. *That* a gate must say yes is shared. *What* counts as worse is special. So the file brings a function called `gate`, and the way calls it with the right weeks.
 
+![Two model files with the same ten names plug into one shared way, which does checks, training, gate, registry, the weekly job and the release.](../images/one-way-in.svg)
+
+A third model would add one box on the left and nothing on the right.
+
 ### Does the border hold? Bring a second model
 
 One model can never show whether a border is right. So [`call_list_task.py`](../code/call_list_task.py) gives the call list the same ten names. Most of it only passes calls on to `shop_lab` and `gate_lab`. Two things did not fit.
