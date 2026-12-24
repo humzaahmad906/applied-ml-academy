@@ -1,4 +1,4 @@
-"""Lesson 2.13: maximum likelihood by grid, by formula and by gradient. Not run yet."""
+"""Lesson 2.13: maximum likelihood by grid, by formula and by gradient. Run on 24 December 2026: all checks passed."""
 import numpy as np
 from scipy import stats
 

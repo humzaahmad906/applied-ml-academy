@@ -64,7 +64,7 @@ $$
 \ln(0.5^{1100}) = 1100 \times \ln 0.5 = -762.5
 $$
 
-A sum is also easy to differentiate one example at a time, which is what makes mini-batches possible.
+A sum is also easy to differentiate one example at a time, so a training step can read only a few rows (lesson [2.21](../intermediate/21-momentum-and-adam.md)).
 
 ### Derive 0.7
 
