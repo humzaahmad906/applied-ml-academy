@@ -1,6 +1,6 @@
 # 1.15 Branches, Merges and Rebase
 
-In lesson 1.14 your history was one straight line of commits. That works until you have two jobs at once. This lesson shows how git keeps two lines of work apart and how it joins them again. Most of it rests on one small rule about three versions of the same thing, and you will write that rule in Python.
+In lesson 1.14 your history was one straight line of commits. That works until you have two jobs at once. This lesson shows how git keeps two lines of work apart and how it joins them again. Most of it rests on one small rule about three versions of the same thing, and you can read that rule in ten lines of Python.
 
 By the end you will be able to:
 
@@ -117,7 +117,9 @@ Take a limit stored in a file:
 
 "Ours" is the branch you are on. "Theirs" is the branch you are merging in. The rule in one sentence: **if one side did not change it, take the other side.**
 
-### The rule in Python
+### The rule in Python (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 ```python
 class Conflict(Exception):
@@ -164,7 +166,9 @@ Follow four files by hand, with short made-up contents:
 
 Deleting and adding needed no extra code.
 
-Real git adds one more level. If both sides changed the same file, it splits the file into regions of lines and applies the same rule to each region. So you may change line 3 while a colleague changes line 80, and there is no conflict. Changes to lines that touch each other are treated as one region, and those do conflict.
+### From whole files to lines
+
+A commit is a set of files, so the rule is used for each file. A file that one side added or deleted counts as changed by that side. Real git adds one more level. If both sides changed the same file, it splits the file into regions of lines and applies the same rule to each region. So you may change line 3 while a colleague changes line 80, and there is no conflict. Changes to lines that touch each other are treated as one region, and those do conflict.
 
 When all regions are decided, git writes the result as a **merge commit**. It differs from other commits in one way: it has two parents, C and E.
 
@@ -271,7 +275,9 @@ One detail confuses nearly everyone. In a rebase, the top half of the markers (`
 
 A good working rule: rebase your own private branch to bring it up to date, and merge when the work goes into a shared branch. If you are unsure, merge.
 
-### Tidy your own commits first
+### Tidy your own commits first (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Private branches collect commits such as "fix typo" and "really fix it". An **interactive rebase** lets you edit that list before anyone reads it:
 
@@ -370,10 +376,10 @@ So "no conflicts" means only that no two people edited the same lines. The defen
 <details>
 <summary>Answer</summary>
 
-(a) 7. Nobody changed it. (b) 9. Only we changed it. (c) Conflict: we changed it and they deleted it. (d) 4. Both added the same thing. Check them with `merge_value`, using `None` for "missing".
+(a) 7. Nobody changed it. (b) 9. Only we changed it. (c) Conflict: we changed it and they deleted it. (d) 4. Both added the same thing. If you read the optional part, check them with `merge_value`, using `None` for "missing".
 </details>
 
-**2. Change the program.** Extend `merge_files` so that it also returns, for each conflict, the three versions. Someone who solves the conflict needs them.
+**2. Change the program (optional).** Extend `merge_files` so that it also returns, for each conflict, the three versions. Someone who solves the conflict needs them.
 
 <details>
 <summary>Answer</summary>
@@ -398,7 +404,7 @@ def merge_files(base, ours, theirs):
 This is what git's index holds during a conflict: versions 1, 2 and 3 of the file.
 </details>
 
-**3. Repair a broken one.** A colleague wrote this version. Find an input for which it silently loses work, and say which case it forgets.
+**3. Repair a broken one (optional).** A colleague wrote this version. Find an input for which it silently loses work, and say which case it forgets.
 
 ```python
 def merge_value(base, ours, theirs):
