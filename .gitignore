@@ -49,3 +49,7 @@ image_project_out/
 10-mlops/runs_toy/
 06-llms-from-scratch/code/final_project/incident/
 06-llms-from-scratch/code/project_engine/results/
+04-machine-learning/code/results/
+07-llm-applications/code/project_assistant/results/
+07-llm-applications/code/results/project_small_model/
+08-ai-agents-security/refusal_runs.jsonl
