@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="A loss curve falls slowly, then jumps. The last good checkpoint lies before the jump. Two replays start from it on the same batches: one jumps again at the same step, the other goes on calmly">
+<rect width="760" height="380" fill="#ffffff"/>
+<g fill="none" stroke="#475569"><path d="M60 20V165H735"/><path d="M60 215V345H380"/><path d="M420 215V345H735"/></g>
+<g fill="#475569"><text x="20" y="98" transform="rotate(-90 20 98)" text-anchor="middle">loss</text><text x="700" y="183">steps</text></g>
+<g stroke="#15803d" stroke-dasharray="5 4"><path d="M330 22V165"/><path d="M130 222V345"/><path d="M490 222V345"/></g>
+<g stroke="#94a3b8" stroke-dasharray="2 4"><path d="M480 22V165"/><path d="M270 222V345"/><path d="M630 222V345"/></g>
+<g fill="none" stroke-width="2.5">
+<path stroke="#1d4ed8" d="M62 95L100 104L140 109L180 115L220 119L260 123L300 126L330 128L380 131L430 133L474 135"/>
+<path stroke="#b91c1c" d="M474 135L486 45L510 55L545 72L590 84L640 93L725 100"/>
+<path stroke="#1d4ed8" d="M130 312L170 315L210 317L262 319"/>
+<path stroke="#b91c1c" d="M262 319L274 240L296 250L325 262L370 274"/>
+<path stroke="#1d4ed8" d="M490 312L530 315L570 317L625 319L670 321L725 323"/>
+</g>
+<g fill="#0f172a">
+<text x="75" y="40" font-weight="bold">The run</text>
+<text x="322" y="40" text-anchor="end" fill="#15803d">last good checkpoint</text>
+<text x="498" y="34" fill="#b91c1c">spike</text>
+<text x="60" y="205" font-weight="bold">Replay A: it spikes again</text>
+<text x="420" y="205" font-weight="bold">Replay B: it does not</text>
+<text x="60" y="368">The batches, meeting these weights</text>
+<text x="420" y="368">Something outside: a machine, a restart</text>
+</g>
+</svg>
