@@ -20,7 +20,7 @@
   <circle cx="320" cy="290" r="6" fill="#c0504d"/>
   <text x="332" y="300" fill="#c0504d">(2, -2)</text>
   <circle cx="320" cy="162" r="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
-  <text x="332" y="176" fill="#475569">expected y: 1.2</text>
+  <text x="332" y="176" fill="#475569" stroke="#ffffff" stroke-width="5" paint-order="stroke">expected y: 1.2</text>
   <g fill="#1f6fb2">
     <text x="470" y="60">outer ellipse:</text>
     <text x="470" y="78">squared distance 20</text>

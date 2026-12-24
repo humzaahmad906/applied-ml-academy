@@ -68,7 +68,7 @@ $$
 \begin{bmatrix} a & 0 \\ b & c \end{bmatrix}\begin{bmatrix} a & b \\ 0 & c \end{bmatrix} = \begin{bmatrix} a^2 & ab \\ ab & b^2 + c^2 \end{bmatrix} = \begin{bmatrix} 1 & 0.6 \\ 0.6 & 1 \end{bmatrix}
 $$
 
-Read it from the top left. $a^2 = 1$, so $a = 1$. Then $ab = 0.6$, so $b = 0.6$. Then $c^2 = 1 - 0.36 = 0.64$, so $c = 0.8$. Each number needs only those before it. This triangular $A$ is called the **Cholesky factor** of $C$, and the same walk works for any size.
+Read it from the top left. $a^2 = 1$, so $a = 1$. Then $ab = 0.6$, so $b = 0.6$. Then $c^2 = 1 - 0.36 = 0.64$, so $c = 0.8$. This triangular $A$ is called the **Cholesky factor** of $C$, and the same walk works for any size.
 
 It also tests the table you gave it. If some $c^2$ comes out negative, no such noise exists and $C$ is not a covariance. Section 9 has an example.
 
@@ -121,7 +121,7 @@ $$
 
 Check it through the noise. $(2, 2)$ needs $z_1 = 2$ and then $1.2 + 0.8z_2 = 2$, so $z = (2, 1)$ with squared length 5. $(2, -2)$ needs $1.2 + 0.8z_2 = -2$, so $z_2 = -4$, and $4 + 16 = 20$. A noise value of $-4$: that is what is strange about this row.
 
-The two heights differ by the factor $e^{(20 - 5)/2} = e^{7.5} \approx 1808$. The model with one bell per column said 1.
+The two heights differ by the factor $e^{(20 - 5)/2} = e^{7.5} \approx 1808$. One bell per column said 1.
 
 ### A distance with a name
 
@@ -132,13 +132,13 @@ How large is large? In two dimensions, a ring of radius $r$ and width $dr$ has a
 - a squared distance above 5 has chance $e^{-2.5} = 0.082$, about 1 row in 12
 - a squared distance above 20 has chance $e^{-10}$, about 1 row in 22,000
 
-These chances hold if the model is right. For $d$ columns, use `scipy.stats.chi2(d).sf(squared_distance)`: the squared length of $d$ standard normals is called a **chi-squared** variable. The limit must grow with $d$, because $|z|^2$ has the average $d$. Lesson 4.19 (section 3) uses this distance to find unusual rows, and shows what to do when one ellipse does not fit the data.
+For $d$ columns, use `scipy.stats.chi2(d).sf(squared_distance)`: the squared length of $d$ standard normals is called a **chi-squared** variable. The limit must grow with $d$, because $|z|^2$ has the average $d$. Lesson 4.19 (section 3) uses this distance to find unusual rows, and shows what to do when one ellipse does not fit the data.
 
 ## 5. The picture
 
 ![Two tilted ellipses of equal height, the points (2, 2) and (2, -2), and the vertical line at x = 2](../images/tilted-bell.svg)
 
-Points of equal height have the same $|z|^2$. In the round world of $z$ they form a circle, and lesson 2.25 showed that a matrix turns a circle into an ellipse.
+Points of equal height have the same $|z|^2$, so in $z$ they form a circle, and lesson 2.25 showed that a matrix turns a circle into an ellipse.
 
 Its axes are the eigenvectors of $C$. Here $[1, 1]$ gives $[1.6, 1.6]$ and $[1, -1]$ gives $[0.4, -0.4]$, so the eigenvalues are 1.6 and 0.4. They are the variances along the two axes.
 
@@ -154,7 +154,7 @@ $$
 y = 0.6 \times 2 + 0.8\,z_2
 $$
 
-So $y$ is normal with mean $1.2$ and variance $0.8^2 = 0.64$. No integral was needed. And $-2$ is $3.2/0.8 = 4$ spreads away: the $z_2 = -4$ from before.
+So $y$ is normal with mean $1.2$ and variance $0.8^2 = 0.64$. And $-2$ is $3.2/0.8 = 4$ spreads away: the $z_2 = -4$ from before.
 
 The same step for any two columns. Split $y$ into a part that follows $x$ and a rest $r$:
 
@@ -250,7 +250,7 @@ It first checks every sum above, and `log_density` against SciPy. Then come thre
 
 **(b) How long is a random vector?** In $d$ dimensions, $|z|^2$ is a sum of $d$ squares. Each has mean 1 and variance 2 (since $E[z^4] = 3$ and $3 - 1^2 = 2$). For $d = 1{,}000$ that makes $1{,}000 \pm 45$, so the length is $31.6 \pm 0.7$. The density is highest at 0, and yet almost no draw comes near it: there is hardly any room around 0, and a great deal of room at distance 31.6. So compare the printed range with $\sqrt d$, and do not call the peak a typical row.
 
-**(c) Too few rows.** Estimate a covariance of 20 columns whose true eigenvalues are all 1. Look at the smallest and the largest value. With 10 rows, centring leaves a rank of at most 9, so at least 11 eigenvalues are 0. The ellipse is flat, $\det C = 0$, and there is no density at all. With 21 rows the inverse exists, but a tiny eigenvalue makes some harmless rows look enormously far away. How many rows does it take until the values are close to 1? The last column adds 0.1 to the diagonal, which lifts every eigenvalue by 0.1. That repairs the inverse, not the lack of data.
+**(c) Too few rows.** Estimate a covariance of 20 columns whose true eigenvalues are all 1. With 10 rows, centring leaves a rank of at most 9, so at least 11 eigenvalues are 0. The ellipse is flat, $\det C = 0$, and there is no density at all. With 21 rows the inverse exists, but a tiny eigenvalue makes some harmless rows look enormously far away. How many rows does it take until the values are close to 1? The last column adds 0.1 to the diagonal, which lifts every eigenvalue by 0.1. That repairs the inverse, not the lack of data.
 
 ### Four traps
 
