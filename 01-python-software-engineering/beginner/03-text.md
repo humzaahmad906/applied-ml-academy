@@ -155,7 +155,9 @@ The one to use is **UTF-8**. Small code points take one byte and larger ones tak
 
 The `x` places hold the code point. The first bits say how many bytes belong together, and every following byte starts with `10`. So a program that lands in the middle of a character notices it.
 
-### Work it out: "café"
+### Work it out: "café" (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 `c`, `a` and `f` are 99, 97 and 102. All are below 128, so they take one byte each, unchanged.
 
@@ -166,9 +168,9 @@ The `x` places hold the code point. The first bits say how many bytes belong tog
 
 So "café" is **4 characters and 5 bytes**: 99, 97, 102, 195, 169.
 
-`"café".encode("utf-8")` makes these bytes, and `.decode("utf-8")` turns them back. Python shows bytes with a `b` in front. They have their own type, `bytes`, and you cannot add them to text by accident.
-
 ### When the encoding is wrong
+
+In UTF-8 the word "café" has 4 characters and 5 bytes: 99, 97, 102, 195, 169. The last two belong to `é`. `"café".encode("utf-8")` makes these bytes, and `.decode("utf-8")` turns them back. Python shows bytes with a `b` in front. They have their own type, `bytes`, and you cannot add them to text by accident.
 
 Bytes do not say which encoding made them. The reader has to know. Older systems used Latin-1, where each byte is one character. Read our five bytes with that rule, and 195 becomes `Ã` and 169 becomes `©`. The word turns into `cafÃ©`. You have seen this in emails and on receipts. When you see `Ã` followed by an odd sign, UTF-8 bytes were read as something older.
 
@@ -178,7 +180,7 @@ Do not "fix" such an error by telling Python to ignore it. That throws character
 
 > Run it yourself: `uv run code/text_lab.py`
 
-Look at parts 1 and 2. The list of byte numbers should match your sums. The next line shows the same bytes under the wrong rule: count its characters and say why there is one more than in the word.
+Look at parts 1 and 2. The list of byte numbers should be the five from above. The next line shows the same bytes under the wrong rule: count its characters and say why there is one more than in the word.
 
 ## 6. Characters you cannot see
 
@@ -342,7 +344,7 @@ def flip_date(text):
 `>02` means: right-aligned, filled with "0", at least 2 wide. So "8.3.2026" also becomes "2026-03-08". With the wrong number of points, Python stops with a `ValueError`, because the pieces do not match the three names. "31.02.2026" passes, though no such day exists, and "aa.bb.cccc" passes too. The function moves pieces around and does not check them.
 </details>
 
-**5. By hand.** Work out the UTF-8 bytes of `ñ`, which is code point 241. How many bytes does "año" take?
+**5. By hand (optional).** Work out the UTF-8 bytes of `ñ`, which is code point 241. How many bytes does "año" take?
 
 <details>
 <summary>Answer</summary>
