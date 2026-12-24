@@ -11,7 +11,7 @@ By the end you will be able to:
 - explain an embedding as a row lookup, and logits as scores before softmax
 - write the next-token loss and take one gradient step on it by hand
 - use the starting loss $\ln V$ to catch a broken model before training it
-- explain weight tying, what it saves, and when it fails
+- explain weight tying and what it saves (and, optional, when it fails)
 - train a neural next-token model and compare it fairly with the count table
 
 **You need:** lessons 6.2 and 6.3, softmax and its gradient (lesson 2.23), and a PyTorch training loop (lesson 5.6). **Time:** about 3 hours with the lab.
@@ -93,13 +93,15 @@ $$
 Run one batch through a new model before you train it. The loss should be close to 8.318.
 
 - **Much higher** means the logits start large and spread out, so the model starts out sure and wrong. The usual cause is weights that start too large. Training will spend its first steps undoing that, or may never recover.
-- **Much lower** cannot be skill, because random weights know nothing. Either the number is computed wrongly (for example, a sum divided by too many tokens), or the weights are not new. One special case: a tied model that starts out favouring a repeat (section 7) starts below $\ln V$ if the target was not shifted.
+- **Much lower** cannot be skill, because random weights know nothing. Either the number is computed wrongly (for example, a sum divided by too many tokens), or the weights are not new. One special case: a tied model that starts out favouring a repeat (the optional part of section 7) starts below $\ln V$ if the target was not shifted.
 
 Other models with an unshifted target still *start* near 8.318, because they have not yet learned to copy. That bug shows a little later, as a loss that falls much too fast (exercise 4).
 
 A small check of the first case. If logits are drawn at random with standard deviation $s$, the expected starting loss grows with $s$, roughly as $\ln V + s^2/2$ for small $s$. With $s = 1$ that is about half a nat above $\ln V$, and with $s = 2$ about two. That is why our models start their weights small, with standard deviation 0.02 or less.
 
-### Where the $s^2/2$ comes from
+### Where the $s^2/2$ comes from (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Take logits $z_k$ drawn independently with mean 0 and standard deviation $s$. For large $V$, the sum $\sum_k e^{z_k}$ is close to $V$ times the mean of $e^{z}$, which for a normal variable is $e^{s^2/2}$. So $\ln \sum_k e^{z_k} \approx \ln V + s^2/2$. The term $-z_y$ is zero on average. So the expected loss is $\ln V + s^2/2$. (This holds while the largest logit does not dominate the sum, which is true for small $s$ and large $V$.)
 
@@ -153,7 +155,9 @@ $$
 
 where $h$ is whatever vector the model computes from the past. This is **weight tying**. Press and Wolf showed in 2016 that the output matrix of a language model is a good embedding in its own right, and that tying the two lowers perplexity ([*Using the Output Embedding to Improve Language Models*](https://arxiv.org/abs/1608.05859)). For us it saves $4{,}096 \times 256 = 1{,}048{,}576$ parameters, 18% of the GPT-2 style model in this course. All the models from lesson 6.8 on use it.
 
-### When tying fails
+### When tying fails (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Tie the bottleneck model of section 6 directly, with nothing in between, so $h = e_i$. Then the logit for "$j$ after $i$" is $e_j \cdot e_i$. Two problems follow from this one line.
 
@@ -213,7 +217,7 @@ class WindowLM(nn.Module):
         return h @ self.embed.weight.T             # [B, V]
 ```
 
-`TableLM` uses an embedding with $V$ columns, so its "vector" is a whole row of logits. It starts at zero, so its starting loss is exactly $\ln V$. `WindowLM` reuses `self.embed.weight` for the output: that is the tying. The file also has `DirectTiedLM`, the tied model with nothing in between from section 7.
+`TableLM` uses an embedding with $V$ columns, so its "vector" is a whole row of logits. It starts at zero, so its starting loss is exactly $\ln V$. `WindowLM` reuses `self.embed.weight` for the output: that is the tying. The file also has `DirectTiedLM`, the tied model with nothing in between from the optional part of section 7.
 
 The training data is one long list of token ids. A training example is a position $t$: the input is the $c$ tokens before it, and the target is the token at $t$.
 
@@ -233,13 +237,13 @@ You need the data from lesson 6.2 and the tokenizer from lesson 6.3.
 
 > Run it yourself: `python code/neural_bigram_lab.py data/TinyStories-train.txt data/TinyStories-valid.txt --steps 5000`
 
-Without a GPU, start with `--steps 500 --seeds 1` to see that everything works.
+Without a GPU, start with `--steps 500 --seeds 1` to see that everything works. The lines for the direct tied model ("tied, nothing between") belong to the optional part of section 7.
 
 **What is compared.** On the same token ids, and the same three piles of text as lesson 6.2 (fit, tune, validate):
 
 1. Count tables with four values of $\alpha$, from `bigram_perplexity`.
 2. `TableLM`, a table learned by gradient descent.
-3. `DirectTiedLM`, tied with nothing in between.
+3. `DirectTiedLM`, tied with nothing in between (optional).
 4. `WindowLM` with 1 and with 4 tokens of past.
 
 The learning rates are settings, chosen once and stated in the code, not tuned on validation. Each neural model is trained with 3 seeds, so you can see how much a result moves by chance.
@@ -251,7 +255,7 @@ The learning rates are settings, chosen once and stated in the code, not tuned o
   - *Close:* the training loop, the shift and the loss are all correct. This is the main check of the lab.
   - *The learned table is clearly worse:* look at the dev curve. If it was still falling at the end, the model is undertrained. Rare rows get few updates in 5,000 steps. If it fell and then rose, it learned the training pairs too well. That is the zero problem of lesson 6.2 coming back: an unsmoothed table also gives rare pairs too little.
   - *The learned table is clearly better than every count table:* stopping early acts as a kind of smoothing that differs from add-alpha, so a small gain is possible. A large gain means the two did not see the same data. Check that first.
-- **Tied with nothing in between.** Read its curve against the window of 1. Section 7 predicts it will be worse. If it is not, ask why the symmetry did not hurt on this data.
+- **Tied with nothing in between (optional).** Read its curve against the window of 1. Section 7 predicts it will be worse. If it is not, ask why the symmetry did not hurt on this data.
 - **Window of 1 against the learned table.** Same past, fewer parameters, and a rank of at most 256. If it is about as good, the bottleneck cost little. If it is worse, the table's extra detail was real.
 - **Window of 4 against window of 1.** This is the first test in the course of whether more past helps. Compare the gap with the spread over seeds. A gap smaller than that spread is not a result.
 
@@ -263,7 +267,7 @@ The learning rates are settings, chosen once and stated in the code, not tuned o
 
 **Training costs more than counting.** The count table needed one pass. The neural table needs thousands of steps to reach the same place. We pay that price for flexibility, not for a better bigram.
 
-**Tying needs care.** As section 7 showed, tying with nothing in between gives a symmetric model that likes to repeat. With a real network in between it is a good default. The saving matters most when the embedding is a large share of the model, as in ours.
+**Tying needs care (optional, section 7).** As section 7 showed, tying with nothing in between gives a symmetric model that likes to repeat. With a real network in between it is a good default. The saving matters most when the embedding is a large share of the model, as in ours.
 
 ## Exercises
 
@@ -277,7 +281,7 @@ The learning rates are settings, chosen once and stated in the code, not tuned o
 
 **5. Untie it.** Give `WindowLM` its own output matrix. Train both versions for the same steps with 3 seeds. Is the difference larger than the spread over seeds? How many parameters did you add? (Answer: one $4{,}096 \times 256$ matrix, 1,048,576.)
 
-**6. Harder: the symmetric model.** Prove that the logit matrix $E E^\top$ of `DirectTiedLM` is symmetric with no negative eigenvalues. (Answer: $(EE^\top)^\top = EE^\top$, and $x^\top E E^\top x = \|E^\top x\|^2 \geq 0$ for any $x$.) Then find a pair of tokens in TinyStories where $p(b \mid a)$ and $p(a \mid b)$ from the count table are very different, and say why no tied direct model can match both.
+**6. Harder: the symmetric model (optional, section 7).** Prove that the logit matrix $E E^\top$ of `DirectTiedLM` is symmetric with no negative eigenvalues. (Answer: $(EE^\top)^\top = EE^\top$, and $x^\top E E^\top x = \|E^\top x\|^2 \geq 0$ for any $x$.) Then find a pair of tokens in TinyStories where $p(b \mid a)$ and $p(a \mid b)$ from the count table are very different, and say why no tied direct model can match both.
 
 ## Check yourself
 
@@ -300,7 +304,7 @@ The gradient for each row is zero exactly when the predicted probabilities equal
 </details>
 
 <details>
-<summary>Why does tying work in a transformer but fail with nothing in between?</summary>
+<summary>(Optional, section 7.) Why does tying work in a transformer but fail with nothing in between?</summary>
 
 With nothing in between the scores are e_j · e_i, which is symmetric and favours repeating the same token. A network in between computes a new vector from the past, so the scores no longer have to be symmetric.
 </details>
@@ -311,7 +315,7 @@ With nothing in between the scores are e_j · e_i, which is symmetric and favour
 - The next-token loss is cross-entropy, the same NLL as lesson 6.2, so the trained number is the reported number.
 - A new model should start at a loss of $\ln V = 8.318$. Far above means a bad start; far below means a wrong sum or weights that are not new. A leak shows as a loss that falls too fast.
 - A table trained by gradient descent finds the counts. Vectors and a network make the model small, let tokens share, and let it see further back.
-- Tying the input and output vectors saves 1,048,576 parameters here, but only works with a function in between.
+- Tying the input and output vectors saves 1,048,576 parameters here. (Optional, section 7: it only works with a function in between.)
 
 **Next: [6.5 Word Vectors](05-word-vectors.md).** Our embedding table learned something about words on the way. We train one on purpose, and see what it knows and where it must fail.
 
