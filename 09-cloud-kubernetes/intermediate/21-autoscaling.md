@@ -231,6 +231,10 @@ Three facts to know:
 - **They differ in patience.** By default, Cluster Autoscaler removes a machine after [10 minutes](https://github.com/kubernetes-sigs/cluster-autoscaler/blob/main/pkg/FAQ.md) without need. Karpenter's [`consolidateAfter`](https://karpenter.sh/docs/concepts/disruption/) is 0 seconds: cheaper, and more cold starts.
 - **They move running pods.** To empty a half-used machine, they stop its pods and let them start elsewhere. Lesson [9.23](23-serving-on-kubernetes.md) covers the budget that limits it.
 
+![Two scaling loops: one turns a metric into more pods, the other rents a machine when pods find no room](../images/two-loops.svg)
+
+The loops never talk to each other: the only message between them is a Pending pod.
+
 ### The chain of maximums
 
 `maxReplicas` is only the first limit. Your quota (lesson [9.9](../beginner/09-renting-machines.md)) is another. With 16 vCPUs and one GPU per machine, a quota of 64 vCPUs allows $64/16 = 4$ machines, so 4 pods. With `maxReplicas: 20`, 16 pods can wait forever.
