@@ -1,4 +1,5 @@
-"""Finding faults in a training run, for lesson 5.18. This script has not been run yet, so the lesson quotes no results.
+"""Finding faults in a training run, for lesson 5.18. Only `check` has been run,
+on 25 December 2026. The lesson quotes no results.
 
 python code/broken_training_lab.py check        the hand sums, and our clip against PyTorch's (seconds, no data)
 python code/broken_training_lab.py              a healthy run and five faults, each with the same checks and its curves

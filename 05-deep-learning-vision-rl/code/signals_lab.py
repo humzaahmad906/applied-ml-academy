@@ -1,4 +1,5 @@
-"""Signals and starting weights, for lesson 5.16. This script has not been run yet, so the lesson quotes no results from it.
+"""Signals and starting weights, for lesson 5.16. Only `check` has been run,
+on 25 December 2026. The lesson quotes no results.
 
 python code/signals_lab.py check     the hand sums, and our spreads against torch.nn.init (seconds, no data)
 python code/signals_lab.py sizes     signal and gradient sizes through 30 layers, in NumPy (seconds, no data)

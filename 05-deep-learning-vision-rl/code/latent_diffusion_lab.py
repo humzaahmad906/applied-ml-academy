@@ -1,4 +1,4 @@
-"""Lesson 5.38: latent diffusion and guidance. This script has not been run yet.
+"""Lesson 5.38: latent diffusion and guidance. Only `hand` has been run (25 December 2026).
 
     python code/latent_diffusion_lab.py hand              # sums from the lesson, no downloads
     python code/latent_diffusion_lab.py lab               # Fashion-MNIST, scored on validation images

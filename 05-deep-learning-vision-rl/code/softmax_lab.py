@@ -1,4 +1,4 @@
-"""A classifier for many classes, with matrix backpropagation. This script has not been run yet.
+"""A classifier for many classes, with matrix backpropagation. All commands were run on 25 December 2026.
 
     python code/softmax_lab.py hand      the sums from the lesson
     python code/softmax_lab.py check     our slopes against nudging and against PyTorch

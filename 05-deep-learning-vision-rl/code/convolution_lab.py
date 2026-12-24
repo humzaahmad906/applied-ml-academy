@@ -1,4 +1,4 @@
-"""Convolution by hand, then with channels, then a shift test. The full lab has not been run yet.
+"""Convolution by hand, then with channels, then a shift test. The full lab was run on 25 December 2026.
 
 Run: python code/convolution_lab.py            (CPU, no download)
      python code/convolution_lab.py --quick    (fewer random checks)

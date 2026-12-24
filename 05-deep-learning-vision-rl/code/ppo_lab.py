@@ -1,4 +1,4 @@
-"""PPO in one file, tested on CartPole. This script has not been run yet.
+"""PPO in one file, tested on CartPole. Only `sums` has been run (25 December 2026).
 
 python code/ppo_lab.py sums       # the hand sums of the lesson, no training
 python code/ppo_lab.py compare    # one step per batch, many steps without a clip, PPO

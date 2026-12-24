@@ -11,7 +11,7 @@ By the end you will be able to:
 
 **You need:** backpropagation from [lesson 5.3](../beginner/03-gradient-engine.md), a network with matrices from [lesson 5.4](../beginner/04-many-classes.md), and variance from lesson 2.11 (Expectation, variance and covariance). **Time:** about 2 hours, plus the training runs.
 
-The code is [`code/signals_lab.py`](../code/signals_lab.py). It has not been run yet. The packages are in the [set-up of the course](../README.md#setup).
+The code is [`code/signals_lab.py`](../code/signals_lab.py). Its `check` has been run, the training has not. The packages are in the [set-up of the course](../README.md#setup).
 
 > Run it yourself: `python code/signals_lab.py check` repeats the hand sums, with no download.
 

@@ -1,5 +1,5 @@
-"""Lesson 5.37: diffusion from scratch. This script has not been run yet,
-except for a short check of the gan command on the CPU.
+"""Lesson 5.37: diffusion from scratch. Only `hand` and a short
+check of the gan command have been run, on the CPU.
 
     python code/diffusion_lab.py hand              # sums from the lesson, no downloads
     python code/diffusion_lab.py library           # our sampler against diffusers, no downloads

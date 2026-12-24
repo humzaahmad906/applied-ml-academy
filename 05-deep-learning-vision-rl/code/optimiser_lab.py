@@ -1,4 +1,4 @@
-"""Lab for lesson 5.15. This script has not been run yet.
+"""Lab for lesson 5.15. Both commands below were run on 25 December 2026.
 
 Four optimisers from scratch, a warm-up and cosine schedule, and a fair race
 between the optimisers on a small spiral classifier. NumPy only, no downloads.

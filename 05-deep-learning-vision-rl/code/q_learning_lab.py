@@ -1,4 +1,4 @@
-"""Lab for lesson 5.13. The experiments have not been run yet.
+"""Lab for lesson 5.13. `maths` and `table` were run on 25 December 2026, `dqn` was not.
 
 Q-learning with a table on the grid of lesson 5.12, then DQN on CartPole.
 

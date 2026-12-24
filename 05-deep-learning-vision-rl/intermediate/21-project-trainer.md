@@ -6,7 +6,7 @@ In this project you build a small training program whose result can be checked. 
 
 **You need:** lessons 5.2 to 5.9 of Beginner, with [`SmallCNN` from lesson 5.9](../beginner/09-small-cnn.md), and lessons 5.15 to 5.20. **Time:** about a day, with waiting.
 
-The code is in [`code/project_trainer/`](../code/project_trainer/). It has not been run yet, so this lesson shows no scores. The report in step 7 is a blank form for you.
+The code is in [`code/project_trainer/`](../code/project_trainer/). Its tests have been run, the training has not, so this lesson shows no scores. The report in step 7 is a blank form for you.
 
 | File | Job |
 |---|---|

@@ -1,4 +1,4 @@
-"""One neuron and what a hidden layer adds. This script has not been run yet.
+"""One neuron and what a hidden layer adds. All commands were run on 25 December 2026.
 
     python code/neuron_lab.py hand       the sums from the lesson, checked in PyTorch
     python code/neuron_lab.py neuron     one neuron on AND clouds and on XOR clouds

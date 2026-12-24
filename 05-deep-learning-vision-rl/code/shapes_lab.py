@@ -1,4 +1,4 @@
-"""Lesson 5.5: shapes, strides and six broken functions. Not run yet.
+"""Lesson 5.5: shapes, strides and six broken functions. `check` and `trace` were run on 25 December 2026.
 
     python code/shapes_lab.py check      # every broken function next to its repair
     python code/shapes_lab.py quiz       # predict shapes, then see which kind you miss

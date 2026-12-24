@@ -1,4 +1,5 @@
-"""Normalisation layers from scratch, for lesson 5.17. This script has not been run yet, so the lesson quotes no results.
+"""Normalisation layers from scratch, for lesson 5.17. Only `check` has been run,
+on 25 December 2026. The lesson quotes no results.
 
 python code/norms_lab.py check     the hand sums, and our three layers against torch.nn (seconds, no data)
 python code/norms_lab.py           check, then four networks at batch sizes 2, 16 and 128.

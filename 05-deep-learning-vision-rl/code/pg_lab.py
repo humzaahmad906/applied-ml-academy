@@ -1,4 +1,4 @@
-"""Policy gradients: exact on a tiny game, then on CartPole. This script has not been run yet.
+"""Policy gradients: exact on a tiny game, then on CartPole. Only `exact` has been run (25 December 2026).
 
 python code/pg_lab.py exact       # no training: every episode of a two-step game is listed
 python code/pg_lab.py variance    # how much the gradient jumps at one fixed policy

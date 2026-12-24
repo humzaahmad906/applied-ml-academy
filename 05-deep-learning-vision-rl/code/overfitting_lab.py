@@ -1,4 +1,4 @@
-"""Lab for lesson 5.7. This script has not been run yet.
+"""Lab for lesson 5.7. Only --check has been run (25 December 2026).
 
 Dropout and early stopping from scratch, then a comparison: four remedies on
 1,000 Fashion-MNIST images against simply having 4,000 images.
