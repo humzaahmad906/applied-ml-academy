@@ -47,7 +47,7 @@ The model picks one action from a short list that you wrote. Code does the rest.
 
 ```python
 def send_reviews(item):
-    return tools["send_message"]["run"](to=email, text="\n".join(tools["read_reviews"]["run"](../item=item)))
+    return tools["send_message"]["run"](to=email, text="\n".join(tools["read_reviews"]["run"](item=item)))
 ```
 
 `email` comes from the login. The menu has three actions: `price`, `send_reviews` and `person`, which passes the request to a colleague.

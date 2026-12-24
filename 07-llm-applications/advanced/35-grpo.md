@@ -53,7 +53,7 @@ def value(expression):
 
     def walk(node):
         if isinstance(node, ast.BinOp) and type(node.op) in OPS:
-            return OPS[type(node.op)](../walk(node.left), walk(node.right))
+            return OPS[type(node.op)](walk(node.left), walk(node.right))
         if isinstance(node, ast.Constant) and type(node.value) is int:
             used.append(node.value)
             return Fraction(node.value)
