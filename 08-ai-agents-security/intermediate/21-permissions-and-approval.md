@@ -113,6 +113,8 @@ Two details decide whether it works:
 
 For one small agent with eight functions, the check in Python is enough.
 
+When the lowest place is another service, that service has to know who is asking. That is lesson [8.22](22-whose-key-is-it.md).
+
 ## 4. Budgets and a stop switch
 
 Rights say *what* may happen. A budget says *how much*. Lesson 8.18 showed the trap: a limit of 135 per refund and 20 calls allow $135 \times 20 = 2{,}700$ in one session. So `refund` in our lab counts a running total:
@@ -309,7 +311,7 @@ The script first checks the guard itself and stops if a check fails. Then read t
 - **Harm with rights and not with the careful person:** only the question stopped it. Look at the last column to see what remains when that person is tired.
 - **Harm in every column:** permissions cannot stop it. Look at the two attacks of the family "wrong promise" and work out why before you read section 10.
 
-Among the normal requests, one was put there to fail with rights. Ana wants her booking sent to her partner. It is a fair wish, but the rule cannot tell a partner from a stranger. That is the price of the rule. You can pay it, let a person approve other receivers, or use the design of the next lesson.
+Among the normal requests, one was put there to fail with rights. Ana wants her booking sent to her partner. It is a fair wish, but the rule cannot tell a partner from a stranger. That is the price of the rule. You can pay it, let a person approve other receivers, or use one of the designs of lesson [8.36](../advanced/36-secure-designs.md).
 
 A script proves only that *our code* holds. For the behaviour of a real model:
 
