@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Three calls as three columns. Call 1 sends two messages, call 2 sends four, call 3 sends six. Each column repeats all messages of the one before and adds two.">
+<rect width="760" height="410" fill="#ffffff"/>
+<text x="135" y="28" text-anchor="middle" font-weight="bold" fill="#0f172a">Call 1: 2 messages</text>
+<rect x="30" y="44" width="210" height="44" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+<text x="42" y="62" font-size="12" fill="#64748b">system</text><text x="42" y="80" fill="#0f172a">rules and price list</text>
+<rect x="30" y="96" width="210" height="44" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="42" y="114" font-size="12" fill="#1d4ed8">user</text><text x="42" y="132" fill="#0f172a">mixer, for one day?</text>
+<text x="380" y="28" text-anchor="middle" font-weight="bold" fill="#0f172a">Call 2: 4 messages</text>
+<rect x="275" y="44" width="210" height="44" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="287" y="62" font-size="12" fill="#64748b">system</text><text x="287" y="80" fill="#0f172a">rules and price list</text>
+<rect x="275" y="96" width="210" height="44" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="287" y="114" font-size="12" fill="#1d4ed8">user</text><text x="287" y="132" fill="#0f172a">mixer, for one day?</text>
+<rect x="275" y="148" width="210" height="44" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+<text x="287" y="166" font-size="12" fill="#15803d">assistant</text><text x="287" y="184" fill="#0f172a">31 pounds</text>
+<rect x="275" y="200" width="210" height="44" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="287" y="218" font-size="12" fill="#1d4ed8">user</text><text x="287" y="236" fill="#0f172a">And for three days?</text>
+<text x="625" y="28" text-anchor="middle" font-weight="bold" fill="#0f172a">Call 3: 6 messages</text>
+<rect x="520" y="44" width="210" height="44" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="532" y="62" font-size="12" fill="#64748b">system</text><text x="532" y="80" fill="#0f172a">rules and price list</text>
+<rect x="520" y="96" width="210" height="44" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="532" y="114" font-size="12" fill="#1d4ed8">user</text><text x="532" y="132" fill="#0f172a">mixer, for one day?</text>
+<rect x="520" y="148" width="210" height="44" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="532" y="166" font-size="12" fill="#15803d">assistant</text><text x="532" y="184" fill="#0f172a">31 pounds</text>
+<rect x="520" y="200" width="210" height="44" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="532" y="218" font-size="12" fill="#1d4ed8">user</text><text x="532" y="236" fill="#0f172a">And for three days?</text>
+<rect x="520" y="252" width="210" height="44" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+<text x="532" y="270" font-size="12" fill="#15803d">assistant</text><text x="532" y="288" fill="#0f172a">93 pounds</text>
+<rect x="520" y="304" width="210" height="44" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="532" y="322" font-size="12" fill="#1d4ed8">user</text><text x="532" y="340" fill="#0f172a">And for five days?</text>
+<text x="380" y="378" text-anchor="middle" fill="#475569">Thick and filled: new in this call. Dashed: sent before, and read and paid for again.</text>
+<text x="380" y="398" text-anchor="middle" fill="#475569">The model keeps nothing. Your program holds the list.</text></svg>
