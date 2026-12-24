@@ -1,9 +1,10 @@
-"""Not run yet. The invented subscription shop of lesson 4.40. Do not read the code before your report is done.
+"""The invented subscription shop of lesson 4.40. Do not read the code before your report is done.
 
 from world import make_world
 tables = make_world(seed=4)      # a dict of data frames, always the same for the same seed
 
 Today is Monday 30 November 2026. KNOWN says when each column gets its value.
+Tried on 24 December 2026, only to check that every step of the project works.
 """
 import numpy as np
 import pandas as pd

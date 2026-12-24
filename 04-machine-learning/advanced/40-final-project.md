@@ -234,7 +234,7 @@ Commit the report.
 
 ## 8. Step 5: three months later
 
-It is Monday 5 April 2027. The shop used your policy on every customer it looked at from 1 December to 4 January, and kept a random 10% without the policy. The 90 days are over, and the owner writes:
+It is Monday 5 April 2027. The shop used the policy that you locked, even if your report advised against it, on every customer it looked at from 1 December to 4 January. It kept a random 10% without the policy. The 90 days are over, and the owner writes:
 
 > "Fewer customers stay than in your test. I pay for these offers, and I cannot see that they do anything. I want to stop them today."
 
