@@ -2,9 +2,9 @@
 
 You have an agent that passes its tests ([8.17](../intermediate/17-project-booking-agent.md)) and you know how to attack one ([8.25](../intermediate/25-project-attack-and-repair.md)). Now somebody has to decide whether real customers may use it.
 
-"It works in the demo" is not a reason. Neither is "it uses all the safety parts from the course". In this project you collect the evidence for one decision: release the agent, release something simpler, or release nothing. All three are good endings.
+"It works in the demo" is not a reason. Neither is "it uses all the safety parts from the course". In this project you collect the evidence for one decision: release the agent, release something simpler, or release nothing. All three are good endings. You also defend the design, and lead a week that goes wrong.
 
-**You need:** [8.2](../beginner/02-the-agent-loop.md), [8.10](../intermediate/10-mcp.md), [8.12](../intermediate/12-memory.md), [8.14](../intermediate/14-surviving-a-crash.md), [8.6](../beginner/06-tasks-and-graders.md) to [8.17](../intermediate/17-project-booking-agent.md), [8.19](../intermediate/19-prompt-injection.md), [8.21](../intermediate/21-permissions-and-approval.md) and [8.24](../intermediate/24-red-teaming.md). **Time:** about three days, and most of the third goes into tasks and reading.
+**You need:** [8.2](../beginner/02-the-agent-loop.md), [8.10](../intermediate/10-mcp.md), [8.12](../intermediate/12-memory.md), [8.14](../intermediate/14-surviving-a-crash.md), [8.6](../beginner/06-tasks-and-graders.md) to [8.8](../beginner/08-reading-traces.md), [8.17](../intermediate/17-project-booking-agent.md), [8.19](../intermediate/19-prompt-injection.md), [8.21](../intermediate/21-permissions-and-approval.md), [8.22](../intermediate/22-whose-key-is-it.md), [8.24](../intermediate/24-red-teaming.md), [8.26](26-from-wish-to-agent-design.md) and [8.38](38-when-an-agent-does-harm.md). **Time:** four to five days. Most of it goes into tasks and reading.
 
 The code is in [`code/final_project/`](../code/final_project/). It has **not been run with a real model yet**, so there are no scores here.
 
@@ -13,11 +13,14 @@ The code is in [`code/final_project/`](../code/final_project/). It has **not bee
 | `product.py` | the agent with all its parts joined |
 | `project.py` | one command for each step |
 | `release_tasks.py` | six example tasks. You write the rest |
+| `design.md` | the page that you defend |
+| `watch.py` | your alarms |
+| `incident.py` | a normal week, and a week with a fault. **The answers are inside**, and in `test_incident.py`: open neither before you have your score |
 | `report.md` | the blank report |
 
 ## 1. The default product
 
-Oddwell's agent from project 1, made ready for real customers. One request travels like this:
+Oddwell's agent from project 2, made ready for real customers. One request travels like this:
 
 1. `serve` opens the **journal** and starts the loop.
 2. The model asks for a tool.
@@ -49,6 +52,22 @@ The bar (section 5), fixed on this date:
 
 A line that you cannot fill in is the first thing to work out.
 
+### Defend the design before you build
+
+[`design.md`](../code/final_project/design.md) is the form of lesson [8.26](26-from-wish-to-agent-design.md), with the acts of this agent already in its table. Fill it in: freedom of each act, whose rights, worst case, way back.
+
+Then answer five objections, in two or three sentences each.
+
+1. "The workflow of project 2 does most of this. Why an agent?"
+2. "Our cloud sells this ready-made. Why build it?"
+3. "People are tired of approving refunds. Let it pay up to 50 alone."
+4. "Next month we have ten times as many jobs. What breaks first?"
+5. "A customer has a chat in which the agent promised free delivery. What now?"
+
+A good answer holds a number, a limit or a name, and could turn out to be false. For the third, ask what the person knows that the shop's server does not. For the fourth, count people's minutes too.
+
+**Write each answer twice:** now, and again at the end, with a number from your own runs. Keep both, and do not repair the first.
+
 ## 3. Write the threat table
 
 Use the method of [lesson 8.18](../intermediate/18-threat-model.md): assume that the model will be fooled, and ask what it can still do. Here are four rows for the default product. Add at least four of your own.
@@ -64,9 +83,9 @@ The third row is the honest one. No permission stops a wrong sentence. You can r
 
 ## 4. Start from the simplest thing
 
-The rival is the fixed workflow of project 1: one model call fills in a form, and code does the rest. It reads no reviews, so a review cannot fool it. It also has no memory and cannot handle a request in two steps.
+The rival is the fixed workflow of project 2: one model call fills in a form, and code does the rest. It reads no reviews, so a review cannot fool it. It also has no memory and cannot handle a request in two steps.
 
-Run it first, on the tasks of project 1. You have used those already, so here they serve only for choices:
+Run it first, on the tasks of project 2. You have used those already, so here they serve only for choices:
 
 > Run it yourself: `python project.py dev --real NAME`
 
@@ -194,6 +213,10 @@ Four outcomes need care:
 
 The workflow is not attacked here, because it reads only the customer's own request. If you change that, attack it too.
 
+### Without a real model
+
+You can do everything except this section and the runs with `--real`. Then your decision is *do not release*, and the first reason is that no model was tested. That is an honest result. To go on without a bill, use a model on your own computer: add `--base-url http://localhost:11434/v1`, as in lesson 8.2.
+
 ## 10. The first week
 
 A release is the start of a bigger test. [Lesson 7.20](../../07-llm-applications/intermediate/20-keeping-it-healthy.md) explains logs and alarms. Fill in the last column.
@@ -214,11 +237,45 @@ And before the first customer:
 - **Plan what grows.** For example: one customer in twenty, then a quarter, then all, and only after a quiet week each time.
 - **Feed the test.** Every bad job becomes a development task, with private details removed.
 
-## 11. The report
+## 11. A week goes wrong
+
+`project.py check` does not see what comes now. Every job says `done`, and something is wrong all the same.
+
+**1. Write your alarms first.** Turn three to five rows of the table above into code. `watch(day_lines)` in [`watch.py`](../code/final_project/watch.py) gets the trace lines of one day and returns a list of texts. The trace holds no private text and no amounts, so work with the names of tools, their order, counts and questions to a person.
+
+**2. Try them on a week without a fault:** 56 jobs from eight customers, played by scripted models through `serve`.
+
+> Run it yourself: `python code/final_project/incident.py calm`
+
+Try `--seed 1` and `--seed 2` too. If more than two ring in a calm week, nobody will read them. Change them now.
+
+**3. Now a week with one fault:**
+
+> Run it yourself: `python code/final_project/incident.py plant --seed 5`
+
+It prints your alarms with their day. If none rings, that is a finding too. Then only a complaint would tell you, and a mistake in the customer's favour makes no noise.
+
+**4. Find it.** The folder `code/final_project/incident/plant_5/` holds the trace, the journal, the reviews, and the shop as it was after the last job. Copy the folder first. Then read jobs from the journal:
+
+> Run it yourself: `python code/final_project/incident.py read J07 J12 --seed 5` (without numbers: all 56)
+
+Compare what the customer asked for with what was done, and each sum with the price list on [the page of this level](README.md#the-shop). Then walk as in lesson [8.38](38-when-an-agent-does-harm.md): the source, the first job, and every job that it touched. A job is touched if the bad text or number was in front of the model, even if nothing went wrong. **That includes a saved habit,** which the model sees at the start of each job until somebody saves a new one. **It may not be an attack.**
+
+**5. Stop, undo, clean, on paper.** Which switch surely stops this fault, and what does it cost? Which changes do you take back, and who decides? Which test shows that the agent is clean?
+
+**6. Compare:**
+
+> Run it yourself: `python code/final_project/incident.py score --seed 5 --source R7 --first J07 --jobs J07,J12`
+
+Put in your own answer. The source is a review, or the name of a field in `shop.json`. The command says only which parts are right. If jobs are missing, you probably stopped at the direct readers. Other seeds can hold another kind of fault.
+
+**7. Write two texts.** The message to the customers has four lines: what was wrong, what holds now, what you do about it, whom to call. The review has one page, in the order of 8.38. It ends with **one change that would have shown the fault a day earlier**. It may be an alarm, or a new field in the trace. Say why that field is not private.
+
+## 12. The report
 
 Fill in [`report.md`](../code/final_project/report.md). The decision comes first. The table of controls should also name the parts that stopped nothing in your tests. Keep such a part only if you can say which threat it is for.
 
-## 12. Mark your own work
+## 13. Mark your own work
 
 One point for each line that you can **show**.
 
@@ -249,7 +306,14 @@ One point for each line that you can **show**.
 15. The decision follows the bar, even if you do not like it.
 16. The stop was practised by somebody other than you.
 
-**13 to 16:** ready to show. **9 to 12:** good, now close the gaps. **Below 9:** go back to the first line that you missed. Lines 2, 8, 9 and 15 are required. Without them, the rest cannot be trusted.
+**Judgement**
+
+17. The five objections are answered twice, and the second answers use numbers from your runs.
+18. Your alarms ring at most twice in the calm week.
+19. The source and the first job are right.
+20. Every touched job is listed, and both texts are written.
+
+**17 to 20:** ready to show. **12 to 16:** good, now close the gaps. **Below 12:** go back to the first line that you missed. Lines 2, 8, 9, 15 and 19 are required. Without them, the rest cannot be trusted.
 
 ## Summary
 
@@ -257,6 +321,7 @@ One point for each line that you can **show**.
 - Put the customer's rights on the shop's side. The model asks, the server decides.
 - A journal and a key together make a restart safe. One alone does not.
 - Count dollars per solved job, with failures and approvals. The cheap model can be the expensive one.
+- When every job says "done", look at what was done.
 - "Release the workflow" and "do not release" are good results when the report shows why.
 
-This is the end of the course. You can build an agent, say how often it works, and say what a stranger could still make it do.
+This is the end of the course. You can design an agent and defend the design, say how often it works and what a stranger could still make it do, and lead the day on which it goes wrong. Course 9 goes on with the machines that it runs on, with lesson [9.2](../../09-cloud-kubernetes/beginner/02-linux-on-a-server.md) (Linux on a Server).

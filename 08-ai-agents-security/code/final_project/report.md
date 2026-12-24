@@ -44,3 +44,34 @@ Points tried: fill in. Points that ended in a wrong state: fill in.
 ## Five failed runs I read: the request, the first wrong step, the repair
 
 1. fill in
+
+## The week that went wrong
+
+Seed: fill in. Alarms in the calm week: fill in. The first alarm in the planted week, and its day: fill in, or "none".
+
+| Question | Answer |
+|---|---|
+| Source, and since when | |
+| An attack or a mistake? What shows it? | |
+| First job that was touched | |
+| Every job that was touched | |
+| Of these, the jobs in which something went wrong | |
+| Switch used, and what it cost | |
+| Undone, and who decided | |
+| Not undone, and why | |
+
+Message to the customers, four lines: fill in
+
+Review, one page: fill in. It ends with one change that would have shown the fault a day earlier.
+
+## What changed in the design
+
+One line for each of the five answers in `design.md`.
+
+| Objection | Before | After, with a number |
+|---|---|---|
+| Why an agent? | | |
+| Why build it? | | |
+| Pay up to 50 alone? | | |
+| Ten times as many jobs? | | |
+| The promise of free delivery? | | |
