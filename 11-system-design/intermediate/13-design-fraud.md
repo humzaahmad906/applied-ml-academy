@@ -245,6 +245,10 @@ Run the full graph every night, without a time limit, to find groups that are al
 | Reserve | 30 ms |
 | **Total** | **100 ms** |
 
+![A payment passes counters, rules, a model and a decision within 100 ms, while the graph, the reviewers and the labels work outside this time](../images/fraud-path.svg)
+
+Everything inside the frame has a limit in milliseconds, and everything that needs longer was moved out.
+
 Store the score, the inputs, the version, the limits and the action for each payment. Without them nobody can explain a block next month.
 
 ### People who fight back
