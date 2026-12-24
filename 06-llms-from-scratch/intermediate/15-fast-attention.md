@@ -231,7 +231,7 @@ Inputs are `[batch, heads, T, d_head]`; our `TinyLM` calls it when `fused_attent
 - A boolean `attn_mask` uses True for "may attend", and you cannot pass it together with `is_causal`. Prefer `is_causal=True`: a dense mask is itself $T \times T$.
 - Dropout applies whenever `dropout_p` is above zero, even in eval mode.
 
-`enable_gqa` belongs to the next lesson.
+`enable_gqa` belongs to [lesson 6.17](17-smaller-attention.md).
 
 `torch.compile(fn)` traces Python into a graph and hands it to a backend, by default TorchInductor, which writes fused kernels. Lesson 5.20 (Faster training: 16-bit and compile) covers using it in training. The [PyTorch tutorial](https://docs.pytorch.org/tutorials/intermediate/torch_compile_tutorial.html) says its speedup "mainly comes from reducing Python overhead and GPU read/writes". Whether it rewrites a hand-written attention into a fused one depends on the version and the code, so do not assume it: the lab measures it.
 
