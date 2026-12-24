@@ -14,7 +14,7 @@ So why turn the page into text at all? In this lesson we search the *pictures* o
 
 **You need:** lessons [7.16](16-rag-tools.md) (section 3, MaxSim), [7.23](23-inside-a-vlm.md) and [7.25](25-reading-documents.md). **Time:** about 2 hours.
 
-The lab is [`code/page_search_lab.py`](../code/page_search_lab.py). Its experiment has not been run yet, so this lesson contains no results from it. The repair company is an example. Facts about papers and models were read on 25 December 2026.
+The lab is [`code/page_search_lab.py`](../code/page_search_lab.py). It works on made-up pages and runs in seconds. No real model was run for this lesson. The repair company is an example. Facts about papers and models were read on 25 December 2026.
 
 ```bash
 uv pip install numpy
