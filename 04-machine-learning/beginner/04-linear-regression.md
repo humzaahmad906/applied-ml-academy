@@ -240,7 +240,7 @@ Number 4 needs a warning. The file has the *measured* weather of the day, which 
 
 ## 8. Look at the misses
 
-A score is one number for 146 days. The residuals show where it comes from. The script writes two plots to `results/03-residuals.png`. A good model leaves shapeless clouds around zero.
+A score is one number for 146 days. The residuals show where it comes from. The script writes two plots to `code/results/03-residuals.png`. A good model leaves shapeless clouds around zero.
 
 **Residuals against predictions:**
 
