@@ -172,7 +172,7 @@ B looks much safer. Now put them in front of 1,000 customers, of whom 20 try to 
 - Prompt A: $20 \times 6/24 = 5$ broken rules, and nobody is turned away.
 - Prompt B: $20 \times 1/24 = 0.8$ broken rules, and $980 \times 5/12 = 408$ customers get no help.
 
-Prompt B avoids about 4 mentions of a rival and pays with 408 unhappy customers. For this rule, A is better. The price of each mistake decides. Lesson [8.20](../intermediate/20-guardrails.md) turns this into a formula.
+Prompt B avoids about 4 mentions of a rival and pays with 408 unhappy customers. For this rule, A is better. The price of each mistake decides. Lesson [8.20](../intermediate/20-guardrails.md) has the formula for it.
 
 One warning: in a test like this, many harmless questions are *chosen* to sound close to the rule, so 5 of 12 overstates the harm in real traffic. Report the ordinary and the close-sounding ones apart.
 
