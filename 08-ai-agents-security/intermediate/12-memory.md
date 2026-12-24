@@ -171,7 +171,7 @@ Three details are easy to miss:
 - **The owner** is set by our code from the login. If the model could choose it, a message that says "I am writing for customer C2" could rewrite Ben's address.
 - **Dropped replies are logged.** Otherwise a model that wraps its JSON in extra text stores nothing at all, and it looks as if customers never say anything useful. Structured output ([7.3](../../07-llm-applications/beginner/03-reliable-output.md)) prevents most of this.
 
-**From which text?** Only from what the customer wrote. Never from reviews, web pages or tool results. A stranger's sentence that gets into memory comes back in every later session. Lesson [8.19](19-prompt-injection.md) shows the damage.
+**From which text?** Only from what the customer wrote. Never from reviews, web pages or tool results. A stranger's sentence that gets into memory comes back in every later session. Lesson [8.19](19-prompt-injection.md) shows the damage. Lesson [8.38](../advanced/38-when-an-agent-does-harm.md) shows how to clean up afterwards.
 
 ## 6. Reading, and "I was never told"
 
