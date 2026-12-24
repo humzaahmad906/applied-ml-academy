@@ -11,7 +11,7 @@ By the end you will be able to:
 - build a small test set that catches real problems
 - say how many examples you need, and what range your score really has
 - compare two systems properly
-- use an LLM as a judge, and correct for its mistakes
+- use an LLM as a judge, and test it first (correcting for its mistakes is optional)
 
 **You need:** basic Python, averages and percentages. **Time:** about 2 hours with the lab.
 
@@ -206,7 +206,9 @@ $$
 
 A kappa of 0 is no better than guessing, and 1 is perfect. Get a second person to grade the same 100 as well. If two people only reach 0.6 with each other, do not expect more from a machine. Make the question clearer first.
 
-### Correct its score
+### Correct its score (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Our second judge passes 92.5% of good answers, and correctly fails 70% of bad ones. Look at what it reports:
 
@@ -255,7 +257,9 @@ Write one sentence saying which fact decided it. Then write PASS or FAIL on its 
 
 Three choices matter here. It has the correct answer, so it compares and does not have to know. It asks one question, not five. And it gives its reason *before* the decision, so the reason can shape the decision and is not an excuse written afterwards.
 
-### Many versions: from pairs to a rating
+### Many versions: from pairs to a rating (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Sometimes no correct answer exists, as with a summary or a friendly reply. Then you show two answers and ask which is better. That brings two new problems.
 
