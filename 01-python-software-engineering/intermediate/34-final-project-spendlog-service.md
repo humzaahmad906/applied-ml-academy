@@ -240,7 +240,7 @@ $$
 
 Ten times more people make **a hundred times** more work, because there are ten times more requests and each one reads a file that is ten times longer. Expect trouble in this order:
 
-1. **Trust.** It breaks before any machine does. There is one key, so you cannot say who added an entry, and you cannot take the key from one person without taking it from all. Everybody sees everybody's spending. Each person needs a key and a view of their own.
+1. **Trust.** It breaks before any machine does. There is one key, so you cannot say who added an entry, and you cannot take the key from one person without taking it from all. Everybody sees everybody's spending. Each person needs a key and a view of their own. Then look for a request key together with its person, or two people could share one by accident.
 2. **Reading.** Each request reads the whole file, as shown above.
 3. **The lock.** While one request reads, all others wait. The longer the file, the longer the queue.
 4. **One process.** A second one would help with the queue, but our lock and our keys do not work across two.
