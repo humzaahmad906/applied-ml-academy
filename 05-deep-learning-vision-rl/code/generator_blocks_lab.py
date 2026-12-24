@@ -1,7 +1,6 @@
 """Lesson 5-NEW-2: the blocks of a diffusion transformer, and two ways for words to reach a picture.
 
-What was tried: `check` passes, and `lab --quick` was run on a CPU to see that the code works.
-The full `lab` has not been run.
+What was tried: `check` passes, and the number of updates in `lab` was chosen by running it on a laptop CPU.
 
     python code/generator_blocks_lab.py check         # every sum of the lesson, no training
     python code/generator_blocks_lab.py lab --quick   # a few updates, one seed: does the code work?
@@ -106,9 +105,9 @@ class TinyDiT(nn.Module):
         self.dim, self.side, self.patch = dim, side, patch
         size = channels * patch ** 2
         self.embed = nn.Linear(size, dim)
-        self.places = nn.Parameter(torch.randn(1, side * side, dim) * 0.02)
+        self.places = nn.Parameter(torch.randn(1, side * side, dim))
         self.words = nn.Embedding(len(WORDS), dim)
-        self.order = nn.Parameter(torch.randn(1, 4, dim) * 0.02)
+        self.order = nn.Parameter(torch.randn(1, 4, dim))       # as large as the words, or the order is hard to see
         self.clock = nn.Sequential(nn.Linear(dim, dim), nn.SiLU())
         self.blocks = nn.ModuleList([block(dim, heads) for _ in range(depth)])
         self.norm = nn.LayerNorm(dim)
@@ -157,12 +156,13 @@ def read_colours(latents):
     return torch.stack(found, dim=1)
 
 
-def train(model, data, updates, seed, size=128):
+def train(model, data, updates, seed, report, size=128):
+    """Train as a flow model. Call `report(step, model)` after each third of the updates."""
     latents, words, _ = data
     rng = torch.Generator().manual_seed(seed)
     optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, updates)
-    for _ in range(updates):
+    for step in range(1, updates + 1):
         pick = torch.randint(len(latents), (size,), generator=rng)
         noise = torch.randn(size, *latents.shape[1:], generator=rng)
         t = torch.rand(size, generator=rng)
@@ -172,7 +172,8 @@ def train(model, data, updates, seed, size=128):
         loss.backward()
         optimizer.step()
         schedule.step()
-    return model.eval()
+        if step in (updates // 3, 2 * updates // 3, updates):
+            report(step, model)
 
 
 # Widths chosen so that both models have about the same number of weights.
@@ -180,20 +181,24 @@ MODELS = {"cross-attention": (CrossBlock, 64), "joint attention": (JointBlock, 5
 
 
 def lab(quick):
-    updates, seeds = (20, 1) if quick else (1500, 3)
+    updates, seeds = (21, 1) if quick else (600, 3)
     data = colour_place_data(20000, seed=100)
     _, words, wanted = colour_place_data(1000, seed=200)
     start = torch.randn(1000, 3, 8, 8, generator=torch.Generator().manual_seed(300))
     for seed in range(seeds):
         for name, (block, dim) in MODELS.items():
+            def report(step, model):
+                with torch.no_grad():
+                    drawn = walk(lambda x, t, r: model(x, torch.full((len(x),), t), words), start, 20)
+                found = read_colours(drawn)
+                right, swapped = (found == wanted).all(1), (found == wanted.flip(1)).all(1)
+                print(f"seed {seed}, {name}, {step} updates: both right {right.float().mean():.3f}, "
+                      f"swapped {swapped.float().mean():.3f}", flush=True)
+
             torch.manual_seed(seed)
-            model = train(TinyDiT(block, dim), data, updates, seed)
-            with torch.no_grad():
-                drawn = walk(lambda x, t, r: model(x, torch.full((len(x),), t), words), start, 20)
-            right = read_colours(drawn) == wanted
-            swapped = (read_colours(drawn) == wanted.flip(1)).all(1)
-            print(f"seed {seed}, {name}, {count_weights(model)} weights: both right "
-                  f"{right.all(1).float().mean():.3f}, swapped {swapped.float().mean():.3f}")
+            model = TinyDiT(block, dim)
+            print(f"seed {seed}, {name}, {count_weights(model)} weights")
+            train(model, data, updates, seed, report)
 
 
 # ---------- the sums of the lesson ----------

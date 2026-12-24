@@ -232,6 +232,8 @@ Adding inputs became easier. To edit a photo, put its tokens into the row as wel
 - A joint block of the same width has more weights. So the widths differ, 64 against 50, and the two models have about the same number of weights.
 - Both draw from the same starting noise and for the same 1,000 prompts, which were not used in training.
 - There are three training seeds. Compare seed by seed.
+- Each model is scored three times, after a third, two thirds and all of its updates. So you see which one learns the places first, not only who arrives.
+- The vectors for the word order start as large as the word vectors. If they start much smaller, the model hardly sees the order, and both designs stay at half right, half swapped.
 - The reader that names the colours in a drawing is tested first on real examples, where it must be right every time.
 
 **The two scores.** *Both right* is the share of pictures with both colours in the right place. *Swapped* is the share with both colours exchanged. A drawing with two random colours gets $\frac14 \times \frac14 = 6\%$ in each.
@@ -241,9 +243,10 @@ Adding inputs became easier. To edit a photo, put its tokens into the row as wel
 | You see | It means |
 |---|---|
 | Both scores near 6% | the prompt has no effect yet. Train longer before you compare |
-| *Both right* and *swapped* both near 50% | the model knows which colours, but not where. It did not connect the words |
+| *Both right* and *swapped* about equal, and together far above 12% | the model knows which colours, but not where. It did not connect the words |
+| One seed stays there and the others do not | the same design can miss the connection by a bad start. With a single seed you would have drawn the wrong conclusion |
 | Joint clearly ahead for all three seeds | on this task, the two-way street helps at equal weights |
-| Both near 100% | the task is too easy to tell them apart. Use fewer updates or smaller widths, for both |
+| Both near 100% at the end | the end cannot tell them apart. Compare the first two scores, or use fewer updates for both |
 | Cross-attention ahead | possible, and a fair result. Its width is larger, and four words may not need to see the picture |
 | The order changes from seed to seed | no difference that three seeds can show |
 
