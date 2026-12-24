@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 620" width="860" height="620" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three ways to pass results upwards. One stream that every layer adds to. Four streams that are mixed at every layer. Or a weighted choice among the results of all earlier groups of layers.">
+<rect width="860" height="620" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f172a"/></marker></defs>
+<text x="140" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">one stream</text>
+<text x="430" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">hyper-connections</text>
+<text x="722" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">attention residuals</text>
+<path d="M285 14 V606" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<path d="M575 14 V606" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="30" y="558" width="220" height="38" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="140" y="582" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">embedding</text>
+<path d="M54 558 V62" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#b)"/>
+<path d="M54 508 H175 V481" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="110" y="442" width="130" height="38" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="175" y="466" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">layer 1</text>
+<path d="M175 442 V418 H67" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="54" cy="418" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="54" y="423.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<path d="M54 364 H175 V337" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="110" y="298" width="130" height="38" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="175" y="322" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">layer 2</text>
+<path d="M175 298 V274 H67" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="54" cy="274" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="54" y="279.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<path d="M54 220 H175 V193" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="110" y="154" width="130" height="38" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="175" y="178" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">layer 3</text>
+<path d="M175 154 V130 H67" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="54" cy="130" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="54" y="135.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<rect x="306" y="558" width="250" height="38" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="431" y="582" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">embedding</text>
+<path d="M318 558 V66" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M314 70 L318 62 L322 70" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M332 558 V66" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M328 70 L332 62 L336 70" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M346 558 V66" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M342 70 L346 62 L350 70" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M360 558 V66" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M356 70 L360 62 L364 70" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M360 523 H419" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="420" y="510" width="132" height="26" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="486" y="528" font-size="13" text-anchor="middle" fill="#0f172a">A: mix to one</text>
+<path d="M486 510 V481" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="420" y="442" width="132" height="38" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="486" y="466" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">layer 1</text>
+<path d="M486 442 V425" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="420" y="398" width="132" height="26" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="486" y="416" font-size="13" text-anchor="middle" fill="#0f172a">C: write to each</text>
+<path d="M420 411 H361" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="306" y="448" width="66" height="26" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="339" y="466" font-size="13" text-anchor="middle" fill="#0f172a">B: mix</text>
+<path d="M360 379 H419" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="420" y="366" width="132" height="26" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="486" y="384" font-size="13" text-anchor="middle" fill="#0f172a">A: mix to one</text>
+<path d="M486 366 V337" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="420" y="298" width="132" height="38" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="486" y="322" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">layer 2</text>
+<path d="M486 298 V281" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="420" y="254" width="132" height="26" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="486" y="272" font-size="13" text-anchor="middle" fill="#0f172a">C: write to each</text>
+<path d="M420 267 H361" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="306" y="304" width="66" height="26" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="339" y="322" font-size="13" text-anchor="middle" fill="#0f172a">B: mix</text>
+<path d="M360 235 H419" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="420" y="222" width="132" height="26" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="486" y="240" font-size="13" text-anchor="middle" fill="#0f172a">A: mix to one</text>
+<path d="M486 222 V193" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="420" y="154" width="132" height="38" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="486" y="178" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">layer 3</text>
+<path d="M486 154 V137" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="420" y="110" width="132" height="26" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="486" y="128" font-size="13" text-anchor="middle" fill="#0f172a">C: write to each</text>
+<path d="M420 123 H361" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="306" y="160" width="66" height="26" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="339" y="178" font-size="13" text-anchor="middle" fill="#0f172a">B: mix</text>
+<rect x="600" y="558" width="244" height="38" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="722" y="582" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">embedding</text>
+<path d="M672 558 V530" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M672 530 H770 V481" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="705" y="442" width="130" height="38" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="770" y="466" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">layer 1</text>
+<path d="M770 442 V404 H672" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M672 530 L690 512 V362 H770 V337" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M672 404 L690 384" fill="none" stroke="#475569" stroke-width="1.6"/>
+<rect x="705" y="298" width="130" height="38" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="770" y="322" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">layer 2</text>
+<path d="M770 298 V260 H672" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M672 530 H604 V216" fill="none" stroke="#4338ca" stroke-width="1.6"/>
+<text x="650" y="522" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">0.2</text>
+<path d="M672 404 H616 V216" fill="none" stroke="#4338ca" stroke-width="3.2"/>
+<text x="650" y="396" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">0.6</text>
+<path d="M672 260 H628 V216" fill="none" stroke="#4338ca" stroke-width="1.6"/>
+<text x="650" y="252" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">0.2</text>
+<path d="M604 216 H770 V193" fill="none" stroke="#4338ca" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="705" y="154" width="130" height="38" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="770" y="178" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">layer 3</text>
+<rect x="797" y="144" width="40" height="19" rx="9" fill="#be123c"/>
+<text x="817" y="158" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="bold">new</text>
+<path d="M770 154 V64" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="672" cy="530" r="8" fill="#e0e7ff" stroke="#4338ca" stroke-width="2.5"/>
+<circle cx="672" cy="404" r="8" fill="#e0e7ff" stroke="#4338ca" stroke-width="2.5"/>
+<circle cx="672" cy="260" r="8" fill="#e0e7ff" stroke="#4338ca" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 352" width="860" height="352" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="For one new token a cheap indexer scores all 131,072 earlier tokens. The best 2,048 are kept, and only those are read by the real attention.">
+<rect width="860" height="352" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f172a"/></marker></defs>
+<rect x="16" y="140" width="120" height="44" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="76" y="167" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">one new token</text>
+<path d="M76 140 V82 H169" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="170" y="52" width="160" height="60" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2"/>
+<text x="250" y="78" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">indexer</text>
+<text x="250" y="96" font-size="13" text-anchor="middle" fill="#0f172a">64 small queries</text>
+<rect x="400" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="422" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="444" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="466" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="488" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="510" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="532" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="554" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="576" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="598" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="620" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="642" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="664" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="686" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="708" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="730" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="752" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="774" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="796" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="818" y="62" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="620" y="32" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">one small key for each of 131,072 tokens</text>
+<text x="620" y="52" font-size="13" text-anchor="middle" fill="#0f172a"></text>
+<path d="M400 82 H331" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="620" y="122" font-size="13" text-anchor="middle" fill="#475569">the indexer looks at all of them: 8,192 multiply-adds per key</text>
+<path d="M250 112 V170 H399" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="400" y="146" width="176" height="46" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="488" y="174" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">keep the best 2,048</text>
+<rect x="400" y="236" width="22" height="40" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="422" y="236" width="22" height="40" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="466" y="236" width="22" height="40" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="488" y="236" width="22" height="40" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="510" y="236" width="22" height="40" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="532" y="236" width="22" height="40" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="554" y="236" width="22" height="40" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="576" y="236" width="22" height="40" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="642" y="236" width="22" height="40" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="664" y="236" width="22" height="40" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="686" y="236" width="22" height="40" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="708" y="236" width="22" height="40" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="730" y="236" width="22" height="40" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="774" y="236" width="22" height="40" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="796" y="236" width="22" height="40" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="818" y="236" width="22" height="40" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="444" y="236" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="598" y="236" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="620" y="236" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<rect x="752" y="236" width="22" height="40" rx="0" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<path d="M488 192 L455 234" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M488 192 L612 234" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M488 192 L763 234" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="620" y="298" font-size="13" text-anchor="middle" fill="#475569">full keys and values: all are stored, few are read now</text>
+<rect x="170" y="226" width="160" height="60" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+<text x="250" y="252" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">real attention</text>
+<text x="250" y="270" font-size="13" text-anchor="middle" fill="#0f172a">all heads</text>
+<path d="M400 256 H331" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M76 184 V244 H169" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="620" y="318" font-size="13" text-anchor="middle" fill="#475569">the real attention looks at 2,048: 139,264 per key</text>
+<path d="M170 272 H76 V299" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="16" y="300" width="120" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="76" y="324" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">output</text>
+</svg>

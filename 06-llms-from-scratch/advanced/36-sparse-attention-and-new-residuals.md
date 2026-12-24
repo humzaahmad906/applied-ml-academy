@@ -60,6 +60,10 @@ match = torch.einsum("bthd,bsd->bths", q, self.k(x)).relu()
 scores = (self.w(x).unsqueeze(-1) * match).sum(dim=2)        # [B, T, S]
 ```
 
+![For one new token a cheap indexer scores all 131,072 earlier tokens. The best 2,048 are kept, and only those are read by the real attention](../images/dsa-flow.svg)
+
+Cheap work touches every token, expensive work touches only the chosen ones. The dashed cells still exist. They were not chosen now, but the next token may choose them. That is why the cache does not shrink.
+
 ### Training the judge
 
 As in lesson 6.33, a top-k has no gradient, so the language loss cannot tell the indexer that it chose badly. DeepSeek gives it its own teacher. Average the real attention weights over the heads. That is a distribution $p$ over the keys. Train the softmax of the index scores to match it, with the KL divergence from course 2:
@@ -140,7 +144,7 @@ One remark on fairness: the configuration file limits V3.2 to 163,840 tokens, so
 
 > Run it yourself: `python code/sparse_attention_lab.py cost --context 4096 131072 1048576`. Compare the attention work with the 37 or 49 billion of the rest: from which length does attention dominate?
 
-**Where it went next.** The next factor to cut is the number of layers that own a cache. [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) (September 2026) has 40 layers, of which only four store keys for the whole context. Two use just a window, and the other 34 borrow. The paper gives 890 bytes per token.
+**Where it went next.** The next factor to cut is the number of layers that own a cache. [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) (September 2026) has 40 layers, of which only four store keys for the whole context. Two use just a window, and the other 34 borrow. The paper gives 890 bytes per token. [Lesson 6.17](../intermediate/17-smaller-attention.md) shows how a layer can borrow a cache.
 
 ## 5. A second look at the residual connection
 
@@ -218,6 +222,18 @@ The extra parameters are few: $(n^2 + 2n) \times nd = 24 \times 28{,}672 = 688{,
 An empty cell means that we did not find a statement.
 
 **Attention residuals** ([Kimi Team](https://arxiv.org/abs/2603.15031)) are the other answer to section 5. Each layer reads a softmax-weighted average of the results of earlier groups of layers. That is attention over depth, and the weights add up to 1.
+
+![Three ways to pass results upwards. One stream that every layer adds to. Four streams that are mixed at every layer. Or a weighted choice among the results of all earlier groups of layers](../images/residual-paths.svg)
+
+All three answer one question: what does a layer get to read from the layers below it?
+
+**By hand, for the right column.** The embedding gave $[1, 0]$, the first group of layers $[0, 2]$, the second $[1, 1]$. A learned query gives them the scores $0$, $\ln 3$ and $0$, so the softmax is $[0.2, 0.6, 0.2]$. The next layer reads
+
+$$
+0.2\,[1,0] + 0.6\,[0,2] + 0.2\,[1,1] = [0.4,\ 1.4]
+$$
+
+A plain residual path would hand it the sum $[2, 3]$. In Kimi K3 the groups have 12 layers ([report](https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf), section 2.2). Inside a group, a layer also reads the sum of what its own group has written so far.
 
 ## 8. What is shown and what is claimed
 
@@ -303,7 +319,7 @@ What else changed. Only a pair of models with the same data, size and steps, wit
 - Hyper-connections keep several residual streams. Free mixing can explode over 122 steps. Doubly stochastic mixing cannot, but it may melt the streams together.
 - The savings are arithmetic. Equal quality has some fair tests behind it. What each part adds to a finished model is mostly not shown.
 
-**Next: [6.37 When a Long Run Goes Wrong](37-when-a-long-run-goes-wrong.md).** These changes arrive in reports of long and expensive runs. Next: what you do when such a run goes wrong in the middle, and how you find out why.
+**Next: [NEW-2 Diffusion Language Models](NEW-2-diffusion-language-models.md).** So far each new token cost one pass. Next: models that repair a whole block of blanks in a few passes, and what that costs in quality.
 
 ## Further reading
 
