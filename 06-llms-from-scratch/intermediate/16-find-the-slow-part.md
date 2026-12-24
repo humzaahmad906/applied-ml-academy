@@ -109,7 +109,7 @@ Here is an invented profile of our 2.1-second step, for one step, in millisecond
 |---|---|---|---|
 | `data` | 900 | 900 | 1 |
 | `aten::mm` | 560 | 560 | 111 |
-| elementwise operators (add, multiply, divide) | 230 | 230 | 420 |
+| elementwise operators | 230 | 230 | 420 |
 | fused attention, both directions | 140 | 140 | 12 |
 | GELU, both directions | 120 | 120 | 12 |
 | `optimizer` and its update | 80 | 80 | 1 |
@@ -150,7 +150,7 @@ Each kind has its own sign and its own repair.
 | **Waiting** | calls of `aten::item`, and inside it `aten::_local_scalar_dense`, in every step | log every N steps |
 | **Communication** | only with many GPUs: time in all-reduce | [lesson 6.24](24-many-gpus.md) |
 
-Three of these need a little more.
+Three of these need more.
 
 **Overhead, by hand.** Starting an operator costs a fixed time, whatever its size. Say 20 microseconds, as an example. A step with 2,400 operators pays $2{,}400 \times 20 = 48{,}000$ microseconds, or 48 ms. In a step of 2 seconds nobody notices. In a step of 60 ms it is most of the time. So the same code can be fine for a large model and bad for a small one.
 
@@ -160,7 +160,7 @@ Three of these need a little more.
 
 ## 5. By hand: what is worth repairing?
 
-Go back to the invented profile. The expected compute was 0.8 s. The products and the fused attention took $560 + 140 = 700$ ms. That is close, so the machine multiplies as fast as it should. Do not touch the products.
+Go back to the invented profile. The expected compute was 0.8 s. The products and the fused attention took $560 + 140 = 700$ ms. That is close, so the machine multiplies as fast as it should.
 
 `data` took 900 of 2,100 ms, which is 43%. Compare two repairs.
 
