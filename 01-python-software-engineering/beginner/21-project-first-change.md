@@ -215,7 +215,7 @@ The checker brings cases that somebody else thought of. Run it from the course f
 
 It prints `yes` or `NO` for checks 2 to 9, and ends with exit code 0 only if all are met. It calls `split_evenly(cents, people)` and `main(argv)`, so both must keep their names. How to read it:
 
-- **You run it after ticket 1.** The checks for the sixth field must still fail. Checks 2, 3, 4 and 9 should be met.
+- **You run it after ticket 1.** The checks that use the sixth field, 5 to 8, must still fail. Checks 2, 3, 4 and 9 should be met.
 - **A check says NO although your own tests are green.** This is the useful case. Write the missing test first, see it fail, and then repair.
 - **Check 9 says NO.** Your first step on `main` after the six given commits touched another file. If you merged without a merge commit, the checker sees only your first commit, so look at the others yourself.
 
