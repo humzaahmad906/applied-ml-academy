@@ -1,5 +1,4 @@
-"""Lab for lesson 8.33. The parts coin and copy were run once as a short check. The parts canary and
-member have not been run as a whole yet; only their small functions were tried on toy input.
+"""Lab for lesson 8.33. All four parts were run once, together in under a minute.
 
 python code/privacy_lab.py                 # all four parts
 python code/privacy_lab.py --part canary   # does a repeated secret stick, and does removing copies help?
