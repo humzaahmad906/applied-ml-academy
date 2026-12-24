@@ -57,7 +57,7 @@ Fill in.
 
 ## To the engineer
 
-- What must run be ready every morning, from which data, and by when: fill in.
+- What must be ready every morning, from which data, and by when: fill in.
 - What the desk does if it did not run: fill in.
 - The two numbers to watch, and the value at which somebody must look: fill in.
 
