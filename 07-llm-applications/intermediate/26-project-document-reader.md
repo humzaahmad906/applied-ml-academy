@@ -18,7 +18,7 @@ The code is in [`code/project_reader/`](../code/project_reader/). It has not bee
 python code/project_reader/evaluate.py choose --model HuggingFaceTB/SmolVLM-256M-Instruct
 ```
 
-`test` then uses the same model, because `choose` saves its name. This model reads worse, and its [page](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct) names only English, while the receipts are Indonesian (read on 24 December 2026). So expect more receipts to go to a person, and perhaps a failed pass mark. It can also happen that no rule fits, and then there is nothing to test. Each of these is a real result: it tells you what the rules are worth when the reader is weak.
+`test` then uses the same model, because `choose` saves its name. This model will probably read worse: it is much smaller, and its [page](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct) names only English, while the receipts are Indonesian (read on 24 December 2026). So expect more receipts to go to a person, and perhaps a failed pass mark. It can also happen that no rule fits, and then there is nothing to test. Each of these is a real result: it tells you what the rules are worth when the reader is weak.
 
 The answers are saved after the last receipt, so you wait only once for each split. If you stop earlier, nothing is saved. No paid account is needed.
 
