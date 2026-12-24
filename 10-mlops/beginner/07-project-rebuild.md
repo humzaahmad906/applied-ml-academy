@@ -28,14 +28,16 @@ The path: the raw file goes into the data store and gets a key, a fresh copy com
 | `put`, `get` | [10.5](05-data-versions.md) | store a file under the hash of its content |
 | `check_orders` | [10.6](06-data-checks.md) | refuse a broken delivery |
 
-Put the workbook at `data/online_retail_II.xlsx`, as in lesson 10.1. Then create the lock file:
+Put the workbook at `data/online_retail_II.xlsx` in the course folder, as in lesson 10.1. Then create the lock file:
 
 ```bash
-cd 10-mlops/code/project_rebuild
+cd code/project_rebuild
 uv lock
 git add config.json pyproject.toml uv.lock
 git commit -m "Lock the environment for the rebuild project"
 ```
+
+This project has an environment of its own, so it uses `uv run` and not the one of the course.
 
 `pyproject.toml` says which packages we want. `uv.lock` says which exact versions we got. We start every command with `uv run --locked`, which stops with an error if the two files no longer agree. Plain `uv run` would quietly update the lock file instead ([uv documentation](https://docs.astral.sh/uv/concepts/projects/sync/), read 23 December 2026).
 
@@ -175,9 +177,11 @@ If the model does not beat the recency baseline on the validation rows, you have
 Commit the run file, so that others can find it:
 
 ```bash
-git add runs
+git add -f runs
 git commit -m "Track the first full run"
 ```
+
+`-f` is needed because this repository ignores folders with the name `runs`.
 
 The data store does **not** go into Git. It holds the workbook, and lesson 10.5 explained why large files do not belong there. Share the folder in another way: a shared drive, or a disk you hand over.
 
