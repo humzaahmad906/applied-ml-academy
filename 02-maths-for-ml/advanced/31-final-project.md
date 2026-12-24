@@ -240,7 +240,7 @@ One page. Copy this form and fill it in.
 - Decide on the paired difference and its range. "Not worse by more than 1 point", "the same" and "cannot tell" are three different things.
 - A report states what the test cannot tell. Here that is above all the handwriting of new people.
 
-You can now take a model apart with matrices, train it with a gradient you derived, and say how sure you are of the result. Course 3 (Data Engineering) looks at where the data comes from. Course 4 (Machine Learning) builds models on it, and you will use this decision rule again and again.
+This is the end of the course. You can take a model apart with matrices, train it with a gradient you derived, check the maths of a paper, and say how sure you are of a result. Course 3 (Data Engineering) looks at where the data comes from. Course 4 (Machine Learning) builds models on it, and you will use this decision rule again and again.
 
 ## Further reading
 
