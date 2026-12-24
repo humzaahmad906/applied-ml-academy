@@ -8,7 +8,7 @@ By the end you will be able to:
 
 - predict the result of adding two columns whose labels differ
 - pick rows with `loc`, `iloc` and masks, and say which one a job needs
-- explain what copy-on-write does in memory, and build a small version of it
+- explain what copy-on-write does in memory (building a small version is optional)
 - say in advance whether an edit will reach the original frame
 
 **You need:** lessons 3.2 to 3.4, and NumPy arrays from course 1. **Time:** about 2 hours with the lab.
@@ -103,6 +103,8 @@ paid.assign(fee=shipping.to_numpy())    # an array: placed by position
 You will see `.to_numpy()` used to "fix" missing values after an addition. It also removes the only thing that could have told you the two files were in a different order. Use it only when you have checked the order yourself.
 
 ## 3. Build the matching
+
+> Optional, go deeper: the code. Read the last paragraph of this section in any case. It shows how two repeated labels turn into 2 x 3 = 6 rows.
 
 The rule fits in a few lines of plain Python. A label may appear more than once, so we keep a list of values for each:
 
@@ -239,7 +241,9 @@ orders["note"] = orders["note"].fillna("")   # correct
 
 `same = orders` is not taking something out of a frame. It is a second name for one object, as with any Python object. An edit through `same` is an edit to `orders`. The same holds for function arguments. A function that runs `frame["x"] = 1` changes the caller's frame. Copy-on-write does not protect you here. If you want a separate frame, write `orders.copy()`, or let the function use `assign`, which returns a new one.
 
-## 7. Build copy-on-write
+## 7. Build copy-on-write (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 The idea is small enough to write ourselves. Each column needs its array, and a counter that says how many frames use that memory. The counter sits in a one-item list, so that all of them can see the same one:
 
@@ -367,7 +371,7 @@ assert by_id.index.is_unique, "order_id is repeated"
 
 **3. Predict.** `top = orders.sort_values("total_pence").tail(2)` and then `top["total_pence"] = 0`. Does `orders` change? What are the labels of `top`? (Answer: No. `top` was derived from `orders`. The labels are 0 and 4, for orders 100 and 104, because sorting moves labels together with their rows.)
 
-**4. Harder.** Give `MiniFrame` a method `release()` that a frame calls when it is finished, so that the other frame does not make a needless copy. What goes wrong if somebody calls it twice? (Answer: it lowers the counter of each column by one. A second call lowers it again, so a column still used by two frames can show a count of 1. The next edit then writes into shared memory and reaches both frames. Drop the columns from the released frame, so that a second call has nothing to lower.)
+**4. Harder (optional, section 7).** Give `MiniFrame` a method `release()` that a frame calls when it is finished, so that the other frame does not make a needless copy. What goes wrong if somebody calls it twice? (Answer: it lowers the counter of each column by one. A second call lowers it again, so a column still used by two frames can show a count of 1. The next edit then writes into shared memory and reaches both frames. Drop the columns from the released frame, so that a second call has nothing to lower.)
 
 ## Check yourself
 
