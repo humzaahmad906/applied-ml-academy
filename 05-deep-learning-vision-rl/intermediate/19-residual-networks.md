@@ -205,7 +205,27 @@ $$
 
 weights. Two 3x3 convolutions at 256 channels would need $2 \times 256 \times 256 \times 9 = 1{,}179{,}648$, about 17 times more. The expensive layer works on few channels, and the shortcut carries many.
 
-**Which to use?** In your own work you will rarely train one from scratch. You will load weights that were trained on many photos, as in [lesson 5.10](../beginner/10-transfer-learning.md). ResNet-18 is a good first choice when you want something quick that everyone understands. [ConvNeXt (2022)](https://arxiv.org/abs/2201.03545) starts from a ResNet and modernises it step by step until it competes with vision transformers. The shortcuts are still there.
+**Which to use?** In your own work you will rarely train one from scratch. You will load weights that were trained on many photos, as in [lesson 5.10](../beginner/10-transfer-learning.md). ResNet-18 is a good first choice when you want something quick that everyone understands.
+
+### ConvNeXt: a block that learned from transformers
+
+Vision transformers ([lesson 5.25](25-vision-transformers.md)) overtook networks like ResNet-50. Is a transformer better because of attention, or because of everything around it?
+
+The authors of [ConvNeXt (2022)](https://arxiv.org/abs/2201.03545) tested this (paper read on 25 December 2026). They first trained a plain ResNet-50 with a modern recipe. Its ImageNet accuracy rose from 76.1% to 78.8% with no change to the network at all. Then they changed one thing at a time. Three changes concern the block:
+
+1. **The wide part goes in the middle:** 96 channels, then 384, then 96, as in the small network (MLP) inside a transformer.
+2. **The spatial convolution moves to the front and grows to 7x7.** It is **depthwise**: each channel has its own kernel and sees no other channel.
+3. **One norm and one activation per block**, not three of each: LayerNorm, and GELU, a smooth relative of ReLU.
+
+*By hand*, without biases and norms. A normal 7x7 convolution on 96 channels has $96 \times 96 \times 49 = 451{,}584$ weights. The depthwise one has $96 \times 49 = 4{,}704$. The two 1x1 layers have $2 \times 96 \times 384 = 73{,}728$. Together the block has 78,432, close to the 69,632 of the bottleneck.
+
+![A ResNet bottleneck block, narrow in the middle, beside a ConvNeXt block, wide in the middle](../images/bottleneck-and-convnext.svg)
+
+Compare the widths: one block squeezes in the middle, the other one opens up. The thick line is the shortcut, and it is still there.
+
+Looking around (7x7) and thinking (1x1) are now two separate steps, as attention and MLP are in a transformer. The final network reached 82.0%, against 81.3% for Swin-T, a transformer of about the same cost. So much of the gain came from what stands around attention.
+
+**When to use it:** a pretrained ConvNeXt is a good body for a detector, or for a small device without fast attention.
 
 ## 8. Lab: depth with and without the addition
 
