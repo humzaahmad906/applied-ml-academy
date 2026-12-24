@@ -91,7 +91,9 @@ For 2 May that is 25 April. For 9 May the week starts on 2 May, so the reference
 
 ### A healthy week can ring
 
-The week before 2 May 2011 is not an ordinary one. Monday 25 April was Easter Monday, and Friday 29 April was an [extra bank holiday](https://www.thegazette.co.uk/notice/L-59637-1268656) in England, Wales and Northern Ireland (read on 24 December 2026). If the shop was closed on these days, the check may say that usual trading days are missing. We do not know whether it does.
+The week before 2 May 2011 is not an ordinary one. Monday 25 April was Easter Monday, and Friday 29 April was an [extra bank holiday](https://www.thegazette.co.uk/notice/L-59637-1268656) in England, Wales and Northern Ireland (read on 24 December 2026). If the shop was closed on that Friday, the check may say: "Usual trading days without any line: Friday." We do not know whether it does.
+
+It will not name the Monday. `check_orders` looks from the first day *with* a line to the end of the batch, so a gap at the start of a week only makes the week look shorter. Monday 2 May and Monday 30 May were bank holidays too, and are just as easy to miss. So look yourself at the first date in the week.
 
 If it rings, a person has two ways on:
 
@@ -99,12 +101,12 @@ If it rings, a person has two ways on:
 - **The data is right, and the week was special.** Release the list, with a reason:
 
 ```bash
-python code/every_monday.py run --date 2011-05-02 --release "Easter Monday, the shop was closed"
+python code/every_monday.py run --date 2011-05-02 --release "bank holiday on Friday 29 April, the shop was closed"
 ```
 
 The reason is saved in the status, next to the sentences that it answers. With an empty reason, the list stays held.
 
-Always run the job without `--release` first, and read every sentence. Easter explains a missing Monday, but not prices that are 100 times too high.
+Always run the job without `--release` first, and read every sentence. A bank holiday explains a missing Friday, but not prices that are 100 times too high.
 
 ## 4. What does the team get instead?
 
@@ -278,7 +280,7 @@ Read `in_use_log.txt`. Would a colleague understand what happened?
 
 **2. The order of the files.** Why is the status written last? What does a Monday look like if the job crashed after the list was written? (Answer: the status promises that everything before it is done. After such a crash there is a list, but no status. `missing` shows this Monday, and a second run writes the same list again. If the status came first, it could say `sent` when there is no list, and no later run would repair it.)
 
-**3. Monday is missing.** The week before 2 May rings with "Usual trading days without any line: Monday." What do you do, and what do you not do? (Answer: look at the calendar. 25 April was Easter Monday. If that explains it and there is no other sentence, release the list with that reason. Do not loosen the rule: in an ordinary week, a missing Monday is a real fault.)
+**3. Friday is missing.** The week before 2 May rings with "Usual trading days without any line: Friday." What do you do, and what do you not do? (Answer: look at the calendar. 29 April was a bank holiday. If that explains it and there is no other sentence, release the list with that reason. Do not loosen the rule: in an ordinary week, a missing Friday is a real fault.)
 
 **4. Harder: who asks?** `missing` can be forgotten too. Who should ask, and how would they learn that the asking has stopped? (There is no single right answer. Each timer that watches another timer can stop as well. A good solution ends with a person who *expects* a message every Monday, also when all is well: "2 May: sent, 100 names". If the message does not come, they notice.)
 
