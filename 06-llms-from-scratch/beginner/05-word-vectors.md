@@ -8,7 +8,7 @@ By the end you will be able to:
 
 - explain why words with the same neighbours get similar vectors
 - take one step of skip-gram with negative sampling by hand, and say what the vectors converge to
-- say what GloVe and fastText do differently
+- say what GloVe and fastText do differently (optional)
 - show why a correct analogy proves little
 - measure a bias, and say what the number does not mean
 - name the case that one vector per word can never handle
@@ -59,7 +59,7 @@ Zero means chance. Positive means that the words attract each other. A pair neve
 
 **Skip-gram** ([Mikolov and others, 2013](https://arxiv.org/abs/1310.4546)) turns the table into a prediction game. At each word of the text, the **centre** word, predict the words in its window.
 
-Each word gets two vectors: $v$ for when it stands in the centre, and $u$ for when it is a neighbour. The score of neighbour $o$ for centre $c$ is $u_o \cdot v_c$. Why two? A word is rarely its own neighbour: "cat cat" is unusual. With a single vector, the score of cat next to cat would be $v \cdot v$, which can never be negative. The directly tied model of lesson 6.4 had the same trouble.
+Each word gets two vectors: $v$ for when it stands in the centre, and $u$ for when it is a neighbour. The score of neighbour $o$ for centre $c$ is $u_o \cdot v_c$. Why two? A word is rarely its own neighbour: "cat cat" is unusual. With a single vector, the score of cat next to cat would be $v \cdot v$, which can never be negative. The directly tied model in the optional part of lesson 6.4 has the same trouble.
 
 We could now use softmax, as before. But the sum at the bottom of a softmax needs the score of *every word in the vocabulary*, for every single pair. The paper's vocabulary had 692,000 words and its text a billion.
 
@@ -143,7 +143,9 @@ $$
 
 where $f$ is the word's share of the text and $t$ a small setting, around $10^{-5}$ in the paper. A word that makes up 5% of the text is dropped with chance $1 - \sqrt{0.00001/0.05} = 0.986$. The authors report faster training and better vectors for rare words. With a small text, use a larger $t$, or almost nothing is left. Our lab uses $10^{-3}$.
 
-## 4. Two relatives
+## 4. Two relatives (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 ### GloVe: fit the counts directly
 
@@ -249,7 +251,7 @@ Pairs are drawn at random: a place in the text, then a step of 1 to 5 words left
 
 All $u$ vectors start at zero, so every score is 0 and every sigmoid 0.5. The first loss must be $(K+1) \ln 2$, which is 4.159 for $K = 5$. This is the $\ln V$ test of lesson 6.4 again.
 
-For subwords, only the lookup of $v$ changes. Each piece is hashed to one of 200,000 rows, and the word takes the mean of its rows (the paper uses the sum). Two pieces can share a row, which keeps the table small.
+For subwords (optional, section 4), only the lookup of $v$ changes. Each piece is hashed to one of 200,000 rows, and the word takes the mean of its rows (the paper uses the sum). Two pieces can share a row, which keeps the table small.
 
 > Run it yourself: `python code/word2vec_lab.py check`
 
@@ -269,7 +271,7 @@ model.wv.most_similar("cat", topn=5)
 
 **Data.** The first 50 MB of the TinyStories training file from lesson 6.2, as lower-case words. The vocabulary is the 5,000 most common words.
 
-**Compared.** Three ways to make 100 numbers per word from the same stream: PMI plus SVD, skip-gram, and skip-gram with subwords, the last two with 3 seeds.
+**Compared.** Three ways to make 100 numbers per word from the same stream: PMI plus SVD, skip-gram, and skip-gram with subwords (optional, section 4), the last two with 3 seeds.
 
 **The score.** The script holds six short lists: animals, foods, colours, family, places and feelings. For each listed word, find the nearest other listed word. Is it from the same list? The score is the share of yes. To show luck, the script shuffles the labels 1,000 times. Do not change the lists after you see a result.
 
@@ -279,7 +281,7 @@ model.wv.most_similar("cat", topn=5)
 
 - **All three far above the shuffled range.** The company a word keeps does carry meaning. If a method is inside the range, look for a bug first, such as thinning that deleted nearly everything.
 - **Counts about as good as skip-gram.** Section 2 leads you to expect this. If skip-gram is clearly worse, it may need more steps. A gap smaller than the spread over seeds is no gap.
-- **Subwords.** Words that share *spelling* may move up among the neighbours, also when their meaning differs. The unseen "zorblax" has no useful pieces and still gets a vector. A vector is not proof of knowledge.
+- **Subwords (optional, section 4).** Words that share *spelling* may move up among the neighbours, also when their meaning differs. The unseen "zorblax" has no useful pieces and still gets a vector. A vector is not proof of knowledge.
 - **Analogies.** The script prints the answer with the inputs banned, the answer with them allowed, and the plain nearest neighbour. Trust only a case where the first is right and the third is not.
 - **The leaning test** compares toys and activities, such as truck and doll, with male and female words. GPT-3.5 and GPT-4 wrote these stories, so an effect tells you about the text of those models. A high p-value with so few words does not show that there is no bias.
 
@@ -309,7 +311,7 @@ For the meaning of whole sentences and documents, go to [lesson 7.7](../../07-ll
 
 **2. One gradient.** In the worked example, what is the gradient with respect to $u_{\text{drinks}}$? (Answer: $(0.6225 - 1)\,v_{\text{cat}} = (-0.3775, 0)$. So $u_{\text{drinks}}$ moves towards cat.)
 
-**3. Count pieces.** How many pieces of 3 to 6 characters does `<cats>` give? (Answer: it has 6 characters, so $4 + 3 + 2 + 1 = 10$. The piece of six is the whole word, so nothing is added for it.)
+**3. Count pieces (optional, section 4).** How many pieces of 3 to 6 characters does `<cats>` give? (Answer: it has 6 characters, so $4 + 3 + 2 + 1 = 10$. The piece of six is the whole word, so nothing is added for it.)
 
 **4. Break it.** Suppose you train with no invented words at all, $K = 0$. What do the vectors do? (Answer: nothing pushes any more. All scores can grow for ever, for example with every vector pointing the same way. The loss goes to zero and the vectors are useless. The invented pairs are what gives the vectors their shape.)
 
@@ -331,7 +333,7 @@ The answer when the three input words are allowed, and the nearest neighbour of 
 
 - Words with the same company get similar vectors. PMI measures that company against chance.
 - Skip-gram with negative sampling learns to tell real pairs from invented ones. Its best score is PMI minus $\ln K$, so it squeezes a count table without writing it down.
-- GloVe fits log counts directly. fastText adds up character pieces.
+- GloVe fits log counts directly. fastText adds up character pieces. (Optional, section 4.)
 - The analogy test bans its own input words. Without that rule, accuracy fell from 0.71 to 0.21 in one study.
 - WEAT measures how groups of words lean. Hiding the number does not remove the bias.
 - One vector per word cannot tell two meanings apart. The vector has to look at its sentence.
