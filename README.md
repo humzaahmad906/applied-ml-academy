@@ -4,11 +4,11 @@
 
 <h1 align="center">Applied ML Academy: A Free Series of Courses on ML Engineering</h1>
 
-<p align="center">11 self-paced courses and 428 lessons that take you from Python and maths to LLMs, AI agents, the cloud, MLOps and principal-level system design. Free, open source and hands-on.</p>
+<p align="center">11 self-paced courses and 431 lessons that take you from Python and maths to LLMs, AI agents, the cloud, MLOps and principal-level system design. Free, open source and hands-on.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Courses-11-7c3aed?style=for-the-badge" alt="">
-  <img src="https://img.shields.io/badge/Lessons-428-0f172a?style=for-the-badge" alt="">
+  <img src="https://img.shields.io/badge/Lessons-431-0f172a?style=for-the-badge" alt="">
   <img src="https://img.shields.io/badge/Price-Free-brightgreen?style=for-the-badge" alt="">
   <a href="https://github.com/humzaahmad906/applied-ml-academy/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge" alt="PRs welcome"></a>
 </p>
@@ -43,7 +43,7 @@ Move left to right. You do not need every box.
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="01-python-software-engineering/"><img src="01-python-software-engineering/images/banner.svg" alt="Python and Software Engineering"></a><br><b><a href="01-python-software-engineering/">1. Python and Software Engineering</a></b><br><sub>39 lessons</sub><br><sub><a href="01-python-software-engineering/beginner/">Beginner</a> · <a href="01-python-software-engineering/intermediate/">Intermediate</a> · <a href="01-python-software-engineering/advanced/">Advanced</a></sub><br><sub>From your first program to a service that other people use: Python, algorithms, git, tests, packaging, APIs and databases.</sub></td>
+<td width="33%" valign="top"><a href="01-python-software-engineering/"><img src="01-python-software-engineering/images/banner.svg" alt="Python and Software Engineering"></a><br><b><a href="01-python-software-engineering/">1. Python and Software Engineering</a></b><br><sub>40 lessons</sub><br><sub><a href="01-python-software-engineering/beginner/">Beginner</a> · <a href="01-python-software-engineering/intermediate/">Intermediate</a> · <a href="01-python-software-engineering/advanced/">Advanced</a></sub><br><sub>From your first program to a service that other people use: Python, algorithms, git, tests, packaging, APIs and databases.</sub></td>
 <td width="33%" valign="top"><a href="02-maths-for-ml/"><img src="02-maths-for-ml/images/banner.svg" alt="Maths for ML"></a><br><b><a href="02-maths-for-ml/">2. Maths for ML</a></b><br><sub>31 lessons</sub><br><sub><a href="02-maths-for-ml/beginner/">Beginner</a> · <a href="02-maths-for-ml/intermediate/">Intermediate</a> · <a href="02-maths-for-ml/advanced/">Advanced</a></sub><br><sub>Vectors, gradients and probability, worked by hand and then built in NumPy.</sub></td>
 <td width="33%" valign="top"><a href="03-data-engineering/"><img src="03-data-engineering/images/banner.svg" alt="Data Engineering"></a><br><b><a href="03-data-engineering/">3. Data Engineering</a></b><br><sub>44 lessons</sub><br><sub><a href="03-data-engineering/beginner/">Beginner</a> · <a href="03-data-engineering/intermediate/">Intermediate</a> · <a href="03-data-engineering/advanced/">Advanced</a></sub><br><sub>From your first SQL query to the design of a whole data system: pipelines, checks, warehouses, streaming and data for AI.</sub></td>
 </tr>
@@ -62,7 +62,7 @@ Move left to right. You do not need every box.
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="06-llms-from-scratch/"><img src="06-llms-from-scratch/images/banner.svg" alt="LLMs from Scratch"></a><br><b><a href="06-llms-from-scratch/">6. LLMs from Scratch</a></b><br><sub>39 lessons</sub><br><sub><a href="06-llms-from-scratch/beginner/">Beginner</a> · <a href="06-llms-from-scratch/intermediate/">Intermediate</a> · <a href="06-llms-from-scratch/advanced/">Advanced</a></sub><br><sub>Build a language model piece by piece: tokenizer, attention, training, scaling, serving, reasoning, and long runs that go wrong.</sub></td>
+<td width="33%" valign="top"><a href="06-llms-from-scratch/"><img src="06-llms-from-scratch/images/banner.svg" alt="LLMs from Scratch"></a><br><b><a href="06-llms-from-scratch/">6. LLMs from Scratch</a></b><br><sub>41 lessons</sub><br><sub><a href="06-llms-from-scratch/beginner/">Beginner</a> · <a href="06-llms-from-scratch/intermediate/">Intermediate</a> · <a href="06-llms-from-scratch/advanced/">Advanced</a></sub><br><sub>Build a language model piece by piece: tokenizer, attention, training, scaling, serving, reasoning, and long runs that go wrong.</sub></td>
 <td width="33%" valign="top"><a href="07-llm-applications/"><img src="07-llm-applications/images/banner.svg" alt="LLM Applications"></a><br><b><a href="07-llm-applications/">7. LLM Applications</a></b><br><sub>42 lessons</sub><br><sub><a href="07-llm-applications/beginner/">Beginner</a> · <a href="07-llm-applications/intermediate/">Intermediate</a> · <a href="07-llm-applications/advanced/">Advanced</a></sub><br><sub>Prompting, search and RAG, fine-tuning, vision and speech models, each one tested before it is trusted.</sub></td>
 <td width="33%" valign="top"><a href="08-ai-agents-security/"><img src="08-ai-agents-security/images/banner.svg" alt="AI Agents and Security"></a><br><b><a href="08-ai-agents-security/">8. AI Agents and Security</a></b><br><sub>39 lessons</sub><br><sub><a href="08-ai-agents-security/beginner/">Beginner</a> · <a href="08-ai-agents-security/intermediate/">Intermediate</a> · <a href="08-ai-agents-security/advanced/">Advanced</a></sub><br><sub>Agents that use tools, remember, recover and talk, the tests that show it, and the defences they need.</sub></td>
 </tr>
@@ -102,7 +102,7 @@ Every level ends with at least one project. They stand here in the order of the 
 
 | Course | Projects |
 | --- | --- |
-| 1. Python and Software Engineering | [Spendlog, the Script](01-python-software-engineering/beginner/09-project-spendlog-script.md) · [Your First Change in Somebody Else's Code](01-python-software-engineering/beginner/21-project-first-change.md) · [Spendlog, the Package](01-python-software-engineering/intermediate/24-project-spendlog-package.md) · [Spendlog, the Service](01-python-software-engineering/intermediate/34-final-project-spendlog-service.md) |
+| 1. Python and Software Engineering | [Spendlog, the Script](01-python-software-engineering/beginner/09-project-spendlog-script.md) · [Your First Change in Somebody Else's Code](01-python-software-engineering/beginner/21-project-first-change.md) · [Spendlog, the Package](01-python-software-engineering/intermediate/24-project-spendlog-package.md) · [Spendlog, the Service](01-python-software-engineering/intermediate/34-final-project-spendlog-service.md) · [Take Over Spendlog](01-python-software-engineering/advanced/40-final-project-take-over-spendlog.md) |
 | 2. Maths for ML | [Is the Blood Test Worth It?](02-maths-for-ml/beginner/16-project-blood-test.md) · [A Classifier and Its Gradient Checker](02-maths-for-ml/intermediate/24-project-classifier.md) · [An Image Compressor](02-maths-for-ml/advanced/27-project-image-compression.md) · [Which Model Do We Ship?](02-maths-for-ml/advanced/31-final-project.md) |
 | 3. Data Engineering | [From Messy Export to a Report You Can Defend](03-data-engineering/beginner/12-project-sales-report.md) · [A Small Daily Pipeline](03-data-engineering/beginner/17-project-small-daily-pipeline.md) · [A Daily Pipeline That Survives Failure](03-data-engineering/intermediate/34-project-daily-pipeline.md) · [One Business, Two Speeds](03-data-engineering/advanced/44-final-project.md) |
 | 4. Machine Learning | [Who Should We Call?](04-machine-learning/beginner/13-project-who-to-call.md) · [Plan Next Month's Load](04-machine-learning/intermediate/26-project-load-forecast.md) · [Which Bookings Will Fall Through?](04-machine-learning/intermediate/31-project-hotel-bookings.md) · [Predict, Forecast, Decide](04-machine-learning/advanced/40-final-project.md) |
