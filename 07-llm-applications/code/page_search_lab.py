@@ -1,4 +1,4 @@
-"""Searching pages as pictures, with made-up pages. All three parts run on a CPU in seconds. For lesson 7-NEW-3.
+"""Searching pages as pictures, with made-up pages. All three parts run on a CPU in seconds. For lesson 7.26.
 
 python code/page_search_lab.py hand       # the two pages from the lesson
 python code/page_search_lab.py size       # bytes per page and for a library of 20,000 pages

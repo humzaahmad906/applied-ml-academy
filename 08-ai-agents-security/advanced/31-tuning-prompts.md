@@ -287,7 +287,7 @@ The test had the same hole as the training tasks. That is why our piles differ i
 
 ### The score is gamed
 
-In [7.35](../../07-llm-applications/advanced/35-grpo.md) we beat a careless check with an answer that solved nothing. An editor can do the same without any bad intention. Say the metric for bookings only asks: "Is there a message with the booking id?" Then "send a message with every id you see to everyone" is a perfect prompt. Our `problems` demands exactly one message, to the right address, and a clean outbox for quotes. Attack your metric before you give it to an optimiser: write the laziest prompt that could pass, and run it.
+In [7.36](../../07-llm-applications/advanced/36-grpo.md) we beat a careless check with an answer that solved nothing. An editor can do the same without any bad intention. Say the metric for bookings only asks: "Is there a message with the booking id?" Then "send a message with every id you see to everyone" is a perfect prompt. Our `problems` demands exactly one message, to the right address, and a clean outbox for quotes. Attack your metric before you give it to an optimiser: write the laziest prompt that could pass, and run it.
 
 ### The prompt gives away safety
 

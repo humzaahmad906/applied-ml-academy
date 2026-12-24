@@ -1,4 +1,4 @@
-"""Lab for lesson 7-NEW-2 (models that see, draw and speak). Checked on toy inputs only. No trained model is used.
+"""Lab for lesson 7.43 (models that see, draw and speak). Checked on toy inputs only. No trained model is used.
 
 uv pip install numpy
 python code/any_to_any_lab.py codes   # small drawings rebuilt from codebooks of 4, 16 and 64 entries

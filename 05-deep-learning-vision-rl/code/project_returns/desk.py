@@ -1,4 +1,4 @@
-"""Final Project (lesson 5.44): the returns desk. You may read this file. It holds no secrets.
+"""Final Project (lesson 5.46): the returns desk. You may read this file. It holds no secrets.
 
 Do NOT open camera.py or floor.py before `score`: the true camera and the true floor are in there.
 

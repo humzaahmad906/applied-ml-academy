@@ -232,7 +232,7 @@ Those are the numbers from section 1. A third layer then merges with the merged 
 Two things this does *not* say:
 
 - That both **learn** the same way. The weights are arranged differently, so the training steps differ.
-- That the stack can reach **every** single layer. If the middle is narrow, say 64 inputs to 5 numbers to 10 outputs, everything must squeeze through 5 numbers. Lesson 2.17 gives this limit a name: rank. It is used on purpose to shrink a trainable update ([lesson 7.30](../../07-llm-applications/advanced/30-lora.md)).
+- That the stack can reach **every** single layer. If the middle is narrow, say 64 inputs to 5 numbers to 10 outputs, everything must squeeze through 5 numbers. Lesson 2.17 gives this limit a name: rank. It is used on purpose to shrink a trainable update ([lesson 7.31](../../07-llm-applications/advanced/31-lora.md)).
 
 ### What stops the collapse
 

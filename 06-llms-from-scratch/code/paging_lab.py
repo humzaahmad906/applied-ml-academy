@@ -1,4 +1,4 @@
-"""Lesson 6.29: a block allocator for the KV cache. The full random test has not been run yet.
+"""Lesson 6.30: a block allocator for the KV cache. The full random test has not been run yet.
 
 python code/paging_lab.py           # the sums of the lesson, the small tests, then the long random test
 python code/paging_lab.py --ops 500 # a shorter random test

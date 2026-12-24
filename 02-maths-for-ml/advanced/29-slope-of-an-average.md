@@ -90,7 +90,7 @@ Read it as a vote. You landed to the right of your aim. If $f$ was large there, 
 
 **By hand,** with the same two points. Landing at 2 costs 1, with $z = 1$: $1 \times 1 = 1$. Landing at 0 costs 9, with $z = -1$: $9 \times (-1) = -9$. The average is $-4$. (Coin noise has no density with a slope, so this checks our arithmetic and proves nothing. That it comes out exactly is luck of this $f$. The lab uses real normal noise.)
 
-Papers call $\nabla \ln p$ the **score function** and this estimate the score function estimator, or **REINFORCE**. [Lesson 5.29](../../05-deep-learning-vision-rl/intermediate/29-policy-gradients.md) (section 3) applies it to whole games.
+Papers call $\nabla \ln p$ the **score function** and this estimate the score function estimator, or **REINFORCE**. [Lesson 5.30](../../05-deep-learning-vision-rl/intermediate/30-policy-gradients.md) (section 3) applies it to whole games.
 
 ## 4. Which one is quieter?
 
@@ -124,7 +124,7 @@ $b$ is called a **baseline**. Take the average cost, 5. The first term of the su
 
 (For the nudges, "one draw" is one throw on each side.)
 
-The average is a good baseline, not the best one. Here 7 gives a variance of 38. Lesson 5.29 makes the same point in section 6, and its exercise 3 derives the best constant: weight $f$ by the squared score. For us that is $E[z^2 f(x)] = 4 - 0 + 3 = 7$.
+The average is a good baseline, not the best one. Here 7 gives a variance of 38. Lesson 5.30 makes the same point in section 6, and its exercise 3 derives the best constant: weight $f$ by the squared score. For us that is $E[z^2 f(x)] = 4 - 0 + 3 = 7$.
 
 ### More knobs make way B worse
 
@@ -183,7 +183,7 @@ $$
 
 This is **Jensen's inequality**. For a curve that bends up, such as $x^2$, the sign turns: $E[x^2] \ge E[x]^2$, and the gap is the variance.
 
-You have met it before. In [lesson 2.22](../intermediate/22-entropy-and-cross-entropy.md) we proved that KL is never negative. In the new words it takes one line: $-\text{KL}(p\,\|\,q) = E_p\left[\ln\frac{q}{p}\right] \le \ln E_p\left[\frac{q}{p}\right] \le \ln 1 = 0$. It is also the middle step in the loss of a variational autoencoder ([lesson 5.38](../../05-deep-learning-vision-rl/advanced/38-latent-diffusion.md), section 2). There $\ln E[\cdot]$ is what we want, $E[\ln \cdot]$ is what we can compute, and raising a floor is the next best thing.
+You have met it before. In [lesson 2.22](../intermediate/22-entropy-and-cross-entropy.md) we proved that KL is never negative. In the new words it takes one line: $-\text{KL}(p\,\|\,q) = E_p\left[\ln\frac{q}{p}\right] \le \ln E_p\left[\frac{q}{p}\right] \le \ln 1 = 0$. It is also the middle step in the loss of a variational autoencoder ([lesson 5.39](../../05-deep-learning-vision-rl/advanced/39-latent-diffusion.md), section 2). There $\ln E[\cdot]$ is what we want, $E[\ln \cdot]$ is what we can compute, and raising a floor is the next best thing.
 
 **The practical trap.** You want $\ln E[x]$ and use the log of a batch average. With batches of two from our values, the averages are 1, 2.5, 2.5 and 4, and their logs average to $(0 + 0.916 + 0.916 + 1.386)/4 = 0.805$. That is better than 0.693 and still below 0.916. More *batches* do not repair it. They only make you surer of 0.805. Larger batches do. The slope of such a log is off for the same reason, so "every mini-batch gradient is right on average" (lesson 2.21) is false when the average sits inside a curve.
 
@@ -212,11 +212,11 @@ Then call `loss.backward()`. Three things to know:
 
 | Lesson | What is drawn | Way |
 |---|---|---|
-| [5.38](../../05-deep-learning-vision-rl/advanced/38-latent-diffusion.md) Variational autoencoder | A latent code | A |
-| [5.31](../../05-deep-learning-vision-rl/intermediate/31-continuous-actions.md) SAC, a robot controller | A continuous action, scored by a network | A |
-| [5.29](../../05-deep-learning-vision-rl/intermediate/29-policy-gradients.md) Policy gradients | A game, scored by the world | B |
+| [5.39](../../05-deep-learning-vision-rl/advanced/39-latent-diffusion.md) Variational autoencoder | A latent code | A |
+| [5.32](../../05-deep-learning-vision-rl/intermediate/32-continuous-actions.md) SAC, a robot controller | A continuous action, scored by a network | A |
+| [5.30](../../05-deep-learning-vision-rl/intermediate/30-policy-gradients.md) Policy gradients | A game, scored by the world | B |
 | [6.25](../../06-llms-from-scratch/intermediate/25-post-training-theory.md) Training on preferences | An answer in words | B |
-| [7.35](../../07-llm-applications/advanced/35-grpo.md) GRPO | An answer, checked by code | B, with the group as baseline |
+| [7.36](../../07-llm-applications/advanced/36-grpo.md) GRPO | An answer, checked by code | B, with the group as baseline |
 
 Compare the second and the third row. Both train an agent. SAC first learns a network that predicts the score, because a network has a slope. That buys the quiet way, and the price is that the slope belongs to the network and not to the world.
 
@@ -238,13 +238,13 @@ Then change something. Put $f(x) = 0.1\sin(100x)$ and its slope into part (a), a
 
 **1. Forgetting that the draw depends on the knob.** You compute $E[f]$ from draws, call the draws "data", and differentiate only the rest. If the knob also sits inside $f$, there are two parts: the slope of $f$ at fixed $x$, and the part through the draw. Leave one out and the code still runs.
 
-**2. A baseline that has seen the draw.** The proof needs a $b$ that does not depend on $x$. The average cost of the same batch contains $f(x)$ itself, so the slope comes out too small, by the factor $(n-1)/n$ for $n$ independent draws. Lesson 7.35 (section 3) derives this. Use the average of the *other* draws, or an older average.
+**2. A baseline that has seen the draw.** The proof needs a $b$ that does not depend on $x$. The average cost of the same batch contains $f(x)$ itself, so the slope comes out too small, by the factor $(n-1)/n$ for $n$ independent draws. Lesson 7.36 (section 3) derives this. Use the average of the *other* draws, or an older average.
 
 **3. A spread close to 0.** Way B divides by $s^2$, and one draw has the size $f \cdot |z|/s$. As a policy becomes sure of itself, its gradient gets noisier. Keep $s$ above a floor.
 
 **4. A gradient check with fresh noise.** That is the 30 from section 1. Pass the same noise to both sides (lesson 2.5, section 9).
 
-**5. Old draws.** Both formulas average over draws from the *current* setting. After a step, draw again, or correct for the difference (lesson 5.30).
+**5. Old draws.** Both formulas average over draws from the *current* setting. After a step, draw again, or correct for the difference (lesson 5.31).
 
 ## Exercises
 

@@ -1,6 +1,6 @@
 """THE TRUE FLOOR IS IN THIS FILE. Doing the project? Do not read on before `desk.py score`.
 
-Lesson 5.44, the agent door: a floor with a ramp, the log of the old cart, and what changes in the
+Lesson 5.46, the agent door: a floor with a ramp, the log of the old cart, and what changes in the
 week. desk.py uses this file. On 24 December 2026 `hand` was run, and the whole agent door was
 played with several test systems.
 

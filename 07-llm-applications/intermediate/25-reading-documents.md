@@ -154,7 +154,7 @@ There are two ways to measure it.
 
 The last number shows the fault: this model likes to say yes. How you choose the absent objects matters too. With random ones, the best model in the paper scored 88.7%. With absent objects that usually go together with the visible ones, it scored 74.4%.
 
-So build the test from *your* pictures, with the absent things people would expect there: a signature line without a signature, a pallet without a label. To reduce the habit, allow "not visible" as an answer, ask about one thing at a time, and crop so that the thing is large. Where a wrong yes is expensive, let a detector ([lesson 5.23](../../05-deep-learning-vision-rl/intermediate/23-one-stage-detector.md)) confirm it. Training can help too: [HA-DPO](https://arxiv.org/abs/2311.16839) uses pairs of a true and an invented description, with the method of [lesson 7.33](../advanced/33-dpo.md). Then check recall. A model that learned to say "no" to everything invents nothing either.
+So build the test from *your* pictures, with the absent things people would expect there: a signature line without a signature, a pallet without a label. To reduce the habit, allow "not visible" as an answer, ask about one thing at a time, and crop so that the thing is large. Where a wrong yes is expensive, let a detector ([lesson 5.23](../../05-deep-learning-vision-rl/intermediate/23-one-stage-detector.md)) confirm it. Training can help too: [HA-DPO](https://arxiv.org/abs/2311.16839) uses pairs of a true and an invented description, with the method of [lesson 7.34](../advanced/34-dpo.md). Then check recall. A model that learned to say "no" to everything invents nothing either.
 
 ## 5. Scoring each field
 
@@ -228,7 +228,7 @@ In production you have no labels. But a receipt says the same thing more than on
 - Total: $13.50 + 1.35 + 1.49 = 16.34$, not 16.84. **Alarm.**
 - Change: $20.00 - 3.66 = 16.34$, not 16.84. **Alarm.**
 
-Two independent sums point to the same number, 16.34. That is a strong hint, but do not correct it silently. Show it to a person. Lesson 7.26 builds that step.
+Two independent sums point to the same number, 16.34. That is a strong hint, but do not correct it silently. Show it to a person. Lesson 7.27 builds that step.
 
 **Real receipts break simple sums.** These are labels from CORD, the dataset we use below:
 
@@ -259,7 +259,7 @@ And test the alarm on the *correct* labels first. If it rings there, the check i
 
 **The split.** Nothing is trained here. But you will change rules and the prompt after seeing mistakes, and that is a kind of training. Do it on the 100 validation receipts. Run the 100 test receipts once, at the end.
 
-There is one leak we cannot close. Receipts from one shop look alike, so a rule written for a validation receipt may fit a test receipt from the same shop. We cannot separate the shops, because the [authors removed the shop details](https://github.com/clovaai/cord) for legal reasons. So read the rules score as "new receipts, perhaps from shops already seen". Lesson 7.41, where we do train, uses a partial fix.
+There is one leak we cannot close. Receipts from one shop look alike, so a rule written for a validation receipt may fit a test receipt from the same shop. We cannot separate the shops, because the [authors removed the shop details](https://github.com/clovaai/cord) for legal reasons. So read the rules score as "new receipts, perhaps from shops already seen". Lesson 7.44, where we do train, uses a partial fix.
 
 **The conditions.** Ways 2 and 3 use the *same* model, [Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) (Apache 2.0). It can read text alone, or a picture. So when the results differ, the input is the reason and not a better model.
 
@@ -364,7 +364,7 @@ So that only the input differs. With two different models you could not tell whe
 - Models also invent objects. Ask about absent things on purpose, and look at the share of "yes".
 - Use controls. Perfect OCR shows whether the OCR or the reader is at fault.
 
-**Next: [7-NEW-3 Searching Pages as Pictures](NEW-3-searching-pages-as-pictures.md).** You can read one page. How do you find the right one among 20,000 scans, when half of what they say is not text?
+**Next: [7.26 Searching Pages as Pictures](26-searching-pages-as-pictures.md).** You can read one page. How do you find the right one among 20,000 scans, when half of what they say is not text?
 
 ## Further reading
 

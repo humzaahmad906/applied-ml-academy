@@ -290,7 +290,7 @@ For 4 stages and 8 pieces it is $3/11 = 0.273$. More pieces help, but each becom
 
 ### By length and by expert
 
-**Context parallelism** cuts the text. Each GPU holds the tokens of one stretch and passes keys and values around a ring, as in [Ring Attention](https://arxiv.org/abs/2310.01889). It is for texts too long for one GPU. **Expert parallelism** puts the experts of a mixture-of-experts model on different GPUs. Tokens travel to their expert and back by all-to-all ([lesson 6.33](../advanced/33-mixture-of-experts.md)).
+**Context parallelism** cuts the text. Each GPU holds the tokens of one stretch and passes keys and values around a ring, as in [Ring Attention](https://arxiv.org/abs/2310.01889). It is for texts too long for one GPU. **Expert parallelism** puts the experts of a mixture-of-experts model on different GPUs. Tokens travel to their expert and back by all-to-all ([lesson 6.34](../advanced/34-mixture-of-experts.md)).
 
 ## 10. Which one, in which order?
 

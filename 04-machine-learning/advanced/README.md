@@ -25,7 +25,7 @@ You build models and read A/B tests at work, or you finished Intermediate. Now p
 
 **Start here if you can** build a training table with a clear moment, tell a bad slice from a hard one, plan a test and find a broken one, and say why a good prediction does not tell you what to change.
 
-You do not have to read all ten lessons in a row. Lessons 4.33 to 4.35 belong together, and so do lessons 4.36 and 4.37. The final project needs lessons 4.32 to 4.35 and lesson 4.39.
+You do not have to read all ten lessons in a row. Lessons 4.33 to 4.35 belong together, and so do lessons 4.36 and 4.37. The final project needs lessons 4.32 to 4.35 and lesson 4.40.
 
 <a id="lessons"></a>
 ## Lessons
@@ -37,11 +37,11 @@ You do not have to read all ten lessons in a row. Lessons 4.33 to 4.35 belong to
 - 4.36 [Bayesian Models: Keeping the Whole Belief](36-bayesian-models.md). Beliefs instead of single numbers, and small groups that borrow from large ones. *3 hours*
 - 4.37 [Bandits: Learn While You Choose](37-bandits.md). Move people to the better choice while you are still learning. *2.5 hours*
 - 4.38 [Deep Learning for Forecasts](38-deep-learning-for-forecasts.md). Networks for thousands of related series, and an honest test against boosting. You may skip it. *3 hours*
-- 4-NEW-1 [Tables Without Training: TabPFN and Its Family](NEW-1-tables-without-training.md). A model that has seen many tables answers for yours in one pass. You may skip it. *2.5 hours*
-- 4.39 [Reviewing the Work of Others](39-reviewing-the-work-of-others.md). Where to look first, sums that take ten minutes, and questions instead of verdicts. *2.5 hours*
-- 4.40 **[Final Project: Predict, Forecast, Decide](40-final-project.md)**. One shop, three decisions, traps in the data, and a defence three months later. *2 to 3 days*
+- 4.39 [Tables Without Training: TabPFN and Its Family](39-tables-without-training.md). A model that has seen many tables answers for yours in one pass. You may skip it. *2.5 hours*
+- 4.40 [Reviewing the Work of Others](40-reviewing-the-work-of-others.md). Where to look first, sums that take ten minutes, and questions instead of verdicts. *2.5 hours*
+- 4.41 **[Final Project: Predict, Forecast, Decide](41-final-project.md)**. One shop, three decisions, traps in the data, and a defence three months later. *2 to 3 days*
 
-The times include the lab. Lesson 4.36 is the hardest one, and it needs lessons [2.9](../../02-maths-for-ml/beginner/09-probability-and-bayes.md), [2.10](../../02-maths-for-ml/beginner/10-distributions.md), [2.13](../../02-maths-for-ml/beginner/13-maximum-likelihood.md) and [2.14](../../02-maths-for-ml/beginner/14-confidence-intervals.md). Lesson 4-NEW-1 needs attention, lesson [6.6](../../06-llms-from-scratch/beginner/06-attention-by-hand.md). Lesson 4.38 needs neural networks, lessons [5.2](../../05-deep-learning-vision-rl/beginner/02-one-neuron.md) to [5.6](../../05-deep-learning-vision-rl/beginner/06-training-loop.md). Nothing after it needs it, so you may skip it.
+The times include the lab. Lesson 4.36 is the hardest one, and it needs lessons [2.9](../../02-maths-for-ml/beginner/09-probability-and-bayes.md), [2.10](../../02-maths-for-ml/beginner/10-distributions.md), [2.13](../../02-maths-for-ml/beginner/13-maximum-likelihood.md) and [2.14](../../02-maths-for-ml/beginner/14-confidence-intervals.md). Lesson 4.39 needs attention, lesson [6.6](../../06-llms-from-scratch/beginner/06-attention-by-hand.md). Lesson 4.38 needs neural networks, lessons [5.2](../../05-deep-learning-vision-rl/beginner/02-one-neuron.md) to [5.6](../../05-deep-learning-vision-rl/beginner/06-training-loop.md). Nothing after it needs it, so you may skip it.
 
 <a id="the-shop"></a>
 ## The shop in one page

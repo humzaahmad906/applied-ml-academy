@@ -329,7 +329,7 @@ You will meet the SVD again in this series:
 - [Lesson 2.26](26-pca.md) uses it to find the main directions of a data table (PCA).
 - [Lesson 2.27](27-project-image-compression.md) compresses photographs with `truncate` and `rebuild`.
 - [Lesson 7.7](../../07-llm-applications/beginner/07-embeddings.md) uses it to turn word counts into vectors with meaning.
-- [Lesson 7.30](../../07-llm-applications/advanced/30-lora.md) uses it to ask how much of a trained change is low rank.
+- [Lesson 7.31](../../07-llm-applications/advanced/31-lora.md) uses it to ask how much of a trained change is low rank.
 
 ## Exercises
 

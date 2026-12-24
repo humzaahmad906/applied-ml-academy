@@ -1,6 +1,6 @@
 # Run plan
 
-> Copy this file, fill in every section before the first run, and commit it. Lines that start with > are hints; `python code/run_plan_lab.py form PATH` ignores them and names every section that is still empty. Lesson 6.32 fills in one example.
+> Copy this file, fill in every section before the first run, and commit it. Lines that start with > are hints; `python code/run_plan_lab.py form PATH` ignores them and names every section that is still empty. Lesson 6.33 fills in one example.
 
 ## Goal
 

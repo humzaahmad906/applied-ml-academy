@@ -16,19 +16,19 @@
 <path d="M784 280 l28 0 m-10 -10 l10 10 l-10 10" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="450" y="132" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="466" y="162" width="48" height="48" rx="12" fill="#d97706"/><text x="490" y="194" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">4</text>
 <text x="530" y="184" font-size="20" font-weight="700" fill="#0f172a">Machine Learning</text>
-<text x="530" y="209" font-size="16" fill="#64748b">40 lessons</text>
+<text x="530" y="209" font-size="16" fill="#64748b">41 lessons</text>
 <rect x="450" y="256" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="466" y="286" width="48" height="48" rx="12" fill="#d97706"/><text x="490" y="318" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">5</text>
 <text x="530" y="296" font-size="20" font-weight="700" fill="#0f172a">Deep Learning, Vision</text>
 <text x="530" y="321" font-size="20" font-weight="700" fill="#0f172a">and RL</text>
-<text x="530" y="346" font-size="16" fill="#64748b">44 lessons</text>
+<text x="530" y="346" font-size="16" fill="#64748b">46 lessons</text>
 <rect x="820" y="40" width="350" height="480" rx="24" fill="#fff" stroke="#7c3aed" stroke-width="2"/><rect x="820" y="40" width="350" height="64" rx="24" fill="#7c3aed"/><rect x="820" y="80" width="350" height="24" fill="#7c3aed"/><text x="844" y="81" font-size="24" font-weight="800" fill="#fff">3. LLMs and Agents</text>
 <path d="M1174 280 l28 0 m-10 -10 l10 10 l-10 10" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="840" y="132" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="856" y="162" width="48" height="48" rx="12" fill="#7c3aed"/><text x="880" y="194" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">6</text>
 <text x="920" y="184" font-size="20" font-weight="700" fill="#0f172a">LLMs from Scratch</text>
-<text x="920" y="209" font-size="16" fill="#64748b">41 lessons</text>
+<text x="920" y="209" font-size="16" fill="#64748b">44 lessons</text>
 <rect x="840" y="256" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="856" y="286" width="48" height="48" rx="12" fill="#7c3aed"/><text x="880" y="318" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">7</text>
 <text x="920" y="308" font-size="20" font-weight="700" fill="#0f172a">LLM Applications</text>
-<text x="920" y="333" font-size="16" fill="#64748b">42 lessons</text>
+<text x="920" y="333" font-size="16" fill="#64748b">45 lessons</text>
 <rect x="840" y="380" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="856" y="410" width="48" height="48" rx="12" fill="#7c3aed"/><text x="880" y="442" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">8</text>
 <text x="920" y="420" font-size="20" font-weight="700" fill="#0f172a">AI Agents and</text>
 <text x="920" y="445" font-size="20" font-weight="700" fill="#0f172a">Security</text>

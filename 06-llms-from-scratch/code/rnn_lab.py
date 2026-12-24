@@ -1,4 +1,4 @@
-"""Lesson 6.34: recurrent networks and the LSTM. The experiments in this file have not been run yet.
+"""Lesson 6.35: recurrent networks and the LSTM. The experiments in this file have not been run yet.
 
 python code/rnn_lab.py check       # the hand sums, and our cells against nn.RNN and nn.LSTM
 python code/rnn_lab.py gradients   # how much of the gradient survives, by distance, before training

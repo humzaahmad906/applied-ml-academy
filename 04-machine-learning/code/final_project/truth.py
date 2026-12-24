@@ -1,4 +1,4 @@
-"""STOP. Do not open this file until your report is finished. It holds the answers of lesson 4.40.
+"""STOP. Do not open this file until your report is finished. It holds the answers of lesson 4.41.
 
 world.py and later.py import it to build the shop.
 """

@@ -236,7 +236,7 @@ So when a RAG system gives a wrong answer, **look at the page it was given befor
 - **It can make the model less honest.** [Gekhman and others (2024)](https://arxiv.org/abs/2405.05904) found that models learn new facts slowly in fine-tuning, and that once they have learned them, they make up more answers.
 - **Facts change.** When a price changes, you edit one page of a handbook. In a tuned model you must train and test again.
 
-We did not run this comparison ourselves. The short rule is **RAG for facts, fine-tuning for form**, and a system can use both. Fine-tuning starts in lesson 7.29, in Advanced.
+We did not run this comparison ourselves. The short rule is **RAG for facts, fine-tuning for form**, and a system can use both. Fine-tuning starts in lesson 7.30, in Advanced.
 
 ### Sums
 

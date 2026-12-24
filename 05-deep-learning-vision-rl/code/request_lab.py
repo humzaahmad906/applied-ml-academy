@@ -1,8 +1,8 @@
-"""Sums and the one-page form for lesson 5.34, from a request to a design.
+"""Sums and the one-page form for lesson 5.35, from a request to a design.
 
 What was tried on 24 December 2026: every command below, from start to end. All prices, times and
 shares are invented examples. Nothing here trains a model. Needs only Python.
-The Final Project (lesson 5.44) imports check_design.
+The Final Project (lesson 5.46) imports check_design.
 
     python code/request_lab.py hand                 checks the sums of the lesson
     python code/request_lab.py table --target 30    the needed score for each share answered alone

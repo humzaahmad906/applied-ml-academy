@@ -187,7 +187,7 @@ The second mistake is seven times larger. So if you must decide today, take A, a
 
 It prints both costs, the border with its range, and "A", "B" or "test more". Try 0.02, 0.20 and 5 as well. At 0.05 it says "test more", although our sum in section 4 favoured B. Both are right: B is the better guess, and the range does not rule out A. Then put your own counts and prices into `TEST` at the top of the file.
 
-With few differences, say fewer than 10 in each direction, this simple formula is too optimistic. Lesson [7.36](../advanced/36-did-it-get-better.md) has a better one.
+With few differences, say fewer than 10 in each direction, this simple formula is too optimistic. Lesson [7.37](../advanced/37-did-it-get-better.md) has a better one.
 
 ## 6. Start with the biggest or the smallest?
 

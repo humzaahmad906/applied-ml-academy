@@ -260,7 +260,7 @@ And only then the scores, with the rules of [lesson 6.20](20-evaluating-base-mod
 
 **Parity against a wrong reference.** If transformers warns about new, missing or unused weights while loading, the reference is not a reference. Read the warnings.
 
-**Other formats.** A GGUF file stores another layout, often with rounded weights. [Lesson 6.28](28-quantised-inference.md) reads its names, and [lesson 7.37](../../07-llm-applications/advanced/37-run-it-yourself.md) runs such files.
+**Other formats.** A GGUF file stores another layout, often with rounded weights. [Lesson 6.29](29-quantised-inference.md) reads its names, and [lesson 7.38](../../07-llm-applications/advanced/38-run-it-yourself.md) runs such files.
 
 ## Exercises
 
@@ -308,7 +308,7 @@ The conversion to fp32 is exact, so both sides have identical weights and the re
 - Refuse config keys that you do not know, and never hide missing names with `strict=False`.
 - Climb the ladder (embedding, blocks, scores, tokens) against code you did not write, and stop at the first rung that fails. Plant a bug to prove that the test can fail.
 
-**Next: [NEW-1 What Changed Since GPT-2](NEW-1-what-changed-since-gpt-2.md).** SmolLM2 was built like our own model. Many others are not. Next: six models on one drawing, and how to see in their files what is different.
+**Next: [6.28 What Changed Since GPT-2: Six Models on One Drawing](28-what-changed-since-gpt-2.md).** SmolLM2 was built like our own model. Many others are not. Next: six models on one drawing, and how to see in their files what is different.
 
 ## Further reading
 

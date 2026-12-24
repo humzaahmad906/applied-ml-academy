@@ -45,7 +45,7 @@ The numbers under the boxes are lessons of this course. Each step has its own si
 | **Training** | Work out the cost, then adjust the weights step by step | The run is too short, and someone blames the model | [6.9](09-flops-and-memory.md), [6.10](10-training-loop.md), later [6.21](../intermediate/21-scaling-laws.md) and [6.24](../intermediate/24-many-gpus.md) |
 | **Score** | Measure the model on text it has not seen | A difference made by luck is reported as a gain | [6.20](../intermediate/20-evaluating-base-models.md), and every project |
 | **Tuning** | Teach the model to follow requests, not only to continue text | The model learns to please the judge, not to be right | [6.25](../intermediate/25-post-training-theory.md), [6.26](../intermediate/26-distillation.md) |
-| **Serving** | Write text for users, fast and cheaply | A faster version writes slightly different text | [6.11](11-decoding.md), [6.12](12-kv-cache.md), then [6.27](../intermediate/27-open-a-released-model.md) to [6.31](../intermediate/31-project-inference-engine.md) |
+| **Serving** | Write text for users, fast and cheaply | A faster version writes slightly different text | [6.11](11-decoding.md), [6.12](12-kv-cache.md), then [6.27](../intermediate/27-open-a-released-model.md) to [6.32](../intermediate/32-project-inference-engine.md) |
 
 In Beginner you walk this path once, on a small model. Links to 6.14 and higher lead to the next level. Leave them for later.
 

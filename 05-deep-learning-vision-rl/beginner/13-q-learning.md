@@ -247,7 +247,7 @@ If every variant fails, first check that the network can fit one stored batch wi
 
 ## 10. Where it breaks
 
-**Many or continuous actions.** The $\max$ needs one output per action. A robot arm with seven joints and only 10 settings each has $10^7$ combinations. Lesson 5.29 learns the policy directly instead.
+**Many or continuous actions.** The $\max$ needs one output per action. A robot arm with seven joints and only 10 settings each has $10^7$ combinations. Lesson 5.30 learns the policy directly instead.
 
 **Rare rewards.** If random moves never reach a reward, every target is 0 and every loss is tiny. A small loss here means that nothing has been found yet.
 

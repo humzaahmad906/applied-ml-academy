@@ -1,6 +1,6 @@
-"""Lesson 6.41, section 12: one run of the final project goes wrong on purpose.
+"""Lesson 6.44, section 12: one run of the final project goes wrong on purpose.
 
-Tried on a CPU on 25 December 2026 only with --tiny (the small model and made-up data of lesson 6.37):
+Tried on a CPU on 25 December 2026 only with --tiny (the small model and made-up data of lesson 6.40):
 calm with three seeds, and plant, replay and score with every fault three times. Not yet run on the
 project's own model and training tokens. A review checked that the width 128 model of modern(), with fused
 attention, replays exactly on a CPU (40 steps on random tokens, with and without a bad batch).
@@ -12,7 +12,7 @@ From the course folder:
     python code/final_project/incident.py score --seed 3 --cause bit_flip --step 212
 
 Every command takes --work (default code/final_project/incident/). Add --tiny to try the commands in
-seconds on the model and data of lesson 6.37. The alarms are those of watch.py, next to this file.
+seconds on the model and data of lesson 6.40. The alarms are those of watch.py, next to this file.
 Training runs on the CPU, so that a replay repeats the logged losses exactly.
 """
 import argparse
@@ -42,7 +42,7 @@ FALLBACK_WIDTH = 128                    # used if the size search has not run
 
 
 def hidden_fault(seed):
-    """Seeds 0 to 4 hold each fault once, in a mixed order; so do 5 to 9, and so on. Not the order of 6.37."""
+    """Seeds 0 to 4 hold each fault once, in a mixed order; so do 5 to 9, and so on. Not the order of 6.40."""
     order = random.Random(2000 + seed // 5).sample(FAULTS, len(FAULTS))
     return make_fault(order[seed % 5], random.Random(3000 + seed).randint(FIRST, LAST))
 
@@ -169,7 +169,7 @@ def main():
     parser.add_argument("--cause", choices=FAULTS, help="score: your answer")
     parser.add_argument("--step", type=int, help="score: the first bad step you found")
     parser.add_argument("--work", type=Path, default=HERE / "incident")
-    parser.add_argument("--tiny", action="store_true", help="the model and made-up data of lesson 6.37")
+    parser.add_argument("--tiny", action="store_true", help="the model and made-up data of lesson 6.40")
     args = parser.parse_args()
     if args.command == "score" and (args.cause is None or args.step is None):
         parser.error("score needs --cause and --step")

@@ -1,4 +1,4 @@
-"""Lesson 5-NEW-2: the blocks of a diffusion transformer, and two ways for words to reach a picture.
+"""Lesson 5.40: the blocks of a diffusion transformer, and two ways for words to reach a picture.
 
 What was tried: `check` passes, and the number of updates in `lab` was chosen by running it on a laptop CPU.
 

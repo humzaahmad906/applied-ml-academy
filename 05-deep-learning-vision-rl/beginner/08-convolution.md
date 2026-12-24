@@ -151,7 +151,7 @@ The brackets $\lfloor\ \rfloor$ mean "round down".
 
 **Example.** $n = 28$, $k = 3$, $p = 1$, $s = 2$. The fraction is $27/2 = 13.5$, which rounds down to 13, plus 1 gives **14**.
 
-With $n = 27$ the size is 14 again. Two inputs give the same output size, so you cannot always work backwards. This returns when we grow maps again in [lesson 5.24](../intermediate/24-segmentation.md).
+With $n = 27$ the size is 14 again. Two inputs give the same output size, so you cannot always work backwards. This returns when we grow maps again in [lesson 5.25](../intermediate/25-segmentation.md).
 
 ## 6. Many channels
 

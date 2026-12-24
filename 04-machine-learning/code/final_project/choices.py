@@ -1,4 +1,4 @@
-"""Your choices for lesson 4.40. The values below are what a team in a hurry would do. Check each one."""
+"""Your choices for lesson 4.41. The values below are what a team in a hurry would do. Check each one."""
 
 SEED = 4                        # the world. A new number gives a new shop with the same rules
 

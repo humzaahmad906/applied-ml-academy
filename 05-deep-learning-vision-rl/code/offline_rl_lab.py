@@ -1,4 +1,4 @@
-"""Lab for lesson 5.41: learning from recordings, and planning with a tree.
+"""Lab for lesson 5.43: learning from recordings, and planning with a tree.
 
 Tried while writing: `sums`, `drift` and `tree` in full, `logs` with up to three seeds. The full `logs`
 comparison and `library` have not been run.

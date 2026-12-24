@@ -273,7 +273,7 @@ $$
 
 *By hand.* A beats B 60 times in 90, so the odds are 2 and the gap is 120. B beats C 75 times in 100, so the odds are 3 and the gap is 191. The gaps add up to 311, because the odds multiply: $2 \times 3 = 6$. So the ladder predicts that A beats C in $6/7 = 86\%$ of games, though they never met.
 
-That is a prediction, not a fact. If A really beats C only 55% of the time, one ladder does not describe your versions. Perhaps C is good at one kind of question. Test a few such pairs directly. Real programs fit all the ratings at once with the Bradley-Terry model, which [lesson 7.33](../advanced/33-dpo.md) explains.
+That is a prediction, not a fact. If A really beats C only 55% of the time, one ladder does not describe your versions. Perhaps C is good at one kind of question. Test a few such pairs directly. Real programs fit all the ratings at once with the Bradley-Terry model, which [lesson 7.34](../advanced/34-dpo.md) explains.
 
 Public "arena" boards work this way, with votes from visitors. [Lesson 6.20, section 8](../../06-llms-from-scratch/intermediate/20-evaluating-base-models.md) shows how to read them: how few points separate a winner from a coin flip, and why the best of many private tries is too high (the trap of section 6). And those visitors did not ask your customers' questions. So use a board to pick three candidates, and your own test set to choose.
 

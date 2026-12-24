@@ -11,13 +11,13 @@ By the end you will be able to:
 - explain what PPO adds for a language model, and why it needs four models
 - show on paper how more reward can mean worse answers
 
-**You need:** cross-entropy as the training loss ([6.4](../beginner/04-neural-next-token.md)), and from other courses lesson 2.22 (Entropy, cross-entropy and KL) and lesson 5.29 (Policy gradients derived). If you have not done lesson 5.29, section 3 of [lesson 7.35](../../07-llm-applications/advanced/35-grpo.md) derives the same gradient in one page. **Time:** about 2 hours.
+**You need:** cross-entropy as the training loss ([6.4](../beginner/04-neural-next-token.md)), and from other courses lesson 2.22 (Entropy, cross-entropy and KL) and lesson 5.30 (Policy gradients derived). If you have not done lesson 5.30, section 3 of [lesson 7.36](../../07-llm-applications/advanced/36-grpo.md) derives the same gradient in one page. **Time:** about 2 hours.
 
 The code is in [`code/kl_objective_lab.py`](../code/kl_objective_lab.py). No GPU is needed.
 
 ## 1. First try: show it good answers
 
-The simplest method is **supervised fine-tuning**, or **SFT**: collect questions with good answers, and keep training with the same next-token loss, counted only on the tokens of the answers. Lesson [7.29](../../07-llm-applications/advanced/29-training-data.md) covers the templates and the masking.
+The simplest method is **supervised fine-tuning**, or **SFT**: collect questions with good answers, and keep training with the same next-token loss, counted only on the tokens of the answers. Lesson [7.30](../../07-llm-applications/advanced/30-training-data.md) covers the templates and the masking.
 
 The [LIMA paper](https://arxiv.org/abs/2305.11206) tuned a 65-billion-parameter model on only 1,000 carefully chosen examples. The authors conclude that almost all knowledge comes from pretraining, and that a little tuning teaches the model to use it.
 
@@ -35,7 +35,7 @@ The model is pulled towards *copying the writers*. Three limits follow:
 
 ## 2. Turn choices into a score
 
-Show a person two answers to the same question, and ask which is better. We want to give each answer one number $r(x, y)$, its **reward**. The Bradley-Terry model from lesson [7.33](../../07-llm-applications/advanced/33-dpo.md) connects it to the choice:
+Show a person two answers to the same question, and ask which is better. We want to give each answer one number $r(x, y)$, its **reward**. The Bradley-Terry model from lesson [7.34](../../07-llm-applications/advanced/34-dpo.md) connects it to the choice:
 
 $$
 P(y_w \text{ beats } y_l) = \sigma(r_w - r_l)
@@ -77,7 +77,7 @@ $\beta$ is the price of one nat of distance. (From here on I leave out $x$.)
 
 ### The best policy, with a proof
 
-Lesson 7.33 finds the maximum by setting a derivative to zero. Here is a route without calculus that tells us more. Define
+Lesson 7.34 finds the maximum by setting a derivative to zero. Here is a route without calculus that tells us more. Define
 
 $$
 \pi^*(y) = \frac{\pi_{\text{ref}}(y)\, e^{r(y)/\beta}}{Z}
@@ -145,7 +145,7 @@ $$
 \nabla J = \sum_y \nabla \pi(y) \left[ r(y) - \beta \ln \frac{\pi(y)}{\pi_{\text{ref}}(y)} \right] - \beta \sum_y \pi(y)\, \nabla \ln \pi(y)
 $$
 
-The last sum is $\sum_y \nabla \pi(y) = \nabla 1 = 0$. In the first one use $\nabla \pi = \pi\, \nabla \ln \pi$, as in lesson 5.29:
+The last sum is $\sum_y \nabla \pi(y) = \nabla 1 = 0$. In the first one use $\nabla \pi = \pi\, \nabla \ln \pi$, as in lesson 5.30:
 
 $$
 \nabla J = \mathbb{E}_{y \sim \pi}\left[ s(y)\, \nabla \ln \pi(y) \right]
@@ -165,7 +165,7 @@ $$
 \ln \frac{\pi(y)}{\pi_{\text{ref}}(y)} = \sum_t \ln \frac{\pi(y_t \mid y_{<t})}{\pi_{\text{ref}}(y_t \mid y_{<t})}
 $$
 
-The reward arrives only at the end. Which of 300 tokens earned it? **PPO**, which lesson 5.30 (Actor-critic and PPO) builds in full, brings two tools:
+The reward arrives only at the end. Which of 300 tokens earned it? **PPO**, which lesson 5.31 (Actor-critic and PPO) builds in full, brings two tools:
 
 - A **value model** predicts, at every token, the score we should expect from here. A token's advantage is how much the prediction changed after it.
 - **Clipping** lets us reuse a batch of answers for several updates, and stops rewarding a token once its probability has moved by more than, say, 20% in one round. This limits the step from the *last* policy. $\beta$ limits the distance from the *first* one.
@@ -178,9 +178,9 @@ In the InstructGPT paper, people preferred the answers of its 1.3-billion-parame
 
 | Method | What it drops | What you pay |
 |---|---|---|
-| DPO ([7.33](../../07-llm-applications/advanced/33-dpo.md)) | The reward model, the value model and the sampling. It solves section 3 for $r$ and trains on pairs | It learns from fixed pairs, not from what your model writes today |
-| GRPO ([7.35](../../07-llm-applications/advanced/35-grpo.md)) | The value model. The average of a group of answers is the baseline | Many answers per question. All tokens share one advantage |
-| A check in code ([6.38](../advanced/38-reasoning-models.md)) | The reward model and the people | Only works where code can judge |
+| DPO ([7.34](../../07-llm-applications/advanced/34-dpo.md)) | The reward model, the value model and the sampling. It solves section 3 for $r$ and trains on pairs | It learns from fixed pairs, not from what your model writes today |
+| GRPO ([7.36](../../07-llm-applications/advanced/36-grpo.md)) | The value model. The average of a group of answers is the baseline | Many answers per question. All tokens share one advantage |
+| A check in code ([6.41](../advanced/41-reasoning-models.md)) | The reward model and the people | Only works where code can judge |
 
 **How to choose.** If you can write the good answer, use SFT. If people can only choose, collect pairs and use DPO first. If code can judge, use a check. Train a separate reward model when you must score *new* answers many times.
 
@@ -306,7 +306,7 @@ A good solution existed. The new data alone could not point to it. Something mus
 
 - **Replay:** mix old training examples into every batch. Simple, and the first thing to try.
 - **A price on moving weights that matter**, as with $w_1$ here. [Kirkpatrick et al.](https://arxiv.org/abs/1612.00796) estimate how important each weight was for the old task.
-- **New weights for the new task**, such as a LoRA adapter (lesson [7.30](../../07-llm-applications/advanced/30-lora.md)). Switch it off, and the old model is back.
+- **New weights for the new task**, such as a LoRA adapter (lesson [7.31](../../07-llm-applications/advanced/31-lora.md)). Switch it off, and the old model is back.
 
 **New facts are a special case.** [Gekhman et al.](https://arxiv.org/abs/2405.05904) fine-tuned a model on facts it did not know. It learned them slowly, and once it had, it made up more answers to other questions. So first ask where the new thing should live:
 
@@ -319,7 +319,7 @@ A good solution existed. The new data alone could not point to it. Something mus
 
 **Do not train live on what users do.** Thumbs and clicks are one more learned reward, with all the faults of section 6, and strangers can push them on purpose. Collect them, check them, train a *candidate*, and compare it with the live model.
 
-That comparison needs two numbers after each update: the score on the new task, and the *drop* on a fixed set of old tests. Suppose the new task goes from 40 to 75 and an old one from 80 to 71. The gain of 35 is easy to report. The loss of 9 is the one people forget. Lesson [7.36](../../07-llm-applications/advanced/36-did-it-get-better.md) shows how to test for lost skills.
+That comparison needs two numbers after each update: the score on the new task, and the *drop* on a fixed set of old tests. Suppose the new task goes from 40 to 75 and an old one from 80 to 71. The gain of 35 is easy to report. The loss of 9 is the one people forget. Lesson [7.37](../../07-llm-applications/advanced/37-did-it-get-better.md) shows how to test for lost skills.
 
 This is not a solved problem. A [survey from March 2026](https://arxiv.org/abs/2603.12658) reports progress in some settings, but says that adding knowledge smoothly is still a basic open problem.
 

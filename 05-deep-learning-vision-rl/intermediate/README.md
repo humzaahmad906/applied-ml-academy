@@ -33,9 +33,9 @@ Take the check below. If you miss one or two questions, do the lessons that are 
 | Before lesson | Do this first |
 | --- | --- |
 | 5.16 | [2.11 Expectation, Variance and Covariance](../../02-maths-for-ml/beginner/11-expectation-and-variance.md) |
-| 5.21, 5.27 and 5.33 | [7.5 Build the Test First](../../07-llm-applications/beginner/05-build-the-test-first.md), for a fair comparison of two models |
+| 5.21, 5.28 and 5.34 | [7.5 Build the Test First](../../07-llm-applications/beginner/05-build-the-test-first.md), for a fair comparison of two models |
 | 5.22 | [4.11 Scores, Thresholds and Rare Classes](../../04-machine-learning/beginner/11-scores-thresholds-rare-classes.md) |
-| 5.29 | [2.15 Is It Luck? Permutation Tests](../../02-maths-for-ml/beginner/15-permutation-tests.md) |
+| 5.30 | [2.15 Is It Luck? Permutation Tests](../../02-maths-for-ml/beginner/15-permutation-tests.md) |
 
 <a id="lessons"></a>
 ## Lessons
@@ -51,19 +51,19 @@ Take the check below. If you miss one or two questions, do the lessons that are 
 | 5.21 **[Project 3: A Trainer You Can Trust](21-project-trainer.md)** | one command that trains, resumes, tests and reports | about a day | yes | helps |
 | 5.22 [Scoring a Detector: IoU, NMS and mAP](22-iou-nms-map.md) | how to score boxes, by hand | 2 h | yes | no |
 | 5.23 [Build a One-Stage Detector](23-one-stage-detector.md) | a network that draws the boxes | 3 h, plus training | yes | no |
-| 5-NEW-1 [Detectors Today: One Stage, Two Stages, or a Set](NEW-1-detector-families.md) | who owns an object: one stage, two stages, or a set without NMS | 2.5 h | yes | no |
-| 5.24 [Segmentation with a U-Net](24-segmentation.md) | a label for every pixel | 3 h, plus training | yes | no |
-| 5.25 [Vision Transformers](25-vision-transformers.md) | attention for pictures, and when it beats a CNN | 3 h, plus training | yes | no |
-| 5.26 [Video: Pictures in Time](26-video.md) | motion, tracking, and what an average of frames cannot see | 3 h | yes | no |
-| 5.27 [A Vision Model in Use](27-vision-in-use.md) | why a good model fails above a real table, and what to do | 2.5 h, plus one run | yes | no |
-| 5.28 **[Project 4: A Pet Photo Inspector](28-project-pet-inspector.md)** | a tool that names a pet, draws it, and says "not sure" | about 2 days | yes | no |
-| 5.29 [Policy Gradients Derived](29-policy-gradients.md) | learning the policy itself | 2 h, plus training | no | yes |
-| 5.30 [Actor-Critic and PPO](30-ppo.md) | the method that many agents are trained with | 2 to 3 h, plus training | no | yes |
-| 5.31 [Continuous Actions: from DDPG to SAC](31-continuous-actions.md) | agents that turn a knob and do not press a button | 2.5 h, plus training | no | yes |
-| 5.32 [A World to Learn In: Environments, Rewards and the Gap to Reality](32-environments-and-rewards.md) | worlds, rewards, and a simulator that is wrong | 2.5 h | no | yes |
-| 5.33 **[Project 5: An Agent That Sees](33-project-agent-that-sees.md)** | from pixels to moves, and why an agent fails | 1 to 2 days | no | yes |
+| 5.24 [Detectors Today: One Stage, Two Stages, or a Set](24-detector-families.md) | who owns an object: one stage, two stages, or a set without NMS | 2.5 h | yes | no |
+| 5.25 [Segmentation with a U-Net](25-segmentation.md) | a label for every pixel | 3 h, plus training | yes | no |
+| 5.26 [Vision Transformers](26-vision-transformers.md) | attention for pictures, and when it beats a CNN | 3 h, plus training | yes | no |
+| 5.27 [Video: Pictures in Time](27-video.md) | motion, tracking, and what an average of frames cannot see | 3 h | yes | no |
+| 5.28 [A Vision Model in Use](28-vision-in-use.md) | why a good model fails above a real table, and what to do | 2.5 h, plus one run | yes | no |
+| 5.29 **[Project 4: A Pet Photo Inspector](29-project-pet-inspector.md)** | a tool that names a pet, draws it, and says "not sure" | about 2 days | yes | no |
+| 5.30 [Policy Gradients Derived](30-policy-gradients.md) | learning the policy itself | 2 h, plus training | no | yes |
+| 5.31 [Actor-Critic and PPO](31-ppo.md) | the method that many agents are trained with | 2 to 3 h, plus training | no | yes |
+| 5.32 [Continuous Actions: from DDPG to SAC](32-continuous-actions.md) | agents that turn a knob and do not press a button | 2.5 h, plus training | no | yes |
+| 5.33 [A World to Learn In: Environments, Rewards and the Gap to Reality](33-environments-and-rewards.md) | worlds, rewards, and a simulator that is wrong | 2.5 h | no | yes |
+| 5.34 **[Project 5: An Agent That Sees](34-project-agent-that-sees.md)** | from pixels to moves, and why an agent fails | 1 to 2 days | no | yes |
 
-**One path only.** For **vision**, read 5.15 to 5.28. You have then finished this level. For **reinforcement learning**, read 5.15, 5.16 and 5.18, then 5.29 to 5.33. Lessons 5.17 and 5.19 to 5.21 help, and nothing in your path needs them.
+**One path only.** For **vision**, read 5.15 to 5.29. You have then finished this level. For **reinforcement learning**, read 5.15, 5.16 and 5.18, then 5.30 to 5.34. Lessons 5.17 and 5.19 to 5.21 help, and nothing in your path needs them.
 
 Many labs train small networks on a CPU, and a lesson says when a run takes long. Project 4 is made for a GPU. Without one, use its short version, or fewer photos and one seed.
 
@@ -79,7 +79,7 @@ The labs import each other. If you start here, these are the pieces that you mee
 | [`transfer_lab.py`](../code/transfer_lab.py) | `BreedNet`: a pretrained ResNet-18 with a new last layer, for photos of 37 breeds of cats and dogs | [5.10](../beginner/10-transfer-learning.md) |
 | [`grid_lab.py`](../code/grid_lab.py) | `GridWorld`: a floor of 5 by 5 cells with walls and a goal, and `value_iteration`, which finds the best way | [5.12](../beginner/12-values-and-bellman.md) |
 
-Lessons 5.27 and 5.32 tell of the **returns desk**, an invented clothes shop. A camera above a table names each item that comes back. A small cart brings it to the right shelf. On a normal day 200 items come. A person needs 15 seconds to name one. An item on the wrong shelf costs 5 minutes.
+Lessons 5.28 and 5.33 tell of the **returns desk**, an invented clothes shop. A camera above a table names each item that comes back. A small cart brings it to the right shelf. On a normal day 200 items come. A person needs 15 seconds to name one. An item on the wrong shelf costs 5 minutes.
 
 **Words we use without explaining them again**
 
@@ -172,8 +172,8 @@ You will have up to three projects to show: a trainer, a photo inspector, and an
 
 ## What this level does not make you ready for
 
-- **C++ and the hardware.** Many vision and robot jobs ask for C++, and for code that runs on a car, a camera or a robot. This course stays in Python. Lesson [7.38](../../07-llm-applications/advanced/38-export-and-small-devices.md) shows how a model gets onto a small device.
-- **Other sensors.** Lidar and radar are not here. Lesson [5.36](../advanced/36-three-dimensions.md) starts with the geometry of a camera.
+- **C++ and the hardware.** Many vision and robot jobs ask for C++, and for code that runs on a car, a camera or a robot. This course stays in Python. Lesson [7.39](../../07-llm-applications/advanced/39-export-and-small-devices.md) shows how a model gets onto a small device.
+- **Other sensors.** Lidar and radar are not here. Lesson [5.37](../advanced/37-three-dimensions.md) starts with the geometry of a camera.
 - **A real robot.** You practise on small worlds and in simple simulators.
 - **Deciding what to build**, and how much proof a release needs. That is [Advanced](../advanced/README.md).
 

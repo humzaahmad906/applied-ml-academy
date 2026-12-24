@@ -1,4 +1,4 @@
-"""Lesson 5.24: segmentation with a U-Net. Only --check has been run (25 December 2026).
+"""Lesson 5.25: segmentation with a U-Net. Only --check has been run (25 December 2026).
 
     python code/segmentation_lab.py --check        # hand sums, no data needed
     python code/segmentation_lab.py --quick        # small subset, one seed

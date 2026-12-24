@@ -1,4 +1,4 @@
-"""Lesson 6.32: the sums and checks of a run plan. The check, sums and form commands were tried on a CPU on 25 December 2026; lengths needs TinyStories and was not tried on it.
+"""Lesson 6.33: the sums and checks of a run plan. The check, sums and form commands were tried on a CPU on 25 December 2026; lengths needs TinyStories and was not tried on it.
 
 Usage, from the course folder:
     python code/run_plan_lab.py check                                   # the hand sums of the lesson

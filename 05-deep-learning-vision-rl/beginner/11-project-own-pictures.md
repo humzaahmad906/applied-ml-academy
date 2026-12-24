@@ -228,7 +228,7 @@ If you change something now, the next test needs new things.
 
 > Run it yourself: `python code/project_pictures/pictures.py try some_photo.jpg`
 
-Now give it a photo of a chair. The network knows three words, and the shares still add up to 1. The limit may not catch this, because you chose it on your three classes. Project 4 ([lesson 5.28](../intermediate/28-project-pet-inspector.md)) goes further with this question.
+Now give it a photo of a chair. The network knows three words, and the shares still add up to 1. The limit may not catch this, because you chose it on your three classes. Project 4 ([lesson 5.29](../intermediate/29-project-pet-inspector.md)) goes further with this question.
 
 ## Mark your own work
 

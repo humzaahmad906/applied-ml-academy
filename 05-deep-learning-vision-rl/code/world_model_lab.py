@@ -1,4 +1,4 @@
-"""World models, action chunks and honest robot tests, on toys (lesson 5.42).
+"""World models, action chunks and honest robot tests, on toys (lesson 5.44).
 
 What was tried: `sums` and `chunks` were run, and `predict --quick` was run on a CPU with one
 seed. The full `predict` lab with five seeds has not been run. Nothing here touches a real

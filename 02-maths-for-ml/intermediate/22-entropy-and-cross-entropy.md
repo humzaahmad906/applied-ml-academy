@@ -260,7 +260,7 @@ Often the truth $p$ is complicated and your model $q$ is simple. No choice of $q
 
 The script then moves the humps closer, to $\pm2$ and $\pm1$. At some point covering both humps becomes cheaper than choosing one, even with the model first. **If they agree, the direction did not matter there**, and that is the normal case when your model can describe the truth well.
 
-**Which one do you want?** Supervised training puts the data first: you have samples from $p$ and must not call them impossible. Model first is common when you can draw samples from your own model but not from the truth. In lesson [7.33](../../07-llm-applications/advanced/33-dpo.md) the KL is averaged over the new model's own answers and keeps it close to a reference. That direction punishes answers the reference finds strange. It says little about good answers the new model has stopped giving.
+**Which one do you want?** Supervised training puts the data first: you have samples from $p$ and must not call them impossible. Model first is common when you can draw samples from your own model but not from the truth. In lesson [7.34](../../07-llm-applications/advanced/34-dpo.md) the KL is averaged over the new model's own answers and keeps it close to a reference. That direction punishes answers the reference finds strange. It says little about good answers the new model has stopped giving.
 
 ## 10. Where it breaks
 

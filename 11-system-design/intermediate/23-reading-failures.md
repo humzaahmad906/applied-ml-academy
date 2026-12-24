@@ -9,7 +9,7 @@ By the end you will be able to:
 - size the damage of a bad change before it happens
 - run a design review with ten questions, and write findings that somebody will act on
 
-**You need:** lesson [11.7](../beginner/07-when-parts-fail.md) for timeouts and fallbacks, and [7.36](../../07-llm-applications/advanced/36-did-it-get-better.md) for ranges. **Time:** about 2 hours.
+**You need:** lesson [11.7](../beginner/07-when-parts-fail.md) for timeouts and fallbacks, and [7.37](../../07-llm-applications/advanced/37-did-it-get-better.md) for ranges. **Time:** about 2 hours.
 
 ## 1. The problem
 

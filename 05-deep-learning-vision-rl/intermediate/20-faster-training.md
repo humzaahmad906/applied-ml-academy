@@ -127,7 +127,7 @@ Inside, matrix products and convolutions run in 16 bits. Operations that need ra
 
 Older code says `torch.cuda.amp.autocast()`. That form is deprecated. Use `torch.autocast` or `torch.amp.autocast` with a device name.
 
-**What it does to memory.** The values kept for the backward pass become half as large. One layer with 64 channels of 28 by 28, for a batch of 128, keeps $128 \times 64 \times 784 = 6.4$ million numbers: 25.7 MB in float32, 12.8 MB in 16 bits. Weights, their gradients and the optimiser's averages stay in float32. So a small model with large batches saves nearly half, and a huge model with tiny batches saves much less. Lesson [7.31](../../07-llm-applications/advanced/31-qlora-and-memory.md) does this sum for a language model.
+**What it does to memory.** The values kept for the backward pass become half as large. One layer with 64 channels of 28 by 28, for a batch of 128, keeps $128 \times 64 \times 784 = 6.4$ million numbers: 25.7 MB in float32, 12.8 MB in 16 bits. Weights, their gradients and the optimiser's averages stay in float32. So a small model with large batches saves nearly half, and a huge model with tiny batches saves much less. Lesson [7.32](../../07-llm-applications/advanced/32-qlora-and-memory.md) does this sum for a language model.
 
 ## 5. Loss scaling, for float16 only
 

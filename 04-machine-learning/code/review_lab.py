@@ -1,4 +1,4 @@
-"""Lesson 4.39: reviewing the work of others. The sums were checked and each command was tried on 24 December 2026.
+"""Lesson 4.40: reviewing the work of others. The sums were checked and each command was tried on 24 December 2026.
 
 Five short reports with their numbers. All of them are invented. Read a report
 first, write down your findings, and only then look at the sums.

@@ -303,7 +303,7 @@ No. The shares changed over time, so the two groups saw different days, and an a
 - Use an A/B test for a choice that lives long and needs a number. Use a bandit when the choice is short-lived and the result comes quickly.
 - Log the chance of every choice. Then old data can judge new rules, within wide limits.
 
-**Next: [4.38 Deep Learning for Forecasts](38-deep-learning-for-forecasts.md).** One more tool, for one special case: thousands of related series. It needs lessons 5.2 to 5.6, and nothing later in this course needs it. You may go straight on to lesson 4.39 and come back.
+**Next: [4.38 Deep Learning for Forecasts](38-deep-learning-for-forecasts.md).** One more tool, for one special case: thousands of related series. It needs lessons 5.2 to 5.6, and nothing later in this course needs it. You may go straight on to lesson 4.40 and come back.
 
 ## Further reading
 

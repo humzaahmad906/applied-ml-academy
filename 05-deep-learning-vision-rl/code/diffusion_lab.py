@@ -1,4 +1,4 @@
-"""Lesson 5.37: diffusion from scratch. Only `hand` and a short
+"""Lesson 5.38: diffusion from scratch. Only `hand` and a short
 check of the gan command have been run, on the CPU.
 
     python code/diffusion_lab.py hand              # sums from the lesson, no downloads
@@ -170,7 +170,7 @@ def train_denoiser(model, data, alpha_bar, steps=None, seconds=None, batch=128, 
     """Stop after `steps` updates or `seconds` of time. Returns the averaged model.
 
     data is one tensor already on the device. If labels are given, a share `drop`
-    of them is replaced by "no label" (used in lesson 5.38).
+    of them is replaced by "no label" (used in lesson 5.39).
     """
     if (steps is None) == (seconds is None):
         raise ValueError("give either steps or seconds")

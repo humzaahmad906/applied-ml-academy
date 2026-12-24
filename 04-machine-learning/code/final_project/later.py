@@ -1,4 +1,4 @@
-"""The months after your decision, for lesson 4.40. Do not read the code before your report is done.
+"""The months after your decision, for lesson 4.41. Do not read the code before your report is done.
 
 Tried on 24 December 2026 with a few seeds, only to check that the code works.
 

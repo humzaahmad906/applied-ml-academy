@@ -149,7 +149,7 @@ $$
 4Td = 2\,(4d^2 + 3 d\, d_{ff}) \quad\Rightarrow\quad T = \frac{2\,(4 \times 1{,}600^2 + 3 \times 1{,}600 \times 4{,}288)}{4 \times 1{,}600} = \frac{61{,}644{,}800}{6{,}400} = 9{,}632
 $$
 
-Beyond about 9,600 tokens of context, attention costs more than all the weights of a layer. That is why long context is expensive, and why [lesson 6.17](../intermediate/17-smaller-attention.md) and [lesson 6.35](../advanced/35-hybrids.md) look for cheaper attention.
+Beyond about 9,600 tokens of context, attention costs more than all the weights of a layer. That is why long context is expensive, and why [lesson 6.17](../intermediate/17-smaller-attention.md) and [lesson 6.36](../advanced/36-hybrids.md) look for cheaper attention.
 
 ## 6. From FLOPs to hours: MFU
 
@@ -195,7 +195,7 @@ Training keeps four things per weight. In plain float32 with AdamW:
 
 For our model: $5{,}868{,}800 \times 16 = 93{,}900{,}800$ bytes, or **93.9 MB**. (Here every weight counts, the embedding too, because each one has a gradient and two averages.) A model with 1 billion weights needs 16 GB before a single activation; 7 billion need 112 GB, more than one 80 GB GPU holds. [Lesson 6.24](../intermediate/24-many-gpus.md) splits that across GPUs.
 
-**With 16-bit training the total does not halve.** A float32 copy of the weights stays, because small updates to a 16-bit weight are rounded away ([lesson 7.31](../../07-llm-applications/advanced/31-qlora-and-memory.md) shows how), and the two averages stay in float32 too. Two layouts are common, and they are easy to mix up:
+**With 16-bit training the total does not halve.** A float32 copy of the weights stays, because small updates to a 16-bit weight are rounded away ([lesson 7.32](../../07-llm-applications/advanced/32-qlora-and-memory.md) shows how), and the two averages stay in float32 too. Two layouts are common, and they are easy to mix up:
 
 - **The ZeRO paper's layout**: 16-bit weights (2) and gradients (2), plus a float32 copy of the weights, the first average and the second average ($4 + 4 + 4$). Total **16 bytes**, the same as plain float32.
 - **A 16-bit working copy with float32 gradients**: $2 + 4 + 4 + 4 + 4 = $ **18 bytes**.
@@ -250,7 +250,7 @@ $$
 
 down from 679.5 MB. The price is one more forward pass: four forwards per step instead of three, so $4 \times 13{,}303{,}808 = 53{,}215{,}232$ FLOPs per token, a third more work. Chen and others described the method in 2016 for deep networks in general. In PyTorch it is `torch.utils.checkpoint.checkpoint(block, x, use_reentrant=False)`. The PyTorch 2.16 docs recommend `use_reentrant=False` and say it should be passed explicitly (checked 23 December 2026).
 
-Checkpointing does nothing for the 201 MB of scores. Those are cut by computing the loss in pieces, as [lesson 7.31](../../07-llm-applications/advanced/31-qlora-and-memory.md) shows.
+Checkpointing does nothing for the 201 MB of scores. Those are cut by computing the loss in pieces, as [lesson 7.32](../../07-llm-applications/advanced/32-qlora-and-memory.md) shows.
 
 ## 9. The real tool: counting with PyTorch
 
@@ -299,7 +299,7 @@ Random tokens are fine: speed and memory depend on shapes, not words. The untime
 
 **4. The wrong peak.** A peak "with sparsity", or for another number format, makes your MFU look half as good as it is.
 
-**5. Memory that the sums never see.** PyTorch keeps freed memory in reserve and hands it out in fixed-size pieces. A batch that fits at step 1 may fail at step 500 because of a longer row ([lesson 7.31](../../07-llm-applications/advanced/31-qlora-and-memory.md)). Try the largest batch first.
+**5. Memory that the sums never see.** PyTorch keeps freed memory in reserve and hands it out in fixed-size pieces. A batch that fits at step 1 may fail at step 500 because of a longer row ([lesson 7.32](../../07-llm-applications/advanced/32-qlora-and-memory.md)). Try the largest batch first.
 
 ## Exercises
 

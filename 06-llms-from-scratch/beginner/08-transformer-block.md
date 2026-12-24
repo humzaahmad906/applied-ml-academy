@@ -122,7 +122,7 @@ When we train in 16-bit numbers ([lesson 6.10](10-training-loop.md)), the norm i
 - **float16 overflows.** Its largest number is 65,504. An activation of 256 squares to 65,536, which becomes infinity.
 - **bf16 loses small terms.** It keeps 8 significant bits. Between 256 and 512 its numbers are 2 apart, so $256 + 1$ rounds back to 256, and small squares vanish from a large sum.
 
-[Lesson 7.31](../../07-llm-applications/advanced/31-qlora-and-memory.md) explains these formats. So our `RMSNorm.forward` turns its input into float32 with `x.float()`, divides by the root mean square, multiplies by the gain, and turns the result back with `.to(x.dtype)`. `LayerNorm` is the same, plus one line that subtracts the mean.
+[Lesson 7.32](../../07-llm-applications/advanced/32-qlora-and-memory.md) explains these formats. So our `RMSNorm.forward` turns its input into float32 with `x.float()`, divides by the root mean square, multiplies by the gain, and turns the result back with `.to(x.dtype)`. `LayerNorm` is the same, plus one line that subtracts the mean.
 
 ## 5. The feed-forward network: GELU and SwiGLU
 
@@ -186,7 +186,7 @@ class Block(nn.Module):
 
 This is every part of the model; the marks 1 to 3 are the only places where the two styles differ. Mark 1 stands twice, because the GPT-2 style adds the position above the embedding table, and RoPE works inside attention.
 
-Read it once from bottom to top and name each part with its lesson: tokens (6.3), embedding (6.4), attention (6.6), heads and RoPE (6.7), norm and feed-forward (this lesson). Released models are built on the same drawing. [Lesson NEW-1](../intermediate/NEW-1-what-changed-since-gpt-2.md) puts six of them on it.
+Read it once from bottom to top and name each part with its lesson: tokens (6.3), embedding (6.4), attention (6.6), heads and RoPE (6.7), norm and feed-forward (this lesson). Released models are built on the same drawing. [Lesson 6.28](../intermediate/28-what-changed-since-gpt-2.md) puts six of them on it.
 
 The forward pass also takes `cache` and `start_pos`, for [lesson 6.12](12-kv-cache.md). With `cache=[]` each layer returns its `(k, v)`, shaped `[B, n_kv_heads, T_total, d_head]`; with `None` nothing is kept. With `fused_attention=True`, attention calls PyTorch's `scaled_dot_product_attention` instead of the hand version.
 

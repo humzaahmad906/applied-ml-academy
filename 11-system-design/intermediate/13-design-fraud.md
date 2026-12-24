@@ -213,7 +213,7 @@ A graph built today knows which cards turned out to be stolen. Test an old payme
 
 ### What the graph model adds, by hand
 
-[Lesson 5.40](../../05-deep-learning-vision-rl/advanced/40-networks-on-graphs.md) builds such networks. The core is one step, repeated: each point takes the average of its neighbours and mixes it with its own value. Here we do it with one number and fixed weights. A real model uses many numbers and learns the weights.
+[Lesson 5.42](../../05-deep-learning-vision-rl/advanced/42-networks-on-graphs.md) builds such networks. The core is one step, repeated: each point takes the average of its neighbours and mixes it with its own value. Here we do it with one number and fixed weights. A real model uses many numbers and learns the weights.
 
 Card X is new and looks normal: 0.02. It was used on a device with three other cards. Two look normal, 0.02 each, and one was reported as stolen, 1.0.
 

@@ -1,4 +1,4 @@
-"""Lab for lesson 7-NEW-1 (comparing VLMs). The sums were checked on the CPU. NO MODEL HAS BEEN RUN: the token
+"""Lab for lesson 7.42 (comparing VLMs). The sums were checked on the CPU. NO MODEL HAS BEEN RUN: the token
 counts follow the published resizing rules, linked below.
 
 uv pip install numpy
@@ -15,7 +15,7 @@ import math
 
 import numpy as np
 
-PIXELS_PER_CHARACTER = 377      # lesson 7.40: a digit of 10 point type with its line spacing, on this page
+PIXELS_PER_CHARACTER = 377      # lesson 7.41: a digit of 10 point type with its line spacing, on this page
 CODE = "https://github.com/huggingface/transformers/blob/v5.27.1/src/transformers/models/"
 
 

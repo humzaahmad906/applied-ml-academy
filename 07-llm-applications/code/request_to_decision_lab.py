@@ -1,4 +1,4 @@
-"""Sums for lesson 7.27: what is each option worth in a day, and which guess decides?
+"""Sums for lesson 7.28: what is each option worth in a day, and which guess decides?
 
 The `check` command was run and proves the hand sums of the lesson. There is no experiment here, only arithmetic.
 

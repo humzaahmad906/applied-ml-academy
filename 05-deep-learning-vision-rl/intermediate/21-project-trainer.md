@@ -284,7 +284,7 @@ Copy this form and fill it in from your run.
 - Compare image by image, and look at every seed.
 - Check for near-copies and read random errors.
 
-**Next: [5.22 Scoring a Detector: IoU, NMS and mAP](22-iou-nms-map.md).** You can trust a score now. Next comes a photo with five dogs in it, where even counting the right answers is a problem. If you follow only the reinforcement learning path, go on with lesson 5.29.
+**Next: [5.22 Scoring a Detector: IoU, NMS and mAP](22-iou-nms-map.md).** You can trust a score now. Next comes a photo with five dogs in it, where even counting the right answers is a problem. If you follow only the reinforcement learning path, go on with lesson 5.30.
 
 ## Further reading
 

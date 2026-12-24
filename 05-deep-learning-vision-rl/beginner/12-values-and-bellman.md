@@ -206,7 +206,7 @@ A second classic method starts with any policy, computes its values (section 4),
 
 Try it on the coin-flipping agent. In B, left leads to A and is worth $0.9 \times 0.429 = 0.386$. Right leads to C and is worth $0.9 \times 0.736 = 0.662$. So B switches to right. A and C do the same, and after one round the policy is already the best one.
 
-Such a switch never lowers a value: if the better move helps once, making it on every visit helps at least as much. Remember the pattern, *judge the current behaviour, then improve it*. It returns in lesson 5.30.
+Such a switch never lowers a value: if the better move helps once, making it on every visit helps at least as much. Remember the pattern, *judge the current behaviour, then improve it*. It returns in lesson 5.31.
 
 ## 8. Build it
 

@@ -4,7 +4,7 @@ weights. It has not been run on a GPU or with a trained model.
 python code/project_engine/check.py runner
 
 PagedKV        the tensors of all cache blocks
-FilledPool     the block tables of lesson 6.29, with one rule more: only blocks with real numbers can be found
+FilledPool     the block tables of lesson 6.30, with one rule more: only blocks with real numbers can be found
 forward_batch  one call of the model for the new tokens of many requests
 """
 import logging
@@ -49,7 +49,7 @@ class PagedKV:
 
 
 class FilledPool(BlockPool):
-    """BlockPool lets others find a block as soon as its tokens are listed in a table. In lesson 6.29 that was the
+    """BlockPool lets others find a block as soon as its tokens are listed in a table. In lesson 6.30 that was the
     same moment as filling it. In an engine the tensors come later, sometimes many steps later. So here a full block
     can be found only after `written` has said that its keys and values are there."""
 

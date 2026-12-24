@@ -11,7 +11,7 @@ By the end you will be able to:
 - write a plan in which every stage has an entry rule, an exit rule and a stop point
 - work out when a move pays for itself, and decide halfway whether to go on
 
-**You need:** lesson [7.36](../../07-llm-applications/advanced/36-did-it-get-better.md) (the range for a paired comparison), and [11.21](21-unit-cost.md) for break-even. **Time:** about 2 hours.
+**You need:** lesson [7.37](../../07-llm-applications/advanced/37-did-it-get-better.md) (the range for a paired comparison), and [11.21](21-unit-cost.md) for break-even. **Time:** about 2 hours.
 
 The code is in [`code/parity_lab.py`](../code/parity_lab.py). It needs only standard Python.
 
@@ -49,7 +49,7 @@ Do not ship to business customers.
 
 ### Could it be luck?
 
-Lesson 7.36 gives the range for such a comparison. Let $b$ be the decisions that broke, $c$ those that were fixed, and $n$ all cases. Add 0.5 to $b$ and $c$, and 2 to $n$. Then:
+Lesson 7.37 gives the range for such a comparison. Let $b$ be the decisions that broke, $c$ those that were fixed, and $n$ all cases. Add 0.5 to $b$ and $c$, and 2 to $n$. Then:
 
 $$
 \frac{c - b}{n} \;\pm\; \frac{1.96}{n}\sqrt{\,b + c - \frac{(c - b)^2}{n}\,}

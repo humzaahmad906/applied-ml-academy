@@ -1,4 +1,4 @@
-"""4-bit quantization and memory sums. This script has not been run yet, so lesson 7.31 quotes no results from it.
+"""4-bit quantization and memory sums. This script has not been run yet, so lesson 7.32 quotes no results from it.
 
 python code/quantization_lab.py check     our NF4 values and blocks, against hand sums and bitsandbytes (seconds)
 python code/quantization_lab.py sums      the memory sums of the lesson (no model needed)

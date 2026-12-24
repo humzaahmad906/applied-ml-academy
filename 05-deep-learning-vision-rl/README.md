@@ -30,7 +30,7 @@ The work grows in the same way in all three. First you train a model that somebo
 | --- | --- | --- | --- |
 | Start here if you can | write Python, find a slope by hand, and explain logistic regression | write a training loop, explain a CNN, and tell overfitting from a bug | train and debug networks, and measure a gain with a fair test |
 | You learn to | build and train networks, use a pretrained one, teach an agent in a small world | make training reliable, build detectors and agents, bring them into use | choose, defend and release systems, and work with new methods |
-| Lessons | 5.1 to 5.14 | 5.15 to 5.33 | 5.34 to 5.44 |
+| Lessons | 5.1 to 5.14 | 5.15 to 5.34 | 5.35 to 5.46 |
 | Time | about 29 hours and two projects of 1 to 2 days | about 42 hours and three projects, 4 to 5 days together | about 30 hours and a project of 4 to 6 days |
 | At the end | a classifier for your own pictures, and a cart that learns | a trainer you can trust, a photo inspector, and an agent that sees | a system with a budget, a release decision and an incident |
 
@@ -43,16 +43,16 @@ You do not have to learn everything. Lessons 5.1 to 5.9 are for everybody. After
 
 | Path | Beginner | Intermediate | Advanced |
 | --- | --- | --- | --- |
-| **Everything** | 5.1 to 5.14 | 5.15 to 5.33 | 5.34 to 5.44 |
-| **Vision only** | 5.1 to 5.11 | 5.15 to 5.28 | 5.34 to 5.39, then 5.43 and 5.44 |
-| **Reinforcement learning only** | 5.1 to 5.9, then 5.12 to 5.14 | 5.15, 5.16, 5.18, then 5.29 to 5.33 | 5.34, then 5.41 to 5.44 |
+| **Everything** | 5.1 to 5.14 | 5.15 to 5.34 | 5.35 to 5.46 |
+| **Vision only** | 5.1 to 5.11 | 5.15 to 5.29 | 5.35 to 5.41, then 5.45 and 5.46 |
+| **Reinforcement learning only** | 5.1 to 5.9, then 5.12 to 5.14 | 5.15, 5.16, 5.18, then 5.30 to 5.34 | 5.35, then 5.43 to 5.46 |
 | **On the way to language models** | 5.1 to 5.7 | 5.15 to 5.21, now or when a training run goes wrong | go on with [course 6](../06-llms-from-scratch/README.md) |
 
 - **Why do agents need lessons 5.8 and 5.9?** Many robots and games are seen through a camera. Project 5 needs a small network that reads a picture.
 - Each path has its own project in Beginner and in Intermediate. The Final Project has two doors, one for each path.
 - At the places where the paths part, the last line of the lesson tells you where to go on.
-- Lesson 5.40, networks on graphs, belongs to no path. Read it if your data is a network of people, roads or molecules.
-- Reinforcement learning for language models is in lesson [7.35](../07-llm-applications/advanced/35-grpo.md).
+- Lesson 5.42, networks on graphs, belongs to no path. Read it if your data is a network of people, roads or molecules.
+- Reinforcement learning for language models is in lesson [7.36](../07-llm-applications/advanced/36-grpo.md).
 
 **Is this enough for a job?** Beginner alone is not. We read public job adverts on 24 December 2026, most of them from US companies that build cars, robots or AI models. 76 had vision, perception, robots, planning or reinforcement learning in the title and no word such as Senior. 37 of these gave a number of years, and the middle value was 3. The junior titles were nearly all internships. Many adverts also ask for C++ or a master's degree. This course has no C++ and no real robot. Each page says what its level makes you ready for, and what it does not.
 
@@ -116,29 +116,29 @@ On Linux, the usual PyTorch package brings the parts for NVIDIA cards along and 
 - 5.21 **[Project 3: A Trainer You Can Trust](intermediate/21-project-trainer.md)**
 - 5.22 [Scoring a Detector: IoU, NMS and mAP](intermediate/22-iou-nms-map.md)
 - 5.23 [Build a One-Stage Detector](intermediate/23-one-stage-detector.md)
-- 5-NEW-1 [Detectors Today: One Stage, Two Stages, or a Set](intermediate/NEW-1-detector-families.md)
-- 5.24 [Segmentation with a U-Net](intermediate/24-segmentation.md)
-- 5.25 [Vision Transformers](intermediate/25-vision-transformers.md)
-- 5.26 [Video: Pictures in Time](intermediate/26-video.md)
-- 5.27 [A Vision Model in Use](intermediate/27-vision-in-use.md)
-- 5.28 **[Project 4: A Pet Photo Inspector](intermediate/28-project-pet-inspector.md)**
-- 5.29 [Policy Gradients Derived](intermediate/29-policy-gradients.md)
-- 5.30 [Actor-Critic and PPO](intermediate/30-ppo.md)
-- 5.31 [Continuous Actions: from DDPG to SAC](intermediate/31-continuous-actions.md)
-- 5.32 [A World to Learn In: Environments, Rewards and the Gap to Reality](intermediate/32-environments-and-rewards.md)
-- 5.33 **[Project 5: An Agent That Sees](intermediate/33-project-agent-that-sees.md)**
+- 5.24 [Detectors Today: One Stage, Two Stages, or a Set](intermediate/24-detector-families.md)
+- 5.25 [Segmentation with a U-Net](intermediate/25-segmentation.md)
+- 5.26 [Vision Transformers](intermediate/26-vision-transformers.md)
+- 5.27 [Video: Pictures in Time](intermediate/27-video.md)
+- 5.28 [A Vision Model in Use](intermediate/28-vision-in-use.md)
+- 5.29 **[Project 4: A Pet Photo Inspector](intermediate/29-project-pet-inspector.md)**
+- 5.30 [Policy Gradients Derived](intermediate/30-policy-gradients.md)
+- 5.31 [Actor-Critic and PPO](intermediate/31-ppo.md)
+- 5.32 [Continuous Actions: from DDPG to SAC](intermediate/32-continuous-actions.md)
+- 5.33 [A World to Learn In: Environments, Rewards and the Gap to Reality](intermediate/33-environments-and-rewards.md)
+- 5.34 **[Project 5: An Agent That Sees](intermediate/34-project-agent-that-sees.md)**
 
 ### [Advanced](advanced/README.md)
 
-- 5.34 [From a Vague Request to a System That Sees or Acts](advanced/34-from-request-to-system.md)
-- 5.35 [Learning Without Labels](advanced/35-learning-without-labels.md)
-- 5.36 [From Flat Pictures to 3D](advanced/36-three-dimensions.md)
-- 5.37 [Diffusion from Scratch](advanced/37-diffusion.md)
-- 5.38 [Latent Diffusion and Guidance](advanced/38-latent-diffusion.md)
-- 5-NEW-2 [Inside an Image Generator: Diffusion Transformers](advanced/NEW-2-diffusion-transformers.md)
-- 5.39 [Image and Video Generation Today](advanced/39-image-and-video-generation.md)
-- 5.40 [Networks on Graphs](advanced/40-networks-on-graphs.md)
-- 5.41 [Learning from Recordings, and Planning Ahead](advanced/41-recorded-data-and-planning.md)
-- 5.42 [World Models and Robot Policies](advanced/42-world-models-and-robots.md)
-- 5.43 [How Much Evidence Is Enough?](advanced/43-how-much-evidence.md)
-- 5.44 **[Final Project: The Returns Desk](advanced/44-final-project.md)**
+- 5.35 [From a Vague Request to a System That Sees or Acts](advanced/35-from-request-to-system.md)
+- 5.36 [Learning Without Labels](advanced/36-learning-without-labels.md)
+- 5.37 [From Flat Pictures to 3D](advanced/37-three-dimensions.md)
+- 5.38 [Diffusion from Scratch](advanced/38-diffusion.md)
+- 5.39 [Latent Diffusion and Guidance](advanced/39-latent-diffusion.md)
+- 5.40 [Inside an Image Generator: Diffusion Transformers](advanced/40-diffusion-transformers.md)
+- 5.41 [Image and Video Generation Today](advanced/41-image-and-video-generation.md)
+- 5.42 [Networks on Graphs](advanced/42-networks-on-graphs.md)
+- 5.43 [Learning from Recordings, and Planning Ahead](advanced/43-recorded-data-and-planning.md)
+- 5.44 [World Models and Robot Policies](advanced/44-world-models-and-robots.md)
+- 5.45 [How Much Evidence Is Enough?](advanced/45-how-much-evidence.md)
+- 5.46 **[Final Project: The Returns Desk](advanced/46-final-project.md)**

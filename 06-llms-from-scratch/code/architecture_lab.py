@@ -1,4 +1,4 @@
-"""Lesson NEW-1: read the config of a released model as answers to seven questions. No model is loaded or run.
+"""Lesson 6.28: read the config of a released model as answers to seven questions. No model is loaded or run.
 On 25 December 2026 `check` was run on a laptop, and `card` on the config files of the six models below.
 The bundled values were copied from those files on the same day; `source` is the link.
 

@@ -244,5 +244,5 @@ This is the end of the course. You can take a model apart with matrices, train i
 
 ## Further reading
 
-- [Lesson 7.36, *Did it get better?*](../../07-llm-applications/advanced/36-did-it-get-better.md) The same decision for a tuned language model, with a repair for the case where nothing changed.
+- [Lesson 7.37, *Did it get better?*](../../07-llm-applications/advanced/37-did-it-get-better.md) The same decision for a tuned language model, with a repair for the case where nothing changed.
 - Dietterich, [*Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms*](https://doi.org/10.1162/089976698300017197) (Neural Computation, 1998). Why repeated splits give false alarms.

@@ -1,4 +1,4 @@
-"""Lesson NEW-1: a tiny network that learns to solve tables, not one table.
+"""Lesson 4.39: a tiny network that learns to solve tables, not one table.
 
 Run on 25 December 2026 on a laptop, processor only: about half a minute for each training.
 

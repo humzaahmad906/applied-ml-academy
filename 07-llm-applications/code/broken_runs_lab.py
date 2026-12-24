@@ -1,11 +1,11 @@
-"""One healthy training run and five broken ones. This script has not been run yet, so lesson 7.32 quotes no results from it.
+"""One healthy training run and five broken ones. This script has not been run yet, so lesson 7.33 quotes no results from it.
 
 python code/broken_runs_lab.py check      the small sums of the lesson, checked with PyTorch (seconds)
 python code/broken_runs_lab.py            check, six training runs, the report and the plot images/16-six-runs.svg
                                      Runs saved in results/broken_runs/ are reused. Delete them to train again.
 python code/broken_runs_lab.py report     the tables and the plot, from the saved runs
 
-The task, the model and the scoring come from lesson 7.29, the training loop from lora_lab.py.
+The task, the model and the scoring come from lesson 7.30, the training loop from lora_lab.py.
 """
 import json
 import random

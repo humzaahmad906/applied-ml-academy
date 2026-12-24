@@ -1,4 +1,4 @@
-"""Lesson 5.26: motion, order and honest splits for video, on clips the script draws.
+"""Lesson 5.27: motion, order and honest splits for video, on clips the script draws.
 
 Tried on a CPU: --check, --leak, and --motion with less data, fewer epochs and
 one seed. The full --motion lab with three seeds has not been run yet.

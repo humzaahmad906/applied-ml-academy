@@ -1,7 +1,7 @@
 {
   "name": "counter-assistant",
   "version": 3,
-  "about": "Example for lesson 7.28. The shop, the counts and the dates are made up.",
+  "about": "Example for lesson 7.29. The shop, the counts and the dates are made up.",
   "decision": "May a new version of the counter assistant replace the one in use?",
   "owner": "the lead of the counter team",
   "exceptions": "only the owner of the shop, in writing, for at most 30 days",

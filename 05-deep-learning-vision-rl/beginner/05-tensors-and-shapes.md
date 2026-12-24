@@ -156,7 +156,7 @@ Cross-entropy needs, for each example, the log-probability of its own right clas
 picked = logp.gather(1, labels.unsqueeze(1)).squeeze(1)      # (B,)
 ```
 
-`gather(1, index)` reads, for each place $(i, j)$ of the index, the entry `logp[i, index[i, j]]`. The index must have the same number of axes as the input, and [the two do not broadcast](https://docs.pytorch.org/docs/2.16/generated/torch.gather.html). So `unsqueeze(1)` first makes the labels $(B, 1)$, and `squeeze(1)` removes that axis again. You will use this line for cross-entropy, for the value of a chosen action in [5.13](13-q-learning.md), and for its log-probability in [5.29](../intermediate/29-policy-gradients.md).
+`gather(1, index)` reads, for each place $(i, j)$ of the index, the entry `logp[i, index[i, j]]`. The index must have the same number of axes as the input, and [the two do not broadcast](https://docs.pytorch.org/docs/2.16/generated/torch.gather.html). So `unsqueeze(1)` first makes the labels $(B, 1)$, and `squeeze(1)` removes that axis again. You will use this line for cross-entropy, for the value of a chosen action in [5.13](13-q-learning.md), and for its log-probability in [5.30](../intermediate/30-policy-gradients.md).
 
 ### Batched products
 

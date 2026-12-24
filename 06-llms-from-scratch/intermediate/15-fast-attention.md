@@ -297,9 +297,9 @@ If you write one, first compare its output with plain PyTorch, also for a length
 
 ## 11. Where it breaks
 
-**The arithmetic is still quadratic.** Memory is now linear in $T$, but scores and values still cost about $4T^2 d$ FLOPs per layer (lesson 6.9). At very long contexts time grows with $T^2$ again. Changing that needs a different model: windows in [lesson 6.17](17-smaller-attention.md), linear attention and state space models in [lesson 6.35](../advanced/35-hybrids.md).
+**The arithmetic is still quadratic.** Memory is now linear in $T$, but scores and values still cost about $4T^2 d$ FLOPs per layer (lesson 6.9). At very long contexts time grows with $T^2$ again. Changing that needs a different model: windows in [lesson 6.17](17-smaller-attention.md), linear attention and state space models in [lesson 6.36](../advanced/36-hybrids.md).
 
-**Decoding is a different shape.** Writing one token gives one query row per head, so tiling over queries has nothing to split, and the work is reading the KV cache. The merge rule still helps: split the keys into chunks, run them in parallel, and combine the partial $(m, l, \tilde{o})$ results (exercise 4). [Lesson 6.29](29-serving-internals.md) builds on this.
+**Decoding is a different shape.** Writing one token gives one query row per head, so tiling over queries has nothing to split, and the work is reading the KV cache. The merge rule still helps: split the keys into chunks, run them in parallel, and combine the partial $(m, l, \tilde{o})$ results (exercise 4). [Lesson 6.30](30-serving-internals.md) builds on this.
 
 **Unusual masks fall back.** A custom mask passed as a dense tensor costs $T^2$ memory before attention starts and may push SDPA onto math. Check which backend runs.
 

@@ -1,8 +1,8 @@
-"""How much does a test prove? Ranges, rare cases, simulators and a release gate (lesson 5.43).
+"""How much does a test prove? Ranges, rare cases, simulators and a release gate (lesson 5.45).
 
 What was tried on 24 December 2026: `hand`, `films` and `sim`, from start to end on a CPU. All data
 is drawn at random with a known truth. No camera, robot or trained model was tested.
-The Final Project (lesson 5.44) imports group_range and gate.
+The Final Project (lesson 5.46) imports group_range and gate.
 
     python code/evidence_lab.py hand     checks the sums of the lesson
     python code/evidence_lab.py films    how often two kinds of range contain the truth

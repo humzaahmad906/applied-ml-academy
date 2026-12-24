@@ -261,7 +261,7 @@ A person is now in or out with all ten photos. The same goes for sentences from 
 
 **The maximum.** Bootstrap the largest of 50 values. A new draw can never contain anything larger than the largest value you have seen, so no part of the range lies above it. And how often does a draw contain that value at all? It is missing from one pick with chance $49/50$, and from all 50 with chance $(49/50)^{50} = 0.364$. So 63.6% of the 10,000 results are the same number. The method needs a score that changes smoothly when the data change a little, such as a mean or an error rate.
 
-**A difference that is always zero.** If two models agree on every example, all differences are 0, every draw gives 0, and the bootstrap reports a range from 0 to 0. This is the "100% plus or minus 0" mistake again. [Lesson 7.36](../../07-llm-applications/advanced/36-did-it-get-better.md) shows a formula that repairs it.
+**A difference that is always zero.** If two models agree on every example, all differences are 0, every draw gives 0, and the bootstrap reports a range from 0 to 0. This is the "100% plus or minus 0" mistake again. [Lesson 7.37](../../07-llm-applications/advanced/37-did-it-get-better.md) shows a formula that repairs it.
 
 **The wrong data.** All ranges in this lesson measure one thing: the luck of which rows you drew. If all your photos were taken in daylight, the range says nothing about night. If the labels are wrong, the range is a precise statement about wrong labels.
 

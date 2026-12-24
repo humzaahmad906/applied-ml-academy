@@ -74,7 +74,7 @@ For a small experiment this is fine. If data is scarce, shuffle a list of window
 
 ## 3. A validation loss you can trust
 
-[Lesson 7.32](../../07-llm-applications/advanced/32-the-training-run.md) shows how to read the training and validation curves together. Three things make the validation number honest.
+[Lesson 7.33](../../07-llm-applications/advanced/33-the-training-run.md) shows how to read the training and validation curves together. Three things make the validation number honest.
 
 **A separate file.** TinyStories comes with its own validation file. Random windows from the training stream would not do: they overlap, so a "held-out" window would share most of its tokens with a training window. Even two separate files can contain nearly the same story. [Lesson 6.20](../intermediate/20-evaluating-base-models.md) measures that overlap.
 
@@ -112,7 +112,7 @@ The betas say how long the averages remember: about $1/(1-\beta)$ steps. The def
 
 ## 5. The schedule
 
-One learning rate does not suit the whole run. In the first steps, Adam's averages rest on a few batches, and every weight moves by the full rate whatever its gradient ([lesson 7.32](../../07-llm-applications/advanced/32-the-training-run.md) shows why). So we start small. This is **warm-up**. Near the end we want small corrections, because a large step keeps jumping over the lowest point. In between, we go down along half a cosine:
+One learning rate does not suit the whole run. In the first steps, Adam's averages rest on a few batches, and every weight moves by the full rate whatever its gradient ([lesson 7.33](../../07-llm-applications/advanced/33-the-training-run.md) shows why). So we start small. This is **warm-up**. Near the end we want small corrections, because a large step keeps jumping over the lowest point. In between, we go down along half a cosine:
 
 $$
 \eta(s) = \eta_{\min} + \frac{1}{2}\left(\eta_{\max} - \eta_{\min}\right)\left(1 + \cos \frac{\pi\,(s - W)}{S - W}\right)
@@ -183,7 +183,7 @@ If clipping had cut the spike from 100 to 2, then $m = 1.1$ and $v = 0.95 + 0.05
 
 ## 7. Number formats and big batches
 
-**bf16.** On an NVIDIA GPU we let PyTorch run the matrix products in bf16, a 16-bit format with the range of float32 (formats: [lesson 7.31](../../07-llm-applications/advanced/31-qlora-and-memory.md)). The weights stay in float32, because small updates vanish in bf16. We also compute the loss in float32. On other devices the lab stays in float32.
+**bf16.** On an NVIDIA GPU we let PyTorch run the matrix products in bf16, a 16-bit format with the range of float32 (formats: [lesson 7.32](../../07-llm-applications/advanced/32-qlora-and-memory.md)). The weights stay in float32, because small updates vanish in bf16. We also compute the loss in float32. On other devices the lab stays in float32.
 
 ```python
 with torch.autocast(device, dtype=torch.bfloat16, enabled=device == "cuda"):

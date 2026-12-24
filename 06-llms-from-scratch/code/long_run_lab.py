@@ -1,4 +1,4 @@
-"""Lesson 6.37: when a long run goes wrong. All commands were run on a laptop CPU on 24 December 2026.
+"""Lesson 6.40: when a long run goes wrong. All commands were run on a laptop CPU on 24 December 2026.
 
     python code/long_run_lab.py check                          # hand sums, an exact replay, the sign of every fault
     python code/long_run_lab.py calm --window 50 --k 6         # how often does the alarm ring when nothing is wrong?

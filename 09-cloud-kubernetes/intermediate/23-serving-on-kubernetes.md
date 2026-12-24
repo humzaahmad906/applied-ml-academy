@@ -263,7 +263,7 @@ The sign for KServe is repetition, not size. If you maintain one good Deployment
 
 Four pods run the same language model. A Service sends each request to any of them. Why is that a waste?
 
-**The waste, by hand.** (Example numbers, ours.) A conversation has 6,000 tokens of history and a new question of 200. The pod that answered last time still holds the history in its **prefix cache** (lesson [6.29](../../06-llms-from-scratch/intermediate/29-serving-internals.md)), so it reads 200 tokens. Any other pod reads 6,200, which is 31 times more. A blind choice hits the right pod one time in four:
+**The waste, by hand.** (Example numbers, ours.) A conversation has 6,000 tokens of history and a new question of 200. The pod that answered last time still holds the history in its **prefix cache** (lesson [6.30](../../06-llms-from-scratch/intermediate/30-serving-internals.md)), so it reads 200 tokens. Any other pod reads 6,200, which is 31 times more. A blind choice hits the right pod one time in four:
 
 $$
 0.25 \times 200 + 0.75 \times 6{,}200 = 4{,}700 \text{ tokens on average}

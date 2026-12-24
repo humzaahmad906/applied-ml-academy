@@ -1,11 +1,11 @@
-"""Your alarms for the incident of the final project (lesson 6.41, section 12).
+"""Your alarms for the incident of the final project (lesson 6.44, section 12).
 
 Tried on a CPU on 25 December 2026 only with `incident.py --tiny` (the small model and made-up data of
-lesson 6.37); not yet on the project's own model and tokens.
+lesson 6.40); not yet on the project's own model and tokens.
 
 Write your rules here before you plant a fault. incident.py calls alarms(log) on every run.
 
-The log is a list of rows, one per step, written by logged_train of lesson 6.37. Every value is from
+The log is a list of rows, one per step, written by logged_train of lesson 6.40. Every value is from
 before the update of that step, except update_ratio. The columns:
 
     step             the step number, from 1
@@ -37,6 +37,6 @@ def alarms(log):
             found.append((log[i]["step"], f"gradient norm {norms[i]:.3g} is above 5 x {middle:.3g}, "
                                           f"its middle value of the last {WINDOW} steps"))
         ringing = now
-    # Warning: this one rule does not find every fault of lesson 6.37. Several of them leave the gradient
+    # Warning: this one rule does not find every fault of lesson 6.40. Several of them leave the gradient
     # norm alone and show only in another column. Add your own rules here, at most four more.
     return found

@@ -12,7 +12,7 @@
 
 | | |
 | --- | --- |
-| Start here | [6.32 From a Vague Goal to a Run Plan](32-from-goal-to-run-plan.md) |
+| Start here | [6.33 From a Vague Goal to a Run Plan](33-from-goal-to-run-plan.md) |
 | Size | 12 lessons, 1 of them a project. About 28 hours for the lessons, plus training, and 4 to 5 days for the project |
 | Before you start | The [Intermediate](../intermediate/README.md) level, or a job in which you train, tune or serve language models |
 | Tools used | PyTorch, NumPy. Small simulations for what needs a cluster. The ideas of expert parallelism, state space models, verifiers and asynchronous RL |
@@ -25,23 +25,23 @@ You train, tune or serve language models at work, or you finished Intermediate. 
 
 **Start here if you can** test a change against seed noise, profile a training step, explain bits per byte and a scaling law, work out the memory of training with ZeRO or FSDP, write down the KL-regularised objective of post-training, and explain a paged KV cache.
 
-You do not have to read all twelve lessons in a row. 6.33 to 6-NEW-3 are the architecture options and belong together; 6.38 and 6.39 belong together. The final project needs 6.32 and 6.37, and the models of Projects 1 and 2.
+You do not have to read all twelve lessons in a row. 6.34 to 6.39 are the architecture options and belong together; 6.41 and 6.42 belong together. The final project needs 6.33 and 6.40, and the models of Projects 1 and 2.
 
 <a id="lessons"></a>
 ## Lessons
 
-- 6.32 [From a Vague Goal to a Run Plan](32-from-goal-to-run-plan.md): a measure, options, a budget, gates and objections, on one page. About 2.5 hours
-- 6.33 [Mixture of Experts](33-mixture-of-experts.md): many more weights at the same cost per token, and the router that collapses. About 2.5 hours, plus training
-- 6.34 [Before Attention: Recurrent Networks, LSTM and Seq2seq](34-recurrent-networks.md): why recurrence forgot and why it was slow. About 2.5 hours, plus training
-- 6.35 [Linear Attention, State Space Models and Hybrids](35-hybrids.md): a memory that never grows, and what it cannot recall. About 2.5 hours
-- 6.36 [Sparse Attention and New Residual Paths](36-sparse-attention-and-new-residuals.md): what has been shown and what has only been claimed. About 2.5 hours
-- 6-NEW-2 [Diffusion Language Models](NEW-2-diffusion-language-models.md): fill a whole block of blanks at once, and repair it. About 2 hours
-- 6-NEW-3 [Open Models Side by Side](NEW-3-open-models-side-by-side.md): eight models from 2026, placed with seven questions. About 2 hours
-- 6.37 [When a Long Run Goes Wrong](37-when-a-long-run-goes-wrong.md): logs, alarms, replays, and the decision in the first hour. About 3 hours
-- 6.38 [Reasoning Models and Test-Time Compute](38-reasoning-models.md): voting, verifiers and RL with checkable rewards. About 2 hours
-- 6.39 [Inside an RL Run: Rollouts, Judges and Stale Weights](39-inside-an-rl-run.md): the RL loop as a system, where time and bugs hide. About 3 hours
-- 6.40 [Looking Inside a Model](40-looking-inside-a-model.md): probes, the logit lens, patching and sparse autoencoders. About 3 hours
-- 6.41 **[Final Project: The Best Model for a Fixed Budget](41-final-project.md)**: a defended plan, a size search, a shrunk model, and a run that goes wrong. Four to five days
+- 6.33 [From a Vague Goal to a Run Plan](33-from-goal-to-run-plan.md): a measure, options, a budget, gates and objections, on one page. About 2.5 hours
+- 6.34 [Mixture of Experts](34-mixture-of-experts.md): many more weights at the same cost per token, and the router that collapses. About 2.5 hours, plus training
+- 6.35 [Before Attention: Recurrent Networks, LSTM and Seq2seq](35-recurrent-networks.md): why recurrence forgot and why it was slow. About 2.5 hours, plus training
+- 6.36 [Linear Attention, State Space Models and Hybrids](36-hybrids.md): a memory that never grows, and what it cannot recall. About 2.5 hours
+- 6.37 [Sparse Attention and New Residual Paths](37-sparse-attention-and-new-residuals.md): what has been shown and what has only been claimed. About 2.5 hours
+- 6.38 [Diffusion Language Models](38-diffusion-language-models.md): fill a whole block of blanks at once, and repair it. About 2 hours
+- 6.39 [Open Models Side by Side](39-open-models-side-by-side.md): eight models from 2026, placed with seven questions. About 2 hours
+- 6.40 [When a Long Run Goes Wrong](40-when-a-long-run-goes-wrong.md): logs, alarms, replays, and the decision in the first hour. About 3 hours
+- 6.41 [Reasoning Models and Test-Time Compute](41-reasoning-models.md): voting, verifiers and RL with checkable rewards. About 2 hours
+- 6.42 [Inside an RL Run: Rollouts, Judges and Stale Weights](42-inside-an-rl-run.md): the RL loop as a system, where time and bugs hide. About 3 hours
+- 6.43 [Looking Inside a Model](43-looking-inside-a-model.md): probes, the logit lens, patching and sparse autoencoders. About 3 hours
+- 6.44 **[Final Project: The Best Model for a Fixed Budget](44-final-project.md)**: a defended plan, a size search, a shrunk model, and a run that goes wrong. Four to five days
 
 <a id="the-model"></a>
 ## The course model in one page
@@ -71,7 +71,7 @@ All lessons use one small model, trained on **TinyStories** with a byte-level BP
 | IsoFLOP, tokens per parameter | sizes compared at equal compute; the split of a budget | [6.21](../intermediate/21-scaling-laws.md) |
 | ZeRO, FSDP | training state split across GPUs | [6.24](../intermediate/24-many-gpus.md) |
 | KL-regularised objective | reward minus $\beta$ times the distance from the reference model | [6.25](../intermediate/25-post-training-theory.md) |
-| paged cache, prefill, decode | the cache in fixed blocks; reading the prompt, writing one token at a time | [6.29](../intermediate/29-serving-internals.md) |
+| paged cache, prefill, decode | the cache in fixed blocks; reading the prompt, writing one token at a time | [6.30](../intermediate/30-serving-internals.md) |
 
 <a id="check"></a>
 ## Check yourself before you start
@@ -127,13 +127,13 @@ Run the same input through both implementations and compare layer by layer: RoPE
 <details>
 <summary>9. Why does a server keep the KV cache in fixed-size blocks?</summary>
 
-So that memory is not reserved for answers that may never be written, and so that a shared beginning can be stored once. Gap: lesson [6.29](../intermediate/29-serving-internals.md).
+So that memory is not reserved for answers that may never be written, and so that a shared beginning can be stored once. Gap: lesson [6.30](../intermediate/30-serving-internals.md).
 </details>
 
 <details>
 <summary>10. Speculative decoding with greedy sampling changed one word of the output. Is that a fair price for the speed?</summary>
 
-No. With the right accept rule the text is exactly the same. A difference is a bug, usually when a rejected guess is rolled back. Gap: lesson [6.30](../intermediate/30-speculative-decoding.md).
+No. With the right accept rule the text is exactly the same. A difference is a bug, usually when a rejected guess is rolled back. Gap: lesson [6.31](../intermediate/31-speculative-decoding.md).
 </details>
 
 If you miss one or two, read the lessons that are named. If you miss four or more, take [Intermediate](../intermediate/README.md) first. It is faster than reading Advanced twice.

@@ -90,7 +90,7 @@ def tune():
         for chat, (_, _, truth) in zip(chats(SHORT, s["train"]), s["train"]):
             e = encode(chat + [{"role": "assistant", "content": json.dumps(truth)}], model.tok)
             items.append((e["input_ids"], e["labels"]))
-        model.model.float()                 # train in 32 bits, as in lesson 7.30
+        model.model.float()                 # train in 32 bits, as in lesson 7.31
         add_lora(model.model, RANK, ALPHA)
         losses, seconds = fit(model.model, items, rate, epochs=EPOCHS)
         model.model.eval()

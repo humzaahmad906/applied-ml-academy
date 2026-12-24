@@ -288,7 +288,7 @@ This prints the report without the name of the fault. Write down your answer *an
 
 **Rare faults.** One broken image in a million does not show up in the first batch. Log the loss and the gradient norm at every step, and save the row numbers of any batch with an extreme value. Then you can run exactly that batch again.
 
-**Passing all checks is not success.** They do not show a leak between training and test rows, or a test set that is easier than real life. For faults that are typical for language models, such as wrong masks and lost end tokens, see [lesson 7.32](../../07-llm-applications/advanced/32-the-training-run.md).
+**Passing all checks is not success.** They do not show a leak between training and test rows, or a test set that is easier than real life. For faults that are typical for language models, such as wrong masks and lost end tokens, see [lesson 7.33](../../07-llm-applications/advanced/33-the-training-run.md).
 
 In daily work, put checks 2 and 3, gradient growth and disagreement into your test suite as small tests on made-up data. They run in seconds on a CPU. [Project 5.21](21-project-trainer.md) asks for that.
 

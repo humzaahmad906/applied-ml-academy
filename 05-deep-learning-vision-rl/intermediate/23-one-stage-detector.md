@@ -221,7 +221,7 @@ To tell them apart, compare AP50 with AP50-95. If AP50 holds and the average fal
 
 ## 8. Other families
 
-Your detector gives every object to a *place*. Two other families give it to a *proposal* or to a *slot*. Lesson [5-NEW-1](NEW-1-detector-families.md) builds on this one and compares them.
+Your detector gives every object to a *place*. Two other families give it to a *proposal* or to a *slot*. Lesson [5.24](24-detector-families.md) builds on this one and compares them.
 
 ## 9. A detector you did not train
 
@@ -272,7 +272,7 @@ found = detector(image, candidate_labels=["a photo of a dog", "a photo of a harn
 
 This needs `transformers` and downloads the weights the first time. Ask for something that is in the photo, then for something that is *not*. A box for the second is the error to worry about.
 
-Models differ in where text and picture meet. OWL-ViT keeps them apart until the last product, so the vectors of your words can be stored. [Grounding DINO](https://arxiv.org/abs/2303.05499) mixes them inside the network and also accepts phrases that describe one particular object. [YOLOE](https://arxiv.org/abs/2503.07465) aims at speed and folds the text part into its weights before use. SAM 3 from [lesson 5.24](24-segmentation.md) returns masks for a phrase. Licences differ, so read them.
+Models differ in where text and picture meet. OWL-ViT keeps them apart until the last product, so the vectors of your words can be stored. [Grounding DINO](https://arxiv.org/abs/2303.05499) mixes them inside the network and also accepts phrases that describe one particular object. [YOLOE](https://arxiv.org/abs/2503.07465) aims at speed and folds the text part into its weights before use. SAM 3 from [lesson 5.25](25-segmentation.md) returns masks for a phrase. Licences differ, so read them.
 
 **Four traps when you test one:**
 
@@ -333,7 +333,7 @@ That decode undoes encode, on a box that is off the diagonal and not square. The
 - Nearly all cells are empty, and their small losses add up. Focal loss makes easy cells cheap, and a starting bias of -4.595 removes the first flood.
 - An open-vocabulary detector gets its class vectors from a text encoder. Test it with words that are not in the photo.
 
-**Next: [5-NEW-1 Detectors Today](NEW-1-detector-families.md).** Two boots stand close together, and NMS deletes one. We look at the families that solve this in another way.
+**Next: [5.24 Detectors Today: One Stage, Two Stages, or a Set](24-detector-families.md).** Two boots stand close together, and NMS deletes one. We look at the families that solve this in another way.
 
 ## Further reading
 

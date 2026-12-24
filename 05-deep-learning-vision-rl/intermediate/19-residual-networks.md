@@ -209,7 +209,7 @@ weights. Two 3x3 convolutions at 256 channels would need $2 \times 256 \times 25
 
 ### ConvNeXt: a block that learned from transformers
 
-Vision transformers ([lesson 5.25](25-vision-transformers.md)) overtook networks like ResNet-50. Is a transformer better because of attention, or because of everything around it?
+Vision transformers ([lesson 5.26](26-vision-transformers.md)) overtook networks like ResNet-50. Is a transformer better because of attention, or because of everything around it?
 
 The authors of [ConvNeXt (2022)](https://arxiv.org/abs/2201.03545) tested this (paper read on 25 December 2026). They first trained a plain ResNet-50 with a modern recipe. Its ImageNet accuracy rose from 76.1% to 78.8% with no change to the network at all. Then they changed one thing at a time. Three changes concern the block:
 

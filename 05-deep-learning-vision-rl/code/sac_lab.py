@@ -1,4 +1,4 @@
-"""Lab for lesson 5.31: continuous actions, from DDPG to SAC.
+"""Lab for lesson 5.32: continuous actions, from DDPG to SAC.
 
 Tried while writing: `sums`, and short single runs of SAC, the plain variant and PPO, to see
 that the code works. The full comparison and the library command have not been run.
@@ -234,7 +234,7 @@ def value_gap(actor, critics, episodes=50, gamma=0.99, seed=60_000):
 
 def train_ppo(seed, steps, rate=1e-3, n_envs=8, n_steps=200, epochs=10, batch_size=64,
               gamma=0.95, lam=0.95):
-    """The PPO of lesson 5.30 with a bell curve in place of a softmax."""
+    """The PPO of lesson 5.31 with a bell curve in place of a softmax."""
     set_seed(seed)
     env = Pendulum(n_envs, seed)
     mean, critic = mlp(env.obs_size, env.action_size), mlp(env.obs_size, 1)

@@ -40,7 +40,7 @@ $$
 o_t = \sum_{j \le t} w_{tj}\, v_j, \qquad w_{tj} \ge 0, \qquad \sum_{j \le t} w_{tj} = 1
 $$
 
-Attention is a rule for choosing $w_{tj}$. It was first added to recurrent translation models, so that they could look back at the input sentence. In 2017, ["Attention Is All You Need"](https://arxiv.org/abs/1706.03762) removed the recurrent part and kept the attention. [Lesson 6.34](../advanced/34-recurrent-networks.md) builds those older models.
+Attention is a rule for choosing $w_{tj}$. It was first added to recurrent translation models, so that they could look back at the input sentence. In 2017, ["Attention Is All You Need"](https://arxiv.org/abs/1706.03762) removed the recurrent part and kept the attention. [Lesson 6.35](../advanced/35-recurrent-networks.md) builds those older models.
 
 ## 2. Query, key and value
 

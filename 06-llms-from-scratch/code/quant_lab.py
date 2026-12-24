@@ -1,4 +1,4 @@
-"""Lesson 6.28: quantised inference. The lab in this file has not been run on a trained model yet.
+"""Lesson 6.29: quantised inference. The lab in this file has not been run on a trained model yet.
 
     python code/quant_lab.py check
     python code/quant_lab.py sizes

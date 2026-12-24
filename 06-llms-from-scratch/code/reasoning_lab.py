@@ -1,6 +1,6 @@
 """The simulations have not been run yet: only the hand sums and small toy inputs were tried.
 
-Lesson 6.38, reasoning models and test-time compute. No model is needed.
+Lesson 6.41, reasoning models and test-time compute. No model is needed.
 
     python code/reasoning_lab.py maths
     python code/reasoning_lab.py vote

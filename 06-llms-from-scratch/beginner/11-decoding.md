@@ -293,7 +293,7 @@ Where to start:
 | Pulling out fields, labels, short facts | Greedy | One right answer, and the same output each time |
 | Translation by a model built for it | Small beam, divided by length | Few right answers, and search helps |
 | Stories, chat | Temperature 0.7 to 1 with top-p or min-p | Text needs some surprise |
-| Many different tries, then pick the best | Temperature near 1 | Equal tries are worth nothing (lesson 6.38) |
+| Many different tries, then pick the best | Temperature near 1 | Equal tries are worth nothing (lesson 6.41) |
 
 ## 9. Where it breaks
 

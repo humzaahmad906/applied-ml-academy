@@ -1,4 +1,4 @@
-"""LoRA from scratch. This script has not been run yet, so lesson 7.30 quotes no results from it.
+"""LoRA from scratch. This script has not been run yet, so lesson 7.31 quotes no results from it.
 
 python code/lora_lab.py check      the layer against hand-worked gradients, a merge, and the peft library (seconds)
 python code/lora_lab.py count      the parameter counts (downloads the model config only)
@@ -6,7 +6,7 @@ python code/lora_lab.py            check, count, 16 training runs, the SVD of a 
                               Runs saved in results/lora_runs/ are reused. Delete them to train again.
 python code/lora_lab.py report     the tables, from the saved runs
 
-The data, the prompt format and the scoring come from lesson 7.29 (sft_data_lab.py).
+The data, the prompt format and the scoring come from lesson 7.30 (sft_data_lab.py).
 """
 import copy
 import json

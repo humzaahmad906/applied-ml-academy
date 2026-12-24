@@ -1,4 +1,4 @@
-"""The steps of the final project (lesson 4.40). Set your choices in choices.py first.
+"""The steps of the final project (lesson 4.41). Set your choices in choices.py first.
 
 Tried on 24 December 2026, only to check that every step works.
 

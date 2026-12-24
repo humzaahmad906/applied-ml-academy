@@ -170,7 +170,7 @@ There is a cost. When a new request joins, its prompt must be read, and the othe
 
 A vision model (lesson 7.23) first runs an **image encoder**, before it can read the prompt. So the first token now waits for three things: encoding, reading and one writing step. On a shared GPU, a user who sends ten pages also holds up users who only typed a line.
 
-Large services can move this job to machines of its own. [Lesson 6.29](../../06-llms-from-scratch/intermediate/29-serving-internals.md) splits reading from writing in the same way, and there the cache that must travel is large. How much must travel here? Take [Qwen3-VL-8B](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/blob/main/config.json), whose language part has the same sizes as our Qwen3-8B, and a page of 832 tokens. The encoder hands over 4,096 numbers for each token. This model also passes on results from three earlier encoder layers, so four such vectors:
+Large services can move this job to machines of its own. [Lesson 6.30](../../06-llms-from-scratch/intermediate/30-serving-internals.md) splits reading from writing in the same way, and there the cache that must travel is large. How much must travel here? Take [Qwen3-VL-8B](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/blob/main/config.json), whose language part has the same sizes as our Qwen3-8B, and a page of 832 tokens. The encoder hands over 4,096 numbers for each token. This model also passes on results from three earlier encoder layers, so four such vectors:
 
 $$
 832 \times 4 \times 4096 \times 2 \text{ bytes} = 27.3 \text{ MB}

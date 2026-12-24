@@ -37,8 +37,8 @@ Take the check below. If you miss one or two questions, do the lessons that are 
 | 11.14 | [4.17 Explanations and Fairness](../../04-machine-learning/intermediate/17-explanations-and-fairness.md) |
 | 11.16, 11.17, 11.21 | [7.5 Build the Test First](../../07-llm-applications/beginner/05-build-the-test-first.md) and [7.18 Serving and Cost](../../07-llm-applications/intermediate/18-serving-and-cost.md) |
 | 11.18 | [1.31 Protecting a Service](../../01-python-software-engineering/intermediate/31-protecting-a-service.md) |
-| 11.20 | [7.26 Document Reader](../../07-llm-applications/intermediate/26-project-document-reader.md) |
-| 11.22, 11.23 | [7.36 Did It Get Better?](../../07-llm-applications/advanced/36-did-it-get-better.md) |
+| 11.20 | [7.27 Document Reader](../../07-llm-applications/intermediate/27-project-document-reader.md) |
+| 11.22, 11.23 | [7.37 Did It Get Better?](../../07-llm-applications/advanced/37-did-it-get-better.md) |
 
 **No machine learning yet?** Read 11.9, 11.18, 11.22 and 11.23 now. They are about any system. The rest can wait until you have done courses 4 and 7.
 

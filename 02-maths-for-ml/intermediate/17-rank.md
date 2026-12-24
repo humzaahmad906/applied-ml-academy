@@ -170,7 +170,7 @@ An $m \times n$ matrix holds $mn$ numbers. The two factors hold $rm + rn = r(m +
 
 It is not always a saving. Our $3 \times 3$ example at rank 2 needs $2 \times 6 = 12$ numbers to replace 9. The factors win only when $r < mn/(m+n)$.
 
-You can also *force* a low rank: choose two thin matrices and train only them. A product with a middle size of $r$ can never have a rank above $r$. That is how [LoRA in lesson 7.30](../../07-llm-applications/advanced/30-lora.md) changes a large weight matrix with few numbers.
+You can also *force* a low rank: choose two thin matrices and train only them. A product with a middle size of $r$ can never have a rank above $r$. That is how [LoRA in lesson 7.31](../../07-llm-applications/advanced/31-lora.md) changes a large weight matrix with few numbers.
 
 ## 6. None, one or many
 

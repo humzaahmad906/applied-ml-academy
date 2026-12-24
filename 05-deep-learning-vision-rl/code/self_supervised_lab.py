@@ -1,4 +1,4 @@
-"""Lesson 5.35: learn from pictures without labels, then test what was learned.
+"""Lesson 5.36: learn from pictures without labels, then test what was learned.
 
 Tried on a CPU: --check, --collapse, and the pretraining, probe and fine-tuning
 functions on a few small random pictures. The Fashion-MNIST lab (--quick and the

@@ -13,7 +13,7 @@ By the end you will be able to:
 - test a pretrained forecaster on data that it cannot have seen
 - say when boosting or a naive forecast is the better choice
 
-**You need:** lessons [4.21](../intermediate/21-testing-a-forecast.md), [4.24](../intermediate/24-boosting-for-forecasts.md) and [4.25](../intermediate/25-forecast-ranges.md). **This lesson needs another course.** It uses neural networks in PyTorch, which are taught in lessons [5.2](../../05-deep-learning-vision-rl/beginner/02-one-neuron.md) to [5.6](../../05-deep-learning-vision-rl/beginner/06-training-loop.md). If they are new to you, go on to [4.39](39-reviewing-the-work-of-others.md) and come back later. Nothing after this lesson needs it. **Time:** about 3 hours with the lab.
+**You need:** lessons [4.21](../intermediate/21-testing-a-forecast.md), [4.24](../intermediate/24-boosting-for-forecasts.md) and [4.25](../intermediate/25-forecast-ranges.md). **This lesson needs another course.** It uses neural networks in PyTorch, which are taught in lessons [5.2](../../05-deep-learning-vision-rl/beginner/02-one-neuron.md) to [5.6](../../05-deep-learning-vision-rl/beginner/06-training-loop.md). If they are new to you, go on to [4.40](40-reviewing-the-work-of-others.md) and come back later. Nothing after this lesson needs it. **Time:** about 3 hours with the lab.
 
 The code is in [`code/neural_forecast_lab.py`](../code/neural_forecast_lab.py).
 
@@ -54,7 +54,7 @@ Two rules from lesson 4.21 stay. A window whose input *or target* touches the te
 
 The last layer has 28 outputs, one per day ahead. So the network is the direct method of lesson 4.24: no forecast is fed back. But it is *one* model, whose 28 outputs share everything below the last layer.
 
-The other way is **DeepAR** ([Salinas and others](https://arxiv.org/abs/1704.04110)), a recurrent network ([lesson 6.34](../../06-llms-from-scratch/advanced/34-recurrent-networks.md)). It forecasts a distribution for tomorrow, draws a value from it, feeds that back and goes on. Drawing many paths avoids the trap of lesson 4.24, where an average day was fed back as if it were a real one. Whole paths also answer questions such as "will stock run out at any time this month?"
+The other way is **DeepAR** ([Salinas and others](https://arxiv.org/abs/1704.04110)), a recurrent network ([lesson 6.35](../../06-llms-from-scratch/advanced/35-recurrent-networks.md)). It forecasts a distribution for tomorrow, draws a value from it, feeds that back and goes on. Drawing many paths avoids the trap of lesson 4.24, where an average day was fed back as if it were a real one. Whole paths also answer questions such as "will stock run out at any time this month?"
 
 ## 3. Start with a straight line
 
@@ -103,7 +103,7 @@ The paper's scores come from **180 models**, combined by their median. Networks 
 
 A transformer compares every input with every other one (lesson [6.6](../../06-llms-from-scratch/beginner/06-attention-by-hand.md)). With one token per day, 56 days give $56^2 = 3{,}136$ pairs. And one day alone says little without its neighbours.
 
-**PatchTST** ([Nie and others](https://arxiv.org/abs/2211.14730)) cuts the series into pieces, called **patches**, and makes each piece one token. [Lesson 5.25](../../05-deep-learning-vision-rl/intermediate/25-vision-transformers.md) does the same with squares of a picture.
+**PatchTST** ([Nie and others](https://arxiv.org/abs/2211.14730)) cuts the series into pieces, called **patches**, and makes each piece one token. [Lesson 5.26](../../05-deep-learning-vision-rl/intermediate/26-vision-transformers.md) does the same with squares of a picture.
 
 **By hand.** With patches of 7 days that do not overlap, 56 days give $56/7 = 8$ tokens and $8^2 = 64$ pairs. That is 49 times fewer. A token is now a whole week, with its shape. (In the paper, patches overlap.)
 
@@ -320,7 +320,7 @@ When its training data ended, whether the dataset was in it, and whether other s
 - Always include seasonal naive, a linear layer and boosting. For a pretrained model, test on days after its training data ended.
 - Pretrained forecasters differ in four things: the token, attention along time, attention across series, and one step or many.
 
-**Next: [4.NEW-1 Tables Without Training](NEW-1-tables-without-training.md).** The forecasters of section 9 were trained once and then used on any series. The same idea now works for ordinary tables.
+**Next: [4.39 Tables Without Training: TabPFN and Its Family](39-tables-without-training.md).** The forecasters of section 9 were trained once and then used on any series. The same idea now works for ordinary tables.
 
 ## Further reading
 

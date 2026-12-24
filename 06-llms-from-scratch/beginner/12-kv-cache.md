@@ -234,7 +234,7 @@ $$
 
 The id of a token takes 2 bytes. Its place in the cache takes 3,072 times as much. For our model the full cache is still small next to the weights ($5{,}868{,}800 \times 2 = 11.7$ MB). But the weights are stored once, and every text that is being written needs its own cache. Lesson 7.18 does the sum for Qwen3-8B, which needs 147,456 bytes per token, and shows how this decides the number of users on a GPU.
 
-Look at the formula again. The vocabulary, the width of the feed-forward part and the number of *query* heads are not in it. To make the cache smaller you can use fewer key-value heads (lesson 6.17), fewer bytes per number ([lesson 6.28](../intermediate/28-quantised-inference.md)), or keep fewer tokens.
+Look at the formula again. The vocabulary, the width of the feed-forward part and the number of *query* heads are not in it. To make the cache smaller you can use fewer key-value heads (lesson 6.17), fewer bytes per number ([lesson 6.29](../intermediate/29-quantised-inference.md)), or keep fewer tokens.
 
 ### How it grows
 
@@ -259,7 +259,7 @@ def update(self, k, v):
     return self.k[:, :, :end], self.v[:, :, :end]
 ```
 
-This is `FixedLayerCache` in the lab file. It trades one cost for another: a text that ends after 20 tokens has still reserved room for all 256. [Lesson 6.29](../intermediate/29-serving-internals.md) gives out memory in small pages, which avoids both costs.
+This is `FixedLayerCache` in the lab file. It trades one cost for another: a text that ends after 20 tokens has still reserved room for all 256. [Lesson 6.30](../intermediate/30-serving-internals.md) gives out memory in small pages, which avoids both costs.
 
 ## 9. The lab: when does the gain appear?
 
@@ -296,9 +296,9 @@ In `transformers`, `generate` uses a cache by default. `use_cache=False` turns i
 - With *learned positions*, no. Every remaining token moves one place to the left and gets a new position vector, so the whole cache is wrong.
 - With *RoPE*, the distances between the remaining tokens stay the same, so the program runs. But it is not the same as reading the shorter text from scratch. The old keys and values were computed when the dropped tokens were still visible, and they carry traces of them. [Xiao and others](https://arxiv.org/abs/2309.17453) (2023) also found that simply dropping the first tokens ruins the text, because models put a lot of attention on them. Keeping those few and a window of recent tokens repaired most of it.
 
-**2. An earlier token changes.** Change token 5, and by the proof in section 2 everything from position 5 on is invalid. Positions 1 to 4 are still good. This is why servers can share the cache of a common beginning, and only of a beginning (lesson 6.29).
+**2. An earlier token changes.** Change token 5, and by the proof in section 2 everything from position 5 on is invalid. Positions 1 to 4 are still good. This is why servers can share the cache of a common beginning, and only of a beginning (lesson 6.30).
 
-**3. Going back.** Sometimes we want to remove the last few tokens, for example when a guess is rejected in [lesson 6.30](../intermediate/30-speculative-decoding.md). Cut the last rows from $k$ and $v$ and reduce the count. Forget the count, and trap 2 is back.
+**3. Going back.** Sometimes we want to remove the last few tokens, for example when a guess is rejected in [lesson 6.31](../intermediate/31-speculative-decoding.md). Cut the last rows from $k$ and $v$ and reduce the count. Forget the count, and trap 2 is back.
 
 **4. Texts of different lengths in one batch.** The shorter ones need padding. Then the mask must hide the padding, and each text needs its own positions. `generate` avoids this by writing one text at a time.
 

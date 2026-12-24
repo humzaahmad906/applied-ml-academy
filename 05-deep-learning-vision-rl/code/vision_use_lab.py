@@ -1,4 +1,4 @@
-"""Lesson 5.27: a vision model behind a camera. Pixels, boxes, time, slices, a new camera.
+"""Lesson 5.28: a vision model behind a camera. Pixels, boxes, time, slices, a new camera.
 
     python code/vision_use_lab.py hand                   # the sums of the lesson, in seconds
     python code/vision_use_lab.py queue                  # pictures that wait, and the time of SmallCNN here

@@ -1,4 +1,4 @@
-"""Lesson 5.36: from flat pictures to 3D. Hand sums, a photo's depth, and a scene in a flat world.
+"""Lesson 5.37: from flat pictures to 3D. Hand sums, a photo's depth, and a scene in a flat world.
 
 What was tried: `hand` passes, and `flat --quick` was run on a CPU to see that the code
 works. The full `flat` lab and `photo` have not been run.

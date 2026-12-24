@@ -170,7 +170,7 @@ And how far does each voter see? 10x10 pixels, from section 3. So `SmallCNN` nev
 
 For ten kinds of clothes, patches may be enough. If the parts are the same and only their arrangement differs, they are not. The cure is a larger field before the average, which means more layers. That is the plan of [lesson 5.19](../intermediate/19-residual-networks.md).
 
-**What it destroys.** Take a map that is 1 in the top left cell and 0 elsewhere, and another that is 1 in the bottom right cell. Both have the mean $1/49$. After averaging they are the same number, and no later layer can tell them apart. For "is there a boot?" that is what we want. For "where is the boot?" it is fatal. Project 5 (lesson [5.33](../intermediate/33-project-agent-that-sees.md)) has an agent that must know where it stands, and it has to flatten for this reason.
+**What it destroys.** Take a map that is 1 in the top left cell and 0 elsewhere, and another that is 1 in the bottom right cell. Both have the mean $1/49$. After averaging they are the same number, and no later layer can tell them apart. For "is there a boot?" that is what we want. For "where is the boot?" it is fatal. Project 5 (lesson [5.34](../intermediate/34-project-agent-that-sees.md)) has an agent that must know where it stands, and it has to flatten for this reason.
 
 ## 6. From LeNet to VGG
 
@@ -262,7 +262,7 @@ The two should agree. If the measured width is smaller, some ReLUs may have been
 
 ## 9. Where it breaks
 
-**Small things disappear.** An object 3 pixels wide on the input is less than one cell wide after two pools. Its signal is mixed with the background around it. If you look for small objects, shrink later, or keep the early, large maps and use them too. [Lesson 5.24](../intermediate/24-segmentation.md) does the second.
+**Small things disappear.** An object 3 pixels wide on the input is less than one cell wide after two pools. Its signal is mixed with the background around it. If you look for small objects, shrink later, or keep the early, large maps and use them too. [Lesson 5.25](../intermediate/25-segmentation.md) does the second.
 
 **Odd sizes.** Pooling a map of 7x7 with size 2 gives 3x3, and the last row and column are dropped without a word. If something important sits on that side of your pictures, it is gone. Pad the input to a size that divides evenly.
 

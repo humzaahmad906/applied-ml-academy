@@ -46,13 +46,13 @@ Take the check below. If you miss one or two questions, read the lessons that ar
 - 6.25 [From Base Model to Assistant: the Theory](25-post-training-theory.md): preferences, the KL objective and reward hacking. About 2 hours
 - 6.26 [Distillation](26-distillation.md): a small model taught by a large one. About 2 hours, plus training
 - 6.27 [Open a Released Model and Prove It Matches](27-open-a-released-model.md): config, safetensors, the name map and a parity ladder. About 2.5 hours
-- 6-NEW-1 [What Changed Since GPT-2: Six Models on One Drawing](NEW-1-what-changed-since-gpt-2.md): seven questions, one drawing, and gpt-oss-20b counted to the last weight. About 2 hours
-- 6.28 [Quantised Inference](28-quantised-inference.md): 8 and 4 bits, GPTQ, AWQ and the cache. About 2 hours
-- 6.29 [Serving Internals](29-serving-internals.md): pages, shared prefixes, and prefill against decode. About 2 hours
-- 6.30 [Speculative Decoding and Multi-Token Prediction](30-speculative-decoding.md): guess ahead without changing the text. About 2 hours
-- 6.31 **[Project 3: A Small Inference Engine](31-project-inference-engine.md)**: batching and a paged cache, proved against one-at-a-time decoding. Two to three days
+- 6.28 [What Changed Since GPT-2: Six Models on One Drawing](28-what-changed-since-gpt-2.md): seven questions, one drawing, and gpt-oss-20b counted to the last weight. About 2 hours
+- 6.29 [Quantised Inference](29-quantised-inference.md): 8 and 4 bits, GPTQ, AWQ and the cache. About 2 hours
+- 6.30 [Serving Internals](30-serving-internals.md): pages, shared prefixes, and prefill against decode. About 2 hours
+- 6.31 [Speculative Decoding and Multi-Token Prediction](31-speculative-decoding.md): guess ahead without changing the text. About 2 hours
+- 6.32 **[Project 3: A Small Inference Engine](32-project-inference-engine.md)**: batching and a paged cache, proved against one-at-a-time decoding. Two to three days
 
-The order follows the work. First you learn to test a change (6.14), then to make the model fast (6.15 to 6.17), then you test five claims from papers in Project 2. Then you score models and reason about scale (6.20 to 6.24), turn a base model into an assistant (6.25, 6.26), and serve a model (6.27 to 6.30). Project 3 puts serving together.
+The order follows the work. First you learn to test a change (6.14), then to make the model fast (6.15 to 6.17), then you test five claims from papers in Project 2. Then you score models and reason about scale (6.20 to 6.24), turn a base model into an assistant (6.25, 6.26), and serve a model (6.27 to 6.31). Project 3 puts serving together.
 
 <a id="the-model"></a>
 ## The course model in one page

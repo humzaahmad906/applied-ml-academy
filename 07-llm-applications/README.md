@@ -32,7 +32,7 @@ A language model can write an answer to almost anything. The job is to build a p
 | --- | --- | --- | --- |
 | Start here if you can | write Python and call a web API | build a small assistant on documents, and put a range on its score | improve, price, watch and repair such a product |
 | You learn to | build a small assistant and test it | run a product that people depend on, also with pictures and sound | decide, set standards, and tune models of your own |
-| Lessons | 7.1 to 7.11 | 7.12 to 7.26 | 7.27 to 7.42 |
+| Lessons | 7.1 to 7.11 | 7.12 to 7.27 | 7.28 to 7.45 |
 | Time | about 22 hours and a project of 1 to 2 days | about 32 hours and 2 projects of a day each | about 38 hours, a project of a day and one of 3 to 4 days. A shorter route takes about 12 hours and the projects |
 | At the end | an assistant for a small shop, held against a pass mark | an assistant on a library, and a reader for receipts | one product, one incident, one defence |
 
@@ -102,26 +102,26 @@ This is a large download, because of PyTorch. You can read lesson 7.1 and do all
 - 7.23 [Inside a VLM: From Pixels to Tokens](intermediate/23-inside-a-vlm.md)
 - 7.24 [Speech: Sound to Text and Back](intermediate/24-speech.md)
 - 7.25 [Reading Documents: OCR, a VLM, or Both?](intermediate/25-reading-documents.md)
-- 7-NEW-3 [Searching Pages as Pictures](intermediate/NEW-3-searching-pages-as-pictures.md)
-- 7.26 **[Project 3: Document Reader](intermediate/26-project-document-reader.md)**
+- 7.26 [Searching Pages as Pictures](intermediate/26-searching-pages-as-pictures.md)
+- 7.27 **[Project 3: Document Reader](intermediate/27-project-document-reader.md)**
 
 ### [Advanced](advanced/README.md)
 
-- 7.27 [From a Vague Request to a Decision](advanced/27-from-request-to-decision.md)
-- 7.28 [An Evaluation Other Teams Can Trust](advanced/28-an-evaluation-others-trust.md)
-- 7.29 [Training Data: Templates, Masks and Leaks](advanced/29-training-data.md)
-- 7.30 [LoRA from Scratch](advanced/30-lora.md)
-- 7.31 [QLoRA and Memory: What Fits on Your GPU](advanced/31-qlora-and-memory.md)
-- 7.32 [The Training Run: Reading a Loss Curve](advanced/32-the-training-run.md)
-- 7.33 [Preference Tuning: DPO](advanced/33-dpo.md)
-- 7.34 [Beyond DPO: IPO, KTO and ORPO](advanced/34-beyond-dpo.md)
-- 7.35 [Checkable Rewards: GRPO](advanced/35-grpo.md)
-- 7.36 [Did It Get Better?](advanced/36-did-it-get-better.md)
-- 7.37 [Run Your Tuned Model Yourself](advanced/37-run-it-yourself.md)
-- 7.38 [Export and Small Devices](advanced/38-export-and-small-devices.md)
-- 7.39 **[Project 4: A Small Model Against a Big Prompt](advanced/39-project-small-model.md)**
-- 7.40 [Other Ways to Build a Vision Model](advanced/40-other-vlm-designs.md)
-- 7-NEW-1 [Comparing Vision-Language Models: Open Any Config and Place It](advanced/NEW-1-comparing-vlms.md)
-- 7-NEW-2 [Models That See, Draw and Speak](advanced/NEW-2-models-that-draw-and-speak.md)
-- 7.41 [Fine-Tuning a VLM: Which Part Should Learn?](advanced/41-fine-tuning-a-vlm.md)
-- 7.42 **[Final Project: Ship One Product](advanced/42-final-project.md)**
+- 7.28 [From a Vague Request to a Decision](advanced/28-from-request-to-decision.md)
+- 7.29 [An Evaluation Other Teams Can Trust](advanced/29-an-evaluation-others-trust.md)
+- 7.30 [Training Data: Templates, Masks and Leaks](advanced/30-training-data.md)
+- 7.31 [LoRA from Scratch](advanced/31-lora.md)
+- 7.32 [QLoRA and Memory: What Fits on Your GPU](advanced/32-qlora-and-memory.md)
+- 7.33 [The Training Run: Reading a Loss Curve](advanced/33-the-training-run.md)
+- 7.34 [Preference Tuning: DPO](advanced/34-dpo.md)
+- 7.35 [Beyond DPO: IPO, KTO and ORPO](advanced/35-beyond-dpo.md)
+- 7.36 [Checkable Rewards: GRPO](advanced/36-grpo.md)
+- 7.37 [Did It Get Better?](advanced/37-did-it-get-better.md)
+- 7.38 [Run Your Tuned Model Yourself](advanced/38-run-it-yourself.md)
+- 7.39 [Export and Small Devices](advanced/39-export-and-small-devices.md)
+- 7.40 **[Project 4: A Small Model Against a Big Prompt](advanced/40-project-small-model.md)**
+- 7.41 [Other Ways to Build a Vision Model](advanced/41-other-vlm-designs.md)
+- 7.42 [Comparing Vision-Language Models: Open Any Config and Place It](advanced/42-comparing-vlms.md)
+- 7.43 [Models That See, Draw and Speak](advanced/43-models-that-draw-and-speak.md)
+- 7.44 [Fine-Tuning a VLM: Which Part Should Learn?](advanced/44-fine-tuning-a-vlm.md)
+- 7.45 **[Final Project: Ship One Product](advanced/45-final-project.md)**

@@ -44,7 +44,7 @@ The decoder looks at the source through **cross-attention**. It is the formula o
 
 Only the mask and one extra attention layer separate the three.
 
-**Who uses it?** The [first transformer](https://arxiv.org/abs/1706.03762) of 2017 was one. [T5](https://arxiv.org/abs/1910.10683) (2019) kept the design: [T5-small](https://huggingface.co/google-t5/t5-small/blob/main/config.json) has 6 layers in each half and width 512. Whisper reads sound with its encoder ([lesson 7.24](../../07-llm-applications/intermediate/24-speech.md)). In 2025 Google turned finished Gemma 2 decoders into encoder-decoders, [T5Gemma](https://arxiv.org/abs/2504.06225). [Lesson 6.34](../advanced/34-recurrent-networks.md) shows where the idea came from.
+**Who uses it?** The [first transformer](https://arxiv.org/abs/1706.03762) of 2017 was one. [T5](https://arxiv.org/abs/1910.10683) (2019) kept the design: [T5-small](https://huggingface.co/google-t5/t5-small/blob/main/config.json) has 6 layers in each half and width 512. Whisper reads sound with its encoder ([lesson 7.24](../../07-llm-applications/intermediate/24-speech.md)). In 2025 Google turned finished Gemma 2 decoders into encoder-decoders, [T5Gemma](https://arxiv.org/abs/2504.06225). [Lesson 6.35](../advanced/35-recurrent-networks.md) shows where the idea came from.
 
 **The price** is two stacks, and the source must be complete before the first word is written. In a chat the text only grows, so a decoder with a cache is simpler. That is one reason why most language models are decoders.
 

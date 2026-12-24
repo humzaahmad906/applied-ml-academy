@@ -1,6 +1,6 @@
 """THE TRUE CAMERA IS IN THIS FILE. Doing the project? Do not read on before `desk.py score`.
 
-Lesson 5.44, the vision door: the camera above the desk, its mix of items, and what changes in the
+Lesson 5.46, the vision door: the camera above the desk, its mix of items, and what changes in the
 week. desk.py uses this file. On 24 December 2026 `hand` and the whole vision door were run with
 the drawn shapes of --toy only. With Fashion-MNIST nothing was run, so nobody has checked there how
 much each change hurts.

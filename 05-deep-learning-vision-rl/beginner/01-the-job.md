@@ -96,8 +96,8 @@ To tell the three jobs of this field apart, ask what each person hands over:
 | Job | Hands over | Lessons |
 |---|---|---|
 | **Deep learning engineer** | networks that train reliably, and the reason when one does not | 5.2 to 5.7, 5.15 to 5.21 |
-| **Computer vision engineer** | decisions from pictures: what is there, where, and how sure are we | 5.8 to 5.11, 5.22 to 5.28, 5.35 to 5.39 |
-| **Reinforcement learning or robot learning engineer** | agents that act, and the worlds in which they practise | 5.12 to 5.14, 5.29 to 5.33, 5.41 and 5.42 |
+| **Computer vision engineer** | decisions from pictures: what is there, where, and how sure are we | 5.8 to 5.11, 5.22 to 5.29, 5.36 to 5.41 |
+| **Reinforcement learning or robot learning engineer** | agents that act, and the worlds in which they practise | 5.12 to 5.14, 5.30 to 5.34, 5.43 and 5.44 |
 
 The borders are not fixed, and the first job is part of the other two. So in an advert, read the tasks and not only the title.
 

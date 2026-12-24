@@ -1,4 +1,4 @@
-"""Lesson 6.39: inside an RL run. `check`, `rollouts`, `hack` and `gap` were run on a laptop CPU on 24 December 2026.
+"""Lesson 6.42: inside an RL run. `check`, `rollouts`, `hack` and `gap` were run on a laptop CPU on 24 December 2026.
 
     python code/rl_system_lab.py check      # the hand sums of the lesson
     python code/rl_system_lab.py rollouts   # how busy are the writers, for several limits on staleness?

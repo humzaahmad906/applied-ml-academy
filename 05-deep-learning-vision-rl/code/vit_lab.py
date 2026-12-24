@@ -1,4 +1,4 @@
-"""Lesson 5.25: a small vision transformer against a CNN. Only --check has been run (25 December 2026).
+"""Lesson 5.26: a small vision transformer against a CNN. Only --check has been run (25 December 2026).
 
     python code/vit_lab.py --check            # hand sums and two proofs, no data, no training
     python code/vit_lab.py --corners          # the two-corner task, data drawn by the script

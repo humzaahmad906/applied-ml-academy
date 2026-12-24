@@ -27,7 +27,7 @@ $$
 
 for $L$ layers, $H_{kv}$ key-value heads of $d_\text{head}$ numbers, at $b$ bytes each. For our model: $2 \times 6 \times 8 \times 32 \times 2 = 6{,}144$ bytes.
 
-Each factor is a lever. Fewer layers makes a weaker model, but not every layer needs a cache of its own (section 6). Fewer bytes per number is quantisation, [lesson 6.28](28-quantised-inference.md). That leaves heads, the numbers per head, and the number of tokens kept.
+Each factor is a lever. Fewer layers makes a weaker model, but not every layer needs a cache of its own (section 6). Fewer bytes per number is quantisation, [lesson 6.29](29-quantised-inference.md). That leaves heads, the numbers per head, and the number of tokens kept.
 
 The obvious fix is to use fewer heads. [Shazeer (2019)](https://arxiv.org/abs/1911.02150), the paper that introduced multi-query attention, tried that first. On English-to-German translation, with parameters held equal, the baseline with 8 heads reached a dev log-perplexity of 1.424. Cutting to 1 head of the same width gave 1.518, worse than every other option in the table. Fewer heads means fewer different things each layer can look at.
 
@@ -210,7 +210,7 @@ The upper layers still ask their own questions; they only stop keeping their own
 
 **A real one.** [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it/blob/main/config.json) has 42 layers in groups of 6: 5 with a window of 512, then 1 full. The last 18 layers borrow. Window layers read the last window layer that has a cache, and full layers the last such full layer. So 20 of 35 window layers and 4 of 7 full layers own a cache. Both shares are $4/7$, so 57% of the memory is left, at any length.
 
-**The second gain is time.** While the model only reads a prompt, the borrowing layers have nothing to store, so most prompt tokens can skip them. [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) (September 2026) builds on this. The lower 20 of its 40 layers read the prompt. The upper 20 take the keys and values for the whole text from the result of layer 20. Only their small windows still need the last tokens of the prompt. The report calls this a causal encoder-decoder. [Lesson 6.36](../advanced/36-sparse-attention-and-new-residuals.md), section 4, gives its bytes per token.
+**The second gain is time.** While the model only reads a prompt, the borrowing layers have nothing to store, so most prompt tokens can skip them. [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) (September 2026) builds on this. The lower 20 of its 40 layers read the prompt. The upper 20 take the keys and values for the whole text from the result of layer 20. Only their small windows still need the last tokens of the prompt. The report calls this a causal encoder-decoder. [Lesson 6.37](../advanced/37-sparse-attention-and-new-residuals.md), section 4, gives its bytes per token.
 
 **What it costs.** The borrowed keys were made for another layer, so the model must be trained this way. You cannot switch it on in a finished model and expect the same text.
 

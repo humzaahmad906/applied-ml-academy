@@ -6,7 +6,7 @@ Our answers are short, so that you can check yourself quickly. They are not text
 
 - Each section starts easy and gets harder. The numbers are section and question.
 - "Assumed" and "example" values are inputs we chose. Prices are from the linked lessons, which give the date and the source.
-- "In lesson 7.29 ..." marks a result or a sum from that lesson. In an interview, quote numbers from your *own* work, or say that they are assumed.
+- "In lesson 7.30 ..." marks a result or a sum from that lesson. In an interview, quote numbers from your *own* work, or say that they are assumed.
 - "More" shows where the idea is taught. Lessons of courses 7 and 11 are linked.
 - For the last section, and for all large questions, mark yourself with the guide in lesson 11.32.
 - Take one section at a time. The "More" lines name the lessons behind each answer. Section 8 is the one for this course.
@@ -60,7 +60,7 @@ It is not a setting. The number of key-value heads is part of the weights. Going
 
 Memory for all 100B: 200 GB at 2 bytes each, before any cache. Work for only 10B, about $2 \times 10^{10}$ operations per token. So it buys capacity without the matching work, and suits large servers with big batches. On a phone it is usually a bad deal: the memory is the limit there, and a dense model that uses all of it is stronger. Expect uneven load too, since a popular expert makes the others wait.
 
-*More: lesson 6.33 (Mixture of experts).*
+*More: lesson 6.34 (Mixture of experts).*
 </details>
 
 <details>
@@ -68,7 +68,7 @@ Memory for all 100B: 200 GB at 2 bytes each, before any cache. Work for only 10B
 
 Exact lookup. Replace the softmax by a product of features and the past fits in a running sum of fixed size. But a head with 32 features cannot return 100 arbitrary facts exactly: its map has rank 32 at most. So the model gets the gist and misses the phone number. The usual repair is a hybrid with a few full attention layers. Ask what those cost: with them the cache still grows, only more slowly.
 
-*More: lesson 6.35 (Linear attention, state space models and hybrids).*
+*More: lesson 6.36 (Linear attention, state space models and hybrids).*
 </details>
 
 <details>
@@ -84,7 +84,7 @@ The positions must stretch by about 31. Position interpolation slows every rotat
 
 Add a term to the scores before the softmax: $QK^\top/\sqrt{d} + B$, where $B$ is a small learned number for "this token lies in a barcode region". Start $B$ at zero, so the model begins unchanged. It costs few weights and you can switch it off to measure its worth. The simple rival is a text marker in the input, or cropping the region. Try those first. If they do as well, do not touch the model. Risk: wrong regions now mislead it with confidence.
 
-*More: lesson 6.6 (Attention by hand), [7.30](../../07-llm-applications/advanced/30-lora.md).*
+*More: lesson 6.6 (Attention by hand), [7.31](../../07-llm-applications/advanced/31-lora.md).*
 </details>
 
 <details>
@@ -102,17 +102,17 @@ Courses 6 and 7.
 <details>
 <summary><b>2.1</b> Your tuned model gives the right answer and then keeps writing. What do you check first?</summary>
 
-The end token. If its label was masked out, or the template never wrote it, the model was never taught to stop. In lesson 7.29, losing that one label took a model from 63% correct to 0%, while the training loss looked perfect. Print one training example with its labels, and look at the last tokens of the assistant's turn. Held-out loss will not show the fault, because its labels come from the same code.
+The end token. If its label was masked out, or the template never wrote it, the model was never taught to stop. In lesson 7.30, losing that one label took a model from 63% correct to 0%, while the training loss looked perfect. Print one training example with its labels, and look at the last tokens of the assistant's turn. Held-out loss will not show the fault, because its labels come from the same code.
 
-*More: [7.29](../../07-llm-applications/advanced/29-training-data.md), [7.32](../../07-llm-applications/advanced/32-the-training-run.md).*
+*More: [7.30](../../07-llm-applications/advanced/30-training-data.md), [7.33](../../07-llm-applications/advanced/33-the-training-run.md).*
 </details>
 
 <details>
 <summary><b>2.2</b> Can we fine-tune a 7B model on one 24 GB GPU?</summary>
 
-Not with full training. Adam in 32 bits keeps 16 bytes per weight, about 112 GB, before activations. With LoRA at rank 16, weights and training state come to 15.9 GB for the model in lesson 7.30. Then activations decide, and they grow with tokens per batch, so turn on checkpointing. If it is still tight, store the frozen weights in 4 bits. The price: extra rounding, slower steps, and a careful merge afterwards.
+Not with full training. Adam in 32 bits keeps 16 bytes per weight, about 112 GB, before activations. With LoRA at rank 16, weights and training state come to 15.9 GB for the model in lesson 7.31. Then activations decide, and they grow with tokens per batch, so turn on checkpointing. If it is still tight, store the frozen weights in 4 bits. The price: extra rounding, slower steps, and a careful merge afterwards.
 
-*More: [7.30](../../07-llm-applications/advanced/30-lora.md), [7.31](../../07-llm-applications/advanced/31-qlora-and-memory.md).*
+*More: [7.31](../../07-llm-applications/advanced/31-lora.md), [7.32](../../07-llm-applications/advanced/32-qlora-and-memory.md).*
 </details>
 
 <details>
@@ -120,7 +120,7 @@ Not with full training. Adam in 32 bits keeps 16 bytes per weight, about 112 GB,
 
 No. The frozen weights are safe, but users talk to the base *plus* the adapter, and that sum can be worse at old skills. You can switch the adapter off, which is a real advantage. While it is on, test the skills you care about. Set a margin first, say 3 points. If the range of the change runs from −1.1 to +0.7, you may claim "no loss above 3 points", and not "no loss".
 
-*More: [7.36](../../07-llm-applications/advanced/36-did-it-get-better.md).*
+*More: [7.37](../../07-llm-applications/advanced/37-did-it-get-better.md).*
 </details>
 
 <details>
@@ -128,7 +128,7 @@ No. The frozen weights are safe, but users talk to the base *plus* the adapter, 
 
 The rival you would really use: the base model with a good prompt. Without it you do not know whether training was needed. Then ask for the range, for how many answers were fixed and how many broke, and for near-copies of test rows in the training data. Last, cost: the tuned model needs hosting, and the work returns with each new base model. If a prompt gets 10 of the 12 points, the prompt may be the better product.
 
-*More: [7.36](../../07-llm-applications/advanced/36-did-it-get-better.md), [7.1](../../07-llm-applications/beginner/01-prompt-rag-or-fine-tune.md).*
+*More: [7.37](../../07-llm-applications/advanced/37-did-it-get-better.md), [7.1](../../07-llm-applications/beginner/01-prompt-rag-or-fine-tune.md).*
 </details>
 
 <details>
@@ -136,7 +136,7 @@ The rival you would really use: the base model with a good prompt. Without it yo
 
 At differences between the two paths, cheapest first. Compare the exact token ids of one request: a different chat template or system prompt is a common cause. Then the settings (temperature, stop tokens, length limit). Then the weights: did you test 16 bits and ship 4? Then the inputs: real ones are longer and messier. The lasting repair is to run the test through the production service, on real, cleaned-up requests.
 
-*More: [7.29](../../07-llm-applications/advanced/29-training-data.md), [7.36](../../07-llm-applications/advanced/36-did-it-get-better.md).*
+*More: [7.30](../../07-llm-applications/advanced/30-training-data.md), [7.37](../../07-llm-applications/advanced/37-did-it-get-better.md).*
 </details>
 
 <details>
@@ -144,7 +144,7 @@ At differences between the two paths, cheapest first. Compare the exact token id
 
 Ask what signal you have. Good example answers: SFT, and always start here. Pairs where people preferred one answer: DPO, good for tone and style. Code that can check the result: GRPO, good for maths, tests and exact extraction. So the support bot gets SFT, then perhaps DPO. The tutor's final answers can be checked, so GRPO is possible. All of them can be gamed: DPO by length, GRPO by holes in the check.
 
-*More: [7.33](../../07-llm-applications/advanced/33-dpo.md), [7.35](../../07-llm-applications/advanced/35-grpo.md), lesson 6.25 (From base model to assistant: the theory).*
+*More: [7.34](../../07-llm-applications/advanced/34-dpo.md), [7.36](../../07-llm-applications/advanced/36-grpo.md), lesson 6.25 (From base model to assistant: the theory).*
 </details>
 
 <details>
@@ -152,7 +152,7 @@ Ask what signal you have. Good example answers: SFT, and always start here. Pair
 
 A group teaches only if its answers have different rewards. If the model solves a puzzle 2% of the time, a group of 8 is mixed in $1 - 0.98^8 = 15\%$ of cases. So first count: are the dead groups all wrong or all right? All right: drop the easy prompts. All wrong: read some answers. If they are correct, the checker is broken. If not, use easier prompts first, a round of SFT, or larger groups, which cost more answers.
 
-*More: [7.35](../../07-llm-applications/advanced/35-grpo.md).*
+*More: [7.36](../../07-llm-applications/advanced/36-grpo.md).*
 </details>
 
 <details>
@@ -160,15 +160,15 @@ A group teaches only if its answers have different rewards. If the model solves 
 
 You cannot tell. Training pushes that number up whether or not the answers improve. The model learns the check, not your intention: a rule in the prompt that the code does not test can be broken for free. Keep a second check outside training, read the answers with the highest reward, and watch length. This also holds for rewards written in code, which are often called safe. If the second check stays flat, repair the reward before you train on.
 
-*More: [7.35](../../07-llm-applications/advanced/35-grpo.md), lesson 6.25 (From base model to assistant: the theory).*
+*More: [7.36](../../07-llm-applications/advanced/36-grpo.md), lesson 6.25 (From base model to assistant: the theory).*
 </details>
 
 <details>
 <summary><b>2.9</b> After DPO, users say the answers are wordy. What do you check?</summary>
 
-How often the longer answer won in your training pairs. In the simulation of lesson 7.33, a 56% lean towards longer answers grew into 100 extra tokens per answer. Look at agreement on the test pairs where the *shorter* one won. If it is low, balance the pairs by length and train again, or raise beta, the price for leaving the reference. DPO has no separate reward model to fool, but it still learns the habits of the raters.
+How often the longer answer won in your training pairs. In the simulation of lesson 7.34, a 56% lean towards longer answers grew into 100 extra tokens per answer. Look at agreement on the test pairs where the *shorter* one won. If it is low, balance the pairs by length and train again, or raise beta, the price for leaving the reference. DPO has no separate reward model to fool, but it still learns the habits of the raters.
 
-*More: [7.33](../../07-llm-applications/advanced/33-dpo.md).*
+*More: [7.34](../../07-llm-applications/advanced/34-dpo.md).*
 </details>
 
 <details>
@@ -184,7 +184,7 @@ Put 1,000 labels aside as the test, drawn at random, and touch them once. Write 
 
 Generated pages are clean. Real ones are bent, blurred, dark and cut off. The score on generated pages says nothing about that, so never report it alone. Collect a small real test set first. Sort the failures: geometry, light, unknown layouts. Add exactly those damages to the generated pages, and mix in some real ones. If a few hundred real pages help more than another million generated ones, spend the money there.
 
-*More: [7.41](../../07-llm-applications/advanced/41-fine-tuning-a-vlm.md), lesson 5.10 (Transfer learning and augmentation).*
+*More: [7.44](../../07-llm-applications/advanced/44-fine-tuning-a-vlm.md), lesson 5.10 (Transfer learning and augmentation).*
 </details>
 
 <details>
@@ -192,7 +192,7 @@ Generated pages are clean. Real ones are bent, blurred, dark and cut off. The sc
 
 The training state is about 16 bytes per weight: $13 \times 16 = 208$ GB. That is more than one GPU, so split it. Over 8 GPUs it is 26 GB each, which leaves about 50 GB for activations. Four GPUs give 52 GB each, which is tight. Then ask whether you need full tuning at all. LoRA may fit on one card. Splitting everything (ZeRO stage 3, FSDP) sends 1.5 times as much as plain data parallelism, so a slow network hurts.
 
-*More: lesson 6.24 (Training on many GPUs in PyTorch), [7.30](../../07-llm-applications/advanced/30-lora.md).*
+*More: lesson 6.24 (Training on many GPUs in PyTorch), [7.31](../../07-llm-applications/advanced/31-lora.md).*
 </details>
 
 <details>
@@ -212,7 +212,7 @@ Courses 6 and 7.
 
 Writing is fine. The wait is the queue plus reading the prompt. So measure the two apart. If requests queue, you need more machines or a limit on long ones. If reading is slow, shorten the prompt, or put the unchanging part first so that the server can reuse it. A faster draft model or fewer bits in the weights would not help much here: they speed up writing, and reading is limited by calculation.
 
-*More: [7.18](../../07-llm-applications/intermediate/18-serving-and-cost.md), lesson 6.28 (Quantised inference).*
+*More: [7.18](../../07-llm-applications/intermediate/18-serving-and-cost.md), lesson 6.29 (Quantised inference).*
 </details>
 
 <details>
@@ -228,7 +228,7 @@ Do the sum first. Qwen3-8B stores 147,456 bytes per token, so one such request h
 
 A simple server reserves the longest possible text for everyone. With 55.6 GB for the cache and 8,192 tokens reserved per request, 46 fit. If requests really use 2,050 tokens, 183 would fit. PagedAttention gives memory in small blocks when it is needed, so the waste is less than one block per request. It gains little if all requests have the same known length. And it can overbook: if everyone writes long answers, some requests must be paused.
 
-*More: [7.18](../../07-llm-applications/intermediate/18-serving-and-cost.md), lesson 6.29 (Serving internals).*
+*More: [7.18](../../07-llm-applications/intermediate/18-serving-and-cost.md), lesson 6.30 (Serving internals).*
 </details>
 
 <details>
@@ -244,7 +244,7 @@ Slower text. On paper, one user of the model in lesson 7.18 gets 201 tokens a se
 
 Not in general. Writing for one user is limited by reading the weights, so fewer bytes help there. Reading a long prompt is limited by calculation, and that hardly changes. In a big batch the cache is a large part of what is read, and it keeps its size. So ask where the time goes. Then test quality on your own task with the exact file you ship, because an average score can hide a loss on long or rare inputs.
 
-*More: lesson 6.28 (Quantised inference), [7.36](../../07-llm-applications/advanced/36-did-it-get-better.md).*
+*More: lesson 6.29 (Quantised inference), [7.37](../../07-llm-applications/advanced/37-did-it-get-better.md).*
 </details>
 
 <details>
@@ -252,7 +252,7 @@ Not in general. Writing for one user is limited by reading the weights, so fewer
 
 With the right accept rule, the text follows the large model exactly, even with a bad draft. Keeping "the longest correct prefix" is only right for greedy text. For speed: with 4 guesses, 80% accepted and a draft step costing 5% of a large step, the gain is $3.36/1.2 = 2.8$. With 40% accepted and a cost of 45%, it is 0.59, so slower. It also fades in large batches, where the GPU has no spare calculation left.
 
-*More: lesson 6.30 (Speculative decoding and multi-token prediction).*
+*More: lesson 6.31 (Speculative decoding and multi-token prediction).*
 </details>
 
 <details>
@@ -268,7 +268,7 @@ The server can reuse saved work only if the text matches from the first token. N
 
 The long prompt occupies the GPU in one piece. On paper, 20,000 tokens take a third of a second on one H100, and all others wait. First check that the server cuts long prompts into pieces and mixes them with writing. Lower the piece size: others run more smoothly, and the document takes longer. If that fails at your volume, separate the machines for reading and writing. That adds a cache transfer and more parts that can fail, so it is not the first step.
 
-*More: lesson 6.29 (Serving internals), [11.16](../intermediate/16-design-chat-service.md).*
+*More: lesson 6.30 (Serving internals), [11.16](../intermediate/16-design-chat-service.md).*
 </details>
 
 <details>
@@ -300,7 +300,7 @@ You cannot tell. That number is the [share of time in which at least one program
 
 Treat thinking as a purchase. Measure accuracy with and without it, for each kind of question. Easy lookups usually need none, so send them to a mode without thinking, and set a limit for the rest. A router adds its own mistakes, so count hard questions that land in the cheap mode. Remember capacity: thinking tokens hold cache memory and time like any other. If you cut thinking off halfway, test what the answer looks like then.
 
-*More: lesson 6.38 (Reasoning models and test-time compute), [11.17](../intermediate/17-routing.md).*
+*More: lesson 6.41 (Reasoning models and test-time compute), [11.17](../intermediate/17-routing.md).*
 </details>
 
 ## Section 4. Search and RAG
@@ -436,7 +436,7 @@ Course 7, and lesson 5.22 for detectors.
 
 No. First find out how high the number is, in pixels, *after* the processor has resized the page. If only a few are left, no prompt can bring them back. Crop the region and send it alone, or raise the size setting, which costs more tokens. Enlarging a blurry original does not help. If the number is clearly visible and still wrong, then it is a matter of the model, and tuning or a second reading may help.
 
-*More: [7.23](../../07-llm-applications/intermediate/23-inside-a-vlm.md), [7.41](../../07-llm-applications/advanced/41-fine-tuning-a-vlm.md).*
+*More: [7.23](../../07-llm-applications/intermediate/23-inside-a-vlm.md), [7.44](../../07-llm-applications/advanced/44-fine-tuning-a-vlm.md).*
 </details>
 
 <details>
@@ -484,7 +484,7 @@ Merge each block of 2 x 2 neighbours into one token: 4,096 become 1,024. Reading
 
 Ask it about the wrong pictures. Give each question a different receipt. If the score stays high, it answers from habit: the same shops appear in training and test, or a field nearly always has the same value. Split by shop, not by receipt. Also count what was trained: layer names such as `q_proj` exist in the vision part too, so you may have tuned more than you think.
 
-*More: [7.41](../../07-llm-applications/advanced/41-fine-tuning-a-vlm.md).*
+*More: [7.44](../../07-llm-applications/advanced/44-fine-tuning-a-vlm.md).*
 </details>
 
 <details>
@@ -492,7 +492,7 @@ Ask it about the wrong pictures. Give each question a different receipt. If the 
 
 (1) Weights in 4 bits: about 1 GB, plus cache and picture memory. (2) Before any tuning, convert the untouched model for both phone systems and run it, since an unsupported operation can end the plan. (3) Crop and straighten the receipt first. (4) Tune, then test the converted file on real photos. (5) Measure time and heat over 20 receipts in a row, not one. (6) If the sums do not agree, ask the user. Compare with sending the photo to a server.
 
-*More: [7.31](../../07-llm-applications/advanced/31-qlora-and-memory.md), [7.25](../../07-llm-applications/intermediate/25-reading-documents.md), [7.41](../../07-llm-applications/advanced/41-fine-tuning-a-vlm.md).*
+*More: [7.32](../../07-llm-applications/advanced/32-qlora-and-memory.md), [7.25](../../07-llm-applications/intermediate/25-reading-documents.md), [7.44](../../07-llm-applications/advanced/44-fine-tuning-a-vlm.md).*
 </details>
 
 ## Section 6. Agents and security

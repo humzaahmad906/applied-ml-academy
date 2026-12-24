@@ -235,7 +235,7 @@ In experiment 2, a limit that is too low sends tasks to people that were nearly 
 1. Run both models on 300 or more real questions, and fill in the four boxes from section 3.
 2. Compute the best case: a perfect checker sends on only the wrong answers. In our example that is 200 questions, $1 + 2 = \$3$. If the best case saves too little to pay for the work, stop here.
 3. Build the simplest checker, choose the limit on half of the questions, and test on the other half.
-4. Compare with the large model with the paired "not worse" test from [lesson 7.36](../../07-llm-applications/advanced/36-did-it-get-better.md). Decide first how much worse you accept.
+4. Compare with the large model with the paired "not worse" test from [lesson 7.37](../../07-llm-applications/advanced/37-did-it-get-better.md). Decide first how much worse you accept.
 
 Published savings can guide you, but not replace this. The [FrugalGPT](https://arxiv.org/abs/2305.05176) paper reports matching the best single model with "up to 98% cost reduction", and [RouteLLM](https://arxiv.org/abs/2406.18665) reports costs cut "by over 2 times in certain cases". "Up to" and "in certain cases" carry a lot of weight. They depend on the price gap, the tasks and the checker, and yours are different.
 

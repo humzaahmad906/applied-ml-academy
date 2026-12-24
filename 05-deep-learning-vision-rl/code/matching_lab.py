@@ -1,4 +1,4 @@
-"""Lab for lesson 5-NEW-1: who owns an object? One owner against many, on toy shelves.
+"""Lab for lesson 5.24: who owns an object? One owner against many, on toy shelves.
 
     python code/matching_lab.py hand           every sum of the lesson
     python code/matching_lab.py lab            two trainings, three seeds, on a CPU

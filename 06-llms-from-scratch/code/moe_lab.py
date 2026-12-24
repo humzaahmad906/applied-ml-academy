@@ -1,4 +1,4 @@
-"""Lesson 6.33: mixture of experts. The experiment in this file has not been run yet.
+"""Lesson 6.34: mixture of experts. The experiment in this file has not been run yet.
 
 python code/moe_lab.py check                    # hand sums, and the layer against simpler versions of itself
 python code/moe_lab.py --data-dir data       # dense against MoE with three ways of balancing, three seeds

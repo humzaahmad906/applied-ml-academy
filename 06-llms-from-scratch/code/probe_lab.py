@@ -1,4 +1,4 @@
-"""Lesson 6.40: looking inside a model. "check" was tried on a laptop CPU.
+"""Lesson 6.43: looking inside a model. "check" was tried on a laptop CPU.
 
 The three experiments were tried only as short toy runs on one seed, to see that they work. Not run in full yet.
 Everything is trained here in minutes on made-up data, so the right answer is known. Nothing is downloaded.

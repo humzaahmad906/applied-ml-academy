@@ -86,7 +86,7 @@ It depends only on the **length** of $z$. The cloud is perfectly round. Turn the
 
 Now $0.6 z_1 + 0.8 z_2$ is the dot product of $z$ with $[0.6, 0.8]$, which has length $\sqrt{0.36 + 0.64} = 1$. So it is standard normal. For other lengths, only the scale changes. $3z_1 + 4z_2$ is 5 times a coordinate along $[0.6, 0.8]$, so it is normal with spread 5, not 7.
 
-Hence **every mix of independent normals is normal**, and its variance is the sum of the squared weights. [Lesson 5.37](../../05-deep-learning-vision-rl/advanced/37-diffusion.md) (section 2) relies on this: it replaces hundreds of small noise steps by a single jump.
+Hence **every mix of independent normals is normal**, and its variance is the sum of the squared weights. [Lesson 5.38](../../05-deep-learning-vision-rl/advanced/38-diffusion.md) (section 2) relies on this: it replaces hundreds of small noise steps by a single jump.
 
 ## 4. The density: undo the map
 
@@ -197,7 +197,7 @@ $$
 
 A bell with mean $\hat m$ and variance $v$ has the exponent $-\frac12\left[\frac1v m^2 - 2\frac{\hat m}{v}m\right] + \text{constant}$. Compare: $1/v = 1.25$, so $v = 0.8$, and $\hat m = 28/1.25 = 22.4$.
 
-One over the variance is called the **precision**. So the rule is: **precisions add, and the mean is weighted by precision.** Exercise 2 of [lesson 2.13](../beginner/13-maximum-likelihood.md) found such a mean as the most likely value. New is the spread: 0.8 is lower than either 4 or 1. Lesson 5.37 (section 5) uses exactly this to take one step of denoising.
+One over the variance is called the **precision**. So the rule is: **precisions add, and the mean is weighted by precision.** Exercise 2 of [lesson 2.13](../beginner/13-maximum-likelihood.md) found such a mean as the most likely value. New is the spread: 0.8 is lower than either 4 or 1. Lesson 5.38 (section 5) uses exactly this to take one step of denoising.
 
 The variance would be 0.8 even if the second instrument had said 50. **The formula does not notice that the opinions contradict each other.** So check first. The difference of the two readings has variance $4 + 1 = 5$, so a gap of 3 is $3/2.24 = 1.3$ spreads: fine. A gap of 30 is 13 spreads. Then something is broken, and averaging is the wrong answer.
 
@@ -268,7 +268,7 @@ The first two move together, the last two move together, and yet the first and t
 
 **4. The far points hide themselves.** One wild row widens the covariance that should catch it. Fit on rows you trust, or use a robust fit such as `sklearn.covariance.MinCovDet`.
 
-How far apart are two bell curves? [Lesson 5.38](../../05-deep-learning-vision-rl/advanced/38-latent-diffusion.md) (section 2) works out that KL.
+How far apart are two bell curves? [Lesson 5.39](../../05-deep-learning-vision-rl/advanced/39-latent-diffusion.md) (section 2) works out that KL.
 
 ## Exercises
 

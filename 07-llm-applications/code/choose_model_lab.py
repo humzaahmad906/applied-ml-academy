@@ -65,7 +65,7 @@ def border(call_a, right_a, call_b, right_b):
 def difference_range(only_a, only_b, n, z=1.96):
     """A's lead over B on the same n questions, with its 95% range: (lead, low, high).
 
-    This is the simple hand formula. With few differences, `compare_models_lab.paired_range` (lesson 7.36) is better.
+    This is the simple hand formula. With few differences, `compare_models_lab.paired_range` (lesson 7.37) is better.
     """
     lead = (only_a - only_b) / n
     half = z * math.sqrt(((only_a + only_b) / n - lead ** 2) / n)

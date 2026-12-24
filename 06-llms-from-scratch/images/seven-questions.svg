@@ -38,14 +38,14 @@
 <circle cx="430" cy="76" r="10.5" fill="#0f172a"/>
 <text x="430" y="81" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">7</text>
 <text x="600" y="81" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">7 extras</text>
-<text x="600" y="100" font-size="13" text-anchor="start" fill="#475569">draft blocks (6.30),</text>
+<text x="600" y="100" font-size="13" text-anchor="start" fill="#475569">draft blocks (6.31),</text>
 <text x="600" y="119" font-size="13" text-anchor="start" fill="#475569">n-gram memory (this lesson)</text>
 <path d="M536 296 H592" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
 <circle cx="536" cy="296" r="10.5" fill="#0f172a"/>
 <text x="536" y="301" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">5</text>
 <text x="600" y="301" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">5 feed-forward</text>
 <text x="600" y="320" font-size="13" text-anchor="start" fill="#475569">SwiGLU (6.8), experts,</text>
-<text x="600" y="339" font-size="13" text-anchor="start" fill="#475569">latent experts (6.33)</text>
+<text x="600" y="339" font-size="13" text-anchor="start" fill="#475569">latent experts (6.34)</text>
 <path d="M536 476 H592" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
 <circle cx="536" cy="476" r="10.5" fill="#0f172a"/>
 <text x="536" y="481" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">3</text>
@@ -56,19 +56,19 @@
 <text x="536" y="531" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">4</text>
 <text x="600" y="531" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">4 reach</text>
 <text x="600" y="550" font-size="13" text-anchor="start" fill="#475569">window (6.17), state of fixed</text>
-<text x="600" y="569" font-size="13" text-anchor="start" fill="#475569">size (6.35), chosen tokens (6.36)</text>
+<text x="600" y="569" font-size="13" text-anchor="start" fill="#475569">size (6.36), chosen tokens (6.37)</text>
 <path d="M536 371 H592" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
 <circle cx="536" cy="371" r="10.5" fill="#0f172a"/>
 <text x="536" y="376" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">1</text>
 <text x="600" y="376" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">1 norm</text>
 <text x="600" y="395" font-size="13" text-anchor="start" fill="#475569">before, after, both;</text>
-<text x="600" y="414" font-size="13" text-anchor="start" fill="#475569">QK-norm (NEW-1)</text>
+<text x="600" y="414" font-size="13" text-anchor="start" fill="#475569">QK-norm (6.28)</text>
 <path d="M326 510 H270" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
 <circle cx="326" cy="510" r="10.5" fill="#0f172a"/>
 <text x="326" y="515" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">6</text>
 <text x="262" y="515" font-size="14" text-anchor="end" fill="#0f172a" font-weight="bold">6 residual path</text>
 <text x="262" y="534" font-size="13" text-anchor="end" fill="#475569">one stream (6.8), four streams,</text>
-<text x="262" y="553" font-size="13" text-anchor="end" fill="#475569">attention over layers (6.36),</text>
+<text x="262" y="553" font-size="13" text-anchor="end" fill="#475569">attention over layers (6.37),</text>
 <text x="262" y="572" font-size="13" text-anchor="end" fill="#475569">loop (this lesson)</text>
 <path d="M332 687 H270" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
 <circle cx="332" cy="687" r="10.5" fill="#0f172a"/>

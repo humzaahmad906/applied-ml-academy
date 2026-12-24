@@ -23,7 +23,7 @@ log = logging.getLogger(__name__)
 def paired_range(broke, fixed, n):
     """Change in the share of right decisions, with a 95% range.
 
-    The formula of lesson 7.36: half an example is added to each of the four
+    The formula of lesson 7.37: half an example is added to each of the four
     cells, so that "nothing changed" does not give a range of zero width.
     """
     b, c, m = broke + 0.5, fixed + 0.5, n + 2

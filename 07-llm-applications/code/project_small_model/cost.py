@@ -1,4 +1,4 @@
-"""Not run yet with measured values. The cost sum of lesson 7.39. The settings are examples: put in your own.
+"""Not run yet with measured values. The cost sum of lesson 7.40. The settings are examples: put in your own.
 
 python code/project_small_model/cost.py        (no model needed)
 """

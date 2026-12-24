@@ -13,7 +13,7 @@ By the end you will be able to:
 - work out which tasks can teach GRPO anything
 - give credit to single turns, and say what that costs
 
-**You need:** training data and masks from [7.29](../../07-llm-applications/advanced/29-training-data.md), GRPO from [7.35](../../07-llm-applications/advanced/35-grpo.md), and tasks and graders from [8.6](../beginner/06-tasks-and-graders.md). **Time:** about 2 hours.
+**You need:** training data and masks from [7.30](../../07-llm-applications/advanced/30-training-data.md), GRPO from [7.36](../../07-llm-applications/advanced/36-grpo.md), and tasks and graders from [8.6](../beginner/06-tasks-and-graders.md). **Time:** about 2 hours.
 
 The code is in [`code/agent_training_lab.py`](../code/agent_training_lab.py). Its toy parts were tried once. No real model has been run for this lesson, so it reports no scores. No part of it needs a GPU.
 
@@ -30,21 +30,21 @@ Lesson 8.31 changed the prompt, which you can undo in a second. A trained model 
 
 Facts such as prices belong in neither. They come from a tool.
 
-Published work supports the last row. In the [FireAct paper](https://arxiv.org/abs/2310.05915), 500 agent runs written by GPT-4 raised the score of Llama2-7B on one question answering test by 77%. That is a relative gain, on one test. If you train on the output of another model, read its licence and terms first (7.29).
+Published work supports the last row. In the [FireAct paper](https://arxiv.org/abs/2310.05915), 500 agent runs written by GPT-4 raised the score of Llama2-7B on one question answering test by 77%. That is a relative gain, on one test. If you train on the output of another model, read its licence and terms first (7.30).
 
 ## 2. Runs to imitate, tasks to practise on
 
 There are two kinds of agent data, and they fail in different ways.
 
-**A trace** is the record of one run: the task, each action, each result, the end. The model learns to **imitate** it. This is ordinary fine-tuning, as in 7.29. Every flaw in a trace is copied.
+**A trace** is the record of one run: the task, each action, each result, the end. The model learns to **imitate** it. This is ordinary fine-tuning, as in 7.30. Every flaw in a trace is copied.
 
-**A task with a check** is a start state and a grader, as in 8.6. The model **practises** on it: it tries, gets a reward, and good tries are made more likely. This is GRPO from 7.35. Every hole in the check is found and used.
+**A task with a check** is a start state and a grader, as in 8.6. The model **practises** on it: it tries, gets a reward, and good tries are made more likely. This is GRPO from 7.36. Every hole in the check is found and used.
 
 So for traces, ask: *would I want this run repeated, step by step?* For tasks, ask: *can the reward be earned without doing the job?*
 
 ### Which tokens learn?
 
-In a trace, the agent wrote only some of the text. The prompt came from the user, and the tool results came from the tools. We want the model to learn to *act*, not to predict what a price list says. So the loss counts only the assistant's turns, the same mask as in 7.29.
+In a trace, the agent wrote only some of the text. The prompt came from the user, and the tool results came from the tools. We want the model to learn to *act*, not to predict what a price list says. So the loss counts only the assistant's turns, the same mask as in 7.30.
 
 Practice needs the mask too. The text that a search engine returned was not the model's choice, so pushing its tokens up or down makes no sense. The [Search-R1 paper](https://arxiv.org/abs/2503.09516) masks the retrieved tokens for this reason and reports steadier training.
 
@@ -130,7 +130,7 @@ The opening is an example, but the problem is not. In September 2025, users of t
 
 ## 4. Which tasks can teach?
 
-Now practice. In 7.35 we saw that a GRPO group teaches nothing when all its tries get the same reward. For a success rate $p$ and a group of $G$ tries, the chance of a mixed group is
+Now practice. In 7.36 we saw that a GRPO group teaches nothing when all its tries get the same reward. For a success rate $p$ and a group of $G$ tries, the chance of a mixed group is
 
 $$
 1 - p^G - (1 - p)^G
@@ -266,7 +266,7 @@ The trainer masks tool results out of the loss. Its reward is one number per run
 
 **Rules find only known tricks.** Each rule in our list exists because somebody saw that trick before. Suppose you read 200 kept runs and find no new trick. The Wilson range from 7.5 still allows up to 1.9%, which is 19 in 1,000.
 
-**A judge that reads the reasoning.** A second model could read each run and flag bad intent. As a filter this can help. As a reward it is risky: 7.35 has the case of a model that learned to hide its intent and still cheated.
+**A judge that reads the reasoning.** A second model could read each run and flag bad intent. As a filter this can help. As a reward it is risky: 7.36 has the case of a model that learned to hide its intent and still cheated.
 
 **Private data.** Runs from real customers hold names and addresses. A model can memorise them (lesson 8.33). Ask for consent, and remove what the task does not need.
 

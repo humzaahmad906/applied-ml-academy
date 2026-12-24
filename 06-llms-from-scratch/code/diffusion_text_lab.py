@@ -1,4 +1,4 @@
-"""Lesson NEW-2: diffusion language models, on a truth small enough to check by hand. There is no network and
+"""Lesson 6.38: diffusion language models, on a truth small enough to check by hand. There is no network and
 no download. `check` was run on a laptop CPU on 25 December 2026.
 
 python code/diffusion_text_lab.py check      # the hand sums of the lesson

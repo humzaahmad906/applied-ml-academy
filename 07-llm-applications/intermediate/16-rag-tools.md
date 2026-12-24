@@ -206,7 +206,7 @@ That is 25 times more storage, or 3.5 times with compression. The 36 bytes come 
 
 You do not need a special index to try it. Use it as a **reranker**: take a shortlist of 100 from cheap search, and compute MaxSim for those. With 32 question tokens and 150 passage tokens, that is $100 \times 32 \times 150 = 480{,}000$ short dot products. The model runs only once, on the question.
 
-Try it when questions hold several exact conditions, or when a cross-encoder is too slow. Skip it when hybrid search with a cross-encoder already meets your time limit. The same trick works on pictures of pages, see lesson [7-NEW-3](NEW-3-searching-pages-as-pictures.md).
+Try it when questions hold several exact conditions, or when a cross-encoder is too slow. Skip it when hybrid search with a cross-encoder already meets your time limit. The same trick works on pictures of pages, see lesson [7.26](26-searching-pages-as-pictures.md).
 
 [PyLate](https://github.com/lightonai/pylate) (MIT licence) loads and trains such models. Qdrant can store several vectors per point and compare them with `max_sim`.
 

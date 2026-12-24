@@ -1,4 +1,4 @@
-"""Lesson 6.30: speculative decoding. The lab in this file has not been run on trained models yet.
+"""Lesson 6.31: speculative decoding. The lab in this file has not been run on trained models yet.
 
     python code/speculative_lab.py check
     python code/speculative_lab.py train --layers 2 --out runs/draft.pt      # the draft

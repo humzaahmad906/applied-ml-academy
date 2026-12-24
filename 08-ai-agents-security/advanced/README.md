@@ -37,7 +37,7 @@ You do not have to read all lessons in a row:
 | --- | --- |
 | 8.29 | How a model reads pictures helps: [7.23 Inside a VLM](../../07-llm-applications/intermediate/23-inside-a-vlm.md) |
 | 8.30 | How sound becomes text helps: [7.24 Speech](../../07-llm-applications/intermediate/24-speech.md) |
-| 8.32 | [7.29 Training Data](../../07-llm-applications/advanced/29-training-data.md) and [7.35 Checkable Rewards: GRPO](../../07-llm-applications/advanced/35-grpo.md) |
+| 8.32 | [7.30 Training Data](../../07-llm-applications/advanced/30-training-data.md) and [7.36 Checkable Rewards: GRPO](../../07-llm-applications/advanced/36-grpo.md) |
 | 8.33 | [7.20 Keeping It Healthy](../../07-llm-applications/intermediate/20-keeping-it-healthy.md), the part on logs |
 | 8.38 | [10.28 The Bad Monday](../../10-mlops/intermediate/28-incidents.md), for the first hour of any incident |
 

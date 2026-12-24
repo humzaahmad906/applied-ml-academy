@@ -211,7 +211,7 @@ Why 3 x 3 in the third row? The page becomes 1,152 x 1,536, and the width is rou
 
 These rules belong to one family of models. Qwen3-VL cuts no tiles. It keeps the picture near its own size, uses patches of 16 and glues blocks of 2 x 2, so one token covers 32 x 32 pixels ([config](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/blob/main/config.json), read on 23 December 2026). Our page would cost $(1{,}536/32) \times (2{,}048/32) = 48 \times 64 = 3{,}072$ tokens, 3.7 times as many, and a smaller file *does* cost less.
 
-Before you use any VLM, find out how it resizes, how many pixels one token covers, and the most tokens a picture can cost. Lesson [7-NEW-1](../advanced/NEW-1-comparing-vlms.md) puts eight present models next to each other.
+Before you use any VLM, find out how it resizes, how many pixels one token covers, and the most tokens a picture can cost. Lesson [7.42](../advanced/42-comparing-vlms.md) puts eight present models next to each other.
 
 ## 6. How a VLM is trained
 
@@ -221,7 +221,7 @@ In this design the vision encoder and the language model already exist. Only the
 
 **Stage 2: learn to follow instructions.** Unfreeze more parts and train on questions and answers about pictures: documents, charts, photos. LLaVA trained the projector and the language model here, and kept the encoder frozen all the way.
 
-Some models add stages. The [Idefics3 paper](https://arxiv.org/abs/2408.12637) (table 3) used three before the instruction stage. The original parts were frozen in the first, and later stages trained them through DoRA, a cheaper way to train a large model (a variant of LoRA, lesson 7.30). The largest picture size grew from 364 to 1,820 pixels on a side, because small pictures are cheaper to start with.
+Some models add stages. The [Idefics3 paper](https://arxiv.org/abs/2408.12637) (table 3) used three before the instruction stage. The original parts were frozen in the first, and later stages trained them through DoRA, a cheaper way to train a large model (a variant of LoRA, lesson 7.31). The largest picture size grew from 364 to 1,820 pixels on a side, because small pictures are cheaper to start with.
 
 **What is the loss?** The same as for any language model: guess the next token, scored with cross-entropy. Only the text answer is scored. The gradient passes back through the language model into the projector, and into the encoder if it is not frozen. So if a caption can be guessed without looking, there is little reason for the picture side to improve. It is the rule from lesson 7.7: a model learns only what its task forces it to learn.
 

@@ -1,4 +1,4 @@
-"""Lab for lesson 5.32: rewards, tests for an environment, and a simulator that is wrong.
+"""Lab for lesson 5.33: rewards, tests for an environment, and a simulator that is wrong.
 
     python code/env_lab.py hand       the sums of the lesson, checked
     python code/env_lab.py reward     three ways to pay the cart: the best plan and a learned one

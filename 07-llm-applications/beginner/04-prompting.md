@@ -313,7 +313,7 @@ Before fine-tuning, give prompting one serious day: clear rules, 5 to 10 border 
 - **The failures lack a fact.** Go to search, from [lesson 7.6](06-keyword-search-bm25.md).
 - **People also disagree on the failures.** Define the task better. Training on unclear labels teaches the confusion.
 - **The rules are clear and the model still slips.** Try a stronger model, then consider fine-tuning. Your test is ready for it.
-- **It works, but the long prompt costs too much at your volume.** That is a good reason to tune a small model. [Project 7.39](../advanced/39-project-small-model.md) runs that contest fairly.
+- **It works, but the long prompt costs too much at your volume.** That is a good reason to tune a small model. [Project 7.40](../advanced/40-project-small-model.md) runs that contest fairly.
 
 ## Exercises
 

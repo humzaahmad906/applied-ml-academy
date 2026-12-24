@@ -14,7 +14,7 @@ By the end you will be able to:
 - build a pipeline in which no page is lost, doubled or stuck
 - keep one broken file from stopping the rest
 
-**You need:** lessons [7.26](../../07-llm-applications/intermediate/26-project-document-reader.md), [11.4](../beginner/04-sums-on-paper.md) and [11.7](../beginner/07-when-parts-fail.md). **Time:** about 2 hours.
+**You need:** lessons [7.27](../../07-llm-applications/intermediate/27-project-document-reader.md), [11.4](../beginner/04-sums-on-paper.md) and [11.7](../beginner/07-when-parts-fail.md). **Time:** about 2 hours.
 
 The code is [`code/pipeline_case.py`](../code/pipeline_case.py). The case is invented, and loads, speeds and prices are example values unless a source is given.
 
@@ -268,7 +268,7 @@ The first part prints the sums of this lesson. The second simulates 20,000 pages
 
 ## 11. Where it breaks
 
-- **Tired checkers.** People who see 400 pages a day start to click "correct". Slip in pages with known errors, as in lesson 7.26, and measure how many are found.
+- **Tired checkers.** People who see 400 pages a day start to click "correct". Slip in pages with known errors, as in lesson 7.27, and measure how many are found.
 - **Corrections that vanish.** Each correction is a labelled example. Store it with the image and the model's answer, or you pay for it and learn nothing.
 - **A late surge.** Monday brings a weekend of pages. Size for the worst day you want to survive, and say which day that is.
 

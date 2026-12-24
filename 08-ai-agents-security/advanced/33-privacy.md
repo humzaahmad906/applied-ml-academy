@@ -54,7 +54,7 @@ Whether that happens depends mostly on three things:
 
 - **How often it was repeated.** Each copy pushes the weights in the same direction again.
 - **How large the model is.** More room to store. Carlini and others found that memorised text grows with model size, with the number of copies, and with the length of the prompt that leads into it ([paper](https://arxiv.org/abs/2202.07646), checked 23 December 2026).
-- **How many passes.** Reading a mail twice works much like having two copies of it. That is why overfitting ([7.32](../../07-llm-applications/advanced/32-the-training-run.md)) is also a privacy problem.
+- **How many passes.** Reading a mail twice works much like having two copies of it. That is why overfitting ([7.33](../../07-llm-applications/advanced/33-the-training-run.md)) is also a privacy problem.
 
 How strong is the effect? Kandpal and others studied language models trained on web text. A sequence that was present 10 times was generated about 1,000 times more often than one that was present once ([paper](https://arxiv.org/abs/2202.06539), checked 23 December 2026).
 

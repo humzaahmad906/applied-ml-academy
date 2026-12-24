@@ -60,12 +60,12 @@ Take the check below. If you miss one or two questions, do the lessons that are 
 - 7.23 [Inside a VLM: From Pixels to Tokens](23-inside-a-vlm.md): what a picture costs, and why small print gets lost. About 2.5 hours.
 - 7.24 [Speech: Sound to Text and Back](24-speech.md): transcripts, words that nobody said, and voices. About 3 hours.
 - 7.25 [Reading Documents: OCR, a VLM, or Both?](25-reading-documents.md): three ways to read a receipt, and how to catch invented amounts. About 3 hours.
-- 7-NEW-3 [Searching Pages as Pictures](NEW-3-searching-pages-as-pictures.md): find the page that OCR read wrongly, and show where the answer stands. About 2 hours.
-- 7.26 **[Project 3: Document Reader](26-project-document-reader.md)**: receipts in, checked JSON out, doubtful ones to a person. About a day.
+- 7.26 [Searching Pages as Pictures](26-searching-pages-as-pictures.md): find the page that OCR read wrongly, and show where the answer stands. About 2 hours.
+- 7.27 **[Project 3: Document Reader](27-project-document-reader.md)**: receipts in, checked JSON out, doubtful ones to a person. About a day.
 
 The other lessons take about 2 hours each. For 7.15, add the time to label some answers by hand.
 
-The three parts can be read apart. If your work has no pictures and no sound, you can stop after 7.21 and take 7.22 to 7.26 later. If your work is reading documents, do 7.15, 7.18 and then 7.22 to 7.26.
+The three parts can be read apart. If your work has no pictures and no sound, you can stop after 7.21 and take 7.22 to 7.27 later. If your work is reading documents, do 7.15, 7.18 and then 7.22 to 7.27.
 
 <a id="the-shop"></a>
 ## The shop in one page

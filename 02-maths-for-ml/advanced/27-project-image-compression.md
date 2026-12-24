@@ -187,7 +187,7 @@ JPEG makes four choices that ours does not. The first three are in section 4.3 o
 
 The SVD is still the best copy **of rank $k$**, but that never meant the best copy for a number of bytes.
 
-The SVD pays off where the same patterns serve many examples, as in PCA. Small factors also save work inside models, as LoRA does in [lesson 7.30](../../07-llm-applications/advanced/30-lora.md).
+The SVD pays off where the same patterns serve many examples, as in PCA. Small factors also save work inside models, as LoRA does in [lesson 7.31](../../07-llm-applications/advanced/31-lora.md).
 
 ## Where it breaks
 

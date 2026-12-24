@@ -1,4 +1,4 @@
-"""Networks on graphs from scratch, on small invented graphs (lesson 5.40).
+"""Networks on graphs from scratch, on small invented graphs (lesson 5.42).
 
 What was tried: `sums` was run, and `compare`, `depth` and `leak` were each started once with
 --quick to see that they finish. The full lab has not been run, and the PyTorch Geometric

@@ -12,7 +12,7 @@
 
 | | |
 | --- | --- |
-| Start here | [7.27 From a Vague Request to a Decision](27-from-request-to-decision.md) |
+| Start here | [7.28 From a Vague Request to a Decision](28-from-request-to-decision.md) |
 | Size | 18 lessons, 2 of them projects. About 38 hours for the lessons, a day for Project 4 and 3 to 4 days for the final project. The [short route](#short-route) takes about 12 hours and the projects |
 | Before you start | The [Intermediate](../intermediate/README.md) level, or a job in which you run a product with a language model. For the lessons on training also parts of courses 5 and 6, see below |
 | Tools used | PyTorch, Transformers, PEFT, TRL, bitsandbytes, ONNX Runtime. The ideas of vLLM and llama.cpp |
@@ -29,13 +29,13 @@ You run a product with a language model at work, or you finished Intermediate. N
 
 | Before lesson | Do this first |
 | --- | --- |
-| 7.27 and 7.28 | Nothing more. These two are for everybody |
-| 7.29 to 7.36 (training) | Course 5: [5.2](../../05-deep-learning-vision-rl/beginner/02-one-neuron.md) to [5.15](../../05-deep-learning-vision-rl/intermediate/15-optimisers.md), [5.7 Overfitting and What to Do](../../05-deep-learning-vision-rl/beginner/07-overfitting.md), and [5.5](../../05-deep-learning-vision-rl/beginner/05-tensors-and-shapes.md) to [5.18](../../05-deep-learning-vision-rl/intermediate/18-broken-training.md). Course 6: [6.3 A Byte-Level BPE Tokenizer](../../06-llms-from-scratch/beginner/03-bpe-tokenizer.md), [6.6](../../06-llms-from-scratch/beginner/06-attention-by-hand.md) to [6.8](../../06-llms-from-scratch/beginner/08-transformer-block.md), and [6.11 Choosing the Next Token](../../06-llms-from-scratch/beginner/11-decoding.md). Course 2: [2.22 Entropy, Cross-Entropy and KL](../../02-maths-for-ml/intermediate/22-entropy-and-cross-entropy.md) and [2.23 Softmax and Its Gradient](../../02-maths-for-ml/intermediate/23-softmax.md) |
-| 7.30 | [2.25 SVD from Scratch](../../02-maths-for-ml/advanced/25-svd.md) and [2.20 The Chain Rule with Matrices](../../02-maths-for-ml/intermediate/20-matrix-chain-rule.md) |
-| 7.31 | [5.20 Faster Training: 16-bit and Compile](../../05-deep-learning-vision-rl/intermediate/20-faster-training.md) helps |
-| 7.38 | [6.12 The KV Cache](../../06-llms-from-scratch/beginner/12-kv-cache.md) and [6.28 Quantised Inference](../../06-llms-from-scratch/intermediate/28-quantised-inference.md) |
-| 7-NEW-1 | [6.7 Many Heads and Positions: RoPE and Long Context](../../06-llms-from-scratch/beginner/07-heads-and-rope.md) helps, for the positions of image tokens |
-| 7-NEW-2 | [5.37 Diffusion from Scratch](../../05-deep-learning-vision-rl/advanced/37-diffusion.md) and [5.39 Image and Video Generation Today](../../05-deep-learning-vision-rl/advanced/39-image-and-video-generation.md) help |
+| 7.28 and 7.29 | Nothing more. These two are for everybody |
+| 7.30 to 7.37 (training) | Course 5: [5.2](../../05-deep-learning-vision-rl/beginner/02-one-neuron.md) to [5.15](../../05-deep-learning-vision-rl/intermediate/15-optimisers.md), [5.7 Overfitting and What to Do](../../05-deep-learning-vision-rl/beginner/07-overfitting.md), and [5.5](../../05-deep-learning-vision-rl/beginner/05-tensors-and-shapes.md) to [5.18](../../05-deep-learning-vision-rl/intermediate/18-broken-training.md). Course 6: [6.3 A Byte-Level BPE Tokenizer](../../06-llms-from-scratch/beginner/03-bpe-tokenizer.md), [6.6](../../06-llms-from-scratch/beginner/06-attention-by-hand.md) to [6.8](../../06-llms-from-scratch/beginner/08-transformer-block.md), and [6.11 Choosing the Next Token](../../06-llms-from-scratch/beginner/11-decoding.md). Course 2: [2.22 Entropy, Cross-Entropy and KL](../../02-maths-for-ml/intermediate/22-entropy-and-cross-entropy.md) and [2.23 Softmax and Its Gradient](../../02-maths-for-ml/intermediate/23-softmax.md) |
+| 7.31 | [2.25 SVD from Scratch](../../02-maths-for-ml/advanced/25-svd.md) and [2.20 The Chain Rule with Matrices](../../02-maths-for-ml/intermediate/20-matrix-chain-rule.md) |
+| 7.32 | [5.20 Faster Training: 16-bit and Compile](../../05-deep-learning-vision-rl/intermediate/20-faster-training.md) helps |
+| 7.39 | [6.12 The KV Cache](../../06-llms-from-scratch/beginner/12-kv-cache.md) and [6.29 Quantised Inference](../../06-llms-from-scratch/intermediate/29-quantised-inference.md) |
+| 7.42 | [6.7 Many Heads and Positions: RoPE and Long Context](../../06-llms-from-scratch/beginner/07-heads-and-rope.md) helps, for the positions of image tokens |
+| 7.43 | [5.38 Diffusion from Scratch](../../05-deep-learning-vision-rl/advanced/38-diffusion.md) and [5.41 Image and Video Generation Today](../../05-deep-learning-vision-rl/advanced/41-image-and-video-generation.md) help |
 
 From course 4, the ideas are enough: a baseline, a fair split, no leakage. Lesson [7.5](../beginner/05-build-the-test-first.md) and section 5 of lesson [7.7](../beginner/07-embeddings.md) teach them for this course.
 
@@ -44,40 +44,40 @@ From course 4, the ideas are enough: a baseline, a fair split, no leakage. Lesso
 
 **Decide, and measure so that others believe it**
 
-- 7.27 [From a Vague Request to a Decision](27-from-request-to-decision.md): "Put AI in the inbox." Four options, one page, and sometimes a no.
-- 7.28 [An Evaluation Other Teams Can Trust](28-an-evaluation-others-trust.md): two teams, two scores, and no way to compare them. About 2.5 hours.
+- 7.28 [From a Vague Request to a Decision](28-from-request-to-decision.md): "Put AI in the inbox." Four options, one page, and sometimes a no.
+- 7.29 [An Evaluation Other Teams Can Trust](29-an-evaluation-others-trust.md): two teams, two scores, and no way to compare them. About 2.5 hours.
 
 **A model of your own**
 
-- 7.29 [Training Data: Templates, Masks and Leaks](29-training-data.md): what the model reads, what it is graded on, and one token that spoils everything. About 3 hours.
-- 7.30 [LoRA from Scratch](30-lora.md): train a small part of a large model, and know why it works.
-- 7.31 [QLoRA and Memory: What Fits on Your GPU](31-qlora-and-memory.md): the full memory sum, before you rent a machine.
-- 7.32 [The Training Run: Reading a Loss Curve](32-the-training-run.md): faults that the curve shows, and faults that it hides.
-- 7.33 [Preference Tuning: DPO](33-dpo.md): learn from "this answer is better than that one". About 3 hours.
-- 7.34 [Beyond DPO: IPO, KTO and ORPO](34-beyond-dpo.md): when there are no pairs, or when DPO does not know when to stop. About 3 hours.
-- 7.35 [Checkable Rewards: GRPO](35-grpo.md): learn from a check in code, and see how a model cheats it.
-- 7.36 [Did It Get Better?](36-did-it-get-better.md): a fair comparison, and a search for lost skills.
-- 7.37 [Run Your Tuned Model Yourself](37-run-it-yourself.md): from a folder of weights to a program that answers.
-- 7.38 [Export and Small Devices](38-export-and-small-devices.md): phones, places without Python, and what gets lost on the way. About 3 hours.
-- 7.39 **[Project 4: A Small Model Against a Big Prompt](39-project-small-model.md)**: quality, time and cost, with a rule fixed before the first score. About a day.
+- 7.30 [Training Data: Templates, Masks and Leaks](30-training-data.md): what the model reads, what it is graded on, and one token that spoils everything. About 3 hours.
+- 7.31 [LoRA from Scratch](31-lora.md): train a small part of a large model, and know why it works.
+- 7.32 [QLoRA and Memory: What Fits on Your GPU](32-qlora-and-memory.md): the full memory sum, before you rent a machine.
+- 7.33 [The Training Run: Reading a Loss Curve](33-the-training-run.md): faults that the curve shows, and faults that it hides.
+- 7.34 [Preference Tuning: DPO](34-dpo.md): learn from "this answer is better than that one". About 3 hours.
+- 7.35 [Beyond DPO: IPO, KTO and ORPO](35-beyond-dpo.md): when there are no pairs, or when DPO does not know when to stop. About 3 hours.
+- 7.36 [Checkable Rewards: GRPO](36-grpo.md): learn from a check in code, and see how a model cheats it.
+- 7.37 [Did It Get Better?](37-did-it-get-better.md): a fair comparison, and a search for lost skills.
+- 7.38 [Run Your Tuned Model Yourself](38-run-it-yourself.md): from a folder of weights to a program that answers.
+- 7.39 [Export and Small Devices](39-export-and-small-devices.md): phones, places without Python, and what gets lost on the way. About 3 hours.
+- 7.40 **[Project 4: A Small Model Against a Big Prompt](40-project-small-model.md)**: quality, time and cost, with a rule fixed before the first score. About a day.
 
 **Vision models, one step further**
 
-- 7.40 [Other Ways to Build a Vision Model](40-other-vlm-designs.md): an album, a box around the damage, an hour of video. About 2.5 hours.
-- 7-NEW-1 [Comparing Vision-Language Models: Open Any Config and Place It](NEW-1-comparing-vlms.md): open any config, place the model on one drawing, and count what a page costs. About 2.5 hours.
-- 7-NEW-2 [Models That See, Draw and Speak](NEW-2-models-that-draw-and-speak.md): one model that looks, draws and answers aloud, against a chain of four. About 2 hours.
-- 7.41 [Fine-Tuning a VLM: Which Part Should Learn?](41-fine-tuning-a-vlm.md): a reading problem or a habit problem? About 2.5 hours.
+- 7.41 [Other Ways to Build a Vision Model](41-other-vlm-designs.md): an album, a box around the damage, an hour of video. About 2.5 hours.
+- 7.42 [Comparing Vision-Language Models: Open Any Config and Place It](42-comparing-vlms.md): open any config, place the model on one drawing, and count what a page costs. About 2.5 hours.
+- 7.43 [Models That See, Draw and Speak](43-models-that-draw-and-speak.md): one model that looks, draws and answers aloud, against a chain of four. About 2 hours.
+- 7.44 [Fine-Tuning a VLM: Which Part Should Learn?](44-fine-tuning-a-vlm.md): a reading problem or a habit problem? About 2.5 hours.
 
 **Everything together**
 
-- 7.42 **[Final Project: Ship One Product](42-final-project.md)**: a brief, a bar, a release gate, something that breaks, and questions that you must answer. 3 to 4 days, or 6 if you tune a model.
+- 7.45 **[Final Project: Ship One Product](45-final-project.md)**: a brief, a bar, a release gate, something that breaks, and questions that you must answer. 3 to 4 days, or 6 if you tune a model.
 
 The other lessons take about 2 hours each. Training runs and downloads come on top. Without a GPU, do the sums, the small settings and the exercises: they hold the decisions. Neither project needs a GPU.
 
 <a id="short-route"></a>
-**The short route.** Read 7.27, 7.28, 7.29, 7.30, 7.36, 7.39 and 7.42. You then know when tuning pays, and you have done it once. Take the others when your work asks for them: 7.31 and 7.32 before your first real training run, 7.33 to 7.35 when you have preferences or checks instead of right answers, 7.37 and 7.38 when you host the model yourself, 7.40 to 7.41 when you work with pictures.
+**The short route.** Read 7.28, 7.29, 7.30, 7.31, 7.37, 7.40 and 7.45. You then know when tuning pays, and you have done it once. Take the others when your work asks for them: 7.32 and 7.33 before your first real training run, 7.34 to 7.36 when you have preferences or checks instead of right answers, 7.38 and 7.39 when you host the model yourself, 7.41 to 7.44 when you work with pictures.
 
-**Do you never train models?** Then read 7.27, 7.28 and 7.42. The final project lets you decide against tuning, and asks you to defend that.
+**Do you never train models?** Then read 7.28, 7.29 and 7.45. The final project lets you decide against tuning, and asks you to defend that.
 
 <a id="the-shop"></a>
 ## The shop in one page
@@ -103,7 +103,7 @@ There is one such page for each tool. Delivery costs 15 pounds. A program turns 
 <a id="check"></a>
 ## Check yourself before you start
 
-Questions 1 to 7 matter now. Questions 8 to 10 matter only before lesson 7.29.
+Questions 1 to 7 matter now. Questions 8 to 10 matter only before lesson 7.30.
 
 <details>
 <summary>1. Why can you not add a BM25 score to a cosine?</summary>

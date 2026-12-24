@@ -28,7 +28,7 @@ A research engineer on language models turns a question about a model into runs 
 | --- | --- | --- | --- |
 | Start here if you can | train a small network in PyTorch, and use gradients, softmax and probability | build and train a small transformer, and say why its loss starts where it does | test a change against luck, profile a step, and serve a model you trained |
 | You learn to | build every part of a language model and train it on a budget fixed in advance | test changes fairly, make training and serving fast, score models, reason about training at scale | plan a run from a vague goal, weigh architectures, keep a long run alive, run RL as a system |
-| Lessons | 6.1 to 6.13 | 6.14 to 6.31 | 6.32 to 6.41 |
+| Lessons | 6.1 to 6.13 | 6.14 to 6.32 | 6.33 to 6.44 |
 | Time | about 26 hours plus training, and a project of 1 to 2 days | about 38 hours plus training, and two projects of 2 to 3 days each | about 28 hours plus training, and a project of 4 to 5 days |
 | At the end | a story model that beats a fair baseline on every seed | five changes tested one at a time, and a small inference engine | a model trained to a budget, a plan you defended, a run that went wrong and how you found out why |
 
@@ -102,23 +102,23 @@ The folder `data/` is ignored by git. A few checks compare our code with a stand
 - 6.25 [From Base Model to Assistant: the Theory](intermediate/25-post-training-theory.md)
 - 6.26 [Distillation](intermediate/26-distillation.md)
 - 6.27 [Open a Released Model and Prove It Matches](intermediate/27-open-a-released-model.md)
-- 6-NEW-1 [What Changed Since GPT-2: Six Models on One Drawing](intermediate/NEW-1-what-changed-since-gpt-2.md)
-- 6.28 [Quantised Inference](intermediate/28-quantised-inference.md)
-- 6.29 [Serving Internals](intermediate/29-serving-internals.md)
-- 6.30 [Speculative Decoding and Multi-Token Prediction](intermediate/30-speculative-decoding.md)
-- 6.31 **[Project 3: A Small Inference Engine](intermediate/31-project-inference-engine.md)**
+- 6.28 [What Changed Since GPT-2: Six Models on One Drawing](intermediate/28-what-changed-since-gpt-2.md)
+- 6.29 [Quantised Inference](intermediate/29-quantised-inference.md)
+- 6.30 [Serving Internals](intermediate/30-serving-internals.md)
+- 6.31 [Speculative Decoding and Multi-Token Prediction](intermediate/31-speculative-decoding.md)
+- 6.32 **[Project 3: A Small Inference Engine](intermediate/32-project-inference-engine.md)**
 
 ### [Advanced](advanced/README.md)
 
-- 6.32 [From a Vague Goal to a Run Plan](advanced/32-from-goal-to-run-plan.md)
-- 6.33 [Mixture of Experts](advanced/33-mixture-of-experts.md)
-- 6.34 [Before Attention: Recurrent Networks, LSTM and Seq2seq](advanced/34-recurrent-networks.md)
-- 6.35 [Linear Attention, State Space Models and Hybrids](advanced/35-hybrids.md)
-- 6.36 [Sparse Attention and New Residual Paths](advanced/36-sparse-attention-and-new-residuals.md)
-- 6-NEW-2 [Diffusion Language Models](advanced/NEW-2-diffusion-language-models.md)
-- 6-NEW-3 [Open Models Side by Side](advanced/NEW-3-open-models-side-by-side.md)
-- 6.37 [When a Long Run Goes Wrong](advanced/37-when-a-long-run-goes-wrong.md)
-- 6.38 [Reasoning Models and Test-Time Compute](advanced/38-reasoning-models.md)
-- 6.39 [Inside an RL Run: Rollouts, Judges and Stale Weights](advanced/39-inside-an-rl-run.md)
-- 6.40 [Looking Inside a Model](advanced/40-looking-inside-a-model.md)
-- 6.41 **[Final Project: The Best Model for a Fixed Budget](advanced/41-final-project.md)**
+- 6.33 [From a Vague Goal to a Run Plan](advanced/33-from-goal-to-run-plan.md)
+- 6.34 [Mixture of Experts](advanced/34-mixture-of-experts.md)
+- 6.35 [Before Attention: Recurrent Networks, LSTM and Seq2seq](advanced/35-recurrent-networks.md)
+- 6.36 [Linear Attention, State Space Models and Hybrids](advanced/36-hybrids.md)
+- 6.37 [Sparse Attention and New Residual Paths](advanced/37-sparse-attention-and-new-residuals.md)
+- 6.38 [Diffusion Language Models](advanced/38-diffusion-language-models.md)
+- 6.39 [Open Models Side by Side](advanced/39-open-models-side-by-side.md)
+- 6.40 [When a Long Run Goes Wrong](advanced/40-when-a-long-run-goes-wrong.md)
+- 6.41 [Reasoning Models and Test-Time Compute](advanced/41-reasoning-models.md)
+- 6.42 [Inside an RL Run: Rollouts, Judges and Stale Weights](advanced/42-inside-an-rl-run.md)
+- 6.43 [Looking Inside a Model](advanced/43-looking-inside-a-model.md)
+- 6.44 **[Final Project: The Best Model for a Fixed Budget](advanced/44-final-project.md)**

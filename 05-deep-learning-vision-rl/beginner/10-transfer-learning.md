@@ -120,7 +120,7 @@ if mode == "frozen":
     self.backbone.requires_grad_(False)
 ```
 
-The forward pass has two halves, because project 5.28 needs the feature maps on their own:
+The forward pass has two halves, because project 5.29 needs the feature maps on their own:
 
 ```python
 def features(self, images):
@@ -238,7 +238,7 @@ This table only tells you where to *start*. Train the frozen model first in any 
 
 A trick makes frozen models even cheaper. Without augmentation, each photo always gives the same 512 numbers. Compute them once, save them, and train the head on the saved numbers.
 
-The same choice returns with language models. LoRA ([lesson 7.30](../../07-llm-applications/advanced/30-lora.md)) sits between the two: the old weights stay frozen, and small new matrices learn.
+The same choice returns with language models. LoRA ([lesson 7.31](../../07-llm-applications/advanced/31-lora.md)) sits between the two: the old weights stay frozen, and small new matrices learn.
 
 ## 9. What does the backbone look for? (optional)
 
@@ -305,7 +305,7 @@ It also gave a warning about our backbones. [Geirhos and others](https://arxiv.o
 
 **Photos may have been seen before.** We have not checked whether some pet photos are also in ImageNet. If they are, the pretrained models have an unfair advantage on them.
 
-**The backbone brings its habits.** If its training photos often showed one kind of object in one kind of place, the features may mix the two. Project 5.28 tests whether the background plays a role in our breeds.
+**The backbone brings its habits.** If its training photos often showed one kind of object in one kind of place, the features may mix the two. Project 5.29 tests whether the background plays a role in our breeds.
 
 **Weights have terms.** The `torchvision` project says that its pretrained models [may have their own licences or terms](https://github.com/pytorch/vision#pre-trained-model-license) that come from the training data. Check before you put them in a product.
 

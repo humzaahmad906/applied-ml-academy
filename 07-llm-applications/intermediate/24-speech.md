@@ -149,7 +149,7 @@ The **transducer** ([Graves, 2012](https://arxiv.org/abs/1211.3711)) repairs the
 
 We can also treat it as translation. An encoder reads all 1,500 vectors. A decoder writes text, token by token, and looks at the sound through cross-attention.
 
-In normal attention, each token looks back at the tokens before it, in the same text. In **cross-attention**, it looks at another list. The word being written asks a question (its query), each of the 1,500 sound vectors offers a key and a value, and the word takes a weighted mix of the values. Lesson [7.40](../advanced/40-other-vlm-designs.md) does the sum for pictures.
+In normal attention, each token looks back at the tokens before it, in the same text. In **cross-attention**, it looks at another list. The word being written asks a question (its query), each of the 1,500 sound vectors offers a key and a value, and the word takes a weighted mix of the values. Lesson [7.41](../advanced/41-other-vlm-designs.md) does the sum for pictures.
 
 The decoder is a language model that can hear. So it picks the word that fits the sentence. But **it can write a good sentence without any sound behind it.**
 
@@ -260,7 +260,7 @@ The raw sound has $24{,}000 \times 16 = 384{,}000$, about 350 times more. Still,
 
 To answer a spoken question, you can build a chain: speech to text, a language model, text to speech. The text in the middle loses the tone. "Fine." can be happy or furious.
 
-**Any-to-any** models take text, pictures and sound in and write text and sound out. In [Qwen3-Omni](https://arxiv.org/abs/2509.17765) one part, the Thinker, writes text. A second part, the Talker, reads that text and the Thinker's inner vectors for the sound and pictures it was given, and writes audio tokens. Moshi handles its own voice and the user's as two parallel streams. Lesson [7-NEW-2](../advanced/NEW-2-models-that-draw-and-speak.md) draws the parts of such a model.
+**Any-to-any** models take text, pictures and sound in and write text and sound out. In [Qwen3-Omni](https://arxiv.org/abs/2509.17765) one part, the Thinker, writes text. A second part, the Talker, reads that text and the Thinker's inner vectors for the sound and pictures it was given, and writes audio tokens. Moshi handles its own voice and the user's as two parallel streams. Lesson [7.43](../advanced/43-models-that-draw-and-speak.md) draws the parts of such a model.
 
 Do such models really use the tone? Two studies from 2026 looked. [One](https://arxiv.org/abs/2602.17598) found that in most common uses, speech language models behave like an expensive chain, and that in strong noise they did worse than the chain. [The other](https://arxiv.org/abs/2605.27772) made clips where the words and the voice disagree, and the models mostly believed the words.
 

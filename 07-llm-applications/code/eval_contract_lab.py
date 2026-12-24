@@ -1,4 +1,4 @@
-"""Checks for lesson 7.28: do two people agree, what does an average hide, may two scores be compared?
+"""Checks for lesson 7.29: do two people agree, what does an average hide, may two scores be compared?
 
 The `check` command was run and proves the hand sums of the lesson. No model was used, and all counts are examples.
 

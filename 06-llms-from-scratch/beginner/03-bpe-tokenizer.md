@@ -286,7 +286,7 @@ It trains on the first 100 MB of the training file (change it with `--train-mb`)
 
 **Languages pay different prices.** A tokenizer trained mostly on English gives English long tokens and other scripts short ones. The same meaning then costs more tokens, so it costs more money, fills more of the window, and gives the model fewer tokens of text per prediction. [Petrov and others (2023)](https://arxiv.org/abs/2305.15425) measured gaps of up to 15 times between languages for the same text. The fix is in the tokenizer's training data, not in the model.
 
-**The tokenizer is frozen.** Once a model is trained, its embedding rows and output scores are tied to these exact ids. You cannot add a better tokenizer later without training at least those layers again, and usually much more. Two models with different tokenizers cannot share a draft model for speculative decoding (lesson 6.30) without extra work. So choose the tokenizer as carefully as the model.
+**The tokenizer is frozen.** Once a model is trained, its embedding rows and output scores are tied to these exact ids. You cannot add a better tokenizer later without training at least those layers again, and usually much more. Two models with different tokenizers cannot share a draft model for speculative decoding (lesson 6.31) without extra work. So choose the tokenizer as carefully as the model.
 
 ## 12. Other ways to cut, and models that do not cut (optional)
 
