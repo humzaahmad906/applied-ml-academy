@@ -119,7 +119,7 @@ fields = line.split(",")          # wrong
 
 Take the line `102,"Rose, red",1`. It has three fields: an order number, a product and a quantity. `split` gives four pieces, because it also cuts inside the quotes. A field in quotes may even contain a line break. Then one row takes two lines of the file, and counting lines gives the wrong number of rows.
 
-Use the `csv` module of Python, or `read_csv` of pandas. Both know the rules for quotes. But they cannot know these three choices of the sender:
+Use the `csv` module of Python, or `read_csv` of pandas. Both know the rules for quotes. But they cannot know three choices of the sender:
 
 | Choice | What you may find | What happens if you guess wrong |
 |---|---|---|
@@ -195,7 +195,7 @@ key = os.environ["SHOP_API_KEY"]       # stops at once if it is not set
 
 Our small server needs no key, because only your own computer can reach it. Do not put a key into a web address: it ends up in every log line that shows the address.
 
-Also leave out fields that you do not need. Our API sends the customer's number and city, but no name and no email address. We do not need them for sales by city. A name that you never copied cannot leak from your copy.
+Also leave out fields that you do not need. Our API sends the customer's number and city, but no name and no email address. A name that you never copied cannot leak from your copy.
 
 ## 9. What people use at work
 
