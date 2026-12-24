@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [6.32 From a Vague Goal to a Run Plan](32-from-goal-to-run-plan.md) |
-| Size | 10 lessons, 1 of them a project. About 24 hours for the lessons, plus training, and 4 to 5 days for the project |
+| Size | 12 lessons, 1 of them a project. About 28 hours for the lessons, plus training, and 4 to 5 days for the project |
 | Before you start | The [Intermediate](../intermediate/README.md) level, or a job in which you train, tune or serve language models |
 | Tools used | PyTorch, NumPy. Small simulations for what needs a cluster. The ideas of expert parallelism, state space models, verifiers and asynchronous RL |
 | Install | [Set up once](../README.md#setup) |
@@ -25,7 +25,7 @@ You train, tune or serve language models at work, or you finished Intermediate. 
 
 **Start here if you can** test a change against seed noise, profile a training step, explain bits per byte and a scaling law, work out the memory of training with ZeRO or FSDP, write down the KL-regularised objective of post-training, and explain a paged KV cache.
 
-You do not have to read all ten lessons in a row. 6.33 to 6.36 are the architecture options and belong together; 6.38 and 6.39 belong together. The final project needs 6.32 and 6.37, and the models of Projects 1 and 2.
+You do not have to read all twelve lessons in a row. 6.33 to 6-NEW-3 are the architecture options and belong together; 6.38 and 6.39 belong together. The final project needs 6.32 and 6.37, and the models of Projects 1 and 2.
 
 <a id="lessons"></a>
 ## Lessons
@@ -35,6 +35,8 @@ You do not have to read all ten lessons in a row. 6.33 to 6.36 are the architect
 - 6.34 [Before Attention: Recurrent Networks, LSTM and Seq2seq](34-recurrent-networks.md): why recurrence forgot and why it was slow. About 2.5 hours, plus training
 - 6.35 [Linear Attention, State Space Models and Hybrids](35-hybrids.md): a memory that never grows, and what it cannot recall. About 2.5 hours
 - 6.36 [Sparse Attention and New Residual Paths](36-sparse-attention-and-new-residuals.md): what has been shown and what has only been claimed. About 2.5 hours
+- 6-NEW-2 [Diffusion Language Models](NEW-2-diffusion-language-models.md): fill a whole block of blanks at once, and repair it. About 2 hours
+- 6-NEW-3 [Open Models Side by Side](NEW-3-open-models-side-by-side.md): eight models from 2026, placed with seven questions. About 2 hours
 - 6.37 [When a Long Run Goes Wrong](37-when-a-long-run-goes-wrong.md): logs, alarms, replays, and the decision in the first hour. About 3 hours
 - 6.38 [Reasoning Models and Test-Time Compute](38-reasoning-models.md): voting, verifiers and RL with checkable rewards. About 2 hours
 - 6.39 [Inside an RL Run: Rollouts, Judges and Stale Weights](39-inside-an-rl-run.md): the RL loop as a system, where time and bugs hide. About 3 hours

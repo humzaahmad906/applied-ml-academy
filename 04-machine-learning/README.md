@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [Choose a level](#levels) |
-| Size | 40 lessons in 3 levels, 4 of them projects |
+| Size | 41 lessons in 3 levels, 4 of them projects |
 | Level | Beginner, Intermediate, Advanced |
 | Before you start | Beginner needs Python with NumPy, a little pandas and some maths. The page of each level says what it needs |
 | Tools used | scikit-learn, pandas, statsmodels, SciPy, NumPy |
@@ -31,7 +31,7 @@ Both jobs start in the same place, and they grow in the same way. First you answ
 | Start here if you can | write Python and group a table in pandas | train a model and test it on rows it has not seen | build the table, repair the model and read an A/B test |
 | You learn to | build a model, test it honestly, and give its worth in money | turn a vague question into a table, a forecast or a test | choose the number that decides, and defend the decision |
 | Lessons | 4.1 to 4.13 | 4.14 to 4.31 | 4.32 to 4.40 |
-| Time | about 27 hours and a 1-day project | about 38 hours and 3 days of projects | about 20 hours and a project of 2 to 3 days |
+| Time | about 27 hours and a 1-day project | about 38 hours and 3 days of projects | about 22 hours and a project of 2 to 3 days |
 | At the end | a list of people to call, and what it earns | a load forecast, and a project of your own from raw bookings to a decision | three decisions for one shop, and a defence three months later |
 
 **Not sure?** The page of each level has a short check. Each question names the lesson that closes the gap. You may start at any level, and stop at the end of any level.
@@ -113,5 +113,6 @@ A few lessons show one more library in one part, for example `shap` or PyMC. The
 - 4.36 [Bayesian Models: Keeping the Whole Belief](advanced/36-bayesian-models.md)
 - 4.37 [Bandits: Learn While You Choose](advanced/37-bandits.md)
 - 4.38 [Deep Learning for Forecasts](advanced/38-deep-learning-for-forecasts.md)
+- 4-NEW-1 [Tables Without Training: TabPFN and Its Family](advanced/NEW-1-tables-without-training.md)
 - 4.39 [Reviewing the Work of Others](advanced/39-reviewing-the-work-of-others.md)
 - 4.40 **[Final Project: Predict, Forecast, Decide](advanced/40-final-project.md)**

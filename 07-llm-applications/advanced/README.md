@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [7.27 From a Vague Request to a Decision](27-from-request-to-decision.md) |
-| Size | 16 lessons, 2 of them projects. About 34 hours for the lessons, a day for Project 4 and 3 to 4 days for the final project. The [short route](#short-route) takes about 12 hours and the projects |
+| Size | 18 lessons, 2 of them projects. About 38 hours for the lessons, a day for Project 4 and 3 to 4 days for the final project. The [short route](#short-route) takes about 12 hours and the projects |
 | Before you start | The [Intermediate](../intermediate/README.md) level, or a job in which you run a product with a language model. For the lessons on training also parts of courses 5 and 6, see below |
 | Tools used | PyTorch, Transformers, PEFT, TRL, bitsandbytes, ONNX Runtime. The ideas of vLLM and llama.cpp |
 | Install | [Set up once](../README.md#setup) |
@@ -34,7 +34,8 @@ You run a product with a language model at work, or you finished Intermediate. N
 | 7.30 | [2.25 SVD from Scratch](../../02-maths-for-ml/advanced/25-svd.md) and [2.20 The Chain Rule with Matrices](../../02-maths-for-ml/intermediate/20-matrix-chain-rule.md) |
 | 7.31 | [5.20 Faster Training: 16-bit and Compile](../../05-deep-learning-vision-rl/intermediate/20-faster-training.md) helps |
 | 7.38 | [6.12 The KV Cache](../../06-llms-from-scratch/beginner/12-kv-cache.md) and [6.28 Quantised Inference](../../06-llms-from-scratch/intermediate/28-quantised-inference.md) |
-| 7.40 | [6.7 Many Heads and Positions: RoPE and Long Context](../../06-llms-from-scratch/beginner/07-heads-and-rope.md), for the positions of video frames |
+| 7-NEW-1 | [6.7 Many Heads and Positions: RoPE and Long Context](../../06-llms-from-scratch/beginner/07-heads-and-rope.md) helps, for the positions of image tokens |
+| 7-NEW-2 | [5.37 Diffusion from Scratch](../../05-deep-learning-vision-rl/advanced/37-diffusion.md) and [5.39 Image and Video Generation Today](../../05-deep-learning-vision-rl/advanced/39-image-and-video-generation.md) help |
 
 From course 4, the ideas are enough: a baseline, a fair split, no leakage. Lesson [7.5](../beginner/05-build-the-test-first.md) and section 5 of lesson [7.7](../beginner/07-embeddings.md) teach them for this course.
 
@@ -63,6 +64,8 @@ From course 4, the ideas are enough: a baseline, a fair split, no leakage. Lesso
 **Vision models, one step further**
 
 - 7.40 [Other Ways to Build a Vision Model](40-other-vlm-designs.md): an album, a box around the damage, an hour of video. About 2.5 hours.
+- 7-NEW-1 [Comparing Vision-Language Models: Open Any Config and Place It](NEW-1-comparing-vlms.md): open any config, place the model on one drawing, and count what a page costs. About 2.5 hours.
+- 7-NEW-2 [Models That See, Draw and Speak](NEW-2-models-that-draw-and-speak.md): one model that looks, draws and answers aloud, against a chain of four. About 2 hours.
 - 7.41 [Fine-Tuning a VLM: Which Part Should Learn?](41-fine-tuning-a-vlm.md): a reading problem or a habit problem? About 2.5 hours.
 
 **Everything together**
@@ -72,7 +75,7 @@ From course 4, the ideas are enough: a baseline, a fair split, no leakage. Lesso
 The other lessons take about 2 hours each. Training runs and downloads come on top. Without a GPU, do the sums, the small settings and the exercises: they hold the decisions. Neither project needs a GPU.
 
 <a id="short-route"></a>
-**The short route.** Read 7.27, 7.28, 7.29, 7.30, 7.36, 7.39 and 7.42. You then know when tuning pays, and you have done it once. Take the others when your work asks for them: 7.31 and 7.32 before your first real training run, 7.33 to 7.35 when you have preferences or checks instead of right answers, 7.37 and 7.38 when you host the model yourself, 7.40 and 7.41 when you work with pictures.
+**The short route.** Read 7.27, 7.28, 7.29, 7.30, 7.36, 7.39 and 7.42. You then know when tuning pays, and you have done it once. Take the others when your work asks for them: 7.31 and 7.32 before your first real training run, 7.33 to 7.35 when you have preferences or checks instead of right answers, 7.37 and 7.38 when you host the model yourself, 7.40 to 7.41 when you work with pictures.
 
 **Do you never train models?** Then read 7.27, 7.28 and 7.42. The final project lets you decide against tuning, and asks you to defend that.
 

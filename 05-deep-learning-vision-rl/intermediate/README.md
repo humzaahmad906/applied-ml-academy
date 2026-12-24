@@ -13,8 +13,8 @@
 | | |
 | --- | --- |
 | Start here | 5.15 [Optimisers: from SGD to AdamW](15-optimisers.md) |
-| Size | 19 lessons, 3 of them projects. About 39 hours for the lessons, and 4 to 5 days for the projects |
-| One path only | Vision: 30 hours and 3 days of projects. Reinforcement learning: 17 hours and a project of 1 to 2 days |
+| Size | 20 lessons, 3 of them projects. About 42 hours for the lessons, and 4 to 5 days for the projects |
+| One path only | Vision: 32 hours and 3 days of projects. Reinforcement learning: 17 hours and a project of 1 to 2 days |
 | Before you start | The [Beginner](../beginner/README.md) level, or some practice with your own training loops in PyTorch |
 | Tools used | PyTorch, torchvision, Gymnasium, pytest |
 | Install | [Set up once](../README.md#setup) |
@@ -51,6 +51,7 @@ Take the check below. If you miss one or two questions, do the lessons that are 
 | 5.21 **[Project 3: A Trainer You Can Trust](21-project-trainer.md)** | one command that trains, resumes, tests and reports | about a day | yes | helps |
 | 5.22 [Scoring a Detector: IoU, NMS and mAP](22-iou-nms-map.md) | how to score boxes, by hand | 2 h | yes | no |
 | 5.23 [Build a One-Stage Detector](23-one-stage-detector.md) | a network that draws the boxes | 3 h, plus training | yes | no |
+| 5-NEW-1 [Detectors Today: One Stage, Two Stages, or a Set](NEW-1-detector-families.md) | who owns an object: one stage, two stages, or a set without NMS | 2.5 h | yes | no |
 | 5.24 [Segmentation with a U-Net](24-segmentation.md) | a label for every pixel | 3 h, plus training | yes | no |
 | 5.25 [Vision Transformers](25-vision-transformers.md) | attention for pictures, and when it beats a CNN | 3 h, plus training | yes | no |
 | 5.26 [Video: Pictures in Time](26-video.md) | motion, tracking, and what an average of frames cannot see | 3 h | yes | no |

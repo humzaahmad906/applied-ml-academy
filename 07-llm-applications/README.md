@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [Choose a level](#levels) |
-| Size | 42 lessons in 3 levels, 5 of them projects |
+| Size | 45 lessons in 3 levels, 5 of them projects |
 | Level | Beginner, Intermediate, Advanced |
 | Before you start | Beginner needs Python and one call to a web API. It needs no machine learning. The page of each level says what it needs |
 | Tools used | Transformers, PyTorch, sentence-transformers, FAISS, FastAPI, PEFT, TRL |
@@ -33,7 +33,7 @@ A language model can write an answer to almost anything. The job is to build a p
 | Start here if you can | write Python and call a web API | build a small assistant on documents, and put a range on its score | improve, price, watch and repair such a product |
 | You learn to | build a small assistant and test it | run a product that people depend on, also with pictures and sound | decide, set standards, and tune models of your own |
 | Lessons | 7.1 to 7.11 | 7.12 to 7.26 | 7.27 to 7.42 |
-| Time | about 22 hours and a project of 1 to 2 days | about 30 hours and 2 projects of a day each | about 34 hours, a project of a day and one of 3 to 4 days. A shorter route takes about 12 hours and the projects |
+| Time | about 22 hours and a project of 1 to 2 days | about 32 hours and 2 projects of a day each | about 38 hours, a project of a day and one of 3 to 4 days. A shorter route takes about 12 hours and the projects |
 | At the end | an assistant for a small shop, held against a pass mark | an assistant on a library, and a reader for receipts | one product, one incident, one defence |
 
 **Not sure?** The page of each level has a short check. Each question names the lesson that closes the gap. You may start at any level, and stop at the end of any level.
@@ -102,6 +102,7 @@ This is a large download, because of PyTorch. You can read lesson 7.1 and do all
 - 7.23 [Inside a VLM: From Pixels to Tokens](intermediate/23-inside-a-vlm.md)
 - 7.24 [Speech: Sound to Text and Back](intermediate/24-speech.md)
 - 7.25 [Reading Documents: OCR, a VLM, or Both?](intermediate/25-reading-documents.md)
+- 7-NEW-3 [Searching Pages as Pictures](intermediate/NEW-3-searching-pages-as-pictures.md)
 - 7.26 **[Project 3: Document Reader](intermediate/26-project-document-reader.md)**
 
 ### [Advanced](advanced/README.md)
@@ -120,5 +121,7 @@ This is a large download, because of PyTorch. You can read lesson 7.1 and do all
 - 7.38 [Export and Small Devices](advanced/38-export-and-small-devices.md)
 - 7.39 **[Project 4: A Small Model Against a Big Prompt](advanced/39-project-small-model.md)**
 - 7.40 [Other Ways to Build a Vision Model](advanced/40-other-vlm-designs.md)
+- 7-NEW-1 [Comparing Vision-Language Models: Open Any Config and Place It](advanced/NEW-1-comparing-vlms.md)
+- 7-NEW-2 [Models That See, Draw and Speak](advanced/NEW-2-models-that-draw-and-speak.md)
 - 7.41 [Fine-Tuning a VLM: Which Part Should Learn?](advanced/41-fine-tuning-a-vlm.md)
 - 7.42 **[Final Project: Ship One Product](advanced/42-final-project.md)**

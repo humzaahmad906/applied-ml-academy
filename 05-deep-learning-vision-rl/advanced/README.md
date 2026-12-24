@@ -13,8 +13,8 @@
 | | |
 | --- | --- |
 | Start here | 5.34 [From a Vague Request to a System That Sees or Acts](34-from-request-to-system.md) |
-| Size | 11 lessons, 1 of them a project. About 28 hours for the lessons and 4 to 6 days for the project |
-| One path only | Vision: 20 hours and the project. Reinforcement learning: 10 hours and the project |
+| Size | 12 lessons, 1 of them a project. About 30 hours for the lessons and 4 to 6 days for the project |
+| One path only | Vision: 22 hours and the project. Reinforcement learning: 10 hours and the project |
 | Before you start | The [Intermediate](../intermediate/README.md) level, or a job in which you train networks |
 | Tools used | PyTorch, NumPy, scikit-learn. The ideas of diffusion models, world models and robot models |
 | Install | [Set up once](../README.md#setup) |
@@ -48,6 +48,7 @@ You do not have to read all lessons in a row. Lessons 5.37 to 5.39 belong togeth
 | 5.36 [From Flat Pictures to 3D](36-three-dimensions.md) | depth, camera geometry, and scenes in 3D | 3 h | yes | no |
 | 5.37 [Diffusion from Scratch](37-diffusion.md) | a network that draws, derived step by step | 3 h, plus training | yes | no |
 | 5.38 [Latent Diffusion and Guidance](38-latent-diffusion.md) | large pictures, and pictures on request | 3 h, plus training | yes | no |
+| 5-NEW-2 [Inside an Image Generator: Diffusion Transformers](NEW-2-diffusion-transformers.md) | what replaced the U-Net, and how words steer a picture | 2.5 h, with training | yes | no |
 | 5.39 [Image and Video Generation Today](39-image-and-video-generation.md) | few steps, following instructions, and video | 3 h | yes | helps |
 | 5.40 [Networks on Graphs](40-networks-on-graphs.md) | networks for people, roads and molecules | 3 h | no | no |
 | 5.41 [Learning from Recordings, and Planning Ahead](41-recorded-data-and-planning.md) | learning from a log, and thinking before acting | 2.5 h | no | yes |

@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [6.14 An Experiment That Answers a Question](14-an-experiment-that-answers.md) |
-| Size | 18 lessons, 2 of them projects. About 36 hours for the lessons, plus training, and 2 to 3 days for each project |
+| Size | 19 lessons, 2 of them projects. About 38 hours for the lessons, plus training, and 2 to 3 days for each project |
 | Before you start | The [Beginner](../beginner/README.md) level, or a small transformer that you have built and trained yourself |
 | Tools used | PyTorch, NumPy. Transformers and tokenizers for a few checks. The ideas of FlashAttention, FSDP, vLLM and GGUF |
 | Install | [Set up once](../README.md#setup) |
@@ -46,6 +46,7 @@ Take the check below. If you miss one or two questions, read the lessons that ar
 - 6.25 [From Base Model to Assistant: the Theory](25-post-training-theory.md): preferences, the KL objective and reward hacking. About 2 hours
 - 6.26 [Distillation](26-distillation.md): a small model taught by a large one. About 2 hours, plus training
 - 6.27 [Open a Released Model and Prove It Matches](27-open-a-released-model.md): config, safetensors, the name map and a parity ladder. About 2.5 hours
+- 6-NEW-1 [What Changed Since GPT-2: Six Models on One Drawing](NEW-1-what-changed-since-gpt-2.md): seven questions, one drawing, and gpt-oss-20b counted to the last weight. About 2 hours
 - 6.28 [Quantised Inference](28-quantised-inference.md): 8 and 4 bits, GPTQ, AWQ and the cache. About 2 hours
 - 6.29 [Serving Internals](29-serving-internals.md): pages, shared prefixes, and prefill against decode. About 2 hours
 - 6.30 [Speculative Decoding and Multi-Token Prediction](30-speculative-decoding.md): guess ahead without changing the text. About 2 hours

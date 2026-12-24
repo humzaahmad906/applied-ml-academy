@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [Choose a level](#levels), then [a path](#paths) |
-| Size | 44 lessons in 3 levels, 6 of them projects |
+| Size | 46 lessons in 3 levels, 6 of them projects |
 | Level | Beginner, Intermediate, Advanced |
 | Before you start | Beginner needs Python, some maths, and four lessons of course 4. The page of each level says exactly which lessons |
 | Tools used | NumPy, PyTorch, torchvision, Gymnasium, Matplotlib, Pillow |
@@ -31,7 +31,7 @@ The work grows in the same way in all three. First you train a model that somebo
 | Start here if you can | write Python, find a slope by hand, and explain logistic regression | write a training loop, explain a CNN, and tell overfitting from a bug | train and debug networks, and measure a gain with a fair test |
 | You learn to | build and train networks, use a pretrained one, teach an agent in a small world | make training reliable, build detectors and agents, bring them into use | choose, defend and release systems, and work with new methods |
 | Lessons | 5.1 to 5.14 | 5.15 to 5.33 | 5.34 to 5.44 |
-| Time | about 29 hours and two projects of 1 to 2 days | about 39 hours and three projects, 4 to 5 days together | about 28 hours and a project of 4 to 6 days |
+| Time | about 29 hours and two projects of 1 to 2 days | about 42 hours and three projects, 4 to 5 days together | about 30 hours and a project of 4 to 6 days |
 | At the end | a classifier for your own pictures, and a cart that learns | a trainer you can trust, a photo inspector, and an agent that sees | a system with a budget, a release decision and an incident |
 
 **Not sure?** The page of each level has a short check. Each question names the lesson that closes the gap. You may start at any level, and stop at the end of any level.
@@ -116,6 +116,7 @@ On Linux, the usual PyTorch package brings the parts for NVIDIA cards along and 
 - 5.21 **[Project 3: A Trainer You Can Trust](intermediate/21-project-trainer.md)**
 - 5.22 [Scoring a Detector: IoU, NMS and mAP](intermediate/22-iou-nms-map.md)
 - 5.23 [Build a One-Stage Detector](intermediate/23-one-stage-detector.md)
+- 5-NEW-1 [Detectors Today: One Stage, Two Stages, or a Set](intermediate/NEW-1-detector-families.md)
 - 5.24 [Segmentation with a U-Net](intermediate/24-segmentation.md)
 - 5.25 [Vision Transformers](intermediate/25-vision-transformers.md)
 - 5.26 [Video: Pictures in Time](intermediate/26-video.md)
@@ -134,6 +135,7 @@ On Linux, the usual PyTorch package brings the parts for NVIDIA cards along and 
 - 5.36 [From Flat Pictures to 3D](advanced/36-three-dimensions.md)
 - 5.37 [Diffusion from Scratch](advanced/37-diffusion.md)
 - 5.38 [Latent Diffusion and Guidance](advanced/38-latent-diffusion.md)
+- 5-NEW-2 [Inside an Image Generator: Diffusion Transformers](advanced/NEW-2-diffusion-transformers.md)
 - 5.39 [Image and Video Generation Today](advanced/39-image-and-video-generation.md)
 - 5.40 [Networks on Graphs](advanced/40-networks-on-graphs.md)
 - 5.41 [Learning from Recordings, and Planning Ahead](advanced/41-recorded-data-and-planning.md)

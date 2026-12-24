@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [Choose a level](#levels) |
-| Size | 41 lessons in 3 levels, 4 of them projects |
+| Size | 44 lessons in 3 levels, 4 of them projects |
 | Level | Beginner, Intermediate, Advanced |
 | Before you start | Python, [course 2](../02-maths-for-ml/README.md) and lessons 5.2 to 5.7 and 5.15 to 5.18 of [course 5](../05-deep-learning-vision-rl/README.md). The page of each level says what it needs |
 | Tools used | PyTorch, NumPy, regex. Transformers for a few checks |
@@ -29,7 +29,7 @@ A research engineer on language models turns a question about a model into runs 
 | Start here if you can | train a small network in PyTorch, and use gradients, softmax and probability | build and train a small transformer, and say why its loss starts where it does | test a change against luck, profile a step, and serve a model you trained |
 | You learn to | build every part of a language model and train it on a budget fixed in advance | test changes fairly, make training and serving fast, score models, reason about training at scale | plan a run from a vague goal, weigh architectures, keep a long run alive, run RL as a system |
 | Lessons | 6.1 to 6.13 | 6.14 to 6.31 | 6.32 to 6.41 |
-| Time | about 26 hours plus training, and a project of 1 to 2 days | about 36 hours plus training, and two projects of 2 to 3 days each | about 24 hours plus training, and a project of 4 to 5 days |
+| Time | about 26 hours plus training, and a project of 1 to 2 days | about 38 hours plus training, and two projects of 2 to 3 days each | about 28 hours plus training, and a project of 4 to 5 days |
 | At the end | a story model that beats a fair baseline on every seed | five changes tested one at a time, and a small inference engine | a model trained to a budget, a plan you defended, a run that went wrong and how you found out why |
 
 **Not sure?** The page of each level begins with a short check. Each question names the lesson that closes the gap. You may start at any level, and stop at the end of any level.
@@ -102,6 +102,7 @@ The folder `data/` is ignored by git. A few checks compare our code with a stand
 - 6.25 [From Base Model to Assistant: the Theory](intermediate/25-post-training-theory.md)
 - 6.26 [Distillation](intermediate/26-distillation.md)
 - 6.27 [Open a Released Model and Prove It Matches](intermediate/27-open-a-released-model.md)
+- 6-NEW-1 [What Changed Since GPT-2: Six Models on One Drawing](intermediate/NEW-1-what-changed-since-gpt-2.md)
 - 6.28 [Quantised Inference](intermediate/28-quantised-inference.md)
 - 6.29 [Serving Internals](intermediate/29-serving-internals.md)
 - 6.30 [Speculative Decoding and Multi-Token Prediction](intermediate/30-speculative-decoding.md)
@@ -114,6 +115,8 @@ The folder `data/` is ignored by git. A few checks compare our code with a stand
 - 6.34 [Before Attention: Recurrent Networks, LSTM and Seq2seq](advanced/34-recurrent-networks.md)
 - 6.35 [Linear Attention, State Space Models and Hybrids](advanced/35-hybrids.md)
 - 6.36 [Sparse Attention and New Residual Paths](advanced/36-sparse-attention-and-new-residuals.md)
+- 6-NEW-2 [Diffusion Language Models](advanced/NEW-2-diffusion-language-models.md)
+- 6-NEW-3 [Open Models Side by Side](advanced/NEW-3-open-models-side-by-side.md)
 - 6.37 [When a Long Run Goes Wrong](advanced/37-when-a-long-run-goes-wrong.md)
 - 6.38 [Reasoning Models and Test-Time Compute](advanced/38-reasoning-models.md)
 - 6.39 [Inside an RL Run: Rollouts, Judges and Stale Weights](advanced/39-inside-an-rl-run.md)
