@@ -1,4 +1,4 @@
-"""Lesson 3.9b: copies of data. Run in full on 23 December 2026 (it takes under a second); the lesson quotes no results.
+"""Lesson 3.36: copies of data. Run in full on 23 December 2026 (it takes under a second); the lesson quotes no results.
 
 Counts stale reads for every quorum of a small cluster, lets a half-finished
 write appear and vanish, compares three ways to read your own writes from a

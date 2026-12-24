@@ -113,7 +113,7 @@ def clean(export):
         order_id = raw.get("order_id")
         rejected.append((source, None if order_id is None else str(order_id), reason, value, json.dumps(raw, default=str)))
 
-    # orders: lesson 3.11 does the work
+    # orders: lesson 3.9 does the work
     orders, bad_orders = clean_orders(export["orders"])
     for row in bad_orders.to_dict("records"):
         reject("orders", row, row.pop("reason"))

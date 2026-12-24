@@ -148,7 +148,7 @@ missing = series.index[series.isna()]
 | Nothing was sold, and no row was written | Write 0. It is a real observation |
 | The counter was broken | Leave it empty, or fill it from **earlier** days. Never write 0 |
 
-In the third case, do not draw a straight line between the day before and the day after if you want to test a model. It uses the future. The tools for calendars and gaps are in lesson 3.13 (Dates and time series).
+In the third case, do not draw a straight line between the day before and the day after if you want to test a model. It uses the future. The tools for calendars and gaps are in lesson 3.11 (Dates and time series).
 
 ## 5. Autocorrelation: how much does the past tell us?
 

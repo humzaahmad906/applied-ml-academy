@@ -48,7 +48,7 @@ def statistics(lines, days):
 
 
 def usual_range(history, k=K, floor=SHARE_FLOOR):
-    """Median plus and minus k median distances, as in lesson 3.23."""
+    """Median plus and minus k median distances, as in lesson 3.24."""
     middle = np.median(history)
     distance = max(np.median(np.abs(np.asarray(history) - middle)), floor)
     return middle - k * distance, middle + k * distance

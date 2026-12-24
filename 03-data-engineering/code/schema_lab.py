@@ -1,4 +1,4 @@
-"""Lesson 3.9: dependencies, splitting a wide sheet, and strict tables against planted faults.
+"""Lesson 3.7: dependencies, splitting a wide sheet, and strict tables against planted faults.
 
 Checked for errors; no results are quoted. Run from the code folder: python schema_lab.py
 """

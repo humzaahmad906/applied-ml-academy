@@ -175,7 +175,7 @@ Check region B as well, all the time.
 
 **A service that only reads** (a request comes, a prediction goes) can switch by itself. A false alarm costs some latency.
 
-**Anything that writes** needs a person. Suppose the corrections table is switched, but region A was only cut off from the checker. Now both regions accept corrections, and the two tables drift apart. This is called **split brain**. Before B may write, make sure that A cannot: take away its right to write. Lesson [3.9b](../03-data-engineering/09b-copies-and-choosing-a-database.md) explains copies of a database.
+**Anything that writes** needs a person. Suppose the corrections table is switched, but region A was only cut off from the checker. Now both regions accept corrections, and the two tables drift apart. This is called **split brain**. Before B may write, make sure that A cannot: take away its right to write. Lesson [3.36](../03-data-engineering/advanced/36-copies-and-choosing-a-database.md) explains copies of a database.
 
 In our chain, the 20 minutes for "decide" are the price of this care. To shrink them, write down one sentence: "If two outside checks fail for 10 minutes and the provider's status page or our own test confirms it, the person on call switches, and asks nobody."
 

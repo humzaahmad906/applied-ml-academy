@@ -1,4 +1,4 @@
-"""Lesson 3.4: window functions, by hand and in SQL. Checked for errors; no results are quoted.
+"""Lesson 3.5: window functions, by hand and in SQL. Checked for errors; no results are quoted.
 
 Run from the code folder: python window_functions_lab.py
 """

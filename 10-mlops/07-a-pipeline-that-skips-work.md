@@ -141,7 +141,7 @@ def run(steps, folder="cache"):
     return result
 ```
 
-**The order.** Lessons 3.20 and 3.22 sorted a graph by hand. Python has this built in: [`graphlib.TopologicalSorter`](https://docs.python.org/3/library/graphlib.html) takes a dictionary from each name to the names it needs. If two steps wait for each other, it raises `CycleError`. You can list the steps in any order.
+**The order.** Lessons 3.20 and 3.23 sorted a graph by hand. Python has this built in: [`graphlib.TopologicalSorter`](https://docs.python.org/3/library/graphlib.html) takes a dictionary from each name to the names it needs. If two steps wait for each other, it raises `CycleError`. You can list the steps in any order.
 
 **We cannot compute all keys at the start.** The key of `train` needs the contents of the rows, and they do not exist until `features` has run. So the loop goes step by step: find the key, run or skip, go on.
 

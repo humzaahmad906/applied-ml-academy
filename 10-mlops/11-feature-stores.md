@@ -179,7 +179,7 @@ It first tests the store. Then it times three ways to get one customer's feature
 - **The clock correction removes most of the harm.** Store the time of the last order.
 - **All three are worse.** Now freshness has a value, and you know its size. Compare it with the cost of running more often.
 
-Do not carry the result over to another model. For card fraud, the count of the last ten minutes can be the whole signal, and a value from last night knows nothing about it. Lesson 3.27 (Windows, late events and state) builds such features. The method is the same: replay with old values first, then pay.
+Do not carry the result over to another model. For card fraud, the count of the last ten minutes can be the whole signal, and a value from last night knows nothing about it. Lesson 3.38 (Windows, late events and state) builds such features. The method is the same: replay with old values first, then pay.
 
 ## 6. A real tool: Feast
 

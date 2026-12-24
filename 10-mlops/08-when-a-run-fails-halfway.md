@@ -2,7 +2,7 @@
 
 It is Monday morning. The job that writes the call list has died after 50 of 100 customers. Somebody starts it again, and it finishes. On Tuesday the account team rings: some customers were called twice, and they are not happy.
 
-Every job dies at some point. This lesson builds one that you can start again without thinking. For ordinary data, lesson 3.22 (Pipelines that can run again) did this. A model adds new ways to go wrong: a file with half a model in it, features from last week, and a second run that picks *other customers* because the model changed in between.
+Every job dies at some point. This lesson builds one that you can start again without thinking. For ordinary data, lesson 3.23 (Pipelines that can run again) did this. A model adds new ways to go wrong: a file with half a model in it, features from last week, and a second run that picks *other customers* because the model changed in between.
 
 By the end you will be able to:
 
@@ -36,7 +36,7 @@ The second version is worse. Double calls are noticed on Tuesday. Missing ones a
 
 ## 2. First question: should we try again at all?
 
-Lesson 3.22 gave the test: *could the same call work in five minutes, with no change from us?* A lost connection could. A missing column could not. Lesson 1.24 (Calling an API that fails) built the growing waits. Here we ask what retries gain.
+Lesson 3.23 gave the test: *could the same call work in five minutes, with no change from us?* A lost connection could. A missing column could not. Lesson 1.24 (Calling an API that fails) built the growing waits. Here we ask what retries gain.
 
 Say our weekly run has six steps, and each fails 5% of the time (example values). The run works only if all six work:
 
@@ -90,7 +90,7 @@ def write_rename(folder, as_of, lines, plug):
 - `os.fsync` asks the system to push the contents to the disk before the rename. It matters when the machine loses power, not when only the program dies.
 - The process number in the name keeps two running jobs out of each other's part file.
 
-Lesson 3.22 kept a separate record of finished days, and a crash could fall between the work and the record. Here the finished file **is** the record, so there is no gap.
+Lesson 3.23 kept a separate record of finished days, and a crash could fall between the work and the record. Here the finished file **is** the record, so there is no gap.
 
 Object stores such as S3 have no rename, but they do not need it. Amazon's guide says that an update to a single key is atomic: a reader gets the old data or the new data, never part of it ([Amazon S3 guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel), read on 23 December 2026). There are no atomic updates *across* keys. So if your result is three files, write a small fourth file last, which names them, and let readers start there.
 
@@ -115,7 +115,7 @@ A whole file is not enough. The second run must also make the *same* list. That 
 
 ### The date is an argument
 
-If the job calls `now()`, a Monday job restarted on Wednesday makes a list for Wednesday. As in lesson 3.22, we pass the date in. The job never asks what day it is.
+If the job calls `now()`, a Monday job restarted on Wednesday makes a list for Wednesday. As in lesson 3.23, we pass the date in. The job never asks what day it is.
 
 ### The data as it was
 

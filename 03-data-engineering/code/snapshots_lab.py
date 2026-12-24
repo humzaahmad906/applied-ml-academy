@@ -1,6 +1,6 @@
 """Run at full size on 23 December 2026; the lesson quotes no results.
 
-Lesson 3.24. A small table format: data files that never change, a metadata file
+Lesson 3.31. A small table format: data files that never change, a metadata file
 for each version, and one pointer that says which version is current.
 
     python code/snapshots_lab.py

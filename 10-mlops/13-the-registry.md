@@ -156,7 +156,7 @@ finally:
     os.unlink(draft)
 ```
 
-`os.link` gives an existing file a second name, and refuses if that name is in use. So each move number exists once, and a release is **one** write. The crash between two writes from section 3 cannot happen. Table formats use the same idea, a numbered log where each number can be taken once (lesson 3.24, Table formats).
+`os.link` gives an existing file a second name, and refuses if that name is in use. So each move number exists once, and a release is **one** write. The crash between two writes from section 3 cannot happen. Table formats use the same idea, a numbered log where each number can be taken once (lesson 3.31, Table formats).
 
 **Why do we not try again here,** as `add` does? Adding is harmless: your model gets another number. A move is a decision based on what you saw. Suppose Sam and Kim both see that version 3 is bad, and both press undo. If the slower one tries again automatically, the registry steps back twice, to version 1. So we stop and let a person look.
 

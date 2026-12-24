@@ -1,6 +1,6 @@
 """Run at full size on 23 December 2026 without --duckdb. That part has never been run.
 
-Lesson 3.17. Three experiments on data for Mossgate Plants:
+Lesson 3.29. Three experiments on data for Mossgate Plants:
 1. one folder per day, read with and without a filter on the day
 2. a shuffle in one process that counts the records it moves
 3. the rows moved by a broadcast join and by a shuffle join

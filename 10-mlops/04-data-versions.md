@@ -148,7 +148,7 @@ $$
 
 Still cheap. If late lines hit ten older months each day, eleven files change, and the store needs $48 + 29 \times 22 = 686$ MB. Almost half of the full copies is back. **What counts is how many files a normal day touches.**
 
-**So why not one file per day?** Small files bring their own cost. Every Parquet file carries its own description of columns and pages, and compression works better on many rows at once (lesson 3.16, Inside a column file). And two years of daily files are hundreds of files to open. A month is a sensible first choice here.
+**So why not one file per day?** Small files bring their own cost. Every Parquet file carries its own description of columns and pages, and compression works better on many rows at once (lesson 3.28, Inside a column file). And two years of daily files are hundreds of files to open. A month is a sensible first choice here.
 
 ## 5. When the hash changes and the data does not
 
@@ -240,7 +240,7 @@ One difference: DVC uses the older hash MD5. People can build two different file
 | Your situation | A good choice |
 |---|---|
 | Files in a project, a small team | DVC, or a small store like ours |
-| Large tables that many jobs read and write | A table format with versions (lesson 3.24, Table formats: files that act like a table). Check for how long old versions are kept: the clean-up may delete the one you need |
+| Large tables that many jobs read and write | A table format with versions (lesson 3.31, Table formats: files that act like a table). Check for how long old versions are kept: the clean-up may delete the one you need |
 | A database that must show old values to its users | History tables (lesson 3.19, Keeping history) |
 | One export a month, never changed | A folder that nobody may overwrite, plus a list of hashes |
 

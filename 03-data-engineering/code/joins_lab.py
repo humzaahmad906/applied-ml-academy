@@ -1,4 +1,4 @@
-"""Lab for lesson 3.2. Run at full size on 23 December 2026; the lesson quotes no results.
+"""Lab for lesson 3.3. Run at full size on 23 December 2026; the lesson quotes no results.
 
 It joins two tables by hand, predicts the number of rows before a join runs, and
 compares row counts, keys and totals before and after five joins.

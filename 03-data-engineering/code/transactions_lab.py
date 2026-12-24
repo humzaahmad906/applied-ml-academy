@@ -1,4 +1,4 @@
-"""Lesson 3.5: changing data safely. Run at full size on 23 December 2026; the lesson quotes no results.
+"""Lesson 3.6: changing data safely. Run at full size on 23 December 2026; the lesson quotes no results.
 
 Stops an order after every statement, with and without a transaction, then
 repeats writes and lets old data arrive late. Needs only Python and shop_data.py.

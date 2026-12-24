@@ -185,7 +185,7 @@ The same page says "EOL no sooner than 2 December 2026", with a notice of at lea
 
 ## 4. Where do the results go?
 
-Ask **how you will read the data**, not how much there is. Lesson [3.17](../03-data-engineering/17-warehouses-and-clusters.md) explains why a warehouse reads columns and a database reads rows.
+Ask **how you will read the data**, not how much there is. Lesson [3.29](../03-data-engineering/intermediate/29-warehouses-and-clusters.md) explains why a warehouse reads columns and a database reads rows.
 
 | You will ask | Take | Price while idle | The trap |
 |---|---|---|---|

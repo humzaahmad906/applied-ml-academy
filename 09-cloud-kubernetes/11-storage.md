@@ -34,7 +34,7 @@ The usual design is this: the bucket holds the truth, the local disk holds a cop
 
 **You replace, you do not edit.** To change one byte of a normal object, you upload the whole object again. A reader gets the old one or the new one, [never a mix](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html). So nobody can load half a checkpoint. But this holds for one key only. Three files of one model are three separate changes.
 
-**You can read a part.** A request may ask for a range of bytes. Column files (lesson 3.16) depend on this.
+**You can read a part.** A request may ask for a range of bytes. Column files (lesson 3.28) depend on this.
 
 **Large objects go up in parts.** This is a **multipart upload**: start it, send the parts in any order, complete it. AWS suggests it [from about 100 MB](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html). The object appears only when you complete it. Until then, the parts are stored, billed, and missing from a normal listing.
 
@@ -159,7 +159,7 @@ You give up three things.
 
 **An even split.** Each GPU and each loader worker takes whole shards. With 10 shards and 8 GPUs, two GPUs get twice as much. Have many more shards than readers, and a multiple of their number if you can.
 
-Around 100 MB per shard is a sensible start. Column files (lesson 3.16) are already packed.
+Around 100 MB per shard is a sensible start. Column files (lesson 3.28) are already packed.
 
 ### The cache
 

@@ -245,7 +245,7 @@ The largest category is gone. If the warning scrolled off the screen, someone wi
 | Can a wrong total come out? | No | Yes, if the warning is missed | No |
 | Runs needed to repair three mistakes | Up to three | One | One |
 
-For money that you typed yourself, stopping is right, and the third column is better still (extension 3). For a million lines from machines you do not control, one bad line should not block everything. Then you skip, count what you skipped, and stop when the count passes a limit that you set in advance. That is the subject of lesson 3.23 (Data checks and contracts).
+For money that you typed yourself, stopping is right, and the third column is better still (extension 3). For a million lines from machines you do not control, one bad line should not block everything. Then you skip, count what you skipped, and stop when the count passes a limit that you set in advance. That is the subject of lesson 3.24 (Data checks and contracts).
 
 ## 6. Where it breaks
 

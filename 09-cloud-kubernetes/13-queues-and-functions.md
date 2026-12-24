@@ -165,7 +165,7 @@ Lesson [9.19](19-autoscaling.md) turns this sum into automatic scaling.
 | After reading | deleted | deleted, per subscriber | stays until its time is over |
 
 - **Is it a task or a fact?** "Score this file" is a task: use a queue. "A file has arrived" is a fact for several programs: use a topic, with a queue behind it for each program.
-- **Will you read it again?** To recompute last week you need a log. Lesson 3.27 (Windows, late events and state) works with streams.
+- **Will you read it again?** To recompute last week you need a log. Lesson 3.38 (Windows, late events and state) works with streams.
 
 "Exactly once" on a product page always has a border. An SQS FIFO queue drops a second *send* of the same message within [5 minutes](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html). Google's Pub/Sub offers exactly-once delivery [within one region](https://docs.cloud.google.com/pubsub/docs/exactly-once-delivery). Neither knows whether your worker charged the customer before it crashed.
 

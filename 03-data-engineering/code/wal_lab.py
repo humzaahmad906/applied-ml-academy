@@ -1,4 +1,4 @@
-"""Lesson 3.6: a write-ahead log and isolation. Run at full size on 23 December 2026; the lesson quotes no results.
+"""Lesson 3.21: a write-ahead log and isolation. Run at full size on 23 December 2026; the lesson quotes no results.
 
 Builds a small key-value store that survives a crash, cuts its log at every
 byte, then lets two buyers meet in a toy store and in SQLite. Needs only Python.

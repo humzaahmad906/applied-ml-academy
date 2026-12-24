@@ -231,7 +231,7 @@ That count is a graph feature in a table, and it belongs in design A. So the fai
 
 ## 8. The choice
 
-**Build A, and put the cheapest part of the graph into it as counters.** "Different cards on this device in the last 24 hours" is one step in the graph, and costs one lookup. Lesson 3.27 (Windows, late events and state) shows how to keep it.
+**Build A, and put the cheapest part of the graph into it as counters.** "Different cards on this device in the last 24 hours" is one step in the graph, and costs one lookup. Lesson 3.38 (Windows, late events and state) shows how to keep it.
 
 Run the full graph every night, without a time limit, to find groups that are already active and block their devices. Compare B with A on past data, and buy the live version only if the gain survives an honest rebuild.
 

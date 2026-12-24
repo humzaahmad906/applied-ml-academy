@@ -1,4 +1,4 @@
-"""Lab for lesson 3.10. Tried once to find errors; the lesson quotes no results from it.
+"""Lab for lesson 3.8. Tried once to find errors; the lesson quotes no results from it.
 
 Part 1 checks two small models of pandas (label matching and copy-on-write).
 Part 2 performs six edits and reports which ones reach the original frame.

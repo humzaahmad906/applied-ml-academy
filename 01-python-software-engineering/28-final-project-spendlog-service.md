@@ -115,7 +115,7 @@ If the key comes back with a *different* entry, the client has a bug. We answer 
 
 **One process only.** The lock and the dict `_done` live in the memory of one process. Start two, and each has its own. The table above then happens again, between processes. So we start with `--workers 1`. Write it out, because uvicorn otherwise reads the number from the variable `WEB_CONCURRENCY` if it is set.
 
-The memory is also gone after a restart. If the service stores an entry and restarts before the client has its answer, the repeated request is stored again. The README should say so. A database can store the entry and the key in one step that happens completely or not at all: lesson 3.5 (Changing data safely).
+The memory is also gone after a restart. If the service stores an entry and restarts before the client has its answer, the repeated request is stored again. The README should say so. A database can store the entry and the key in one step that happens completely or not at all: lesson 3.6 (Changing data safely).
 
 **The body.** `EntryIn` is the model from [lesson 1.25](25-fastapi-and-validation.md) with exercise 3 solved. Without that, Pydantic would read the day `0` as 1 January 1970 and we would store it.
 
@@ -280,7 +280,7 @@ No. It promises only that the process answers. The file may hold a bad line. Res
 - A lost reply looks like a failure and is not one. One key for all tries makes the repeat harmless.
 - Look for work that grows with users *and* with data.
 
-This is the end of course 1. **Next:** course 2, Maths for ML, starts from vectors. When the single file begins to hurt, go to lesson 3.1 (Tables, keys and first queries).
+This is the end of course 1. **Next:** course 2, Maths for ML, starts from vectors. When the single file begins to hurt, go to lesson 3.2 (Tables, keys and first queries).
 
 ## Further reading
 

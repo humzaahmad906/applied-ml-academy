@@ -1,4 +1,4 @@
-"""Lesson 3.23b: access and backups. Run in full on 23 December 2026 (about a second); the lesson quotes no results.
+"""Lesson 3.32: access and backups. Run in full on 23 December 2026 (about a second); the lesson quotes no results.
 
 Works out what a role may read, lets one database hold two shops, reverses a
 weak pseudonym, and restores a database to every minute of a small day. All

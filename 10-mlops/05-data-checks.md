@@ -18,7 +18,7 @@ By the end you will be able to:
 - write a check that looks at a new batch the way the model will
 - plant faults on purpose, and measure which of them your checks see
 
-**You need:** lessons [10.1](01-a-notebook-is-not-a-product.md) and [10.4](04-data-versions.md). Lesson 3.23 (Data checks and contracts) teaches row rules, quarantine and contracts in full. **Time:** about 2 hours with the lab.
+**You need:** lessons [10.1](01-a-notebook-is-not-a-product.md) and [10.4](04-data-versions.md). Lesson 3.24 (Data checks and contracts) teaches row rules, quarantine and contracts in full. **Time:** about 2 hours with the lab.
 
 The code is in [`code/data_checks_lab.py`](code/data_checks_lab.py). The lab has not been run on the real orders yet, so this lesson shows how to read its results and does not predict them.
 
@@ -44,7 +44,7 @@ There are two kinds of repeats. One comes from the *file*: the same lines were d
 
 ## 2. What a fault does to the list
 
-Lesson 3.23 checked data for people who read a report. Our reader is a model. A person who sees that a gift shop sold a mug for £250 laughs and calls someone. A model has no idea what a mug costs. It always answers.
+Lesson 3.24 checked data for people who read a report. Our reader is a model. A person who sees that a gift shop sold a mug for £250 laughs and calls someone. A model has no idea what a mug costs. It always answers.
 
 Take a small logistic regression, with example numbers. Spend is scaled: the training average is £400 and the standard deviation £500. The weight of scaled spend is 0.5, and everything else adds up to 0.2. A customer spent £300:
 
@@ -119,7 +119,7 @@ Now the limit is $22 + 3 \times 1.85 = 27.6\%$, and 25% is fine.
 
 **Third answer: ask the past.** Even this is too optimistic. It assumes that every week has the same true share, and only luck differs. Real weeks differ for real reasons: a holiday, a campaign, a large trade customer. No formula knows these. The history does.
 
-So cut the training data into weeks and compute the share in each. Say five weeks had 18, 20, 22, 24 and 27%. We use the range from lesson 3.23, the median plus and minus $k$ median distances:
+So cut the training data into weeks and compute the share in each. Say five weeks had 18, 20, 22, 24 and 27%. We use the range from lesson 3.24, the median plus and minus $k$ median distances:
 
 1. The median is 22.
 2. The distances from it are 4, 2, 0, 2, 5. Sorted: 0, 2, 2, 4, 5. Their median is 2.
@@ -269,7 +269,7 @@ A sensible split is Pandera for shape and values, and your own `broken_calendar`
 
 ## 9. When it rings
 
-Lesson 3.23 has three answers: stop, hold single orders, or warn. For a model that makes one list a week, the first question is what happens if you do *not* use the batch.
+Lesson 3.24 has three answers: stop, hold single orders, or warn. For a model that makes one list a week, the first question is what happens if you do *not* use the batch.
 
 | Sentence | What to do on Monday |
 |---|---|
@@ -285,7 +285,7 @@ Put the check **before** everything else: before the batch goes into the store u
 
 ## 10. Where it breaks
 
-**Small and steady faults.** If 2% of the lines are lost every day, all numbers stay inside their ranges. No statistics on the batch will find it. A number from the sender will: "this file has 9,412 lines" (an example). Lesson 3.23 calls it a control total.
+**Small and steady faults.** If 2% of the lines are lost every day, all numbers stay inside their ranges. No statistics on the batch will find it. A number from the sender will: "this file has 9,412 lines" (an example). Lesson 3.24 calls it a control total.
 
 **Faults that were always there.** If the training data has prices in the wrong currency for one country, so has the reference. New data agrees with it, and everything is green. The check asks "same as before?" and never "right?".
 

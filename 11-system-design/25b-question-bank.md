@@ -643,7 +643,7 @@ Two programs compute "the same" thing. Say training subtracts returns, and the s
 
 Make a second run harmless. Write the whole day to a temporary place, then replace that day in one move. Never append. Pass the date in as an input, so a rerun on Tuesday still means Monday. Then retries are safe, and they help: six steps that each fail 5% of the time break 26% of nights, and with one retry 1.5%, if faults are independent. Retry only what can heal by itself; bad data will fail again.
 
-*More: lesson 3.22 (Pipelines that can run again), lesson 10.8 (When a run fails halfway).*
+*More: lesson 3.23 (Pipelines that can run again), lesson 10.8 (When a run fails halfway).*
 </details>
 
 <details>
@@ -651,7 +651,7 @@ Make a second run harmless. Write the whole day to a temporary place, then repla
 
 Events arrive late and out of order. Count by the time they *happened*, wait a little for stragglers, and choose that wait from data. For training, use only what had arrived by the moment of each prediction, or the model learns from numbers it will never see live. Decide what happens if the stream stops: a count of zero looks like a quiet customer. Send "unknown" and use a rule for it.
 
-*More: lesson 3.27 (Windows, late events and state), lesson 10.11 (Do you need a feature store?).*
+*More: lesson 3.38 (Windows, late events and state), lesson 10.11 (Do you need a feature store?).*
 </details>
 
 <details>

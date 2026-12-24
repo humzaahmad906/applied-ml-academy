@@ -18,3 +18,7 @@ mlflow.db
 final_project_results/
 image_project_out/
 .ruff_cache/
+03-data-engineering/code/final_project/work/
+03-data-engineering/code/final_project/incident/
+03-data-engineering/code/project_pipeline/out/
+03-data-engineering/code/project_small_pipeline/out/

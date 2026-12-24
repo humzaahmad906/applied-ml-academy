@@ -116,7 +116,7 @@ There is a second problem that more people do not solve. The data team does not 
 **Data mesh** is a proposal for both problems, [described by Zhamak Dehghani](https://martinfowler.com/articles/data-mesh-principles.html) in 2020. It has four parts:
 
 1. **The team that makes the data owns it**, also for its readers in other teams.
-2. **A shared table is a product.** It has an owner, a description, a promise about freshness, and a contract (lesson [3.23](../03-data-engineering/23-data-quality-and-contracts.md)). Its readers are customers.
+2. **A shared table is a product.** It has an owner, a description, a promise about freshness, and a contract (lesson [3.24](../03-data-engineering/intermediate/24-data-quality-and-contracts.md)). Its readers are customers.
 3. **A platform team supplies the tools**, so that a product team can publish a table without being experts in storage.
 4. **A few rules hold for all**, agreed by the owners together and checked by machine: names, keys, access, personal data.
 

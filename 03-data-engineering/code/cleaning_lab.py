@@ -1,8 +1,8 @@
-"""Lab for lesson 3.11. Run at full size on 23 December 2026; the lesson quotes no results.
+"""Lab for lesson 3.9. Run at full size on 23 December 2026; the lesson quotes no results.
 
 Writes a dirty export to CSV, reads it back as text, profiles it, cleans it,
 and scores the result against the faults that make_dirty planted.
-The project in lesson 3.15 imports clean_orders from here.
+The project in lesson 3.12 imports clean_orders from here.
 
 Needs pandas 3, matplotlib and shop_data.py. Run from the code/ folder:
     python cleaning_lab.py

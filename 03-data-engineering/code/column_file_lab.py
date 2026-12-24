@@ -1,4 +1,4 @@
-"""Lab for lesson 3.16. Run at full size on 23 December 2026; the lesson quotes no results.
+"""Lab for lesson 3.28. Run at full size on 23 December 2026; the lesson quotes no results.
 
 A small column file format: row groups, a dictionary with runs, and a footer with the
 smallest and largest value of each piece. Then the same questions for real Parquet files.

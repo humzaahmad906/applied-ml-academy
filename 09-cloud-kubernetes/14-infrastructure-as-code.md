@@ -200,7 +200,7 @@ terraform {
 2. Ana creates a bucket and writes a state with the bucket.
 3. Ben creates a queue and writes a state with the queue. Ana's version is gone.
 
-The bucket exists, and no state knows it. This is the lost update from lesson 3.6 (Crashes and two people at once), with a cloud bill. `use_lockfile` lets the second person wait or fail. It is [off by default](https://developer.hashicorp.com/terraform/language/backend/s3), and the older way with a DynamoDB table is deprecated.
+The bucket exists, and no state knows it. This is the lost update from lesson 3.21 (Crashes and two people at once), with a cloud bill. `use_lockfile` lets the second person wait or fail. It is [off by default](https://developer.hashicorp.com/terraform/language/backend/s3), and the older way with a DynamoDB table is deprecated.
 
 **It must be recoverable.** Turn on versioning for the state bucket, as the same page strongly recommends. Create this bucket once, separately, because its own state has nowhere to live yet.
 

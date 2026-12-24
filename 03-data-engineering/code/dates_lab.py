@@ -1,4 +1,4 @@
-"""Dates and time series for lesson 3.13. Run at full size on 23 December 2026; the lesson quotes no results.
+"""Dates and time series for lesson 3.11. Run at full size on 23 December 2026; the lesson quotes no results.
 
 Compares UTC days with London days, builds a rolling sum with two pointers, and
 separates empty days from unknown ones. Run from the code folder: python dates_lab.py

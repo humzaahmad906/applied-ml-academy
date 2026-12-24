@@ -1,4 +1,4 @@
-"""Lab for lesson 3.3. Run at full size on 23 December 2026; the lesson quotes no results.
+"""Lab for lesson 3.4. Run at full size on 23 December 2026; the lesson quotes no results.
 
 It groups rows with a dictionary, builds a calendar with a recursive query, and
 writes a monthly report whose parts are checked against a separate total.

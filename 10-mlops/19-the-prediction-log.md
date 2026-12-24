@@ -107,7 +107,7 @@ So use it as a pointer for a colleague who investigates, and do not send it to a
 
 ## 5. What the log costs, and what must stay out
 
-**Size, by hand.** Suppose a line is 400 bytes and the shop has 4,000 active customers (example values). One list a week for a year is $4{,}000 \times 52 \times 400 = 83$ MB. A service at 8 requests a second writes $8 \times 86{,}400 \times 400 = 276$ MB a day, about 101 GB a year. Nobody will search that as one text file. Write one file per day, and turn old days into Parquet (lesson 3.16, Inside a column file).
+**Size, by hand.** Suppose a line is 400 bytes and the shop has 4,000 active customers (example values). One list a week for a year is $4{,}000 \times 52 \times 400 = 83$ MB. A service at 8 requests a second writes $8 \times 86{,}400 \times 400 = 276$ MB a day, about 101 GB a year. Nobody will search that as one text file. Write one file per day, and turn old days into Parquet (lesson 3.28, Inside a column file).
 
 Do not keep only every tenth line: nine times out of ten, the line behind a complaint is gone. If you must save space, keep every line that led to an action and a random sample of the rest.
 

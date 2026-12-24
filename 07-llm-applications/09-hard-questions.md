@@ -245,7 +245,7 @@ def run_readonly(path, query, max_rows=50, max_ticks=1000):
         db.close()
 ```
 
-"Only write SELECT" in the prompt is a wish. The first two lines of the function are rules. `mode=ro` protects this file, but `VACUUM INTO` could still write a copy of it to another place. The authorizer refuses everything except reading. On a database server, use an account that may only read, and only the tables and rows this user may see ([lesson 3.23b](../03-data-engineering/23b-access-and-backups.md)).
+"Only write SELECT" in the prompt is a wish. The first two lines of the function are rules. `mode=ro` protects this file, but `VACUUM INTO` could still write a copy of it to another place. The authorizer refuses everything except reading. On a database server, use an account that may only read, and only the tables and rows this user may see ([lesson 3.32](../03-data-engineering/intermediate/32-access-and-backups.md)).
 
 **The hard part is meaning.** Three parcels to Norway:
 

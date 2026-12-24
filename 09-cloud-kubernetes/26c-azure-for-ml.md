@@ -202,7 +202,7 @@ Start from the question that you will ask most, not from the product.
 
 **Free to learn on:** Azure SQL gives [100,000 vCore-seconds and 32 GB per database and month](https://learn.microsoft.com/en-us/azure/azure-sql/database/free-tier), for up to ten databases. With `AutoPause`, it stops at the limit in place of billing. Cosmos DB gives [1,000 RU/s and 25 GB](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier) in one account per subscription. (RU: its unit of work.)
 
-**The key decides everything** in Table storage and Cosmos DB. Both spread rows by a partition key. A question without that key reads everything. Our partition is the file: "all labels of this file" is cheap, and "all urgent messages of the year" is a full scan. Lesson [3.9b](../03-data-engineering/09b-copies-and-choosing-a-database.md) goes deeper.
+**The key decides everything** in Table storage and Cosmos DB. Both spread rows by a partition key. A question without that key reads everything. Our partition is the file: "all labels of this file" is cheap, and "all urgent messages of the year" is a full scan. Lesson [3.36](../03-data-engineering/advanced/36-copies-and-choosing-a-database.md) goes deeper.
 
 **A warehouse bills by the hour.** The smallest Fabric capacity, [F2](https://learn.microsoft.com/en-us/fabric/enterprise/licenses), has 2 units at \$0.18: a month is $2 \times 0.18 \times 730 = 262.80$ dollars. [Pause it](https://learn.microsoft.com/en-us/fabric/enterprise/pause-resume) after the nightly run.
 

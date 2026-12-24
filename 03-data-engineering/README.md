@@ -4,67 +4,98 @@
 
 <h1 align="center">3. Data Engineering</h1>
 
-<p align="center">SQL, database internals, pandas, column files, pipelines, streams, access and backups: the data layer under every model.</p>
+<p align="center">Three levels, from your first query to the design of a whole data system.</p>
 
 <p align="center">
-  <a href="#lessons">Lessons</a> · <a href="../README.md">All courses</a> · <a href="../docs/faq.md">FAQ</a>
+  <a href="#levels">Choose a level</a> · <a href="#lessons">Lessons</a> · <a href="../README.md">All courses</a> · <a href="../docs/faq.md">FAQ</a>
 </p>
 
 | | |
 | --- | --- |
-| Start here | [3.1 Tables, Keys and First Queries](01-tables-and-first-queries.md) |
-| Size | 30 lessons, 3 of them projects |
-| Level | Beginner to intermediate |
-| Before you start | Course 1. |
-| Tools used | pandas, Polars, DuckDB, PyArrow, Matplotlib |
+| Start here | [Choose a level](#levels) |
+| Size | 44 lessons in 3 levels, 4 of them projects |
+| Level | Beginner, Intermediate, Advanced |
+| Before you start | Beginner needs Python up to lesson 1.8. The page of each level says what it needs |
+| Tools used | SQLite, pandas, Polars, DuckDB, PyArrow, Matplotlib |
 | Code | [code/](code/) |
+
+A data engineer takes data from the place where it is made to the place where people use it, and makes sure that it is right, on time and safe. This course follows the way that work grows: first you build a small pipeline, then you run the pipelines of a team, then you decide what should be built.
+
+<a id="levels"></a>
+## Choose a level
+
+| | [Beginner](beginner/README.md) | [Intermediate](intermediate/README.md) | [Advanced](advanced/README.md) |
+| --- | --- | --- | --- |
+| Start here if you can | write a small Python program | join, group and clean data, and load a day twice without harm | model, load, test and release pipelines |
+| You learn to | get data, clean it, and deliver a daily report | run the pipelines that a team depends on | design, defend, repair and set standards |
+| Lessons | 3.1 to 3.17 | 3.18 to 3.34 | 3.35 to 3.44 |
+| Time | about 30 hours and 3 days of projects | about 34 hours and a 2-day project | about 20 hours and a project of 4 to 6 days |
+| At the end | two projects: a report and a daily pipeline | a pipeline that survives two weeks of faults | a design, two data paths and an incident |
+
+**Not sure?** The page of each level begins with a short check. Each question names the lesson that closes the gap. You may start at any level, and stop at the end of any level.
+
+**Is this enough for a job?** Beginner alone is not enough for most jobs with the title "Data Engineer". We read 105 adverts for data and analytics engineers on 24 December 2026. 37 had no word such as Senior or Staff in the title. 29 of those gave a number of years, and the middle value was 3. Each page says what its level makes you ready for, and what it does not.
 
 ## How to take the course
 
-1. Read the lessons in order. Each one builds on the one before.
-2. Do the sums on paper before you read the answer.
-3. Run the scripts yourself. A lesson gives the command and says how to read the result.
-4. Do the exercises, then open the answers.
-5. Build the projects. They put the lessons of each part together.
+1. Take the check on the page of a level, and start where you miss only a few questions.
+2. Read the lessons of a level in order. In Beginner, skip what is marked optional.
+3. Do the sums on paper before you read the answer.
+4. Run the scripts yourself. A lesson gives the command and says how to read the result.
+5. Build the project at the end of the level before you go on. Put it in a repository of your own.
 
 <a id="lessons"></a>
 ## Lessons
 
-### Part 1
+### [Beginner](beginner/README.md)
 
-- 3.1 [Tables, Keys and First Queries](01-tables-and-first-queries.md)
-- 3.2 [Joins That Do Not Lie](02-joins.md)
-- 3.3 [Groups, Conditions and Queries in Steps](03-groups-and-ctes.md)
-- 3.4 [Window Functions](04-window-functions.md)
-- 3.5 [Changing Data Safely](05-writing-and-transactions.md)
-- 3.6 [Crashes and Two People at Once](06-write-ahead-log-and-isolation.md)
-- 3.7 [Indexes: Inside a B-tree](07-b-tree-indexes.md)
-- 3.8 [How a Query Runs: Plans and Joins](08-query-plans-and-joins.md)
-- 3.9 [Designing Tables](09-schema-design.md)
-- 3.9b [Copies of Data, and Which Database to Choose](09b-copies-and-choosing-a-database.md)
-- 3.10 [DataFrames: Labels, Selection and Copies](10-dataframes.md)
-- 3.11 [Look First, Then Clean](11-look-then-clean.md)
-- 3.12 [Group, Merge and Reshape](12-group-merge-reshape.md)
-- 3.13 [Dates and Time Series](13-dates-and-time-series.md)
-- 3.14 [Making It Fast Enough](14-fast-enough.md)
-- 3.15 **[Project 1: From Messy Export to a Report You Can Defend](15-project-sales-report.md)**
+- 3.1 [The Job: From Source to Report](beginner/01-the-job.md)
+- 3.2 [Tables, Keys and First Queries](beginner/02-tables-and-first-queries.md)
+- 3.3 [Joins That Do Not Lie](beginner/03-joins.md)
+- 3.4 [Groups, Conditions and Queries in Steps](beginner/04-groups-and-ctes.md)
+- 3.5 [Window Functions](beginner/05-window-functions.md)
+- 3.6 [Changing Data Safely](beginner/06-writing-and-transactions.md)
+- 3.7 [Designing Tables](beginner/07-schema-design.md)
+- 3.8 [DataFrames: Labels, Selection and Copies](beginner/08-dataframes.md)
+- 3.9 [Look First, Then Clean](beginner/09-look-then-clean.md)
+- 3.10 [Group, Merge and Reshape](beginner/10-group-merge-reshape.md)
+- 3.11 [Dates and Time Series](beginner/11-dates-and-time-series.md)
+- 3.12 **[Project 1: From Messy Export to a Report You Can Defend](beginner/12-project-sales-report.md)**
+- 3.13 [Getting Data from Files and APIs](beginner/13-files-and-apis.md)
+- 3.14 [Where Data Lives: Files, Databases, Warehouses and Lakes](beginner/14-where-data-lives.md)
+- 3.15 [Your First Pipeline](beginner/15-first-pipeline.md)
+- 3.16 [Run It Every Day](beginner/16-run-it-every-day.md)
+- 3.17 **[Project 2: A Small Daily Pipeline](beginner/17-project-small-daily-pipeline.md)**
 
-### Part 2
+### [Intermediate](intermediate/README.md)
 
-- 3.16 [Inside a Column File](16-column-files.md)
-- 3.17 [Warehouses and Clusters: Moving Less Data](17-warehouses-and-clusters.md)
-- 3.18 [Star Schemas](18-star-schemas.md)
-- 3.19 [Keeping History](19-history-and-as-of.md)
-- 3.20 [SQL Models You Can Test](20-sql-models-and-tests.md)
-- 3.21 [Loading Only What Changed](21-incremental-loading-and-cdc.md)
-- 3.22 [Pipelines That Can Run Again](22-orchestration-and-backfills.md)
-- 3.23 [Data Checks and Contracts](23-data-quality-and-contracts.md)
-- 3.23b [Who May See It, and Getting It Back](23b-access-and-backups.md)
-- 3.24 [Table Formats: Files That Act Like a Table](24-table-formats.md)
-- 3.25 **[Project 2: A Daily Pipeline That Survives Failure](25-project-daily-pipeline.md)**
+- 3.18 [Star Schemas](intermediate/18-star-schemas.md)
+- 3.19 [Keeping History](intermediate/19-history-and-as-of.md)
+- 3.20 [SQL Models You Can Test](intermediate/20-sql-models-and-tests.md)
+- 3.21 [Crashes and Two People at Once](intermediate/21-write-ahead-log-and-isolation.md)
+- 3.22 [Loading Only What Changed](intermediate/22-incremental-loading-and-cdc.md)
+- 3.23 [Pipelines That Can Run Again](intermediate/23-orchestration-and-backfills.md)
+- 3.24 [Data Checks and Contracts](intermediate/24-data-quality-and-contracts.md)
+- 3.25 [Indexes: Inside a B-tree](intermediate/25-b-tree-indexes.md)
+- 3.26 [How a Query Runs: Plans and Joins](intermediate/26-query-plans-and-joins.md)
+- 3.27 [Making It Fast Enough](intermediate/27-fast-enough.md)
+- 3.28 [Inside a Column File](intermediate/28-column-files.md)
+- 3.29 [Warehouses and Clusters: Moving Less Data](intermediate/29-warehouses-and-clusters.md)
+- 3.30 [Spark in Practice](intermediate/30-spark-in-practice.md)
+- 3.31 [Table Formats: Files That Act Like a Table](intermediate/31-table-formats.md)
+- 3.32 [Who May See It, and Getting It Back](intermediate/32-access-and-backups.md)
+- 3.33 [Shipping a Pipeline](intermediate/33-shipping-a-pipeline.md)
+- 3.34 **[Project 3: A Daily Pipeline That Survives Failure](intermediate/34-project-daily-pipeline.md)**
 
-### Part 3
+### [Advanced](advanced/README.md)
 
-- 3.26 [The Log: Kafka from the Inside](26-the-log.md)
-- 3.27 [Windows, Late Events and State](27-windows-and-late-events.md)
-- 3.28 **[Final Project: One Business, Two Speeds](28-final-project.md)**
+- 3.35 [From a Vague Request to a Data Design](advanced/35-from-request-to-data-design.md)
+- 3.36 [Copies of Data, and Which Database to Choose](advanced/36-copies-and-choosing-a-database.md)
+- 3.37 [The Log: Kafka from the Inside](advanced/37-the-log.md)
+- 3.38 [Windows, Late Events and State](advanced/38-windows-and-late-events.md)
+- 3.39 [Cost and Speed at Scale](advanced/39-cost-and-speed-at-scale.md)
+- 3.40 [When Data Breaks: Promises, Alarms and Incidents](advanced/40-when-data-breaks.md)
+- 3.41 [Ownership, Lineage and Privacy Across Teams](advanced/41-ownership-lineage-privacy.md)
+- 3.42 [Data for Models and AI Agents](advanced/42-data-for-models-and-agents.md)
+- 3.43 [Standards, Reviews and Self-Service](advanced/43-standards-reviews-self-service.md)
+- 3.44 **[Final Project: One Business, Two Speeds](advanced/44-final-project.md)**

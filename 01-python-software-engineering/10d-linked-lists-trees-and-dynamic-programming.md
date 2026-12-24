@@ -102,7 +102,7 @@ A search costs one look per level. With a million keys, a bushy tree needs about
 
 A **balanced** tree repairs itself after each change. The basic move is a **rotation**. The chain 1 → 2 → 3 becomes a tree with 2 on top, 1 on the left and 3 on the right. The rule still holds, and one level is gone. Balanced trees with names such as "red-black" differ in when they rotate. All of them promise O(log n) levels.
 
-Python's standard library has no such tree. For data that changes little, use a sorted list with `bisect`. Databases use a wider kind with hundreds of keys per node, the B-tree of lesson [3.7](../03-data-engineering/07-b-tree-indexes.md).
+Python's standard library has no such tree. For data that changes little, use a sorted list with `bisect`. Databases use a wider kind with hundreds of keys per node, the B-tree of lesson [3.25](../03-data-engineering/intermediate/25-b-tree-indexes.md).
 
 ## 3. Tries: words that share their beginning
 

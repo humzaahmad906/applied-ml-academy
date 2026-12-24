@@ -221,7 +221,7 @@ def newest_page(purchases, limit, after=None):
 
 `position(p)` gives the pair of day and number. The function returns the page and the position where it ends. There is a next page only if more than `limit` are left, otherwise the position is `None`.
 
-With a database there is a second reason against offsets. To skip rows, it must first read them. Reading 50,000 rows in pages of 100 with offsets touches $100 \times (1 + 2 + \dots + 500) = 12{,}525{,}000$ rows. With a cursor and a fitting index it is about 50,000. Lesson [3.7](../03-data-engineering/07-b-tree-indexes.md) shows such an index.
+With a database there is a second reason against offsets. To skip rows, it must first read them. Reading 50,000 rows in pages of 100 with offsets touches $100 \times (1 + 2 + \dots + 500) = 12{,}525{,}000$ rows. With a cursor and a fitting index it is about 50,000. Lesson [3.25](../03-data-engineering/intermediate/25-b-tree-indexes.md) shows such an index.
 
 **The cursor is not a secret.** In lesson 1.24 you treated it as a sealed ticket. That is a rule for polite clients, not a lock. We write the position as JSON, then in base64url, and anyone can read or change that. So check it when it comes back, and never put a right inside, such as "may see all users". We also put the filter in, so a cursor made for `category=food` and sent with another category gets a 422 instead of a strange page.
 

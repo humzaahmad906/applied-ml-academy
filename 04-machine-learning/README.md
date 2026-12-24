@@ -15,7 +15,7 @@
 | Start here | [4.1 What a Model Has to Beat](01-what-a-model-has-to-beat.md) |
 | Size | 34 lessons, 3 of them projects |
 | Level | Intermediate |
-| Before you start | Courses 1 and 2, and the pandas lessons 3.10 to 3.13. |
+| Before you start | Courses 1 and 2, and the pandas lessons 3.8 to 3.11. |
 | Tools used | scikit-learn, pandas, statsmodels, SciPy |
 | Code | [code/](code/) |
 

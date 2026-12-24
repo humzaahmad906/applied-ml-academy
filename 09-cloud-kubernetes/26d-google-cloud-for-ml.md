@@ -162,7 +162,7 @@ Every model has [a retirement date](https://docs.cloud.google.com/gemini/platfor
 
 ## 4. Where do the results go?
 
-Ask **how you will read the data**, not how much there is. A warehouse reads columns, a database reads rows ([3.17](../03-data-engineering/17-warehouses-and-clusters.md)). Google [lists all its stores](https://docs.cloud.google.com/docs/databases).
+Ask **how you will read the data**, not how much there is. A warehouse reads columns, a database reads rows ([3.29](../03-data-engineering/intermediate/29-warehouses-and-clusters.md)). Google [lists all its stores](https://docs.cloud.google.com/docs/databases).
 
 | You will ask | Take | The trap |
 |---|---|---|
