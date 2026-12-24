@@ -1,0 +1,102 @@
+{
+  "format_version": "1.2",
+  "comment": "Written by hand for lesson 9.37, and shortened. Not made by Terraform.",
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.reports",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "reports",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "example-reports",
+          "region": "us-east-1",
+          "tags": {
+            "owner": "search",
+            "course": "9"
+          },
+          "tags_all": {
+            "owner": "search",
+            "course": "9"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.reports",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "reports",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "region": "us-east-1",
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "after_unknown": {
+          "bucket": true,
+          "id": true
+        }
+      }
+    },
+    {
+      "address": "aws_iam_role_policy.ci",
+      "mode": "managed",
+      "type": "aws_iam_role_policy",
+      "name": "ci",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "ci",
+          "role": "ci",
+          "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"s3:GetObject\", \"Resource\": \"arn:aws:s3:::example-reports/*\"}]}"
+        },
+        "after_unknown": {
+          "id": true
+        }
+      }
+    },
+    {
+      "address": "aws_cloudwatch_metric_alarm.old",
+      "mode": "managed",
+      "type": "aws_cloudwatch_metric_alarm",
+      "name": "old",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "alarm_name": "old",
+          "region": "us-east-1",
+          "tags": {
+            "owner": "search",
+            "course": "9"
+          },
+          "tags_all": {
+            "owner": "search",
+            "course": "9"
+          }
+        },
+        "after": null,
+        "after_unknown": {}
+      }
+    }
+  ]
+}
