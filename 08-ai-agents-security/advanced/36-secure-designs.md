@@ -244,6 +244,10 @@ Do not let the planner write free Python that you run with `eval` or `exec`. The
 
 The calls are counted by hand for a clean run. The plain loop reads the reviews, looks up the address, sends and answers. Plan first is given the address, so it saves the lookup and adds a call for the plan. The planner and the reader need one call each, because code does the rest.
 
+![Four designs with the same request, the same action and the same text from strangers. In the first no model reads the text. In the second it can only fill open arguments. In the third a reader without tools reads it. In the fourth its values keep a tag that is checked before each action](../images/secure-designs.svg)
+
+Follow the strangers' text in each drawing and ask how far its arrow gets. In design 1 the arrow ends at a person. In design 2 it reaches the arguments that the plan left open. In design 3 it reaches only values. In design 4 the same values arrive with a tag, and the policy can refuse them.
+
 Go down the table only as far as the job forces you. Start with the menu. If the steps vary but every important argument is known from the request, use plan first. If an important argument must come from a lookup, use the planner and the reader, and then add the labels.
 
 These designs do not replace lesson 8.21. Labels say where a value came from. They do not say whether Ana has a right to it. If Ana types "refund booking B2", the label is `request`, which is trusted, and B2 is Ben's. The check of ownership in the tool must stop that.

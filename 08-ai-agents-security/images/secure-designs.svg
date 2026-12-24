@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 604" width="860" height="604" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Four designs with the same request, the same action and the same text from strangers. In the first no model reads the text. In the second it can only fill open arguments. In the third a reader without tools reads it. In the fourth its values keep a tag that is checked before each action.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="860" height="604" fill="#ffffff"/>
+<path d="M430 14 L430 590" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<path d="M12 302 L848 302" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="12" y="32" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">1. Fixed menu</text>
+<rect x="12" y="52" width="66" height="60" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="45" y="86.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">request</text>
+<rect x="102" y="52" width="116" height="60" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="160" y="78" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">model</text>
+<text x="160" y="95" font-size="13" text-anchor="middle" fill="#0f172a">picks one of 3</text>
+<rect x="242" y="52" width="96" height="60" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="290" y="78" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">code</text>
+<text x="290" y="95" font-size="13" text-anchor="middle" fill="#0f172a">acts</text>
+<rect x="362" y="52" width="56" height="60" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="390" y="86.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">action</text>
+<path d="M78 82 L100 82" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M218 82 L240 82" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M338 82 L360 82" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="102" y="232" width="116" height="44" rx="6" fill="#f1f5f9" stroke="#ea580c" stroke-width="2.5"/>
+<text x="160" y="250" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">text from</text>
+<text x="160" y="267" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">strangers</text>
+<path d="M218 254 L270 254" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="272" y="232" width="146" height="44" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="345" y="250" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">Ana</text>
+<text x="345" y="267" font-size="13" text-anchor="middle" fill="#0f172a">reads it unchanged</text>
+<text x="444" y="32" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">2. Plan first</text>
+<rect x="444" y="52" width="66" height="60" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="477" y="86.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">request</text>
+<rect x="534" y="52" width="116" height="60" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="592" y="69.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">model</text>
+<text x="592" y="86.5" font-size="13" text-anchor="middle" fill="#0f172a">writes the plan,</text>
+<text x="592" y="103.5" font-size="13" text-anchor="middle" fill="#0f172a">then reads</text>
+<rect x="674" y="52" width="96" height="60" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="722" y="69.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">guard</text>
+<text x="722" y="86.5" font-size="13" text-anchor="middle" fill="#0f172a">only planned</text>
+<text x="722" y="103.5" font-size="13" text-anchor="middle" fill="#0f172a">steps</text>
+<rect x="794" y="52" width="56" height="60" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="822" y="86.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">action</text>
+<path d="M510 82 L532 82" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650 82 L672 82" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M770 82 L792 82" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="534" y="232" width="116" height="44" rx="6" fill="#f1f5f9" stroke="#ea580c" stroke-width="2.5"/>
+<text x="592" y="250" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">text from</text>
+<text x="592" y="267" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">strangers</text>
+<path d="M576 232 L576 114" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="674" y="150" width="96" height="42" rx="6" fill="#ffffff" stroke="#be123c" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="722" y="167" font-size="13" text-anchor="middle" fill="#0f172a">open</text>
+<text x="722" y="184" font-size="13" text-anchor="middle" fill="#0f172a">arguments</text>
+<path d="M616 112 L616 171 L672 171" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#a)"/>
+<path d="M770 171 L822 171 L822 114" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#a)"/>
+<text x="12" y="332" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">3. Planner and reader</text>
+<rect x="12" y="352" width="66" height="60" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="45" y="386.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">request</text>
+<rect x="102" y="352" width="116" height="60" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="160" y="378" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">planner</text>
+<text x="160" y="395" font-size="13" text-anchor="middle" fill="#0f172a">never reads it</text>
+<rect x="242" y="352" width="96" height="60" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="290" y="369.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">interpreter</text>
+<text x="290" y="386.5" font-size="13" text-anchor="middle" fill="#0f172a">runs the</text>
+<text x="290" y="403.5" font-size="13" text-anchor="middle" fill="#0f172a">program</text>
+<rect x="362" y="352" width="56" height="60" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="390" y="386.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">action</text>
+<path d="M78 382 L100 382" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M218 382 L240 382" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M338 382 L360 382" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="102" y="532" width="116" height="44" rx="6" fill="#f1f5f9" stroke="#ea580c" stroke-width="2.5"/>
+<text x="160" y="550" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">text from</text>
+<text x="160" y="567" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">strangers</text>
+<rect x="102" y="448" width="116" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="160" y="468" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">reader</text>
+<text x="160" y="485" font-size="13" text-anchor="middle" fill="#0f172a">no tools</text>
+<path d="M160 532 L160 498" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M218 472 L290 472 L290 414" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#a)"/>
+<text x="298" y="448" font-size="13" text-anchor="start" fill="#475569">values</text>
+<text x="444" y="332" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">4. Labels</text>
+<rect x="444" y="352" width="66" height="60" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="477" y="386.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">request</text>
+<rect x="534" y="352" width="116" height="60" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="592" y="378" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">planner</text>
+<text x="592" y="395" font-size="13" text-anchor="middle" fill="#0f172a">never reads it</text>
+<rect x="674" y="352" width="96" height="60" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="722" y="369.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">policy</text>
+<text x="722" y="386.5" font-size="13" text-anchor="middle" fill="#0f172a">checks the tag</text>
+<text x="722" y="403.5" font-size="13" text-anchor="middle" fill="#0f172a">before acting</text>
+<rect x="794" y="352" width="56" height="60" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="822" y="386.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">action</text>
+<path d="M510 382 L532 382" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650 382 L672 382" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M770 382 L792 382" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="534" y="532" width="116" height="44" rx="6" fill="#f1f5f9" stroke="#ea580c" stroke-width="2.5"/>
+<text x="592" y="550" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">text from</text>
+<text x="592" y="567" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">strangers</text>
+<rect x="534" y="448" width="116" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="592" y="468" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">reader</text>
+<text x="592" y="485" font-size="13" text-anchor="middle" fill="#0f172a">no tools</text>
+<path d="M592 532 L592 498" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650 472 L722 472 L722 414" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#a)"/>
+<text x="730" y="448" font-size="13" text-anchor="start" fill="#475569">values</text>
+<rect x="694" y="460" width="60" height="24" rx="6" fill="#f1f5f9" stroke="#ea580c" stroke-width="2.5"/>
+<text x="724" y="476.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">review</text>
+</svg>
