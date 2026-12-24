@@ -108,6 +108,10 @@ A **lake** is a large, cheap folder. It takes the raw answers, the photos and th
 
 In a plain lake, a table is just a folder of files. If a program stops while it writes, readers see half a table. A **lakehouse** adds small files that say which data files belong to the table right now. [Lesson 3.31](../intermediate/31-table-formats.md) builds one.
 
+![A warehouse with tables inside one system, a lake with plain files, and a lakehouse with files and a list](../images/warehouse-lake-lakehouse.svg)
+
+The lakehouse is the lake in the middle with one thing more, the list. A query asks the list first (1), and then reads only the files that it names (2).
+
 ### Words you will hear
 
 - **OLTP**, online transaction processing: many small changes, as at a till. This is the job of the application database.

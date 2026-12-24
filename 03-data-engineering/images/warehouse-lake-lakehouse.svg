@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three ways to keep copied data. A warehouse keeps tables inside one system, a lake keeps plain files, and a lakehouse keeps files plus a list that says which files belong to the table.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="860" height="470" fill="#ffffff"/>
+<text x="150" y="26" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="bold">Warehouse</text>
+<rect x="20" y="42" width="260" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="150" y="64.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">shop database</text>
+<path d="M220 78 V106" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="108" width="260" height="36" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="150" y="130.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">copy, once a night</text>
+<rect x="20" y="362" width="260" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="150" y="384.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">query</text>
+<path d="M150 398 V420" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="422" width="260" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="150" y="444.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">report</text>
+<path d="M220 144 V180" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="182" width="260" height="140" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="150" y="256.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold"></text>
+<rect x="34" y="196" width="232" height="34" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="150" y="217.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">checks the columns</text>
+<text x="150" y="280" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">tables inside one system</text>
+<path d="M220 322 V360" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="430" y="26" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="bold">Lake</text>
+<rect x="300" y="42" width="260" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="430" y="64.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">shop database</text>
+<path d="M500 78 V106" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="300" y="108" width="260" height="36" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="430" y="130.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">copy, once a night</text>
+<rect x="300" y="362" width="260" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="430" y="384.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">query</text>
+<path d="M430 398 V420" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="300" y="422" width="260" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="430" y="444.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">report</text>
+<path d="M500 144 V258" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="300" y="182" width="150" height="56" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="375" y="214.5" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="bold">no list</text>
+<path d="M370 266 q0 -6 6 -6 H430 l10 10 H554 q6 0 6 6 V316 q0 6 -6 6 H376 q-6 0 -6 -6 z" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="465" y="293" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">files:</text>
+<text x="465" y="311" font-size="13" fill="#475569" text-anchor="middle">tables, photos, logs</text>
+<path d="M500 322 V360" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="710" y="26" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="bold">Lakehouse</text>
+<rect x="580" y="42" width="260" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="710" y="64.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">shop database</text>
+<path d="M780 78 V106" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="580" y="108" width="260" height="36" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="710" y="130.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">copy, once a night</text>
+<rect x="580" y="362" width="260" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="710" y="384.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">query</text>
+<path d="M710 398 V420" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="580" y="422" width="260" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="710" y="444.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">report</text>
+<path d="M780 144 V258" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="580" y="182" width="150" height="56" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="3"/>
+<text x="655" y="206" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">list: which files</text>
+<text x="655" y="223" font-size="13" fill="#475569" text-anchor="middle">are the table now</text>
+<rect x="692" y="171" width="34" height="18" rx="9" fill="#be123c"/>
+<text x="709" y="184.5" font-size="13" fill="#ffffff" text-anchor="middle">new</text>
+<path d="M640 144 V180" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650 266 q0 -6 6 -6 H710 l10 10 H834 q6 0 6 6 V316 q0 6 -6 6 H656 q-6 0 -6 -6 z" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="745" y="293" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">files:</text>
+<text x="745" y="311" font-size="13" fill="#475569" text-anchor="middle">tables, photos, logs</text>
+<path d="M780 322 V360" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M615 238 V360" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="607" y="305" font-size="13" fill="#0f172a" text-anchor="end" font-weight="bold">1</text>
+<text x="770" y="346" font-size="13" fill="#0f172a" text-anchor="end" font-weight="bold">2</text>
+</svg>
