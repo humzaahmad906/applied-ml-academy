@@ -1,6 +1,6 @@
 """Not run yet with measured values. The cost sum of lesson 7.39. The settings are examples: put in your own.
 
-python cost.py        (no model needed)
+python code/project_small_model/cost.py        (no model needed)
 """
 
 READ, WRITE, CACHED = 0.30, 1.20, 0.006     # dollars per million tokens, the DeepSeek V4.1 Flash row of lesson 7.18

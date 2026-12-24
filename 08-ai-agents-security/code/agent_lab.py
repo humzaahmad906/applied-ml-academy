@@ -1,8 +1,8 @@
 """The agent loop from lesson 8.2. The scripted checks were tried once; no part has been run with a real model yet.
 
-python agent_lab.py                          # the loop's own tests, with a scripted model: no key, no cost
-python agent_lab.py --real NAME              # ten shop requests with a real model: costs money on a paid service
-python agent_lab.py --real NAME --base-url http://localhost:11434/v1    # the same with a local server
+python code/agent_lab.py                          # the loop's own tests, with a scripted model: no key, no cost
+python code/agent_lab.py --real NAME              # ten shop requests with a real model: costs money on a paid service
+python code/agent_lab.py --real NAME --base-url http://localhost:11434/v1    # the same with a local server
 
 A real model needs `pip install openai`. The key is read from OPENAI_API_KEY. Extra request settings
 go in AGENT_OPTIONS as JSON, for example AGENT_OPTIONS='{"reasoning_effort": "none"}'.

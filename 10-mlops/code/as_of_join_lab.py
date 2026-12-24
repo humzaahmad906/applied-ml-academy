@@ -3,7 +3,7 @@
 Tried on toy data only: the example, the plain Python, pandas and SQLite joins, and the
 experiment on invented orders. DuckDB was not installed, so duckdb_join was never run.
 
-Run from the code/ folder: python as_of_join_lab.py
+Run from the course folder: python code/as_of_join_lab.py
 """
 import sqlite3
 from bisect import bisect_left

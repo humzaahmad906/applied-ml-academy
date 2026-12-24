@@ -260,9 +260,9 @@ This shows the bytes of each token. `get_encoding` downloads the vocabulary on f
 pip install regex
 ```
 
-> Run it yourself: `python tokenizer_lab.py ../data/TinyStories-train.txt ../data/TinyStories-valid.txt`
+> Run it yourself: `python code/tokenizer_lab.py data/TinyStories-train.txt data/TinyStories-valid.txt`
 
-It trains on the first 100 MB of the training file (change it with `--train-mb`), saves `../data/tokenizer.json`, and reports on held-out text.
+It trains on the first 100 MB of the training file (change it with `--train-mb`), saves `data/tokenizer.json`, and reports on held-out text.
 
 **How the test stays honest.** The tokenizer learns only from training text, and every number comes from text it never saw: the validation stories, Python source (the `argparse` module), and Article 1 of the Universal Declaration of Human Rights in English, Spanish, Russian and Hindi. Article 1 means the same in each, so the four compare fairly.
 
@@ -271,7 +271,7 @@ It trains on the first 100 MB of the training file (change it with `--train-mb`)
 - **The first merges** should be common letter pairs, often with a space in front. If you see `<|`, the special token was not cut out first.
 - **The longest tokens** are the commonest words of the stories.
 - **The round trip** must say "exact". If not, look for a special token handled twice or a pattern that drops characters.
-- **Validation compression.** This is the main score. Compare it with a byte tokenizer, which scores 1. Train again with `--vocab-size 1024 --out ../data/tok1024.json`, and with 8192. If the gain per step shrinks, that is the trade-off of section 8.
+- **Validation compression.** This is the main score. Compare it with a byte tokenizer, which scores 1. Train again with `--vocab-size 1024 --out data/tok1024.json`, and with 8192. If the gain per step shrinks, that is the trade-off of section 8.
 - **Code.** Python has different words and lots of spaces. If its compression is well below the stories', the tokenizer has specialised, as it should.
 - **The four languages.** With no merges the cost is bytes: Article 1 is 170 bytes in English, 173 in Spanish, 293 in Russian and 499 in Hindi. Our training text holds almost no Russian or Hindi, so check how close those come to one token per byte. Then compare tokens per word across the four.
 - **Tokens used.** Of the 4,096 tokens, how many appear at all in the validation stories? Any that never appear are candidates for the problem in section 11.

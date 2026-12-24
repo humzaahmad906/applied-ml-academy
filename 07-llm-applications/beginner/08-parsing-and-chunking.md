@@ -20,9 +20,8 @@ mkdir ~/qasper && cd ~/qasper
 curl -O https://qasper-dataset.s3.us-west-2.amazonaws.com/qasper-train-dev-v0.3.tgz
 curl -O https://qasper-dataset.s3.us-west-2.amazonaws.com/qasper-test-and-evaluator-v0.3.tgz
 for f in *.tgz; do tar xzf $f; done
-cd path/to/07-llm-applications/code
 pip install numpy pypdf pdfplumber matplotlib sentence-transformers
-python chunking_lab.py ~/qasper
+python code/chunking_lab.py ~/qasper
 ```
 
 ## 1. A table cut in half

@@ -233,7 +233,7 @@ For one weekly list you may need none of this. A small script on another machine
 
 **The log on ten live Mondays.** The script trains on the training weeks, then walks through the live Mondays. Each time it predicts, writes both logs and prints the batch signals. At the end it takes the customer with the lowest chance on 26 September, prints the line, and swaps one feature at a time. The finishing time is a fixed example.
 
-> Run it yourself: `python prediction_log_lab.py log`
+> Run it yourself: `python code/prediction_log_lab.py log`
 
 How to read it:
 
@@ -243,7 +243,7 @@ How to read it:
 
 **Percentiles from two servers.** This one is a simulation with invented times: a quick server with 9,000 requests, a slow one with 1,000. It compares the true percentile of all requests with the average of the two servers, with a histogram of 3 limits, and with one of 14.
 
-> Run it yourself: `python prediction_log_lab.py times`
+> Run it yourself: `python code/prediction_log_lab.py times`
 
 How to read it:
 

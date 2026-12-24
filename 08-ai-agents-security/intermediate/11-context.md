@@ -221,7 +221,7 @@ while same < min(len(view), len(before)) and view[same] == before[same]:
 
 Messages before that point are charged as cached, the rest as new. Real caches work on tokens or blocks, so this is an estimate and not a bill. It repeats section 3 for whole runs:
 
-> Run it yourself: `python context_lab.py --hand`
+> Run it yourself: `python code/context_lab.py --hand`
 
 Compare the ninth call with the sums above. Then read the cost of the whole run, change `steps` in `hand_example` to 30, and see which way wins in short and in long runs.
 
@@ -315,11 +315,11 @@ Read your provider's caching rules too. On [the page for this API](https://platf
 
 **Scores:** the share of right answers with its Wilson range (7.5), and the average tokens, price units and steps. What the summariser reads is charged too.
 
-> Run it yourself: `python context_lab.py`
+> Run it yourself: `python code/context_lab.py`
 
 This uses a scripted model that reads every day and then looks for the fact in the view it was given. It tells you nothing about a real model. It answers a smaller question: **was the fact still there to be read?** Its summariser is bad on purpose, so the two summary rows show what copying the facts adds when a summary fails.
 
-> Run it yourself: `python context_lab.py --real NAME --cases 20`
+> Run it yourself: `python code/context_lab.py --real NAME --cases 20`
 
 Now a real model reads the views and writes the summaries, and it may read day 1 again. This costs money: 6 views, 3 lengths and 20 cases are 360 runs. Start with `--cases 2 --days 4`.
 

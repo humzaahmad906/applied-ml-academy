@@ -243,7 +243,7 @@ Three details matter:
 
 `policy_values` is the same loop, with the average over the policy in place of the `max`.
 
-> Run it yourself: `python grid_lab.py maths`
+> Run it yourself: `python code/grid_lab.py maths`
 
 It prints the hand sums from sections 4 and 6. Compare them with yours.
 
@@ -257,7 +257,7 @@ Value iteration is useful outside games whenever you can write down the states a
 
 ## 9. The lab
 
-> Run it yourself: `python grid_lab.py compare` (add `--quick` for a first look with fewer episodes)
+> Run it yourself: `python code/grid_lab.py compare` (add `--quick` for a first look with fewer episodes)
 
 **What is compared.** Three agents on the 5 by 5 grid:
 

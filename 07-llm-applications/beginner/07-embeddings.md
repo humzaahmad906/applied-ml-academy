@@ -17,8 +17,7 @@ By the end you will be able to:
 Every number here comes from running [`code/embeddings_lab.py`](../code/embeddings_lab.py), or small checks built on it. The one exception is WordLlama in section 6, which uses `pretrained_compare.py`. The lab uses only NumPy, needs no GPU, and takes about a minute.
 
 ```bash
-cd code
-python embeddings_lab.py path/to/cranfield-trec-dataset
+python code/embeddings_lab.py path/to/cranfield-trec-dataset
 ```
 
 ## 1. Text as a point in space
@@ -251,7 +250,7 @@ A transformer model is much stronger than that one. How strong on *this* data? F
 
 ```bash
 pip install sentence-transformers
-python pretrained_compare.py path/to/cranfield-trec-dataset \
+python code/pretrained_compare.py path/to/cranfield-trec-dataset \
     sentence-transformers/all-MiniLM-L6-v2 BAAI/bge-small-en-v1.5
 ```
 

@@ -302,9 +302,8 @@ env:
 **Part one: borrow and reclaim.** Before each step, write down which jobs you expect to run.
 
 ```bash
-cd code/kueue_yaml
-kubectl apply -f queues.yaml
-for i in 1 2 3; do kubectl create -f job.yaml; done
+kubectl apply -f code/kueue_yaml/queues.yaml
+for i in 1 2 3; do kubectl create -f code/kueue_yaml/job.yaml; done
 kubectl get workloads
 sed 's/team-a/team-b/; s/400m/600m/' job.yaml | kubectl create -f -
 kubectl get workloads --watch

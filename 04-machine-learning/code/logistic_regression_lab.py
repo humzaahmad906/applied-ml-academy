@@ -1,7 +1,7 @@
 """Not run yet. Logistic regression from scratch, then a test of whether it finds known weights.
 
-python logistic_regression_lab.py check    the hand sums, a gradient check, and our fit against scikit-learn
-python logistic_regression_lab.py          the lab: more rows, better weights? Then separated classes.
+python code/logistic_regression_lab.py check    the hand sums, a gradient check, and our fit against scikit-learn
+python code/logistic_regression_lab.py          the lab: more rows, better weights? Then separated classes.
 """
 import sys
 import warnings

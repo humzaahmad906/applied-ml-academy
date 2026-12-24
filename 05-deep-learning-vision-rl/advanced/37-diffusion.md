@@ -257,7 +257,7 @@ One more line needs a reason, the **clipping**. At the noisiest level, $\hat x_0
 
 Section 4 gave us the *perfect* noise guess for two points. Put it into the sampler:
 
-> Run it yourself: `python diffusion_lab.py hand`
+> Run it yourself: `python code/diffusion_lab.py hand`
 
 Every sample must end at -1 or +1, about half on each side. If not, the sampler is wrong, not the network. Both faults can give equally ugly pictures, so test them apart.
 
@@ -275,7 +275,7 @@ for t in scheduler.timesteps:
 
 Two settings match the traps above ([source, version 0.43.0](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/schedulers/scheduling_ddim.py), checked 2026-12-23). The default `timestep_spacing` is `"leading"`, which does not start at the last level. `"trailing"` is our rule. `set_alpha_to_one`, on by default, makes the last step go to 1.
 
-> Run it yourself: `pip install diffusers`, then `python diffusion_lab.py library`
+> Run it yourself: `uv pip install diffusers`, then `python code/diffusion_lab.py library`
 
 It prints the largest difference between the two samplers. Tiny means rounding. Large means that they visit different levels.
 
@@ -288,7 +288,7 @@ Start with data where the truth is known: eight small spots on a circle. Two sco
 - **Close** (quality): the share of points within three spreads of a centre. In two dimensions, real points reach about $1 - e^{-4.5} = 98.9\%$.
 - **Least visited** (variety): the share of points at the least popular spot. The ideal is $1/8 = 0.125$, a little less by chance. Mode collapse gives 0.
 
-> Run it yourself: `python diffusion_lab.py points`
+> Run it yourself: `python code/diffusion_lab.py points`
 
 It trains three networks with different seeds and draws with 1, 10, 50 and 1,000 DDIM steps from the same noise, then 1,000 DDPM steps.
 
@@ -297,7 +297,7 @@ It trains three networks with different seeds and draws with 1, 10, 50 and 1,000
 - **Close is high but least visited is low:** quality without variety.
 - **All rows are poor:** the network is the problem. The sampler passed its test in section 6.
 
-> Run it yourself: `python diffusion_lab.py gan`
+> Run it yourself: `python code/diffusion_lab.py gan`
 
 This trains the GAN of section 1 on the same points, with the same three seeds, and prints both scores several times *during* training. A least visited share near 0 while close is high is mode collapse. Scores that jump up and down between prints show the missing balance. If both scores stay in the middle, many points lie *between* the spots: a smooth network turns neighbouring random numbers into neighbouring points, so it finds it hard to jump from one spot to the next. If all eight spots are covered in every seed, this small task was easy enough for a GAN, and it did it in one pass.
 
@@ -321,7 +321,7 @@ In one dimension this is $(m_1-m_2)^2 + (s_1-s_2)^2$, with $s$ the spreads. Mean
 
 **Staying honest.** Choose the number of steps on validation pictures. Then run once with `--final`, which uses the test pictures.
 
-> Run it yourself: `python diffusion_lab.py images`
+> Run it yourself: `python code/diffusion_lab.py images`
 
 | You see | What to do |
 |---|---|

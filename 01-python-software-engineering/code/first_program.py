@@ -1,7 +1,7 @@
 """Lesson 1.1: add eight purchases. This script has not been run yet.
 
 Every amount is a whole number of cents, so 12.50 is written as 1250.
-Run it from the code/ folder:  uv run first_program.py
+Run it from the course folder:  uv run code/first_program.py
 """
 
 if __name__ == "__main__":

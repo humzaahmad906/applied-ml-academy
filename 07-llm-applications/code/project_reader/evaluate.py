@@ -1,8 +1,8 @@
 """NOT RUN YET: nobody has run this experiment. Chooses the rule on validation receipts, then opens the test once.
 
-python evaluate.py toy              # the hand examples from the lesson, no model and no downloads
-python evaluate.py choose           # reads the validation receipts, compares the rules, writes rule.json
-python evaluate.py test             # once, at the end. It stops if test_report.txt already exists
+python code/project_reader/evaluate.py toy              # the hand examples from the lesson, no model and no downloads
+python code/project_reader/evaluate.py choose           # reads the validation receipts, compares the rules, writes rule.json
+python code/project_reader/evaluate.py test             # once, at the end. It stops if test_report.txt already exists
 """
 import argparse
 import json

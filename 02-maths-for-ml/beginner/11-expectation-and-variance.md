@@ -370,7 +370,7 @@ We forecast the error of an average from biases, variances and correlation, then
 
 **The score** is the mean squared error, with a range of 1.96 standard errors on each side, which [lesson 2.12](12-sampling-and-clt.md) explains. A forecast can fall outside the range by chance. The forecast is itself estimated from 2,000 repeats, and the range does not count that noise, so expect it more often than 1 time in 20. If it does so with every seed, look for a bug.
 
-> Run it yourself: `python variance_lab.py` (from the `code/` folder)
+> Run it yourself: `python code/variance_lab.py`
 
 First write down which cases you expect to gain. Then read the result:
 

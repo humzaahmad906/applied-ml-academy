@@ -168,7 +168,7 @@ For each age there are three versions:
 - **Old values, clock corrected.** The same, but the age is added to `days_since_order`. This is close to the cure of section 3. It is still wrong for someone who ordered in between.
 - **Model trained on old values.** The training rows are made equally old. Nothing is skewed. The model only knows less.
 
-> Run it yourself: `python feature_store_lab.py`
+> Run it yourself: `python code/feature_store_lab.py`
 
 It first tests the store. Then it times three ways to get one customer's features: scan all orders, look up in SQLite, look up in a dictionary. Compare them with the time that your page can wait, and note that a store on another machine adds a trip over the network to every lookup. At last it prints the harm in log loss for each version, with a range over customers. Above zero means worse than fresh.
 

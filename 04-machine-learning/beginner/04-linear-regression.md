@@ -203,15 +203,15 @@ model = LinearRegression().fit(X_train, y_train)
 prediction = model.predict(X_test)
 ```
 
-The weights are in `coef_`. The command `python linear_regression_lab.py check` compares our fit and our four scores with the library, and tests the hand sums.
+The weights are in `coef_`. The command `python code/linear_regression_lab.py check` compares our fit and our four scores with the library, and tests the hand sums.
 
 If you need a range for each weight, `statsmodels` prints them. Its default ranges assume that the misses are independent of each other. On daily data they usually are not, and then the printed ranges are too narrow.
 
 ## 7. The lab: bike rentals
 
-The [Bike Sharing](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) data has daily rental counts for 2011 and 2012 from one city, with the calendar and the weather (Hadi Fanaee-T, CC BY 4.0, page checked 23 December 2026). Download the zip from that page and put `day.csv` in `code/data/`.
+The [Bike Sharing](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) data has daily rental counts for 2011 and 2012 from one city, with the calendar and the weather (Hadi Fanaee-T, CC BY 4.0, page checked 23 December 2026). Download the zip from that page and put `day.csv` in `data/`.
 
-> Run it yourself: `cd 04-machine-learning/code && python linear_regression_lab.py data/day.csv`
+> Run it yourself: `python code/linear_regression_lab.py data/day.csv`
 
 **The question.** How many bicycles will be rented on a later day? The label is the column `cnt`.
 

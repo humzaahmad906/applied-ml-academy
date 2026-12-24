@@ -1,6 +1,6 @@
 """This script has not been run yet as a whole. Lesson 2.25: SVD from scratch and the best small copy.
 
-Usage: python svd_lab.py
+Usage: python code/svd_lab.py
 Needs: numpy
 
 Lesson 2.27 imports truncate and rebuild.

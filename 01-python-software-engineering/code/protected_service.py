@@ -1,8 +1,8 @@
 """Spendlog with keys, limits and safe errors, for lesson 1.31. The service has not been run yet; only its small functions were tried.
 
-Make a key:         uv run --with "fastapi[standard]" --with pytest protected_service.py key ana write
-Start the server:   SPENDLOG_KEYS="ana:write:<hash>" uv run --with "fastapi[standard]" --with pytest protected_service.py
-Run the tests:      uv run --with "fastapi[standard]" --with pytest pytest protected_service.py
+Make a key:         uv run --with "fastapi[standard]" --with pytest code/protected_service.py key ana write
+Start the server:   SPENDLOG_KEYS="ana:write:<hash>" uv run --with "fastapi[standard]" --with pytest code/protected_service.py
+Run the tests:      uv run --with "fastapi[standard]" --with pytest pytest code/protected_service.py
 
 Needs Python 3.12 or newer, "fastapi[standard]" and pytest. The tests are in this file, so pytest is always needed.
 """

@@ -4,8 +4,8 @@ Builds the range for two rates, the Welch range for two means and CUPED from
 scratch, checks them against SciPy and statsmodels, then repeats many simulated
 tests with a known effect to see how often each range contains the truth.
 
-    python ab_analysis_lab.py
-    python ab_analysis_lab.py --rounds 4000 --people 1000
+    python code/ab_analysis_lab.py
+    python code/ab_analysis_lab.py --rounds 4000 --people 1000
 """
 import argparse
 import math

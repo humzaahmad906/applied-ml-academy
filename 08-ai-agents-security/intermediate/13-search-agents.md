@@ -246,13 +246,13 @@ The web is full of text from strangers, so give this agent search and notes, and
 
 ### Part 1: our code, with a scripted model
 
-> Run it yourself: `python search_agent_lab.py`
+> Run it yourself: `python code/search_agent_lab.py`
 
 The scripted cases follow the three-step chain, send the same wish in four wordings until the desk closes, check that no method gets past its budget, and give the check a real quote, an invented quote and no quote. This says nothing about how well a real model searches.
 
 ### Part 2: what do the extra searches buy?
 
-> Run it yourself: `python search_agent_lab.py --real NAME`
+> Run it yourself: `python code/search_agent_lab.py --real NAME`
 
 This costs money on a paid service, so set a spending limit first. The ranges come from `repeats_lab.py` of lesson 8.7.
 
@@ -296,7 +296,7 @@ Tune the prompts on other questions than the ones you report.
 
 **It answers without searching.** The question sounds easy, and the model gives a usual deposit. Look for shop facts in runs with zero searches.
 
-**It hides a bad search.** The agent needs four tries because the first ranking is poor. Fix the ranking first (lessons 7.6 to 7.13). That helps every method.
+**It hides a bad search.** The agent needs four tries because the first ranking is poor. Fix the ranking first (lessons 7.6, 7.7, 7.8 and 7.13). That helps every method.
 
 ## Exercises
 

@@ -252,13 +252,13 @@ For a model with many layers, `trace` in our script attaches a hook to every lay
 
 Read each broken function *first* and write down three things: the shape it returns, whether it raises an error, and, if not, which numbers are wrong. All inputs are tiny.
 
-> Run it yourself: `python shapes_lab.py check`. Compare it with your notes.
+> Run it yourself: `python code/shapes_lab.py check`. Compare it with your notes.
 
 Count how many of the six raise an error. The others are the ones to remember, because nothing would have told you. For each of those, ask whether `expect` would have caught it.
 
 **Part 2: predict, then run.** The quiz shows 15 short expressions, such as `zeros(8, 1) + zeros(8)`. Type the shape, or the word `error`. At the end it counts your misses per kind.
 
-> Run it yourself: `python shapes_lab.py quiz`
+> Run it yourself: `python code/shapes_lab.py quiz`
 
 - **Misses in "broadcast":** write both shapes under each other, right-aligned, every time. Do not do it in your head.
 - **Misses in "index":** remember that a single number removes its axis, a slice keeps it, and an index tensor puts its own shape there.

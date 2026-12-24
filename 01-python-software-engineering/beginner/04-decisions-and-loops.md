@@ -375,7 +375,7 @@ How do you check a loop when you do not know the answer? Solve the problem **twi
 
 The script puts each loop inside a **function**, a block of code with a name. [Lesson 1.6](06-functions-and-modules.md) explains functions, and the `if __name__ == "__main__":` line near the end.
 
-> Run it yourself: `uv run loops_lab.py` in the `code` folder
+> Run it yourself: `uv run code/loops_lab.py`
 
 First compare the printed trace with the table in section 4. Then look at the last line, which counts the differences.
 

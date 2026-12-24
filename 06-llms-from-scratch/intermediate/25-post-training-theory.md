@@ -207,7 +207,7 @@ grad, = torch.autograd.grad((advantage * logp[y]).mean(), logits)
 
 The score sits under `no_grad`. In the derivation the bracket is only a weight on $\nabla \ln \pi$. The slope of its own $\ln \pi$ is the sum that came out as zero.
 
-> Run it yourself: `python kl_objective_lab.py maths`
+> Run it yourself: `python code/kl_objective_lab.py maths`
 
 Look at three things:
 
@@ -252,7 +252,7 @@ Write $d = \sqrt{\text{KL}}$, so $m = \sqrt2\, d$. The true gain over the start 
 
 The `sweep` command makes the world bigger. An answer has 10 traits, each good or bad in its own measure, and too much of any trait hurts. A simulated person, noisy like a real one, compares pairs from the reference. We fit a reward model on 30, 300 or 3,000 pairs, and move the policy along the direction that this model likes. We repeat this in 200 worlds and print the average and the middle 95%.
 
-> Run it yourself: `python kl_objective_lab.py sweep`
+> Run it yourself: `python code/kl_objective_lab.py sweep`
 
 - **Compare the two columns at large KL.** The reward model's column can only rise. Find the distance where the true column turns.
 - **Compare the peaks for 30 and 3,000 pairs.** If the fitted direction has cosine $c$ with the true one, moving by $m$ gains $cm - m^2/4$. The top is at $m = 2c$ and has height $c^2$. A cosine of 0.7 allows only 49% of the possible gain, whatever $\beta$ you choose.

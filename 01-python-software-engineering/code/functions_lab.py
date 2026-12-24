@@ -1,6 +1,6 @@
 """Lesson 1.6: functions and modules. Not formally run yet, only tried on this toy data.
 
-Run it from the code/ folder:  uv run functions_lab.py
+Run it from the course folder:  uv run code/functions_lab.py
 Standard library only.
 """
 import copy

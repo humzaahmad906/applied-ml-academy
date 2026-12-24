@@ -19,8 +19,7 @@ By the end you will be able to:
 The code is in [`code/softmax_lab.py`](../code/softmax_lab.py).
 
 ```bash
-cd code
-pip install numpy torch
+uv pip install numpy torch
 ```
 
 ## 1. The problem
@@ -243,7 +242,7 @@ loss = nn.CrossEntropyLoss()(net(x), y)
 loss.backward()
 ```
 
-> Run it yourself: `python softmax_lab.py check`
+> Run it yourself: `python code/softmax_lab.py check`
 
 The largest relative error against nudging should be small in the sense of lesson 5.3. The differences with PyTorch should be of the size of rounding in 64-bit, since both compute the same formula.
 
@@ -257,7 +256,7 @@ Three things about the PyTorch version:
 
 We need data that a linear model cannot split. The **spiral** has three classes. Each is an arm that starts near the centre and curls outward by 4 radians, about two thirds of a full turn. The arms are wound around each other, so no straight line can keep one apart from the others.
 
-> Run it yourself: `python softmax_lab.py spiral`
+> Run it yourself: `python code/softmax_lab.py spiral`
 
 It compares two models, over five seeds:
 

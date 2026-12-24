@@ -14,10 +14,9 @@ By the end you will be able to:
 The code is [`code/dedup_lab.py`](../code/dedup_lab.py). It has not been run on TinyStories yet; its `check` command tests every function on toy inputs. It needs only NumPy.
 
 ```bash
-cd code
-python dedup_lab.py check     # hand sums and toy inputs
-python dedup_lab.py run       # planted near-copies in TinyStories, two LSH settings
-python dedup_lab.py rules     # how many stories each Gopher rule would drop
+python code/dedup_lab.py check     # hand sums and toy inputs
+python code/dedup_lab.py run       # planted near-copies in TinyStories, two LSH settings
+python code/dedup_lab.py rules     # how many stories each Gopher rule would drop
 ```
 
 ## 1. The problem: the web is messy and repeats itself
@@ -59,7 +58,7 @@ Rules about simple statistics of a page. The best known come from the Gopher pap
 
 The last rule is neat: keyword pages and code rarely use two of these words, while almost any real English text does.
 
-Rules are cheap and explainable. Their weakness is that they encode one idea of a good page. Run `python dedup_lab.py rules` and see which rule removes the most TinyStories. Short children's stories were not what the rules were written for, and the word-count rule can remove good text.
+Rules are cheap and explainable. Their weakness is that they encode one idea of a good page. Run `python code/dedup_lab.py rules` and see which rule removes the most TinyStories. Short children's stories were not what the rules were written for, and the word-count rule can remove good text.
 
 ### Classifier filters
 
@@ -219,7 +218,7 @@ def lsh_candidates(signatures, bands, rows):
 
 `clusters` joins pairs with union-find. The file also has `gopher_rules`, `mask_pii`, `contaminated` and `exact_key`.
 
-`python dedup_lab.py check` tests the S-curve values and thresholds above, the toy Jaccard of 0.6, that 4,000 MinHashes of two sets with $J = 0.5$ agree on a share within four standard deviations of 0.5, that identical sets always become candidates, that clusters join chains, that a version number is not masked, and that a plain story passes every Gopher rule.
+`python code/dedup_lab.py check` tests the S-curve values and thresholds above, the toy Jaccard of 0.6, that 4,000 MinHashes of two sets with $J = 0.5$ agree on a share within four standard deviations of 0.5, that identical sets always become candidates, that clusters join chains, that a version number is not masked, and that a plain story passes every Gopher rule.
 
 ## 9. The tool people use at work
 
@@ -250,7 +249,7 @@ It can also pick $b$ and $r$ itself from a target `threshold`, weighing false ca
 
 **Scores.** Per bin, the share caught against the S-curve at the bin's mean Jaccard. Per setting, the number of candidate pairs, and how many non-planted candidates are really above the threshold.
 
-> Run it yourself: `python dedup_lab.py run` (from `code/`, with `../data/TinyStories-train.txt` in place)
+> Run it yourself: `python code/dedup_lab.py run` (with `data/TinyStories-train.txt` in place)
 
 | You see | It means |
 |---|---|

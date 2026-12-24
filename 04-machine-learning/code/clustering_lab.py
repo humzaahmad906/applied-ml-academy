@@ -3,8 +3,8 @@
 k-means, silhouette and stability from scratch, on data where we know the truth.
 
 pip install numpy scikit-learn
-python clustering_lab.py check          # the hand example, and our functions against scikit-learn
-python clustering_lab.py                # the experiment
+python code/clustering_lab.py check          # the hand example, and our functions against scikit-learn
+python code/clustering_lab.py                # the experiment
 """
 import sys
 

@@ -255,7 +255,7 @@ By default its weighting clips every chance to the range 0.05 to 0.95. Our scrip
 
 DoWhy also has **refuters**. One shuffles the treatment column and estimates again, and the effect should drop to about zero. This finds bugs. It does not find a missing confounder.
 
-> Run it yourself: `python adjustment_lab.py dowhy`
+> Run it yourself: `python code/adjustment_lab.py dowhy`
 
 The two estimates should agree closely. If they do not, compare the settings first.
 
@@ -269,7 +269,7 @@ Real records never show the true answer, so we generate shoppers. Each one decid
 
 The script makes 200 such worlds and estimates the effect in six ways. For each it prints the mean, the **bias** (the mean minus 2) and the **spread** between worlds. More data shrinks the spread. It does not shrink the bias.
 
-> Run it yourself: `python adjustment_lab.py lab`
+> Run it yourself: `python code/adjustment_lab.py lab`
 
 - **Raw gap.** Shoppers who choose the feature would have spent more anyway, so expect it to be too high.
 - **Regression and weights with both causes.** Both should have a bias near zero, because this world obeys their assumptions. If the weighted version has a larger spread, that is the price of weighting.
@@ -281,7 +281,7 @@ The second half repeats this with `pull = 3`, where the two causes almost decide
 
 Then look at the checks:
 
-> Run it yourself: `python adjustment_lab.py balance`
+> Run it yourself: `python code/adjustment_lab.py balance`
 
 Find the block with weights built from `activity` alone. `activity` should be balanced. The script also prints `budget`, a row you would not have in real life, and there a gap should remain. **A perfect balance table says nothing about the columns you do not have.**
 

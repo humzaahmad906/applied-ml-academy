@@ -1,7 +1,7 @@
 """Plain and residual networks at three depths. The full lab has not been run yet.
 
-Run: python residual_lab.py            (downloads Fashion-MNIST once; 30 training runs)
-     python residual_lab.py --quick    (two depths, one rate, one seed, two epochs)
+Run: python code/residual_lab.py            (downloads Fashion-MNIST once; 30 training runs)
+     python code/residual_lab.py --quick    (two depths, one rate, one seed, two epochs)
 
 Importing this file needs only torch and numpy, and downloads nothing.
 """

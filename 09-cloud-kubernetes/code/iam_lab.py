@@ -2,8 +2,8 @@
 
 A small evaluator for permission policies in the AWS JSON shape.
 
-    python iam_lab.py            check the worked examples and the ten practice decisions
-    python iam_lab.py --show     also print each decision with the statement that caused it
+    python code/iam_lab.py            check the worked examples and the ten practice decisions
+    python code/iam_lab.py --show     also print each decision with the statement that caused it
 
 What it leaves out on purpose: policy variables such as ${aws:username}, NotPrincipal,
 the ForAnyValue and ForAllValues operators, and session policies. An operator it does

@@ -254,7 +254,7 @@ Taking `min` and `max` of the costs matters. A *low* limit for each machine give
 
 ## 8. The lab
 
-> Run it yourself: `python sums_lab.py`
+> Run it yourself: `python code/sums_lab.py`
 
 **First, check it against your hand sums.** The middle plan and all five swings are in this lesson.
 

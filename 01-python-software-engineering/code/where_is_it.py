@@ -1,6 +1,6 @@
 """Say which Python, which environment and which file an import uses. Not run yet in the lesson's lab project.
 
-    uv run python where_is_it.py json rich money_text
+    uv run python code/where_is_it.py json rich money_text
 
 Give import names, not install names. Python 3.12 or newer, standard library only.
 """

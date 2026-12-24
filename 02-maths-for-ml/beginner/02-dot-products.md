@@ -248,7 +248,7 @@ A common quick fix is to add a tiny number to the length. Then the row scores ex
 
 ## 8. The lab: three rules, two collections
 
-> Run it yourself: `python dot_products_lab.py` (from the `code/` folder)
+> Run it yourself: `python code/dot_products_lab.py`
 
 The script first checks the hand examples and stops with an error if one disagrees.
 

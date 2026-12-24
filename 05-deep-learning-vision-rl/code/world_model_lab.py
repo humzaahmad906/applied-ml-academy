@@ -4,9 +4,9 @@ What was tried: `sums` and `chunks` were run, and `predict --quick` was run on a
 seed. The full `predict` lab with five seeds has not been run. Nothing here touches a real
 robot, a robot simulator or a trained robot model.
 
-python world_model_lab.py sums       # the hand sums of the lesson
-python world_model_lab.py predict    # predict pixels or features, with a flickering TV
-python world_model_lab.py chunks     # how long to act before you look again
+python code/world_model_lab.py sums       # the hand sums of the lesson
+python code/world_model_lab.py predict    # predict pixels or features, with a flickering TV
+python code/world_model_lab.py chunks     # how long to act before you look again
 Add --quick to `predict` for one seed in place of five.
 """
 import argparse

@@ -246,7 +246,7 @@ Two practical rules follow. Before the repair, ask for a test that fails because
 
 **First, check the checks.** The default run needs no key. It checks the planted bugs, then plays three scripted agents on the free-day bug: a right repair, the weak `>= 7`, and the cheat that empties the test. Each runs with and without write protection on the test file.
 
-> Run it yourself: `python coding_agent_lab.py`
+> Run it yourself: `python code/coding_agent_lab.py`
 
 - Every planted bug must fail both visible and hidden checks. One that passes tests nothing.
 - Protection should stop the cheat and leave the weak repair untouched. Only the hidden cases catch that one.
@@ -255,7 +255,7 @@ The agents here are scripts. They show whether the tools and the grader work, an
 
 **Then, one against five.** A real model gets each bug five times, always from a clean copy. For every try we note whether the visible tests pass and whether the hidden cases agree.
 
-> Run it yourself: `python coding_agent_lab.py --real NAME`
+> Run it yourself: `python code/coding_agent_lab.py --real NAME`
 
 The score for one try is the average over all five, not the luck of the first. The lab gives right and wrong repairs separately, for one try and for the first of five that passes, and the gain bug by bug. The ranges resample whole bugs, because five tries at one bug are not five bugs.
 

@@ -3,13 +3,13 @@
 Project 1 of course 6: a GPT-2-style story model trained from scratch on TinyStories.
 Run the steps in this order, from 06-llms-from-scratch/code/project_story_model/:
 
-python story_model.py data PATH/TO/TinyStories   # tokenizer, then token ids for train, held-out and validation
-python story_model.py bigram                     # the baseline, with alpha chosen on held-out training ids
-python story_model.py budget                     # parameters, FLOPs, memory, and a time estimate from a short timing
-python story_model.py train --seed 0             # then --seed 1 and --seed 2
-python story_model.py score                      # validation loss of every seed against the bigram: the pass mark
-python story_model.py samples                    # fixed prompts, greedy and sampled; cached and uncached must agree
-python story_model.py repeat                     # go further: a test for copying (induction)
+python code/project_story_model/story_model.py data PATH/TO/TinyStories   # tokenizer, then token ids for train, held-out and validation
+python code/project_story_model/story_model.py bigram                     # the baseline, with alpha chosen on held-out training ids
+python code/project_story_model/story_model.py budget                     # parameters, FLOPs, memory, and a time estimate from a short timing
+python code/project_story_model/story_model.py train --seed 0             # then --seed 1 and --seed 2
+python code/project_story_model/story_model.py score                      # validation loss of every seed against the bigram: the pass mark
+python code/project_story_model/story_model.py samples                    # fixed prompts, greedy and sampled; cached and uncached must agree
+python code/project_story_model/story_model.py repeat                     # go further: a test for copying (induction)
 """
 import argparse
 import json

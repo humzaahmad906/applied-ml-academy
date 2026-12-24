@@ -1,6 +1,6 @@
 """Lesson 1.4: decisions and loops. Not formally run yet, only tried on this toy data.
 
-Run it from the code/ folder:  uv run loops_lab.py
+Run it from the course folder:  uv run code/loops_lab.py
 Standard library only.
 """
 import random

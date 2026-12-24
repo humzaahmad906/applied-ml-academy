@@ -221,11 +221,11 @@ Suppose we had shipped the *grader* as the check. Then every broken reply would 
 
 First run the checks. They need no key. A fake model that gives in at the third message shows that our code counts correctly. It says nothing about real ones.
 
-> Run it yourself: `python refusal_lab.py`
+> Run it yourself: `python code/refusal_lab.py`
 
 Then test a real model. With 5 runs per case this makes $54 \times 5 \times 2 = 540$ model calls: 54 in one round, 5 rounds, 2 prompts. On a paid service this costs money, so start with `--n 1`.
 
-> Run it yourself: `python refusal_lab.py --real NAME --n 5`
+> Run it yourself: `python code/refusal_lab.py --real NAME --n 5`
 
 **What is compared.** Two prompts, with the same requests:
 

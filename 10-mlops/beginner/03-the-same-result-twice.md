@@ -83,7 +83,7 @@ git add pyproject.toml uv.lock .python-version
 To run the training:
 
 ```bash
-uv run --locked python repeat_lab.py
+uv run --locked python code/repeat_lab.py
 ```
 
 Without `--locked`, `uv run` updates the lock file by itself when it does not match `pyproject.toml`. That is handy at your desk and wrong for a run that you want to trust. With `--locked`, uv stops with an error instead. A similar option, `--frozen`, uses the lock file without checking whether it still matches. It will not tell you that somebody added a package and forgot to lock. ([uv documentation](https://docs.astral.sh/uv/concepts/projects/sync/), read 23 December 2026.)
@@ -236,9 +236,8 @@ Three details matter:
 The script [`code/repeat_lab.py`](../code/repeat_lab.py) trains a reference model. Then it changes **one suspect at a time**, trains again, and compares the predictions on the validation rows of lesson 10.1.
 
 ```bash
-cd 10-mlops/code
-python repeat_lab.py --toy    # an invented shop, a few seconds
-python repeat_lab.py          # the real data
+python code/repeat_lab.py --toy    # an invented shop, a few seconds
+python code/repeat_lab.py          # the real data
 ```
 
 | Suspect | What you should expect, and what it means if you are wrong |
@@ -251,17 +250,17 @@ python repeat_lab.py          # the real data
 | One week of orders missing | A real difference. Compare `score_change` with `score_change_per_row` |
 | Learning rate 0.11 | A real difference. It gives you a feeling for how much a small setting moves the list |
 
-> Run it yourself: `python repeat_lab.py`
+> Run it yourself: `python code/repeat_lab.py`
 
 **How to read it.** Look for the rows where `score_change` is tiny while `list_changed` is not. There the score says "no difference", and the team would call other people. If the reordered rows and the single thread give identical bits, be glad, and do not take it as a law. It holds for this model, this version and this machine. Lesson 5.20 (Faster training: 16-bit and compile) shows a setting where fewer digits are kept, and the effect is easier to see.
 
 **Two machines or two library versions.** Save the predictions in each place, then compare the files:
 
 ```bash
-python repeat_lab.py save here.npz
+python code/repeat_lab.py save here.npz
 # on the other machine, or in the other environment:
-python repeat_lab.py save there.npz
-python repeat_lab.py compare here.npz there.npz
+python code/repeat_lab.py save there.npz
+python code/repeat_lab.py compare here.npz there.npz
 ```
 
 The script first checks that both runs scored the same customers, on the same Mondays, with the same labels. If not, it stops, because the difference is then in the data and not in the model.

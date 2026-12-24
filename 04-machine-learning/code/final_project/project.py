@@ -1,14 +1,14 @@
 """Not run yet. The steps of the final project (lesson 4.40). Set your choices in choices.py first.
 
 pip install numpy pandas scipy statsmodels scikit-learn
-python project.py audit                        # look at the data and run the checks
-python project.py leave                        # question 1, on the months you may look at
-python project.py leave --locked logistic      # question 1, ONCE, for the model you chose
-python project.py staff                        # question 2
-python project.py staff --locked growth        # question 2, ONCE
-python project.py offer                        # question 3
-python project.py offer --locked effect        # question 3, ONCE
-python project.py truth                        # after the report is written
+python code/final_project/project.py audit                        # look at the data and run the checks
+python code/final_project/project.py leave                        # question 1, on the months you may look at
+python code/final_project/project.py leave --locked logistic      # question 1, ONCE, for the model you chose
+python code/final_project/project.py staff                        # question 2
+python code/final_project/project.py staff --locked growth        # question 2, ONCE
+python code/final_project/project.py offer                        # question 3
+python code/final_project/project.py offer --locked effect        # question 3, ONCE
+python code/final_project/project.py truth                        # after the report is written
 """
 import argparse
 import json

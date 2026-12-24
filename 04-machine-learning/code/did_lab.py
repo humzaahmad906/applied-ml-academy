@@ -1,11 +1,11 @@
 """Difference in differences (lesson 4.34). NOT RUN YET: nobody has run its experiment.
 
 pip install numpy scipy pandas statsmodels
-python did_lab.py hand         # the two-city table and the synthetic control from the lesson
-python did_lab.py lab          # three worlds with a known effect: bias, and how often each range is right
-python did_lab.py groups       # the same ranges with 4, 8, 20 and 40 cities
-python did_lab.py placebo      # a pretend launch date, before the real one
-python did_lab.py statsmodels  # our regression against the library, on one panel
+python code/did_lab.py hand         # the two-city table and the synthetic control from the lesson
+python code/did_lab.py lab          # three worlds with a known effect: bias, and how often each range is right
+python code/did_lab.py groups       # the same ranges with 4, 8, 20 and 40 cities
+python code/did_lab.py placebo      # a pretend launch date, before the real one
+python code/did_lab.py statsmodels  # our regression against the library, on one panel
 """
 import argparse
 

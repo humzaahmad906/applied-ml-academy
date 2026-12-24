@@ -266,7 +266,7 @@ So `stats.poisson.sf(2, 2)` is the overload for a capacity of 2. Check the setti
 
 ## 9. The lab: does the Poisson capacity hold?
 
-> Run it yourself: `python distributions_lab.py`
+> Run it yourself: `python code/distributions_lab.py`
 
 After the checks, the script tests the two samplers. It lays exponential gaps end to end, counts the arrivals in each second, and prints their shares beside the Poisson formula. If the two columns are close, you have seen that gaps and counts are two views of one process.
 

@@ -1,13 +1,13 @@
 """DPO from scratch on human preference pairs, with answer length tracked all the way.
 
-python dpo_lab.py maths              # hand examples and gradient check, no model needed
-python dpo_lab.py data               # what is in the pairs, and how far "longer wins" gets you
-python dpo_lab.py toy                # beta and length in a small made-up world, exact, takes seconds
-python dpo_lab.py likelier           # does the untouched model already agree with people? (100 pairs)
-python dpo_lab.py trl                # compare our loss with the TRL library
-python dpo_lab.py run base           # GPU: score the untouched model
-python dpo_lab.py run dpo-0.1        # GPU: train, score and sample; see RUNS for the other names
-python dpo_lab.py report             # the tables, from the saved runs
+python code/dpo_lab.py maths              # hand examples and gradient check, no model needed
+python code/dpo_lab.py data               # what is in the pairs, and how far "longer wins" gets you
+python code/dpo_lab.py toy                # beta and length in a small made-up world, exact, takes seconds
+python code/dpo_lab.py likelier           # does the untouched model already agree with people? (100 pairs)
+python code/dpo_lab.py trl                # compare our loss with the TRL library
+python code/dpo_lab.py run base           # GPU: score the untouched model
+python code/dpo_lab.py run dpo-0.1        # GPU: train, score and sample; see RUNS for the other names
+python code/dpo_lab.py report             # the tables, from the saved runs
 
 Set DPO_DEVICE=cpu to keep it off the GPU.
 

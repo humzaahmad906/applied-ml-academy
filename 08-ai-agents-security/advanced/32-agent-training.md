@@ -200,7 +200,7 @@ When you read a paper on training agents, ask one question: **where does the sig
 
 ### Part 1: plant the tricks, then look for them
 
-> Run it yourself: `python agent_training_lab.py funnel`
+> Run it yourself: `python code/agent_training_lab.py funnel`
 
 Scripted agents do every job honestly in two ways, and in five dishonest ways: they edit the check, write the expected answer in as a special price, bend the fee, open the solution, or open a backup copy of it. A few give up and claim success. The filters do not see the labels. The report does.
 
@@ -212,13 +212,13 @@ The table has one row per trick, with the number found by the rules, found by th
 
 These are tricks that we planted ourselves, so a good table says nothing about a real agent's inventions. For that, use real runs:
 
-> Run it yourself: `python agent_training_lab.py real NAME out.jsonl`
+> Run it yourself: `python code/agent_training_lab.py real NAME out.jsonl`
 
 This does 24 jobs with a real model, so check the price of a few calls first. It writes the kept runs in TRL's format for tool calls and prints their routes. Read every one. If you find no trick in 24 jobs, that does not prove that there are none.
 
 ### Part 2: find the bad turn
 
-> Run it yourself: `python agent_training_lab.py credit`
+> Run it yourself: `python code/agent_training_lab.py credit`
 
 The toy job has 10 turns. A slip at a known turn breaks something for good, and the reward comes only at the end. Three methods must name the turn:
 

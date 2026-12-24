@@ -1,8 +1,8 @@
 """One neuron and what a hidden layer adds. This script has not been run yet.
 
-    python neuron_lab.py hand       the sums from the lesson, checked in PyTorch
-    python neuron_lab.py neuron     one neuron on AND clouds and on XOR clouds
-    python neuron_lab.py starts     a hidden layer on XOR, from many random starts
+    python code/neuron_lab.py hand       the sums from the lesson, checked in PyTorch
+    python code/neuron_lab.py neuron     one neuron on AND clouds and on XOR clouds
+    python code/neuron_lab.py starts     a hidden layer on XOR, from many random starts
 """
 import math
 import sys

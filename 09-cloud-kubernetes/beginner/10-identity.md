@@ -240,7 +240,7 @@ Cover the answers in the last column and decide each one first.
 
 Look again at number 10. `ml-data/*` does not match `ml-data-backup/a.csv`, because of the slash. If somebody writes `arn:aws:s3:::ml-data*` to save a line, it does match, and the backup is open too.
 
-> Run it yourself: `python iam_lab.py --show`
+> Run it yourself: `python code/iam_lab.py --show`
 
 It checks the hand example and names the statement behind each of the ten decisions. Then delete the `NeverPrivate` statement and predict which decisions change before you run it again.
 

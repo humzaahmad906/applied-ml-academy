@@ -2,10 +2,10 @@
 
 Lesson 1.12: shapes, shares and distances.
 
-    uv run --with numpy broadcasting_lab.py loss
-    uv run --with numpy broadcasting_lab.py rule
-    uv run --with numpy broadcasting_lab.py shares
-    uv run --with numpy broadcasting_lab.py memory
+    uv run --with numpy code/broadcasting_lab.py loss
+    uv run --with numpy code/broadcasting_lab.py rule
+    uv run --with numpy code/broadcasting_lab.py shares
+    uv run --with numpy code/broadcasting_lab.py memory
 """
 import itertools
 import sys

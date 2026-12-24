@@ -1,7 +1,7 @@
 """Convolution by hand, then with channels, then a shift test. The full lab has not been run yet.
 
-Run: python convolution_lab.py            (CPU, no download)
-     python convolution_lab.py --quick    (fewer random checks)
+Run: python code/convolution_lab.py            (CPU, no download)
+     python code/convolution_lab.py --quick    (fewer random checks)
 """
 import argparse
 

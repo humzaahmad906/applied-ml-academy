@@ -3,10 +3,10 @@
 The three experiments were tried only as short toy runs on one seed, to see that they work. Not run in full yet.
 Everything is trained here in minutes on made-up data, so the right answer is known. Nothing is downloaded.
 
-python probe_lab.py check    # the hand sums of the lesson
-python probe_lab.py probe    # probes and their control task, on a trained and on an untrained model
-python probe_lab.py patch    # logit lens, then patching of every head, on a model that copies (--distance fixed)
-python probe_lab.py sae      # a sparse autoencoder on data whose true features are known, with a random baseline
+python code/probe_lab.py check    # the hand sums of the lesson
+python code/probe_lab.py probe    # probes and their control task, on a trained and on an untrained model
+python code/probe_lab.py patch    # logit lens, then patching of every head, on a model that copies (--distance fixed)
+python code/probe_lab.py sae      # a sparse autoencoder on data whose true features are known, with a random baseline
 """
 import argparse
 import logging

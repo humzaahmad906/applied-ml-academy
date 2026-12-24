@@ -1,6 +1,6 @@
 """Lab for lesson 9.20. Tried only on small toy settings to check the code.
 
-    python scheduler_lab.py
+    python code/scheduler_lab.py
 
 A small copy of what the Kubernetes scheduler decides: which node gets which pod.
 It knows CPU cores, whole GPUs, one taint per node, two ways to score, and groups

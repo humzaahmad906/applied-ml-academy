@@ -218,7 +218,7 @@ The lab makes up questions with a hidden difficulty. Both models fail more often
 
 **Experiment 2: where should an agent stop?** Made-up tasks need 8 good steps, some steps fail, and 1 in 20 tasks can never be finished. The lab tries limits from 8 to 100 steps, and a person finishes the rest for \$5.
 
-> Run it yourself: `python routing_lab.py`
+> Run it yourself: `python code/routing_lab.py`
 
 How to read experiment 1:
 

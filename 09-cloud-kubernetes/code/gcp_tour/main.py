@@ -1,6 +1,6 @@
 """Cloud Run function: a file of tickets lands in a bucket, labels land in a BigQuery table.
 
-What was tried: the logic, with small stand-ins for Google's services (python play.py test).
+What was tried: the logic, with small stand-ins for Google's services (python code/gcp_tour/play.py test).
 What was not tried: Google Cloud. No line here has read a real bucket, called Gemini or
 loaded a real table.
 

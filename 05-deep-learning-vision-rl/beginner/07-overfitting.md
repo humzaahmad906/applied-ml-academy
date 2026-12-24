@@ -217,7 +217,7 @@ At work you use [`nn.Dropout(p)`](https://docs.pytorch.org/docs/2.16/generated/t
 
 Dropout goes after the activation of a hidden layer, never on the final class scores. It adds noise to the gradient, so training often needs more steps.
 
-> Run it yourself: `python overfitting_lab.py --check`
+> Run it yourself: `python code/overfitting_lab.py --check`
 
 This checks every hand sum in the lesson, and compares our dropout with PyTorch's. It needs no data.
 
@@ -244,7 +244,7 @@ This checks every hand sum in the lesson, and compares our dropout with PyTorch'
 
 One choice favours the larger data set. It also gets four times as many updates, because all versions see each image 100 times.
 
-> Run it yourself: `python overfitting_lab.py`
+> Run it yourself: `python code/overfitting_lab.py`
 
 Start with `--quick`, which only shows that it works. The full comparison trains 96 networks. Then read it like this:
 
@@ -257,7 +257,7 @@ In the paper from section 1, weight decay moved the test accuracy of that 512-un
 
 To see the memorising, shuffle the 1,000 training labels and train the same network. Compare its accuracy on the shuffled labels, and on the test images, with 10%.
 
-> Run it yourself: `python overfitting_lab.py --random-labels`
+> Run it yourself: `python code/overfitting_lab.py --random-labels`
 
 ## 8. Where it breaks
 

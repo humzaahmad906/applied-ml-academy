@@ -256,11 +256,11 @@ Write your own hand versions **before** you look at the tuned prompt, and give t
 
 **The test.** All four prompts run on the 40 test tasks, 5 times each. Every arm meets the same tasks, so we compare task by task: for each task, the pass rate with the new prompt minus the pass rate with the start prompt. `suite_range` from 8.7 then resamples whole tasks, because five runs of one task are not five separate facts.
 
-> Run it yourself: `python prompt_tuning_lab.py`
+> Run it yourself: `python code/prompt_tuning_lab.py`
 
 This uses a scripted clerk that obeys a rule when its key words are in the prompt. Look at the log of rounds, at the runs used by each arm, and at the examples arm. It shows that the loop and the counting work. **It says nothing about a real model.**
 
-> Run it yourself: `python prompt_tuning_lab.py --real NAME --editor NAME2`
+> Run it yourself: `python code/prompt_tuning_lab.py --real NAME --editor NAME2`
 
 This prints the number of agent runs and stops. With three tuned arms it is at most 600 runs for tuning and 800 for the test. Note the price of one run, multiply, and add `--yes` only if you accept the bill. `--gepa` adds the DSPy arm.
 

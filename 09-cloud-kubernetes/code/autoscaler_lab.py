@@ -1,7 +1,7 @@
 """Lab for lesson 9.21. Run in full on a laptop. The traffic is invented, so the ranking is too.
 
-    python autoscaler_lab.py                      compare three metrics with a fixed number of pods
-    python autoscaler_lab.py --cold-start 390     the same, when a new pod needs 390 seconds
+    python code/autoscaler_lab.py                      compare three metrics with a fixed number of pods
+    python code/autoscaler_lab.py --cold-start 390     the same, when a new pod needs 390 seconds
 
 A small model of a Deployment under a HorizontalPodAutoscaler (HPA), in steps of one
 second. It is simpler than the real controller: pods are all equal, nothing crashes,

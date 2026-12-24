@@ -1,7 +1,7 @@
 """Lab for lesson 11.21. Tried once to see that it works, and its functions were checked on the hand sums.
 The lesson quotes no result of the simulation. Every input below is an example, so the output is too.
 
-    python breakeven_lab.py        plain Python, no packages, no model, no network
+    python code/breakeven_lab.py        plain Python, no packages, no model, no network
 
 Prices and usage are example values from the lesson. Put in your own.
 """

@@ -1,7 +1,7 @@
 """Lesson 6.10, the training loop. This script has not been run as a whole yet.
 
-    python train_lab.py check                # small tests, no data needed
-    python train_lab.py --data-dir ../data      # model against bigram, three seeds
+    python code/train_lab.py check                # small tests, no data needed
+    python code/train_lab.py --data-dir data      # model against bigram, three seeds
 """
 import argparse
 import math
@@ -200,7 +200,7 @@ def check():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", nargs="?", choices=["check", "lab"], default="lab")
-    parser.add_argument("--data-dir", default="../data")
+    parser.add_argument("--data-dir", default="data")
     parser.add_argument("--train-mb", type=int, default=50)
     parser.add_argument("--steps", type=int, default=3000)
     parser.add_argument("--batch-size", type=int, default=32)
@@ -235,7 +235,7 @@ def main():
         finals.append(evaluate(model, val_ids, args.batch_size, windows))
         print(f"seed {seed}: start {log['val_loss'][0][1]:.3f}, final {finals[-1]:.3f}, "
               f"{log['tokens_seen'] / log['seconds']:,.0f} tokens per second")
-        save_model(f"../runs/gpt2_style_seed{seed}.pt", model)
+        save_model(f"runs/gpt2_style_seed{seed}.pt", model)
     print(f"final loss, lowest and highest of {len(finals)} seeds: "
           f"{min(finals):.3f} to {max(finals):.3f}")
 

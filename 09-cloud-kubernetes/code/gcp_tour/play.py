@@ -4,9 +4,9 @@ Tried on a laptop with Python 3. The tickets are invented and few. A good score 
 nothing about real customers. The stand-ins copy only the rules of Google's services that the
 code depends on, for example "a job id works once".
 
-    python play.py make data              # write the toy files
-    python play.py test                   # run main.py and the pipeline steps with stand-ins
-    python play.py check rows.json data   # compare rows from BigQuery with the known labels
+    python code/gcp_tour/play.py make data              # write the toy files
+    python code/gcp_tour/play.py test                   # run code/gcp_tour/main.py and the pipeline steps with stand-ins
+    python code/gcp_tour/play.py check rows.json data   # compare rows from BigQuery with the known labels
 """
 import argparse
 import contextlib

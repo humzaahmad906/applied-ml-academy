@@ -191,9 +191,9 @@ The answer should be close to ours but not equal. The library measures the effec
 
 ## 7. The lab: test the plan
 
-> Run it yourself: `python ab_design_lab.py`
+> Run it yourself: `python code/ab_design_lab.py`
 
-Run it from the `code/` folder. You need NumPy, SciPy and statsmodels, and nothing to download. The script prints the plan, ours beside the library's, and then plays 10,000 tests for each setting on made-up visitors whose true rates we know. A test counts as significant when the difference is more than 1.96 standard errors from zero. Each share comes with its own 95% noise. For 10,000 tests that is about 0.4 points around 5%, and 0.8 points around 80%.
+Run it from the course folder. You need NumPy, SciPy and statsmodels, and nothing to download. The script prints the plan, ours beside the library's, and then plays 10,000 tests for each setting on made-up visitors whose true rates we know. A test counts as significant when the difference is more than 1.96 standard errors from zero. Each share comes with its own 95% noise. For 10,000 tests that is about 0.4 points around 5%, and 0.8 points around 80%.
 
 **Lab 1: no effect.** Both groups buy at 10%, so every significant result is a false alarm. The share should be near 5% for the small test *and* for the large one. A small test does not raise more false alarms. What it lacks is the power to find real effects.
 

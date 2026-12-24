@@ -1,6 +1,6 @@
 """Lesson 4.22: exponential smoothing, Holt and Holt-Winters. This script has not been run yet.
 
-Usage, from the code/ folder:  python smoothing_lab.py data/day.csv
+Usage, from the code/ folder:  python code/smoothing_lab.py data/day.csv
 """
 import sys
 

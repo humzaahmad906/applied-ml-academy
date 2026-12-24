@@ -260,7 +260,7 @@ One half is for learning, the other for judging. Five policies compete: nobody (
 
 Then the lab does it all again in a **second world, where the effect is 0.10 for everybody**. There, each voucher gains $0.10 \times 20 - 1 = \$1$, whoever gets it. No ranking can help. The right plan is to send one to everyone.
 
-> Run it yourself: `python uplift_lab.py`
+> Run it yourself: `python code/uplift_lab.py`
 
 Read it in this order.
 
@@ -294,7 +294,7 @@ effect = est.effect(X_new)
 
 With the same base model, the two should agree up to rounding.
 
-> Run it yourself: `python uplift_lab.py --econml`
+> Run it yourself: `python code/uplift_lab.py --econml`
 
 The script gives the largest difference. If it is not close to zero, look at the order of the arguments first.
 

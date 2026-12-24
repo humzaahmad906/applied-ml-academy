@@ -1,8 +1,8 @@
 """Lesson 6.9: counting the cost. The measurements in this file have not been run yet.
 
-python cost_lab.py check                    # the hand sums of the lesson, and FLOPs counted by PyTorch
-python cost_lab.py price --tokens 300e6     # the bill for a run, on paper
-python cost_lab.py measure --peak 989.5e12  # time a few training steps, then work out speed, MFU and hours
+python code/cost_lab.py check                    # the hand sums of the lesson, and FLOPs counted by PyTorch
+python code/cost_lab.py price --tokens 300e6     # the bill for a run, on paper
+python code/cost_lab.py measure --peak 989.5e12  # time a few training steps, then work out speed, MFU and hours
 """
 import argparse
 import logging

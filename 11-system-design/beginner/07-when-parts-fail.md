@@ -228,7 +228,7 @@ elif kind == "give up" and not answered[request] and attempt + 1 < rules.tries:
 
 What is *not* there is the point: the old call stays in the line. Only `skip_late` lets the service drop calls that it cannot finish in time.
 
-> Run it yourself: `python failure_lab.py`
+> Run it yourself: `python code/failure_lab.py`
 
 **1. Six rules, one trouble.** The service has room for 100 calls a second and gets 80 requests. From second 60 to 70 its work takes ten times as long. We compare: never retry, three tries at once, random waits, random waits with a budget, dropping late calls, and all repairs. Every rule gets the same arrivals, with five seeds. "Never retry" is the honest baseline.
 

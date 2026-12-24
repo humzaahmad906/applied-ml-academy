@@ -246,7 +246,7 @@ A miss moves $a$ by $-0.04$ and a hit by $+0.01$. The two balance at four hits f
 
 The lab puts five kinds of range on daily Bike Sharing counts, all from the same origins.
 
-**Data:** `day.csv` from the [UCI Bike Sharing page](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) (CC BY 4.0). Put it in `code/data/`. We use only the date and `cnt`, because the weather of a future day is not known in advance.
+**Data:** `day.csv` from the [UCI Bike Sharing page](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) (CC BY 4.0). Put it in `data/`. We use only the date and `cnt`, because the weather of a future day is not known in advance.
 
 - **naive + past errors**, the baseline: seasonal naive with a conformal width per step
 - **ARIMA, own range**: the model's formula
@@ -265,7 +265,7 @@ The boosting models predict the **distance from the last 7-day mean**, because t
 
 **What is reported.** Coverage, mean width and range score, then coverage per week ahead and per calendar month. The difference in range score against the baseline has a 95% range from `paired_range` ([lesson 4.8](../beginner/08-cross-validation.md)). Origins from the same four weeks are kept in one group, since their test days overlap. Neighbouring groups still share some days, so read that range as too narrow.
 
-> Run it yourself: `python intervals_lab.py check`, then `python intervals_lab.py data/day.csv` (from `code/`)
+> Run it yourself: `python code/intervals_lab.py check`, then `python code/intervals_lab.py data/day.csv`
 
 The first command checks the hand sums, without data.
 

@@ -2,11 +2,11 @@
 
 Run from the course's code/ folder:
 
-    python project_trainer/trainer.py train     # check, then every planned run; start it again after a crash
-    python project_trainer/trainer.py errors    # 20 validation mistakes to read by hand
-    python project_trainer/trainer.py copies    # test images with a near-copy in the training part
-    python project_trainer/trainer.py test      # once
-    python project_trainer/trainer.py all       # everything above, in this order
+    python code/project_trainer/trainer.py train     # check, then every planned run; start it again after a crash
+    python code/project_trainer/trainer.py errors    # 20 validation mistakes to read by hand
+    python code/project_trainer/trainer.py copies    # test images with a near-copy in the training part
+    python code/project_trainer/trainer.py test      # once
+    python code/project_trainer/trainer.py all       # everything above, in this order
 
 Add --quick for a small run in its own folder. It never touches the test images.
 Needs: torch, torchvision, numpy, matplotlib. The tests also need pytest.

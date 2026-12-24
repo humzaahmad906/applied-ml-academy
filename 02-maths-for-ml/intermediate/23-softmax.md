@@ -338,7 +338,7 @@ Choose the function that takes raw scores whenever you train. It can use log-sum
 
 ## 11. The lab
 
-> Run it yourself: `python softmax_lab.py`
+> Run it yourself: `python code/softmax_lab.py`
 
 The script needs NumPy and SciPy, and stops with an error if any check fails. Then it prints two tables.
 

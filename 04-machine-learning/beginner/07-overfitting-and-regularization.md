@@ -201,7 +201,7 @@ The sign handles negative weights. (The full function in the script also skips c
 
 **The library uses other units.** [`Ridge`](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html) minimises exactly our formula, so `alpha` is our $\lambda$. [`Lasso`](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Lasso.html) divides the squared error by $2n$, so its `alpha` is our $\lambda/n$. For our three rows, $\lambda = 2$ means `alpha=2/3`. In `LogisticRegression` the dial is turned round: `C` is $1/\lambda$, so a *small* `C` is a strong penalty. (From version 1.10 on, `alpha` replaces `C`.) The penalty there is on by default, which surprises many people.
 
-> Run it yourself: `python regularization_lab.py`
+> Run it yourself: `python code/regularization_lab.py`
 
 It first prints our weights beside those of scikit-learn. They should agree with each other and with the numbers above.
 
@@ -238,7 +238,7 @@ Then we give the model far too much freedom on purpose, by adding the product of
 
 **Keeping it honest.** The last 20% of the days are locked as the test. The last 20% of what remains is for validation. We fit on the oldest part with nine values of $\lambda$, from 0.001 to 100,000, and choose the one with the lowest validation MAE. Then we refit on everything before the test. The baseline is the mean for the same month and weekday. The range for the difference comes from resampling whole weeks ([lesson 4.8](08-cross-validation.md)).
 
-> Run it yourself: `python regularization_lab.py --bike data/day.csv`
+> Run it yourself: `python code/regularization_lab.py --bike data/day.csv`
 
 How to read it:
 

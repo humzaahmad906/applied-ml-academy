@@ -245,7 +245,7 @@ The same project gives [advice for batch jobs](https://prometheus.io/docs/practi
 
 The lab also counts how many names changed compared with the clean list. This tells you whether there was anything to notice.
 
-> Run it yourself: `python alarms_lab.py` (add `--toy` to try the code on invented orders first)
+> Run it yourself: `python code/alarms_lab.py` (add `--toy` to try the code on invented orders first)
 
 How to read it:
 

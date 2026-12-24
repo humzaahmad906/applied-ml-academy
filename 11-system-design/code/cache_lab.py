@@ -1,6 +1,6 @@
 """Not run in full for the lesson. Caches in plain Python: LRU, expiry, a crowd at one key, a restart (lesson 11.6).
 
-python cache_lab.py            # all five experiments, plain Python, no packages
+python code/cache_lab.py            # all five experiments, plain Python, no packages
 
 Only toy checks were made: the functions on a few keys, and the experiments with very small settings.
 The database here is a counter. The lab counts calls; it does not measure real speed.

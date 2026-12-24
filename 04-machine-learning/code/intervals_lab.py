@@ -1,7 +1,7 @@
 """Not run yet. Put a range around a forecast, then count how often the truth falls inside it.
 
-python intervals_lab.py check               # the hand examples of lesson 4.25, no data needed
-python intervals_lab.py data/day.csv        # five kinds of range on Bike Sharing, same origins
+python code/intervals_lab.py check               # the hand examples of lesson 4.25, no data needed
+python code/intervals_lab.py data/day.csv        # five kinds of range on Bike Sharing, same origins
 """
 import math
 import sys

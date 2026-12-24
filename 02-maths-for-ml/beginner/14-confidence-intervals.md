@@ -234,7 +234,7 @@ People often draw the range of A and the range of B, see that they overlap, and 
 
 ## 7. The lab
 
-> Run it yourself: `python intervals_lab.py` (from `02-maths-for-ml/code/`, no data to download)
+> Run it yourself: `python code/intervals_lab.py` (no data to download)
 
 The script first checks the hand sums of this lesson and stops with an error if one is wrong. Then come three experiments. In each, we choose the truth ourselves, so we can count how often a range contains it.
 

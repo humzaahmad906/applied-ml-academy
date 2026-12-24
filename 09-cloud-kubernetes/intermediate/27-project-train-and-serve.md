@@ -38,7 +38,6 @@ Only a crash may lose requests. Step 5 explains why.
 ## Step 1: Start the cluster
 
 ```bash
-cd 09-cloud-kubernetes/code
 docker build -t model-service:1.0.0 model_service
 cd project_k8s
 mkdir -p shared

@@ -2,8 +2,8 @@
 
 Scores, a threshold chosen from costs, and three ways to train on a rare class.
 
-python thresholds_lab.py                                    # check our functions against scikit-learn on made-up scores
-python thresholds_lab.py data/bank-additional-full.csv      # the experiment
+python code/thresholds_lab.py                                    # check our functions against scikit-learn on made-up scores
+python code/thresholds_lab.py data/bank-additional-full.csv      # the experiment
 """
 import argparse
 

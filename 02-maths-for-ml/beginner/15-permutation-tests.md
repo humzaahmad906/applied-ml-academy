@@ -211,7 +211,7 @@ If each example only passes or fails, the gains are 1, 0 and -1, and zeros chang
 
 ## 8. The lab
 
-> Run it yourself: `python tests_lab.py` (from `02-maths-for-ml/code/`, no data to download)
+> Run it yourself: `python code/tests_lab.py` (no data to download)
 
 First it checks every hand result of sections 2 and 3, with our code and with SciPy. If one is wrong, it stops with an error. Then it does something you can only do with invented data: it creates models that are **exactly equal**, tests them many times, and counts the false alarms. Every "win" it reports is a mistake, by design.
 

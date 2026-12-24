@@ -1,6 +1,6 @@
 """Draws images/decision.svg for lesson 7.1. Plain Python, no packages and no input files.
 
-python figure_01_decision.py [output.svg]       # default: ../images/decision.svg
+python code/figure_01_decision.py [output.svg]       # default: ../images/decision.svg
 """
 import sys
 from pathlib import Path

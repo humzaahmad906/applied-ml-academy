@@ -1,8 +1,8 @@
 """Lesson 6.8: the transformer block. The experiment in this file has not been run yet.
 
-python block_lab.py check    # hand sums, parameter counts, causality, cache, and a comparison with Llama
-python block_lab.py signal   # gradient size at each depth, before any training
-python block_lab.py          # the ablation: train five versions of a stack on a toy task
+python code/block_lab.py check    # hand sums, parameter counts, causality, cache, and a comparison with Llama
+python code/block_lab.py signal   # gradient size at each depth, before any training
+python code/block_lab.py          # the ablation: train five versions of a stack on a toy task
 
 Other lessons import Config, TinyLM and count_params from here.
 """

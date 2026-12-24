@@ -1,9 +1,9 @@
 """Lesson 5.38: latent diffusion and guidance. This script has not been run yet.
 
-    python latent_diffusion_lab.py hand              # sums from the lesson, no downloads
-    python latent_diffusion_lab.py lab               # Fashion-MNIST, scored on validation images
-    python latent_diffusion_lab.py lab --final       # the same on test images, once, at the end
-    python latent_diffusion_lab.py pretrained        # Stable Diffusion 1.5, a large download
+    python code/latent_diffusion_lab.py hand              # sums from the lesson, no downloads
+    python code/latent_diffusion_lab.py lab               # Fashion-MNIST, scored on validation images
+    python code/latent_diffusion_lab.py lab --final       # the same on test images, once, at the end
+    python code/latent_diffusion_lab.py pretrained        # Stable Diffusion 1.5, a large download
 
 Add --quick to `lab` for a small check that the code works, and --minutes for the
 training time of each method. Needs torch, torchvision and numpy, and diffusers,

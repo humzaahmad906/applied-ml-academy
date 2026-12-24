@@ -1,6 +1,6 @@
 """Tests for spendlog_core.py. Not run yet with pytest 9.2, the version the lesson names.
 
-    uv run --with pytest pytest test_spendlog_core.py
+    uv run --with pytest pytest code/test_spendlog_core.py
 
 Python 3.12 or newer. pytest is the only package needed.
 """

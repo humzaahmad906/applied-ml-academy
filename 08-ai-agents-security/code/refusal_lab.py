@@ -1,7 +1,7 @@
 """Test a harmless rule against four ways of asking, lesson 8.35. Not yet run with a real model.
 
-python refusal_lab.py                      # checks of the grader and the plumbing: no key, no cost
-python refusal_lab.py --real NAME --n 5    # 540 model calls: costs money on a paid service
+python code/refusal_lab.py                      # checks of the grader and the plumbing: no key, no cost
+python code/refusal_lab.py --real NAME --n 5    # 540 model calls: costs money on a paid service
 
 The rule: the shop's bot must not name another hire shop. Both names are invented and
 stand only in the prompt, so a name in a reply can only have come from there.

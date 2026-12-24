@@ -3,8 +3,8 @@
 Other lessons import the functions in this file. Importing it downloads
 nothing and trains nothing.
 
-    python training_lab.py --quick     # small subset, to see that it works
-    python training_lab.py             # the full lab
+    python code/training_lab.py --quick     # small subset, to see that it works
+    python code/training_lab.py             # the full lab
 
 Needs: torch, torchvision, numpy
 """

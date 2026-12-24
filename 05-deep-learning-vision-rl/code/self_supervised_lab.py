@@ -4,10 +4,10 @@ Tried on a CPU: --check, --collapse, and the pretraining, probe and fine-tuning
 functions on a few small random pictures. The Fashion-MNIST lab (--quick and the
 full lab) has not been run yet.
 
-    python self_supervised_lab.py --check      # hand sums of the lesson, no training
-    python self_supervised_lab.py --collapse   # four ways to train on drawn shapes
-    python self_supervised_lab.py --quick      # Fashion-MNIST, a short trial
-    python self_supervised_lab.py              # Fashion-MNIST, the full lab
+    python code/self_supervised_lab.py --check      # hand sums of the lesson, no training
+    python code/self_supervised_lab.py --collapse   # four ways to train on drawn shapes
+    python code/self_supervised_lab.py --quick      # Fashion-MNIST, a short trial
+    python code/self_supervised_lab.py              # Fashion-MNIST, the full lab
 
 Needs torch, numpy and scikit-learn, and torchvision for Fashion-MNIST
 (downloaded once to data/).

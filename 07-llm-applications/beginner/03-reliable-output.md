@@ -312,7 +312,7 @@ Does a strict format make a model think worse? [Tam and others (2024)](https://a
 
 **Keeping it honest.** Messages with the same wording are near copies, so 120 messages are not 120 separate pieces of evidence. We average the score inside each wording, and work out the 95% range over the 20 wordings with `bootstrap_diff` from lesson 7.6. If you change the prompt after reading the results, write new wordings before you report a score.
 
-> Run it yourself: `python structured_output_lab.py`
+> Run it yourself: `python code/structured_output_lab.py`
 
 **How to read what you get:**
 

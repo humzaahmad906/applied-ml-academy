@@ -1,10 +1,10 @@
 """A two-step check of a hosted model, as a pipeline on Google's Agent Platform Pipelines.
 
-What was tried: the two step functions, with stand-ins (python play.py test).
+What was tried: the two step functions, with stand-ins (python code/gcp_tour/play.py test).
 What was not tried: compiling with kfp, and running on Google Cloud.
 
-    python pipeline.py compile
-    python pipeline.py submit --project P --bucket B --account SERVICE_ACCOUNT --bar 0.8
+    python code/gcp_tour/pipeline.py compile
+    python code/gcp_tour/pipeline.py submit --project P --bucket B --account SERVICE_ACCOUNT --bar 0.8
 """
 import argparse
 import json

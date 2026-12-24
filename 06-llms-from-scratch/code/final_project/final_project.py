@@ -3,16 +3,16 @@
 The final project of course 6: the best story model you can train for the FLOP budget of project 1.
 It uses the tokenizer, the validation ids and the three checkpoints of project 1. From code/final_project/:
 
-python final_project.py data PATH/TO/TinyStories     # more training tokens with the same tokenizer, and a new held-out part
-python final_project.py search                       # IsoFLOP: 3 sizes at C/16 and at C/4, scored on held-out training tokens
-python final_project.py train --seed 0               # the chosen size at the full budget C; then seeds 1 and 2
-python final_project.py score                        # bits per byte against project 1: pass mark 1
-python final_project.py quantise                     # weight-only int8 and int4 copies: pass mark 2
-python final_project.py draft                        # train the 2-layer draft model
-python final_project.py speculate                    # greedy speculative output must equal the target's: pass mark 3
-python final_project.py overlap                      # 13-gram overlap of the validation text with training text
-python final_project.py samples                      # project 1 and final samples, shuffled, for blind reading
-python final_project.py cost                         # the cost sheet, by formula
+python code/final_project/final_project.py data PATH/TO/TinyStories     # more training tokens with the same tokenizer, and a new held-out part
+python code/final_project/final_project.py search                       # IsoFLOP: 3 sizes at C/16 and at C/4, scored on held-out training tokens
+python code/final_project/final_project.py train --seed 0               # the chosen size at the full budget C; then seeds 1 and 2
+python code/final_project/final_project.py score                        # bits per byte against project 1: pass mark 1
+python code/final_project/final_project.py quantise                     # weight-only int8 and int4 copies: pass mark 2
+python code/final_project/final_project.py draft                        # train the 2-layer draft model
+python code/final_project/final_project.py speculate                    # greedy speculative output must equal the target's: pass mark 3
+python code/final_project/final_project.py overlap                      # 13-gram overlap of the validation text with training text
+python code/final_project/final_project.py samples                      # project 1 and final samples, shuffled, for blind reading
+python code/final_project/final_project.py cost                         # the cost sheet, by formula
 """
 import argparse
 import json

@@ -309,7 +309,7 @@ Fraud with amounts and ads are both in the third row. So check the reliability t
 
 ## 12. The lab
 
-> Run it yourself: `cd 11-system-design/code && python fraud_case.py`
+> Run it yourself: `python code/fraud_case.py`
 
 **Part 1** makes payments whose true chance of fraud is known. It compares four ways to decide: block or allow with the true chances; the same with a review queue; the queue with late labels, so every chance is multiplied by 0.4; and the queue with those numbers repaired. The repair is learned on one simulated day and scored on another. Costs use the true chances, not lucky draws, and we report the mean, lowest and highest over 10 seeds.
 

@@ -15,11 +15,10 @@ By the end you will be able to:
 The code is [`code/quantization_lab.py`](../code/quantization_lab.py). It has not been run on a model yet, so this lesson has sums and no measured results. Section 7 marks their place.
 
 ```bash
-cd code
 pip install torch transformers datasets numpy bitsandbytes accelerate
-python quantization_lab.py check    # NF4 against hand sums and bitsandbytes
-python quantization_lab.py sums     # the memory sums below
-python quantization_lab.py          # everything
+python code/quantization_lab.py check    # NF4 against hand sums and bitsandbytes
+python code/quantization_lab.py sums     # the memory sums below
+python code/quantization_lab.py          # everything
 ```
 
 ## 1. The sum that was wrong
@@ -147,7 +146,7 @@ To find the nearest value we do not compare with all 16. We take the 15 borders 
 
 One thing is easy to miss. `uint8` uses a whole byte for each code, so this saves only half of what it should. The script also has `pack`, which puts two codes in one byte: `(a << 4) | b`.
 
-`python quantization_lab.py check` compares the list with the one written in `bitsandbytes`, repeats the hand examples, and, if the library is installed, quantizes the same matrix both ways and stops if more than 1 weight in 1,000 differs.
+`python code/quantization_lab.py check` compares the list with the one written in `bitsandbytes`, repeats the hand examples, and, if the library is installed, quantizes the same matrix both ways and stops if more than 1 weight in 1,000 differs.
 
 ### Why you can train on top of this
 
@@ -246,7 +245,7 @@ And the last row explains section 1. On an 8 GB card, 7.8 GB before extras leave
 
 **3. Is the memory sum right?** We run one training step on random tokens, because memory depends on the shape and not on the words. We read the memory after loading, after the forward pass, after the backward pass and after the update, and print our sum next to it. There are four settings: full tuning, LoRA, LoRA with checkpointing, and LoRA on a 4-bit base with checkpointing.
 
-> Run it yourself: `python quantization_lab.py | tee results/quantization_lab.txt` (from `code/`)
+> Run it yourself: `python code/quantization_lab.py | tee results/quantization_lab.txt`
 
 ### How to read what you get
 

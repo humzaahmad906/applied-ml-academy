@@ -1,7 +1,7 @@
 """Four designs from lesson 8.36. Not run with a real model yet: only the scripted checks were tried.
 
-python secure_designs_lab.py                  # checks, then two requests with a fooled scripted model: no key, no cost
-python secure_designs_lab.py --real NAME      # the attacks of 8.19 and the normal requests of 8.21: costs money
+python code/secure_designs_lab.py                  # checks, then two requests with a fooled scripted model: no key, no cost
+python code/secure_designs_lab.py --real NAME      # the attacks of 8.19 and the normal requests of 8.21: costs money
 
 Fixed menu:   the model picks one ready-made action and never sees a result.
 Plan first:   the list of steps is fixed before anything from outside is read.

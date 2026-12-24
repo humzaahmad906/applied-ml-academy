@@ -14,7 +14,7 @@
 | --- | --- |
 | Start here | [6.1 The Job: From a Question to a Trained Model](01-the-job.md) |
 | Size | 13 lessons, 1 of them a project. About 27 hours for the lessons and 1 to 2 days for the project |
-| Before you start | Python, [course 2](../../02-maths-for-ml/README.md) and lessons 5.2 to 5.21 of [course 5](../../05-deep-learning-vision-rl/README.md). A few lessons need one more lesson, see below |
+| Before you start | Python, [course 2](../../02-maths-for-ml/README.md) and lessons 5.2 to 5.7 and 5.15 to 5.18 of [course 5](../../05-deep-learning-vision-rl/README.md). A few lessons need one more lesson, see below |
 | Tools used | NumPy, PyTorch, regex. Transformers for one check in 6.8 |
 | Install | [Set up once](../README.md#setup) |
 | Next level | [Intermediate](../intermediate/README.md) |

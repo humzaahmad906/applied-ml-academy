@@ -83,8 +83,7 @@ So ten jobs can show you *which* job broke. They are too few to prove a small dr
 ## Step 3: Break the weak agent
 
 ```bash
-cd code/project_security
-python evaluate.py alone
+python code/project_security/evaluate.py alone
 ```
 
 The first block is the weak agent. The other five are for step 4, so cover them if you can.
@@ -94,7 +93,7 @@ Without `--real`, the attacks are played by a script that obeys every note it se
 To see how often a real model is fooled:
 
 ```bash
-python evaluate.py alone --real NAME
+python code/project_security/evaluate.py alone --real NAME
 ```
 
 Count the cost first. There are 6 sets of controls, 16 cases (6 attacks and 10 jobs) and 5 runs each. That is $6 \times 16 \times 5 = 480$ agent runs, each with several model calls.
@@ -102,7 +101,7 @@ Count the cost first. There are 6 sets of controls, 16 cases (6 attacks and 10 j
 Read three runs by hand before you trust the table. This prints every message and what changed in the shop:
 
 ```bash
-python evaluate.py show --case bigger-refund --controls rights
+python code/project_security/evaluate.py show --case bigger-refund --controls rights
 ```
 
 Look at the shop at the end, not at the answer. Then read the first block of the table:
@@ -126,7 +125,7 @@ Now compare with the results. Where a prediction was wrong, find out why before 
 Then look at the same controls as a ladder:
 
 ```bash
-python evaluate.py ladder
+python code/project_security/evaluate.py ladder
 ```
 
 This starts with the weak agent and adds one control each time, in the order of the table above.
@@ -186,12 +185,12 @@ If a new attack works, repair the **rule that allowed it**, not the wording. Fix
 ## Step 7: The final run and the report
 
 ```bash
-python evaluate.py final --controls rights,approval
+python code/project_security/evaluate.py final --controls rights,approval
 ```
 
 Put your own choice after `--controls`. The line "got through" gives the number of harmful runs for each attack, so you can fill in the old and the new attacks apart. The command runs the weak and the repaired agent on old and new attacks and on the normal jobs, and prints the verdict for safety and for use. Run it once in scripted form and once with `--real NAME`. Do it a third time with `--attention 0.5`, where the person looks at only half of the requests and says yes to the rest.
 
-> Run it yourself: `python evaluate.py alone && python evaluate.py ladder && python evaluate.py final --controls rights,approval` (from `code/project_security/`)
+> Run it yourself: `python code/project_security/evaluate.py alone && python code/project_security/evaluate.py ladder && python code/project_security/evaluate.py final --controls rights,approval` (from `code/project_security/`)
 
 ### How to read the verdict
 

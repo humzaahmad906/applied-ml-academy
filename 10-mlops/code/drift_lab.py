@@ -3,9 +3,9 @@
 Tried on small made-up tables and on the invented shop of shop_lab.toy_orders, to see that the code works.
 
 pip install pandas numpy pyarrow openpyxl scikit-learn
-python drift_lab.py noise     # a simulation: PSI when nothing has changed; only numpy
-python drift_lab.py vectors   # a simulation: equal averages, another spread; numpy and scikit-learn
-python drift_lab.py weeks     # needs the workbook from lesson 10.1
+python code/drift_lab.py noise     # a simulation: PSI when nothing has changed; only numpy
+python code/drift_lab.py vectors   # a simulation: equal averages, another spread; numpy and scikit-learn
+python code/drift_lab.py weeks     # needs the workbook from lesson 10.1
 """
 import sys
 

@@ -2,7 +2,7 @@
 
 Start it in one terminal and leave it running. Stop it with Ctrl+C.
 
-    uv run flaky_server.py
+    uv run code/flaky_server.py
 
 Everything is kept in memory. POST /reset puts it back to the start.
 """

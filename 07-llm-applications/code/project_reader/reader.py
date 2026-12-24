@@ -3,7 +3,7 @@
 pip install torch torchvision transformers datasets peft pillow numpy pytesseract
 Install the Tesseract program too: https://tesseract-ocr.github.io/tessdoc/Installation.html
 
-python reader.py photo.jpg          # needs rule.json, which `python evaluate.py choose` writes
+python code/project_reader/reader.py photo.jpg          # needs rule.json, which `python code/project_reader/evaluate.py choose` writes
 """
 import json
 import sys

@@ -101,7 +101,7 @@ This is section 1. A real loop may choose another order, so the health check may
 
 ![Waits overlap, but a blocking call holds the thread](../images/event-loop-timeline.svg)
 
-> Run it yourself: `uv run --with "fastapi[standard]" async_lab.py loop`
+> Run it yourself: `uv run --with "fastapi[standard]" code/async_lab.py loop`
 
 It shows the finishing times of both examples.
 
@@ -156,7 +156,7 @@ async with asyncio.timeout(2):
 
 After two seconds the loop cancels the task: an exception is raised inside it, at the `await` where it is paused. Code that never reaches an `await`, such as `time.sleep(10)`, cannot be cancelled this way.
 
-> Run it yourself: `uv run --with "fastapi[standard]" async_lab.py waits`
+> Run it yourself: `uv run --with "fastapi[standard]" code/async_lab.py waits`
 
 The time in turn should be a little above the sum of the waits, and the time together a little above the longest. The same command shows the two totals of section 7.
 
@@ -379,7 +379,7 @@ The lab starts a real server on your computer, in its own process. A client send
 
 First write down what you expect for each route.
 
-> Run it yourself: `uv run --with "fastapi[standard]" async_lab.py server`
+> Run it yourself: `uv run --with "fastapi[standard]" code/async_lab.py server`
 
 How to read it:
 
@@ -389,7 +389,7 @@ How to read it:
 
 The test is honest about one machine only. Client and server share your computer, and other programs disturb the times. Run it three times. If the single computation is far from one second, change `COMPUTE_STEPS`.
 
-> Run it yourself: `uv run --with "fastapi[standard]" async_lab.py stream`
+> Run it yourself: `uv run --with "fastapi[standard]" code/async_lab.py stream`
 
 Look at the times on the left. The events of `/progress` should arrive about half a second apart. If they come together at the end, something collects them on the way. Behind a proxy, check that first.
 

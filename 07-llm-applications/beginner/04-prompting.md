@@ -116,7 +116,7 @@ If one label really is far more common, that lean can raise the overall score an
 
 [Lu and others (2021)](https://arxiv.org/abs/2104.08786) found that the order of the examples alone could move a model from near its best score to near guessing, and that a good order for one model was not good for another. Test yours:
 
-> Run it yourself: `python prompting_lab.py order`
+> Run it yourself: `python code/prompting_lab.py order`
 
 It runs one prompt with five shuffles. Read the *spread* of the scores. If they differ by 3 messages, a gain of 2 from some other change means little. Do not keep the best shuffle, because that is picking the luckiest of five. Mix the labels, fix one order and move on.
 
@@ -130,7 +130,7 @@ It runs one prompt with five shuffles. Read the *spread* of the scores. If they 
 | Development | 40 | Read the failures, compare variants |
 | Final | 40 | Used once, at the end |
 
-`python prompting_lab.py leaks` prints the closest pair of messages between the lists, by shared words. It cannot see the same meaning in other words, so ask someone else to read the lists. When a development message shows a gap, write a *new* example of the same kind and put that in the pool.
+`python code/prompting_lab.py leaks` prints the closest pair of messages between the lists, by shared words. It cannot see the same meaning in other words, so ask someone else to read the lists. When a development message shows a gap, write a *new* example of the same kind and put that in the pool.
 
 ## 5. Let it reason first
 
@@ -236,7 +236,7 @@ VARIANTS = {
 
 **Any model can plug in.** It is a function from a list of chats to a list of replies. The lab has the Qwen model from lesson 7.3 and a toy made of keyword rules.
 
-> Run it yourself: `python prompting_lab.py dev --toy`
+> Run it yourself: `python code/prompting_lab.py dev --toy`
 
 The toy only tests the harness. Its scores say nothing about language models.
 
@@ -278,7 +278,7 @@ Count the variants you deleted, too.
 
 The seven variants are `plain` (one sentence), `rules`, `examples`, `rules+examples`, `rules+reason`, `rules+split` and `rules+reason+vote`.
 
-> Run it yourself: `python prompting_lab.py dev`
+> Run it yourself: `python code/prompting_lab.py dev`
 
 For each variant, on the 40 development messages, you see the score with its Wilson range, the score for each label, and every fixed and broken message. How to read it:
 
@@ -288,7 +288,7 @@ For each variant, on the 40 development messages, you see the score with its Wil
 
 Then pick one, put its name in place of `rules`, and only then:
 
-> Run it yourself: `python prompting_lab.py final rules`
+> Run it yourself: `python code/prompting_lab.py final rules`
 
 The script refuses to run a second time.
 

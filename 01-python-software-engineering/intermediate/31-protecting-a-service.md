@@ -316,7 +316,7 @@ Spendlog has a few programs, so it uses keys.
 
 The lab file holds the service and its tests. The tests use the eight lines, two keys made fresh for each run, and a clock that only moves when told.
 
-> Run it yourself: from the `code/` folder, `uv run --with "fastapi[standard]" --with pytest pytest -v protected_service.py`
+> Run it yourself: `uv run --with "fastapi[standard]" --with pytest pytest -v code/protected_service.py`
 
 What to look at:
 
@@ -328,7 +328,7 @@ Now test the tests. Remove the `if not caller.can_write` lines from `require_wri
 
 To try it with `curl`, first make a key:
 
-> Run it yourself: `uv run --with "fastapi[standard]" --with pytest protected_service.py key ana write`
+> Run it yourself: `uv run --with "fastapi[standard]" --with pytest code/protected_service.py key ana write`
 
 It shows the key once, and the text for `SPENDLOG_KEYS`. The start of the file shows how to start the server with it.
 

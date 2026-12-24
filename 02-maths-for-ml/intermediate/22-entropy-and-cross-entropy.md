@@ -252,7 +252,7 @@ Often the truth $p$ is complicated and your model $q$ is simple. No choice of $q
 
 **Model first, $\text{KL}(q\,\|\,p)$.** Now the weights are $q$'s own. $q$ pays for putting mass where $p$ has almost none, such as the valley. It pays nothing for ignoring a hump. If it sits exactly on the left hump, then $p \approx 0.6\,q$ there, and the cost is about $\ln(1/0.6) = 0.51$ nats. On the right hump it would be $\ln(1/0.4) = 0.92$.
 
-> Run it yourself: `python entropy_lab.py`
+> Run it yourself: `python code/entropy_lab.py`
 
 **How to read it.** Compare the first fit with $-0.6$ and 3.10. The grid has steps of 0.1 and 0.05, so expect agreement to within one step. For the second, check whether it chose one hump, which one, and whether its KL is near 0.51. If it did, you have seen a fit that is good where it looks and silent about 40% of reality. Do not compare the two KL values with each other. They measure different things.
 

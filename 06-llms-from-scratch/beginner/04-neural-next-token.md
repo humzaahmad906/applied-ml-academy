@@ -231,7 +231,7 @@ Training picks random positions, takes a step of Adam (lesson 2.21), and lowers 
 
 You need the data from lesson 6.2 and the tokenizer from lesson 6.3.
 
-> Run it yourself: `python neural_bigram_lab.py ../data/TinyStories-train.txt ../data/TinyStories-valid.txt --steps 5000`
+> Run it yourself: `python code/neural_bigram_lab.py data/TinyStories-train.txt data/TinyStories-valid.txt --steps 5000`
 
 Without a GPU, start with `--steps 500 --seeds 1` to see that everything works.
 

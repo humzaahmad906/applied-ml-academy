@@ -1,8 +1,8 @@
 """Lesson 5.24: segmentation with a U-Net. This script has not been run yet.
 
-    python segmentation_lab.py --check        # hand sums, no data needed
-    python segmentation_lab.py --quick        # small subset, one seed
-    python segmentation_lab.py                # the whole lab
+    python code/segmentation_lab.py --check        # hand sums, no data needed
+    python code/segmentation_lab.py --quick        # small subset, one seed
+    python code/segmentation_lab.py                # the whole lab
 
 Needs torch, numpy, pillow and torchvision (torchvision only for the pet photos).
 The first run without --check downloads the Oxford-IIIT Pet data (about 800 MB) to data/.

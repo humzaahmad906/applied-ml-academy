@@ -35,10 +35,9 @@ The project imports what you built:
 | `best_threshold` | [4.11](11-scores-thresholds-rare-classes.md) | check the cut on validation rows |
 | `brier`, `reliability_table` | [4.12](12-calibration.md) | check the probabilities |
 
-The data is [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing) from UCI, under CC BY 4.0. We use `bank-additional-full.csv`: 41,188 rows, ordered by date, from May 2008 to November 2010 (page checked 2026-12-23). Unpack it into `code/data/`.
+The data is [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing) from UCI, under CC BY 4.0. We use `bank-additional-full.csv`: 41,188 rows, ordered by date, from May 2008 to November 2010 (page checked 2026-12-23). Unpack it into `data/`.
 
 ```bash
-cd code/project_calls
 pip install numpy pandas scikit-learn scipy
 ```
 
@@ -135,7 +134,7 @@ The rows are in time order, and `time_split` is used three times:
 
 Each part is later than the one before it, as in real life, where a model is always used after it was trained.
 
-> Run it yourself: `python evaluate.py ../data/bank-additional-full.csv look`
+> Run it yourself: `python code/project_calls/evaluate.py data/bank-additional-full.csv look`
 
 It prints the share of buyers in twelve pieces of time, and the share of missing values in each column. The test part stays closed.
 
@@ -182,7 +181,7 @@ Then `profit` counts the money, row by row. A buyer who is called gives $+95$, a
 
 ## Step 5: Choose on validation
 
-> Run it yourself: `python evaluate.py ../data/bank-additional-full.csv dev`
+> Run it yourself: `python code/project_calls/evaluate.py data/bank-additional-full.csv dev`
 
 This prints the profit of all baselines and candidates in both cases, takes the best candidate for each case, and saves the names in `choice.json`. Then it checks the probabilities. Read them in this order:
 
@@ -196,7 +195,7 @@ Look at the size of the gain too. If boosting earns only a little more than logi
 
 ## Step 6: Open the test once
 
-> Run it yourself: `python evaluate.py ../data/bank-additional-full.csv test`
+> Run it yourself: `python code/project_calls/evaluate.py data/bank-additional-full.csv test`
 
 The script fits the models again, with the same data and the same seed, and scores the chosen one on the last 8,238 rows. It writes `test_result.json`, and refuses to run a second time.
 

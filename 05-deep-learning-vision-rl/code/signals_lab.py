@@ -1,8 +1,8 @@
 """Signals and starting weights, for lesson 5.16. This script has not been run yet, so the lesson quotes no results from it.
 
-python signals_lab.py check     the hand sums, and our spreads against torch.nn.init (seconds, no data)
-python signals_lab.py sizes     signal and gradient sizes through 30 layers, in NumPy (seconds, no data)
-python signals_lab.py           check, sizes, then a 20-layer network trained from three starts.
+python code/signals_lab.py check     the hand sums, and our spreads against torch.nn.init (seconds, no data)
+python code/signals_lab.py sizes     signal and gradient sizes through 30 layers, in NumPy (seconds, no data)
+python code/signals_lab.py           check, sizes, then a 20-layer network trained from three starts.
                                 Downloads Fashion-MNIST through lesson 5.6's training_lab.py.
 """
 import math

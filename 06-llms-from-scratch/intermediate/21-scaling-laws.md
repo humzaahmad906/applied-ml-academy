@@ -14,9 +14,8 @@ By the end you will be able to:
 The code is [`code/scaling_lab.py`](../code/scaling_lab.py). It has not been run on real training data yet; its `check` command tests the formulas on toy inputs.
 
 ```bash
-cd code
-python scaling_lab.py check     # the hand sums of this lesson, and the fitters on a known law
-python scaling_lab.py run       # the IsoFLOP lab: 3 model sizes x 2 budgets
+python code/scaling_lab.py check     # the hand sums of this lesson, and the fitters on a known law
+python code/scaling_lab.py run       # the IsoFLOP lab: 3 model sizes x 2 budgets
 ```
 
 ## 1. The problem
@@ -180,7 +179,7 @@ There is no `E` in the first signature, because it cannot move the optimum. The 
 
 `fit_parametric` is Approach 3, following appendix D.2 of the paper: $L$ is a log-sum-exp of $\ln A - \alpha \ln N$, $\ln B - \beta \ln D$ and $\ln E$, so every term stays positive; a Huber loss with $\delta = 10^{-3}$; L-BFGS in 64-bit floats, run until the gradient is tiny.
 
-`python scaling_lab.py check` tests:
+`python code/scaling_lab.py check` tests:
 
 1. The hand sums of section 4, and that 0.5, 0.9, 1.1 and 2 times $N_{\text{opt}}$ all give a higher loss.
 2. The hand bowl, which must return $10^{6.625}$, and a straight line, which must be refused.
@@ -216,9 +215,9 @@ Each is trained at $3 \times 10^{14}$ and $1.2 \times 10^{15}$ FLOPs with $D = C
 
 **Cost.** $3 \times (3 \times 10^{14} + 1.2 \times 10^{15}) = 4.5 \times 10^{15}$ FLOPs per seed. As an example only, at a sustained $10^{11}$ FLOP/s that is 45,000 seconds, 12.5 hours. Measure your own rate with lesson 6.9 first.
 
-> Run it yourself: `python scaling_lab.py run --seeds 0 1 2` (from `code/`, after lesson 6.3 has saved `../data/tokenizer.json`)
+> Run it yourself: `python code/scaling_lab.py run --seeds 0 1 2` (after lesson 6.3 has saved `data/tokenizer.json`)
 
-Runs are saved to `../data/scaling_runs.json`, so you can resume; `python scaling_lab.py fit ../data/scaling_runs.json` refits without training. It logs, per budget, the mean loss of each size, the bowl's depth, the largest seed spread and the parabola's bottom, then the exponent through the bottoms and Approach 3.
+Runs are saved to `data/scaling_runs.json`, so you can resume; `python code/scaling_lab.py fit data/scaling_runs.json` refits without training. It logs, per budget, the mean loss of each size, the bowl's depth, the largest seed spread and the parabola's bottom, then the exponent through the bottoms and Approach 3.
 
 | You see | It means |
 |---|---|

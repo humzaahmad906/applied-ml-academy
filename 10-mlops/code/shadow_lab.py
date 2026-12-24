@@ -2,8 +2,8 @@
 
 Both parts were tried on the invented shop only (add --toy, no download needed).
 
-    python shadow_lab.py weekly     two models on five Mondays, then the late labels
-    python shadow_lab.py waiting    what does the shadow do to the user's waiting time?
+    python code/shadow_lab.py weekly     two models on five Mondays, then the late labels
+    python code/shadow_lab.py waiting    what does the shadow do to the user's waiting time?
 
 Needs the shop data of lesson 10.1.
 """

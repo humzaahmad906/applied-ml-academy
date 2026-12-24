@@ -17,10 +17,9 @@ By the end you will be able to:
 The code is [`code/attention_lab.py`](../code/attention_lab.py). It needs only NumPy and PyTorch, and no GPU.
 
 ```bash
-cd code
 pip install numpy torch
-python attention_lab.py checks    # the hand example, and tests against PyTorch
-python attention_lab.py lookup    # averaging against attention on a small task
+python code/attention_lab.py checks    # the hand example, and tests against PyTorch
+python code/attention_lab.py lookup    # averaging against attention on a small task
 ```
 
 ## 1. First try: average the past
@@ -260,7 +259,7 @@ Keep this test. It works on a whole model too. The last line matters as well: wi
 
 The fourth checks for a weakness, which we come to in section 12. The script then prints the variance of $q \cdot k$ for random vectors of four sizes.
 
-> Run it yourself: `python attention_lab.py checks`. Each variance should be close to its $d$. If it grew with $d^2$, our assumption that the terms are independent would be wrong.
+> Run it yourself: `python code/attention_lab.py checks`. Each variance should be close to its $d$. If it grew with $d^2$, our assumption that the terms are independent would be wrong.
 
 ## 10. The tool people use
 
@@ -291,7 +290,7 @@ The queries may also come from one text, and the keys and values from another. T
 
 **How it stays honest.** The training rows and the 5,000 test rows come from different random seeds, every model sees the same test rows, and each model is trained with three seeds.
 
-> Run it yourself: `python attention_lab.py lookup`. It trains 18 tiny models on a CPU. Compare the three scores in each line with the two reference scores at the top.
+> Run it yourself: `python code/attention_lab.py lookup`. It trains 18 tiny models on a CPU. Compare the three scores in each line with the two reference scores at the top.
 
 How to read the result:
 

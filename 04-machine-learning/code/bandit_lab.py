@@ -3,8 +3,8 @@
 Tried on a CPU: every part below. There is no real data in this lab. Needs only numpy.
 
 Usage, from the code/ folder:
-  python bandit_lab.py check
-  python bandit_lab.py            less than a minute
+  python code/bandit_lab.py check
+  python code/bandit_lab.py            less than a minute
 """
 import sys
 

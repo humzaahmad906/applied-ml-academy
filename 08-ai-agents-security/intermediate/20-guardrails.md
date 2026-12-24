@@ -223,15 +223,15 @@ Everything is escaped first. Then addresses on our own site become links. There 
 
 ## 6. The lab
 
-> Run it yourself: `python guardrail_lab.py`
+> Run it yourself: `python code/guardrail_lab.py`
 
 This checks the code on toy input: the sums above, the wrapped tool, the SQL trick and the page. Then compare the filters:
 
-> Run it yourself: `python guardrail_lab.py --compare`
+> Run it yourself: `python code/guardrail_lab.py --compare`
 
 With a guard model (needs `transformers` and `torch`, a download, and for this one a form):
 
-> Run it yourself: `python guardrail_lab.py --compare --guard meta-llama/Llama-Prompt-Guard-2-86M`
+> Run it yourself: `python code/guardrail_lab.py --compare --guard meta-llama/Llama-Prompt-Guard-2-86M`
 
 **What is compared.** A word rule, word counts, word counts read piece by piece (section 7), and the guard model if you add it.
 

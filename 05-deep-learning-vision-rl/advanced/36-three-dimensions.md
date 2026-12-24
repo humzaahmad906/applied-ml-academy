@@ -15,7 +15,7 @@ By the end you will be able to:
 
 The code is [`code/three_d_lab.py`](../code/three_d_lab.py). The main lab runs on a CPU.
 
-> Run it yourself: `python three_d_lab.py hand` checks every sum of this lesson. Each line should start with "ok".
+> Run it yourself: `python code/three_d_lab.py hand` checks every sum of this lesson. Each line should start with "ok".
 
 ## 1. A camera divides by distance
 
@@ -95,7 +95,7 @@ With two points the fit is always perfect, so it proves nothing. Measure five or
 
 For a relative model, scale and shift are first fitted *to the truth of each test photo*. That is fair between relative models, but it is not the error you will get at work.
 
-> Run it yourself: `pip install transformers pillow`, then `python three_d_lab.py photo room.jpg --known 120,300=1.5 --known 400,200=4 --test 250,260=2.5` with your own photo, pixels and measured distances (straight ahead from the camera, not along the slant).
+> Run it yourself: `uv pip install transformers pillow`, then `python code/three_d_lab.py photo room.jpg --known 120,300=1.5 --known 400,200=4 --test 250,260=2.5` with your own photo, pixels and measured distances (straight ahead from the camera, not along the slant).
 
 It uses the small Depth Anything V2 model, whose [model card](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf) names the Apache 2.0 licence (checked 2026-12-23). The base and large sizes are non-commercial. If test points are poor far from your known points, measure more distances. A scale below zero means that a pixel or a distance is wrong.
 
@@ -222,7 +222,7 @@ True 3D needs a graphics card. So we go down one dimension. The scene is a sheet
 
 **Honesty.** The score that counts is on 24 camera angles that were never used in training. Compare them with the score on the photos it saw.
 
-> Run it yourself: `python three_d_lab.py flat --quick` first, then `python three_d_lab.py flat`
+> Run it yourself: `python code/three_d_lab.py flat --quick` first, then `python code/three_d_lab.py flat`
 
 | You see | It means |
 |---|---|

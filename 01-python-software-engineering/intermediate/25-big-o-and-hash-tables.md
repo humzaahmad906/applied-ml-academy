@@ -281,7 +281,7 @@ Text cannot change, so each `+=` builds a new one. The [documentation](https://d
 
 The script runs four jobs at 256, 512, 1024 and 2048 items, counts the steps in the worst case and prints the factor between neighbours.
 
-> Run it yourself: `uv run big_o_lab.py` in the `code` folder
+> Run it yourself: `uv run code/big_o_lab.py`
 
 Write down your prediction for part 2 first. Then read the factors:
 

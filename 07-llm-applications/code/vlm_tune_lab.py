@@ -1,8 +1,8 @@
 """Fine-tuning a small VLM on receipts, one part at a time. NOT RUN YET: nobody has run its experiment.
 
 pip install torch torchvision transformers datasets peft pillow numpy
-python vlm_tune_lab.py show       # one training example, token by token, and the parameter counts
-python vlm_tune_lab.py run        # untuned, then four tuned versions. Use a GPU, for example on Colab
+python code/vlm_tune_lab.py show       # one training example, token by token, and the parameter counts
+python code/vlm_tune_lab.py run        # untuned, then four tuned versions. Use a GPU, for example on Colab
 
 Uses the receipts, the prompt and the scoring from documents_lab.py.
 """

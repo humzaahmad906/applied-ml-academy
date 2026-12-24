@@ -226,9 +226,9 @@ With one column of 0s and 1s, the best straight line passes through the mean of 
 
 ## 7. The lab
 
-> Run it yourself: `python potential_outcomes_lab.py`
+> Run it yourself: `python code/potential_outcomes_lab.py`
 
-Run it from the `code/` folder. You need NumPy and statsmodels, and there is nothing to download. After the six picks and the regression check come three experiments. In each, the score is the **error**: the estimate minus the true effect for those same people. We repeat it many times and report the mean error (the bias) and the range that holds the middle 95% of the errors (the noise).
+Run it from the course folder. You need NumPy and statsmodels, and there is nothing to download. After the six picks and the regression check come three experiments. In each, the score is the **error**: the estimate minus the true effect for those same people. We repeat it many times and report the mean error (the bias) and the range that holds the middle 95% of the errors (the noise).
 
 **Lab 1: turn up self-selection.** There are 2,000 people per round, and the strength is 0, 2, 4 or 8. Both methods see the same people. Watch the two mean errors.
 

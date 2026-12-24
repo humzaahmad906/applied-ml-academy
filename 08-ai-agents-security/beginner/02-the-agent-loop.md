@@ -262,7 +262,7 @@ Now every run is the same and costs nothing, and we can force the cases that a r
 | Runs out of replies, so the model call itself fails | `model_error` |
 | Asks for a refund that `before_tool` refuses | The refusal is read, and the shop is unchanged |
 
-> Run it yourself: `python agent_lab.py`
+> Run it yourself: `python code/agent_lab.py`
 
 Each case is an `assert`, so a broken rule stops the script and shows you the line. Remove the check for an unknown tool, and see which case catches you.
 
@@ -276,7 +276,7 @@ Seven requests ask for a fact, such as a price for 3 days with delivery. One ask
 
 Scoring is done by code. The answer must contain the right fact, **and** the shop must be exactly as a perfect agent would leave it. An agent that is asked for a price and makes a booking on the way has failed, even if the price is right.
 
-> Run it yourself: `python agent_lab.py --real NAME`
+> Run it yourself: `python code/agent_lab.py --real NAME`
 
 Add `--base-url http://localhost:11434/v1` for a local server. On a paid service this costs money: at most 10 single calls and 10 runs of up to 10 calls. Set a spending limit first.
 

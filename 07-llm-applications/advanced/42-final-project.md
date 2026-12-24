@@ -13,7 +13,6 @@ Build a question service for an encyclopedia. It searches a set of Wikipedia par
 The data is SQuAD 2.0, the same file as in lessons 7.9 and 7.15. Many of its questions have no answer in their paragraph, so we can test refusals too.
 
 ```bash
-cd 07-llm-applications/code/final_project
 curl -LO https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json
 ```
 
@@ -103,7 +102,7 @@ The seed is new, but some questions may still have appeared in the labs of lesso
 First choose a search, with no language model involved:
 
 ```bash
-python project.py dev-v2.0.json search
+python code/final_project/project.py dev-v2.0.json search
 ```
 
 It compares BM25, BM25 joined with vector search, and that pair with a reranker, all from [lesson 7.13](../intermediate/13-hybrid-and-reranking.md). The score: is the right paragraph in the top 5?
@@ -113,7 +112,7 @@ It compares BM25, BM25 joined with vector search, and that pair with a reranker,
 Then run the plain product: no tuning, only the prompt.
 
 ```bash
-python project.py dev-v2.0.json dev --search bm25 --name base
+python code/final_project/project.py dev-v2.0.json dev --search bm25 --name base
 ```
 
 Put your chosen search in place of `bm25`, here and in every later command. The rows are saved in `results/dev_base.json`. Read at least 20 failures before you change anything. Each question gets one mark, `passed`:
@@ -123,7 +122,7 @@ Put your chosen search in place of `bm25`, here and in every later command. The 
 
 You may now improve the prompt with the `EXTRA` line in `project.py`. Give each run a new `--name`, and count your tries. The best of many tries is partly luck, as lesson 7.5 showed.
 
-> Run it yourself: `python project.py dev-v2.0.json search && python project.py dev-v2.0.json dev --search bm25 --name base`
+> Run it yourself: `python code/final_project/project.py dev-v2.0.json search && python code/final_project/project.py dev-v2.0.json dev --search bm25 --name base`
 
 ## 6. Step 4: tune or not?
 
@@ -144,7 +143,7 @@ Tuning can help the second box, but not the first, because the model never saw t
 These numbers are our choices. For line 1 the script uses the plain shares (70% right, 12% made up, 88% of citations passing), because 50 questions of each kind give a very wide range.
 
 ```bash
-python project.py dev-v2.0.json decide --name base --prompts 1 --examples 0
+python code/final_project/project.py dev-v2.0.json decide --name base --prompts 1 --examples 0
 ```
 
 **A worked example, with made-up counts.** Of 100 questions, 40 fail: 10 from search and 30 from behaviour. The product is below the bar. You tried 3 prompts and have 600 checked examples. Search caused $10/40 = 25\%$, less than a third. Behaviour is 30 in 100, more than 10. The rule says: tune.
@@ -161,7 +160,7 @@ Make examples in the exact shape the product will see: five paragraphs from sear
 
 ```bash
 curl -LO https://rajpurkar.github.io/SQuAD-explorer/dataset/train-v2.0.json
-python project.py train-v2.0.json examples
+python code/final_project/project.py train-v2.0.json examples
 ```
 
 When search misses the paragraph, the reply in our file is "I don't know". Otherwise we would teach the model to answer without evidence. But another paragraph may hold the answer, and then the refusal is wrong. A person must catch those, which is why the rule counts *checked* examples.
@@ -169,8 +168,8 @@ When search misses the paragraph, the reply in our file is "I don't know". Other
 Then follow the lessons you have: [format and masking](29-training-data.md), [LoRA](30-lora.md), [the training run](32-the-training-run.md), and [merging](36-did-it-get-better.md). Save the merged model and its tokenizer in one folder, and run the same development questions:
 
 ```bash
-python project.py dev-v2.0.json dev --search bm25 --name tuned --model path/to/merged
-python project.py dev-v2.0.json compare --name base --new tuned
+python code/final_project/project.py dev-v2.0.json dev --search bm25 --name tuned --model path/to/merged
+python code/final_project/project.py dev-v2.0.json compare --name base --new tuned
 ```
 
 Compare with your **best prompt**, not with the first one. Change `--name` if that was a later run. Keep the tuned model only if both hold: the range of the gain is fully above zero, **and** the gain is at least 5 points. A smaller win is not worth the work of owning a model.
@@ -180,7 +179,7 @@ Compare with your **best prompt**, not with the first one. Change `--name` if th
 Choose one search, one prompt and one model. Commit. Open the test set:
 
 ```bash
-python project.py dev-v2.0.json test --search bm25 --name base
+python code/final_project/project.py dev-v2.0.json test --search bm25 --name base
 ```
 
 For a tuned model, add `--model path/to/merged`. The script times each question, search included. It then checks the six lines of the bar and prints `RELEASE` or `DO NOT RELEASE`. **Every line must pass.** It refuses to run a second time.
@@ -192,7 +191,7 @@ One limit: several questions share an article, so they are not fully independent
 
 For the **next** version, use `gate(old, new, must_pass, max_drop)` from [lesson 7.15](../intermediate/15-testing-rag.md). Give it the `passed` marks, not faithfulness scores: a refusal has no faithfulness score, and `gate` stops with an error on it.
 
-> Run it yourself: `python project.py dev-v2.0.json test --search bm25 --name base`
+> Run it yourself: `python code/final_project/project.py dev-v2.0.json test --search bm25 --name base`
 
 ## 8. Step 6: the cost report
 
@@ -245,7 +244,7 @@ Ask the product a question. It writes one line to `results/log.jsonl`:
 
 ```bash
 export LOG_SECRET="a long random text that you keep out of the repository"
-python project.py dev-v2.0.json ask --search bm25 --question "Your question"
+python code/final_project/project.py dev-v2.0.json ask --search bm25 --question "Your question"
 ```
 
 Here code has the last word: an answer whose citation fails is replaced by "I don't know". The tests above mark the raw answer.

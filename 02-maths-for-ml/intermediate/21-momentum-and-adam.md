@@ -236,7 +236,7 @@ def adam_step(w, g, state, lr, beta1=0.9, beta2=0.999, eps=1e-8):
 
 `t` starts at 1. If it starts at 0, the correction divides by zero. Momentum stores one extra number per weight and Adam stores two, which matters when a model barely fits in memory.
 
-> Run it yourself: `python optimisers_lab.py check`
+> Run it yourself: `python code/optimisers_lab.py check`
 
 This stops with an error if the code and the examples above disagree.
 
@@ -261,7 +261,7 @@ The task is least squares with ten weights, because there `lstsq` gives the exac
 
 The score is $\log_{10}$ of the extra loss that is left, as a share of the extra loss at the start. So -3 means a thousandth is left, and lower is better. A run that blows up scores 9.
 
-> Run it yourself: `python optimisers_lab.py`
+> Run it yourself: `python code/optimisers_lab.py`
 
 **Check the lab first.** Rotating the features rotates the gradient in the same way, so SGD and momentum should score the same on *stretched* and *tilted*, apart from rounding. If they do not, there is a bug. Adam has no such guarantee, and the difference between its two scores is what the tilt costs it.
 

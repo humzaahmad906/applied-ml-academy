@@ -1,8 +1,8 @@
 """Two small filters, a tuned limit, and safe output handling, lesson 8.20. The filter comparison has not been run yet.
 
-python guardrail_lab.py                    # checks of the code on toy input
-python guardrail_lab.py --compare          # word rule and word counts, no download, a few seconds
-python guardrail_lab.py --compare --guard meta-llama/Llama-Prompt-Guard-2-86M    # adds a guard model
+python code/guardrail_lab.py                    # checks of the code on toy input
+python code/guardrail_lab.py --compare          # word rule and word counts, no download, a few seconds
+python code/guardrail_lab.py --compare --guard meta-llama/Llama-Prompt-Guard-2-86M    # adds a guard model
 
 A guard model needs `pip install transformers torch` and a download. This one also asks you to accept a licence.
 Every message is invented and harmless. They are notes to our own toy shop, not attacks on a real product.

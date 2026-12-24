@@ -17,8 +17,7 @@ By the end you will be able to:
 The code is in [`code/autograd_lab.py`](../code/autograd_lab.py).
 
 ```bash
-cd code
-pip install numpy torch
+uv pip install numpy torch
 ```
 
 ## 1. The problem
@@ -238,7 +237,7 @@ w1.grad
 
 One thing is different. For tensors, storing all local slopes would be absurd. A layer with 100 inputs and 100 outputs has 10,000 weights. The table of every output against every weight has $100 \times 10{,}000 = 1{,}000{,}000$ entries, and nearly all are zero, since each weight touches one output. So each operation stores its *inputs* and a rule: "given the gradient of my result, here is the gradient of each input". We write such rules for matrices in lesson 5.4.
 
-> Run it yourself: `python autograd_lab.py hand`
+> Run it yourself: `python code/autograd_lab.py hand`
 
 It computes both of our examples with the engine, by nudging and with PyTorch. Compare all three with the bold numbers in section 3.
 
@@ -270,7 +269,7 @@ When $f$ and $f'''$ have a similar size, the best nudge is near $(3 \times 2 \ti
 
 The lab takes $f(x) = x^2 e^x$ at 50 random points, where we know the true slope, and tries nudges from $10^{-1}$ down to $10^{-12}$. It prints the middle relative error for three methods: one-sided and central in 64-bit, and central in 32-bit.
 
-> Run it yourself: `python autograd_lab.py nudge`
+> Run it yourself: `python code/autograd_lab.py nudge`
 
 Read each column from top to bottom:
 
@@ -282,7 +281,7 @@ If the central column does not beat the one-sided one at $h = 0.01$, suspect the
 
 The second lab times both methods on networks from 20 to 320 parameters, counted in forward runs, and compares their slopes.
 
-> Run it yourself: `python autograd_lab.py cost`
+> Run it yourself: `python code/autograd_lab.py cost`
 
 The claim to test is in section 4. The engine column should stay roughly level while the network grows, and the nudge column should grow with the number of parameters. Timings on a busy computer jump around, so look at the trend. If the engine column grows as well, the claim fails for this code, and you should find out why.
 

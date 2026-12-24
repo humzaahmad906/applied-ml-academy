@@ -53,8 +53,7 @@ So the script tries five values of `alpha` on the 500,000 held-out training toke
 ## 3. Step 1: tokens
 
 ```bash
-cd 06-llms-from-scratch/code/project_story_model
-python story_model.py data ~/data/TinyStories
+python code/project_story_model/story_model.py data ~/data/TinyStories
 ```
 
 This does three things:
@@ -70,7 +69,7 @@ Ids are stored as 16-bit integers, since every id is below 4,096. Encoding tens 
 ## 4. Step 2: the baseline
 
 ```bash
-python story_model.py bigram
+python code/project_story_model/story_model.py bigram
 ```
 
 It prints the held-out perplexity for each `alpha`, the one it chose, and then the validation perplexity and loss. Perplexity and loss carry the same information:
@@ -94,7 +93,7 @@ Inside a window, the first target sees one token of context and the last sees 25
 ## 5. Step 3: the budget on paper
 
 ```bash
-python story_model.py budget
+python code/project_story_model/story_model.py budget
 ```
 
 Before you spend an afternoon on training, check what it will cost. Work it by hand first, then let the script check you.
@@ -118,14 +117,14 @@ The step also does two checks that catch most broken models before training star
 - **The count.** `count_params` from the formula must equal `sum(p.numel())` from the module. If they differ, either the formula or the module is wrong, and the FLOP sum is wrong with it.
 - **The starting loss.** A fresh model should be close to uniform over the vocabulary, so its loss should be near $\ln 4{,}096 = 8.318$. Far above that, the initial weights are too large and the model is confidently wrong. See [lesson 6.4](04-neural-next-token.md).
 
-> Run it yourself: `python story_model.py budget`. Compare the printed FLOPs and memory with your hand sums. If the time per seed is more than you can afford, halve `STEPS` now, before the first run, and write the new budget in your report.
+> Run it yourself: `python code/project_story_model/story_model.py budget`. Compare the printed FLOPs and memory with your hand sums. If the time per seed is more than you can afford, halve `STEPS` now, before the first run, and write the new budget in your report.
 
 ## 6. Step 4: train three seeds
 
 ```bash
-python story_model.py train --seed 0
-python story_model.py train --seed 1
-python story_model.py train --seed 2
+python code/project_story_model/story_model.py train --seed 0
+python code/project_story_model/story_model.py train --seed 1
+python code/project_story_model/story_model.py train --seed 2
 ```
 
 The seed fixes the starting weights and, inside `train`, the order of the batches. Everything else is shared.
@@ -142,7 +141,7 @@ How to read the curves in `results/seedN.json`:
 ## 7. Step 5: the pass mark
 
 ```bash
-python story_model.py score
+python code/project_story_model/story_model.py score
 ```
 
 It loads the three saved models, scores each on the same 999,937 validation tokens, and prints each loss, the mean, the spread (largest minus smallest) and the bigram's loss. Then it prints `PASS` if the worst seed is below the bigram.
@@ -159,7 +158,7 @@ The spread shows how much one run moves by luck. In [project 2](../intermediate/
 ## 8. Step 6: read the samples
 
 ```bash
-python story_model.py samples --seed 0
+python code/project_story_model/story_model.py samples --seed 0
 ```
 
 For five fixed prompts, it writes a greedy continuation and a sampled one (temperature 0.8, top-k 50) to `results/samples_seed0.md`. Greedy decoding is run twice, with and without the KV cache, and the script stops with an error if the two differ. They must be equal: the cache changes how much work is done, not what is computed. If they differ, check `start_pos` and the shape of the cache, as in [lesson 6.12](12-kv-cache.md).
@@ -221,7 +220,7 @@ Two to start with: TinyStories uses a small, simple vocabulary, so the model may
 **Can it copy?** A transformer can learn **induction heads**: pairs of attention heads that find an earlier copy of the current token and predict what came after it. A bigram cannot do this at all. Test it:
 
 ```bash
-python story_model.py repeat --seed 0
+python code/project_story_model/story_model.py repeat --seed 0
 ```
 
 The script makes 20 sequences of 64 random tokens, each followed by the same 64 tokens again, and prints the mean loss on each copy. Random tokens cannot be predicted, so the first copy should cost about as much as uniform guessing, 8.318 nats, or more. The second copy can be predicted by copying. If its loss is far below the first, the model has learned to copy. If the two are about the same, it has not, and with 2.8 tokens per parameter that is possible. Run it on checkpoints from different steps to see when copying appears.

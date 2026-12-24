@@ -4,8 +4,8 @@ What was tried: the hand checks, and the whole lab once on its made-up data, on 
 The numbers are not quoted in the lesson. The functions `with_shap` and `with_fairlearn` were not run,
 because those packages were not installed.
 
-python explain_lab.py check      # only the sums of the lesson
-python explain_lab.py            # checks, then the lab (needs numpy and scikit-learn)
+python code/explain_lab.py check      # only the sums of the lesson
+python code/explain_lab.py            # checks, then the lab (needs numpy and scikit-learn)
 """
 import sys
 from itertools import combinations

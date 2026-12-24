@@ -296,7 +296,7 @@ Two traps, both from its documentation:
 
 ## 7. The lab
 
-> Run it yourself: `python mcp_lab.py --trace`
+> Run it yourself: `python code/mcp_lab.py --trace`
 
 This needs no key and no packages. It starts our server as a second process, and a scripted agent uses it through the unchanged loop. `--trace` shows every raw message. The script checks three things:
 
@@ -308,11 +308,11 @@ The second check answers a question that often starts long debates: *does MCP ma
 
 **Now be the client yourself.** Send one line to the server by hand:
 
-> Run it yourself: `echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | python mcp_lab.py --serve`
+> Run it yourself: `echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | python code/mcp_lab.py --serve`
 
 You will get an error and not a list. Read the message, add what is missing, and try again. Then call `check_stock` for a ladder.
 
-**Then try the official library** as the server, with our small client: `python mcp_lab.py --sdk --trace` (after `pip install "mcp>=2,<3"`). Compare its replies with ours. One difference is documented: for an unknown tool, the library's client sees a [result with the error flag](https://py.sdk.modelcontextprotocol.io/client/), not a protocol error. If the client fails, the trace shows the last message, and section 8 tells you how to read it. The model would see different schemas here, because we wrote only `item: str` in that version. How would you bring back the list of allowed names? (Lesson 8.3 has the answer: `Literal`.)
+**Then try the official library** as the server, with our small client: `python code/mcp_lab.py --sdk --trace` (after `pip install "mcp>=2,<3"`). Compare its replies with ours. One difference is documented: for an unknown tool, the library's client sees a [result with the error flag](https://py.sdk.modelcontextprotocol.io/client/), not a protocol error. If the client fails, the trace shows the last message, and section 8 tells you how to read it. The model would see different schemas here, because we wrote only `item: str` in that version. How would you bring back the list of allowed names? (Lesson 8.3 has the answer: `Literal`.)
 
 For servers that you did not write, the [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) shows tools and messages in a browser.
 

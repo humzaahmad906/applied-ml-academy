@@ -14,9 +14,8 @@ By the end you will be able to:
 The code is [`code/signals_lab.py`](../code/signals_lab.py). It has not been run yet.
 
 ```bash
-cd code
-pip install numpy torch torchvision
-python signals_lab.py check
+uv pip install numpy torch torchvision
+python code/signals_lab.py check
 ```
 
 ## 1. The problem
@@ -235,7 +234,7 @@ for W, x, mask in zip(reversed(weights), reversed(inputs), reversed(masks)):
 
 The mask is stored on the way forward because the slope of ReLU depends on the sign that $z$ had at that moment. `x.T @ slope` has the same shape as the weight matrix, and it is the weight gradient of lesson 5.4.
 
-> Run it yourself: `python signals_lab.py sizes`
+> Run it yourself: `python code/signals_lab.py sizes`
 
 It prints the three sizes at layers 1, 10, 20 and 30, for five settings. Compare the last row of each block with the table in section 5. Then look at the weight gradient with a spread of 0.01. Is it flat, as section 4 predicts? The He numbers should wander around 1 rather than sit on it (section 9).
 
@@ -285,7 +284,7 @@ Many people start the output layer smaller still. That is safe, because this fac
 - The test images are used only for these final runs.
 - We use plain gradient descent. Adam divides each gradient by its own typical size ([lesson 5.15](15-optimisers.md)), so it would partly hide a gradient that is too small. Exercise 4 looks at that.
 
-> Run it yourself: `python signals_lab.py`
+> Run it yourself: `python code/signals_lab.py`
 
 Before training, it prints for each layer the size of the output ("signal"), how much it differs between images ("between"), and the size of the weight gradient.
 

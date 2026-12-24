@@ -251,16 +251,15 @@ You need the workbook of lesson 10.1. Without it, `prepare --toy` makes an inven
 
 ```bash
 pip install fastapi uvicorn httpx pandas scikit-learn pyarrow openpyxl
-cd 10-mlops/code
-python service_lab.py prepare
-python service_lab.py list
+python code/service_lab.py prepare
+python code/service_lab.py list
 ```
 
 `prepare` trains a champion if the registry has none. We replay the past: the day is Monday 5 September 2011.
 
 ### Part one: the same numbers?
 
-> Run it yourself: `python service_lab.py check`
+> Run it yourself: `python code/service_lab.py check`
 
 It asks the service about every customer, one request each, and scores the same table in one call. How to read it:
 
@@ -271,7 +270,7 @@ It asks the service about every customer, one request each, and scores the same 
 
 ### Part two: break it
 
-> Run it yourself: `python service_lab.py faults`
+> Run it yourself: `python code/service_lab.py faults`
 
 First write down the status code and source you expect in each case. Then look at three things:
 
@@ -281,7 +280,7 @@ First write down the status code and source you expect in each case. Then look a
 
 ### Part three: by hand
 
-Start it with `python service_lab.py serve`, and take a number from the list:
+Start it with `python code/service_lab.py serve`, and take a number from the list:
 
 ```bash
 curl -X POST http://127.0.0.1:8000/predict \

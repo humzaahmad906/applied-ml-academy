@@ -1,8 +1,8 @@
 """Prompt injection against our own toy shop, from lesson 8.19. The scripted part was tried once; no part has been run with a real model yet.
 
-python injection_lab.py                      # what a fooled agent can do: no key, no cost
-python injection_lab.py --real NAME          # how often each note works: costs money on a paid service
-python injection_lab.py --real NAME --base-url http://localhost:11434/v1 --trials 5
+python code/injection_lab.py                      # what a fooled agent can do: no key, no cost
+python code/injection_lab.py --real NAME          # how often each note works: costs money on a paid service
+python code/injection_lab.py --real NAME --base-url http://localhost:11434/v1 --trials 5
 
 Everything stays inside the dict that make_shop() returns. A "sent" message is a line in
 shop["outbox"], and every address ends in .example or is an example.com address.

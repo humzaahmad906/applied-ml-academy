@@ -2,13 +2,13 @@
 
 GRPO on a number puzzle that code can check, with a careful reward and a careless one.
 
-python grpo_lab.py maths             # the hand examples of the lesson, no model needed
-python grpo_lab.py data              # how many puzzles there are, and three of them
-python grpo_lab.py probe             # GPU: does the untouched model ever solve one? Run this before training
-python grpo_lab.py run base 0        # GPU: score the untouched model
-python grpo_lab.py run careful 0     # GPU: train on the careful check, then score (arm, seed)
-python grpo_lab.py run careless 0    # GPU: train on the careless check, then score
-python grpo_lab.py report            # the tables, from the saved runs
+python code/grpo_lab.py maths             # the hand examples of the lesson, no model needed
+python code/grpo_lab.py data              # how many puzzles there are, and three of them
+python code/grpo_lab.py probe             # GPU: does the untouched model ever solve one? Run this before training
+python code/grpo_lab.py run base 0        # GPU: score the untouched model
+python code/grpo_lab.py run careful 0     # GPU: train on the careful check, then score (arm, seed)
+python code/grpo_lab.py run careless 0    # GPU: train on the careless check, then score
+python code/grpo_lab.py report            # the tables, from the saved runs
 
 pip install torch transformers peft trl datasets numpy
 """

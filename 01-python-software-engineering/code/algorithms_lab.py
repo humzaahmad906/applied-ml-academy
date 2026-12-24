@@ -1,7 +1,7 @@
 """Lesson 1.26: searching, stacks, heaps, trees, graphs and one table of answers.
 
 Tried on the toy data below and on small random lists, never on large data.
-Run it from the code/ folder:  uv run algorithms_lab.py
+Run it from the course folder:  uv run code/algorithms_lab.py
 Standard library only.
 """
 import bisect

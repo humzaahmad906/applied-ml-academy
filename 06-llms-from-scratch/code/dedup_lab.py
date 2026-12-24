@@ -1,9 +1,9 @@
 """Lesson 6.22: data for pretraining. The lab in this file has not been run yet; only `check` was tried.
 
 From the code/ folder:
-    python dedup_lab.py check                    # hand sums and toy inputs
-    python dedup_lab.py run                      # planted near-copies in TinyStories, two (b, r) settings
-    python dedup_lab.py rules                    # how many stories each Gopher rule would drop
+    python code/dedup_lab.py check                    # hand sums and toy inputs
+    python code/dedup_lab.py run                      # planted near-copies in TinyStories, two (b, r) settings
+    python code/dedup_lab.py rules                    # how many stories each Gopher rule would drop
 """
 import argparse
 import hashlib
@@ -278,7 +278,7 @@ def main():
     sub.add_parser("check")
     for name in ("run", "rules"):
         p = sub.add_parser(name)
-        p.add_argument("--train", default="../data/TinyStories-train.txt")
+        p.add_argument("--train", default="data/TinyStories-train.txt")
         p.add_argument("--stories", type=int, default=20_000)
         p.add_argument("--seed", type=int, default=0)
     r = sub.choices["run"]

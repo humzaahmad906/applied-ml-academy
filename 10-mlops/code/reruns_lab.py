@@ -3,9 +3,9 @@
 Tried with --toy (an invented shop) only, never on the real workbook. The Prefect version in the lesson was written
 from the docs and never executed.
 
-Run from the code/ folder:
-    python reruns_lab.py --toy     no data needed
-    python reruns_lab.py           needs data/online_retail_II.xlsx
+Run from the course folder:
+    python code/reruns_lab.py --toy     no data needed
+    python code/reruns_lab.py           needs data/online_retail_II.xlsx
 """
 import argparse
 import os

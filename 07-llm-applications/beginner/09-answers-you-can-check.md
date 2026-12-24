@@ -23,13 +23,12 @@ By the end you will be able to:
 Every result comes from [`code/answers_lab.py`](../code/answers_lab.py), and the raw output is in [`code/results/answers_lab.txt`](../code/results/answers_lab.txt). The model is [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct), with half a billion weights and an Apache 2.0 licence. It is weak and fails often, which is useful here. Do not read its scores as those of a large model.
 
 ```bash
-cd code
 pip install torch transformers numpy matplotlib nltk
 curl -LO https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json
-python answers_lab.py dev-v2.0.json --parts checker      # seconds, no model
-python answers_lab.py dev-v2.0.json --device cpu --parts refuse --per-kind 60
-python answers_lab.py dev-v2.0.json --device cpu --parts position --questions 15
-python answers_lab.py dev-v2.0.json --device cpu --parts dates
+python code/answers_lab.py dev-v2.0.json --parts checker      # seconds, no model
+python code/answers_lab.py dev-v2.0.json --device cpu --parts refuse --per-kind 60
+python code/answers_lab.py dev-v2.0.json --device cpu --parts position --questions 15
+python code/answers_lab.py dev-v2.0.json --device cpu --parts dates
 ```
 
 These are small runs, sized for a laptop without a GPU, so the ranges are wide.
@@ -207,7 +206,7 @@ The cut-off beats the prompt by 0.24 (range 0.13 to 0.35) and beats always refus
 
 We had planned only the 4:1 price, and added 1:1 after we saw that 4:1 meant refusing everything. The cut-off was still chosen on the tuning questions.
 
-> Run it yourself: `python answers_lab.py dev-v2.0.json --parts refuse --per-kind 200` for narrower ranges (400 test questions, best on a GPU).
+> Run it yourself: `python code/answers_lab.py dev-v2.0.json --parts refuse --per-kind 200` for narrower ranges (400 test questions, best on a GPU).
 
 ## 6. Does the position of the passage matter?
 
@@ -235,7 +234,7 @@ Compare places using the same 15 questions:
 
 The last place, next to the question, looks best. But we made three comparisons on 15 questions, and the range starts barely above zero. Treat it as a hint. We cannot say that the first place helps or the middle hurts.
 
-> Run it yourself: `python answers_lab.py dev-v2.0.json --parts position --questions 100` (all 10 places, best on a GPU). The ranges will be much narrower.
+> Run it yourself: `python code/answers_lab.py dev-v2.0.json --parts position --questions 100` (all 10 places, best on a GPU). The ranges will be much narrower.
 
 If a larger test on your model agrees, put the best passage where the model reads best, or send fewer.
 

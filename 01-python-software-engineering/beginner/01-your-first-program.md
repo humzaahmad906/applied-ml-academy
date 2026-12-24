@@ -261,7 +261,7 @@ Notice:
 
 The finished version is in [`code/first_program.py`](../code/first_program.py). It has two additions. The text between three double quotes at the top is a note for the reader. The line `if __name__ == "__main__":` means "do the following when this file is run directly", and the lines below it are moved in by four spaces to show that they belong to it. Every script in this course has that line, and lesson 1.6 ([Functions and modules](06-functions-and-modules.md)) explains why.
 
-> Run it yourself: from the course's `code/` folder, `uv run first_program.py`
+> Run it yourself: `uv run code/first_program.py`
 
 Compare the number with the last row of the table. If they agree, two separate calculations gave the same answer. If they differ, either one may be wrong. Print `total` after each step and find the first row where the table and the program part ways. The mistake is in that row.
 

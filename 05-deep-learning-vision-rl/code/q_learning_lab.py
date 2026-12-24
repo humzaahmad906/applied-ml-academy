@@ -2,11 +2,11 @@
 
 Q-learning with a table on the grid of lesson 5.12, then DQN on CartPole.
 
-    python q_learning_lab.py maths     repeat the hand sums of the lesson
-    python q_learning_lab.py table     Q-learning against the exact answer
-    python q_learning_lab.py dqn       DQN with and without each part
+    python code/q_learning_lab.py maths     repeat the hand sums of the lesson
+    python code/q_learning_lab.py table     Q-learning against the exact answer
+    python code/q_learning_lab.py dqn       DQN with and without each part
 
-The dqn command needs: pip install torch gymnasium
+The dqn command needs: uv pip install torch gymnasium
 """
 
 import argparse

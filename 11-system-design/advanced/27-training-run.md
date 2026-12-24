@@ -265,7 +265,7 @@ Without the last row, an automatic restart that meets a broken input will restar
 
 `checkpoint_lab.py` plays the whole run many times with random stops, for several save intervals. In each round, all intervals get the *same* stop times, so no interval is lucky.
 
-> Run it yourself: `python checkpoint_lab.py`
+> Run it yourself: `python code/checkpoint_lab.py`
 
 For each interval it prints the extra time by the short formula, the median and the middle 80% of the simulated runs, the cost, and the share of runs not finished in 60 days.
 
@@ -276,10 +276,10 @@ For each interval it prints the extra time by the short formula, the median and 
 Then try:
 
 ```bash
-python checkpoint_lab.py --pause 0.5 --upload 5        # save in the background
-python checkpoint_lab.py --restart 540                 # nobody notices until morning
-python checkpoint_lab.py --mean-gap 198                # the Llama 3 rate for 256 GPUs
-python checkpoint_lab.py --mean-gap 2 --price 2.00 --restart 135
+python code/checkpoint_lab.py --pause 0.5 --upload 5        # save in the background
+python code/checkpoint_lab.py --restart 540                 # nobody notices until morning
+python code/checkpoint_lab.py --mean-gap 198                # the Llama 3 rate for 256 GPUs
+python code/checkpoint_lab.py --mean-gap 2 --price 2.00 --restart 135
 ```
 
 In the third case stops are rare. The best interval is now 345 minutes, and by the formula hourly saving costs 8.3% to avoid losses that are far smaller.

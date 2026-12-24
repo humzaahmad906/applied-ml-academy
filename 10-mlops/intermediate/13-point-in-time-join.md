@@ -226,7 +226,7 @@ Each of the three models is trained on its own version and gets two scores on th
 - **Score in the notebook:** the validation rows are joined in the same way as the training rows. This is what you would report.
 - **Score in use:** the validation rows are joined by known time. This is what the live system would really have in its hands.
 
-> Run it yourself: `python as_of_join_lab.py`
+> Run it yourself: `python code/as_of_join_lab.py`
 
 It prints the log loss for each version (lower is better), and two ranges for the difference in use against the known-time model. The ranges draw whole customers again, because one customer appears in several weeks.
 

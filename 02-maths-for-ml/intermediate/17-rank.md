@@ -299,7 +299,7 @@ One common case is easy to miss: a column of ones for the base price, plus one 0
 
 ## 10. The lab
 
-> Run it yourself: `python rank_lab.py`
+> Run it yourself: `python code/rank_lab.py`
 
 The script first checks the hand sums, and our rank against NumPy's on random matrices built with a known rank. Then it runs two experiments on made-up numbers with a fixed seed, so that we know the right answer.
 

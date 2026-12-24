@@ -1,8 +1,8 @@
 """Lesson 5.5: shapes, strides and six broken functions. Not run yet.
 
-    python shapes_lab.py check      # every broken function next to its repair
-    python shapes_lab.py quiz       # predict shapes, then see which kind you miss
-    python shapes_lab.py trace      # the shape after every layer of a small model
+    python code/shapes_lab.py check      # every broken function next to its repair
+    python code/shapes_lab.py quiz       # predict shapes, then see which kind you miss
+    python code/shapes_lab.py trace      # the shape after every layer of a small model
 
 Needs: torch. Downloads nothing.
 """

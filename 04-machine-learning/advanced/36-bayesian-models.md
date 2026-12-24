@@ -268,7 +268,7 @@ PyMC does not walk blindly. Its sampler, NUTS, uses the slope of the log height 
 
 ## 8. The lab
 
-> Run it yourself: `python bayes_lab.py`
+> Run it yourself: `python code/bayes_lab.py`
 
 It first tests the code against every sum above, and our Gaussian process against scikit-learn. Then:
 

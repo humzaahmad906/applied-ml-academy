@@ -11,7 +11,6 @@ You will hand in two things: a design document that the owner can read, and a si
 The code is in [`code/project_recommender/`](../code/project_recommender/). [`reader_app.py`](../code/project_recommender/reader_app.py) is the product and [`evaluate.py`](../code/project_recommender/evaluate.py) is the test. **Neither has been run at full size**, only on toy settings to check that the code works. So this lesson shows no scores, and the report at the end is a blank form.
 
 ```bash
-cd 11-system-design/code/project_recommender
 pip install numpy
 ```
 
@@ -68,7 +67,7 @@ or 116 pages a second for each core.
 
 **The log.** 12 million pages with 10 articles each are 120 million rows a day. At 50 bytes a row that is 6 GB a day.
 
-> Run it yourself: `python evaluate.py sums`
+> Run it yourself: `python code/project_recommender/evaluate.py sums`
 
 Check that you get the same numbers by hand. Then change one input at a time and see which one moves the bill most.
 
@@ -120,7 +119,7 @@ The older half of each reader's pages builds the vectors. The newer half trains 
 ## Step 5: Tune, then test once
 
 ```bash
-python evaluate.py dev
+python code/project_recommender/evaluate.py dev
 ```
 
 This makes three worlds and tries 50, 100, 200 and 500 candidates, with 0%, 25% and 50% from followed authors. It saves the cheapest setting that is within 1% of the best. Before you accept it, look at the whole table:
@@ -132,7 +131,7 @@ This makes three worlds and tries 50, 100, 200 and 500 candidates, with 0%, 25% 
 You may run `dev` as often as you like. When you are done:
 
 ```bash
-python evaluate.py test
+python code/project_recommender/evaluate.py test
 ```
 
 This makes ten new worlds with new readers and new articles, and scores readers whose clicks did not train the second stage. If the result file exists, it refuses to run again.
@@ -159,7 +158,7 @@ With the early rule, all pages must be full. Compare the expected clicks with th
 ### The cache restarts, and ten times the load
 
 ```bash
-python evaluate.py load
+python code/project_recommender/evaluate.py load
 ```
 
 This plays three minutes of the busiest time for both plans: a normal peak, one core lost, a cache that comes back empty after one minute, and ten times the load. Every line shows the share of readers who got the popular page, and the slowest 1% wait if there were no fallback.

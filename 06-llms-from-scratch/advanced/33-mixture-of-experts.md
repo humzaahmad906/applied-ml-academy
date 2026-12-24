@@ -18,7 +18,7 @@ By the end you will be able to:
 
 The code is in [`code/moe_lab.py`](../code/moe_lab.py). The experiment has not been run yet, so this lesson reports no scores. One command checks every hand sum below:
 
-> Run it yourself: `python moe_lab.py check`
+> Run it yourself: `python code/moe_lab.py check`
 
 ## 1. The problem
 
@@ -201,7 +201,7 @@ All runs use the modern model of lesson 6.8, the same tokens, the same steps, th
 
 The wide dense model has nearly the same total as the MoE, and four times its work. It shows what the extra room is worth when every token may use all of it.
 
-> Run it yourself: `python moe_lab.py --data-dir ../data`
+> Run it yourself: `python code/moe_lab.py --data-dir data`
 
 For each run, the script prints the validation loss and, for every layer, the share of tokens each expert got over the last 100 steps. An even load is 0.125 each. How to read it:
 

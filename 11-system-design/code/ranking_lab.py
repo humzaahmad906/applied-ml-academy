@@ -1,7 +1,7 @@
 """Not run yet at its full size. Two-stage ranking in a made-up world where the truth is known.
 
 pip install numpy
-python ranking_lab.py
+python code/ranking_lab.py
 
 Tried only on a toy world (a few hundred users) to check that the code works.
 No result from this file is quoted in the lesson. No GPU, no downloads.

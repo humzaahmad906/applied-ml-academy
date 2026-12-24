@@ -288,7 +288,7 @@ SciPy has [`approx_fprime`](https://docs.scipy.org/doc/scipy/reference/generated
 
 ## 7. The lab
 
-> Run it yourself: `python gradients_lab.py`
+> Run it yourself: `python code/gradients_lab.py`
 
 The script first checks the hand examples and stops with an error if one disagrees. Then it does three things on made-up data with fixed seeds.
 

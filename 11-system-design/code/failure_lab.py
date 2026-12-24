@@ -1,6 +1,6 @@
 """Not run in full for the lesson. A service in trouble and callers that retry, simulated (lesson 11.7).
 
-python failure_lab.py          # all three experiments, plain Python, no packages
+python code/failure_lab.py          # all three experiments, plain Python, no packages
 
 Only toy checks were made: the functions on a few calls, and the experiments with very short settings.
 The simulation has one service and no network. Use it to compare rules, never to predict a real outage.

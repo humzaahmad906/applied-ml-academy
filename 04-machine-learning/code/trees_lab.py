@@ -1,6 +1,6 @@
 """Lesson 4.9: trees and forests. This script has not been run yet.
 
-Run from the code/ folder:  python trees_lab.py
+Run from the course folder:  python code/trees_lab.py
 Needs numpy and scikit-learn. The data is generated, so the true answer is known.
 """
 import numpy as np

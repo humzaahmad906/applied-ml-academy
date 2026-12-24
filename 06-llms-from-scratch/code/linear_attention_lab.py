@@ -1,8 +1,8 @@
 """Lesson 6.35: linear attention, linear recurrences and hybrids. The experiment in this file has not been run yet.
 
-python linear_attention_lab.py check   # the hand sums, and every method computed in two ways
-python linear_attention_lab.py speed   # time per new token as the context grows
-python linear_attention_lab.py copy    # copy a string of growing length: softmax, linear, hybrid
+python code/linear_attention_lab.py check   # the hand sums, and every method computed in two ways
+python code/linear_attention_lab.py speed   # time per new token as the context grows
+python code/linear_attention_lab.py copy    # copy a string of growing length: softmax, linear, hybrid
 """
 import argparse
 import logging

@@ -2,9 +2,9 @@
 
 Lesson 1.11: find the slow part, then compare lists and arrays.
 
-    uv run --with numpy numpy_speed_lab.py profile
-    uv run --with numpy numpy_speed_lab.py lab
-    uv run --with numpy numpy_speed_lab.py arrays
+    uv run --with numpy code/numpy_speed_lab.py profile
+    uv run --with numpy code/numpy_speed_lab.py lab
+    uv run --with numpy code/numpy_speed_lab.py arrays
 """
 import cProfile
 import pstats

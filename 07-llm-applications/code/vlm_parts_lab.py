@@ -1,9 +1,9 @@
 """Inside a VLM. NOT RUN YET: this script compiles, but nobody has run its experiments.
 
 pip install torch torchvision transformers pillow numpy
-python vlm_parts_lab.py plan      # tiles and tokens for some page sizes, no model needed
-python vlm_parts_lab.py shapes    # downloads SmolVLM-256M (about 0.5 GB) and prints the shape at every step
-python vlm_parts_lab.py reading   # one invented page at 4 sizes: tokens, time and reading accuracy
+python code/vlm_parts_lab.py plan      # tiles and tokens for some page sizes, no model needed
+python code/vlm_parts_lab.py shapes    # downloads SmolVLM-256M (about 0.5 GB) and prints the shape at every step
+python code/vlm_parts_lab.py reading   # one invented page at 4 sizes: tokens, time and reading accuracy
 """
 import argparse
 import math

@@ -259,7 +259,7 @@ The missing middle does the comparison from sections 2 to 4, overall and per sli
 
 A gate that has never refused anything is untested. So we feed it one good model and four bad ones. The old model is logistic regression, and all of them are scored on the validation weeks. We leave the test weeks alone, because here we study the gate and not the model. The bad ones are trained on (1) shuffled labels, (2) the leak from section 6, (3) spend in pence, although they are served pounds, and (4) only the last two weeks.
 
-> Run it yourself: `python gate_lab.py`
+> Run it yourself: `python code/gate_lab.py`
 
 Before you run it, write down which check you expect to catch each bad model. Then read the results:
 

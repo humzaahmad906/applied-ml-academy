@@ -2,9 +2,9 @@
 
 A softmax classifier in NumPy, and the tool that checks its gradient first.
 
-    python classifier_project.py check
-    python classifier_project.py tune
-    python classifier_project.py test --lr 0.5 --l2 0.001     (your chosen values)
+    python code/classifier_project.py check
+    python code/classifier_project.py tune
+    python code/classifier_project.py test --lr 0.5 --l2 0.001     (your chosen values)
 """
 import argparse
 

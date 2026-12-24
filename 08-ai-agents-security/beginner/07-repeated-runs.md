@@ -248,13 +248,13 @@ One evaluation has 40 tasks. The lab makes 400 such evaluations with a fixed see
 
 **Which range keeps its promise?** A 95% range should contain the truth in about 95 of 100 evaluations. The lab counts this for the range over whole tasks, and for a Wilson range that treats all 200 runs as independent. If the second holds the truth much less often, it is too narrow, and you have seen section 4 happen. If both are near 95%, correlation did no harm here. Try `A, B = 7, 3` in the script, which makes the tasks much more alike, and compare.
 
-> Run it yourself: `python repeats_lab.py`
+> Run it yourself: `python code/repeats_lab.py`
 
 ### Part 2: a real agent
 
 The same script runs the 12 shop tasks five times each with a real model. That is 60 agent runs with several calls each, so check the price first, and start with `--n 2 --k 2`.
 
-> Run it yourself: `python repeats_lab.py --real NAME --save runs.json`
+> Run it yourself: `python code/repeats_lab.py --real NAME --save runs.json`
 
 Fix the model, the system prompt, $n$ and $k$ before you start. Then read the output in this order:
 

@@ -2,8 +2,8 @@
 
 Tried briefly to see that it works. The lesson quotes no results of the experiment.
 
-    python canary_lab.py rules        three stop rules, on simulated requests
-    python canary_lab.py clustered    the same, when failures come in groups
+    python code/canary_lab.py rules        three stop rules, on simulated requests
+    python code/canary_lab.py clustered    the same, when failures come in groups
 
 Other lessons import Sprt and in_canary. Needs numpy and scipy.
 """

@@ -3,10 +3,10 @@
 Tried while writing: `sums`, and short single runs of SAC, the plain variant and PPO, to see
 that the code works. The full comparison and the library command have not been run.
 
-    python sac_lab.py sums              # the hand sums of the lesson, no training
-    python sac_lab.py one               # one SAC run, prints a test score as it learns
-    python sac_lab.py compare           # twin critics and entropy on and off, then PPO
-    python sac_lab.py library           # SAC from Stable-Baselines3 on Gymnasium's Pendulum
+    python code/sac_lab.py sums              # the hand sums of the lesson, no training
+    python code/sac_lab.py one               # one SAC run, prints a test score as it learns
+    python code/sac_lab.py compare           # twin critics and entropy on and off, then PPO
+    python code/sac_lab.py library           # SAC from Stable-Baselines3 on Gymnasium's Pendulum
 """
 import copy
 import math

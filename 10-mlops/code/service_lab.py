@@ -2,11 +2,11 @@
 
 Every part was tried on the invented shop only (prepare --toy, no download needed).
 
-    python service_lab.py prepare    train, register the champion, write the feature table
-    python service_lab.py list       write Monday's list
-    python service_lab.py check      do the list and the service give the same numbers?
-    python service_lab.py faults     break things on purpose
-    python service_lab.py serve      start the service on http://127.0.0.1:8000
+    python code/service_lab.py prepare    train, register the champion, write the feature table
+    python code/service_lab.py list       write Monday's list
+    python code/service_lab.py check      do the list and the service give the same numbers?
+    python code/service_lab.py faults     break things on purpose
+    python code/service_lab.py serve      start the service on http://127.0.0.1:8000
 
 Needs fastapi, uvicorn, httpx, pyarrow and the files of lessons 10.1 and 10.17.
 """

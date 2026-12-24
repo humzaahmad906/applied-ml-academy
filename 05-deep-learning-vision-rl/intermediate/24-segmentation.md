@@ -16,7 +16,7 @@ By the end you will be able to:
 
 The code is in [`code/segmentation_lab.py`](../code/segmentation_lab.py).
 
-> Run it yourself: `python segmentation_lab.py --check` tests the hand sums of this lesson and needs no data.
+> Run it yourself: `python code/segmentation_lab.py --check` tests the hand sums of this lesson and needs no data.
 
 ## 1. Two kinds of mask
 
@@ -242,7 +242,7 @@ The third one is serious. The dataset's authors removed photos where the pet was
 - Each model gets the same three learning rates, chosen on validation loss. Then three new seeds with the chosen rate.
 - For the comparison we take each test image, average its IoU over the seeds, and subtract the two models. A bootstrap over the images gives the 95% range of the mean difference (lesson [7.5](../../07-llm-applications/beginner/05-build-the-test-first.md)).
 
-> Run it yourself: `python segmentation_lab.py --quick` for a short trial on a small subset, then `python segmentation_lab.py` for the full lab.
+> Run it yourself: `python code/segmentation_lab.py --quick` for a short trial on a small subset, then `python code/segmentation_lab.py` for the full lab.
 
 **How to read the output**
 

@@ -3,10 +3,10 @@
 Project 2 of course 6: change the story model of project 1 one step at a time, and keep only what earns its place.
 It reuses the token files and the three seeds of project 1 as rung A. From code/project_modern_model/:
 
-python modern_model.py check                        # parameters of every rung, within 1% of rung A
-python modern_model.py speed                        # tokens per second, memory and cache bytes of every rung
-python modern_model.py train --rung B_rmsnorm --seed 0    # every rung from B to E with seeds 0, 1, 2; F and G with seed 0
-python modern_model.py score                        # validation loss of every run, and each rung against the one before
+python code/project_modern_model/modern_model.py check                        # parameters of every rung, within 1% of rung A
+python code/project_modern_model/modern_model.py speed                        # tokens per second, memory and cache bytes of every rung
+python code/project_modern_model/modern_model.py train --rung B_rmsnorm --seed 0    # every rung from B to E with seeds 0, 1, 2; F and G with seed 0
+python code/project_modern_model/modern_model.py score                        # validation loss of every run, and each rung against the one before
 """
 import argparse
 import json

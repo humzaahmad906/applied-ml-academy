@@ -1,9 +1,9 @@
 """Lab for lesson 9.39. The parts were tried on toy settings; no cloud was used.
 
-    python failover_lab.py plans                  four ways to stand by, with random waits for GPUs
-    python failover_lab.py plans --gpu-wait 30    the same when machines are easy to get
-    python failover_lab.py copies                 how much data a copy loses
-    python failover_lab.py drill                  two small servers on this computer; one is stopped
+    python code/failover_lab.py plans                  four ways to stand by, with random waits for GPUs
+    python code/failover_lab.py plans --gpu-wait 30    the same when machines are easy to get
+    python code/failover_lab.py copies                 how much data a copy loses
+    python code/failover_lab.py drill                  two small servers on this computer; one is stopped
 
 Minutes of people, waits for GPUs and loads are example values. Put in your own.
 Left out: the way back, half-broken regions, and users who give up.

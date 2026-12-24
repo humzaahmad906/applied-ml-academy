@@ -125,8 +125,7 @@ You have learned more parts than this agent uses. Each one waits until a trace a
 ## Step 3: Check the test before the agent
 
 ```bash
-cd 08-ai-agents-security/code/project_booking
-python evaluate.py check
+python code/project_booking/evaluate.py check
 ```
 
 This needs no key and costs nothing. It does two jobs.
@@ -154,8 +153,8 @@ The tasks come in five groups:
 ## Step 4: Work on the development tasks
 
 ```bash
-python evaluate.py dev --real NAME --name first
-python evaluate.py read --name first
+python code/project_booking/evaluate.py dev --real NAME --name first
+python code/project_booking/evaluate.py read --name first
 ```
 
 `NAME` is a model behind any server that speaks the Chat Completions format. Add `--base-url` for a local one.
@@ -221,7 +220,7 @@ The gain is compared **task by task**: for each task, the agent's pass^3 minus t
 
 Freeze the prompt, the model and the bar. Commit. Then:
 
-> Run it yourself: `python evaluate.py test --real NAME --read-price 0.10 --write-price 0.50`
+> Run it yourself: `python code/project_booking/evaluate.py test --real NAME --read-price 0.10 --write-price 0.50`
 
 The two prices are dollars per million tokens, and these are only examples. Look up those of your model. The script counts characters and divides by four, which is a rough rule. Compare the total with your provider's bill for that hour, and use the bill if the two differ.
 

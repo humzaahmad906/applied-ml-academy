@@ -1,8 +1,8 @@
 """Not run yet. Questions that need two documents: one search against model-assisted searches, on HotpotQA.
 
 pip install numpy torch transformers sentence-transformers datasets
-python hard_questions_lab.py --split dev --questions 50     look at the queries, change the prompts here
-python hard_questions_lab.py --split test                   200 questions, report these
+python code/hard_questions_lab.py --split dev --questions 50     look at the queries, change the prompts here
+python code/hard_questions_lab.py --split test                   200 questions, report these
 
 Models and data are downloaded the first time. Works on cuda, mps and cpu.
 """

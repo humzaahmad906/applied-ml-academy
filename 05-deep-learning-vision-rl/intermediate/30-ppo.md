@@ -175,7 +175,7 @@ def ppo_loss(new_logp, old_logp, advantages, clip=0.2):
     return -torch.minimum(ratio * advantages, limited * advantages).mean()
 ```
 
-> Run it yourself: `python ppo_lab.py sums`
+> Run it yourself: `python code/ppo_lab.py sums`
 
 It repeats the GAE sums and gets the five slopes from autograd. Compare them with the table.
 
@@ -249,7 +249,7 @@ Its [documentation](https://stable-baselines3.readthedocs.io/en/master/modules/p
 
 The library is also our check. The starting weights and random draws differ, so no single run will match. Compare the ranges over five seeds:
 
-> Run it yourself: `pip install gymnasium stable-baselines3`, then `python ppo_lab.py library`
+> Run it yourself: `uv pip install gymnasium stable-baselines3`, then `python code/ppo_lab.py library`
 
 If the library is clearly better at the same budget, look for a bug in our file before you invent another reason. If the ranges overlap, that is a good sign but no proof, because five seeds can hide a small mistake. The `sums` command is the stronger test of the parts it covers.
 
@@ -265,7 +265,7 @@ We compare three ways to use the same amount of play:
 
 The first is REINFORCE with a critic that also fills in the unseen part. The second is the "obvious idea" from the start of this lesson, with the ratio but without the brake.
 
-> Run it yourself: `python ppo_lab.py compare`
+> Run it yourself: `python code/ppo_lab.py compare`
 
 The rules are those of lesson 5.29: about 100,000 steps for every run, the same three learning rates for each version on two tuning seeds, five fresh seeds for the result, and 50 test episodes on new starts. That is 33 training runs, so try one first to see how long it takes. The learning rates matter here. With only one rate, you would test which version happens to like it.
 

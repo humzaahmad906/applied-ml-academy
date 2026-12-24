@@ -17,7 +17,7 @@ By the end you will be able to:
 
 The code is in [`code/run_it_yourself_lab.py`](../code/run_it_yourself_lab.py). It has not been run on a real model yet. The sums need only plain Python:
 
-> Run it yourself: `cd code && python run_it_yourself_lab.py sums && python run_it_yourself_lab.py rounding`
+> Run it yourself: `python code/run_it_yourself_lab.py sums && python code/run_it_yourself_lab.py rounding`
 
 All commands, flags and licences below were read in the official pages on 23 December 2026. If a command fails, open the linked page first.
 
@@ -236,7 +236,7 @@ python convert_hf_to_gguf.py ../merged --outfile sql-bf16.gguf --outtype bf16
 
 The server takes the template from the GGUF file. Its [`/apply-template` address](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) returns the finished prompt without running the model. So we can compare it with our own tokenizer's prompt:
 
-> Run it yourself: `python run_it_yourself_lab.py template ../merged http://localhost:8080` (use the path to your own merged folder)
+> Run it yourself: `python code/run_it_yourself_lab.py template merged http://localhost:8080` (use the path to your own merged folder)
 
 It tries one chat without a system message and one with it, and shows the first place where the prompts differ. Fix that before you test anything else.
 
@@ -311,7 +311,7 @@ You approved the merged model in 16 bits, but you ship another file in another p
 
 All four servers offer the same kind of chat address, so one small client is enough. Serve the merged model on port 8000 with `vllm serve merged --served-model-name sql-merged`, and the candidate on 8080:
 
-> Run it yourself: `python run_it_yourself_lab.py parity prompts.jsonl http://localhost:8000 sql-merged http://localhost:8080 sql-q4`
+> Run it yourself: `python code/run_it_yourself_lab.py parity prompts.jsonl http://localhost:8000 sql-merged http://localhost:8080 sql-q4`
 
 ### How many prompts?
 

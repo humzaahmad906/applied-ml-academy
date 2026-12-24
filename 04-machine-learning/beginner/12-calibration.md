@@ -240,7 +240,7 @@ This gives two tests. The same-period half asks: does the repair work at all? Th
 
 **Score.** Brier score, with a paired 95% range against the raw model over blocks of neighbouring rows. Beside it: the average prediction, the calibration error with its luck level, the AUC, and the Brier score of a constant.
 
-> Run it yourself: `python calibration_lab.py data/bank-additional-full.csv`
+> Run it yourself: `python code/calibration_lab.py data/bank-additional-full.csv`
 
 **Begin with the average prediction against the real share.** It is the simplest check, and it finds the largest problems. For the weighted model, theory says that the raw average is far too high, and that both the formula and Platt bring it down.
 

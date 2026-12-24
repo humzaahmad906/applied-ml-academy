@@ -12,7 +12,7 @@ By the end you will be able to:
 
 **You need:** [lesson 5.37](37-diffusion.md), and KL divergence from lesson 2.22 (Entropy, cross-entropy and KL). **Time:** about 3 hours, plus the training.
 
-The code is [`code/latent_diffusion_lab.py`](../code/latent_diffusion_lab.py). It needs `torch`, `torchvision` and `numpy`. `python latent_diffusion_lab.py hand` repeats the sums below.
+The code is [`code/latent_diffusion_lab.py`](../code/latent_diffusion_lab.py). It needs `torch`, `torchvision` and `numpy`. `python code/latent_diffusion_lab.py hand` repeats the sums below.
 
 ## 1. Too many numbers
 
@@ -214,7 +214,7 @@ images = pipe(prompt, num_images_per_prompt=4, guidance_scale=3.0,
 
 We use this older model because its numbers are the ones in this lesson. **Read the licence before you use any model.** This one is under [CreativeML OpenRAIL-M](https://huggingface.co/spaces/CompVis/stable-diffusion-license) (checked 2026-12-23). It allows many uses, but Attachment A lists forbidden ones, medical advice among them, and you must pass these limits on if you pass on the model. The [model page](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5) also says that it is a mirror of a repository that is now deprecated.
 
-> Run it yourself: `pip install diffusers transformers accelerate`, then `python latent_diffusion_lab.py pretrained`
+> Run it yourself: `uv pip install diffusers transformers accelerate`, then `python code/latent_diffusion_lab.py pretrained`
 
 It saves a grid. Columns share the starting noise, rows have guidance 1, 3 and 7.5. Go down a column: does the picture follow the prompt more closely? Then along a row: do the four pictures become more alike? In this pipeline, a scale of 1 or less switches guidance off and saves the second pass.
 
@@ -238,7 +238,7 @@ Keep match and spread apart. A model that draws one perfect boot 500 times has f
 
 **Honesty.** Choose the guidance scale on validation pictures, then run once with `--final` on the test pictures. For one model, all scales start from the same noise and labels, so the script gives a paired bootstrap range for the change in class match, as in [lesson 7.5](../../07-llm-applications/beginner/05-build-the-test-first.md). For latents against pixels, compare the three seeds.
 
-> Run it yourself: `python latent_diffusion_lab.py lab`
+> Run it yourself: `python code/latent_diffusion_lab.py lab`
 
 | You see | It means |
 |---|---|

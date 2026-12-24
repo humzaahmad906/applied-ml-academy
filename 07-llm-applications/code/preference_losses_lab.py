@@ -1,9 +1,9 @@
 """DPO, IPO, KTO, ORPO and SimPO side by side. The training command has not been run yet.
 
-python preference_losses_lab.py hand              # both pairs of the lesson, every loss and push
-python preference_losses_lab.py check             # compare the gradients with small nudges
-python preference_losses_lab.py stop              # the push of each method as a pair gets more and more won
-python preference_losses_lab.py train kto 1e-6    # GPU: one run with TRL (dpo, ipo, kto, orpo, simpo), then scores
+python code/preference_losses_lab.py hand              # both pairs of the lesson, every loss and push
+python code/preference_losses_lab.py check             # compare the gradients with small nudges
+python code/preference_losses_lab.py stop              # the push of each method as a pair gets more and more won
+python code/preference_losses_lab.py train kto 1e-6    # GPU: one run with TRL (dpo, ipo, kto, orpo, simpo), then scores
 
 pip install torch transformers peft trl datasets numpy
 The first three commands need only torch and numpy.

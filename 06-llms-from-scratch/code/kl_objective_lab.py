@@ -1,7 +1,7 @@
 """Lesson 6.25: reward minus a price on distance. Not run in full yet: `maths` was checked, `sweep` was only tried on 5 worlds.
 
-    python kl_objective_lab.py maths     # closed form against gradient ascent, exact and sampled
-    python kl_objective_lab.py sweep     # reward models fitted on few or many pairs, pushed further and further
+    python code/kl_objective_lab.py maths     # closed form against gradient ascent, exact and sampled
+    python code/kl_objective_lab.py sweep     # reward models fitted on few or many pairs, pushed further and further
 """
 import argparse
 

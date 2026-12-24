@@ -239,11 +239,11 @@ The functions underneath are the same, so every request *can* be solved with bot
 
 Why three? Because the repair is different. A wrong tool points to names and descriptions. Wrong arguments point to schemas. If both are right and the end state is wrong, look at the results, at a sum, or at section 7.
 
-> Run it yourself: `python tools_lab.py`
+> Run it yourself: `python code/tools_lab.py`
 
 This runs only the tests, with a scripted model. It shows that the checking and the scoring work. It says nothing about a real model.
 
-> Run it yourself: `python tools_lab.py --real NAME`
+> Run it yourself: `python code/tools_lab.py --real NAME`
 
 That is 200 agent runs, and each run makes several model calls. Start with `--runs 1`, look at the price, and set a spending limit.
 

@@ -2,11 +2,11 @@
 
 From an adapter on disk to a model that answers: how big is it, how is it rounded, and is it still the same model?
 
-python run_it_yourself_lab.py sums                    # sizes and memory, plain Python
-python run_it_yourself_lab.py rounding                # the three rounding examples of the lesson
-python run_it_yourself_lab.py template merged http://localhost:8080
+python code/run_it_yourself_lab.py sums                    # sizes and memory, plain Python
+python code/run_it_yourself_lab.py rounding                # the three rounding examples of the lesson
+python code/run_it_yourself_lab.py template merged http://localhost:8080
                                                       # the prompt of a llama.cpp server against the tokenizer in merged/
-python run_it_yourself_lab.py parity prompts.jsonl http://localhost:8000 sql-merged http://localhost:8080 sql-q4
+python code/run_it_yourself_lab.py parity prompts.jsonl http://localhost:8000 sql-merged http://localhost:8080 sql-q4
                                                       # old server and model name, then new server and model name
 
 prompts.jsonl has one {"prompt": "...", "answer": "..."} per line. 'template' needs transformers,

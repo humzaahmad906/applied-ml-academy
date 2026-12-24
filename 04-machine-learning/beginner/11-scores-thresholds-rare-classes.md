@@ -275,7 +275,7 @@ In scikit-learn, use `roc_auc_score(y, p)`, `average_precision_score(y, p)` and 
 
 ## 8. The lab: three ways to train, one bill
 
-**Data.** [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing) from UCI, licence CC BY 4.0: phone calls by a bank, and whether the customer opened a deposit. Save `bank-additional-full.csv` in `code/data/`. The page says that its 41,188 rows are ordered by date, from May 2008 to November 2010.
+**Data.** [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing) from UCI, licence CC BY 4.0: phone calls by a bank, and whether the customer opened a deposit. Save `bank-additional-full.csv` in `data/`. The page says that its 41,188 rows are ordered by date, from May 2008 to November 2010.
 
 **Columns.** We leave out `duration`, the leak from lesson 4.3. We also leave out the five economic columns. They move with the calendar, and we do not know on which day each number was published. We also leave out `pdays`, which uses 999 for a missing number of days. `previous` and `poutcome` already say how earlier campaigns went. We keep `campaign` and `month` to stay simple: all three ways of training see the same columns, so the comparison is fair. For a real system both are doubtful, and lesson [4.13](13-project-who-to-call.md) drops them.
 
@@ -285,7 +285,7 @@ In scikit-learn, use `roc_auc_score(y, p)`, `average_precision_score(y, p)` and 
 
 **Score.** Cost per 1,000 customers on the test rows, with example costs of 5 for a wasted call and 50 for a missed buyer. Each policy is compared, row by row, with "plain, threshold from validation". The 95% range from `paired_range` resamples blocks of 200 neighbouring rows, because calls made in the same days are alike.
 
-> Run it yourself: `python thresholds_lab.py data/bank-additional-full.csv`
+> Run it yourself: `python code/thresholds_lab.py data/bank-additional-full.csv`
 
 **First look at the shares of positives** in the three parts. If the test share is far from the training share, the world moved, and a threshold from the past is in doubt.
 

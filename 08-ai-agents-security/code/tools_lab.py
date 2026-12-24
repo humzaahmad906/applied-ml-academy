@@ -2,10 +2,10 @@
 
 The scripted checks were tried once; no part has been run with a real model yet.
 
-python tools_lab.py                            # tests with a scripted model: no key, no cost
-python tools_lab.py --real NAME                # 20 requests x 5 runs x 2 toolboxes = 200 agent runs: costs money
-python tools_lab.py --real NAME --runs 1       # a first look
-python tools_lab.py --real NAME --also descriptions          # also a toolbox where ONLY the descriptions are careful
+python code/tools_lab.py                            # tests with a scripted model: no key, no cost
+python code/tools_lab.py --real NAME                # 20 requests x 5 runs x 2 toolboxes = 200 agent runs: costs money
+python code/tools_lab.py --real NAME --runs 1       # a first look
+python code/tools_lab.py --real NAME --also descriptions          # also a toolbox where ONLY the descriptions are careful
 """
 import argparse
 import inspect

@@ -1,6 +1,6 @@
 """Lab for lesson 2.17, Rank. This script has not been run yet.
 
-Usage: python rank_lab.py
+Usage: python code/rank_lab.py
 Needs: numpy (2.0 or newer)
 """
 

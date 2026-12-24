@@ -14,7 +14,7 @@ By the end you will be able to:
 
 The code is [`code/export_check.py`](../code/export_check.py). Its toy checks need only NumPy and PyTorch. The export of a real model has not been run, and neither has any snippet in sections 4 and 5. They follow the tools' own pages, read on 23 December 2026.
 
-> Run it yourself: `cd code && python export_check.py check`
+> Run it yourself: `python code/export_check.py check`
 
 It tests the sums and the toys below, and stops at the first check that fails.
 
@@ -152,7 +152,7 @@ Rounding to 8 bits comes *after* the parity check, or you cannot tell the two ki
 
 **Compared:** an embedding model in PyTorch, the same model in ONNX with 32 bits, and in ONNX with 8 bits. **Data:** your own texts, one on each line, from two words to a few hundred. The script makes batches of 1, 2, 3 and more, so shapes keep changing. **Scores:** the largest gap, the lowest cosine between old and new vector, and for how many texts the nearest other text changed. A user of the search box would notice the last one.
 
-> Run it yourself: `python export_check.py onnx sentence-transformers/all-MiniLM-L6-v2 texts.txt minilm_onnx` (it downloads the model; needs `pip install onnx onnxscript onnxruntime transformers`)
+> Run it yourself: `python code/export_check.py onnx sentence-transformers/all-MiniLM-L6-v2 texts.txt minilm_onnx` (it downloads the model; needs `pip install onnx onnxscript onnxruntime transformers`)
 
 How to read it:
 
@@ -230,7 +230,7 @@ Half zeros with positions make the file *bigger*. At 16 bits, positions pay only
 
 Time is harder still. Some chips can skip zeros in one fixed pattern. [NVIDIA's](https://arxiv.org/abs/2104.08378) handle 2 zeros in every 4 neighbours, for twice the throughput. If your chip and your program have no such path, single zeros buy no speed.
 
-> Run it yourself: `python export_check.py time`
+> Run it yourself: `python code/export_check.py time`
 
 It times the three matrices of the figure, in a larger size. If the first two are about equal, the zeros are not used. The third has half the work.
 

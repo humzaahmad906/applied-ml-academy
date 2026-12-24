@@ -101,7 +101,7 @@ def q_update(q, state, action, reward, next_state, terminated, alpha, gamma):
 
 The rest is a loop: choose, step, update, reset. It never calls `transitions`.
 
-> Run it yourself: `python q_learning_lab.py maths`
+> Run it yourself: `python code/q_learning_lab.py maths`
 
 This repeats the three walks above, and the two small sums in sections 6 and 7.
 
@@ -211,7 +211,7 @@ The four numbers do not include the clock. So the network sees nearly the same s
 
 ### The table against the exact answer
 
-> Run it yourself: `python q_learning_lab.py table` (add `--quick` for a short trial)
+> Run it yourself: `python code/q_learning_lab.py table` (add `--quick` for a short trial)
 
 We compare three amounts of exploration ($\varepsilon$ of 0, 0.1 and 1), a constant rate of 0.5 against a falling one, and three budgets of steps, with and without slipping. Each has five seeds.
 
@@ -224,7 +224,7 @@ Because we know the rules, we can score the learned policy exactly: `policy_valu
 
 ### DQN and its parts
 
-> Run it yourself: `python q_learning_lab.py dqn` (start with `--quick`)
+> Run it yourself: `python code/q_learning_lab.py dqn` (start with `--quick`)
 
 The full command trains 70 agents, so read the settings first. Five variants meet: the full method, no replay, no target network, Double DQN, and one that treats the time limit as an ending. The version without replay trains on the 64 newest steps, so all variants make the same number of updates with the same batch size.
 

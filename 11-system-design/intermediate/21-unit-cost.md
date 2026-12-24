@@ -278,7 +278,7 @@ The simulation creates many possible worlds. In each one it draws all five input
 - **Scores:** the chance of a loss, and the range that holds the middle 90% of the worlds.
 - **Honest check:** the first lines must repeat the table of section 8.
 
-> Run it yourself: `python breakeven_lab.py`
+> Run it yourself: `python code/breakeven_lab.py`
 
 How to read it:
 

@@ -3,8 +3,8 @@
 Tried on small made-up tables and on the invented shop of shop_lab.toy_orders, to see that the code works.
 
 pip install pandas numpy pyarrow openpyxl scikit-learn
-python prediction_log_lab.py log      # needs the workbook from lesson 10.1
-python prediction_log_lab.py times    # a simulation with made-up times: only numpy
+python code/prediction_log_lab.py log      # needs the workbook from lesson 10.1
+python code/prediction_log_lab.py times    # a simulation with made-up times: only numpy
 """
 import hashlib
 import json

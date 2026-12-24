@@ -15,11 +15,10 @@ By the end you will be able to:
 The code is [`code/cost_lab.py`](../code/cost_lab.py). It imports `Config`, `TinyLM` and `count_params` from [`block_lab.py`](../code/block_lab.py). Its hand sums were checked; its timing has not been run, so this lesson shows no measured speeds.
 
 ```bash
-cd code
 pip install torch
-python cost_lab.py check      # the hand sums below, and PyTorch's own FLOP count
-python cost_lab.py price      # the paper bill for 300M tokens
-python cost_lab.py measure    # time 20 training steps on your machine
+python code/cost_lab.py check      # the hand sums below, and PyTorch's own FLOP count
+python code/cost_lab.py price      # the paper bill for 300M tokens
+python code/cost_lab.py measure    # time 20 training steps on your machine
 ```
 
 ## 1. The guess that is six times too small
@@ -261,17 +260,17 @@ with FlopCounterMode(display=False) as counter:
 total = counter.get_total_flops()
 ```
 
-`FlopCounterMode` records every matrix product while the code inside the `with` block runs. `python cost_lab.py check` uses it on one full row, for both course models, and requires that the total equals `flops_per_token(cfg)["forward"] * cfg.ctx` exactly. Then it runs a backward pass inside the counter and logs the ratio to the forward count, which section 4 says should be 3.
+`FlopCounterMode` records every matrix product while the code inside the `with` block runs. `python code/cost_lab.py check` uses it on one full row, for both course models, and requires that the total equals `flops_per_token(cfg)["forward"] * cfg.ctx` exactly. Then it runs a backward pass inside the counter and logs the ratio to the forward count, which section 4 says should be 3.
 
 For memory on an NVIDIA GPU, `torch.cuda.max_memory_allocated()` reports the peak that PyTorch handed out since the last `torch.cuda.reset_peak_memory_stats()`. `nvidia-smi` shows more, because it includes memory held in reserve.
 
 ## 10. The lab: price your own run
 
-> Run it yourself: `python cost_lab.py check`. Each line is a hand sum from this lesson, and the script stops at the first one that fails. The last lines compare the formula with `FlopCounterMode`.
+> Run it yourself: `python code/cost_lab.py check`. Each line is a hand sum from this lesson, and the script stops at the first one that fails. The last lines compare the formula with `FlopCounterMode`.
 
-> Run it yourself: `python cost_lab.py price --tokens 300e6`. It prints the parameter count, the FLOPs per token and for the whole run, the model state in the three layouts, the activations with and without checkpointing, and the scores. Then try `--layers 12 --d-model 512` and `--ctx 1024`, and say which line grew and why before you look.
+> Run it yourself: `python code/cost_lab.py price --tokens 300e6`. It prints the parameter count, the FLOPs per token and for the whole run, the model state in the three layouts, the activations with and without checkpointing, and the scores. Then try `--layers 12 --d-model 512` and `--ctx 1024`, and say which line grew and why before you look.
 
-> Run it yourself: `python cost_lab.py measure --peak <your chip's dense peak>`. It trains the modern model for 3 untimed and 20 timed steps on random tokens, with a batch of 32 rows of 256. It prints tokens per second, the FLOP/s that implies, the MFU against the peak you gave, and the hours for 300M tokens. On an NVIDIA GPU it also prints the peak memory next to our sum.
+> Run it yourself: `python code/cost_lab.py measure --peak <your chip's dense peak>`. It trains the modern model for 3 untimed and 20 timed steps on random tokens, with a batch of 32 rows of 256. It prints tokens per second, the FLOP/s that implies, the MFU against the peak you gave, and the hours for 300M tokens. On an NVIDIA GPU it also prints the peak memory next to our sum.
 
 Random tokens are fine: speed and memory depend on shapes, not words. The untimed steps keep start-up work out, and the script waits for the GPU before reading the clock, because GPU calls return before the work is done. Memory is read on CUDA only.
 

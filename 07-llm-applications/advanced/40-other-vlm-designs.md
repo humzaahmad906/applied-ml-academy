@@ -53,7 +53,7 @@ def forward(self, patches):                          # (batch, any number, 768)
     return self.out(q)                               # (batch, 64, 576)
 ```
 
-> Run it yourself: `python vlm_designs_lab.py pool`
+> Run it yourself: `python code/vlm_designs_lab.py pool`
 
 Look at the output shape for three different numbers of patches. It must not change.
 
@@ -106,7 +106,7 @@ That is 20 times fewer.
 
 The **KV cache** is what each layer remembers while the answer is written ([lesson 7.18](../intermediate/18-serving-and-cost.md)). Here it is 3.5 times smaller. The sum leaves out the vision encoder and the rest of each layer, so "20 times fewer pairs" does not mean "20 times faster".
 
-> Run it yourself: `python vlm_designs_lab.py cross`
+> Run it yourself: `python code/vlm_designs_lab.py cross`
 
 The script checks that a closed gate leaves the text unchanged. It also prints two more cases. With 64 image tokens, or with 2,000 text tokens, the gap is much smaller.
 
@@ -146,7 +146,7 @@ The softmax loss for this table was 0.443. The two sizes cannot be compared, but
 
 Now take 0.3 away from every cosine. The gaps stay the same, so softmax still gives 0.443. The sigmoid loss rises to 2.693, because both right pairs are now far below 0.7.
 
-> Run it yourself: `python vlm_designs_lab.py sigmoid`
+> Run it yourself: `python code/vlm_designs_lab.py sigmoid`
 
 So the sigmoid learns a fixed line between "match" and "no match", and softmax learns only an order. So a sigmoid can say "none of these", which softmax could not in 7.22. But the line was learned on web captions, so check the cut-off on your own pictures.
 
@@ -217,7 +217,7 @@ Forget the padding, use the short formula, and you get (400, 360, 800, 660). Onl
 
 Now a flat parcel near the top edge, truly at (400, 40, 800, 140). The model correctly writes (250, 150, 500, 212.5). The short formula gives a top of 180 and a bottom of 255. The boxes do not touch, and the IoU is **0**. The model was right both times. Objects near the middle hide the bug, and objects near the edge show it.
 
-> Run it yourself: `python vlm_designs_lab.py boxes`
+> Run it yourself: `python code/vlm_designs_lab.py boxes`
 
 Each box goes to the model's scale and back, and must return unchanged.
 
@@ -283,7 +283,7 @@ The order of the frames does not say how many seconds lie between them. The time
 
 This text is computed from the frame rate. If you pass frames without the rate, that code assumes 24 per second and logs a warning, and the times can all be wrong.
 
-> Run it yourself: `python vlm_designs_lab.py video`
+> Run it yourself: `python code/vlm_designs_lab.py video`
 
 Could you answer your question from pictures of that size, at that gap?
 

@@ -2,7 +2,7 @@
 
 One model or several? Lesson 11.17.
 
-python routing_lab.py          # plain Python, no model and no API
+python code/routing_lab.py          # plain Python, no model and no API
 
 Everything here is SIMULATED. The questions, both models and the checker are random numbers whose
 quality we set ourselves. The lab shows when routing can pay, not how good any real model is.

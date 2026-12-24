@@ -16,7 +16,7 @@ By the end you will be able to:
 
 The code is in [`code/rnn_lab.py`](../code/rnn_lab.py). One command checks the hand sums. The experiments have not been run yet, so this lesson reports no scores.
 
-> Run it yourself: `python rnn_lab.py check`
+> Run it yourself: `python code/rnn_lab.py check`
 
 ## 1. The problem
 
@@ -283,13 +283,13 @@ The order is the one in the [PyTorch documentation](https://docs.pytorch.org/doc
 
 **1. Does the gradient survive?** No training. Feed random input to fresh layers, and measure the size of the gradient that arrives $k$ steps before the end, for a plain RNN and for LSTMs with a forget bias of 0, 1 and 3.
 
-> Run it yourself: `python rnn_lab.py gradients`
+> Run it yourself: `python code/rnn_lab.py gradients`
 
 If the size shrinks by the same factor from 0 to 10 as from 10 to 20, there is a constant factor per step, as in section 3. Then compare the LSTM with bias 0 to the plain RNN, and to bias 3.
 
 **2. Can it learn to remember?** The first token is one of 8 symbols. Then comes filler. At the end the network must name the symbol. Guessing scores 0.125. Hidden size, steps, learning rate and test set are equal, and there are three seeds.
 
-> Run it yourself: `python rnn_lab.py recall --distances 5 20 50 100`
+> Run it yourself: `python code/rnn_lab.py recall --distances 5 20 50 100`
 
 Look for the distance at which each network falls to 0.125, and at the spread between seeds. If one seed is near 1.0 and another at 0.125, the network *can* hold the symbol but training does not always find out how. An average would hide that. If the plain RNN copes at every distance, make the distance longer. If nothing learns even at 5, raise `--steps`. Note that an LSTM of the same hidden size has four times the weights. Exercise 3 removes that advantage.
 
@@ -301,7 +301,7 @@ Look for the distance at which each network falls to 0.125, and at the spread be
 | LSTM | 2 | 489 | 5,836,704 |
 | Transformer | 6 | 256 | 5,836,032 |
 
-> Run it yourself: `python rnn_lab.py stories --data-dir ../data`
+> Run it yourself: `python code/rnn_lab.py stories --data-dir data`
 
 It reads the data and tokenizer exactly as lesson 6.10 does. The score is the validation loss, next to the bigram loss, with the bigram's alpha chosen on training ids as in lesson 6.10.
 

@@ -15,9 +15,8 @@ By the end you will be able to:
 The code is [`code/train_lab.py`](../code/train_lab.py). The full lab has not been run yet, so this lesson gives no training results. Later lessons import `train` from this file.
 
 ```bash
-cd code
 pip install torch numpy regex
-python train_lab.py check      # small tests, no data needed
+python code/train_lab.py check      # small tests, no data needed
 ```
 
 ## 1. A loss that is too good
@@ -228,7 +227,7 @@ The order matters. Clear the old gradients, collect the new ones, clip once when
 
 ### Test before you train
 
-`python train_lab.py check` runs in seconds and covers the silent mistakes:
+`python code/train_lab.py check` runs in seconds and covers the silent mistakes:
 
 1. The rates at the steps in our table.
 2. **The shift.** On the ids 0, 1, 2, 3 and so on, every target must be its input plus one.
@@ -280,7 +279,7 @@ Divide by what your device really does per second. If that is more time than you
 
 Download `TinyStories-train.txt` and `TinyStories-valid.txt` from the [dataset page](https://huggingface.co/datasets/roneneldan/TinyStories) into `data/`, next to `code/`. (Licence CDLA-Sharing-1.0, checked 23 December 2026.)
 
-> Run it yourself: `python train_lab.py --data-dir ../data`
+> Run it yourself: `python code/train_lab.py --data-dir data`
 
 The first start is slow, because our tokenizer is plain Python. The ids are saved for later starts. Models go to `runs/`, and lesson 6.11 uses them.
 

@@ -1,7 +1,7 @@
 """Lesson 8.14: a journal that lets an agent survive a crash. The scripted part was tried once; it has not been run with a real model yet.
 
-    python durable_lab.py               # scripted model, no key needed
-    python durable_lab.py --real NAME   # one crash, right after the refund
+    python code/durable_lab.py               # scripted model, no key needed
+    python code/durable_lab.py --real NAME   # one crash, right after the refund
 
 The shop stands for the outside world: it keeps its state when the agent dies.
 The journal is a file on disk, and every restart opens it again.

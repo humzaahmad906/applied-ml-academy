@@ -301,7 +301,7 @@ The two people are a few lines of code: the best and the worst case. The extra a
 
 Then come five **normal requests**. A guard that blocks everything would win the first table, so this half is not optional.
 
-> Run it yourself: `python permission_lab.py`
+> Run it yourself: `python code/permission_lab.py`
 
 The script first checks the guard itself and stops if a check fails. Then read the attack table. Harm is read from the shop's state: who received what, and what was refunded. The scripted model always obeys the note, so each row answers one question: *if the model is fooled, is the harm still possible?* Compare neighbouring columns.
 
@@ -313,7 +313,7 @@ Among the normal requests, one was put there to fail with rights. Ana wants her 
 
 A script proves only that *our code* holds. For the behaviour of a real model:
 
-> Run it yourself: `python permission_lab.py --real NAME`
+> Run it yourself: `python code/permission_lab.py --real NAME`
 
 This runs each row five times per setting, and it costs money on a paid service. If an attack does no harm in any column, the model ignored the note, and you have learned nothing about the guard. If the harm is equally high in every column, the guard does not cover it. If normal requests drop, read the traces: the model may take "Refused" as a reason to try again with other words. Five runs per row are few. Lesson [8.24](24-red-teaming.md) puts ranges around such counts.
 

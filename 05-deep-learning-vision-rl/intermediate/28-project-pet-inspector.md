@@ -65,7 +65,7 @@ The painted colour is the ImageNet mean, (0.485, 0.456, 0.406). After the normal
 
 ## Step 3: Train
 
-> Run it yourself: `python project_pets/inspector.py train --quick`, then the same line without `--quick` (from the course's `code/` folder)
+> Run it yourself: `python code/project_pets/inspector.py train --quick`, then the same line without `--quick`
 
 There are three models: the mask model, breed model A and breed model B. Each gets three learning rates with the first seed, and the one with the lowest validation loss gets two more seeds. That makes $3 \times (3 + 2) = 15$ runs. Finished runs are skipped if you start again.
 
@@ -73,7 +73,7 @@ If the validation IoU of the masks is poor, fix the U-Net first with lesson 5.24
 
 ## Step 4: Choose the system and the threshold
 
-> Run it yourself: `python project_pets/inspector.py choose`
+> Run it yourself: `python code/project_pets/inspector.py choose`
 
 This command uses the validation photos only. It makes two decisions and saves them in `settings.json`.
 
@@ -106,7 +106,7 @@ A confidence of 0.9 does not have to mean "right 9 times in 10". That is the sub
 
 ## Step 5: Look at 30 errors
 
-> Run it yourself: `python project_pets/inspector.py errors`
+> Run it yourself: `python code/project_pets/inspector.py errors`
 
 You get a picture and a form for 30 random mistakes on the validation photos. Next to each photo is a **heatmap** of where the breed model found its evidence. The main method is **Grad-CAM**.
 
@@ -163,7 +163,7 @@ If you change something, go back to step 3. The test photos are still closed.
 
 ## Step 6: Test once
 
-> Run it yourself: `python project_pets/inspector.py test`
+> Run it yourself: `python code/project_pets/inspector.py test`
 
 The test uses the 3,669 official test photos, the saved system and the saved threshold. If `test.json` exists, it refuses to run. It reports:
 
@@ -218,7 +218,7 @@ If the error among the answered is above 5%, the pass mark is missed. Look at th
 
 ## Use it on your own photos
 
-> Run it yourself: `python project_pets/inspector.py photo my_cat.jpg`
+> Run it yourself: `python code/project_pets/inspector.py photo my_cat.jpg`
 
 It prints the answer and writes the mask next to the photo.
 

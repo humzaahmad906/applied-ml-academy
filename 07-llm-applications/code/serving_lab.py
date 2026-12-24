@@ -1,6 +1,6 @@
 """Not run yet. Serving sums, a SIMULATION of static and continuous batching, and a cost calculator.
 
-python serving_lab.py          # plain Python, no packages, no model and no GPU
+python code/serving_lab.py          # plain Python, no packages, no model and no GPU
 
 The simulation does not measure a real server. It turns the sums from lesson 7.18 into a clock.
 To measure a real one, use `vllm bench serve`, as shown in the lesson.

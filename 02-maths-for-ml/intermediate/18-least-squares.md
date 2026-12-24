@@ -260,7 +260,7 @@ Lesson 4.4 (Linear regression) uses this fit as a model: how to read its weights
 
 ## 9. The lab: when does squaring hurt?
 
-> Run it yourself: `python least_squares_lab.py`
+> Run it yourself: `python code/least_squares_lab.py`
 
 We need a problem that gets harder in small steps. Powers of $x$ are perfect for that. Take 50 values of $x$ between 0 and 1, and use the columns $1, x, x^2, \dots$ up to some power. On that range $x^9$ and $x^{10}$ look nearly the same, so the condition number grows with every power.
 

@@ -1,6 +1,6 @@
 """Lab for lesson 2.4, batches, shapes and einsum. This script has not been run yet.
 
-    python batches_lab.py
+    python code/batches_lab.py
 
 First it checks the sums worked by hand in the lesson. Then it plants shape bugs
 on purpose and sorts them by how they show up: an error, a wrong shape, or

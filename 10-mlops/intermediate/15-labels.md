@@ -193,7 +193,7 @@ Active learning picks 100 notes, 90 hard and 10 easy. On these, the model scores
 
 ![Three streams of notes. Only the random one may enter the test set](../images/three-streams.svg)
 
-If each note was picked with a *known* chance above zero, let it stand for one divided by that chance, and the bias goes away (`python labels_lab.py hand` shows the sum). "Take the 20 smallest margins" gives most notes no chance at all, so it cannot be repaired.
+If each note was picked with a *known* chance above zero, let it stand for one divided by that chance, and the bias goes away (`python code/labels_lab.py hand` shows the sum). "Take the 20 smallest margins" gives most notes no chance at all, so it cannot be repaired.
 
 ### Does it save labels?
 
@@ -282,19 +282,19 @@ For the labelling itself, start with a spreadsheet, one file per person. Later, 
 
 All notes and people in the lab are invented. It shows how the methods behave when we know the truth, and nothing about your labellers.
 
-> Run it yourself: `python labels_lab.py agree`
+> Run it yourself: `python code/labels_lab.py agree`
 
 Two people, before and after the rule about broken goods. Compare the tables cell by cell. The rule should repair one cell and leave most others alone.
 
-> Run it yourself: `python labels_lab.py rules`
+> Run it yourself: `python code/labels_lab.py rules`
 
 Which rule would you delete? Compare the plain vote with the weighted vote. In the last part, one voter copies another half of the time. Which estimates move away from the truth?
 
-> Run it yourself: `python labels_lab.py active`
+> Run it yourself: `python code/labels_lab.py active`
 
 Three ways to spend the same labels: random, picked, and picked without copies. The invented notes repeat the same sentences, so copies are far more common than in real life. If "picked" loses and "no copies" does not, copies were the reason. The last line scores the same models twice, on the notes they asked for and on the random test set.
 
-> Run it yourself: `python labels_lab.py correct`
+> Run it yourself: `python code/labels_lab.py correct`
 
 The correction of section 6, 1,000 times with a known truth. The range should hold it in about 95% of the rounds. Compare its width with that of the human labels alone.
 

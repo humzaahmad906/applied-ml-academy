@@ -180,7 +180,7 @@ Greedy text is easy to test: it must be equal to the target's own, token for tok
 
 But greedy equality says nothing about the replacement rule, because greedy text never needs it. The wrong rule of section 1 would pass. So `check` also builds a toy target with three tokens, whose chances for every three-token text can be worked out exactly. It draws 20,000 texts and compares the counts with those chances. **Write this second test for any sampler you build.**
 
-> Run it yourself: `python speculative_lab.py check` (from `code/`). It needs no data.
+> Run it yourself: `python code/speculative_lab.py check`. It needs no data.
 
 ## 6. Multi-token prediction
 
@@ -291,12 +291,12 @@ vllm serve XiaomiMiMo/MiMo-7B-Base \
 
 **Which scores.** Acceptance rate, tokens per target call, and tokens per second. For greedy text it also counts how many continuations differ from the plain ones.
 
-Run it yourself, from `code/`, with the data and tokenizer of lesson [6.10](../beginner/10-training-loop.md) in `../data`:
+Run it yourself: with the data and tokenizer of lesson [6.10](../beginner/10-training-loop.md) in `data`:
 
 ```bash
-python speculative_lab.py train --layers 6 --out ../runs/target.pt
-python speculative_lab.py train --layers 2 --out ../runs/draft.pt
-python speculative_lab.py lab --target ../runs/target.pt --draft ../runs/draft.pt
+python code/speculative_lab.py train --layers 6 --out runs/target.pt
+python code/speculative_lab.py train --layers 2 --out runs/draft.pt
+python code/speculative_lab.py lab --target runs/target.pt --draft runs/draft.pt
 ```
 
 First look at the texts that differ. It should be none, or very few. One run over five tokens and five runs over one token add numbers in a different order, so the last digits can differ and flip a near tie. One such text is rounding. Many are a bug, most likely in `forget`.

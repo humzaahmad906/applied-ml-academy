@@ -1,9 +1,9 @@
 """Lab for lesson 10.3. Not run on the real workbook yet, only on the invented shop (--toy).
 
-    python repeat_lab.py --toy                      change one suspect at a time, invented shop
-    python repeat_lab.py                            the same on the real data
-    python repeat_lab.py save here.npz              train once and save the predictions
-    python repeat_lab.py compare here.npz there.npz compare two saved runs, e.g. of two machines
+    python code/repeat_lab.py --toy                      change one suspect at a time, invented shop
+    python code/repeat_lab.py                            the same on the real data
+    python code/repeat_lab.py save here.npz              train once and save the predictions
+    python code/repeat_lab.py compare here.npz there.npz compare two saved runs, e.g. of two machines
 
 Needs what shop_lab.py needs. threadpoolctl comes with scikit-learn.
 """

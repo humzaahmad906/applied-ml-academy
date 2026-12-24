@@ -235,7 +235,7 @@ Importance also never says that *changing* the column would change the outcome. 
 
 ## 10. The lab
 
-> Run it yourself: `python trees_lab.py` from the `code/` folder. It uses `paired_range` from [`cross_validation_lab.py`](../code/cross_validation_lab.py) (lesson 4.8).
+> Run it yourself: `python code/trees_lab.py`. It uses `paired_range` from [`cross_validation_lab.py`](../code/cross_validation_lab.py) (lesson 4.8).
 
 **The data.** We generate orders, so we know the true chance that each customer buys. For new customers the log-odds rise with the discount. For returning customers the discount does nothing. The number of visits helps everybody. `page_views` is nearly a copy of `visits`, and two columns are pure noise.
 

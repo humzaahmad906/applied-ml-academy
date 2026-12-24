@@ -1,7 +1,7 @@
 """Lesson 8.27: an agent that starts itself. The scripted part was tried once; it has not been run with a real model yet.
 
-    python proactive_agent.py               # five days with a fake clock and a scripted reader, no key needed
-    python proactive_agent.py --real NAME   # the same days, and a real model reads the notes
+    python code/proactive_agent.py               # five days with a fake clock and a scripted reader, no key needed
+    python code/proactive_agent.py --real NAME   # the same days, and a real model reads the notes
 
 Time is a whole number of hours since Monday 00:00, so five days take no time at all.
 The hires below are invented and labelled by hand. Nothing is sent: messages are rows in a table.

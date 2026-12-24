@@ -219,7 +219,7 @@ One more place to look: `git add` already stores the content of a file. If you s
 
 [`code/make_mess.sh`](../code/make_mess.sh) builds a small repository and causes one accident in it.
 
-> Run it yourself: `bash make_mess.sh 1 ~/git-practice/mess1`, then the same with 2 to 6 and a new folder each time.
+> Run it yourself: `bash code/make_mess.sh 1 ~/git-practice/mess1`, then the same with 2 to 6 and a new folder each time.
 
 Work in the same order each time:
 

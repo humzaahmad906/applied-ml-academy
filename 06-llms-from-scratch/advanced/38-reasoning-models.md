@@ -252,17 +252,17 @@ A 32B model trained on R1's answers with plain supervised learning then beat the
 
 ## 8. The lab
 
-> Run it yourself: `cd 06-llms-from-scratch/code && python reasoning_lab.py vote`
+> Run it yourself: `python code/reasoning_lab.py vote`
 
 Three worlds, and in each one a sample is right 40% of the time: with a single possible mistake, with ten, and with ten plus a trap that catches every sample in 30% of the questions. Follow each voting curve from $n = 1$ to $n = 65$. A falling curve means that the most common answer is a mistake. Rising and then flat below 1 is the sign of shared mistakes. (The command `steps` tests the sampled labels of section 5.)
 
-> Run it yourself: `python reasoning_lab.py best`
+> Run it yourself: `python code/reasoning_lab.py best`
 
 This picks the best of $n$ with four verifiers: one that only guesses, a weak one, a good one, and the good one when 2% of the wrong answers can fool it. The first should stay near 0.4; if not, the code is wrong. If the last two part as $n$ grows, you are watching search find the holes in the judge.
 
 **Your own model.** Take a few hundred questions with known answers, sample 17 answers for each, and save them in the format shown at the top of the script.
 
-> Run it yourself: `python reasoning_lab.py mine answers.jsonl`
+> Run it yourself: `python code/reasoning_lab.py mine answers.jsonl`
 
 | What you see | What to do |
 |---|---|

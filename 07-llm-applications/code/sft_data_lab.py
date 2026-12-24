@@ -1,11 +1,11 @@
 """Training data for a chat model: templates, end tokens, loss masking, copies and leaks.
 
-python sft_data_lab.py             everything: up to 18 short trainings, then the report.
+python code/sft_data_lab.py             everything: up to 18 short trainings, then the report.
                                    Runs already saved in results/sft_runs/ are reused. Delete them to train again.
-python sft_data_lab.py tokens      the token tables only (seconds)
-python sft_data_lab.py data        the checks on the dataset only (seconds)
-python sft_data_lab.py run ARM SEED    one training run, saved in results/sft_runs/
-python sft_data_lab.py report      the tables, from the saved runs
+python code/sft_data_lab.py tokens      the token tables only (seconds)
+python code/sft_data_lab.py data        the checks on the dataset only (seconds)
+python code/sft_data_lab.py run ARM SEED    one training run, saved in results/sft_runs/
+python code/sft_data_lab.py report      the tables, from the saved runs
 """
 import json
 import random

@@ -1,12 +1,12 @@
 """Lesson 5.37: diffusion from scratch. This script has not been run yet,
 except for a short check of the gan command on the CPU.
 
-    python diffusion_lab.py hand              # sums from the lesson, no downloads
-    python diffusion_lab.py library           # our sampler against diffusers, no downloads
-    python diffusion_lab.py points            # 2D points, no downloads
-    python diffusion_lab.py gan               # a GAN on the same points, no downloads
-    python diffusion_lab.py images            # Fashion-MNIST, scored on validation images
-    python diffusion_lab.py images --final    # the same on test images, once, at the end
+    python code/diffusion_lab.py hand              # sums from the lesson, no downloads
+    python code/diffusion_lab.py library           # our sampler against diffusers, no downloads
+    python code/diffusion_lab.py points            # 2D points, no downloads
+    python code/diffusion_lab.py gan               # a GAN on the same points, no downloads
+    python code/diffusion_lab.py images            # Fashion-MNIST, scored on validation images
+    python code/diffusion_lab.py images --final    # the same on test images, once, at the end
 
 Add --quick for a small check that the code works. Needs torch, torchvision and numpy,
 and diffusers for the library check.

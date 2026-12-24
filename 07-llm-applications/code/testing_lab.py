@@ -1,6 +1,6 @@
 """How far can you trust a test score? Measured on real search results.
 
-python testing_lab.py path/to/cranfield-trec-dataset
+python code/testing_lab.py path/to/cranfield-trec-dataset
 """
 import math
 import sys

@@ -4,9 +4,9 @@ The full script has not been run yet. The small functions were checked on toy
 input only: the counts worked by hand in the lesson. The `power` command was
 tried with a handful of repeats, to see that it finishes.
 
-    python parity_lab.py hand       the example from the lesson
-    python parity_lab.py power      how often a check sees a group that got worse
-    python parity_lab.py wrapper    old and new side by side, with a failing new system
+    python code/parity_lab.py hand       the example from the lesson
+    python code/parity_lab.py power      how often a check sees a group that got worse
+    python code/parity_lab.py wrapper    old and new side by side, with a failing new system
 
 Standard library only.
 """

@@ -1,10 +1,10 @@
 """The commands of the final project. Not run with a real model yet; `check` was tried once with scripted models.
 
-python project.py check                                          # no key, no cost: graders, crashes, stop switch, attacks
-python project.py dev --real NAME                                # the tasks of project 1, for choices
-python project.py attack --real NAME --trials 5                  # the notes of lesson 8.19 against the product
-python project.py release --real NAME --read-price 0.10 --write-price 0.50 --failure 2 --ask 0.50        # ONCE
-python project.py serve --real NAME --customer C1 --request "..."       # one job; you are the person who approves
+python code/final_project/project.py check                                          # no key, no cost: graders, crashes, stop switch, attacks
+python code/final_project/project.py dev --real NAME                                # the tasks of project 1, for choices
+python code/final_project/project.py attack --real NAME --trials 5                  # the notes of lesson 8.19 against the product
+python code/final_project/project.py release --real NAME --read-price 0.10 --write-price 0.50 --failure 2 --ask 0.50        # ONCE
+python code/final_project/project.py serve --real NAME --customer C1 --request "..."       # one job; you are the person who approves
 Prices are dollars per million tokens, --failure and --ask are dollars of staff time. All four are only examples.
 """
 import argparse

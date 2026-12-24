@@ -1,6 +1,6 @@
 """Not run yet. Show what a leaking column, a random split and twin rows do to a score.
 
-Usage: python leakage_lab.py data/bank-additional-full.csv
+Usage: python code/leakage_lab.py data/bank-additional-full.csv
 """
 import argparse
 import math

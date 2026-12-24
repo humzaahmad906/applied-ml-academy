@@ -236,7 +236,7 @@ For many series, `AutoETS` in `statsforecast` tries the different versions (addi
 
 **Which score.** MAE, bias, MASE, the ratio to seasonal naive, and a 95% range for the difference in MAE, from blocks of 28 days.
 
-> Run it yourself: `python smoothing_lab.py data/day.csv`
+> Run it yourself: `python code/smoothing_lab.py data/day.csv`
 
 It fits two models at each of 65 origins in plain Python, so give it some time. How to read the result:
 

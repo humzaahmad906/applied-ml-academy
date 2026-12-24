@@ -234,7 +234,7 @@ Store the name of the source with each candidate. If a source breaks, the page m
 
 In real data you never know every item that a user would have liked. So the lab makes up a world where the truth is known. There are 2,000 users, 5,000 items and 100 authors. Each user has a hidden taste, each item a hidden topic and quality, and each user follows about 5 authors. A formula turns these into a true chance that the user likes the item. Each user has seen 400 random items, and the clicks are drawn from those true chances. The system gets only the clicks and the list of followed authors.
 
-> Run it yourself: `python ranking_lab.py`
+> Run it yourself: `python code/ranking_lab.py`
 
 The test takes the 10 best unseen items for each user, by the true chance, and calls them wanted. It reports four numbers: how many are among the candidates, how many are on the page, the sum of the true chances on the page, and the length of the page. Every line is computed in five different worlds. The range runs from the lowest to the highest.
 

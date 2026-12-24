@@ -2,7 +2,7 @@
 
 Tried on toy data only: the hand examples, the checks, and the experiment on invented orders.
 
-Run from the code/ folder: python skew_lab.py
+Run from the course folder: python code/skew_lab.py
 """
 import math
 import sqlite3

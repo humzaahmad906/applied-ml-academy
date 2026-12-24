@@ -1,8 +1,8 @@
 """Lesson 4.23: AR, differencing, MA and seasonal ARIMA. This script has not been run yet.
 
 Usage, from the code/ folder:
-  python arima_lab.py --generated        (made-up series with a known answer, no file needed)
-  python arima_lab.py data/day.csv       (Bike Sharing against lesson 4.22)
+  python code/arima_lab.py --generated        (made-up series with a known answer, no file needed)
+  python code/arima_lab.py data/day.csv       (Bike Sharing against lesson 4.22)
 """
 import sys
 

@@ -3,8 +3,8 @@
 Four optimisers from scratch, a warm-up and cosine schedule, and a fair race
 between the optimisers on a small spiral classifier. NumPy only, no downloads.
 
-    python optimiser_lab.py --check      hand sums, then every rule against torch.optim
-    python optimiser_lab.py              the race (add --schedule constant to compare)
+    python code/optimiser_lab.py --check      hand sums, then every rule against torch.optim
+    python code/optimiser_lab.py              the race (add --schedule constant to compare)
 """
 
 import argparse

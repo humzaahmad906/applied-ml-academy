@@ -1,10 +1,10 @@
 """Release a prompt as a bundle. The lab has not been run as a whole yet, only its small functions on toy input.
 
-python prompt_release_lab.py comma      what the comma does, and which check stops it
-python prompt_release_lab.py edit       a good looking edit against the full test set
-python prompt_release_lab.py swap       the same bundle after the provider changes the model
-python prompt_release_lab.py rollback   how many requests still use the bad bundle
-python prompt_release_lab.py canary     conversations that see two versions (needs canary_lab.py)
+python code/prompt_release_lab.py comma      what the comma does, and which check stops it
+python code/prompt_release_lab.py edit       a good looking edit against the full test set
+python code/prompt_release_lab.py swap       the same bundle after the provider changes the model
+python code/prompt_release_lab.py rollback   how many requests still use the bad bundle
+python code/prompt_release_lab.py canary     conversations that see two versions (needs code/canary_lab.py)
 
 The model is a fake: a few lines that follow the rules in the prompt and copy the style of its example.
 It shows how releases go wrong. It says nothing about how good a real model is.

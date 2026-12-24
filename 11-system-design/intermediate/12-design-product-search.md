@@ -243,7 +243,7 @@ The rule is general: **find the part that everything falls back on, and size tha
 | B beats C clearly in the A/B test | Buy B. The sum in section 6 says the machines pay back easily |
 | The shop has 200,000 products and 50 searches a second | One search engine with both searches built in, and one spare. This lesson is too much |
 
-> Run it yourself: `cd 11-system-design/code && python search_case.py`
+> Run it yourself: `python code/search_case.py`
 
 The script repeats the sums, then moves one guess at a time. Look for the guess with the widest range of cost, and measure that one first.
 

@@ -1,6 +1,6 @@
 """Send steady traffic and count every loss. Tried against a toy server, not in a cluster yet.
 
-    HOST=front.example python load.py 20 60      20 requests per second for 60 seconds
+    HOST=front.example python code/project_k8s/load.py 20 60      20 requests per second for 60 seconds
 
 Runs inside the cluster. It sends on a fixed schedule, opens a new connection for
 each request and never retries. The last line it writes is a JSON summary.

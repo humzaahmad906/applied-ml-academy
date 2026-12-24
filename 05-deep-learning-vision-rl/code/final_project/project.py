@@ -1,11 +1,11 @@
 """Final project: an agent that sees. The training has not been run yet.
 
-python project.py check                                  # no training
-python project.py once --rung pixels --steps 10240       # to see how long a run takes
-python project.py tune --rung coords|pixels|named        # three rates, two tuning seeds
-python project.py final --rung coords|pixels|named       # five runs with the chosen rate
-python project.py test                                   # opens the test pairs, once
-python project.py failures --rung coords|pixels|named    # after the test
+python code/final_project/project.py check                                  # no training
+python code/final_project/project.py once --rung pixels --steps 10240       # to see how long a run takes
+python code/final_project/project.py tune --rung coords|pixels|named        # three rates, two tuning seeds
+python code/final_project/project.py final --rung coords|pixels|named       # five runs with the chosen rate
+python code/final_project/project.py test                                   # opens the test pairs, once
+python code/final_project/project.py failures --rung coords|pixels|named    # after the test
 """
 import argparse
 import copy

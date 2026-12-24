@@ -15,8 +15,7 @@ By the end you will be able to:
 The code is [`code/sampling_lab.py`](../code/sampling_lab.py). The full lab has not been run yet, so this lesson gives no measured results.
 
 ```bash
-cd code
-python sampling_lab.py check      # small tests, no model needed
+python code/sampling_lab.py check      # small tests, no model needed
 ```
 
 ## 1. The best token, again and again
@@ -239,7 +238,7 @@ def filtered_probs(logits, temperature=1.0, top_k=None, top_p=None, min_p=None,
 - **`before`, not the running total.** A token stays if the tokens *above* it do not yet reach $p$. Comparing the total that includes the token itself would drop the one that crosses the line. With $p = 0.5$ and a best token of 0.644, nothing would be left.
 - **On the CPU, with its own generator.** The same seed then gives the same draws on every machine, as long as the scores agree.
 
-`python sampling_lab.py check` tests each rule on our four scores. It also draws 20,000 tokens and compares how often each one came with its chance. Test every sampler this way: a wrong one still produces fluent text.
+`python code/sampling_lab.py check` tests each rule on our four scores. It also draws 20,000 tokens and compares how often each one came with its chance. Test every sampler this way: a wrong one still produces fluent text.
 
 ## 7. The lab: six decoders
 
@@ -255,7 +254,7 @@ def filtered_probs(logits, temperature=1.0, top_k=None, top_p=None, min_p=None,
 
 **Keeping it honest.** Distinct-n falls as a text gets longer, because common words come back. So we compare only texts with the full 96 tokens, and print how many there were. If a decoder often ends early, its row rests on a different and smaller group, so say so when you report it.
 
-> Run it yourself: `python sampling_lab.py --data-dir ../data`
+> Run it yourself: `python code/sampling_lab.py --data-dir data`
 
 Before you look, write down which decoders you expect to be *less* surprising than the real stories, and which more.
 

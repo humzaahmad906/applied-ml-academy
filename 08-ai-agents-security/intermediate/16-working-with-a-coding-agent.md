@@ -261,7 +261,7 @@ A spec is a judge. As in lesson 1.19, we test the judge with code that is wrong 
 2. **`run_examples`** calls the real function with every example and compares.
 3. **`check_diff`** reads the output of `git diff`. It reports files outside the fence, checks that vanished from tests, skipped tests, and an `except` that can hide an error.
 
-> Run it yourself: `python spec_check.py`
+> Run it yourself: `python code/spec_check.py`
 
 It plays the late fee with one right version and five wrong ones, and then a bad diff.
 
@@ -270,7 +270,7 @@ It plays the late fee with one right version and five wrong ones, and then a bad
 
 Then use it on a job of your own:
 
-> Run it yourself: `git diff main...HEAD | python spec_check.py --spec SPEC.md --diff -`
+> Run it yourself: `git diff main...HEAD | python code/spec_check.py --spec SPEC.md --diff -`
 
 No message does not mean that the change is good. It means that you can spend your time on the harder questions. `--function` runs the code, so use the box of 8.15 if nobody has read it.
 

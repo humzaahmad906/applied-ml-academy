@@ -15,10 +15,9 @@ By the end you will be able to:
 The code is [`code/lora_lab.py`](../code/lora_lab.py). It has not been run yet, so this lesson has sums you can check by hand and no measured results. Section 7 marks their place.
 
 ```bash
-cd code
 pip install torch transformers datasets numpy peft
-python lora_lab.py check    # the layer against hand sums and peft
-python lora_lab.py          # everything, with 16 training runs
+python code/lora_lab.py check    # the layer against hand sums and peft
+python code/lora_lab.py          # everything, with 16 training runs
 ```
 
 ## 1. A model that does not fit
@@ -263,7 +262,7 @@ Take the list of names *before* you replace anything, or you will find the linea
 
 ### How to know it is right
 
-`python lora_lab.py check` tests three things:
+`python code/lora_lab.py check` tests three things:
 
 1. **The hand example.** Automatic gradients must give $(-6, 6)$ and $(0, 0)$, then a loss of 0.0784, then $-0.1344$ twice.
 2. **The merge.** A network must give the same output before and after merging.
@@ -285,7 +284,7 @@ There are two questions. How much rank does this task need? And is the change of
 
 Then comes the test that matters most. We cut the full update down to its best $r$ pieces, put it back in the model, and score that model. Squared size is not usefulness. A small piece may carry the thing you care about, such as writing the end token.
 
-> Run it yourself: `python lora_lab.py | tee results/lora_lab.txt` (from `code/`)
+> Run it yourself: `python code/lora_lab.py | tee results/lora_lab.txt`
 
 ### How to read what you get
 

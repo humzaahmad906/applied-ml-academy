@@ -4,11 +4,11 @@ What was tried: `sums` was run, and `compare`, `depth` and `leak` were each star
 --quick to see that they finish. The full lab has not been run, and the PyTorch Geometric
 model in `library` has not been run at all.
 
-python graph_lab.py sums             # the hand sums of the lesson, no training
-python graph_lab.py compare          # tables against graph networks in three worlds
-python graph_lab.py depth            # what many rounds of messages do
-python graph_lab.py leak             # labels that arrive through the neighbours
-python graph_lab.py library          # the same network in PyTorch Geometric
+python code/graph_lab.py sums             # the hand sums of the lesson, no training
+python code/graph_lab.py compare          # tables against graph networks in three worlds
+python code/graph_lab.py depth            # what many rounds of messages do
+python code/graph_lab.py leak             # labels that arrive through the neighbours
+python code/graph_lab.py library          # the same network in PyTorch Geometric
 Add --quick for a short trial with one graph and few epochs.
 """
 import argparse
@@ -304,7 +304,7 @@ def library(epochs):
         from torch_geometric.loader import NeighborLoader
         from torch_geometric.nn import SAGEConv
     except ImportError as error:
-        raise SystemExit("pip install torch_geometric pyg_lib (see the PyG install page "
+        raise SystemExit("uv pip install torch_geometric pyg_lib (see the PyG install page "
                          f"for the wheel that fits your PyTorch): {error}")
 
     class Net(nn.Module):

@@ -211,10 +211,9 @@ The second one hides a trap. With its default `early_stopping="auto"`, it sets a
 Put `online_retail_II.xlsx` from the UCI page into `10-mlops/code/data/`, and add `data/` to your `.gitignore`.
 
 ```bash
-cd 10-mlops/code
 pip install numpy pandas scikit-learn pyarrow openpyxl
-python shop_lab.py --toy     # an invented shop, to see that everything works
-python shop_lab.py           # the real one
+python code/shop_lab.py --toy     # an invented shop, to see that everything works
+python code/shop_lab.py           # the real one
 ```
 
 **What is compared.** Two ways of testing the same three predictors (baseline, logistic regression, boosting). In the *random split*, 20% of the rows of the training weeks are held out at random. In the *time split*, the models learn from all training weeks and are scored on the five validation weeks.
@@ -223,7 +222,7 @@ python shop_lab.py           # the real one
 
 The script also shows the share of scored rows whose customer has a training row less than 30 days away. In the time split it must be exactly zero. If it is not, the gap is wrong.
 
-> Run it yourself: `python shop_lab.py`
+> Run it yourself: `python code/shop_lab.py`
 
 **How to read it.**
 

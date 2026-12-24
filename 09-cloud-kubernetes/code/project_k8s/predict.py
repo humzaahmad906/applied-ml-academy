@@ -1,8 +1,8 @@
 """Predict placement and replicas before you apply. Checked on toy input; no cluster was used yet.
 
-    python predict.py                       replicas for the load in the lesson
-    python predict.py --rate 30 --cost-ms 60
-    python predict.py --cluster             also read the nodes and predict where pods go
+    python code/project_k8s/predict.py                       replicas for the load in the lesson
+    python code/project_k8s/predict.py --rate 30 --cost-ms 60
+    python code/project_k8s/predict.py --cluster             also read the nodes and predict where pods go
 
 It uses the scheduler from lesson 9.20 and the autoscaler rule from lesson 9.21.
 """

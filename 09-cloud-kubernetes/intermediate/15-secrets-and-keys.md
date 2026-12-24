@@ -197,7 +197,7 @@ That is about 1 in 8.6 billion, and $2^{32}$ is also the limit that [NIST sets](
 
 The wrapped key carries the number of the master key version that made it. `rotate()` adds a version and keeps the old ones, so old envelopes still open. `rewrap()` moves one data key to the current version, inside the service.
 
-> Run it yourself: `python envelope_lab.py`
+> Run it yourself: `python code/envelope_lab.py`
 
 The script encrypts five objects, damages one, swaps two, rotates, moves all but one to the new version, and destroys the old version. Read `check()` line by line and predict each result. The last check matters most: the forgotten object is lost for good.
 

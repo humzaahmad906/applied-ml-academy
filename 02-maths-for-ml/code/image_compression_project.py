@@ -2,9 +2,9 @@
 
 Lesson 2.27. Needs numpy, scikit-learn and Pillow.
 Usage:
-  python image_compression_project.py check
-  python image_compression_project.py grey
-  python image_compression_project.py report china.jpg --target 30
+  python code/image_compression_project.py check
+  python code/image_compression_project.py grey
+  python code/image_compression_project.py report china.jpg --target 30
 """
 import argparse
 import io

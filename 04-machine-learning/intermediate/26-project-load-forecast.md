@@ -34,7 +34,7 @@ A new forecast is made once a week.
 
 `known_widths` calls `conformal_width` from lesson 4.25 for each step, with only the errors that were known at that time.
 
-The data is [ElectricityLoadDiagrams20112014](https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014) from UCI (CC BY 4.0, page checked on 2026-12-23). It holds the load of 370 clients every 15 minutes. The text file is 678 MB, so give the first step some time and memory. Download the zip file from that page and put `LD2011_2014.txt` in `code/data/`.
+The data is [ElectricityLoadDiagrams20112014](https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014) from UCI (CC BY 4.0, page checked on 2026-12-23). It holds the load of 370 clients every 15 minutes. The text file is 678 MB, so give the first step some time and memory. Download the zip file from that page and put `LD2011_2014.txt` in `data/`.
 
 ## Step 1: Write the pass mark first
 
@@ -55,9 +55,8 @@ There is a second way to finish well. If no method beats seasonal naive on the d
 ## Step 2: Prepare the data
 
 ```bash
-cd code/project_load
 pip install numpy pandas scikit-learn statsmodels
-python prepare.py ../data/LD2011_2014.txt
+python code/project_load/prepare.py data/LD2011_2014.txt
 ```
 
 Four decisions are hidden in this short script.
@@ -113,7 +112,7 @@ What is left out? The weather, because nobody knows it 28 days ahead. Public hol
 
 ## Step 5: Compare on the development dates
 
-> Run it yourself: `python project.py dev`
+> Run it yourself: `python code/project_load/project.py dev`
 
 This makes 52 forecasts with each method, prints one block per method, and saves the choice in `settings.json`.
 
@@ -172,7 +171,7 @@ The script prints the cost with and without the margin, for every method. If the
 
 When you are happy with the choice, stop. Then:
 
-> Run it yourself: `python project.py locked`
+> Run it yourself: `python code/project_load/project.py locked`
 
 The script reads the choice from `settings.json`, makes the ten forecasts, prints each line of the pass mark, and writes `locked.json`. If that file exists, it refuses to run again.
 

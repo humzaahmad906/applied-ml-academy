@@ -217,7 +217,7 @@ def hook(module, inputs):
 
 Without `clone()` you may overwrite a stored run. And a hook that is never removed keeps patching every later run, so the script removes its hooks in a `finally` block.
 
-> Run it yourself: `python probe_lab.py check`
+> Run it yourself: `python code/probe_lab.py check`
 
 This checks the hand sums, and that patching a head with its *own* output changes nothing. Every line should start with `ok`.
 
@@ -244,7 +244,7 @@ We tried these three parts only as short runs with one seed, so there are no sco
 
 The made-up language has 256 words in 4 hidden classes. The class of a word mostly decides the class of the next. The model sees only words.
 
-> Run it yourself: `python probe_lab.py probe`
+> Run it yourself: `python code/probe_lab.py probe`
 
 It probes every depth, before and after training, with a linear probe and with a small network. A guess gets 0.25.
 
@@ -256,7 +256,7 @@ It probes every depth, before and after training, with a linear probe and with a
 
 The model sees different random symbols, and then the same symbols again. In the second copy it can know the answer. The distance between the copies varies during training.
 
-> Run it yourself: `python probe_lab.py patch`
+> Run it yourself: `python code/probe_lab.py patch`
 
 The first lines are the lens. If it is right only at the last depth, the answer is not in the form of the head before that.
 
@@ -267,7 +267,7 @@ Then come two changes, both in the *first* copy. "Answer" changes the symbol tha
 
 Now keep the distance the same during training:
 
-> Run it yourself: `python probe_lab.py patch --distance fixed`
+> Run it yourself: `python code/probe_lab.py patch --distance fixed`
 
 This model can also learn "look 15 places back", without reading any symbol. If the address change makes no difference to the score, that is what happened, and there is no induction head. The script then prints no shares, because it would divide by almost 0. Both models copy, and only the test tells them apart.
 
@@ -275,7 +275,7 @@ This model can also learn "look 15 places back", without reading any symbol. If 
 
 The data is a sum of a few out of 128 known directions in 32 dimensions. One SAE is trained fully. In the other, the directions stay random.
 
-> Run it yourself: `python probe_lab.py sae`
+> Run it yourself: `python code/probe_lab.py sae`
 
 - `explained` is the share of the variance that comes back. If it is close for both SAEs, it cannot tell you whether features were found.
 - `found` is the share of true features that have a column with a cosine above 0.9. For random directions it should be about 0. You can compute this only because we made the data.

@@ -354,7 +354,7 @@ At work, use [`graphlib.TopologicalSorter`](https://docs.python.org/3/library/gr
 
 ## 10. Lab
 
-> Run it yourself: `uv run trees_and_tables_lab.py` in the `code` folder
+> Run it yourself: `uv run code/trees_and_tables_lab.py`
 
 - **Part 2** builds search trees from 100, 200 and 400 keys, once in order and once shuffled, and prints the height. See which height doubles with the data. The other one depends on the shuffle, so change the seed and look again.
 - **Part 5** packs a single 3 GB file into 6 GB with the right loop and with the wrong one.

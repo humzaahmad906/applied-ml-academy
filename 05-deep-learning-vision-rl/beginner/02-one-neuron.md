@@ -17,8 +17,7 @@ By the end you will be able to:
 The code is in [`code/neuron_lab.py`](../code/neuron_lab.py). It uses NumPy, and PyTorch only to check our sums.
 
 ```bash
-cd code
-pip install numpy torch
+uv pip install numpy torch
 ```
 
 ## 1. The problem
@@ -247,7 +246,7 @@ loss_fn = nn.BCEWithLogitsLoss()
 
 The first lab copies our pencil weights into this network, to compare the outputs with our table. It also lets PyTorch compute the slopes for the step in section 2.
 
-> Run it yourself: `python neuron_lab.py hand`
+> Run it yourself: `python code/neuron_lab.py hand`
 
 Compare the printed slopes with 1.462, 0.731 and 0.731. If they differ, one of us has the maths wrong.
 
@@ -257,7 +256,7 @@ Compare the printed slopes with 1.462, 0.731 and 0.731. If they differ, one of u
 
 We make 100 points around each of the four corners, with a little random spread, and label them in two ways. With **AND**, only the corner $(1, 1)$ is a yes. With **XOR**, B and C are. The test points are drawn separately from the training points.
 
-> Run it yourself: `python neuron_lab.py neuron`
+> Run it yourself: `python code/neuron_lab.py neuron`
 
 It prints the accuracy on the test points for five seeds, with a 95% range (lesson [7.5](../../07-llm-applications/beginner/05-build-the-test-first.md)), next to the **majority baseline**: the score you get by always giving the most common label. That is 0.75 for AND, because three corners out of four are a no, and 0.5 for XOR.
 
@@ -269,7 +268,7 @@ It prints the accuracy on the test points for five seeds, with a 95% range (less
 
 Two hidden units are enough, as our pencil showed. So let us start from random weights and see how often training finds such a solution.
 
-> Run it yourself: `python neuron_lab.py starts`
+> Run it yourself: `python code/neuron_lab.py starts`
 
 For 1, 2, 4 and 8 hidden units it trains 200 networks on the four corners. They differ only in their random start. The score is the share of networks that end with all four answers right. There is no test set, on purpose: we ask whether training can find an answer that we know exists.
 

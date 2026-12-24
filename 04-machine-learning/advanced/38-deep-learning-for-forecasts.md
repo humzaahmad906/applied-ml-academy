@@ -163,7 +163,7 @@ For a truth of 50 and the forecasts 40, 46 and 60 at the levels 0.1, 0.5 and 0.9
 
 The lab makes up shops. Each has its own size, its own version of a common weekday pattern and a slow drift. Planned offers last three days and lift sales by 60%. On the day after, sales dip by 30%. It cannot tell you which method is best on your data.
 
-> Run it yourself: `python neural_forecast_lab.py check`, then `python neural_forecast_lab.py` (from `code/`)
+> Run it yourself: `python code/neural_forecast_lab.py check`, then `python code/neural_forecast_lab.py`
 
 It runs twice, with 3 shops and with 60, and compares:
 
@@ -185,7 +185,7 @@ The score is MASE from lesson 4.21. The ranges come from `paired_range` with the
 
 ### Real data
 
-> Run it yourself: `python neural_forecast_lab.py --electricity data/LD2011_2014.txt`
+> Run it yourself: `python code/neural_forecast_lab.py --electricity data/LD2011_2014.txt`
 
 This uses the 20 clients of lesson 4.24, up to September 2014, without a plan. The last three months stay locked for the project. This run has not been tried, only the generated one.
 

@@ -274,7 +274,7 @@ Small copies have a second use. If a table is a simple pattern plus noise, the p
 
 The score is the mean squared error over all entries. Everything is repeated with 20 random seeds, and the script prints the mean, the lowest and the highest.
 
-> Run it yourself: `python svd_lab.py`
+> Run it yourself: `python code/svd_lab.py`
 
 How to read it:
 

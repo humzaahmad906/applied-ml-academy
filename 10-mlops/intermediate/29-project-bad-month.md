@@ -45,11 +45,7 @@ There is one trick. The night job may also promote a **healthy** model. So "ther
 | `psi`, `make_edges` | [10.24](24-drift.md) | how far each feature moved |
 | `closed`, `add_labels` | [10.25](25-late-labels.md) | the score of old lists |
 
-Put the workbook at `code/data/online_retail_II.xlsx`, as in lesson 10.1. All commands run from one folder:
-
-```bash
-cd 10-mlops/code/project_bad_month
-```
+Put the workbook at `data/online_retail_II.xlsx`, as in lesson 10.1. All commands run from one folder:
 
 ## Step 1: Fix the pass mark
 
@@ -84,7 +80,7 @@ Speed passes, and calm passes with nothing to spare. But the list of 26 Septembe
 ## Step 2: Set your limits on quiet weeks
 
 ```bash
-python replay.py quiet
+python code/project_bad_month/replay.py quiet
 ```
 
 This prints eight signals for each of the ten validation and test Mondays, when no fault was injected. It also shows any rule of `check_orders` that breaks in a quiet week.
@@ -124,7 +120,7 @@ This is why `check_orders` compares each product with its own usual price and co
 Commit `limits.json`. Then:
 
 ```bash
-python replay.py start
+python code/project_bad_month/replay.py start
 ```
 
 This trains the first model, registers it as `champion`, copies your limits, and draws the faults from a random seed. The plan goes into `run/plan.sealed`. The text is only scrambled, so do not open it. The script keeps a hash of the file and stops if somebody changes it.
@@ -132,7 +128,7 @@ This trains the first model, registers it as `champion`, copies your limits, and
 ## Step 4: Live through ten Mondays
 
 ```bash
-python replay.py monday
+python code/project_bad_month/replay.py monday
 ```
 
 The report has four parts: the raw lines, the model, what moved, and the newest week with closed labels. The data as it stands on that Monday, and nothing later, is saved in `run/seen.parquet`. Look for yourself as long as you like.
@@ -140,7 +136,7 @@ The report has four parts: the raw lines, the model, what moved, and the newest 
 Then decide:
 
 ```bash
-python replay.py decide send --note "check clean, two PSI values up, same as last October"
+python code/project_bad_month/replay.py decide send --note "check clean, two PSI values up, same as last October"
 ```
 
 There are four decisions, and you may add causes with `--cause`:
@@ -210,7 +206,7 @@ And `wrong_model` damages no row at all. The features were right, and only the a
 For every week you have three choices:
 
 ```bash
-python replay.py training --rebuild 2011-10-17 --leave-out 2011-10-24
+python code/project_bad_month/replay.py training --rebuild 2011-10-17 --leave-out 2011-10-24
 ```
 
 - **Keep** the rows as they were served. This is the default. Labels always come from today's data, with all repairs in it.
@@ -222,7 +218,7 @@ Why not simply rebuild all ten? In this replay that would work. In a real shop, 
 ## Step 6: Open the envelope
 
 ```bash
-python replay.py score
+python code/project_bad_month/replay.py score
 ```
 
 It prints the hidden plan, your ten decisions with the number of wrong names on each list, the training weeks that were broken or lost, and the four lines of the pass mark.
@@ -231,7 +227,7 @@ It prints the hidden plan, your ten decisions with the number of wrong names on 
 
 If you missed a fault, write its note now and run `score` again. The first line stays failed.
 
-> Run it yourself: `python replay.py quiet`, then fill in `limits.json`, then `start`, ten times `monday` and `decide`, then `training` and `score`.
+> Run it yourself: `python code/project_bad_month/replay.py quiet`, then fill in `limits.json`, then `start`, ten times `monday` and `decide`, then `training` and `score`.
 
 ### How to read the outcome
 

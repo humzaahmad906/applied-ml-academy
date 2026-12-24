@@ -1,11 +1,11 @@
 """Lab for lesson 8.33. The parts coin and copy were run once as a short check. The parts canary and
 member have not been run as a whole yet; only their small functions were tried on toy input.
 
-python privacy_lab.py                 # all four parts
-python privacy_lab.py --part canary   # does a repeated secret stick, and does removing copies help?
-python privacy_lab.py --part member   # can we tell training mails from fresh ones, or only their topic?
-python privacy_lab.py --part coin     # a survey in which no single answer can be trusted
-python privacy_lab.py --part copy     # how well can a toy score of our own be copied from its answers?
+python code/privacy_lab.py                 # all four parts
+python code/privacy_lab.py --part canary   # does a repeated secret stick, and does removing copies help?
+python code/privacy_lab.py --part member   # can we tell training mails from fresh ones, or only their topic?
+python code/privacy_lab.py --part coin     # a survey in which no single answer can be trusted
+python code/privacy_lab.py --part copy     # how well can a toy score of our own be copied from its answers?
 
 Standard library only. Every name, code and mail is invented.
 """

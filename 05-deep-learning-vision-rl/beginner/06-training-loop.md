@@ -325,7 +325,7 @@ At work you will also meet PyTorch Lightning, or the `Trainer` class in Hugging 
 
 **Score:** test accuracy. For each image we take the share of seeds that got it right, subtract linear from MLP image by image, and resample the images to get a 95% range. This paired comparison (7.5) covers the luck of *which images* are in the test set. It does not cover the luck of the seed, so read the accuracies per seed next to it.
 
-> Run it yourself: `python training_lab.py --quick`, then `python training_lab.py`. Use the quick one only to see that everything works.
+> Run it yourself: `python code/training_lab.py --quick`, then `python code/training_lab.py`. Use the quick one only to see that everything works.
 
 **How to read it:**
 

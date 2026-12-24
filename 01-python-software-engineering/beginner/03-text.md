@@ -176,7 +176,7 @@ The other direction is louder. In Latin-1, `é` is the single byte 233, which is
 
 Do not "fix" such an error by telling Python to ignore it. That throws characters away. Find out which encoding the file was written in. When you write a file yourself, always say UTF-8. Lesson 1.8 ([Files, one line at a time](08-files-and-iterators.md)) shows where to put it.
 
-> Run it yourself: from the `code/` folder, `uv run text_lab.py`
+> Run it yourself: `uv run code/text_lab.py`
 
 Look at parts 1 and 2. The list of byte numbers should match your sums. The next line shows the same bytes under the wrong rule: count its characters and say why there is one more than in the word.
 
@@ -265,7 +265,7 @@ A first version is not finished when it handles good input. Try bad input:
 
 The last two rows are the ones to fear. A typing mistake becomes a believable amount, and nobody is told. To refuse them we need decisions (lesson 1.4) and a way to report an error (lesson 1.7). In project 1.9 `parse_amount` gets both. Until then we know exactly where it is weak, which is far better than believing that it works.
 
-> Run it yourself: `uv run text_lab.py`, parts 3 to 6
+> Run it yourself: `uv run code/text_lab.py`, parts 3 to 6
 
 In part 4, compare the plain line with the `repr` line and find both unwanted characters. In part 5, check the numbers against the two tables above. In part 6, the points should stand in one column. If they do not, count the characters of the crooked line.
 

@@ -1,7 +1,7 @@
 """Not run yet as a whole: gradient descent, the 2 / curvature limit, and feature scaling.
 
-python gradient_descent_lab.py          # hand checks first, then the lab
-python gradient_descent_lab.py check    # only the hand checks
+python code/gradient_descent_lab.py          # hand checks first, then the lab
+python code/gradient_descent_lab.py check    # only the hand checks
 
 pip install numpy
 """

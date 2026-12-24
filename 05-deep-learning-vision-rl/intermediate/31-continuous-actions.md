@@ -164,7 +164,7 @@ $$
 
 At $u = 10$ this is about $-18.6$.
 
-> Run it yourself: `python sac_lab.py sums`
+> Run it yourself: `python code/sac_lab.py sums`
 
 It repeats the sums of sections 2 to 5 and prints both ways to write the correction.
 
@@ -218,7 +218,7 @@ After each step in the world, the loop draws one batch from the buffer and makes
 
 The small class `Pendulum` uses the equations of the Gymnasium version, so the lab needs no extra package.
 
-> Run it yourself: `python sac_lab.py one`
+> Run it yourself: `python code/sac_lab.py one`
 
 It trains one agent and prints a test score every 2,000 steps. Rewards are never positive, so a score closer to 0 is better. Watch the entropy: it should drift toward the target of $-1$.
 
@@ -233,7 +233,7 @@ model.learn(total_timesteps=20_000)
 
 By default it tunes the temperature itself (`ent_coef="auto"`), and it accepts only continuous actions.
 
-> Run it yourself: `pip install gymnasium stable-baselines3`, then `python sac_lab.py library`
+> Run it yourself: `uv pip install gymnasium stable-baselines3`, then `python code/sac_lab.py library`
 
 ## 8. The lab: which repair does the work?
 
@@ -250,7 +250,7 @@ SAC adds two things to DDPG: twin critics and the entropy term. Comparing only t
 
 The first is close to DDPG, but keeps no slow copy of the actor. The second is not full TD3, because two repairs from section 3 are missing.
 
-> Run it yourself: `python sac_lab.py compare`
+> Run it yourself: `python code/sac_lab.py compare`
 
 **What keeps it honest.** Each agent tries the same three learning rates on two tuning seeds. Five new seeds give the score. The test is 50 episodes from starts that training never used. The four replay agents see 20,000 steps each. PPO gets that budget once, and then ten times as much. It trains with its own settings, $\gamma = 0.95$ and rewards divided by 10, and is tested on the same full rewards. The script also prints the seconds per run.
 

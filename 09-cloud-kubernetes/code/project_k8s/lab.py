@@ -1,8 +1,8 @@
 """Helpers for project 9.27. The pure parts were checked; no cluster was used yet.
 
-    python lab.py up            apply the base, train v1, start both versions and the gateway
-    python lab.py split 90 10   send 90% to v1 and 10% to v2
-    python lab.py load 20 60    20 requests per second for 60 seconds, then the summary
+    python code/project_k8s/lab.py up            apply the base, train v1, start both versions and the gateway
+    python code/project_k8s/lab.py split 90 10   send 90% to v1 and 10% to v2
+    python code/project_k8s/lab.py load 20 60    20 requests per second for 60 seconds, then the summary
 
 Every command goes to the kind cluster "ama", whatever your current context is.
 """

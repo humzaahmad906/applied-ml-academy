@@ -21,9 +21,8 @@ This lesson is about getting values out of documents, and about noticing when th
 The lab is [`code/documents_lab.py`](../code/documents_lab.py). Its main experiment has not been run yet, so this lesson contains no measured results. The receipt in the examples is invented.
 
 ```bash
-cd code
 pip install torch torchvision transformers datasets pillow numpy pytesseract
-python documents_lab.py toy       # the invented receipt, no downloads
+python code/documents_lab.py toy       # the invented receipt, no downloads
 ```
 
 You also need the Tesseract program itself. See its [installation page](https://tesseract-ocr.github.io/tessdoc/Installation.html).
@@ -276,7 +275,7 @@ The last two are controls. If a way does badly with Tesseract and well with the 
 
 **The score.** For each way: the five boxes for each field, precision, recall, and answers without usable JSON. An unusable answer counts as all fields missing. For the comparison we take the share of printed fields that are right on each receipt, and resample receipts with `bootstrap_diff`. Invented fields get their own range.
 
-> Run it yourself: `python documents_lab.py run --split test`
+> Run it yourself: `python code/documents_lab.py run --split test`
 
 **How to read the result.**
 

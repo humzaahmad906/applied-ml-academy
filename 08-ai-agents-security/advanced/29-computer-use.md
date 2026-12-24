@@ -177,7 +177,7 @@ It then changes the screen, one change at a time:
 - the buttons have icons and no names
 - the buttons are drawn on a canvas
 
-> Run it yourself: `python screen_lab.py`
+> Run it yourself: `python code/screen_lab.py`
 
 Before you run it, fill in a table with your own guesses: right, nothing happened, refused, or wrong action. One case by hand. After the move, Extend covers 780 to 804 and Cancel covers 808 to 832. The old point is at 820. What does it hit?
 
@@ -192,19 +192,19 @@ These ways are scripts that always aim at the right place. They show which *chan
 
 **How precise must the aim be?** The second part is a **simulation**. It draws clicks around the true centre from a bell curve, with an error that we choose. It does this for the full screenshot and for the zoomed one.
 
-> Run it yourself: `python screen_lab.py --aim`
+> Run it yourself: `python code/screen_lab.py --aim`
 
 Find the error at which wrong actions begin, and how far zooming moves that point. Then measure your own model: show it 50 screenshots with known buttons, and note how far each answer is from the centre. Real errors need not follow a bell curve. A model may be exact most of the time and far away now and then, and zooming helps little against that.
 
 **A real browser.** The same two buttons on a small local page, in a browser without a window and without a network:
 
-> Run it yourself: `python screen_lab.py --browser`
+> Run it yourself: `python code/screen_lab.py --browser`
 
 It needs `pip install playwright` and `playwright install chromium`. Playwright recommends [finding elements by role and name](https://playwright.dev/python/docs/locators), and it is strict: an action on a locator with several matches raises an error. Before a click it also [waits until the element is visible, stands still and would really receive the click](https://playwright.dev/python/docs/actionability). A raw `mouse.click(x, y)` has none of this. The script moves the buttons and shows what each way did.
 
 **A real model.** It works the toy screen through the tree, five times for each change. Every click passes a stand-in for a person, who refuses the wrong button.
 
-> Run it yourself: `python screen_lab.py --real NAME`
+> Run it yourself: `python code/screen_lab.py --real NAME`
 
 - **Right, with no refused clicks:** the model read the screen correctly.
 - **Refused clicks:** without the person, this would have been harm. Count them, even if the run ended well.

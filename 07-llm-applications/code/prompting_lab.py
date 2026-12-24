@@ -1,12 +1,12 @@
 """NOT RUN YET with a real model. Build prompts from parts, run each on the same messages, compare them in pairs.
 
-python prompting_lab.py maths            # the hand sums of the lesson, no model needed
-python prompting_lab.py leaks            # are any messages in two sets? no model needed
-python prompting_lab.py show rules       # print one full prompt, no model needed
-python prompting_lab.py dev --toy        # test the harness with keyword rules in place of a model
-python prompting_lab.py dev              # every variant on the development messages (3 GB model)
-python prompting_lab.py order            # the same examples in five different orders
-python prompting_lab.py final rules      # one chosen variant against "plain", once, on the final messages
+python code/prompting_lab.py maths            # the hand sums of the lesson, no model needed
+python code/prompting_lab.py leaks            # are any messages in two sets? no model needed
+python code/prompting_lab.py show rules       # print one full prompt, no model needed
+python code/prompting_lab.py dev --toy        # test the harness with keyword rules in place of a model
+python code/prompting_lab.py dev              # every variant on the development messages (3 GB model)
+python code/prompting_lab.py order            # the same examples in five different orders
+python code/prompting_lab.py final rules      # one chosen variant against "plain", once, on the final messages
 
 pip install torch transformers numpy
 

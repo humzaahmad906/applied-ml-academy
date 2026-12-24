@@ -1,14 +1,14 @@
 """Not run yet. The steps of the final project, one command each, in this order.
 
 pip install numpy torch transformers sentence-transformers
-python project.py dev-v2.0.json search                             # step 2: choose a search
-python project.py dev-v2.0.json dev --search bm25 --name base      # step 3: the plain product, development questions
-python project.py dev-v2.0.json decide --name base --prompts 1 --examples 0        # step 4: tune or not
-python project.py train-v2.0.json examples                         # step 5, only if the rule says so
-python project.py dev-v2.0.json dev --search bm25 --name tuned --model path/to/merged
-python project.py dev-v2.0.json compare --name base --new tuned
-python project.py dev-v2.0.json test --search bm25 --name base     # step 6: ONCE
-python project.py dev-v2.0.json ask --search bm25 --question "..." # step 7: the product, with its log
+python code/final_project/project.py dev-v2.0.json search                             # step 2: choose a search
+python code/final_project/project.py dev-v2.0.json dev --search bm25 --name base      # step 3: the plain product, development questions
+python code/final_project/project.py dev-v2.0.json decide --name base --prompts 1 --examples 0        # step 4: tune or not
+python code/final_project/project.py train-v2.0.json examples                         # step 5, only if the rule says so
+python code/final_project/project.py dev-v2.0.json dev --search bm25 --name tuned --model path/to/merged
+python code/final_project/project.py dev-v2.0.json compare --name base --new tuned
+python code/final_project/project.py dev-v2.0.json test --search bm25 --name base     # step 6: ONCE
+python code/final_project/project.py dev-v2.0.json ask --search bm25 --question "..." # step 7: the product, with its log
 """
 import argparse
 import json

@@ -155,7 +155,7 @@ total = total + 300
 
 `+` builds a new list from two old ones, and then the label moves. `+=` on a list adds to the existing list, so every alias sees it. The type of the object decides, not the sign.
 
-> Run it yourself: from the `code/` folder, `uv run names_and_objects.py`
+> Run it yourself: `uv run code/names_and_objects.py`
 
 Look at parts 1 to 3 of what it prints. Before each line, say whether an object changed or a label moved. In part 2, compare the two `id` numbers: different numbers mean two objects, even though the lists are equal.
 
@@ -222,7 +222,7 @@ A float keeps 53 binary digits, counted from the first 1, and rounds the rest aw
 
 **19.99 × 100.** The float for 19.99 is a little below 19.99. Times 100, we get slightly less than 1999. And `int()` does not round. It **cuts off** everything behind the point. A number just below 1999 becomes 1998. The cut turned a tiny storage error into a whole cent.
 
-> Run it yourself: `uv run names_and_objects.py`, parts 4 and 5
+> Run it yourself: `uv run code/names_and_objects.py`, parts 4 and 5
 
 `Decimal(0.1)` in the script shows the exact value inside a float. For each stored value, ask whether it lies above or below the number you typed. That tells you which way `int()` or `==` will go wrong.
 

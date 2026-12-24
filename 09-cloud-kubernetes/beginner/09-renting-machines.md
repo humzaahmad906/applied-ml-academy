@@ -243,7 +243,7 @@ For 30-minute pieces, $s = 32$, so this is $120 \times 1.0513 \times 0.3056 = 38
 
 ### The experiment
 
-> Run it yourself: `python spot_lab.py`
+> Run it yourself: `python code/spot_lab.py`
 
 It compares nine intervals, with 2,000 simulated runs each. The test is fair: run number 17 meets the same moments of interruption for every interval.
 

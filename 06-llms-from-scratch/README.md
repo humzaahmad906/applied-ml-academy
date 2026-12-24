@@ -15,7 +15,7 @@
 | Start here | [Choose a level](#levels) |
 | Size | 41 lessons in 3 levels, 4 of them projects |
 | Level | Beginner, Intermediate, Advanced |
-| Before you start | Python, [course 2](../02-maths-for-ml/README.md) and lessons 5.2 to 5.21 of [course 5](../05-deep-learning-vision-rl/README.md). The page of each level says what it needs |
+| Before you start | Python, [course 2](../02-maths-for-ml/README.md) and lessons 5.2 to 5.7 and 5.15 to 5.18 of [course 5](../05-deep-learning-vision-rl/README.md). The page of each level says what it needs |
 | Tools used | PyTorch, NumPy, regex. Transformers for a few checks |
 | Code | [code/](code/) |
 

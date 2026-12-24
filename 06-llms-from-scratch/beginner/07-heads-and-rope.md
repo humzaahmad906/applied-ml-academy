@@ -21,9 +21,8 @@ By the end you will be able to:
 The code is [`code/rope_lab.py`](../code/rope_lab.py). It needs only PyTorch, and no GPU.
 
 ```bash
-cd code
-python rope_lab.py checks      # the hand example and the tests
-python rope_lab.py lookback    # three ways to mark positions, on a small task
+python code/rope_lab.py checks      # the hand example and the tests
+python code/rope_lab.py lookback    # three ways to mark positions, on a small task
 ```
 
 ## 1. One head can only blend
@@ -212,7 +211,7 @@ assert not torch.allclose(near, q @ k.T)
 
 Shift all positions by 1,000, and no score may move. The last line makes sure that `rope` does something: a function that returned its input unchanged would pass the shift test.
 
-> Run it yourself: `python rope_lab.py checks`. Then change one sign in `rope` and see which tests notice.
+> Run it yourself: `python code/rope_lab.py checks`. Then change one sign in `rope` and see which tests notice.
 
 ### Two traps in real code
 
@@ -282,7 +281,7 @@ PI is called `"linear"` there, and `"dynamic"` is the NTK-aware kind. For a publ
 
 **What we compare.** No positions, learned positions, and RoPE, with three seeds each. We report the accuracy inside the training length and beyond it separately, on the same test texts. The learned table has 256 rows, but rows 64 to 255 are never trained. For RoPE, we then change the speeds with PI, NTK-aware scaling and YaRN, for $s = 4$, **without** any extra training.
 
-> Run it yourself: `python rope_lab.py lookback`. Each line shows the accuracy inside the training length, then beyond it. Guessing gives $1/32$.
+> Run it yourself: `python code/rope_lab.py lookback`. Each line shows the accuracy inside the training length, then beyond it. Guessing gives $1/32$.
 
 How to read the result:
 

@@ -3,9 +3,9 @@
 The test, one command per step, from the folder code/project_calls:
 
 pip install numpy pandas scikit-learn scipy
-python evaluate.py ../data/bank-additional-full.csv look     # step 2: the three parts you may see
-python evaluate.py ../data/bank-additional-full.csv dev      # steps 3 to 5: compare, then save the choice
-python evaluate.py ../data/bank-additional-full.csv test     # step 6: ONCE
+python code/project_calls/evaluate.py data/bank-additional-full.csv look     # step 2: the three parts you may see
+python code/project_calls/evaluate.py data/bank-additional-full.csv dev      # steps 3 to 5: compare, then save the choice
+python code/project_calls/evaluate.py data/bank-additional-full.csv test     # step 6: ONCE
 """
 import argparse
 import json

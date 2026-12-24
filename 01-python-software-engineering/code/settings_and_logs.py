@@ -1,8 +1,8 @@
 """Settings and logs for Spendlog (lesson 1.23). The lab in this script has not been run yet.
 
-Run from the code/ folder:
+Run from the course folder:
 
-    uv run --with pydantic-settings python settings_and_logs.py
+    uv run --with pydantic-settings python code/settings_and_logs.py
 
 It makes its own example settings and changes no files. Everything it logs goes to standard error.
 """

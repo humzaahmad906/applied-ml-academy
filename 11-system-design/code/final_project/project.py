@@ -2,9 +2,9 @@
 
 Fennick Home is an invented company. Every number in brief.json is an example.
 
-    python project.py brief               redo the sums of the brief
-    python project.py plan my_plan.json   check a plan against the limits
-    python project.py money my_plan.json  payback of each choice, in three versions
+    python code/final_project/project.py brief               redo the sums of the brief
+    python code/final_project/project.py plan code/final_project/my_plan.json   check a plan against the limits
+    python code/final_project/project.py money code/final_project/my_plan.json  payback of each choice, in three versions
 """
 import argparse
 import json

@@ -1,7 +1,7 @@
 """Lesson 6.33: mixture of experts. The experiment in this file has not been run yet.
 
-python moe_lab.py check                    # hand sums, and the layer against simpler versions of itself
-python moe_lab.py --data-dir ../data       # dense against MoE with three ways of balancing, three seeds
+python code/moe_lab.py check                    # hand sums, and the layer against simpler versions of itself
+python code/moe_lab.py --data-dir data       # dense against MoE with three ways of balancing, three seeds
 """
 import argparse
 import logging
@@ -242,7 +242,7 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     parser = argparse.ArgumentParser()
     parser.add_argument("what", nargs="?", default="experiment", choices=["check", "experiment"])
-    parser.add_argument("--data-dir", default="../data")
+    parser.add_argument("--data-dir", default="data")
     parser.add_argument("--train-mb", type=int, default=50)
     parser.add_argument("--steps", type=int, default=3000)
     parser.add_argument("--batch-size", type=int, default=32)

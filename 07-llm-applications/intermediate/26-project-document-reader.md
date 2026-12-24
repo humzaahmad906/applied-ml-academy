@@ -72,9 +72,8 @@ The script gives one of three answers:
 There are only two new files. `reader.py` is the product. `evaluate.py` is the test. Keep them apart: the product must never be able to see a correct answer.
 
 ```bash
-cd 07-llm-applications/code/project_reader
 pip install torch torchvision transformers datasets peft pillow numpy pytesseract
-python evaluate.py toy
+python code/project_reader/evaluate.py toy
 ```
 
 You also need the [Tesseract program](https://tesseract-ocr.github.io/tessdoc/Installation.html). The `toy` part needs no model and no download. It prints the hand examples from step 3 below.
@@ -93,7 +92,7 @@ Two readers look at the same photo. The vision model gives us the fields. Tesser
 The default model is `Qwen/Qwen3-VL-2B-Instruct`, untuned, as in lesson 7.25. If you saved an adapter in lesson 7.41, you can use it instead:
 
 ```bash
-python evaluate.py choose --model HuggingFaceTB/SmolVLM-500M-Instruct --adapter path/to/adapter
+python code/project_reader/evaluate.py choose --model HuggingFaceTB/SmolVLM-500M-Instruct --adapter path/to/adapter
 ```
 
 Which is better? Run `choose` for both and compare them on validation, never on the test receipts. The script writes the settings of the last run to `rule.json`, so finish with the one you want to keep.
@@ -187,7 +186,7 @@ There are nine rules to compare:
 - "no failed sum", with `need` at 0, 1, 2 or 3, each with `page` off and on: $4 \times 2 = 8$
 
 ```bash
-python evaluate.py choose
+python code/project_reader/evaluate.py choose
 ```
 
 This reads each validation receipt once and saves the answers to a file. All nine rules are then scored on the same answers. If you change the prompt, delete that file, or you will score the old answers again.
@@ -215,7 +214,7 @@ If no rule fits the budget, the script says so and writes nothing. Then the read
 
 When `rule.json` is final, and only then:
 
-> Run it yourself: `python evaluate.py choose && python evaluate.py test`
+> Run it yourself: `python code/project_reader/evaluate.py choose && python code/project_reader/evaluate.py test`
 
 The script reads the 100 test receipts, applies the chosen rule and the baseline, and writes `test_report.txt`. If that file already exists, it refuses to run.
 

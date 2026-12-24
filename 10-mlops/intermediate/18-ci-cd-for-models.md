@@ -269,7 +269,7 @@ The inputs go through `env` and stand in quotes. If you wrote `${{ inputs.why }}
 
 ## 7. The lab
 
-> Run it yourself: `python changes_lab.py`
+> Run it yourself: `python code/changes_lab.py`
 
 First, on paper: for each of the six changes in the function `lab`, write down the jobs you expect, once for a pull request and once for a push to `main`. Then compare.
 

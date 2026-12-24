@@ -336,7 +336,7 @@ These words in a question often point to a tool:
 
 ## 9. Lab
 
-> Run it yourself: `uv run algorithms_lab.py` in the `code` folder
+> Run it yourself: `uv run code/algorithms_lab.py`
 
 - **Part 2** plants the three mistakes of section 1 and prints the shortest list on which each one fails. `None` as the answer means that the search did not stop. Find the reason by hand for each.
 - **Part 6** prints both routes. Then swap "school" and "market" in the first line of `STOPS` and predict which route changes.

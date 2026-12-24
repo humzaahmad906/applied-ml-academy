@@ -200,7 +200,7 @@ for t, (s, a, _) in enumerate(steps):
     g += score(logits, s, a) * weight
 ```
 
-> Run it yourself: `python pg_lab.py exact`
+> Run it yourself: `python code/pg_lab.py exact`
 
 It compares the mean of the estimate with the gradient from autograd for three weights: the whole reward, the reward-to-go, and the reward-to-go minus the value. The proofs say that all three errors must be at the level of rounding. If one is not, there is a bug. Then compare the three variances.
 
@@ -244,7 +244,7 @@ The loop is **REINFORCE**, published by [Williams in 1992](https://link.springer
 
 A learning curve mixes many things. So first freeze one policy and ask one question: how much does the gradient jump between batches?
 
-> Run it yourself: `python pg_lab.py variance`
+> Run it yourself: `python code/pg_lab.py variance`
 
 For an untrained and a part-trained policy, it plays 100 batches of 8 episodes. For each batch it computes the gradient with four weights: whole reward, reward-to-go, reward-to-go minus one mean, and reward-to-go minus a learned value. Three things keep the test fair:
 
@@ -258,7 +258,7 @@ If the learned baseline has a clearly lower variance than the single mean, it kn
 
 ### Part 2: does it learn better?
 
-> Run it yourself: `python pg_lab.py train`
+> Run it yourself: `python code/pg_lab.py train`
 
 It trains with no baseline, a mean and a learned value. The rules:
 

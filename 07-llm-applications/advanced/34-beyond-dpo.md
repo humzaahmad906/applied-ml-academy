@@ -14,7 +14,7 @@ By the end you will be able to:
 
 The code is in [`code/preference_losses_lab.py`](../code/preference_losses_lab.py). No training has been run for this lesson.
 
-> Run it yourself: `cd 07-llm-applications/code && python preference_losses_lab.py hand`
+> Run it yourself: `python code/preference_losses_lab.py hand`
 
 ## 1. The problem
 
@@ -188,7 +188,7 @@ This removes the length effect of *summing*. If your raters prefer long answers,
 
 This also shows how each one treats a wrong label, which often looks like a badly lost pair: the model prefers the other answer, and it is right. DPO and SimPO push at full strength. IPO pushes hardest, although its goal is modest. KTO nearly ignores it.
 
-> Run it yourself: `python preference_losses_lab.py stop`
+> Run it yourself: `python code/preference_losses_lab.py stop`
 >
 > It prints the push on the chosen answer for margins from -60 to +60. Look for where each column fades or changes sign.
 
@@ -211,7 +211,7 @@ def log_odds(average):                          # for ORPO
 
 `kto_loss` has one row per answer, and `good` holds the thumbs. $z_0$ is a plain number: the paper sends no gradient through it. `expm1(x)` computes $e^x - 1$ without losing digits when $P$ is close to 1.
 
-> Run it yourself: `python preference_losses_lab.py check` (compares every gradient with small nudges; the gaps should be tiny)
+> Run it yourself: `python code/preference_losses_lab.py check` (compares every gradient with small nudges; the gaps should be tiny)
 
 ## 9. The real tool
 
@@ -272,7 +272,7 @@ Leave DPO only for a reason you can see. If margins keep growing while samples g
 
 We compare the methods on the 640 training pairs of lesson 7.33, from the same model, with the same adapter size.
 
-> Run it yourself: `python preference_losses_lab.py train kto 1e-6`
+> Run it yourself: `python code/preference_losses_lab.py train kto 1e-6`
 >
 > Use `dpo`, `ipo`, `kto`, `orpo` or `simpo`, and a learning rate. It needs a GPU.
 

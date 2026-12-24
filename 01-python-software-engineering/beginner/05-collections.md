@@ -288,7 +288,7 @@ grid[0][1] = 7
 
 ## 10. The experiment
 
-> Run it yourself: `uv run collections_lab.py` in the `code` folder
+> Run it yourself: `uv run code/collections_lab.py`
 
 Parts 1 to 3 repeat the examples of this lesson, so check them against your own work. Then come two experiments.
 

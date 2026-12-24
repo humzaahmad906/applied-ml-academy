@@ -1,7 +1,7 @@
 """Lab for lesson 11.28. Not run yet at full size: its functions were checked on toy inputs,
 and short trial runs only showed that it starts and ends.
 
-    python fair_share_lab.py
+    python code/fair_share_lab.py
 
 Three teams share one pool of GPUs. The same jobs are played under three rules:
 

@@ -230,7 +230,7 @@ Both parts need the workbook of lesson 10.1. Add `--toy` to try them on an inven
 
 The champion is logistic regression and the candidate is boosting. Both learn from the training weeks. We replay the five Mondays of the test period as if they were live. We only watch here. If you change a model because of what you see, these weeks are no longer a test.
 
-> Run it yourself: `python shadow_lab.py weekly`
+> Run it yourself: `python code/shadow_lab.py weekly`
 
 First cover the lower half of the output, and use only what is known before the labels. How to read it:
 
@@ -248,7 +248,7 @@ Now read the lower half, the closed labels:
 
 The candidate is made slow (200 ms), and it fails when `is_uk` is missing. We remove that value from 2% of the rows. Both faults are injected.
 
-> Run it yourself: `python shadow_lab.py waiting`
+> Run it yourself: `python code/shadow_lab.py waiting`
 
 It sends 300 requests at 8 per second in three setups and needs a few minutes. Times are counted from the *planned* moment of each request, so a queue cannot hide (lesson 9.7, Running a model service).
 

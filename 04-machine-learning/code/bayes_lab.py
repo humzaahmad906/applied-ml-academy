@@ -3,9 +3,9 @@
 What was tried: the hand checks, and the whole lab once on its made-up data, on a CPU. The numbers are not
 quoted in the lesson. `with_pymc` was not run, because PyMC was not installed.
 
-python bayes_lab.py check      # only the sums of the lesson
-python bayes_lab.py            # checks, then the lab (needs numpy, scipy and scikit-learn)
-python bayes_lab.py pymc       # the shop model in PyMC 6, on four shops
+python code/bayes_lab.py check      # only the sums of the lesson
+python code/bayes_lab.py            # checks, then the lab (needs numpy, scipy and scikit-learn)
+python code/bayes_lab.py pymc       # the shop model in PyMC 6, on four shops
 """
 import sys
 

@@ -1,7 +1,7 @@
 """Lab for lesson 11.27. Not run yet at full size: its functions were checked on toy inputs,
 and short trial runs only showed that it starts and ends.
 
-    python checkpoint_lab.py
+    python code/checkpoint_lab.py
 
 Simulates a long training run on many GPUs that fails at random moments, and
 compares ways to save its state. The defaults are the example of the lesson, not

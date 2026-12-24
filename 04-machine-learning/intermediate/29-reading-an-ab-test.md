@@ -270,7 +270,7 @@ The lab repeats 2,000 tests. Each has 1,000 people per group, an outcome with SD
 - **coverage:** the share of ranges that contain the true effect. The promise is 0.95.
 - **width:** the average width. Narrower is better, but only if coverage holds.
 
-> Run it yourself: `cd code && python ab_analysis_lab.py`
+> Run it yourself: `python code/ab_analysis_lab.py`
 
 **How to read coverage.** It is a rate from 2,000 tries, so it wobbles too. Its standard error is $\sqrt{0.95 \times 0.05/2000} = 0.0049$. Anything from about 0.94 to 0.96 is fine.
 

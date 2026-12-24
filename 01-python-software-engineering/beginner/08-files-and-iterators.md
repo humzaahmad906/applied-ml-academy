@@ -324,7 +324,7 @@ For small steps there is a short form, the **generator expression**. It is a lis
 
 **How it stays honest.** All three must give the same totals, or the script stops. Time is measured in a separate run, because recording every request for memory slows the program down.
 
-> Run it yourself: `uv run files_lab.py`
+> Run it yourself: `uv run code/files_lab.py`
 
 How to read it:
 

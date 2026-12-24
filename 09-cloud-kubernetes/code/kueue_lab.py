@@ -1,7 +1,7 @@
 """Lab for lesson 9.22. Run in full on a laptop, on invented jobs.
 
-    python kueue_lab.py
-    python kueue_lab.py --save-every 0       jobs without checkpoints
+    python code/kueue_lab.py
+    python code/kueue_lab.py --save-every 0       jobs without checkpoints
 
 A Monday morning on a shared cluster, under four rules for who gets the next GPU.
 The rules follow the idea of Kueue in simple form; this is not Kueue's code.

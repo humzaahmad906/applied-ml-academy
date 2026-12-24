@@ -3,8 +3,8 @@
 IoU, non-maximum suppression and average precision from scratch, then an
 experiment: change one thing about a made-up detector and see how AP moves.
 
-    python boxes_lab.py            hand sums, then the experiment
-    python boxes_lab.py --check    compare iou_matrix and nms with torchvision
+    python code/boxes_lab.py            hand sums, then the experiment
+    python code/boxes_lab.py --check    compare iou_matrix and nms with torchvision
 
 Boxes are always (x1, y1, x2, y2). Importing this file runs nothing.
 """

@@ -12,7 +12,7 @@ By the end you will be able to:
 
 **You need:** [4.3 Splits and leakage](03-splits-and-leakage.md) and [4.5 Logistic regression](05-logistic-regression.md). **Time:** about 2.5 hours with the lab.
 
-The code is in [`code/features_lab.py`](../code/features_lab.py). The data for the lab is [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing) from UCI (licence CC BY 4.0, page checked 2026-12-23): 41,188 phone calls by a bank, in date order, each with the answer to "did the customer say yes?". Put `bank-additional-full.csv` in `code/data/`.
+The code is in [`code/features_lab.py`](../code/features_lab.py). The data for the lab is [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing) from UCI (licence CC BY 4.0, page checked 2026-12-23): 41,188 phone calls by a bank, in date order, each with the answer to "did the customer say yes?". Put `bank-additional-full.csv` in `data/`.
 
 ## 1. The problem: a city is not an amount
 
@@ -219,7 +219,7 @@ def encode_in_folds(categories, y, weight, folds):
 
 Without the data file, the script puts our table next to the one from `TargetEncoder(smooth=2.0)`. They should agree with each other and with the table above.
 
-> Run it yourself: `python features_lab.py`
+> Run it yourself: `python code/features_lab.py`
 
 ## 8. One object for all of it
 
@@ -265,7 +265,7 @@ We use this function again in the projects. Its quiet choices:
 
 **Keeping it honest.** The first 80% of the calls are for training and the last 20% for testing, in date order. The score is the log loss from lesson 4.5 on the test rows. For each method, we take the difference from one-hot *row by row*, and `paired_range` gives a 95% range for the mean difference. It resamples blocks of 200 neighbouring calls, because calls from the same days are alike. Lesson [4.8](08-cross-validation.md) builds that function.
 
-> Run it yourself: `python features_lab.py --bank data/bank-additional-full.csv`
+> Run it yourself: `python code/features_lab.py --bank data/bank-additional-full.csv`
 
 **How to read it.**
 

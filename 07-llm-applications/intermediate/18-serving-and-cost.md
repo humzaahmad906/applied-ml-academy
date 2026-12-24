@@ -287,7 +287,7 @@ We chose those four requests to make the point clear. What happens with thousand
 - **Scores:** the share of slots in use, tokens a second, and the wait for the first token, for the middle request and for the slowest 5%.
 - **Range:** each setting runs on 5 different sets of traffic, and we print the lowest and highest result.
 
-> Run it yourself: `python serving_lab.py`
+> Run it yourself: `python code/serving_lab.py`
 
 How to read it:
 

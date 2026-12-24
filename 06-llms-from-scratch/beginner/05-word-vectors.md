@@ -251,7 +251,7 @@ All $u$ vectors start at zero, so every score is 0 and every sigmoid 0.5. The fi
 
 For subwords, only the lookup of $v$ changes. Each piece is hashed to one of 200,000 rows, and the word takes the mean of its rows (the paper uses the sum). Two pieces can share a row, which keeps the table small.
 
-> Run it yourself: `python word2vec_lab.py check`
+> Run it yourself: `python code/word2vec_lab.py check`
 
 This needs no data and takes seconds. It repeats the sums of this lesson, then trains on a made-up language in which cat, dog and cow share neighbours, and so do car, bus and van. Each method must place every name next to its own kind.
 
@@ -273,7 +273,7 @@ model.wv.most_similar("cat", topn=5)
 
 **The score.** The script holds six short lists: animals, foods, colours, family, places and feelings. For each listed word, find the nearest other listed word. Is it from the same list? The score is the share of yes. To show luck, the script shuffles the labels 1,000 times. Do not change the lists after you see a result.
 
-> Run it yourself: `python word2vec_lab.py train ../data/TinyStories-train.txt`
+> Run it yourself: `python code/word2vec_lab.py train data/TinyStories-train.txt`
 
 **How to read it.**
 

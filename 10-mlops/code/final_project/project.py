@@ -1,17 +1,17 @@
 """Not run on the real shop data yet, only on a small invented shop. The final project, one command per step.
 
-python project.py build --today 2011-07-04 --why "first try"           # development: as often as you like
-python project.py build --today 2011-09-05 --why "release" --register   # opens the test weeks: ONCE
-python project.py record 1 --today 2011-09-05                           # facts from the machine, words from statement.json
-python project.py approve 1 --name "Sam" --role owner --today 2011-09-05
-python project.py promote 1 --who you --why "passed" --today 2011-09-05
-python project.py monday --date 2011-09-12                              # the weekly job
-python project.py shadow --old 1 --new 2 --dates 2011-10-03 2011-10-10 --today 2011-10-10
-python project.py monday --date 2011-10-17 --candidate 2 --share 0.2    # the canary, after record 2 and approve 2
-python project.py undo --who you --why "practice" --today 2011-10-18
-python project.py rebuild 1                                             # for the stranger
-python project.py who --date 2011-10-17
-python project.py surprise                                              # hides one fault; `surprise --open` shows it
+python code/final_project/project.py build --today 2011-07-04 --why "first try"           # development: as often as you like
+python code/final_project/project.py build --today 2011-09-05 --why "release" --register   # opens the test weeks: ONCE
+python code/final_project/project.py record 1 --today 2011-09-05                           # facts from the machine, words from code/final_project/statement.json
+python code/final_project/project.py approve 1 --name "Sam" --role owner --today 2011-09-05
+python code/final_project/project.py promote 1 --who you --why "passed" --today 2011-09-05
+python code/final_project/project.py monday --date 2011-09-12                              # the weekly job
+python code/final_project/project.py shadow --old 1 --new 2 --dates 2011-10-03 2011-10-10 --today 2011-10-10
+python code/final_project/project.py monday --date 2011-10-17 --candidate 2 --share 0.2    # the canary, after record 2 and approve 2
+python code/final_project/project.py undo --who you --why "practice" --today 2011-10-18
+python code/final_project/project.py rebuild 1                                             # for the stranger
+python code/final_project/project.py who --date 2011-10-17
+python code/final_project/project.py surprise                                              # hides one fault; `surprise --open` shows it
 """
 import argparse
 import base64

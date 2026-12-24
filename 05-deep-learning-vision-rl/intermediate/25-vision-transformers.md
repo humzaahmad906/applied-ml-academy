@@ -18,7 +18,7 @@ By the end you will be able to:
 
 The code is in [`code/vit_lab.py`](../code/vit_lab.py).
 
-> Run it yourself: `python vit_lab.py --check` tests the hand sums and both proofs of this lesson. It needs no data and no training.
+> Run it yourself: `python code/vit_lab.py --check` tests the hand sums and both proofs of this lesson. It needs no data and no training.
 
 ## 1. What the small CNN cannot do
 
@@ -194,7 +194,7 @@ If a ViT needs many pictures, where do they come from? Labels are expensive, so 
 
 The script draws the pictures. Each noisy background appears four times, once with each pair of squares, so the 75% limit of section 1 holds exactly. Four models are trained with the same rules: `SmallCNN`, the deeper `SmallResNet` of lesson 5.19, our ViT, and a ViT with one block.
 
-> Run it yourself: `python vit_lab.py --corners`
+> Run it yourself: `python code/vit_lab.py --corners`
 
 How to read it:
 
@@ -214,7 +214,7 @@ The question: which model is better on Fashion-MNIST with 1,000, 10,000 and 55,0
 - Then three new seeds are trained and scored on the test set of 10,000 pictures.
 - The script reports the difference between two models with a bootstrap range over the pictures (lesson [7.5](../../07-llm-applications/beginner/05-build-the-test-first.md)).
 
-> Run it yourself: `python vit_lab.py --quick` for a short trial, then `python vit_lab.py`. The full lab trains 54 models.
+> Run it yourself: `python code/vit_lab.py --quick` for a short trial, then `python code/vit_lab.py`. The full lab trains 54 models.
 
 **How to read it**
 

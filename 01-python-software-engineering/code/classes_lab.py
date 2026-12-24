@@ -1,6 +1,6 @@
 """Lab for lesson 1.10. This script has not been run yet. Classes, dataclasses, hints and their traps.
 
-Usage: uv run classes_lab.py          (predict each answer before you run it)
+Usage: uv run code/classes_lab.py          (predict each answer before you run it)
        uvx ty check classes_lab.py    (one function has a planted mistake)
 """
 

@@ -17,9 +17,8 @@ This lesson is about the models. A product that listens and answers in real time
 The lab is [`code/speech_lab.py`](../code/speech_lab.py). Its toy parts were checked on small inputs. The part with a real model has not been run yet, so there are no measured results here.
 
 ```bash
-cd code
 pip install numpy torch transformers
-python speech_lab.py sound
+python code/speech_lab.py sound
 ```
 
 ## 1. Sound is a long list of numbers
@@ -45,7 +44,7 @@ We need to know which tones are present, not where in the wave we are. So multip
 
 Now shift the piece by one sample: `1, 0, -1, 0, ...`. The sine gives 0 and the cosine gives 4. The strength is **4 again**. Problem solved.
 
-> Run it yourself: `python speech_lab.py sound`
+> Run it yourself: `python code/speech_lab.py sound`
 
 In real code, `np.fft.rfft` gives the same numbers much faster.
 
@@ -79,7 +78,7 @@ power = np.abs(np.fft.rfft(pieces)) ** 2
 table = np.log10(np.maximum(power @ mel_filters(80, 400).T, 1e-10))
 ```
 
-> Run it yourself: `python speech_lab.py mel`
+> Run it yourself: `python code/speech_lab.py mel`
 
 **The count for a real model.** [Whisper](https://arxiv.org/abs/2212.04356) takes 30 seconds: 480,000 samples. With 100 frames per second and 80 bands, the table is $3{,}000 \times 80$. A small convolution with a stride of two halves the frames, so the transformer reads **1,500 vectors**, one for every 20 ms ([source code](https://github.com/openai/whisper/blob/main/whisper/audio.py)). As in 7.23, each patch of the input becomes a vector.
 
@@ -131,7 +130,7 @@ for p in probs[1:]:
         new[j] = come * p[s]
 ```
 
-> Run it yourself: `python speech_lab.py ctc`
+> Run it yourself: `python code/speech_lab.py ctc`
 
 It compares this with the full list and with PyTorch's `ctc_loss`. They must agree.
 
@@ -190,7 +189,7 @@ Three equal scores. The first sends the wrong number of boxes, the second is har
 3. **Add errors over all clips, then divide.** Do not average the scores of clips. A one-word clip would weigh as much as a long one (exercise 3).
 4. **Look at groups.** A [study from 2020](https://doi.org/10.1073/pnas.1915768117) tested five commercial systems and found an average WER of 0.35 for Black speakers and 0.19 for white speakers. Test the accents, ages and microphones that you will really have.
 
-> Run it yourself: `python speech_lab.py wer`
+> Run it yourself: `python code/speech_lab.py wer`
 
 At work, use [`jiwer`](https://github.com/jitsi/jiwer) in place of our function.
 
@@ -231,7 +230,7 @@ One codebook would need far too many entries, so codecs stack several. Each desc
 
 The tokens are (third, first, third), and they decode to $1 - 0.3 + 0.1 = 0.8$. Nine stored entries give $3^3 = 27$ combinations.
 
-> Run it yourself: `python speech_lab.py codec`
+> Run it yourself: `python code/speech_lab.py codec`
 
 **A real one.** Mimi, the codec of [Moshi](https://arxiv.org/abs/2410.00037), makes 12.5 frames per second, with 8 codebooks of 2,048 entries. An index takes 11 bits, because $2^{11} = 2{,}048$. So:
 
@@ -274,11 +273,11 @@ A **watermark** hides a pattern in the sound that a detector can find, for examp
 
 **The data.** Record about 40 short sentences like those your product will hear, with numbers and names, from people who agreed. Use at least two rooms and several speakers. Write the true text by hand *before* you see any transcript. Save each clip as `01.wav` (16 kHz, one channel) with `01.txt`. Then add clips without speech:
 
-> Run it yourself: `python speech_lab.py silence clips`
+> Run it yourself: `python code/speech_lab.py silence clips`
 
 This writes quiet, hiss and a hum. Add a recording of your empty room, too.
 
-> Run it yourself: `python speech_lab.py real clips`
+> Run it yourself: `python code/speech_lab.py real clips`
 
 It downloads a small English Whisper model and scores your folder. Then try a larger one with `--model`, on the *same* clips.
 

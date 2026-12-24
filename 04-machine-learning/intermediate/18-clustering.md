@@ -250,7 +250,7 @@ labels = segments.fit_predict(X)
 
 Set `n_init` yourself. The [scikit-learn page](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html) (checked 2026-12-23) says that the default does only one run when the start is k-means++. The pipeline makes sure that a new customer is scaled with the old means.
 
-> Run it yourself: `python clustering_lab.py check` (compares our functions with the hand example and with scikit-learn)
+> Run it yourself: `python code/clustering_lab.py check` (compares our functions with the hand example and with scikit-learn)
 
 ## 8. The lab
 
@@ -260,7 +260,7 @@ For each world, raw and scaled, and for $k$ from 2 to 6, it prints the inertia, 
 
 Real data has no truth column, so cover it first, and decide which groups you believe.
 
-> Run it yourself: `python clustering_lab.py`
+> Run it yourself: `python code/clustering_lab.py`
 
 How to read it:
 

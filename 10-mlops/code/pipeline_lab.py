@@ -3,12 +3,12 @@
 The runner and `demo` were tried on toy text files. The four shop steps were tried on an invented shop only, never on
 the real workbook, and the DVC file in the lesson was written from the docs and never executed.
 
-Run from the code/ folder:
-    python pipeline_lab.py demo                   toy files, a few seconds
-    python pipeline_lab.py shop                   load, features, train, report on the shop data
-    python pipeline_lab.py shop --max-iter 200    the same with another training setting
-    python pipeline_lab.py shop --fresh           also rebuild in an empty folder and compare
-    python pipeline_lab.py step NAME IN... OUT    one step alone, for DVC
+Run from the course folder:
+    python code/pipeline_lab.py demo                   toy files, a few seconds
+    python code/pipeline_lab.py shop                   load, features, train, report on the shop data
+    python code/pipeline_lab.py shop --max-iter 200    the same with another training setting
+    python code/pipeline_lab.py shop --fresh           also rebuild in an empty folder and compare
+    python code/pipeline_lab.py step NAME IN... OUT    one step alone, for DVC
 """
 import argparse
 import hashlib

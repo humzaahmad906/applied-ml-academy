@@ -45,8 +45,7 @@ Rule 1 has one weakness. Every rung uses rung A's learning rate, so a change tha
 Rule 2 is where the work is. Some changes add or remove weights, and a model with more weights can win just for being bigger. Run the check:
 
 ```bash
-cd 06-llms-from-scratch/code/project_modern_model
-python modern_model.py check
+python code/project_modern_model/modern_model.py check
 ```
 
 It prints each rung's count from `count_params`, its change against A, and the module's own count. Do the sums by hand first.
@@ -109,7 +108,7 @@ Six steps are six tests, so one false "clear gain" is no longer rare. Treat a si
 ## 5. Step 1: speed, memory and cache
 
 ```bash
-python modern_model.py speed
+python code/project_modern_model/modern_model.py speed
 ```
 
 For each rung it builds the model, runs 5 training steps that are not timed, then times 20 more on random ids. The untimed steps matter most for rung G: `torch.compile` compiles the model the first time it runs, and compiling takes far longer than a step. It prints three numbers per rung:
@@ -118,7 +117,7 @@ For each rung it builds the model, runs 5 training steps that are not timed, the
 - **Memory.** On `cuda` this is the peak memory held by tensors, `torch.cuda.max_memory_allocated`, reset before each rung. On `mps` it is what the Metal driver holds at the end, `torch.mps.driver_allocated_memory`, which includes cached blocks and is not a peak. On the CPU the script does not measure memory. Only compare memory on `cuda` with confidence.
 - **Cache bytes per token**, from the formula of [lesson 6.12](../beginner/12-kv-cache.md): $2 \times 6 \times 8 \times 32 \times 2 = 6{,}144$ bytes in bf16 with 8 key-value heads, and $2 \times 6 \times 2 \times 32 \times 2 = 1{,}536$ with 2. At a full context of 256 tokens that is 1,572,864 against 393,216 bytes.
 
-> Run it yourself: `python modern_model.py speed`, twice. If the two runs differ by more than the gap between two rungs, that gap is timing noise. Close other programs and time more steps.
+> Run it yourself: `python code/project_modern_model/modern_model.py speed`, twice. If the two runs differ by more than the gap between two rungs, that gap is timing noise. Close other programs and time more steps.
 
 **How to read it:**
 
@@ -132,7 +131,7 @@ For each rung it builds the model, runs 5 training steps that are not timed, the
 ## 6. Step 2: train the ladder
 
 ```bash
-python modern_model.py train --rung B_rmsnorm --seed 0
+python code/project_modern_model/modern_model.py train --rung B_rmsnorm --seed 0
 ```
 
 Repeat for seeds 1 and 2, then for rungs C, D and E. Rung A is project 1, so do not train it again. For F and G one seed is enough, because they should give the same loss as E up to rounding. If seed 0 of F or G lands outside the range of E's three seeds, the script says so: train all three and look for a bug in the fused path, such as a mask that is wrong or a missing scale.
@@ -144,7 +143,7 @@ A compiled model is saved from its inner module, `_orig_mod`, so it loads into a
 ## 7. Step 3: score the ladder
 
 ```bash
-python modern_model.py score
+python code/project_modern_model/modern_model.py score
 ```
 
 For each rung it prints the mean loss, the spread, the change against the rung above, and the verdict from section 4.

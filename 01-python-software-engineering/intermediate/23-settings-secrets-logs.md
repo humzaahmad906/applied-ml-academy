@@ -308,7 +308,7 @@ You pay to store that, and you search through it. Log what you would want to kno
 
 The script starts two imports at the same time in two threads. One of the files has a wrong amount. Both write to the same log.
 
-> Run it yourself: `cd code && uv run --with pydantic-settings python settings_and_logs.py`
+> Run it yourself: `uv run --with pydantic-settings python code/settings_and_logs.py`
 
 Look at these places, in this order:
 

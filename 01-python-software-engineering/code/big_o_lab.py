@@ -1,6 +1,6 @@
 """Lesson 1.25: counting steps. Tried on the toy data below and on small random lists.
 
-Run it from the code/ folder:  uv run big_o_lab.py
+Run it from the course folder:  uv run code/big_o_lab.py
 Standard library only. It counts steps and does not measure seconds.
 """
 import random

@@ -2,10 +2,10 @@
 
 A small model tuned with LoRA against a larger model with a long prompt, on the messages in data.py.
 
-python project.py prompts           # pick the number of examples in the long prompt, on development data
-python project.py tune              # train the small model at three learning rates, scored on development data
-python project.py test small-prompt # then large-prompt and small-tuned: each opens the test set once
-python project.py report            # the tables, from the saved runs
+python code/project_small_model/project.py prompts           # pick the number of examples in the long prompt, on development data
+python code/project_small_model/project.py tune              # train the small model at three learning rates, scored on development data
+python code/project_small_model/project.py test small-prompt # then large-prompt and small-tuned: each opens the test set once
+python code/project_small_model/project.py report            # the tables, from the saved runs
 
 pip install torch transformers peft datasets numpy
 """

@@ -234,7 +234,7 @@ The lab holds 20 failed runs of the shop tasks. They are scripted, and the first
 2. For each run write a line in `labels.txt`: trace number, first wrong step, group. For example `7 2 arguments`. Use the rules from section 3.
 3. Compare with `--check labels.txt`. It prints every disagreement, how many steps and groups you got right, and how often a simple rule was right: "blame the last tool error, or else the last step".
 
-> Run it yourself: `python traces_lab.py`, then `python traces_lab.py --show 1`, then `python traces_lab.py --check labels.txt`
+> Run it yourself: `python code/traces_lab.py`, then `python code/traces_lab.py --show 1`, then `python code/traces_lab.py --check labels.txt`
 
 **How to read it.**
 
@@ -244,9 +244,9 @@ The lab holds 20 failed runs of the shop tasks. They are scripted, and the first
 
 Then make the table from section 4 with your own counts, and choose one repair.
 
-**The replay.** `python traces_lab.py --replay` takes the run from the start of this lesson and replays it three times: from step 7 with no change, with a second try at the failed refund, and with the right lookup at step 1. After the replay point a small rule-based stand-in takes over. It pays whatever the last booking it saw has left. For each version, compare the list of changes to the shop with the final line. Which change reaches the cause, and which only repeats the symptom? A real model could also recover at step 8, so with a real one you would replay each version several times.
+**The replay.** `python code/traces_lab.py --replay` takes the run from the start of this lesson and replays it three times: from step 7 with no change, with a second try at the failed refund, and with the right lookup at step 1. After the replay point a small rule-based stand-in takes over. It pays whatever the last booking it saw has left. For each version, compare the list of changes to the shop with the final line. Which change reaches the cause, and which only repeats the symptom? A real model could also recover at step 8, so with a real one you would replay each version several times.
 
-**Your own runs.** If you saved `runs.json` in lesson 8.7, `python traces_lab.py --file runs.json` prints every failed run in this form. Label them the same way. There is no key now, so ask a second person to label too.
+**Your own runs.** If you saved `runs.json` in lesson 8.7, `python code/traces_lab.py --file runs.json` prints every failed run in this form. Label them the same way. There is no key now, so ask a second person to label too.
 
 ## 8. Where it breaks
 

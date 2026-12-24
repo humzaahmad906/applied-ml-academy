@@ -1,8 +1,8 @@
 """Policy gradients: exact on a tiny game, then on CartPole. This script has not been run yet.
 
-python pg_lab.py exact       # no training: every episode of a two-step game is listed
-python pg_lab.py variance    # how much the gradient jumps at one fixed policy
-python pg_lab.py train       # learning curves with no, mean and learned baseline
+python code/pg_lab.py exact       # no training: every episode of a two-step game is listed
+python code/pg_lab.py variance    # how much the gradient jumps at one fixed policy
+python code/pg_lab.py train       # learning curves with no, mean and learned baseline
 """
 import itertools
 import math

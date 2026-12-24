@@ -14,7 +14,7 @@ By the end you will be able to:
 
 The code is in [`code/sparse_attention_lab.py`](../code/sparse_attention_lab.py). Outside facts come from the linked papers and configuration files, read on 23 December 2026. One command checks the small sums below:
 
-> Run it yourself: `python sparse_attention_lab.py check`
+> Run it yourself: `python code/sparse_attention_lab.py check`
 
 ## 1. The problem
 
@@ -138,7 +138,7 @@ That is 541.4 against 102.8. Add the active parameters, 37 and 49 billion, and w
 
 One remark on fairness: the configuration file limits V3.2 to 163,840 tokens, so at one million V4 is compared with a V3.2 that nobody uses.
 
-> Run it yourself: `python sparse_attention_lab.py cost --context 4096 131072 1048576`. Compare the attention work with the 37 or 49 billion of the rest: from which length does attention dominate?
+> Run it yourself: `python code/sparse_attention_lab.py cost --context 4096 131072 1048576`. Compare the attention work with the 37 or 49 billion of the rest: from which length does attention dominate?
 
 **Where it went next.** The next factor to cut is the number of layers that own a cache. [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) (September 2026) has 40 layers, of which only four store keys for the whole context. Two use just a window, and the other 34 borrow. The paper gives 890 bytes per token.
 
@@ -194,7 +194,7 @@ mHC stops after 20 rounds, so the sums are only nearly 1. The paper reports a la
 
 **The stream itself still grows.** The constraint is on $B$ only, and the layers still add their outputs.
 
-> Run it yourself: `python sparse_attention_lab.py depth`
+> Run it yourself: `python code/sparse_attention_lab.py depth`
 
 It multiplies 122 random matrices close to the identity, once free and once after Sinkhorn, and trains nothing. See how far the largest row sum moves from 1, and what share of a difference between streams is left. A calm row sum with almost no difference left is the melting above.
 
@@ -250,9 +250,9 @@ A two-layer model with four heads is trained with full attention. Then the model
 
 There are two tasks. **Copy** is that of lesson 6.35: each answer sits in one earlier place. In **count**, the model must say how many small symbols have come so far, so every earlier token matters.
 
-> Run it yourself: `python sparse_attention_lab.py select --task copy --length 32`
+> Run it yourself: `python code/sparse_attention_lab.py select --task copy --length 32`
 
-> Run it yourself: `python sparse_attention_lab.py select --task count --length 16`
+> Run it yourself: `python code/sparse_attention_lab.py select --task count --length 16`
 
 The score is the share of correct answers on 256 fixed test strings, for three seeds. Guessing gives 0.0625 on copy. How to read it:
 

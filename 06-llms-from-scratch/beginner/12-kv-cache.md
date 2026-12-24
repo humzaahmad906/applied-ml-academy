@@ -17,8 +17,7 @@ By the end you will be able to:
 The code is [`code/kv_cache_lab.py`](../code/kv_cache_lab.py). The timing lab has not been run yet, so this lesson gives no measured speeds. It needs no trained model, because random weights take exactly as long as good ones.
 
 ```bash
-cd code
-python kv_cache_lab.py check      # cached and uncached must agree
+python code/kv_cache_lab.py check      # cached and uncached must agree
 ```
 
 ## 1. Count the waste
@@ -187,7 +186,7 @@ The check does this for three models (learned positions, RoPE, and RoPE with few
 
 After that, it compares whole texts, greedy and sampled with the same seed.
 
-> Run it yourself: `python kv_cache_lab.py check`
+> Run it yourself: `python code/kv_cache_lab.py check`
 
 Because of rounding, two texts can still part ways in rare cases, when two tokens have almost the same score. In bf16, where the steps between numbers are larger, this is more likely. If the scores agree within the limit and one greedy text differs, look at the two best scores at the place where they split. If they are nearly equal, it is a tie and not a bug.
 
@@ -270,7 +269,7 @@ This is `FixedLayerCache` in the lab file. It trades one cost for another: a tex
 
 **Keeping it honest.** One round of each kind runs first and is not counted, because the first calls include setup work. Each setting then runs five times. We print the middle time with the lowest and highest. `sample_next` copies the scores to the CPU, so the clock cannot stop before the GPU has finished.
 
-> Run it yourself: `python kv_cache_lab.py`
+> Run it yourself: `python code/kv_cache_lab.py`
 
 The last two columns are the ones to compare. *Work ratio* is the count from section 1. *Time ratio* is what your machine did. For 240 new tokens the work ratio is $30{,}600 / 247 = 124$.
 

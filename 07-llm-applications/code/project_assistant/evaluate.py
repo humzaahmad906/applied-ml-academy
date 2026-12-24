@@ -1,8 +1,8 @@
 """Not run yet. Test the document assistant against a pass mark that was fixed in advance.
 
-python evaluate.py DATA audit     # list the no-answer questions, so a person can check them (no model)
-python evaluate.py DATA dev       # choose the cut-off on the development questions
-python evaluate.py DATA test      # once: score the test questions against the pass mark
+python code/project_assistant/evaluate.py DATA audit     # list the no-answer questions, so a person can check them (no model)
+python code/project_assistant/evaluate.py DATA dev       # choose the cut-off on the development questions
+python code/project_assistant/evaluate.py DATA test      # once: score the test questions against the pass mark
 
 DATA is dev-v2.0.json (SQuAD 2.0), or your own folder of .md and .txt files with a questions.json inside.
 """

@@ -2,11 +2,11 @@
 
 A one-stage detector on pictures of shapes that the script draws itself.
 
-    python detector_lab.py --ceiling          what a perfect network could score
-    python detector_lab.py                    plain against focal loss
-    python detector_lab.py --small            the same with smaller shapes
-    python detector_lab.py --photo dog.jpg    a pretrained detector on your photo
-    python detector_lab.py --photo dog.jpg --words "a photo of a dog"    the same, with classes given as text
+    python code/detector_lab.py --ceiling          what a perfect network could score
+    python code/detector_lab.py                    plain against focal loss
+    python code/detector_lab.py --small            the same with smaller shapes
+    python code/detector_lab.py --photo dog.jpg    a pretrained detector on your photo
+    python code/detector_lab.py --photo dog.jpg --words "a photo of a dog"    the same, with classes given as text
 
 Importing this file runs nothing. --photo downloads weights the first time. --words also needs transformers.
 """

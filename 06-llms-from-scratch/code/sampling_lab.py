@@ -1,7 +1,7 @@
 """Lesson 6.11, choosing the next token. This script has not been run as a whole yet.
 
-    python sampling_lab.py check             # small tests, no model needed
-    python sampling_lab.py --data-dir ../data   # six decoders on the model from lesson 6.10
+    python code/sampling_lab.py check             # small tests, no model needed
+    python code/sampling_lab.py --data-dir data   # six decoders on the model from lesson 6.10
 """
 import argparse
 
@@ -161,8 +161,8 @@ def split_stories(ids, end_id):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", nargs="?", choices=["check", "lab"], default="lab")
-    parser.add_argument("--data-dir", default="../data")
-    parser.add_argument("--model", default="../runs/gpt2_style_seed0.pt")
+    parser.add_argument("--data-dir", default="data")
+    parser.add_argument("--model", default="runs/gpt2_style_seed0.pt")
     parser.add_argument("--prompts", type=int, default=50)
     args = parser.parse_args()
     if args.mode == "check":

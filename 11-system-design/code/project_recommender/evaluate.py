@@ -1,10 +1,10 @@
 """Not run yet at its full size. The tests of project 1. Tried only on toy settings.
 
 pip install numpy
-python evaluate.py sums     # sizes on paper, no simulation
-python evaluate.py dev      # choose the settings, as often as you like
-python evaluate.py test     # new worlds, once
-python evaluate.py load     # the busy hour, a restarted cache, ten times the load
+python code/project_recommender/evaluate.py sums     # sizes on paper, no simulation
+python code/project_recommender/evaluate.py dev      # choose the settings, as often as you like
+python code/project_recommender/evaluate.py test     # new worlds, once
+python code/project_recommender/evaluate.py load     # the busy hour, a restarted cache, ten times the load
 """
 import heapq
 import json

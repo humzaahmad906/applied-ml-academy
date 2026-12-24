@@ -283,7 +283,7 @@ For many series, `AutoARIMA` in [statsforecast](https://nixtlaverse.nixtla.io/st
 
 The script makes series from an AR(1) with $c = 2$ and $\phi = 0.6$, then asks four questions.
 
-> Run it yourself: `python arima_lab.py --generated`
+> Run it yourself: `python code/arima_lab.py --generated`
 
 **Does the fit recover 0.6?** It fits 1,000 series each of 50, 200 and 1,000 values, and shows the mean estimate and the middle 95% of the estimates. Beside it is a prediction. The variance of a regression slope is about $\sigma^2$ divided by $n$ times the variance of $x$. Here $x$ is the series itself, with variance $\sigma^2/(1 - \phi^2)$, so
 
@@ -301,9 +301,9 @@ For $n = 100$ that is 0.08. Check whether the spread shrinks as the formula says
 
 ## 10. Lab two: Bike Sharing against lesson 4.22
 
-Now the daily rentals in `day.csv`, from the [UCI Bike Sharing page](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) (CC BY 4.0, checked 2026-12-23). Put the file in `code/data/`.
+Now the daily rentals in `day.csv`, from the [UCI Bike Sharing page](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) (CC BY 4.0, checked 2026-12-23). Put the file in `data/`.
 
-> Run it yourself: `python arima_lab.py data/day.csv`
+> Run it yourself: `python code/arima_lab.py data/day.csv`
 
 As in the last two lessons, the final 364 days are for testing. Everything we *choose* uses only the days before them.
 

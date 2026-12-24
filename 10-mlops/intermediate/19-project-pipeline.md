@@ -17,8 +17,7 @@ The code is [`code/project_pipeline/pipeline.py`](../code/project_pipeline/pipel
 **Out:** a new version in the registry, with a record of how it was made and judged. If it passed the gate, it is also the new `champion`.
 
 ```bash
-cd 10-mlops/code/project_pipeline
-python pipeline.py run --date 2011-06-06
+python code/project_pipeline/pipeline.py run --date 2011-06-06
 ```
 
 The run behaves as if it were that Monday at 00:00. It may use nothing that was not known then.
@@ -153,17 +152,17 @@ Look at the second one again. After an undo, the gate's file still says "passed"
 Commit your code first, because the script refuses to run with uncommitted changes. Then work through this list and fill in [`report.md`](../code/project_pipeline/report.md) as you go.
 
 ```bash
-python pipeline.py run --date 2011-06-06
-python pipeline.py run --date 2011-06-06
-python pipeline.py run --date 2011-07-04 --fault pence
-python pipeline.py run --date 2011-07-04 --fault no_customer
-python pipeline.py run --date 2011-07-04 --fault late_day
-python pipeline.py run --date 2011-07-04 --spoil
-python pipeline.py run --date 2011-07-04
-python pipeline.py status
-python pipeline.py undo --who sam --why "practice"
-python pipeline.py run --date 2011-07-04
-python pipeline.py status
+python code/project_pipeline/pipeline.py run --date 2011-06-06
+python code/project_pipeline/pipeline.py run --date 2011-06-06
+python code/project_pipeline/pipeline.py run --date 2011-07-04 --fault pence
+python code/project_pipeline/pipeline.py run --date 2011-07-04 --fault no_customer
+python code/project_pipeline/pipeline.py run --date 2011-07-04 --fault late_day
+python code/project_pipeline/pipeline.py run --date 2011-07-04 --spoil
+python code/project_pipeline/pipeline.py run --date 2011-07-04
+python code/project_pipeline/pipeline.py status
+python code/project_pipeline/pipeline.py undo --who sam --why "practice"
+python code/project_pipeline/pipeline.py run --date 2011-07-04
+python code/project_pipeline/pipeline.py status
 ```
 
 - **Lines 1 and 2.** The first run executes all steps and judges against the baseline. The second must print `skipped` five times and change nothing.
@@ -181,7 +180,7 @@ Now the crash. Delete `work/cache/`, start line 7 again, and press Ctrl+C while 
 When every line is ticked, run the last date once:
 
 ```bash
-python pipeline.py run --date 2011-09-05
+python code/project_pipeline/pipeline.py run --date 2011-09-05
 ```
 
 ### How to read the outcome

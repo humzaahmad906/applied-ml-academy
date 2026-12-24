@@ -3,10 +3,10 @@
 Dropout and early stopping from scratch, then a comparison: four remedies on
 1,000 Fashion-MNIST images against simply having 4,000 images.
 
-    python overfitting_lab.py --check           hand sums, needs no data
-    python overfitting_lab.py --random-labels   can the network memorise noise?
-    python overfitting_lab.py --quick           one seed and few epochs, to see that it works
-    python overfitting_lab.py                   the full comparison
+    python code/overfitting_lab.py --check           hand sums, needs no data
+    python code/overfitting_lab.py --random-labels   can the network memorise noise?
+    python code/overfitting_lab.py --quick           one seed and few epochs, to see that it works
+    python code/overfitting_lab.py                   the full comparison
 
 Needs torch, torchvision and numpy. Uses training_lab.py from lesson 5.6.
 """

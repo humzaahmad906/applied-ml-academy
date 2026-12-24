@@ -2,7 +2,7 @@
 
 Only the functions were checked, on toy inputs and with small settings.
 
-    python pipeline_case.py
+    python code/pipeline_case.py
 
 Part 1 prints the sums: machines for each deadline, people, money. Part 2 simulates a
 queue with crashing workers, repeated messages, broken pages and a deadline, and counts

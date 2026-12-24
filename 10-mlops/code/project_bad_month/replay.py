@@ -2,13 +2,13 @@
 
 Tried only on a small invented shop. Order of the commands, from this folder:
 
-python replay.py quiet                          # numbers from quiet weeks; then fill in limits.json
-python replay.py start                          # trains, freezes the limits, seals the faults
-python replay.py monday                         # this Monday's report; repeat as often as you like
-python replay.py decide send --note "all quiet"
-python replay.py decide baseline --cause pence --note "median price is 100 times last week's"
-python replay.py training --rebuild 2011-10-03 --leave-out 2011-10-10      # after the tenth decision
-python replay.py score
+python code/project_bad_month/replay.py quiet                          # numbers from quiet weeks; then fill in code/project_bad_month/limits.json
+python code/project_bad_month/replay.py start                          # trains, freezes the limits, seals the faults
+python code/project_bad_month/replay.py monday                         # this Monday's report; repeat as often as you like
+python code/project_bad_month/replay.py decide send --note "all quiet"
+python code/project_bad_month/replay.py decide baseline --cause pence --note "median price is 100 times last week's"
+python code/project_bad_month/replay.py training --rebuild 2011-10-03 --leave-out 2011-10-10      # after the tenth decision
+python code/project_bad_month/replay.py score
 """
 import argparse
 import json

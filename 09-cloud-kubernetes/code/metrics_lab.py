@@ -1,9 +1,9 @@
 """Lab for lesson 9.25. All five cases were run on a laptop, for 24 to 90 seconds each.
 
-    python metrics_lab.py                              the hand examples
-    python metrics_lab.py hunt --case A --model FILE   two copies, traffic, perhaps a fault
-    python metrics_lab.py read                         in a second terminal: read the signals
-    python metrics_lab.py answers                      what each case was
+    python code/metrics_lab.py                              the hand examples
+    python code/metrics_lab.py hunt --case A --model FILE   two copies, traffic, perhaps a fault
+    python code/metrics_lab.py read                         in a second terminal: read the signals
+    python code/metrics_lab.py answers                      what each case was
 
 `hunt` starts two copies of model_service/app.py on this machine, sends them
 traffic through a small router and offers the router's metrics on

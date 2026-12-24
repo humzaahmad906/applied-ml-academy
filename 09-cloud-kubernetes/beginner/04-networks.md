@@ -259,7 +259,7 @@ S() { sudo ip netns exec server "$@"; }
 S python3 -m http.server 8000 --bind 0.0.0.0 </dev/null >/dev/null 2>&1 &
 ```
 
-> Run it yourself: `C python3 network_lab.py probe model.internal 8000`
+> Run it yourself: `C python3 code/network_lab.py probe model.internal 8000`
 
 `probe` tries name, connection and TLS in order, and says which one failed. It should report `OPEN`. If not, repair the network first, with `C ip route get 10.0.1.77` and `S ss -tln`.
 

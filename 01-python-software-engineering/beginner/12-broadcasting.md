@@ -44,7 +44,7 @@ They add up to 21, and the mean is $21/9 = 2.33$. The right answer is on the dia
 
 A program that improves a model by lowering this number would push each prediction towards *all* the targets at once, so towards their average.
 
-> Run it yourself: `uv run --with numpy broadcasting_lab.py loss`
+> Run it yourself: `uv run --with numpy code/broadcasting_lab.py loss`
 
 Look at the shape of the difference first. If it is not the shape of your data, the number after it means nothing.
 
@@ -158,7 +158,7 @@ Why not write `max(x, y)`? It gives the same answer until an axis has size 0, wh
 
 **Is it correct?** NumPy has the same function, `np.broadcast_shapes`, so we can compare on many cases. The script makes every shape with up to 3 axes and sizes from 0 to 3. There are $1 + 4 + 16 + 64 = 85$ of them, so $85 \times 85 = 7{,}225$ pairs. For each pair, both functions must give the same shape or both must refuse.
 
-> Run it yourself: `uv run --with numpy broadcasting_lab.py rule`
+> Run it yourself: `uv run --with numpy code/broadcasting_lab.py rule`
 
 Look at the count of different answers. Zero means that the two agree on every small case. Then change the function to use `max` and see which pairs it prints.
 
@@ -202,7 +202,7 @@ def shares(table, axis):
 
 The first two give every week the same weight, so week 2, with one lunch, counts as much as week 0. The last gives every cent the same weight. Choose by the question, and write the choice next to the number.
 
-> Run it yourself: `uv run --with numpy broadcasting_lab.py shares`
+> Run it yourself: `uv run --with numpy code/broadcasting_lab.py shares`
 
 Compare the first table with the one above. Check that the columns of the second table add up to 1, except the empty week, and that the rows of the third do. In the fourth, made without `keepdims`, look for shares above 1 and find which total each was divided by.
 
@@ -260,7 +260,7 @@ There is a Python loop again, and that is fine. It runs 100 times, not 100 milli
 
 Work out what to expect first. The difference has $1{,}000 \times 1{,}000 \times 20 \times 8$ bytes = 160 MB, and the squares need as much again, so the version without chunks should peak a little above 320 MB.
 
-> Run it yourself: `uv run --with numpy broadcasting_lab.py memory`
+> Run it yourself: `uv run --with numpy code/broadcasting_lab.py memory`
 
 - **Memory.** It should fall as the chunks get smaller, but not to zero, because the 8 MB result is always there. If the first line is far from your sum, find out which array you forgot.
 - **Time.** With one row at a time, the Python loop runs 1,000 times. If that is slowest, the loop costs more than it saves. If a middle size is fastest, smaller arrays that stay close to the processor are paying off. If all at once is fastest and the memory is there, chunks do not help you here. Run it three times before you believe a small difference.

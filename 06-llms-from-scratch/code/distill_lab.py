@@ -1,7 +1,7 @@
 """Lesson 6.26: distillation. Not run in full yet: `maths` was checked, `run` only on a tiny random teacher.
 
-    python distill_lab.py maths
-    python distill_lab.py run --teacher ../runs/gpt2_style_seed0.pt --data-dir ../data
+    python code/distill_lab.py maths
+    python code/distill_lab.py run --teacher runs/gpt2_style_seed0.pt --data-dir data
 
 The teacher is the 6-layer model of lesson 6.10 or project 6.13. The student has 2 layers.
 """
@@ -187,8 +187,8 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["maths", "run"])
-    parser.add_argument("--teacher", default="../runs/gpt2_style_seed0.pt")
-    parser.add_argument("--data-dir", default="../data")
+    parser.add_argument("--teacher", default="runs/gpt2_style_seed0.pt")
+    parser.add_argument("--data-dir", default="data")
     parser.add_argument("--methods", nargs="+", default=["hard", "soft", "sequence"],
                         choices=["hard", "soft", "sequence"])
     parser.add_argument("--student-layers", type=int, default=2)

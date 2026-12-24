@@ -163,7 +163,7 @@ def shapley_values(predict, row, background):
 
 `value[()]` is the average prediction over the background, where the bars start. Always test that the base plus all values equals the prediction.
 
-> Run it yourself: `python explain_lab.py check` (tests the code against every table so far)
+> Run it yourself: `python code/explain_lab.py check` (tests the code against every table so far)
 
 ### Why trees get their own method
 
@@ -282,7 +282,7 @@ Small groups give wide ranges, so put a range on each difference, as [lesson 10.
 
 **Data.** The script makes 8,000 loans for training and 8,000 for testing. Hidden trouble causes default and also makes people call support. The calls themselves do nothing. `debt_copy` is almost equal to `debt`, `region` gives the group away in 90% of cases, and `noise` is noise. The models are logistic regression and boosting.
 
-> Run it yourself: `python explain_lab.py`
+> Run it yourself: `python code/explain_lab.py`
 
 **Part 1: shuffled against left out.** Compare the two tests for each debt column, then for both together. The last is the real worth of debt. The `noise` row shows how much is luck.
 

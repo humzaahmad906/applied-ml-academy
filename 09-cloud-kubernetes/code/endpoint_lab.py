@@ -1,8 +1,8 @@
 """Lab for lesson 9.31. The simulation was checked on toy traffic only; "ask" was never sent to a real endpoint.
 
-    python endpoint_lab.py                      four shapes, three kinds of traffic
-    python endpoint_lab.py --instances 3        more machines behind the online endpoint
-    python endpoint_lab.py ask --requests 200   count the answers of a real endpoint
+    python code/endpoint_lab.py                      four shapes, three kinds of traffic
+    python code/endpoint_lab.py --instances 3        more machines behind the online endpoint
+    python code/endpoint_lab.py ask --requests 200   count the answers of a real endpoint
 
 "ask" reads ENDPOINT_URL and ENDPOINT_TOKEN from the environment.
 Times and prices are inputs. The defaults are the example values of the lesson.

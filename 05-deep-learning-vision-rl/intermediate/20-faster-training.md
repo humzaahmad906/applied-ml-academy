@@ -235,7 +235,7 @@ What is "small"? Do not take a limit from a blog. Compare it with the gap that m
 
 **Scores:** time per step, peak memory (CUDA only), validation accuracy, largest output difference, and share of changed answers. Read them *together*.
 
-> Run it yourself: `python speed_lab.py --quick`, then `python speed_lab.py`. The first run tells you which versions your machine supports.
+> Run it yourself: `python code/speed_lab.py --quick`, then `python code/speed_lab.py`. The first run tells you which versions your machine supports.
 
 **How to read it:**
 

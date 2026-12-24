@@ -1,13 +1,13 @@
 """Lab for lesson 7.24 (speech). The toy parts were checked on the CPU. `real` has NOT BEEN RUN YET with a trained model or real speech.
 
 pip install numpy torch            # `real` also needs: transformers
-python speech_lab.py sound         # shifted tones, aliasing, a spectrum by hand
-python speech_lab.py mel           # the mel scale, filters and the shape of a spectrogram
-python speech_lab.py ctc           # all paths against the forward sum, and against PyTorch
-python speech_lab.py wer           # word errors, pooled scores, words that matter
-python speech_lab.py codec         # audio tokens from stacked codebooks
-python speech_lab.py silence DIR   # writes test clips without any speech into DIR
-python speech_lab.py real DIR      # scores a speech model on your clips, downloads the model
+python code/speech_lab.py sound         # shifted tones, aliasing, a spectrum by hand
+python code/speech_lab.py mel           # the mel scale, filters and the shape of a spectrogram
+python code/speech_lab.py ctc           # all paths against the forward sum, and against PyTorch
+python code/speech_lab.py wer           # word errors, pooled scores, words that matter
+python code/speech_lab.py codec         # audio tokens from stacked codebooks
+python code/speech_lab.py silence DIR   # writes test clips without any speech into DIR
+python code/speech_lab.py real DIR      # scores a speech model on your clips, downloads the model
 
 DIR for `real` holds pairs: 01.wav (16 kHz, one channel, 16 bit) and 01.txt with the true words.
 An empty .txt means that nobody speaks. Nothing here opens a microphone or a loudspeaker.

@@ -236,7 +236,7 @@ For the mixes of section 4, the experimental [`GKDTrainer`](https://huggingface.
 
 **The score.** Bits per byte on validation, from lesson [6.20](20-evaluating-base-models.md). Lower is better. The script prints each seed, the lowest and highest per method, and each method minus `hard`, seed by seed. It also prints the teacher's own score, a useful ceiling.
 
-> Run it yourself: `python distill_lab.py run --teacher ../runs/gpt2_style_seed0.pt --data-dir ../data`
+> Run it yourself: `python code/distill_lab.py run --teacher runs/gpt2_style_seed0.pt --data-dir data`
 
 How to read what comes out:
 

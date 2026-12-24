@@ -14,9 +14,8 @@ By the end you will be able to:
 The results come from running [`code/three_ways_lab.py`](../code/three_ways_lab.py). It downloads a small open model, [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) (3 GB), and runs it on your own computer. It needs about 6 GB of free memory and no graphics card.
 
 ```bash
-cd code
 pip install torch transformers numpy
-python three_ways_lab.py
+python code/three_ways_lab.py
 ```
 
 ## 1. What you are working with
@@ -215,7 +214,7 @@ We could paste all 24 pages into every prompt and skip the search. That is 2,093
 
 At 3,000 questions a month, search saves about one dollar. **If all your documents fit in the prompt and you have few requests, try pasting them first.** Then check that the model still finds the right line among 24 pages:
 
-> Run it yourself: `python three_ways_lab.py --full`
+> Run it yourself: `python code/three_ways_lab.py --full`
 
 ## 7. Where it breaks
 
@@ -245,7 +244,7 @@ Give the model two full pages and ask for a bill: *a customer hires the tile cut
 
 How often does the model get it right when it has room to work in steps? That test takes longer:
 
-> Run it yourself: `python three_ways_lab.py --full`
+> Run it yourself: `python code/three_ways_lab.py --full`
 
 Whatever it shows, the decision stays the same. A model that is right 99 times out of 100 still sends one wrong bill in every hundred. Code that multiplies sends none.
 

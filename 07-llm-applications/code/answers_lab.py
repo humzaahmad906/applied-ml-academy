@@ -1,8 +1,8 @@
 """Answers you can check: citations, "I don't know", passage position, and dates.
 
-python answers_lab.py path/to/dev-v2.0.json                       # everything, full size
-python answers_lab.py path/to/dev-v2.0.json --parts checker       # needs no model
-python answers_lab.py path/to/dev-v2.0.json --parts refuse --per-kind 50 --device cpu
+python code/answers_lab.py path/to/dev-v2.0.json                       # everything, full size
+python code/answers_lab.py path/to/dev-v2.0.json --parts checker       # needs no model
+python code/answers_lab.py path/to/dev-v2.0.json --parts refuse --per-kind 50 --device cpu
 """
 import argparse
 import json

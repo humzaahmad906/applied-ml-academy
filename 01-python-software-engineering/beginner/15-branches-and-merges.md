@@ -321,7 +321,7 @@ So rebase only commits that nobody else has built on. [Lesson 1.17](17-github-an
 
 [`code/make_conflict.sh`](../code/make_conflict.sh) builds a small practice repository with exactly the history of this lesson: A, B, C on `main` and D, E on `layout`. It refuses to use a folder that exists, or one inside another repository.
 
-> Run it yourself: `bash make_conflict.sh conflict ~/git-practice/conflict`
+> Run it yourself: `bash code/make_conflict.sh conflict ~/git-practice/conflict`
 
 **Before you merge,** go to the new folder and draw the history on paper. Then check your drawing with `git log --oneline --graph --all`. Run `uv run report.py` on each branch and write down what each version does well and what it lacks.
 
@@ -349,7 +349,7 @@ Use the rule. You changed `sums.py` and `report.py`; they did not touch them. Th
 
 Both branches worked. The merge does not.
 
-> Run it yourself: `bash make_conflict.sh silent ~/git-practice/silent`
+> Run it yourself: `bash code/make_conflict.sh silent ~/git-practice/silent`
 
 Run the program on each branch first: `report.py` on `main`, `largest.py` on `largest`. Merge `largest` into `main`, then run **both** files.
 

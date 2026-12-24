@@ -1,7 +1,7 @@
 """The model's file: build it, check it, approve it, refuse without it. The lab has not been run as a whole yet.
 
-python model_record_lab.py refuse   damages a complete toy record in many ways and tries to promote each one
-python model_record_lab.py groups   who is on the call list, and who is wrongly on it (needs the shop data)
+python code/model_record_lab.py refuse   damages a complete toy record in many ways and tries to promote each one
+python code/model_record_lab.py groups   who is on the call list, and who is wrongly on it (needs the shop data)
 
 The names, dates and scores in the toy record are examples. They are not results.
 """

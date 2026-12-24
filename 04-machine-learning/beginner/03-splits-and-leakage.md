@@ -218,7 +218,7 @@ assert not set(groups[train]) & set(groups[test])
 
 ## 7. The lab
 
-**The data.** [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing) from UCI, licence CC BY 4.0. The file `bank-additional-full.csv` has 41,188 rows, ordered by date from May 2008 to November 2010 (page checked 2026-12-23). Unpack it into `code/data/`. The rows carry no full date, so we split by position.
+**The data.** [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing) from UCI, licence CC BY 4.0. The file `bank-additional-full.csv` has 41,188 rows, ordered by date from May 2008 to November 2010 (page checked 2026-12-23). Unpack it into `data/`. The rows carry no full date, so we split by position.
 
 **The score.** We use **AUC**: pick one buyer and one non-buyer at random, and ask how often the model gives the buyer the higher score. 0.5 is guessing and 1 is perfect order. [Lesson 4.11](11-scores-thresholds-rare-classes.md) explains it in full. The simple rule to beat is "call the people who said yes in an earlier campaign first".
 
@@ -232,7 +232,7 @@ assert not set(groups[train]) & set(groups[test])
 
 **The range.** For experiments 1 and 2 the script gives each difference in AUC on the same test rows, with a 95% range. Neighbouring calls were made in the same weeks, so they are not independent. So the script resamples blocks of 500 rows instead of single rows.
 
-> Run it yourself: `cd 04-machine-learning/code && python leakage_lab.py data/bank-additional-full.csv`
+> Run it yourself: `python code/leakage_lab.py data/bank-additional-full.csv`
 
 **How to read it.**
 

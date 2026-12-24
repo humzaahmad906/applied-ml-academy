@@ -272,7 +272,7 @@ The mistake was to put the limit at the normal rate. A healthy version is on the
 
 It needs no shop data, only numpy and scipy. All requests are **simulated**: we choose the true failure rate, so we know the right answer.
 
-> Run it yourself: `python canary_lab.py rules`
+> Run it yourself: `python code/canary_lab.py rules`
 
 Three rules see the same requests: one look at the end, five looks at 5% each, and the sequential test. The first line prints the exact plan for one look. Compare it with the 236 of our curve. How to read the table:
 
@@ -285,7 +285,7 @@ Three rules see the same requests: one look at the end, five looks at 5% each, a
 
 The last line tells you how much luck is left in 2,000 rounds. Do not read more into a difference than that.
 
-> Run it yourself: `python canary_lab.py clustered`
+> Run it yourself: `python code/canary_lab.py clustered`
 
 Now 1% of the *customers* fail every time, and the others never. Each customer sends five requests in a row. The average failure rate is still 1%. Before you run it, read the next section and predict what happens to the false alarms.
 

@@ -1,8 +1,8 @@
 """A gradient engine from scratch, and how to check it. This script has not been run yet.
 
-    python autograd_lab.py hand      the sums from the lesson, checked in PyTorch
-    python autograd_lab.py nudge     error of a nudged slope against the size of the nudge
-    python autograd_lab.py cost      time for all slopes: one backward pass or many nudges
+    python code/autograd_lab.py hand      the sums from the lesson, checked in PyTorch
+    python code/autograd_lab.py nudge     error of a nudged slope against the size of the nudge
+    python code/autograd_lab.py cost      time for all slopes: one backward pass or many nudges
 """
 import math
 import random

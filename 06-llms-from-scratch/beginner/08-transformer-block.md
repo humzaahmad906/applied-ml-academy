@@ -15,11 +15,10 @@ By the end you will be able to:
 The code is [`code/block_lab.py`](../code/block_lab.py). Later lessons import `Config`, `TinyLM` and `count_params` from it. Its experiment has not been run yet, so this lesson shows no results.
 
 ```bash
-cd code
 pip install torch transformers
-python block_lab.py check    # hand sums, counts, causality, the cache, and a match with Llama
-python block_lab.py signal   # gradient size at every depth, before training
-python block_lab.py          # the experiment: five ways to wire a stack
+python code/block_lab.py check    # hand sums, counts, causality, the cache, and a match with Llama
+python code/block_lab.py signal   # gradient size at every depth, before training
+python code/block_lab.py          # the experiment: five ways to wire a stack
 ```
 
 ## 1. Attention moves, but does not compute
@@ -204,7 +203,7 @@ With 2 key and value heads ([lesson 6.17](../intermediate/17-smaller-attention.m
 
 ## 8. Tests, and the real tool
 
-`python block_lab.py check` runs these tests for the GPT-2 style, the modern model, the modern model with 2 key and value heads, and an untied one:
+`python code/block_lab.py check` runs these tests for the GPT-2 style, the modern model, the modern model with 2 key and value heads, and an untied one:
 
 1. The hand sums above: both norms of $[3, 4]$ and the three totals.
 2. **Formula equals module**: `count_params` against `sum(p.numel() for p in model.parameters())`, which counts the shared table once.
@@ -220,7 +219,7 @@ Two settings are traps (transformers 5.27 docs, checked 23 December 2026):
 - **`rms_norm_eps` defaults to $10^{-6}$**; ours is $10^{-5}$. Leave the default and the models differ a little everywhere. PyTorch's `nn.RMSNorm` has a third default, `eps=None`, the machine epsilon of float32 (PyTorch 2.16 docs, same day).
 - **RoPE pairs.** We rotate neighbouring dimensions (0, 1), (2, 3). The Llama code in transformers rotates dimension $i$ with $i + d_{head}/2$. Both are correct, but weights made for one are wrong for the other, so `to_llama` reorders the rows of the $q$ and $k$ matrices.
 
-> Run it yourself: `python block_lab.py check`. Each test prints one "ok" line, and the script stops at the first failure and names it. A failing cache test with a passing causality test usually means `start_pos` was not used for the positions.
+> Run it yourself: `python code/block_lab.py check`. Each test prints one "ok" line, and the script stops at the first failure and names it. A failing cache test with a passing causality test usually means `start_pos` was not used for the positions.
 
 In your own projects, use `nn.RMSNorm` and `nn.LayerNorm(d, bias=False)`. Ours exist to show the 32-bit step.
 
@@ -236,9 +235,9 @@ We wire the same layers five ways and see which can learn the XOR task of sectio
 
 The model has $d = 64$, 4 heads, rows of 32 bits, RMSNorm, RoPE and SwiGLU. Each wiring trains for 500 steps of 64 random rows with AdamW at $10^{-3}$, with 2 blocks and with 12. **How it stays fair:** for a given seed every wiring starts from the same weights, sees the same rows and uses the same steps and rate. The test set is 512 rows drawn once with its own seed. The score is accuracy on the 31 positions that have a label; guessing gives 0.5. Three seeds, each printed, so you see the spread and not one lucky number.
 
-> Run it yourself: `python block_lab.py signal`. No training. For a 12-block stack it prints the gradient size at the input of each block, before the first step. For "pre" the numbers should stay about level from block 12 down to block 1. A wiring whose numbers shrink by orders of magnitude towards block 1 has lost the straight path. (A jump at block 1 alone, as in "post", is only a change of scale: the embedding starts small, and the first norm makes it large.) Zeros everywhere mean something worse: the signal died on the way *up*. Without a residual, each block passes on a smaller vector than it got, until $\varepsilon$ outweighs it in the norm and nothing reaches the output.
+> Run it yourself: `python code/block_lab.py signal`. No training. For a 12-block stack it prints the gradient size at the input of each block, before the first step. For "pre" the numbers should stay about level from block 12 down to block 1. A wiring whose numbers shrink by orders of magnitude towards block 1 has lost the straight path. (A jump at block 1 alone, as in "post", is only a change of scale: the embedding starts small, and the first norm makes it large.) Zeros everywhere mean something worse: the signal died on the way *up*. Without a residual, each block passes on a smaller vector than it got, until $\varepsilon$ outweighs it in the norm and nothing reaches the output.
 
-> Run it yourself: `python block_lab.py`. It trains 30 small models on the processor and prints one line per depth and wiring, with three accuracies.
+> Run it yourself: `python code/block_lab.py`. It trains 30 small models on the processor and prints one line per depth and wiring, with three accuracies.
 
 | You see | It means |
 |---|---|

@@ -1,9 +1,9 @@
 """Lesson 5.25: a small vision transformer against a CNN. The full lab has not been run yet.
 
-    python vit_lab.py --check            # hand sums and two proofs, no data, no training
-    python vit_lab.py --corners          # the two-corner task, data drawn by the script
-    python vit_lab.py --quick            # Fashion-MNIST, one small size, one seed
-    python vit_lab.py                    # Fashion-MNIST at 1,000, 10,000 and all images
+    python code/vit_lab.py --check            # hand sums and two proofs, no data, no training
+    python code/vit_lab.py --corners          # the two-corner task, data drawn by the script
+    python code/vit_lab.py --quick            # Fashion-MNIST, one small size, one seed
+    python code/vit_lab.py                    # Fashion-MNIST at 1,000, 10,000 and all images
 
 Needs torch and numpy, and torchvision for Fashion-MNIST (downloaded once to data/).
 """

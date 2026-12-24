@@ -245,7 +245,7 @@ The fourth row is the dangerous one. All other failures make noise. This one low
 
 ## 10. The experiment
 
-> Run it yourself: `python pipeline_case.py`
+> Run it yourself: `python code/pipeline_case.py`
 
 The first part prints the sums of this lesson. The second simulates 20,000 pages and 10 workers. Workers crash, some messages come back although the work was saved, and one page in a thousand is broken.
 

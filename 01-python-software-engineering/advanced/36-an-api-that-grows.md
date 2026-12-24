@@ -351,7 +351,7 @@ The client's freedom becomes the server's work. For this query, a simple server 
 
 ## 10. The lab
 
-> Run it yourself: from the `code/` folder, `uv run --with "fastapi[standard]" --with pytest pytest -v growing_api.py`
+> Run it yourself: `uv run --with "fastapi[standard]" --with pytest pytest -v code/growing_api.py`
 
 Read these results first:
 
@@ -360,7 +360,7 @@ Read these results first:
 
 The test client waits until the background task has ended, so it cannot show "after the answer". Use a real server:
 
-> Run it yourself: `uv run --with "fastapi[standard]" --with pytest growing_api.py`, then `curl -i -F "file=@bank.csv" http://127.0.0.1:8000/v2/imports` with a small file of your own, `bank.csv`, with lines such as `2026-03-22,food,4.00`
+> Run it yourself: `uv run --with "fastapi[standard]" --with pytest code/growing_api.py`, then `curl -i -F "file=@bank.csv" http://127.0.0.1:8000/v2/imports` with a small file of your own, `bank.csv`, with lines such as `2026-03-22,food,4.00`
 
 The answer has a `location` line. Ask for that address: `curl http://127.0.0.1:8000/v2/imports/1`.
 

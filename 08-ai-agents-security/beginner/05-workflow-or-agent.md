@@ -280,7 +280,7 @@ That beats the person at 3, with fewer right answers than before. The total is $
 
 ### Part 1: our code, with a scripted model
 
-> Run it yourself: `python patterns_lab.py`
+> Run it yourself: `python code/patterns_lab.py`
 
 Thirteen scripted cases check the parts around the model: a wrong amount in the note is caught, an invented booking id is stopped, a wrong plan is repaired. Three cases end in harm on purpose. Read those: the chain's reader misses the second return, a new plan pays the same refund again, and the loop says "Done." without sending the message.
 
@@ -288,7 +288,7 @@ A scripted model shows that the code works. It does not say how often a real mod
 
 ### Part 2: three designs, two kinds of requests
 
-> Run it yourself: `python patterns_lab.py --real NAME`
+> Run it yourself: `python code/patterns_lab.py --real NAME`
 
 This makes several hundred model calls. On a paid service, set a spending limit and start with `--runs 1`. The ranges come from `repeats_lab.py` of lesson 8.7.
 

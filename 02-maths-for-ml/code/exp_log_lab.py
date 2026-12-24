@@ -1,6 +1,6 @@
 """Lesson 2.6: chain rule, exp, log and sigmoid. This script has not been run yet.
 
-Usage: python exp_log_lab.py
+Usage: python code/exp_log_lab.py
 Checks the sums in the lesson, compares two losses on one bad score, and
 compares the obvious loss code with a stable version. Needs only NumPy.
 """

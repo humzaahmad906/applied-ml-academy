@@ -18,7 +18,7 @@ By the end you will be able to:
 
 The code is [`code/assistant_page.py`](../code/assistant_page.py). By default it uses a toy assistant that searches three short help pages and copies the best sentence. So you can test the page without a model and without cost. The Streamlit and Gradio versions follow the documentation of 23 December 2026 and have not been run.
 
-> Run it yourself: `pip install "fastapi[standard]>=0.135" numpy`, then `cd code && python assistant_page.py check`
+> Run it yourself: `pip install "fastapi[standard]>=0.135" numpy`, then `python code/assistant_page.py check`
 
 It checks the sums of this lesson and the web service, and stops at the first check that fails.
 
@@ -217,7 +217,7 @@ Now a forgotten loop asks once a second, for a day: $86{,}400 \times 0.006 = 518
 
 ### A login
 
-One shared password will be passed on. So make one for each person. `python assistant_page.py invite ana` makes a random password and its hash. The server gets only the hash, in an environment variable. A plain hash is enough here *because* the password is long and random (lesson 1.31).
+One shared password will be passed on. So make one for each person. `python code/assistant_page.py invite ana` makes a random password and its hash. The server gets only the hash, in an environment variable. A plain hash is enough here *because* the password is long and random (lesson 1.31).
 
 The page uses [HTTP Basic login](https://fastapi.tiangolo.com/advanced/security/http-basic-auth/): the browser asks for name and password, and sends them with every request. Two warnings. They are only encoded, not encrypted, so a public address must use HTTPS. And the browser sends them even when another website causes the request. Our route accepts only JSON, and a browser does not let a foreign page send JSON without asking our server first. We never say yes, so such a request stops there.
 
@@ -259,7 +259,7 @@ The limit holds only if the two maximums are true. So the code drops passages un
 
 First run the page alone:
 
-> Run it yourself: `python assistant_page.py invite ana`, then `ASSISTANT_USERS=ana:<the hash> python assistant_page.py serve`, and open `http://127.0.0.1:8000`
+> Run it yourself: `python code/assistant_page.py invite ana`, then `ASSISTANT_USERS=ana:<the hash> python code/assistant_page.py serve`, and open `http://127.0.0.1:8000`
 
 Ask "Do you have express delivery?" and then "And how much is it?" Add `model` at the end of the serve line to use the small model from lesson 7.9.
 

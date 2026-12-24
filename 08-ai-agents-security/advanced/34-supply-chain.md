@@ -254,7 +254,7 @@ An update is then a normal change: new version, new hash, the tests of [8.6](../
 
 ## 6. The lab
 
-> Run it yourself: `python supply_chain_lab.py`
+> Run it yourself: `python code/supply_chain_lab.py`
 
 **Part 1, the pickle.** Look at `RAN` before and after loading. Nothing in the script calls `record` directly. Then see what `NoImports` does with the same bytes, and with plain data.
 

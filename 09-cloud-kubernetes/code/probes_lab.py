@@ -1,7 +1,7 @@
 """Lab for lesson 9.23. The simulation was run in full; it is a model, not a cluster.
 
-    python probes_lab.py                 a rolling update under four settings
-    python probes_lab.py --load 20       the same with a model that loads in 20 seconds
+    python code/probes_lab.py                 a rolling update under four settings
+    python code/probes_lab.py --load 20       the same with a model that loads in 20 seconds
 
 A small model of Kubernetes in steps of one second. There is no randomness: requests are
 spread evenly, so losses are averages and can be fractions. It leaves out nodes, image

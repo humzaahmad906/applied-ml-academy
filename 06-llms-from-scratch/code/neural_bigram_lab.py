@@ -1,7 +1,7 @@
 """Lesson 6.4: next-token models trained by gradient descent. The full lab has not been run yet.
 
-Usage, from the code/ folder, after lesson 6.3 has written ../data/tokenizer.json:
-    python neural_bigram_lab.py ../data/TinyStories-train.txt ../data/TinyStories-valid.txt
+Usage, from the course folder, after lesson 6.3 has written data/tokenizer.json:
+    python code/neural_bigram_lab.py data/TinyStories-train.txt data/TinyStories-valid.txt
 """
 import argparse
 import math
@@ -105,7 +105,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("train")
     parser.add_argument("valid")
-    parser.add_argument("--tokenizer", default="../data/tokenizer.json")
+    parser.add_argument("--tokenizer", default="data/tokenizer.json")
     parser.add_argument("--train-mb", type=int, default=50)
     parser.add_argument("--steps", type=int, default=5000)
     parser.add_argument("--batch-size", type=int, default=4096)

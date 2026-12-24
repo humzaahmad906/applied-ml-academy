@@ -287,7 +287,7 @@ maps = layer(images)          # images (B, 3, H, W), maps (B, 64, H, W)
 
 **Is "shift, then filter" the same as "filter, then shift"?**
 
-> Run it yourself: `python convolution_lab.py`
+> Run it yourself: `python code/convolution_lab.py`
 
 **The setup.** The script makes a 40x40 scene of random numbers and takes two 28x28 photos of it. The second is taken a little to the left, so everything in it appears 1 or 2 pixels further right. New content comes in at the side, as it does with a real camera.
 

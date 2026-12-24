@@ -1,9 +1,9 @@
 """Lab for lesson 8.34. The poisoning experiment has not been run yet; the small functions were tried on toy input.
 
-python supply_chain_lab.py                  # all three parts
-python supply_chain_lab.py --part pickle    # a harmless file that runs a function when it is opened
-python supply_chain_lab.py --part tools     # a tool definition that changes after approval
-python supply_chain_lab.py --part poison    # a hidden trigger in a tiny message sorter
+python code/supply_chain_lab.py                  # all three parts
+python code/supply_chain_lab.py --part pickle    # a harmless file that runs a function when it is opened
+python code/supply_chain_lab.py --part tools     # a tool definition that changes after approval
+python code/supply_chain_lab.py --part poison    # a hidden trigger in a tiny message sorter
 
 Standard library only. Nothing here touches the network, and the only thing the pickle does is append to a list.
 """

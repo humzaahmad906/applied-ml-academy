@@ -4,7 +4,7 @@ Part 1 checks the sums worked by hand in the lesson. A wrong sum stops the scrip
 Part 2 draws many samples from four populations and looks at their means.
 Part 3 draws rows in groups and compares two standard errors. NumPy only.
 
-    python sampling_lab.py
+    python code/sampling_lab.py
 """
 import numpy as np
 

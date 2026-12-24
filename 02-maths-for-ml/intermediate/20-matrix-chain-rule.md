@@ -266,7 +266,7 @@ When you do write a new operation with its own backward rule, [`torch.autograd.g
 
 ## 9. The lab: which test catches which bug?
 
-> Run it yourself: `python matrix_chain_lab.py`
+> Run it yourself: `python code/matrix_chain_lab.py`
 
 First the script checks every hand example, and compares our gradients for $W$, $b$ and $X$ with `numeric_gradient`. Each gap should be tiny next to the largest entry of the gradient, which is printed below them.
 

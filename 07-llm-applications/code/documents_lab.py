@@ -3,9 +3,9 @@
 pip install torch torchvision transformers datasets pillow numpy pytesseract
 Install the Tesseract program too: https://tesseract-ocr.github.io/tessdoc/Installation.html
 
-python documents_lab.py toy                         # the invented receipt from the lesson, no downloads
-python documents_lab.py run --split validation      # while you change the rules or the prompt
-python documents_lab.py run --split test            # once, at the end
+python code/documents_lab.py toy                         # the invented receipt from the lesson, no downloads
+python code/documents_lab.py run --split validation      # while you change the rules or the prompt
+python code/documents_lab.py run --split test            # once, at the end
 """
 import argparse
 import json

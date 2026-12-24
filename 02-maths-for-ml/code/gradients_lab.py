@@ -1,6 +1,6 @@
 """Lesson 2.7, gradients. This script has not been run yet.
 
-Usage: python gradients_lab.py
+Usage: python code/gradients_lab.py
 Needs only NumPy. Importing this file runs nothing.
 """
 import numpy as np

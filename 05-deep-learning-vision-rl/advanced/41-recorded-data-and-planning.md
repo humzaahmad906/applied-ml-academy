@@ -56,7 +56,7 @@ This is **DAgger**, for *dataset aggregation*, from the same paper. Step 3 shows
 
 The price: a half-trained clone has to act, and the expert must answer for states they are not in, which is hard for a human. A cheaper relative is to shake the *expert* a little during the recording. Then the recordings contain recoveries from the start.
 
-> Run it yourself: `python offline_rl_lab.py drift`
+> Run it yourself: `python code/offline_rl_lab.py drift`
 
 An 8 by 8 grid. The hand slips: one move in five is random. We compare a clone of calm demonstrations (no slips in the recording), a clone of shaky demonstrations, and DAgger. Each gets the same number of expert labels. DAgger's first round is a shaky demonstration, and after that the clone walks. The score is the exact value of the start cell, over 20 seeds.
 
@@ -146,7 +146,7 @@ A clone is simpler, and it is hard to beat on clean expert data. Kumar and other
 
 ## 6. The lab: which log can you trust?
 
-> Run it yourself: `python offline_rl_lab.py logs`
+> Run it yourself: `python code/offline_rl_lab.py logs`
 
 The 5 by 5 grid with slip 0.1. Three recorders write a log: one nearly perfect, one half good and half random, one random. Each writes 300 or 3,000 steps. Four learners read it:
 
@@ -181,7 +181,7 @@ agent.fit(dataset, n_steps=10_000)
 
 `terminals` and `timeouts` are the two kinds of ending from lesson 5.13. It pins its own version of Gymnasium, so give it a separate environment. Public logs are in [Minari](https://minari.farama.org/), and [OGBench](https://arxiv.org/abs/2410.20092) has datasets that test stitching.
 
-> Run it yourself: `pip install d3rlpy`, then `python offline_rl_lab.py library`
+> Run it yourself: `uv pip install d3rlpy`, then `python code/offline_rl_lab.py library`
 
 ## 7. Learn the world, then plan
 
@@ -253,7 +253,7 @@ for node in reversed(path):                            # 4. back up
     value = node.reward + gamma * value
 ```
 
-> Run it yourself: `python offline_rl_lab.py sums`, then `python offline_rl_lab.py tree`
+> Run it yourself: `python code/offline_rl_lab.py sums`, then `python code/offline_rl_lab.py tree`
 
 The second command searches the corridor of lesson 5.12: 2 points one step to the left, 10 points four steps to the right. At $\gamma = 0.9$, right is better, 7.29 against 2. See how many simulations each version needs until right has more visits. With no idea of the values and a small $c$, the first 2 points can outweigh the bonus for a long time. A larger $c$ is one cure, a rough value guess the other. **$c$ depends on the size of the rewards.** MuZero avoids this by rescaling the values in the tree to between 0 and 1.
 

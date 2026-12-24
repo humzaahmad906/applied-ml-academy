@@ -3,8 +3,8 @@
 A dated store of facts about customers, a careful way to change it, and a test
 with three kinds of cases: recall, update and never told.
 
-    python memory_lab.py                scripted model, no key needed
-    python memory_lab.py --real NAME    a real model through agent_lab.real_model
+    python code/memory_lab.py                scripted model, no key needed
+    python code/memory_lab.py --real NAME    a real model through agent_lab.real_model
 
 A scripted model shows that the code around it works. It says nothing about
 how well a real model remembers.

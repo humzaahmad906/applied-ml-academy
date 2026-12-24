@@ -341,7 +341,7 @@ oneshot(model=model, dataset="perfectblend", splits="train[:512]", recipe=recipe
 
 **Which scores.** Bits per byte, explained in lesson [6.20](20-evaluating-base-models.md), where lower is better. Every copy reads the same stories, so we take the difference per story and give a paired bootstrap range. The second score is the largest difference between any two logits on one fixed piece of text.
 
-> Run it yourself: `python quant_lab.py lab --model ../runs/gpt2_style_seed0.pt` (from `code/`, after lesson [6.10](../beginner/10-training-loop.md))
+> Run it yourself: `python code/quant_lab.py lab --model runs/gpt2_style_seed0.pt` (after lesson [6.10](../beginner/10-training-loop.md))
 
 If the 8-bit rows are clearly worse than the original, suspect a bug first. Then read on:
 

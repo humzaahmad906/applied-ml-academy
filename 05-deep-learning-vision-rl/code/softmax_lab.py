@@ -1,8 +1,8 @@
 """A classifier for many classes, with matrix backpropagation. This script has not been run yet.
 
-    python softmax_lab.py hand      the sums from the lesson
-    python softmax_lab.py check     our slopes against nudging and against PyTorch
-    python softmax_lab.py spiral    linear model against network on a three-arm spiral
+    python code/softmax_lab.py hand      the sums from the lesson
+    python code/softmax_lab.py check     our slopes against nudging and against PyTorch
+    python code/softmax_lab.py spiral    linear model against network on a three-arm spiral
 """
 import sys
 

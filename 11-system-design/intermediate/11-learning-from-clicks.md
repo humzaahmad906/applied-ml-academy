@@ -157,7 +157,7 @@ This rests on only 16 clicks, so use it to choose which idea deserves a live tes
 
 The lab makes up 200 topics with 10 articles each, and gives every article a true quality. An old ranker has put them in order with some mistakes. Readers look at place $k$ with chance $1/k$, and click if they look and like. We then learn a new order from the log in different ways and ask how good the new page is.
 
-> Run it yourself: `python clicks_lab.py`
+> Run it yourself: `python code/clicks_lab.py`
 
 The score is the expected number of clicks per page, worked out from the true qualities, as a share of the best possible page. So 1.0 means a perfect order. Each setting runs on 20 made-up sites, and you see the mean with the lowest and the highest. The number of views and the share of random pages vary.
 

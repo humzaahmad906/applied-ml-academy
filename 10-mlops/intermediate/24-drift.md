@@ -257,7 +257,7 @@ Four traps:
 - **One customer must not be on both sides of a split.** Otherwise the classifier recognises people and not weeks. Split by customer.
 - **It sees new texts, not new meanings.** If "sick" starts to mean "great", the same words give the same vectors. Only fresh labels show that (lesson [10.15](15-labels.md)).
 
-> Run it yourself: `python drift_lab.py vectors`
+> Run it yourself: `python code/drift_lab.py vectors`
 
 It draws invented vectors: one pair of weeks without a change, and one pair with equal averages and another spread. Compare the distance between the averages with the AUC, in both cases.
 
@@ -265,7 +265,7 @@ It draws invented vectors: one pair of weeks without a change, and one pair with
 
 **Quiet samples.** This is a simulation. It draws two samples from the same curve, 2,000 times for each size, and compares the PSI values with the formula of section 3.
 
-> Run it yourself: `python drift_lab.py noise`
+> Run it yourself: `python code/drift_lab.py noise`
 
 If the average is close to the formula, you can trust the formula for that size. Look hardest at the smallest size, where the approximation has least to stand on. Then read the last column: how often would the rule "0.1 is a warning" wake you for nothing?
 
@@ -276,7 +276,7 @@ If the average is close to the formula, you can trust the formula for that size.
 - the live weeks with the **injected** fault `"pence"`: from 26 September, all prices are 100 times too high
 - the live weeks with the **injected** fault `"no_customer"`: from the same day, orders from outside the UK lose their customer number
 
-> Run it yourself: `python drift_lab.py weeks`
+> Run it yourself: `python code/drift_lab.py weeks`
 
 How to read it:
 

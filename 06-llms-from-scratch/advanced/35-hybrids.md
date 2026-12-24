@@ -101,13 +101,13 @@ def linear_attention_step(q, k, v, S, z):                              # q, k, v
 
 The script compares both with a third version that builds the full matrix of weights. All three must agree, or one is wrong.
 
-> Run it yourself: `python linear_attention_lab.py check`
+> Run it yourself: `python code/linear_attention_lab.py check`
 
 **What does it cost?** Take one layer of our model: 8 heads of size 32. The state holds $8 \times (32 \times 32 + 32) = 8{,}448$ numbers. The KV cache holds $2 \times 256 = 512$ numbers per token. So the fixed state is *bigger* until token 17, and after that it is free. At our context of 256 tokens the cache is 15.5 times larger. At 262,144 tokens it is not a contest.
 
 To see the cost in time, measure one new token with more and more tokens before it:
 
-> Run it yourself: `python linear_attention_lab.py speed`
+> Run it yourself: `python code/linear_attention_lab.py speed`
 
 The linear column should not depend on the length of the past. If the softmax column is flat too at short lengths, you are measuring the overhead of the calls and not the work. Look at the longer ones.
 
@@ -231,7 +231,7 @@ We train three small models from scratch for each length. They have two layers, 
 - **linear**: two layers of linear attention
 - **hybrid**: first a linear layer, then a softmax layer
 
-> Run it yourself: `python linear_attention_lab.py copy --lengths 8 16 32 64 128`
+> Run it yourself: `python code/linear_attention_lab.py copy --lengths 8 16 32 64 128`
 
 The score is the share of symbols copied correctly on 256 new strings, for three seeds. Before you look, use section 5 to guess. One head can hold 16 exact facts, and one layer has four heads.
 

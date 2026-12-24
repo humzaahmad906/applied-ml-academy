@@ -235,7 +235,7 @@ def fit_svm(K, y, C, rounds=2000, tol=1e-7):
 - Repairing one row disturbs the others, so we go round until no step is larger than `tol`.
 - Adding 1 to every dot product is the same as adding a column of ones. The model then pays a penalty for $b$ too, which a standard SVM does not. So `check` compares with `LinearSVC(loss="hinge")`, which [also penalises the intercept](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html).
 
-> Run it yourself: `python svm_lab.py check` from the `code/` folder. If one check fails, it stops with an error.
+> Run it yourself: `python code/svm_lab.py check`. If one check fails, it stops with an error.
 
 `K` has one entry per *pair* of rows. For 20,000 rows that is 400 million numbers, or 3.2 GB at 8 bytes each. This is the weak point of kernel methods.
 
@@ -273,7 +273,7 @@ Choose something else for a table that mixes units, categories and gaps, or that
 
 ## 10. The lab: a fair race
 
-> Run it yourself: `python svm_lab.py`. Nothing is downloaded.
+> Run it yourself: `python code/svm_lab.py`. Nothing is downloaded.
 
 **What is compared.** The largest class, logistic regression, a linear SVM, k-NN, an RBF SVM and boosting. Each is tuned by five folds on the training rows only, over a small grid.
 

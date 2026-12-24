@@ -177,7 +177,7 @@ def m_step(X, shares, floor=1e-6):
 - Far from all groups, every density is so small that the computer rounds it to zero. So we work with logs and take out the largest part first, as with softmax in course 2.
 - `log_density` does two jobs. Its sum tells you whether EM still improves, and a single low value marks an odd row.
 
-> Run it yourself: `python anomaly_lab.py check` from the `code/` folder. It compares the hand sums with the code, and our EM with scikit-learn from the same start.
+> Run it yourself: `python code/anomaly_lab.py check`. It compares the hand sums with the code, and our EM with scikit-learn from the same start.
 
 At work ([outlier guide](https://scikit-learn.org/stable/modules/outlier_detection.html), version 1.10, read on 23 December 2026):
 
@@ -247,7 +247,7 @@ The UMAP authors [warn](https://arxiv.org/pdf/1802.03426) that it can find struc
 
 ## 8. The lab
 
-> Run it yourself: `python anomaly_lab.py`, then `python anomaly_lab.py maps`
+> Run it yourself: `python code/anomaly_lab.py`, then `python code/anomaly_lab.py maps`
 
 **Experiment 1: detectors.** Normal rows come from a wide tilted group and a dense one. We add 3% odd rows of one kind: far, local, broken link or clump. Five scores compete: the largest z-value (the baseline), k-distance, LOF, a mixture and an isolation forest. We repeat this in 20 made worlds, with and without 10 useless columns. The score is average precision, and guessing gives about 0.03. The settings stay fixed.
 

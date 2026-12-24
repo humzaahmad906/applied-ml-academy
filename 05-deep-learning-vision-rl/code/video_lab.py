@@ -3,9 +3,9 @@
 Tried on a CPU: --check, --leak, and --motion with less data, fewer epochs and
 one seed. The full --motion lab with three seeds has not been run yet.
 
-    python video_lab.py --check     # hand sums and proofs of the lesson, no training
-    python video_lab.py --leak      # the same clips, split in two ways, no training
-    python video_lab.py --motion    # does the dot move left or right? Four models
+    python code/video_lab.py --check     # hand sums and proofs of the lesson, no training
+    python code/video_lab.py --leak      # the same clips, split in two ways, no training
+    python code/video_lab.py --motion    # does the dot move left or right? Four models
 
 Needs torch and numpy. It downloads nothing.
 """

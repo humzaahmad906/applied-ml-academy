@@ -283,11 +283,11 @@ It compares five set-ups. You can predict most of it on paper. The refund is ste
 
 Two small tests follow: a lost reply, tried again with and without a key, and a run that waits for a person.
 
-> Run it yourself: `python durable_lab.py`
+> Run it yourself: `python code/durable_lab.py`
 
 With a real model, the lab crashes once, right after the refund, with no journal and then with journal and keys:
 
-> Run it yourself: `python durable_lab.py --real NAME`
+> Run it yourself: `python code/durable_lab.py --real NAME`
 
 Look at `refunded` in both cases. A real model without a journal may read the booking again, see `refunded: 30`, and decide not to pay twice. One such run proves nothing. The journal and the key do not depend on the model being clever.
 

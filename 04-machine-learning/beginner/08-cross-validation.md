@@ -204,11 +204,11 @@ right = cross_val_score(make_pipeline(SelectKBest(f_classif, k=keep), LogisticRe
 
 In the first version, the validation rows helped to pick the columns. Among 2,000 noise columns, some will match all 100 labels fairly well by accident, *including* the labels in the validation folds. In the second version, the picking is repeated inside each round, without the validation fold. How to read it: the honest version should be near 0.5. Whatever the first one shows above that is leak. The models are the same. Only the place of one line has changed.
 
-> Run it yourself: `python cross_validation_lab.py`
+> Run it yourself: `python code/cross_validation_lab.py`
 
 **Lab D: Bike Sharing.** The [daily rentals](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) (CC BY 4.0, page checked 2026-12-23) with calendar columns only, as in lesson 4.7. The last 20% of the days are locked. On the rest, we tune ridge and k-NN with 30 random settings each, once with shuffled folds and once with time folds. Then we compare the mean absolute error in the folds with the one on the locked days. The baseline is the mean for the same month and weekday, and the range for the difference comes from resampling weeks.
 
-> Run it yourself: `python cross_validation_lab.py --bike data/day.csv`
+> Run it yourself: `python code/cross_validation_lab.py --bike data/day.csv`
 
 How to read it:
 

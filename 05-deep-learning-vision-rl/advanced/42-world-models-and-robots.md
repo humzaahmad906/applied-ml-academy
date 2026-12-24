@@ -14,7 +14,7 @@ By the end you will be able to:
 
 **You need:** actor and critic ([5.30](../intermediate/30-ppo.md)), cloning, planning and MuZero ([5.41](41-recorded-data-and-planning.md)), and flow matching ([5.39](39-image-and-video-generation.md)). **Time:** about 2.5 hours.
 
-The code is in [`code/world_model_lab.py`](../code/world_model_lab.py). `python world_model_lab.py sums` repeats the sums below.
+The code is in [`code/world_model_lab.py`](../code/world_model_lab.py). `python code/world_model_lab.py sums` repeats the sums below.
 
 ## 1. What should the model predict?
 
@@ -132,7 +132,7 @@ Short chunks waste time, long chunks miss the world. The best length depends on 
 - **Play only the first part.** Predict 50, play 10, look again.
 - **Think while moving.** Compute the next chunk while the current one still plays, and make the two fit together. This is [real-time chunking](https://arxiv.org/abs/2506.07339).
 
-> Run it yourself: `python world_model_lab.py chunks`
+> Run it yourself: `python code/world_model_lab.py chunks`
 
 A hand on a line walks to a cup. The script plays 2,000 games for each length, with and without thinking time, and with and without bumps. Before you run it, write down which of the four cases should have its best length in the middle. If the longest chunk loses even when nobody bumps the cup, the reason is the noise in the hand: small errors add up while nobody looks.
 
@@ -198,7 +198,7 @@ The world is the 5 by 5 grid of lesson 5.12 as a picture: 75 numbers. In the sec
 
 **The test.** Each model sees *one* picture of a new game and then only the actions. After 1, 2, 5 and 10 imagined steps, one linear layer reads the agent's cell from the imagined state. This layer was trained on states of real pictures from the training games. All three models have the same size, the same games and the same number of steps.
 
-> Run it yourself: `python world_model_lab.py predict --quick` for one seed, then `python world_model_lab.py predict`
+> Run it yourself: `python code/world_model_lab.py predict --quick` for one seed, then `python code/world_model_lab.py predict`
 
 | You see | It means |
 |---|---|

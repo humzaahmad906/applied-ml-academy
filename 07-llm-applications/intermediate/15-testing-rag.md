@@ -149,7 +149,7 @@ The first row matters as much as the others, because a judge that rejects everyt
 - **Compared:** the judge, and the word check from 7.9, on the same sentences.
 - **Score:** the share flagged for each kind, with its Wilson range, and McNemar's test between the two methods.
 
-> Run it yourself: `python rag_eval_lab.py dev-v2.0.json --parts judge`
+> Run it yourself: `python code/rag_eval_lab.py dev-v2.0.json --parts judge`
 
 How to read it:
 
@@ -187,9 +187,9 @@ The judge caught 3 of the 5 unsupported claims. The Wilson range for that is 23%
 - **Data:** up to 100 claims, labelled by one person. Report both facts.
 - **Score:** kappa with a bootstrap range, the share of supported claims the judge accepts, and the share of unsupported claims it catches.
 
-> NEEDS LABELS: one person fills in the `label` column of `code/labels/claims_to_label.csv`, following the guide above. The file is written by `python rag_eval_lab.py --parts sheet`, after the run in section 5.
+> NEEDS LABELS: one person fills in the `label` column of `code/labels/claims_to_label.csv`, following the guide above. The file is written by `python code/rag_eval_lab.py --parts sheet`, after the run in section 5.
 >
-> Run it yourself: `python rag_eval_lab.py --parts agreement`
+> Run it yourself: `python code/rag_eval_lab.py --parts agreement`
 
 How to read it:
 
@@ -263,7 +263,7 @@ The last column follows from the code, without a run. Search happens before the 
 - **Compared:** each broken system with the working one, question by question, with bootstrap ranges and McNemar's test. The gate judges each score.
 - **Test size:** we draw tests of 25, 50 and 100 questions from the saved answers, and count how often the gate blocks each break. Then we swap old and new at random for each question, so no real difference is left and every block is a false alarm.
 
-> Run it yourself: `python rag_eval_lab.py dev-v2.0.json --parts breaks sizes`
+> Run it yourself: `python code/rag_eval_lab.py dev-v2.0.json --parts breaks sizes`
 
 How to read it:
 

@@ -16,7 +16,7 @@ By the end you will be able to:
 
 The code is in [`code/video_lab.py`](../code/video_lab.py).
 
-> Run it yourself: `python video_lab.py --check` tests the hand sums and proofs of this lesson. It downloads nothing.
+> Run it yourself: `python code/video_lab.py --check` tests the hand sums and proofs of this lesson. It downloads nothing.
 
 ## 1. The baseline, and what it cannot see
 
@@ -207,7 +207,7 @@ You have 40 videos and cut each into 10 clips. Then you shuffle the 400 clips an
 
 **Split first, then cut.** All clips of one video belong on one side. Often that is not enough: videos from one camera, person or day also belong together. UCF-101 was [built with this in mind](https://arxiv.org/abs/1212.0402): each class has 25 groups of 4 to 7 clips that share things such as the background, and a fair split keeps a group together.
 
-> Run it yourself: `python video_lab.py --leak`. The script draws 40 "videos" with random backgrounds and flips a coin for each label. There is nothing to learn, so an honest test must give about 50%.
+> Run it yourself: `python code/video_lab.py --leak`. The script draws 40 "videos" with random backgrounds and flips a coin for each label. There is nothing to learn, so an honest test must give about 50%.
 
 Look at both numbers. The split by video should lie near 50%. Whatever the split by clip shows above 50% is pure leak.
 
@@ -220,7 +220,7 @@ Two more rules:
 
 The script draws clips of a dot that moves right, and adds each clip played backwards with the label "left". So the proof of section 1 holds exactly. Four models learn on the same clips with the same choice of learning rates: frame averaging, a small 3D CNN, divided attention, and divided attention without time positions.
 
-> Run it yourself: `python video_lab.py --motion`
+> Run it yourself: `python code/video_lab.py --motion`
 
 **How to read it**
 

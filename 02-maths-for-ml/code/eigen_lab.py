@@ -1,6 +1,6 @@
 """This script has not been run yet as a whole. Lesson 2.19: eigenvalues and power iteration.
 
-Usage: python eigen_lab.py
+Usage: python code/eigen_lab.py
 Needs: numpy
 """
 import math

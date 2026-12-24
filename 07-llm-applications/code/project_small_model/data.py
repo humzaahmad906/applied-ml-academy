@@ -1,6 +1,6 @@
 """Not run yet as part of the experiment. The messages of the project, split by wording, and the leak check.
 
-python data.py        counts, and the closest pair of wordings across the splits (seconds, no model)
+python code/project_small_model/data.py        counts, and the closest pair of wordings across the splits (seconds, no model)
 
 Development data is the 20 wordings of lesson 7.3. The training and test wordings below are new.
 """

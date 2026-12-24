@@ -179,7 +179,7 @@ The lab trains the model on the training weeks. Then it lets four "services" com
 
 For each one it prints the skew report, the harm in log loss with a range over customers, and how many of the 100 names on each Monday's list change.
 
-> Run it yourself: `python skew_lab.py`
+> Run it yourself: `python code/skew_lab.py`
 
 **How to read it:**
 

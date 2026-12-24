@@ -1,7 +1,7 @@
 """Not run yet. Forecast 28 days of electricity use for 20 clients, with ranges and an amount to buy.
 
-python project.py dev        # compare the methods on origins before October 2014, save the choice
-python project.py locked     # once: score everything on October to December 2014
+python code/project_load/project.py dev        # compare the methods on origins before October 2014, save the choice
+python code/project_load/project.py locked     # once: score everything on October to December 2014
 """
 import json
 import sys

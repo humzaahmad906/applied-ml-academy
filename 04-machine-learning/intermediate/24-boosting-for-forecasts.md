@@ -147,9 +147,9 @@ Two things must be right.
 
 ## 6. Lab one: Bike Sharing
 
-The data is `day.csv` from the [UCI Bike Sharing page](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) (CC BY 4.0, checked 2026-12-23), in `code/data/`.
+The data is `day.csv` from the [UCI Bike Sharing page](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) (CC BY 4.0, checked 2026-12-23), in `data/`.
 
-> Run it yourself: `python lag_model_lab.py data/day.csv`
+> Run it yourself: `python code/lag_model_lab.py data/day.csv`
 
 The lab uses `report` from lesson 4.21, so the origins and the 364 test days are the same as for smoothing and ARIMA. It compares plans of 1, 7 and 28 days for:
 
@@ -175,7 +175,7 @@ At the end it prints one more line, marked LEAKING. That is the model of section
 
 The [electricity data](https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014) (CC BY 4.0, checked 2026-12-23) holds the use of 370 clients in kW every 15 minutes. Dividing by 4 gives kWh, and adding up 96 values gives a day. The download is large, about 249 MB.
 
-> Run it yourself: `python lag_model_lab.py --electricity data/LD2011_2014.txt`
+> Run it yourself: `python code/lag_model_lab.py --electricity data/LD2011_2014.txt`
 
 Some clients joined after 2011 and show zeros before that. We start in 2012 and draw 20 at random, with a fixed seed, from the clients that used power on every day. The draw comes before any score is seen. The result says nothing about new clients, because we left them out. We stop on 30 September 2014, because [the project in lesson 4.26](26-project-load-forecast.md) uses the last three months as its locked test.
 
@@ -211,7 +211,7 @@ direct = model.fit(table, max_horizon=28).predict(28)
 
 `table` has the columns `unique_id`, `ds` and `y`. The default is recursive, and [`max_horizon`](https://nixtlaverse.nixtla.io/mlforecast/docs/how-to-guides/one_model_per_horizon.html) trains one model per step. Its lags count from the first forecast day, so its lag 1 is our lag 0.
 
-> Run it yourself: `python lag_model_lab.py data/day.csv --library` (needs `pip install mlforecast`)
+> Run it yourself: `python code/lag_model_lab.py data/day.csv --library` (needs `pip install mlforecast`)
 
 This builds the one-day table with both. The shapes should match and the largest gap should be rounding.
 

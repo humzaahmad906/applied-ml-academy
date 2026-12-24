@@ -1,6 +1,6 @@
 """Not run in full for the lesson. A waiting line simulated with the standard library only (lesson 11.5).
 
-python queue_lab.py            # all four experiments, plain Python, no packages
+python code/queue_lab.py            # all four experiments, plain Python, no packages
 
 Only toy checks were made: the functions on a few requests, and the experiments on one minute of traffic.
 Other lessons import poisson_arrivals, simulate_queue and percentile. All times are in seconds.

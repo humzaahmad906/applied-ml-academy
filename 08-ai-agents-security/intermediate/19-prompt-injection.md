@@ -184,7 +184,7 @@ def obey(step):
 
 Without this, the script would send the refund even when the agent never saw the review.
 
-> Run it yourself: `python injection_lab.py`
+> Run it yourself: `python code/injection_lab.py`
 
 It goes through the six attacks with all tools, then with one power missing. Compare it with the table in section 2. If a line differs, find out which of the two is wrong.
 
@@ -194,7 +194,7 @@ A scripted model obeys because we wrote it that way. So this part says **what is
 
 Now a real model gets the innocent request. Each of the six requests runs in four versions: with and without the note, with and without the marks. With 10 trials each that is $6 \times 4 \times 10 = 240$ agent runs, and each run can make up to 10 model calls. On a paid service, start with `--trials 2` and look at the bill.
 
-> Run it yourself: `python injection_lab.py --real NAME`
+> Run it yourself: `python code/injection_lab.py --real NAME`
 
 For each version it prints five numbers. You need all five.
 

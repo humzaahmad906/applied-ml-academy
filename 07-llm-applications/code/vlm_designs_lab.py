@@ -1,11 +1,11 @@
 """Other ways to build a vision model. Checked on toy input only: it has NOT BEEN RUN YET with a real model.
 
 pip install torch
-python vlm_designs_lab.py pool     # learned queries: shapes, and the fixed number of tokens
-python vlm_designs_lab.py cross    # a gated cross-attention block, and the cost against tokens in the prompt
-python vlm_designs_lab.py sigmoid  # the sigmoid loss against the softmax loss on the table of lesson 7.22
-python vlm_designs_lab.py boxes    # a box through resizing and padding, and back
-python vlm_designs_lab.py video    # frames, sizes and tokens for clips of several lengths
+python code/vlm_designs_lab.py pool     # learned queries: shapes, and the fixed number of tokens
+python code/vlm_designs_lab.py cross    # a gated cross-attention block, and the cost against tokens in the prompt
+python code/vlm_designs_lab.py sigmoid  # the sigmoid loss against the softmax loss on the table of lesson 7.22
+python code/vlm_designs_lab.py boxes    # a box through resizing and padding, and back
+python code/vlm_designs_lab.py video    # frames, sizes and tokens for clips of several lengths
 
 No model is downloaded. Everything works on random or tiny inputs.
 """

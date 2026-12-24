@@ -1,9 +1,9 @@
 """Not run yet. Lesson 5.10: scratch, frozen or fine-tuned ResNet-18 on 37 pet breeds.
 
-    python transfer_lab.py --check     # parameter counts, frozen layers, the weights' own transforms
-    python transfer_lab.py --quick     # a few steps, to see that everything is connected
-    python transfer_lab.py             # the whole lab
-    python transfer_lab.py --picture 12   # a picture that channel 12 likes, next to one from random weights
+    python code/transfer_lab.py --check     # parameter counts, frozen layers, the weights' own transforms
+    python code/transfer_lab.py --quick     # a few steps, to see that everything is connected
+    python code/transfer_lab.py             # the whole lab
+    python code/transfer_lab.py --picture 12   # a picture that channel 12 likes, next to one from random weights
 
 Needs: torch, torchvision, numpy, pillow. The first run downloads the Oxford-IIIT Pet photos
 (about 800 MB) to data/ and the ResNet-18 weights to the PyTorch cache.

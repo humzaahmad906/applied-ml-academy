@@ -1,7 +1,7 @@
 """Not run yet as a whole: mini-batch steps, momentum and Adam, compared with equal tuning.
 
-python optimisers_lab.py          # hand checks first, then the comparison
-python optimisers_lab.py check    # only the hand checks
+python code/optimisers_lab.py          # hand checks first, then the comparison
+python code/optimisers_lab.py check    # only the hand checks
 
 pip install numpy
 """

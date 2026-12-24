@@ -3,8 +3,8 @@
 Not run on the real workbook yet. The functions were checked on a small invented shop only
 (`python shop_lab.py --toy`), and the Excel reader on two hand-made tables.
 
-    python shop_lab.py            the experiment of lesson 10.1, needs data/online_retail_II.xlsx
-    python shop_lab.py --toy      the same steps on an invented shop, to see that the code works
+    python code/shop_lab.py            the experiment of lesson 10.1, needs data/online_retail_II.xlsx
+    python code/shop_lab.py --toy      the same steps on an invented shop, to see that the code works
 
 Data: Chen, D. (2012). Online Retail II. UCI Machine Learning Repository.
 https://doi.org/10.24432/C5CG6D, licence CC BY 4.0.

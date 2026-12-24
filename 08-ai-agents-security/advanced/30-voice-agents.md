@@ -225,7 +225,7 @@ These are pointers, not legal advice. Ask a lawyer for the countries you call.
 
 ## 9. The lab
 
-> Run it yourself: `python voice_turns.py`
+> Run it yourself: `python code/voice_turns.py`
 
 It prints the delay budgets, the end-of-turn table, the four interruption cases, Ana's booking and three noise levels. First it runs its own checks. One of them plays 200 random orders of "question played", "value changed", "yes" and noise, and makes sure that no booking has values that were not read out.
 
@@ -236,7 +236,7 @@ Then change things:
 
 **With a real model, in text.** This is step 1 of section 7: five requests as a recogniser might write them, with corrections and one that stops in the middle.
 
-> Run it yourself: `python voice_turns.py --real NAME`
+> Run it yourself: `python code/voice_turns.py --real NAME`
 
 - *The corrected value is booked:* good. Now add harder ones, such as two corrections in one sentence.
 - *The first value is booked:* the model acts too early. The read-back of section 5 would catch it. Add it before you go on to sound.

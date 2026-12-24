@@ -92,7 +92,7 @@ A checker that always says "fine" is worse than none. So we hand it wrong gradie
 
 On the digits, only the last one: (64, 10) is not (10, 64). If $W$ is square, none of the four. The script uses 4 classes and 4 features on purpose, so all the shapes look right.
 
-> Run it yourself: `python classifier_project.py check`
+> Run it yourself: `python code/classifier_project.py check`
 
 The first table has one row for the correct gradient and one for each bug. The first number is the error at random weights. The correct version must be under $10^{-6}$ and every bug must be above it.
 
@@ -142,7 +142,7 @@ We split the images into 60% training, 20% validation and 20% test. The split is
 - Validation images choose the learning rate and the penalty.
 - Test images are used once, at the end. Lesson 4.3 (Splits and leakage) explains why this matters so much.
 
-> Run it yourself: `python classifier_project.py tune`
+> Run it yourself: `python code/classifier_project.py tune`
 
 It tries three learning rates and four penalties, each for 500 steps. We choose by the lowest **validation loss**, not by accuracy. One image out of 360 is 0.28 points of accuracy, so many settings will tie or differ by an image or two. The loss uses how sure the model is on every image, so it separates settings better.
 
@@ -168,7 +168,7 @@ With a penalty, growing costs something: $\frac{\lambda}{2}|w|^2$ rises with $c^
 
 Write down your chosen values. Then open the test set once:
 
-> Run it yourself: `python classifier_project.py test --lr 0.5 --l2 0.001` (with your own two values)
+> Run it yourself: `python code/classifier_project.py test --lr 0.5 --l2 0.001` (with your own two values)
 
 If you change something after seeing the result, you need new test images.
 

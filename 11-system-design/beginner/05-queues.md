@@ -231,7 +231,7 @@ Two traps. A simulation begins with no line, so its first waits are too short: t
 
 ## 8. The experiments
 
-> Run it yourself: `python queue_lab.py`
+> Run it yourself: `python code/queue_lab.py`
 
 **1. How busy.** One server with random work, at 50, 80, 90 and 95%. The average should lie near the formula. If it does not at 50%, look for a mistake. If the five runs lie far apart at 95%, that is what a nearly full system is like. One test of a real one is just as unreliable.
 

@@ -246,11 +246,11 @@ The checks of section 4 are worth doing even where no law asks for them. A group
 
 ## 11. The lab
 
-> Run it yourself: `cd 11-system-design/code && python credit_lab.py reasons`
+> Run it yourself: `python code/credit_lab.py reasons`
 
 Prints the reasons of section 3 with both references, and what would have passed.
 
-> Run it yourself: `python credit_lab.py refused`
+> Run it yourself: `python code/credit_lab.py refused`
 
 Makes up applicants whose true chance is known. Officers accept people by the form *and* by something they see in person. Five models learn from what is left: accepted people only, accepted people with weights, refused people filled in with guesses, an open door for 5% of the refused, and everybody's outcome, which nobody has in real life. The score is the expected profit on 1,000 new applicants, over 10 seeds. "The old officers" are the baseline. Everything is computed with the officer's note recorded and without.
 
@@ -260,7 +260,7 @@ Makes up applicants whose true chance is known. Officers accept people by the fo
 - **"Filled with guesses" against "accepted only".** They must be equal, for the reason in section 2. If not, there is a mistake in the code.
 - **The open door.** Compare what it gains over "accepted only" with its price in the last line, for each 1,000 past applicants. Do this with and without the note: where nothing is hidden, there is nothing to buy.
 
-> Run it yourself: `python credit_lab.py alerts`
+> Run it yourself: `python code/credit_lab.py alerts`
 
 Four rates of illness. At which would you refuse to switch it on?
 

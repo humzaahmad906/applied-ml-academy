@@ -1,6 +1,6 @@
 """Lesson 1.2: names, objects and numbers. This script has not been run yet.
 
-Run it from the code/ folder:  uv run names_and_objects.py
+Run it from the course folder:  uv run code/names_and_objects.py
 Work out each line by hand first, then compare.
 """
 

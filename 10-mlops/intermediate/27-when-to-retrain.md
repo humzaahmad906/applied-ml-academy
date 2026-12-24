@@ -186,7 +186,7 @@ You do not have to guess. History can be replayed, as long as each decision uses
 
 **The score.** The log loss of the plan minus the log loss of *never*, so below zero means that retraining helped. The 95% range comes from drawing customers, not rows, because one customer appears in many weeks. The lab also prints the difference for each Monday. It does not include the gate and its 91 days: here we ask only what fresh knowledge is worth at best.
 
-> Run it yourself: `python retrain_lab.py` (add `--toy` to try the code on invented orders first)
+> Run it yourself: `python code/retrain_lab.py` (add `--toy` to try the code on invented orders first)
 
 The lab fits the model about 90 times, so give it some minutes. How to read it:
 

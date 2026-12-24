@@ -2,10 +2,10 @@
 
 One small interface for vector stores, MaxSim from scratch, and a look at the prompts that frameworks write.
 
-python rag_tools_lab.py --parts toy                                    # numpy only: the hand sums and the contract test
-python rag_tools_lab.py path/to/cranfield-trec-dataset --parts stores  # NumPy against Qdrant (add --url for a server)
-python rag_tools_lab.py path/to/cranfield-trec-dataset --parts late    # one vector per paper against MaxSim
-python rag_tools_lab.py --parts prompts                                # print what LangChain and LlamaIndex send
+python code/rag_tools_lab.py --parts toy                                    # numpy only: the hand sums and the contract test
+python code/rag_tools_lab.py path/to/cranfield-trec-dataset --parts stores  # NumPy against Qdrant (add --url for a server)
+python code/rag_tools_lab.py path/to/cranfield-trec-dataset --parts late    # one vector per paper against MaxSim
+python code/rag_tools_lab.py --parts prompts                                # print what LangChain and LlamaIndex send
 
 pip install numpy sentence-transformers qdrant-client                  # stores
 pip install pylate                                                     # late, best in its own environment

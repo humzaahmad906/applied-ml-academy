@@ -1,9 +1,9 @@
 """Finding faults in a training run, for lesson 5.18. This script has not been run yet, so the lesson quotes no results.
 
-python broken_training_lab.py check        the hand sums, and our clip against PyTorch's (seconds, no data)
-python broken_training_lab.py              a healthy run and five faults, each with the same checks and its curves
-python broken_training_lab.py mystery 7    the same report for one run, without saying which fault it has
-python broken_training_lab.py reveal 7     the answer
+python code/broken_training_lab.py check        the hand sums, and our clip against PyTorch's (seconds, no data)
+python code/broken_training_lab.py              a healthy run and five faults, each with the same checks and its curves
+python code/broken_training_lab.py mystery 7    the same report for one run, without saying which fault it has
+python code/broken_training_lab.py reveal 7     the answer
 The runs download Fashion-MNIST through lesson 5.6's training_lab.py.
 """
 import copy

@@ -1,9 +1,9 @@
 """Lesson 6.21: scaling laws. The experiment in this file has not been run yet; only `check` was tried.
 
 From the code/ folder:
-    python scaling_lab.py check                 # hand sums, and the fitters on data with a known answer
-    python scaling_lab.py run                   # the IsoFLOP lab: 3 sizes x 2 budgets, writes a JSON file
-    python scaling_lab.py fit ../data/scaling_runs.json   # fit the runs again without training
+    python code/scaling_lab.py check                 # hand sums, and the fitters on data with a known answer
+    python code/scaling_lab.py run                   # the IsoFLOP lab: 3 sizes x 2 budgets, writes a JSON file
+    python code/scaling_lab.py fit data/scaling_runs.json   # fit the runs again without training
 
 Other lessons import isoflop_minimum and chinchilla_optimum from here.
 """
@@ -282,14 +282,14 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check")
     r = sub.add_parser("run")
-    r.add_argument("--data", default="../data")
-    r.add_argument("--tokenizer", default="../data/tokenizer.json")
+    r.add_argument("--data", default="data")
+    r.add_argument("--tokenizer", default="data/tokenizer.json")
     r.add_argument("--budgets", type=float, nargs="+", default=BUDGETS)
     r.add_argument("--seeds", type=int, nargs="+", default=[0])
     r.add_argument("--batch-size", type=int, default=32)
     r.add_argument("--lr", type=float, default=1e-3)
     r.add_argument("--val-tokens", type=int, default=1_000_000)
-    r.add_argument("--out", default="../data/scaling_runs.json")
+    r.add_argument("--out", default="data/scaling_runs.json")
     f = sub.add_parser("fit")
     f.add_argument("path")
     args = parser.parse_args()

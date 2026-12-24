@@ -3,7 +3,7 @@
 Tried on toy data only: the store, the checks, and the experiment on invented orders.
 The Feast code in the lesson was never run: Feast was not installed.
 
-Run from the code/ folder: python feature_store_lab.py
+Run from the course folder: python code/feature_store_lab.py
 """
 import json
 import sqlite3

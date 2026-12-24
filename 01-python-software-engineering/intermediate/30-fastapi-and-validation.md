@@ -281,7 +281,7 @@ What the test client does not test: uvicorn, real connections, timeouts, or a se
 
 The lab compares the service of section 1 with ours. The data is the course's eight lines, and each test gets a fresh copy. The input is `BAD_BODIES`, seven bodies with one mistake each. The same seven go to both services.
 
-> Run it yourself: from the `code/` folder, `uv run --with "fastapi[standard]" --with pytest pytest -v service_lab.py`
+> Run it yourself: `uv run --with "fastapi[standard]" --with pytest pytest -v code/service_lab.py`
 
 With `-v`, pytest names every test. Read three groups:
 
@@ -293,7 +293,7 @@ The comparison is honest only in one direction. It shows that seven mistakes are
 
 Now start the real server:
 
-> Run it yourself: `uv run --with "fastapi[standard]" --with pytest service_lab.py`, then open `http://127.0.0.1:8000/docs`
+> Run it yourself: `uv run --with "fastapi[standard]" --with pytest code/service_lab.py`, then open `http://127.0.0.1:8000/docs`
 
 FastAPI wrote that page from your type hints. It can send requests, so try one good and one bad body and look at the status of each. The address `127.0.0.1` means that only your own computer can reach the service. Keep it so: nothing checks who is calling yet.
 

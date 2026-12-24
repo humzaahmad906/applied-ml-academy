@@ -4,8 +4,8 @@ How often should the Monday model be trained again, and on how much history?
 Replays seven plans inside the training and validation weeks. The test and live weeks are never opened.
 
 pip install numpy pandas scikit-learn pyarrow openpyxl
-python retrain_lab.py            # needs data/online_retail_II.xlsx, see lesson 10.1
-python retrain_lab.py --toy      # an invented shop, only to see that the code works
+python code/retrain_lab.py            # needs data/online_retail_II.xlsx, see lesson 10.1
+python code/retrain_lab.py --toy      # an invented shop, only to see that the code works
 """
 import sys
 

@@ -182,7 +182,7 @@ Reading is simple here. A customer has a handful of current facts, so show them 
 - contact: text message (said on 2026-03-02)
 ```
 
-You need search only when there are too many facts to show, and then the lessons 7.6 to 7.13 apply. The dates let the agent say: "I have 8 Station Road, from May. Is that still right?" For an expensive delivery, that question is cheap.
+You need search only when there are too many facts to show, and then lessons 7.6, 7.7, 7.8 and 7.13 apply. The dates let the agent say: "I have 8 Station Road, from May. Is that still right?" For an expensive delivery, that question is cheap.
 
 The most dangerous question is one that memory cannot answer. Somebody asks for Ana's phone number, and there is none. An empty search result and a helpful model are a bad pair. So say it clearly in the text. Our store writes `(nothing stored)` when it is empty, and the instructions name the exact reply for a missing fact: `NOT TOLD`. Code can check for these words, and the agent can turn them into a question to the customer.
 
@@ -224,11 +224,11 @@ Between the messages that matter, the lab puts 0, 10 or 50 others, such as "Is t
 1. **Memory clean:** the text given to the model contains the right value and not the old one.
 2. **Answer right:** the reply contains the right value and not the old one. Naming both is wrong, because a driver needs one address.
 
-> Run it yourself: `python memory_lab.py`
+> Run it yourself: `python code/memory_lab.py`
 
 The scripted model stores exactly what it should and reads perfectly. So this only checks the store, the rules and the scoring. Look at the memory size as the number of other messages grows, and at "memory clean" for the updates.
 
-> Run it yourself: `python memory_lab.py --real NAME --gaps 0`
+> Run it yourself: `python code/memory_lab.py --real NAME --gaps 0`
 
 Now a real model writes and answers. Each message is one call for the fact store. With all three gaps that makes about 1,080 calls, so begin with `--gaps 0`.
 

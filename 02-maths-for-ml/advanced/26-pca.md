@@ -258,7 +258,7 @@ The second one uses variance too. What it lacks is the ability to mix columns.
 
 **Range.** Both methods see the same pictures, so for each picture we take the pixel error minus the PCA error. Then we redraw the 500 differences with repeats, 2,000 times, and take the middle 95% of the averages. This is the bootstrap that [lesson 7.6](../../07-llm-applications/beginner/06-keyword-search-bm25.md) uses, and [lesson 2.14](../beginner/14-confidence-intervals.md) explains why it works.
 
-> Run it yourself: `python pca_lab.py` (needs `numpy` and `scikit-learn`)
+> Run it yourself: `python code/pca_lab.py` (needs `numpy` and `scikit-learn`)
 
 ### How to read it
 

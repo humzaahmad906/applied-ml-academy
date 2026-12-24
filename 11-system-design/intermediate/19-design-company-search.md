@@ -241,7 +241,7 @@ The price is memory. Meanwhile you hold two indexes with two copies each: 4 mach
 
 ## 10. The experiment
 
-> Run it yourself: `python company_search_case.py`
+> Run it yourself: `python code/company_search_case.py`
 
 **What is compared.** There are 40,000 made-up pieces from 20 departments, each with its own subject. Every user may see one twentieth, in three situations: scattered at random; one whole department, with a question about it; one whole department, with a question about another. For each, we take 10, 100 or 400 and filter afterwards, or filter inside.
 

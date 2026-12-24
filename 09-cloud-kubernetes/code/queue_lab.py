@@ -2,8 +2,8 @@
 
 A small message queue with visible time, and workers that crash on purpose.
 
-    python queue_lab.py            check the worked examples of the lesson
-    python queue_lab.py --lab      200 orders, five settings, naive and idempotent worker
+    python code/queue_lab.py            check the worked examples of the lesson
+    python code/queue_lab.py --lab      200 orders, five settings, naive and idempotent worker
 
 No clock and no network: the caller passes the time in seconds as `now`. So every
 run is exact and takes no waiting. Time must never go backwards between two calls.

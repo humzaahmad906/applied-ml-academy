@@ -289,7 +289,7 @@ Repair 1 should change nothing. Repair 2 should let `trainer` in, but also every
 
 **Part B: a polite stop and a hard one.**
 
-> Run it yourself: `python3 permissions_lab.py work state.json & wait $!; echo "exit code $?"`
+> Run it yourself: `python3 code/permissions_lab.py work state.json & wait $!; echo "exit code $?"`
 
 It works for about 100 seconds and prints its process id. Open a second shell with `multipass shell lab`, and stop it during step 15 or so with `kill <pid>`. Read `state.json` and the exit code. Start it again: it should continue from the saved step. Now stop it with `kill -9 <pid>`, not directly after a multiple of ten, and look at both again.
 

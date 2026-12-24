@@ -1,7 +1,7 @@
 """Score ready-made embedding models on the same 225 questions.
 
 pip install sentence-transformers
-python pretrained_compare.py cranfield-trec-dataset sentence-transformers/all-MiniLM-L6-v2 BAAI/bge-small-en-v1.5
+python code/pretrained_compare.py cranfield-trec-dataset sentence-transformers/all-MiniLM-L6-v2 BAAI/bge-small-en-v1.5
 
 For the tiny WordLlama model: pip install wordllama "tokenizers<0.22", then use the name "wordllama".
 """

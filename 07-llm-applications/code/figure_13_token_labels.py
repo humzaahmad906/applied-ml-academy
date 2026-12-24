@@ -1,4 +1,4 @@
-"""Draw images/token-labels.svg for lesson 7.29. Run from code/: python figure_13_token_labels.py OUT.svg
+"""Draw images/token-labels.svg for lesson 7.29. Run from the course folder: python code/figure_13_token_labels.py OUT.svg
 
 Needs matplotlib and transformers. The tokenizer is not in the repo: get_tokenizer() downloads it.
 """

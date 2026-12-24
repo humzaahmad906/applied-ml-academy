@@ -274,14 +274,14 @@ For high-risk systems, documentation must exist [before the system is put into s
 
 **Part 1: does it refuse?** The lab builds one complete toy record and damages a copy in ten ways. Among them: no owner, a purpose changed after approval, a failed gate, another model file. Each copy goes through `promote`.
 
-> Run it yourself: `python model_record_lab.py refuse`
+> Run it yourself: `python code/model_record_lab.py refuse`
 
 - Every damaged copy must be refused, and **the sentence must name the damage**. A refusal for the wrong reason is a bug in the check.
 - The undamaged record must be promoted. A check that refuses everything would pass the first test.
 
 **Part 2: who is on the list?** This uses the shop data. It trains the model from lesson 10.1, takes the 100 lowest chances on each of the five test Mondays, and compares customers in the UK with all others.
 
-> Run it yourself: `python model_record_lab.py groups`
+> Run it yourself: `python code/model_record_lab.py groups`
 
 The same customer can be on several Mondays, so the 500 places are not 500 separate facts. The Wilson range would be too narrow. The lab picks *customers* at random, with all their weeks, as in lesson 10.16.
 

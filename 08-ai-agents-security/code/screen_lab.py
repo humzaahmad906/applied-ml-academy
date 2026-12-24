@@ -1,9 +1,9 @@
 """Lab for lesson 8.29 (agents that use a screen). The real model and the browser part have not been run yet.
 
-python screen_lab.py              a toy screen: five ways to click, six changes, no key needed
-python screen_lab.py --aim        a simulation: how large may the aiming error be?
-python screen_lab.py --browser    the same buttons on a local page in a hidden browser (needs playwright)
-python screen_lab.py --real NAME  a real model works the toy screen through its tree
+python code/screen_lab.py              a toy screen: five ways to click, six changes, no key needed
+python code/screen_lab.py --aim        a simulation: how large may the aiming error be?
+python code/screen_lab.py --browser    the same buttons on a local page in a hidden browser (needs playwright)
+python code/screen_lab.py --real NAME  a real model works the toy screen through its tree
 
 Nothing here touches your own screen, mouse or files, and no page is loaded from the internet.
 """

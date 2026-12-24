@@ -3,7 +3,7 @@
 It checks the hand examples, then compares distance, dot product and cosine
 as ways to find texts on the same topic. The word counts are generated.
 
-Run it yourself: python dot_products_lab.py
+Run it yourself: python code/dot_products_lab.py
 """
 
 import numpy as np

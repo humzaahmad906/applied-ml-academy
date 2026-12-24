@@ -2,7 +2,7 @@
 
 Needs httpx. Start flaky_server.py in another terminal first, then:
 
-    uv run --with httpx python client_lab.py recovers
+    uv run --with httpx python code/client_lab.py recovers
 
 Cases: recovers, busy, down, missing, slow, drip, pages, repeat
 """

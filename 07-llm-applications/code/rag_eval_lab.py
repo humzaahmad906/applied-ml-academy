@@ -2,10 +2,10 @@
 
 Test a RAG system in parts: search, context, answer, faithfulness, and a gate for changes.
 
-python rag_eval_lab.py dev-v2.0.json --parts judge            # damage true sentences, see what the judge notices
-python rag_eval_lab.py dev-v2.0.json --parts breaks sizes     # break the system in three ways, then test the gate
-python rag_eval_lab.py --parts sheet                          # write claims for a person to label (after breaks)
-python rag_eval_lab.py --parts agreement                      # compare the judge with those labels
+python code/rag_eval_lab.py dev-v2.0.json --parts judge            # damage true sentences, see what the judge notices
+python code/rag_eval_lab.py dev-v2.0.json --parts breaks sizes     # break the system in three ways, then test the gate
+python code/rag_eval_lab.py --parts sheet                          # write claims for a person to label (after breaks)
+python code/rag_eval_lab.py --parts agreement                      # compare the judge with those labels
 """
 import argparse
 import csv

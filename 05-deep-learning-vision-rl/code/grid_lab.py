@@ -3,8 +3,8 @@
 A small grid world, value iteration, and a comparison of three agents.
 Other lessons import GridWorld and value_iteration from this file.
 
-    python grid_lab.py maths       repeat the hand sums of the lesson
-    python grid_lab.py compare     random, greedy and optimal agents
+    python code/grid_lab.py maths       repeat the hand sums of the lesson
+    python code/grid_lab.py compare     random, greedy and optimal agents
 """
 
 import argparse

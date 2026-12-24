@@ -2,11 +2,11 @@
 
 Not run on the real workbook yet: every command was tried on an invented shop only (shop_lab.toy_orders).
 
-python pipeline.py run --date 2011-06-06                  # a Monday: the run knows only what was known then
-python pipeline.py run --date 2011-07-04 --fault pence    # spoil the newest week: must stop before training
-python pipeline.py run --date 2011-07-04 --spoil          # shuffle the labels: registered, not promoted
-python pipeline.py undo --who sam --why "list looks odd"  # back to the champion before
-python pipeline.py status
+python code/project_pipeline/pipeline.py run --date 2011-06-06                  # a Monday: the run knows only what was known then
+python code/project_pipeline/pipeline.py run --date 2011-07-04 --fault pence    # spoil the newest week: must stop before training
+python code/project_pipeline/pipeline.py run --date 2011-07-04 --spoil          # shuffle the labels: registered, not promoted
+python code/project_pipeline/pipeline.py undo --who sam --why "list looks odd"  # back to the champion before
+python code/project_pipeline/pipeline.py status
 """
 import argparse
 import json

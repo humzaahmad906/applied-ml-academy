@@ -1,9 +1,9 @@
 """Training data and credit from lesson 8.32. It has not been run yet as an experiment; its parts were tried on toy input only.
 
-python agent_training_lab.py funnel               # planted shortcuts: which filter finds which trick?
-python agent_training_lab.py groups               # which tasks can teach GRPO something?
-python agent_training_lab.py credit               # find the bad turn: whole-run credit against branching
-python agent_training_lab.py real NAME out.jsonl  # collect and filter traces of a real model: costs money
+python code/agent_training_lab.py funnel               # planted shortcuts: which filter finds which trick?
+python code/agent_training_lab.py groups               # which tasks can teach GRPO something?
+python code/agent_training_lab.py credit               # find the bad turn: whole-run credit against branching
+python code/agent_training_lab.py real NAME out.jsonl  # collect and filter traces of a real model: costs money
 
 Nothing here trains a model. The scripted traces and the toy job are simulations: they test the filters, not a model.
 """

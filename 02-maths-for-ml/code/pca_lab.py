@@ -1,7 +1,7 @@
 """PCA from scratch, checked and then tested on digits. Not run on the digits yet.
 
 Lesson 2.26. Needs numpy and scikit-learn.
-Usage: python pca_lab.py
+Usage: python code/pca_lab.py
 """
 import numpy as np
 

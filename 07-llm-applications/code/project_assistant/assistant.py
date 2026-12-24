@@ -1,6 +1,6 @@
 """Not run yet. A document assistant: search, rerank, decide, answer with citations, or say "I don't know".
 
-python assistant.py my_docs "How many days do I have to return an item?"
+python code/project_assistant/assistant.py my_docs "How many days do I have to return an item?"
 
 my_docs is a folder of .md and .txt files. Three small models are downloaded the first time.
 """

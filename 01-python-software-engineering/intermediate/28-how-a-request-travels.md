@@ -231,7 +231,7 @@ It adds `Connection: close`, because this server closes after every answer. Betw
 
 **Never put this server on a network.** It serves one client at a time, so one slow client blocks everybody. It does not know chunked bodies or TLS.
 
-> Run it yourself: `uv run tiny_server.py 5` in the `code` folder, and leave it running. It answers five requests and stops.
+> Run it yourself: `uv run code/tiny_server.py 5`, and leave it running. It answers five requests and stops.
 
 In a second terminal, ask for the totals:
 

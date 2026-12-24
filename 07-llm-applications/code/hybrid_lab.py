@@ -1,7 +1,7 @@
 """Not run yet. Rank fusion and a cross-encoder reranker on the 225 Cranfield questions.
 
 pip install numpy sentence-transformers
-python hybrid_lab.py path/to/cranfield-trec-dataset
+python code/hybrid_lab.py path/to/cranfield-trec-dataset
 
 Two small models are downloaded the first time. Works on cuda, mps and cpu.
 """

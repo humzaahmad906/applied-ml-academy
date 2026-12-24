@@ -277,7 +277,7 @@ All commands start in `06-llms-from-scratch/code`. `TOK` is the `tokenizer.json`
 
 ### Part 1: project 1 against project 2
 
-> Run it yourself: `python eval_lab.py bpb --a A_gpt2:0 --b E_gqa:0 --tokenizer TOK --valid PATH/TinyStories-valid.txt`
+> Run it yourself: `python code/eval_lab.py bpb --a A_gpt2:0 --b E_gqa:0 --tokenizer TOK --valid PATH/TinyStories-valid.txt`
 
 `A_gpt2:0` is the GPT-2-style model with seed 0, and `E_gqa:0` the modern one. Both were trained on the same tokens, so the comparison is fair. The output is the bits per byte of each, and the difference A minus B with its range.
 
@@ -292,7 +292,7 @@ These two share a tokenizer, so perplexity would name the same winner. Bits per 
 
 ### Part 2: is validation in the training file?
 
-> Run it yourself: `python eval_lab.py overlap --train PATH/TinyStories-train.txt --valid PATH/TinyStories-valid.txt`
+> Run it yourself: `python code/eval_lab.py overlap --train PATH/TinyStories-train.txt --valid PATH/TinyStories-valid.txt`
 
 This reads the whole training file in plain Python, so it is slow. `--train-stories 100000` gives a faster first look, but then the overlap can only be too low.
 
@@ -302,7 +302,7 @@ If there are copies, remove those stories and repeat part 1. If the winner chang
 
 ### Part 3: one model, four rules
 
-> Run it yourself: `python eval_lab.py endings --a A_gpt2:0 --tokenizer TOK --valid PATH/TinyStories-valid.txt`
+> Run it yourself: `python code/eval_lab.py endings --a A_gpt2:0 --tokenizer TOK --valid PATH/TinyStories-valid.txt`
 
 This mixes the last sentence of each story with the last sentences of three other stories. Guessing gives 25%. The script counts the hits for all four rules of section 4.
 

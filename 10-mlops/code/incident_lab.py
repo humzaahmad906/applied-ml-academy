@@ -3,8 +3,8 @@
 What does an injected fault do to one Monday list, which stand-in is least bad, and can we restore the model?
 
 pip install numpy pandas scikit-learn pyarrow openpyxl
-python incident_lab.py lists          # needs data/online_retail_II.xlsx, see lesson 10.1
-python incident_lab.py drill          # restore the champion from a copy, with a clock. Works in a temporary folder
+python code/incident_lab.py lists          # needs data/online_retail_II.xlsx, see lesson 10.1
+python code/incident_lab.py drill          # restore the champion from a copy, with a clock. Works in a temporary folder
 Add --toy to either one to try the code on an invented shop.
 """
 import shutil

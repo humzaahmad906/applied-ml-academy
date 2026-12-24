@@ -233,7 +233,7 @@ The storage had to wait for the end of a contract. That is an exit cost with a d
 
 ## 10. Do the sums yourself
 
-> Run it yourself: `python build_or_buy_case.py`
+> Run it yourself: `python code/build_or_buy_case.py`
 
 It prints the totals, the comparison with doing nothing, the limit for upkeep, and the map of section 3. With `payback_month` from lesson 11.21 it also says after which month building stays cheaper. `None` means not within three years.
 

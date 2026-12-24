@@ -1,8 +1,8 @@
 """Lesson 6.15: fast attention. The memory and timing lab in this file has not been run yet.
 
-python flash_lab.py check            # the hand sums, tiled attention against plain attention, SDPA against both
-python flash_lab.py memory           # peak memory and time of plain attention against SDPA as the context grows
-python flash_lab.py memory --compile # add a third column: plain attention passed through torch.compile
+python code/flash_lab.py check            # the hand sums, tiled attention against plain attention, SDPA against both
+python code/flash_lab.py memory           # peak memory and time of plain attention against SDPA as the context grows
+python code/flash_lab.py memory --compile # add a third column: plain attention passed through torch.compile
 
 Nothing here is imported by other lessons.
 """

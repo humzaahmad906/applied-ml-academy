@@ -2,7 +2,7 @@
 
 Only the functions were checked, on toy inputs and with small settings.
 
-    python company_search_case.py
+    python code/company_search_case.py
 
 Part 1 prints the sums of the design. Part 2 compares filtering after the search
 with filtering inside it. Part 3 delivers document changes late, twice and out of

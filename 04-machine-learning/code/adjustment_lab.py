@@ -1,10 +1,10 @@
 """Causes without an experiment (lesson 4.33). NOT RUN YET: nobody has run its experiment.
 
 pip install numpy scikit-learn
-python adjustment_lab.py hand       # the drug table from the lesson
-python adjustment_lab.py lab        # six ways to estimate one known effect, on many generated worlds
-python adjustment_lab.py balance    # what the balance check sees, and what it cannot see
-python adjustment_lab.py dowhy      # the same weighting with DoWhy (pip install dowhy pandas)
+python code/adjustment_lab.py hand       # the drug table from the lesson
+python code/adjustment_lab.py lab        # six ways to estimate one known effect, on many generated worlds
+python code/adjustment_lab.py balance    # what the balance check sees, and what it cannot see
+python code/adjustment_lab.py dowhy      # the same weighting with DoWhy (pip install dowhy pandas)
 """
 import argparse
 

@@ -14,13 +14,12 @@ By the end you will be able to:
 Every number here comes from [`code/clip_lab.py`](../code/clip_lab.py). The raw output is in [`code/results/clip_lab.txt`](../code/results/clip_lab.txt).
 
 ```bash
-cd code
 pip install torch transformers pillow numpy pyarrow matplotlib
-python clip_lab.py toy     # sections 2 to 4, no downloads
-python clip_lab.py         # everything, downloads about 1.7 GB
+python code/clip_lab.py toy     # sections 2 to 4, no downloads
+python code/clip_lab.py         # everything, downloads about 1.7 GB
 ```
 
-The runs in section 4 change a little each time on a GPU, even with fixed seeds. We ran the reading test of section 7 alone on the CPU: `python clip_lab.py reading`.
+The runs in section 4 change a little each time on a GPU, even with fixed seeds. We ran the reading test of section 7 alone on the CPU: `python code/clip_lab.py reading`.
 
 ## 1. A list of labels that never stops growing
 

@@ -14,10 +14,10 @@ By the end you will be able to:
 
 **You need:** lessons [1.5](05-collections.md) (lists, dicts and sets), [1.6](06-functions-and-modules.md) (functions) and [1.10](10-classes-and-types.md) (classes). **Time:** about 3 hours with the lab.
 
-The code is in [`code/numpy_speed_lab.py`](../code/numpy_speed_lab.py). NumPy does not come with Python. For now, let `uv` fetch it for one run, from inside the `code` folder:
+The code is in [`code/numpy_speed_lab.py`](../code/numpy_speed_lab.py). NumPy does not come with Python. For now, let `uv` fetch it for one run, from the course folder:
 
 ```bash
-uv run --with numpy numpy_speed_lab.py arrays
+uv run --with numpy code/numpy_speed_lab.py arrays
 ```
 
 Lesson [1.18](18-packages-and-environments.md) shows how a project records its packages properly.
@@ -83,7 +83,7 @@ Each line is one function. Three columns matter:
 
 Use `tottime` to find where the work happens, and `cumtime` to find which big step is expensive. `report` itself does almost nothing, so its `tottime` is small, but its `cumtime` covers the whole run.
 
-> Run it yourself: `uv run --with numpy numpy_speed_lab.py profile`
+> Run it yourself: `uv run --with numpy code/numpy_speed_lab.py profile`
 
 The script profiles the report twice: with the list, and with a set in its place. If `count_repeats` leads the first table, the count above was right. Then see which function leads the second. If the numbers disagree with the reasoning, believe the numbers.
 
@@ -298,7 +298,7 @@ A later NumPy version [may give other numbers](https://numpy.org/doc/stable/refe
 
 **How it stays honest.** Every method gets the same numbers from a fixed seed. The script checks that all answers agree before it times anything, and it shows the conversion apart instead of hiding it.
 
-> Run it yourself: `uv run --with numpy numpy_speed_lab.py lab`
+> Run it yourself: `uv run --with numpy code/numpy_speed_lab.py lab`
 
 The table shows nanoseconds (billionths of a second) per item. Read it like this:
 

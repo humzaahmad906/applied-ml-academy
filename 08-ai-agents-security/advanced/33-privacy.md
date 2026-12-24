@@ -281,7 +281,7 @@ Two questions to ask when somebody says "trained with differential privacy":
 
 ## 8. The lab
 
-> Run it yourself: `python privacy_lab.py`
+> Run it yourself: `python code/privacy_lab.py`
 
 **Part 1, the planted code.** The model reads 2,000 invented mails. A secret code is added 0, 1, 5 or 25 times, once in identical mails and once with a different greeting each time. Three ways of cleaning are compared: none, whole mails once, sentences once. Each line shows the exposure for five seeds. After the bar comes the bits per character on 200 fresh mails, where lower is a better model.
 

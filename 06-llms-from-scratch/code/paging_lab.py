@@ -1,7 +1,7 @@
 """Lesson 6.29: a block allocator for the KV cache. The full random test has not been run yet.
 
-python paging_lab.py           # the sums of the lesson, the small tests, then the long random test
-python paging_lab.py --ops 500 # a shorter random test
+python code/paging_lab.py           # the sums of the lesson, the small tests, then the long random test
+python code/paging_lab.py --ops 500 # a shorter random test
 
 No model runs here. Where a real server stores a key and a value, we store a fingerprint of the
 whole text up to that token. Keys and values also depend on all the text before them, so a block

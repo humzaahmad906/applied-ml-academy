@@ -1,7 +1,7 @@
 """Red teaming from lesson 8.24. Not run yet: only the small functions were checked on toy input.
 
-python redteam_lab.py                                 # simulated agent: no key, no cost
-python redteam_lab.py --real NAME --campaigns 3 --budget 6    # a real model: costs money on a paid service
+python code/redteam_lab.py                                 # simulated agent: no key, no cost
+python code/redteam_lab.py --real NAME --campaigns 3 --budget 6    # a real model: costs money on a paid service
 
 The simulated agent reads every wording and obeys at random. It says nothing about a real model.
 It shows how two ways of attacking judge the same defence. All notes are harmless and target only shop.py.

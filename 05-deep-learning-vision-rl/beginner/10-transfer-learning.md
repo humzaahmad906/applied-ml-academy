@@ -194,7 +194,7 @@ Two rules:
 
 **The question:** how much is the ImageNet start worth, and is it better to freeze or to tune? The answer should depend on the number of photos, so we test three amounts.
 
-> Run it yourself: `python transfer_lab.py --check`, then `python transfer_lab.py --quick`, then `python transfer_lab.py`
+> Run it yourself: `python code/transfer_lab.py --check`, then `python code/transfer_lab.py --quick`, then `python code/transfer_lab.py`
 
 **Data.** From the official training part, 20 photos per breed are for validation, 740 in total. From the rest we take 5 per breed, 20 per breed, or all (about 80). The smaller sets are contained in the larger ones. The official test photos are used for the final scores.
 
@@ -262,7 +262,7 @@ for _ in range(steps):
         image.clamp_(0, 1)
 ```
 
-> Run it yourself: `python transfer_lab.py --picture 12`
+> Run it yourself: `python code/transfer_lab.py --picture 12`
 
 It writes two pictures for channel 12 of the third block group: one from the ImageNet weights, one from random weights. If you can see a pattern on the left only, training put it there. If both look alike, you are looking at the method, not at what was learned. Many channels fit no simple word, so do not force a name on them. Before you call a channel a "fur detector", also look at the real photos that excite it most.
 

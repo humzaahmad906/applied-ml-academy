@@ -326,7 +326,7 @@ The second row matters most. Would a reranker have done the same, without a lang
 
 The language model is [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct), a small open one (Apache 2.0). A larger model may write better queries. So a bad result here is a result about *this* model.
 
-> Run it yourself: `cd 07-llm-applications/code && python hard_questions_lab.py --split test` (first with `--split dev`, to check the prompts)
+> Run it yourself: `python code/hard_questions_lab.py --split test` (first with `--split dev`, to check the prompts)
 
 ### How to read the result
 

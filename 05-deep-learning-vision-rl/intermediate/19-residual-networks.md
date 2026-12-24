@@ -209,7 +209,7 @@ weights. Two 3x3 convolutions at 256 channels would need $2 \times 256 \times 25
 
 ## 8. Lab: depth with and without the addition
 
-> Run it yourself: `python residual_lab.py` (add `--quick` for a short test that only shows that everything works)
+> Run it yourself: `python code/residual_lab.py` (add `--quick` for a short test that only shows that everything works)
 
 **The question.** Does a deeper plain network reach a worse training loss, and does the addition repair it?
 

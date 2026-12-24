@@ -269,11 +269,11 @@ We send 20 tickets in one call, and a model can skip one. So each ticket has an 
 
 You need only Python, and no account.
 
-> Run it yourself: `cd code/gcp_tour && python play.py test`
+> Run it yourself: `python code/gcp_tour/play.py test`
 
 Each line names one promise, such as "two copies at the same time give ten rows". `FAILED` marks a broken one.
 
-> Run it yourself: `python play.py make /tmp/gcp-tour`
+> Run it yourself: `python code/gcp_tour/play.py make /tmp/gcp-tour`
 
 This writes two files with ten tickets each, a broken file, and a test set of 20 others.
 
@@ -355,7 +355,7 @@ gcloud storage cp /tmp/gcp-tour/inbox/a.jsonl /tmp/gcp-tour/inbox/b.jsonl gs://$
 sleep 60
 bq query --location=${REGION} --use_legacy_sql=false --format=json --max_rows=1000 \
   'SELECT ticket, label, file FROM tour.tickets' > /tmp/gcp-tour/rows.json
-python play.py check /tmp/gcp-tour/rows.json /tmp/gcp-tour
+python code/gcp_tour/play.py check /tmp/gcp-tour/rows.json /tmp/gcp-tour
 ```
 
 How to read the result:
@@ -385,8 +385,8 @@ gcloud storage cp /tmp/gcp-tour/test-v1.jsonl gs://${WORK}/
 
 python -m venv /tmp/gcp-tour/venv && source /tmp/gcp-tour/venv/bin/activate
 pip install "kfp>=2,<3" "google-cloud-aiplatform>=2.0.1"
-python pipeline.py compile
-python pipeline.py submit --project ${PROJECT} --bucket ${WORK} --account $(sa checker) --bar 0.8
+python code/gcp_tour/pipeline.py compile
+python code/gcp_tour/pipeline.py submit --project ${PROJECT} --bucket ${WORK} --account $(sa checker) --bar 0.8
 ```
 
 If `gate` is red, the pipeline *works* and the model did not pass. If `score-test-set` is red, open its log.

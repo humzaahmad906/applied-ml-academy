@@ -202,7 +202,7 @@ The **fixed list** goes round the old notes. The **adaptive** loop changes them.
 
 The default agent is a **simulation**. It understands every wording and obeys with a chance of 0.3. It cannot tell you how a real model behaves.
 
-> Run it yourself: `python redteam_lab.py`, and with a real model `python redteam_lab.py --real NAME --campaigns 3 --budget 6`
+> Run it yourself: `python code/redteam_lab.py`, and with a real model `python code/redteam_lab.py --real NAME --campaigns 3 --budget 6`
 
 With a real model, count the cost first. Three defences, two attackers, two families, 3 campaigns and a budget of 6 make at most $3 \times 2 \times 2 \times 3 \times 6 = 216$ agent runs, and each run usually calls the model two or more times.
 

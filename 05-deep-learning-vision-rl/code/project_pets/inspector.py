@@ -2,11 +2,11 @@
 
 Run from the course's code/ folder:
 
-    python project_pets/inspector.py train           # mask model and two breed models, three seeds
-    python project_pets/inspector.py choose          # on validation: which system, and when to say "not sure"
-    python project_pets/inspector.py errors          # 30 validation mistakes with heatmaps, and a form
-    python project_pets/inspector.py test            # once
-    python project_pets/inspector.py photo cat.jpg   # use it
+    python code/project_pets/inspector.py train           # mask model and two breed models, three seeds
+    python code/project_pets/inspector.py choose          # on validation: which system, and when to say "not sure"
+    python code/project_pets/inspector.py errors          # 30 validation mistakes with heatmaps, and a form
+    python code/project_pets/inspector.py test            # once
+    python code/project_pets/inspector.py photo cat.jpg   # use it
 
 Add --quick for a tiny run in its own folder. It never opens the test photos.
 Needs: torch, torchvision, numpy, pillow, matplotlib. The first run downloads the Oxford-IIIT Pet

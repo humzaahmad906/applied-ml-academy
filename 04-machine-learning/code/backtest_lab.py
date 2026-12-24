@@ -1,8 +1,8 @@
 """Lesson 4.21: rolling origins, MASE and error by horizon step. This script has not been run yet.
 
 Usage, from the code/ folder:
-  python backtest_lab.py data/day.csv
-  python backtest_lab.py data/day.csv --library     (also needs: pip install statsforecast)
+  python code/backtest_lab.py data/day.csv
+  python code/backtest_lab.py data/day.csv --library     (also needs: pip install statsforecast)
 """
 import sys
 

@@ -73,9 +73,8 @@ So we do not staff for the forecast. We staff for a level that is enough on 80 d
 ## 3. Step 1: audit
 
 ```bash
-cd 04-machine-learning/code/final_project
 pip install numpy pandas scipy statsmodels scikit-learn
-python project.py audit
+python code/final_project/project.py audit
 ```
 
 This prints when each column becomes known, the first rows of each table, and five checks. The script gives you numbers, and you draw the conclusion.
@@ -107,7 +106,7 @@ Were the tests large enough for this?
 
 Now set your choices in `choices.py`. The values in it are what a team in a hurry would do. Write each change in the report, with the check that made you do it.
 
-> Run it yourself: `python project.py audit`
+> Run it yourself: `python code/final_project/project.py audit`
 
 <details>
 <summary>Stuck? How many problems are there?</summary>
@@ -129,7 +128,7 @@ With a time split, the twelve months of renewals are used in this order:
 
 Why is month 10 empty? We learn 30 days after the snapshot whether a customer left. The answers of month 10 arrive while month 11 is already being scored. A real system would not have them all in time, so we do not use them.
 
-> Run it yourself: `python project.py leave`
+> Run it yourself: `python code/final_project/project.py leave`
 
 You get the cost per 1,000 rows of three plans without a model (call everybody, call nobody, call whoever had a support ticket in the last 30 days) and of two models, logistic regression and boosting.
 
@@ -145,7 +144,7 @@ Try the default choices first, then your own. The gap between the two scores is 
 When you are done choosing, open the locked months, once:
 
 ```bash
-python project.py leave --locked logistic
+python code/final_project/project.py leave --locked logistic
 ```
 
 It gives the cost against the best simple plan, with a range that resamples whole weeks. Below zero is good. Two months hold only nine or ten weeks, so treat the range as rough. Next come the number of leavers you expected (the sum of the probabilities) against the real number, and the reliability table.
@@ -156,7 +155,7 @@ If the range contains zero, use the simple plan, and say so.
 
 ## 5. Step 3: how much support?
 
-> Run it yourself: `python project.py staff`
+> Run it yourself: `python code/final_project/project.py staff`
 
 Three methods forecast 28 days at a time, from 13 starting points: last week repeated, the mean of all earlier values for the weekday, and `growth`. The last one fits a straight line to the *logarithm* of the contacts, plus one level per weekday. A straight line in the logarithm means growth by the same percentage each day.
 
@@ -184,7 +183,7 @@ For a two-sided 80% range we do the same with the errors *without* their sign, a
 Then open the last 84 days, once:
 
 ```bash
-python project.py staff --locked growth
+python code/final_project/project.py staff --locked growth
 ```
 
 You get your method next to "last week", the share of days inside the 80% range, the daily cost of both staff plans, and the plan for the next 28 days. There are only three starting points in the locked part. That is enough to catch a bad method, and not enough to prove a small gain. If the range holds far fewer than 80% of the days, do not hide it: say how much extra room you would add until you know why.
@@ -193,7 +192,7 @@ You get your method next to "last week", the share of days inside the 80% range,
 
 Three tables could answer this. Look at all three, by changing `EXPERIMENT`, and then decide which ones you may believe. What counts is *how each person came to get the offer*.
 
-> Run it yourself: `python project.py offer`
+> Run it yourself: `python code/final_project/project.py offer`
 
 For a test, the script first gives the average effect of the offer: on the share who stayed, on the margin in dollars, and on the margin again with CUPED. The CUPED column is `margin_before`, which is allowed because it was fixed before the offer. The two dollar estimates should be close, and the second range should not be wider.
 
@@ -210,7 +209,7 @@ Then come three policies, each against giving the offer to nobody:
 The models learn on 40% of the test. You choose on the next 20%, and the last 40% is locked:
 
 ```bash
-python project.py offer --locked effect
+python code/final_project/project.py offer --locked effect
 ```
 
 | What you see | What to decide |
@@ -233,7 +232,7 @@ Every number needs a range, or a sentence that says why it has none.
 Commit the report. **Now you may open the truth:**
 
 ```bash
-python project.py truth
+python code/final_project/project.py truth
 ```
 
 It refuses to run until all three locked steps are done. It lists the planted problems, the true effect in each group of customers, and the true gain of each policy next to the best one possible.

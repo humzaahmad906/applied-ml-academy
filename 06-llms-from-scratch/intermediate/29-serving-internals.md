@@ -217,7 +217,7 @@ One reader and two writers. Tomorrow the prompts may be twice as long, and then 
 
 An allocator with a small mistake can work for days and then mix two users' texts. A few examples are not enough. So we test it in two ways.
 
-> Run it yourself: `python paging_lab.py`
+> Run it yourself: `python code/paging_lab.py`
 
 **Small tests** check the hand examples: 416 places, 8 blocks for three users, 4 blocks after a fork, and the order of forgetting.
 

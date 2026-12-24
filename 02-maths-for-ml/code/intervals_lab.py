@@ -1,6 +1,6 @@
 """Not run yet. Ranges around a score: Wilson, t and bootstrap, with their coverage (lesson 2.14).
 
-python intervals_lab.py
+python code/intervals_lab.py
 """
 import math
 

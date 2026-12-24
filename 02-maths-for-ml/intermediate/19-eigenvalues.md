@@ -314,7 +314,7 @@ The step formula is a claim, so test it. We build matrices whose eigenvalues we 
 
 **How it stays fair.** Every run starts with the same amount of every eigenvector, so no start is lucky. Each setting is repeated with 20 random sets of directions, and we print the lowest, middle and highest count.
 
-> Run it yourself: `python eigen_lab.py`
+> Run it yourself: `python code/eigen_lab.py`
 
 How to read it:
 

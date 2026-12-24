@@ -205,7 +205,6 @@ We train the same model twice: once in one go, and once with a stop in the middl
 You need Docker. Without it, add `--no-docker` to each `local_runner.py` line. This tests everything except the image.
 
 ```bash
-cd code
 docker build --platform linux/amd64 -t model-service:v1 model_service
 docker build --platform linux/amd64 -t trainer:v1 managed_training
 cd managed_training

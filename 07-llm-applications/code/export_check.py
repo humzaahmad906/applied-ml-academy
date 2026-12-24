@@ -4,9 +4,9 @@ What was tried, on a CPU: `check` below, and compare() for a small model with ra
 PyTorch's older ONNX exporter. What was not tried: `onnx` with a real model, and with the current exporter, which
 needs the package onnxscript.
 
-python export_check.py check       # hand sums, the toy recorder, torch.export and pruning (numpy, torch)
-python export_check.py time        # one layer: full, half zeros, half removed. Seconds on your own processor
-python export_check.py onnx sentence-transformers/all-MiniLM-L6-v2 texts.txt minilm_onnx
+python code/export_check.py check       # hand sums, the toy recorder, torch.export and pruning (numpy, torch)
+python code/export_check.py time        # one layer: full, half zeros, half removed. Seconds on your own processor
+python code/export_check.py onnx sentence-transformers/all-MiniLM-L6-v2 texts.txt minilm_onnx
                                    # needs: pip install onnx onnxscript onnxruntime transformers
                                    # texts.txt has one text on each line, of very different lengths
 """

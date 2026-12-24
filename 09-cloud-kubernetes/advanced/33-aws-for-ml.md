@@ -304,9 +304,8 @@ A step may pass on [at most 256 KiB](https://docs.aws.amazon.com/step-functions/
 You need Python with `boto3`. No account is used here.
 
 ```bash
-cd code/aws_tour
-python play.py make data
-python play.py run data
+python code/aws_tour/play.py make data
+python code/aws_tour/play.py run data
 ```
 
 `run` uses the real functions and the real workflow file. A **keyword rule** plays the model. It is also your baseline: if a list of words does as well, you need no model. Then:
@@ -344,7 +343,7 @@ sleep 60
 aws stepfunctions list-executions --state-machine-arn ${PIPELINE} \
   --query 'executions[].[name,status]' --output table
 aws dynamodb scan --table-name ${TABLE} > rows.json
-python play.py check rows.json
+python code/aws_tour/play.py check rows.json
 ```
 
 `check` sets three labels side by side: a person's, the model's and the keywords'.

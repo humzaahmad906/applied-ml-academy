@@ -26,7 +26,7 @@ The code is in [`code/data_checks_lab.py`](../code/data_checks_lab.py). The lab 
 
 [The page of the data set](https://archive.ics.uci.edu/dataset/502/online+retail+ii) (read on 23 December 2026) gives one period for the whole file and says nothing about sheets or an overlap. So we do not know. You find out:
 
-> Run it yourself: `python data_checks_lab.py overlap`
+> Run it yourself: `python code/data_checks_lab.py overlap`
 
 It shows the first and last time of each sheet. If they overlap, it counts how many lines of the earlier sheet in that time are also in the later one. Three outcomes:
 
@@ -200,7 +200,7 @@ A check that never rings may be perfect or blind. To find out which, we need cle
 
 **Step 1, false alarms.** Take each week from the end of November 2010 to April 2011, all inside the training time. Compare it with everything before it, for $k$ = 3, 4, 5, 6 and 8.
 
-> Run it yourself: `python data_checks_lab.py quiet`
+> Run it yourself: `python code/data_checks_lab.py quiet`
 
 Every sentence is a false alarm or a real surprise. Read them all. Choose the smallest $k$ with a number of false alarms you could live with. Do it now, before step 2.
 
@@ -208,7 +208,7 @@ Weeks around Christmas will probably ring, because a closed shop has missing day
 
 **Step 2, planted faults.** Now take the 17 weeks from May to August 2011. The reference is frozen: all lines before 27 April 2011, when the last training label closes. Each week is checked clean, and then with each of the three faults, for the whole week and only from Thursday on.
 
-> Run it yourself: `python data_checks_lab.py lab 5`
+> Run it yourself: `python code/data_checks_lab.py lab 5`
 
 The last number is your $k$.
 

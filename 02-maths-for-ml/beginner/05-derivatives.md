@@ -291,7 +291,7 @@ For millions of weights, use automatic differentiation, as in PyTorch. It applie
 
 The lab takes $x^3$ at $x = 2$, where the true slope is exactly 12. It tries $h = 10^{-1}, 10^{-2}, \dots, 10^{-15}$ and writes the error of both versions for each step.
 
-> Run it yourself: `python derivatives_lab.py`
+> Run it yourself: `python code/derivatives_lab.py`
 
 The true answer comes from the power rule, not from the code we are testing, so the test is honest. Before you run it, write down where you expect the smallest error in each column.
 

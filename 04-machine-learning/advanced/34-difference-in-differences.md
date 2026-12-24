@@ -178,7 +178,7 @@ The script generates 40 cities over 20 weeks, 20 of them treated from week 10. T
 
 In each of 1,000 panels per world, it computes a plain range, a clustered range, and the one-number-per-city range. It prints the bias, how often the range contains the truth, and the mean width. A 95% range that contains the truth far less than 95% of the time promises too much.
 
-> Run it yourself: `python did_lab.py lab`
+> Run it yourself: `python code/did_lab.py lab`
 
 How to read it:
 
@@ -190,13 +190,13 @@ So there are two separate failures. **Diverging paths put the estimate in the wr
 
 Now shrink the number of cities:
 
-> Run it yourself: `python did_lab.py groups`
+> Run it yourself: `python code/did_lab.py groups`
 
 This repeats world 3 with 4, 8, 20 and 40 cities. Watch where the clustered range starts to fall below 95%. Watch the width too. With 4 cities, the one-number-per-city range compares two numbers with two numbers. If it is uselessly wide, that is the truth about your data.
 
 Then try the placebo launch:
 
-> Run it yourself: `python did_lab.py placebo`
+> Run it yourself: `python code/did_lab.py placebo`
 
 It keeps only the weeks before the real launch, and pretends that the app came in week 5. In the world with a drift of 0.05, the placebo is expected to be $0.05 \times 5 = 0.25$. Is zero inside its range? If so, the test missed a drift that adds half the effect to your answer. With a drift of 0.3, the placebo is expected to be 1.5, which is easier to see.
 
@@ -211,7 +211,7 @@ fit = model.fit(cov_type="cluster", cov_kwds={"groups": table["city"]}, use_t=Tr
 
 `treated` is $D$: 1 only for treated cities after the launch. Do not forget `use_t=True`. For clustered errors the [default is the normal distribution](https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.get_robustcov_results.html), which gives a range that is too narrow with few cities.
 
-> Run it yourself: `python did_lab.py statsmodels`
+> Run it yourself: `python code/did_lab.py statsmodels`
 
 It prints our estimate and range next to the library's. They should match, except for rounding.
 
@@ -245,7 +245,7 @@ How do you judge it?
 
 The well-known example is California's tobacco programme of 1988. [Abadie, Diamond and Hainmueller](https://www.hks.harvard.edu/publications/synthetic-control-methods-comparative-case-studies-estimating-effect-californias-0) built a synthetic California from other states. They estimated that by 2000, yearly cigarette sales were about 26 packs per person lower than they would have been.
 
-`synthetic_weights` in our script finds the weights with a general optimiser from SciPy. `python did_lab.py hand` repeats the sums above.
+`synthetic_weights` in our script finds the weights with a general optimiser from SciPy. `python code/did_lab.py hand` repeats the sums above.
 
 ## 9. Where this breaks
 

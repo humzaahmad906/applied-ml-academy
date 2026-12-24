@@ -3,9 +3,9 @@
 What was tried: `hand` passes, and `points --quick` was run on a CPU to see that the code
 works. The full `points` lab and `pictures` have not been run.
 
-    python few_step_lab.py hand                  # every sum of the lesson, no downloads
-    python few_step_lab.py points                # eight spots, three seeds, on a CPU
-    python few_step_lab.py pictures "a red boot" # needs a graphics card and diffusers, large download
+    python code/few_step_lab.py hand                  # every sum of the lesson, no downloads
+    python code/few_step_lab.py points                # eight spots, three seeds, on a CPU
+    python code/few_step_lab.py pictures "a red boot" # needs a graphics card and diffusers, large download
 
 Needs torch and numpy. It imports diffusion_lab.py of lesson 5.37, which needs torchvision for its
 own picture lab.
@@ -177,7 +177,7 @@ def pictures(prompt):
     try:
         from diffusers import Flux2KleinPipeline
     except ImportError as error:
-        raise SystemExit(f"{error}. Install it with: pip install -U diffusers transformers accelerate")
+        raise SystemExit(f"{error}. Install it with: uv pip install -U diffusers transformers accelerate")
     if not torch.cuda.is_available():
         raise SystemExit("this command needs an NVIDIA graphics card")
     pipe = Flux2KleinPipeline.from_pretrained("black-forest-labs/FLUX.2-klein-4B",

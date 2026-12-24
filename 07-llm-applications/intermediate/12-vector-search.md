@@ -16,9 +16,8 @@ By the end you will be able to:
 The numbers come from [`code/vector_search_lab.py`](../code/vector_search_lab.py). It takes about 3 minutes.
 
 ```bash
-cd code
 pip install numpy faiss-cpu
-python vector_search_lab.py path/to/cranfield-trec-dataset
+python code/vector_search_lab.py path/to/cranfield-trec-dataset
 ```
 
 ## 1. When do you need this?

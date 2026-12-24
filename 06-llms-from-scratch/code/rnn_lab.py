@@ -1,9 +1,9 @@
 """Lesson 6.34: recurrent networks and the LSTM. The experiments in this file have not been run yet.
 
-python rnn_lab.py check       # the hand sums, and our cells against nn.RNN and nn.LSTM
-python rnn_lab.py gradients   # how much of the gradient survives, by distance, before training
-python rnn_lab.py recall      # remember the first symbol of a sequence, at growing distance
-python rnn_lab.py stories     # RNN, LSTM and transformer on TinyStories, as in lesson 6.10
+python code/rnn_lab.py check       # the hand sums, and our cells against nn.RNN and nn.LSTM
+python code/rnn_lab.py gradients   # how much of the gradient survives, by distance, before training
+python code/rnn_lab.py recall      # remember the first symbol of a sequence, at growing distance
+python code/rnn_lab.py stories     # RNN, LSTM and transformer on TinyStories, as in lesson 6.10
 """
 import argparse
 import logging
@@ -256,7 +256,7 @@ if __name__ == "__main__":
     parser.add_argument("--lr", type=float, help="recall: default 0.001. stories: default per model")
     parser.add_argument("--seeds", type=int, default=3)
     parser.add_argument("--batch", type=int, default=32)
-    parser.add_argument("--data-dir", default="../data")
+    parser.add_argument("--data-dir", default="data")
     parser.add_argument("--train-mb", type=int, default=50)
     args = parser.parse_args()
     if args.what == "check":

@@ -240,7 +240,7 @@ So ask for each line: what exactly is counted?
 The design is a small service: one machine with 2 vCPUs and 8 GB, running all month, and what it needs around it. Before you look up any price, write down which line you expect to be the largest in each cloud.
 
 ```bash
-python cost_lab.py --template design.json
+python code/cost_lab.py --template design.json
 ```
 
 The form holds the same units for all three clouds. Fill in `unit_price`, `source` and `date` for each line.
@@ -259,7 +259,7 @@ Keep it fair: the same part of the world, on-demand prices, machines of the same
 
 ### Part 2. Compare
 
-> Run it yourself: `python cost_lab.py design.json`
+> Run it yourself: `python code/cost_lab.py design.json`
 
 For each cloud it prints the total, then each line, and how much the total grows if that line doubles. A cloud with a missing price is skipped, so a gap cannot look like a bargain.
 

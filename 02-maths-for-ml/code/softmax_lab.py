@@ -3,7 +3,7 @@
 Softmax, a cross-entropy that does not break on large scores, and the gradient
 p - y, checked by hand sums, by small nudges and by SciPy.
 
-    python softmax_lab.py
+    python code/softmax_lab.py
 """
 import numpy as np
 from scipy.special import log_softmax

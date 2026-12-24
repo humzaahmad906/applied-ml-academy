@@ -132,7 +132,7 @@ Fewer than one wrong answer in a thousand hits. For cheap requests this is very 
 
 **The scores.** For each threshold: $h$ and $f$ with their 95% ranges, and the wrong share for $s = 50\%$, $20\%$ and $5\%$.
 
-> Run it yourself: `python monitoring_lab.py cache`
+> Run it yourself: `python code/monitoring_lab.py cache`
 
 How to read it:
 
@@ -215,7 +215,7 @@ This is a **simulation**. The lab invents traffic of 400 questions a day, with t
 - **Then change the mix** in three ways: the new kind grows by 1 point a day, by 0.2 points a day, or jumps to 30% at once.
 - **Score:** the day by which half of 2,000 simulated histories have rung, and the day by which 90% have.
 
-> Run it yourself: `python monitoring_lab.py alarm`
+> Run it yourself: `python code/monitoring_lab.py alarm`
 
 How to read it:
 

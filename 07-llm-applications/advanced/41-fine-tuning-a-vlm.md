@@ -17,9 +17,8 @@ By the end you will be able to:
 The lab is [`code/vlm_tune_lab.py`](../code/vlm_tune_lab.py). It has not been run yet, so this lesson contains no measured results.
 
 ```bash
-cd code
 pip install torch torchvision transformers datasets peft pillow numpy
-python vlm_tune_lab.py show       # one training example, and the parameter counts
+python code/vlm_tune_lab.py show       # one training example, and the parameter counts
 ```
 
 ## 1. Is it a reading problem or a habit problem?
@@ -95,7 +94,7 @@ labels = torch.cat([torch.full_like(inputs["input_ids"], -100), answer], dim=1)
 
 We turn the prompt and the answer into tokens **separately** and then join them. The other common way is to encode the whole text, encode the prompt alone, and mask as many tokens as the prompt has. That can be off by one, because a tokenizer may join the last character of the prompt with the first of the answer. Joining token lists avoids the problem, and at test time the prompt ends in exactly the same tokens.
 
-**Look at one example before you train.** `python vlm_tune_lab.py show` prints every token and whether it counts. Check three things: the first token that counts opens the answer, the last one is `<end_of_utterance>`, and no `<image>` counts.
+**Look at one example before you train.** `python code/vlm_tune_lab.py show` prints every token and whether it counts. Check three things: the first token that counts opens the answer, the last one is `<end_of_utterance>`, and no `<image>` counts.
 
 ## 3. What to freeze
 
@@ -238,7 +237,7 @@ One receipt is processed at a time and the gradients of 8 are added up, so there
 
 **The control: wrong pictures.** Each tuned model is also asked about the test receipts with the pictures moved along by one, so every question comes with somebody else's receipt. The score should collapse. If it does not, the model has learned what receipts *usually* say and is not reading this one. Judge the size of the drop by the total, which is hard to guess. A field that is often `null` or repeats in many shops is easy to guess.
 
-> Run it yourself: `python vlm_tune_lab.py show && python vlm_tune_lab.py run`
+> Run it yourself: `python code/vlm_tune_lab.py show && python code/vlm_tune_lab.py run`
 
 **Where to run it.** Use a machine with an NVIDIA GPU, or Colab. The script needs no changes there, so there is no separate notebook. Upload `vlm_tune_lab.py`, `documents_lab.py` and `bm25_lab.py`, choose a GPU, and run:
 

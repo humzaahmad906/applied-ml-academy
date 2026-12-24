@@ -1,7 +1,7 @@
 """Lesson 4.8. Cross-validation, paired differences and the cost of picking a winner. Not run yet.
 
-python cross_validation_lab.py                       # three labs on generated data
-python cross_validation_lab.py --bike data/day.csv   # adds the Bike Sharing lab
+python code/cross_validation_lab.py                       # three labs on generated data
+python code/cross_validation_lab.py --bike data/day.csv   # adds the Bike Sharing lab
 """
 import argparse
 

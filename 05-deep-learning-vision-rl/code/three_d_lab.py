@@ -3,9 +3,9 @@
 What was tried: `hand` passes, and `flat --quick` was run on a CPU to see that the code
 works. The full `flat` lab and `photo` have not been run.
 
-    python three_d_lab.py hand                 # every sum of the lesson, no downloads
-    python three_d_lab.py flat                 # rebuild a flat scene from its photos, on a CPU
-    python three_d_lab.py photo room.jpg --known 120,300=1.5 --known 400,200=4 --test 250,260=2.5
+    python code/three_d_lab.py hand                 # every sum of the lesson, no downloads
+    python code/three_d_lab.py flat                 # rebuild a flat scene from its photos, on a CPU
+    python code/three_d_lab.py photo room.jpg --known 120,300=1.5 --known 400,200=4 --test 250,260=2.5
 
 Needs torch and numpy. `photo` also needs transformers and pillow, and downloads a depth model.
 """
@@ -212,7 +212,7 @@ def photo(path, known, test):
         from PIL import Image
         from transformers import pipeline
     except ImportError as error:
-        raise SystemExit(f"{error}. Install it with: pip install transformers pillow")
+        raise SystemExit(f"{error}. Install it with: uv pip install transformers pillow")
 
     def read(text):
         place, metres = text.split("=")

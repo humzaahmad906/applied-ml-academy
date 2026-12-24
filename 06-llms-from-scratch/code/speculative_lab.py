@@ -1,11 +1,11 @@
 """Lesson 6.30: speculative decoding. The lab in this file has not been run on trained models yet.
 
-    python speculative_lab.py check
-    python speculative_lab.py train --layers 2 --out ../runs/draft.pt      # the draft
-    python speculative_lab.py train --layers 6 --out ../runs/target.pt     # only if you have no target
-    python speculative_lab.py lab --target ../runs/target.pt --draft ../runs/draft.pt
+    python code/speculative_lab.py check
+    python code/speculative_lab.py train --layers 2 --out runs/draft.pt      # the draft
+    python code/speculative_lab.py train --layers 6 --out runs/target.pt     # only if you have no target
+    python code/speculative_lab.py lab --target runs/target.pt --draft runs/draft.pt
 
-The data and the tokenizer of lessons 6.3 and 6.10 are read from ../data.
+The data and the tokenizer of lessons 6.3 and 6.10 are read from data/ in the course folder.
 
 Other lessons import speculative_generate from here.
 """
@@ -263,10 +263,10 @@ if __name__ == "__main__":
     parser.add_argument("command", choices=["check", "train", "lab"])
     parser.add_argument("--target")
     parser.add_argument("--draft")
-    parser.add_argument("--data-dir", default="../data")
+    parser.add_argument("--data-dir", default="data")
     parser.add_argument("--layers", type=int, default=2)
     parser.add_argument("--steps", type=int, default=3000)
-    parser.add_argument("--out", default="../runs/draft.pt")
+    parser.add_argument("--out", default="runs/draft.pt")
     parser.add_argument("--stories", type=int, default=50)
     parser.add_argument("--prompt", type=int, default=32, help="prompt length in tokens")
     parser.add_argument("--new", type=int, default=128)

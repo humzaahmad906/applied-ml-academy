@@ -210,7 +210,7 @@ def bigram_perplexity(train_ids, val_ids, vocab_size, alpha=1.0):
 
 `bigram_nll` keeps the surprise of each token, because the lab groups them by story. Before you trust it, test it on the hand example, with a = 0, b = 1, c = 2:
 
-> Run it yourself: `python -c "from bigram_lab import *; print(bigram_perplexity([0,1,0,1,0,2], [0,1,0,2], 3))"`
+> Run it yourself: `PYTHONPATH=code python -c "from bigram_lab import *; print(bigram_perplexity([0,1,0,1,0,2], [0,1,0,2], 3))"`
 
 It must agree with section 6. A hand example checked against code beats rereading the code.
 
@@ -231,12 +231,12 @@ We use **TinyStories**, short stories in very simple English written by GPT-3.5 
 ```bash
 pip install numpy huggingface_hub
 hf download roneneldan/TinyStories TinyStories-train.txt TinyStories-valid.txt \
-    --repo-type dataset --local-dir ../data
+    --repo-type dataset --local-dir data
 ```
 
-Run this from the `code/` folder, and keep `data/` out of git.
+Run this from the course folder, and keep `data/` out of git.
 
-> Run it yourself: `python bigram_lab.py ../data/TinyStories-train.txt ../data/TinyStories-valid.txt`
+> Run it yourself: `python code/bigram_lab.py data/TinyStories-train.txt data/TinyStories-valid.txt`
 
 **What is compared.** Uniform, unigram, bigram with $\alpha = 1$, and bigram with tuned $\alpha$, on the same validation stories. A token is one byte, plus one id for the end of a story, so $V = 257$.
 
@@ -261,7 +261,7 @@ If the bigram is *worse* than the unigram, something is broken: check the shift 
 
 **Do it again after lesson 6.3**, which saves a tokenizer with 4,096 tokens:
 
-> Run it yourself: `python bigram_lab.py ../data/TinyStories-train.txt ../data/TinyStories-valid.txt --tokenizer ../data/tokenizer.json`
+> Run it yourself: `python code/bigram_lab.py data/TinyStories-train.txt data/TinyStories-valid.txt --tokenizer data/tokenizer.json`
 
 Now smoothing matters, as section 4 predicts, so compare the two bigram rows again. The tuned bigram on 4,096 tokens is **the baseline for the whole course**. A transformer that cannot beat it has learned nothing a table could not.
 

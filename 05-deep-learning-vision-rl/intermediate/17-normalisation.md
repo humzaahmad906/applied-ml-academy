@@ -14,9 +14,8 @@ By the end you will be able to:
 The code is [`code/norms_lab.py`](../code/norms_lab.py). It has not been run yet.
 
 ```bash
-cd code
-pip install numpy torch torchvision
-python norms_lab.py check
+uv pip install numpy torch torchvision
+python code/norms_lab.py check
 ```
 
 ## 1. One image, two answers
@@ -261,7 +260,7 @@ In transformers there are two orders. *Post-norm* normalises after each block's 
 
 The script also scores each BatchNorm network a second time without `eval()`, with test batches of the same size as in training.
 
-> Run it yourself: `python norms_lab.py`
+> Run it yourself: `python code/norms_lab.py`
 
 **How to read the results.**
 

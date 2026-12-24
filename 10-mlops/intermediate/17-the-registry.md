@@ -258,7 +258,7 @@ And the default setup has no login. Keep the server on your own machine (`127.0.
 
 ## 8. The lab: practise the way back
 
-> Run it yourself: `python registry_lab.py --orders data/online_retail_II.xlsx`
+> Run it yourself: `python code/registry_lab.py --orders data/online_retail_II.xlsx`
 
 The first part plays the five moves from section 4 with toy files. Without `--orders`, you get only this part.
 

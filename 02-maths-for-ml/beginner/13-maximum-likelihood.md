@@ -335,7 +335,7 @@ Should the noise decide between mean and median? Test it where the truth is know
 - **Score:** squared error of the guess, averaged over 5,000 repeats, for samples of 5, 25 and 101.
 - **Keeping it honest:** both methods see the same samples. So we take the difference on each sample, with a 95% range for its average.
 
-> Run it yourself: `python likelihood_lab.py`
+> Run it yourself: `python code/likelihood_lab.py`
 
 First write down who should win in each row. For the outlier row, think about what one far point does to a mean.
 

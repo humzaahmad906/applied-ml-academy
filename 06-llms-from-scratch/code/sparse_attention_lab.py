@@ -2,10 +2,10 @@
 
 "select" was tried only as a short toy run on one seed, to see that it works. Its full setting has not been run yet.
 
-python sparse_attention_lab.py check    # the hand sums, and every shortcut against the slow way
-python sparse_attention_lab.py cost     # cache and attention work of three published models at any context
-python sparse_attention_lab.py depth    # what a deep stack of mixing matrices does to the residual streams
-python sparse_attention_lab.py select   # same number of keys, four ways to choose them
+python code/sparse_attention_lab.py check    # the hand sums, and every shortcut against the slow way
+python code/sparse_attention_lab.py cost     # cache and attention work of three published models at any context
+python code/sparse_attention_lab.py depth    # what a deep stack of mixing matrices does to the residual streams
+python code/sparse_attention_lab.py select   # same number of keys, four ways to choose them
 """
 import argparse
 import logging

@@ -55,7 +55,7 @@ For each folder we try the package first, then the single file, as Python does. 
 
 The real search does more. Some modules, such as `sys`, are compiled into Python itself and have no file. So the script also asks Python for its own answer, with `importlib.util.find_spec(name)`, and shows both.
 
-> Run it yourself: `uv run where_is_it.py json sys rich`, in the course's `code` folder
+> Run it yourself: `uv run code/where_is_it.py json sys rich`
 
 Find the three groups in the search path first. For `json`, both answers should be the same file in the standard library. For `sys`, our search has nothing to find. For `rich`, the answer depends on your machine, and that is the point of this lesson.
 
@@ -295,7 +295,7 @@ Work in your `money-text` project and copy `where_is_it.py` into it. We compare 
 
 **Step 1. Ask where things are.**
 
-> Run it yourself: `uv run python where_is_it.py json money_text rich`
+> Run it yourself: `uv run python code/where_is_it.py json money_text rich`
 
 Check that the interpreter is inside `.venv` and that the two prefixes differ. Then compare the folders of `json` and `money_text`. One comes from the base Python, the other from your `src`.
 

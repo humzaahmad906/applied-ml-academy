@@ -295,7 +295,7 @@ This also brings a classic bug. If you apply a sigmoid yourself and *then* call 
 
 The lab starts with one example of label 1 and a bad score. It then repeats "subtract rate times slope from the score" until the score passes 0, and counts the steps. It does this for both losses, from three starts (-2, -4 and -8), each with the same three rates (0.1, 1 and 10). A run stops after 100,000 steps.
 
-> Run it yourself: `python exp_log_lab.py`
+> Run it yourself: `python code/exp_log_lab.py`
 
 Giving both losses the same grid of rates keeps the comparison fair. With only one rate, you could not tell whether a loss is bad or whether the rate just did not suit it.
 

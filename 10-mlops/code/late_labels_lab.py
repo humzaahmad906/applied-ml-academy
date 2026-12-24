@@ -3,8 +3,8 @@
 Tried on small made-up tables and on the invented shop of shop_lab.toy_orders, to see that the code works.
 
 pip install pandas numpy pyarrow openpyxl scikit-learn
-python late_labels_lab.py            # the real live weeks; needs the workbook from lesson 10.1
-python late_labels_lab.py leavers    # the same, with an INJECTED change: half of the customers stop buying
+python code/late_labels_lab.py            # the real live weeks; needs the workbook from lesson 10.1
+python code/late_labels_lab.py leavers    # the same, with an INJECTED change: half of the customers stop buying
 """
 import sys
 

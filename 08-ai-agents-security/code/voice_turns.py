@@ -1,7 +1,7 @@
 """Lab for lesson 8.30 (voice agents). The toy parts were checked. `--real` HAS NOT BEEN RUN YET.
 
-python voice_turns.py              all toy parts: delay, end of turn, interruption, confirmation, noise
-python voice_turns.py --real NAME  a real model answers spoken-style requests, given as text (costs money
+python code/voice_turns.py              all toy parts: delay, end of turn, interruption, confirmation, noise
+python code/voice_turns.py --real NAME  a real model answers spoken-style requests, given as text (costs money
                                    on a paid service, see agent_lab.py for the settings)
 
 Nothing here records or plays sound. A "call" is a list of words with times, and every time is an example.

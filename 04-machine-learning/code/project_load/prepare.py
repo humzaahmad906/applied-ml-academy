@@ -1,6 +1,6 @@
 """Not run yet. Turn the raw electricity file into one table: one row per day, one column per client, in kWh.
 
-python prepare.py ../data/LD2011_2014.txt        # writes clients.csv
+python code/project_load/prepare.py data/LD2011_2014.txt        # writes clients.csv
 """
 import csv
 import sys

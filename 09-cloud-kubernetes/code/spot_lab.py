@@ -1,6 +1,6 @@
 """Lab for lesson 9.9. Not run yet as a whole: only its functions were checked on toy inputs.
 
-    python spot_lab.py
+    python code/spot_lab.py
 
 Simulates a job on a spot machine that is taken away at random moments,
 and searches for the best time between checkpoints. All times are in minutes.

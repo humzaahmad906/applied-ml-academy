@@ -284,7 +284,7 @@ assert pred.shape == y.shape, (pred.shape, y.shape)
 
 **How each is judged.** The script sorts each bug into one of four groups: it raised an error, it gave a wrong shape, it gave the right shape with wrong values, or it gave the right answer.
 
-> Run it yourself: `python batches_lab.py`
+> Run it yourself: `python code/batches_lab.py`
 
 **How to read it.**
 

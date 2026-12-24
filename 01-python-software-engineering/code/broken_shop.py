@@ -1,6 +1,6 @@
 """Lab for lesson 1.7. This script has not been run yet. Five small programs, one bug in each.
 
-Usage: uv run broken_shop.py 1        (any number from 1 to 5)
+Usage: uv run code/broken_shop.py 1        (any number from 1 to 5)
 """
 
 import sys

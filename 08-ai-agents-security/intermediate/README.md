@@ -33,7 +33,7 @@ Take the check below. If you miss one or two questions, do the lessons that are 
 | --- | --- |
 | 8.10 | [1.29 Calling an API that Fails](../../01-python-software-engineering/intermediate/29-calling-an-api.md) |
 | 8.11 | [7.18 Serving and Cost](../../07-llm-applications/intermediate/18-serving-and-cost.md), the section "Do not read the same text twice" |
-| 8.13 | [7.6 Keyword Search](../../07-llm-applications/beginner/06-keyword-search-bm25.md) and [7.14 Hard Questions](../../07-llm-applications/intermediate/14-hard-questions.md). If search is new to you, read lessons 7.6 to 7.14 |
+| 8.13 | [7.6 Keyword Search](../../07-llm-applications/beginner/06-keyword-search-bm25.md) and [7.14 Hard Questions](../../07-llm-applications/intermediate/14-hard-questions.md). If search is new to you, read lessons 7.6 to 7.8 and 7.12 to 7.14 |
 | 8.14 | A little SQL: [3.2](../../03-data-engineering/beginner/02-tables-and-first-queries.md) and [3.6](../../03-data-engineering/beginner/06-writing-and-transactions.md) |
 | 8.15 | Docker helps: [9.5 A Container from Linux Parts](../../09-cloud-kubernetes/beginner/05-container-from-scratch.md) |
 | 8.16 | [1.17 GitHub, SSH Keys and Pull Requests](../../01-python-software-engineering/beginner/17-github-and-pull-requests.md), [1.19 Tests](../../01-python-software-engineering/beginner/19-tests.md) and [1.22 Checks That Run by Themselves](../../01-python-software-engineering/intermediate/22-automatic-checks.md) |

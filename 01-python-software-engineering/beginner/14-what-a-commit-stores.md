@@ -62,10 +62,10 @@ Now you can check yourself against the real thing. `git hash-object` prints the 
 
 ```bash
 echo hello | git hash-object --stdin
-uv run python -c 'from tiny_git import object_name; print(object_name("blob", b"hello\n"))'
+uv run --directory code python -c 'from tiny_git import object_name; print(object_name("blob", b"hello\n"))'
 ```
 
-> Run it yourself: both lines, in the course's `code/` folder
+> Run it yourself: both lines, in the course folder
 
 The two lines should be equal in all 40 characters. If they differ, the content differs. The usual cause is the line end: `b"hello"` has 5 bytes, not 6.
 
@@ -143,7 +143,7 @@ The `if` is where the saving happens. If an object with this name exists, the co
 
 `tree_content` builds the rows of a tree, and `commit_content` builds the text shown above. The rows of a tree must be sorted. Otherwise the same folder could give two different names, depending on the order in which the files were read.
 
-> Run it yourself: `uv run tiny_git.py` (from the course's `code/` folder)
+> Run it yourself: `uv run code/tiny_git.py`
 
 The program makes the two commits of our example. Compare the number of objects after each with the 5 and 8 from the table. Then look at the text of the second commit, and find the name of the first one in it. Run the program twice: the names must be the same both times, because the script uses fixed times. With the current time, every run would give other commit names, but the same trees.
 

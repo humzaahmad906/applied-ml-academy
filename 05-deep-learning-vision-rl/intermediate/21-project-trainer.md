@@ -71,7 +71,7 @@ Every model gets the same four rates, because **equal effort** is part of a fair
 
 ## Step 2: Test the program before you trust it
 
-> Run it yourself: `python -m pytest project_trainer` (from the course's `code/` folder)
+> Run it yourself: `python -m pytest code/project_trainer`
 
 The tests draw striped images: five directions, two stripe widths, ten easy classes. They check that:
 
@@ -138,7 +138,7 @@ On the CPU of one machine, with the same PyTorch version, the test asks for equa
 
 ## Step 4: Train
 
-> Run it yourself: `python project_trainer/trainer.py train --quick`, then the same line without `--quick`
+> Run it yourself: `python code/project_trainer/trainer.py train --quick`, then the same line without `--quick`
 
 The quick version uses 2,000 training images, two epochs and its own folder. It only shows that everything is connected. The validation images stand in for the test images, so the real test set stays closed.
 
@@ -154,7 +154,7 @@ If training loss is low and validation loss is not, the model overfits ([lesson 
 
 ## Step 5: Read 20 errors
 
-> Run it yourself: `python project_trainer/trainer.py errors`
+> Run it yourself: `python code/project_trainer/trainer.py errors`
 
 This takes a **random** sample of 20 mistakes of the CNN on the validation images. It writes a picture, `errors.png`, and a form, `errors.csv`, with an empty column for the cause.
 
@@ -187,13 +187,13 @@ Work out one case with four pixels. Take $a = (0, 0, 1, 1)$ and $c = (0, 1, 1, 1
 
 Now take $b = (0.1, 0.1, 0.5, 0.5)$, $a$ with less contrast. Subtract the mean 0.3, divide by the length 0.4, and you get $a$'s numbers again. The similarity is 1.
 
-> Run it yourself: `python project_trainer/trainer.py copies`
+> Run it yourself: `python code/project_trainer/trainer.py copies`
 
 The picture `copies.png` shows the 12 pairs closest to the mark of 0.99. If they are clearly different items, the mark is too low. If they are the same item, there are more copies below the mark. Two plain black trousers can look the same without being the same, so this is a warning and not a proof. This step uses no test label and no prediction, so it does not spend the test.
 
 ### The test
 
-> Run it yourself: `python project_trainer/trainer.py test`
+> Run it yourself: `python code/project_trainer/trainer.py test`
 
 It runs once. If `test.json` exists, the program refuses.
 

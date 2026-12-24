@@ -35,7 +35,6 @@ Almost everything is written already. The project imports it from the labs:
 Get the data and the packages:
 
 ```bash
-cd code/project_assistant
 curl -LO https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json
 pip install numpy torch transformers sentence-transformers
 ```
@@ -87,7 +86,7 @@ The people who wrote SQuAD marked a question as "no answer" by looking at **one 
 So a person has to look:
 
 ```bash
-python evaluate.py dev-v2.0.json audit
+python code/project_assistant/evaluate.py dev-v2.0.json audit
 ```
 
 This needs no model. It writes `no_answer_questions.csv` with each no-answer question and the five best passages from BM25. Read them, and write `yes` in the last column where a passage does answer the question. The test then leaves those questions out.
@@ -153,7 +152,7 @@ The cost is $5/10 = 0.5$ for each question. Now refuse all 10. Five of those ref
 `split_by_article` puts whole articles on one side, so no topic is in both halves. The development half has 50 questions of each kind.
 
 ```bash
-python evaluate.py dev-v2.0.json dev
+python code/project_assistant/evaluate.py dev-v2.0.json dev
 ```
 
 This runs both systems, tries 43 cut-offs for the full one, and saves the cheapest in `settings.json`. Two of the 43 are "never refuse because of the score" and "refuse everything". If the best cut-off is "refuse everything", the yes or no score is not good enough at your price. Fix that before you go on.
@@ -177,14 +176,14 @@ Change one thing at a time and run `dev` again. Keep a list of everything you tr
 When you are happy with the settings, stop. Then:
 
 ```bash
-python evaluate.py dev-v2.0.json test
+python code/project_assistant/evaluate.py dev-v2.0.json test
 ```
 
 The script uses the saved model and cut-off. It scores both systems on 100 questions of each kind (fewer if you removed some in step 2), and prints each line of the pass mark. If `results/test.json` already exists, it refuses to run.
 
 The split uses a new seed, but some of these questions may still have appeared in lessons 7.9 and 7.15, and the yes or no check in step 4 was picked because it did well there. So the test is not completely fresh. For a stricter one, write your own questions.
 
-> Run it yourself: `python evaluate.py dev-v2.0.json audit && python evaluate.py dev-v2.0.json dev && python evaluate.py dev-v2.0.json test` (from `code/project_assistant/`, best on a GPU; a person fills in the audit file between the first and second command)
+> Run it yourself: `python code/project_assistant/evaluate.py dev-v2.0.json audit && python code/project_assistant/evaluate.py dev-v2.0.json dev && python code/project_assistant/evaluate.py dev-v2.0.json test` (from `code/project_assistant/`, best on a GPU; a person fills in the audit file between the first and second command)
 
 What if it fails? Report the failure. You may go back to the development questions and improve, but these test questions are now used. For the next honest score you need new ones. You can delete the file and run again, but the number will no longer mean what your report says.
 
@@ -244,7 +243,7 @@ For the last point, here are two to start with. The questions were written by pe
 Put your `.md` and `.txt` files in a folder. For PDFs, turn them into text first and read the result, as in lesson 7.8. Then ask a question:
 
 ```bash
-python assistant.py my_docs "How many days do I have to return an item?"
+python code/project_assistant/assistant.py my_docs "How many days do I have to return an item?"
 ```
 
 It uses the cut-off from `settings.json`. If there is no such file, it uses 0, which means "Yes is likelier than No". A cut-off from Wikipedia articles may be wrong for your documents, so write your own test. Add a file `my_docs/questions.json`:

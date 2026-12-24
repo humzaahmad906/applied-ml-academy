@@ -1,10 +1,10 @@
 """Reading traces and replaying them, from lesson 8.8. The scripted parts were tried once; no part has been run with a real model yet.
 
-python traces_lab.py                       # list the 20 broken traces, without their causes
-python traces_lab.py --show 7              # read one trace
-python traces_lab.py --check labels.txt    # compare your labels with the key
-python traces_lab.py --replay              # one change at a time on the trace from the start of the lesson
-python traces_lab.py --file runs.json      # read the failed runs that repeats_lab.py saved
+python code/traces_lab.py                       # list the 20 broken traces, without their causes
+python code/traces_lab.py --show 7              # read one trace
+python code/traces_lab.py --check labels.txt    # compare your labels with the key
+python code/traces_lab.py --replay              # one change at a time on the trace from the start of the lesson
+python code/traces_lab.py --file runs.json      # read the failed runs that code/repeats_lab.py saved
 
 A line of labels.txt is: trace number, first wrong step, group. For example: 7 2 arguments
 """

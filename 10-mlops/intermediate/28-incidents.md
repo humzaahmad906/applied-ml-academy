@@ -158,7 +158,7 @@ Ask three questions. Did somebody outside receive something wrong? Did it cost t
 
 **The scores.** *Wrong names* counts the customers who would not be on the list if the same recipe had read clean data. It measures the damage of the fault, and nothing else. *Bought again* is the share of the list that returned within 30 days, taken from the clean orders. For our purpose lower is better, because we want to call people who would stay away.
 
-> Run it yourself: `python incident_lab.py lists` (add `--toy` to try the code on invented orders first)
+> Run it yourself: `python code/incident_lab.py lists` (add `--toy` to try the code on invented orders first)
 
 How to read it:
 
@@ -202,7 +202,7 @@ In both cases it compares the answers on the fixed batch with the saved ones:
 gap = np.abs(predict(restored, batch) - expected).max()
 ```
 
-> Run it yourself: `python incident_lab.py drill`
+> Run it yourself: `python code/incident_lab.py drill`
 
 It passes if both differences are at most 1e-9. How to read it:
 

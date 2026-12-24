@@ -1,9 +1,9 @@
 """Lesson 4.24: forecasting with a table of lags and boosting. This script has not been run yet.
 
 Usage, from the code/ folder:
-  python lag_model_lab.py data/day.csv
-  python lag_model_lab.py --electricity data/LD2011_2014.txt
-  python lag_model_lab.py data/day.csv --library      (also needs: pip install mlforecast)
+  python code/lag_model_lab.py data/day.csv
+  python code/lag_model_lab.py --electricity data/LD2011_2014.txt
+  python code/lag_model_lab.py data/day.csv --library      (also needs: pip install mlforecast)
 """
 import sys
 

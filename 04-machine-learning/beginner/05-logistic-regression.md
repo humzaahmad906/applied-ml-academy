@@ -214,7 +214,7 @@ Three things to know, from the [documentation](https://scikit-learn.org/1.8/modu
 - **With the penalty, units matter.** A column in kilometres needs a weight 1,000 times larger than the same column in metres, so it is punished more. Scale the columns first ([lesson 4.6](06-preparing-features.md)).
 - `predict` uses a threshold of 0.5. That is a choice about costs, and [lesson 4.11](11-scores-thresholds-rare-classes.md) makes it properly. Keep the probabilities.
 
-> Run it yourself: `cd 04-machine-learning/code && python logistic_regression_lab.py check`
+> Run it yourself: `python code/logistic_regression_lab.py check`
 
 This compares our code with the hand sums, the measured slopes and scikit-learn. It stops at the first difference.
 
@@ -224,7 +224,7 @@ For more than two classes, each class gets its own score, and the softmax takes 
 
 With real data you never learn the true weights. So we make data where we know them: three columns of random numbers, true weights 1.0, $-0.5$ and 0, and an intercept of $-1$. For each row we compute the true probability and toss a coin with that chance.
 
-> Run it yourself: `python logistic_regression_lab.py`
+> Run it yourself: `python code/logistic_regression_lab.py`
 
 **What is compared.** Training sets of 50, 200, 800, 3,200 and 12,800 rows, with 200 fresh sets for each size. Every fit is scored by log loss on the same 50,000 new rows. There are two reference points. The *baseline* is the base rate of that training set. The *floor* is the log loss of the true probabilities. It is not zero, because even someone who knows the true chance cannot know how the coin lands.
 

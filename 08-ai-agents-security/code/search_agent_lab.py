@@ -1,8 +1,8 @@
 """When to search, and when to search again, from lesson 8.13. Not run with a real model yet; the scripted checks were tried once.
 
-python search_agent_lab.py                          # scripted: tests our code, no key, no cost
-python search_agent_lab.py --real NAME              # 16 questions x 5 methods: costs money on a paid service
-python search_agent_lab.py --real NAME --base-url http://localhost:11434/v1
+python code/search_agent_lab.py                          # scripted: tests our code, no key, no cost
+python code/search_agent_lab.py --real NAME              # 16 questions x 5 methods: costs money on a paid service
+python code/search_agent_lab.py --real NAME --base-url http://localhost:11434/v1
 
 Needs agent_lab.py (8.2). The real comparison also uses repeats_lab.py (8.7) for its ranges.
 """

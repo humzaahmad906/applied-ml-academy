@@ -1,10 +1,10 @@
 """Lesson 6.23, encoders. The hand sums and the toy lab were tried on a CPU, and the fine-tuning code
 only on a tiny random model with made-up sentences. The two labs on real data have not been run yet.
 
-    python encoder_lab.py check      # hand sums, masking, padding and alignment tests, no data needed
-    python encoder_lab.py toy        # the same small network with and without a causal mask
-    python encoder_lab.py tags       # downloads WNUT 17 and an encoder: dictionary against encoder
-    python encoder_lab.py labels     # downloads Banking77 and an encoder: TF-IDF against encoder
+    python code/encoder_lab.py check      # hand sums, masking, padding and alignment tests, no data needed
+    python code/encoder_lab.py toy        # the same small network with and without a causal mask
+    python code/encoder_lab.py tags       # downloads WNUT 17 and an encoder: dictionary against encoder
+    python code/encoder_lab.py labels     # downloads Banking77 and an encoder: TF-IDF against encoder
 """
 import argparse
 import logging

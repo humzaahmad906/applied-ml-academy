@@ -18,7 +18,7 @@ By the end you will be able to:
 
 The code is [`code/few_step_lab.py`](../code/few_step_lab.py).
 
-> Run it yourself: `python few_step_lab.py hand` checks the sums of this lesson. Each line should start with "ok".
+> Run it yourself: `python code/few_step_lab.py hand` checks the sums of this lesson. Each line should start with "ok".
 
 ## 1. Flow matching in full
 
@@ -135,7 +135,7 @@ image = pipe(prompt=prompt, height=1024, width=1024, guidance_scale=1.0,
 
 That is 4 network runs in place of 100. The price is a lost knob: with guidance baked in, turning up the scale no longer does what lesson 5.38 taught.
 
-> Run it yourself: `pip install -U diffusers transformers accelerate`, then `python few_step_lab.py pictures "a red boot on wet stone"`. It needs an NVIDIA card. The model page speaks of about 13 GB of its memory.
+> Run it yourself: `uv pip install -U diffusers transformers accelerate`, then `python code/few_step_lab.py pictures "a red boot on wet stone"`. It needs an NVIDIA card. The model page speaks of about 13 GB of its memory.
 
 It draws the same four starts with 1, 2 and 4 steps. Look at small parts first, such as eyelets.
 
@@ -233,7 +233,7 @@ We use the eight spots of lesson 5.37, where the truth is known.
 
 **Keeping it honest.** The students get extra training. Perhaps any extra training helps? So a fourth model is the teacher trained for the same number of further updates. The two scores come from lesson 5.37: *close* is quality, *least visited* is variety, ideally near 0.125.
 
-> Run it yourself: `python few_step_lab.py points --quick` to see that it works, then `python few_step_lab.py points`. It runs on a CPU.
+> Run it yourself: `python code/few_step_lab.py points --quick` to see that it works, then `python code/few_step_lab.py points`. It runs on a CPU.
 
 | You see | It means |
 |---|---|

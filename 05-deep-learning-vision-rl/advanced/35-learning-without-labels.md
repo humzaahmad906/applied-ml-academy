@@ -16,7 +16,7 @@ By the end you will be able to:
 
 The code is in [`code/self_supervised_lab.py`](../code/self_supervised_lab.py).
 
-> Run it yourself: `python self_supervised_lab.py --check` tests the hand sums of this lesson. It needs no data.
+> Run it yourself: `python code/self_supervised_lab.py --check` tests the hand sums of this lesson. It needs no data.
 
 ## 1. The first idea fails
 
@@ -158,7 +158,7 @@ If the vectors point in all directions, the squares of the $d$ numbers add up to
 
 There is a half-way case: the vectors differ, but only along a few directions. This [dimensional collapse](https://arxiv.org/abs/2110.09348) can also happen with contrastive losses. `used_directions` in the script counts them from the singular values (lesson [2.25](../../02-maths-for-ml/advanced/25-svd.md)).
 
-> Run it yourself: `python self_supervised_lab.py --collapse` trains on small drawn shapes: once with the pull only, once with BYOL and once with SimCLR, next to an untrained network.
+> Run it yourself: `python code/self_supervised_lab.py --collapse` trains on small drawn shapes: once with the pull only, once with BYOL and once with SimCLR, next to an untrained network.
 
 Read the spread first. For "pull only" it should go towards 0. Do not be surprised by a small spread in the untrained network: its outputs share a large common part. What counts is whether training raises it. Then compare each accuracy with the *untrained* network, not with zero.
 
@@ -264,7 +264,7 @@ You have 55,000 Fashion-MNIST pictures and labels for only 100 or 1,000 of them.
 
 All methods get the same labelled pictures, and every setting is chosen inside them. Three seeds change the start, the order and the choice of labelled pictures. Differences come with a bootstrap range over the test pictures.
 
-> Run it yourself: `python self_supervised_lab.py --quick` for a short trial, then `python self_supervised_lab.py`
+> Run it yourself: `python code/self_supervised_lab.py --quick` for a short trial, then `python code/self_supervised_lab.py`
 
 **How to read it**
 

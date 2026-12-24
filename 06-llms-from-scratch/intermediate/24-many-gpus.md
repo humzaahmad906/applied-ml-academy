@@ -112,7 +112,7 @@ One token got half of the vote. The fix: all-reduce the token count first, and l
 
 ## 4. Test it
 
-> Run it yourself: `torchrun --nproc_per_node=2 ddp_lab.py`
+> Run it yourself: `torchrun --nproc_per_node=2 code/ddp_lab.py`
 
 (If the processes cannot connect on a laptop, put `GLOO_SOCKET_IFNAME=lo0` in front of the command on a Mac, or `lo` on Linux. It selects the computer's internal network.)
 
@@ -238,11 +238,11 @@ Other tools want a normal file:
 
 ## 8. Test the checkpoint
 
-> Run it yourself: `torchrun --nproc_per_node=2 fsdp_lab.py save`
+> Run it yourself: `torchrun --nproc_per_node=2 code/fsdp_lab.py save`
 
 It trains for 20 steps on 2 processes and saves. Then it trains 20 steps more. It stores the model's scores on one fixed batch at the save and at the end.
 
-> Run it yourself: `torchrun --nproc_per_node=4 fsdp_lab.py resume`
+> Run it yourself: `torchrun --nproc_per_node=4 code/fsdp_lab.py resume`
 
 This starts 4 processes with **different** starting weights, so a load that does nothing cannot pass. It reports the largest difference in the scores at three moments:
 
@@ -250,7 +250,7 @@ This starts 4 processes with **different** starting weights, so a load that does
 - **After the load.** This should be zero, or as small as rounding. If it is large, the weights did not arrive.
 - **After training on.** This checks the optimiser. Four ranks add numbers in another order than two, so expect a small difference, not exactly zero. If this one is large while the second is fine, the weights came back but Adam's averages or the step number did not. Resume on 2 processes as well to compare.
 
-> Run it yourself: `python fsdp_lab.py export`
+> Run it yourself: `python code/fsdp_lab.py export`
 
 One process reads the shards into a plain model, compares the scores, and writes `model.pt`.
 

@@ -1,7 +1,7 @@
 """Tasks and graders for agents, from lesson 8.6. The scripted checks were tried once; no part has been run with a real model yet.
 
-python agent_eval_lab.py                 # validate the 12 tasks, then attack four graders: no key, no cost
-python agent_eval_lab.py --real NAME     # one try per task with a real model: costs money on a paid service
+python code/agent_eval_lab.py                 # validate the 12 tasks, then attack four graders: no key, no cost
+python code/agent_eval_lab.py --real NAME     # one try per task with a real model: costs money on a paid service
 
 A task is {"id": str, "prompt": str, "setup": () -> shop, "check": (shop, result) -> bool,
            "solution": (shop) -> result}

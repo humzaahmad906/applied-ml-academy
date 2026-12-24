@@ -273,7 +273,7 @@ Optional "house rules" pages must be read first by everyone who reads manuals. T
 
 Three designs run on both: one agent, a team whose workers report only what was asked, and a team whose workers also use `notes`.
 
-> Run it yourself: `python many_agents_lab.py`
+> Run it yourself: `python code/many_agents_lab.py`
 
 How to read it:
 
@@ -284,7 +284,7 @@ How to read it:
 
 With a real model you compare one agent and the team with notes, at the same budget:
 
-> Run it yourself: `python many_agents_lab.py --real NAME --trials 5`
+> Run it yourself: `python code/many_agents_lab.py --real NAME --trials 5`
 
 This makes 120 runs. Check your price first. For each kind of job, the script prints the difference in success, team minus one agent, with a range from `suite_range`.
 

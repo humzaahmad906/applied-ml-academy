@@ -5,8 +5,8 @@ experiment was only started on a very small sample, to see that the code works. 
 been run, so lesson 4.16 states no results from it.
 
 pip install numpy pandas scipy scikit-learn
-python svm_lab.py check          # the hand sums, and our solver against scikit-learn
-python svm_lab.py                # the experiment; the digits come with scikit-learn, nothing is downloaded
+python code/svm_lab.py check          # the hand sums, and our solver against scikit-learn
+python code/svm_lab.py                # the experiment; the digits come with scikit-learn, nothing is downloaded
 """
 import sys
 

@@ -211,7 +211,7 @@ And draw the chart by the date of the *prediction*, not the date when the label 
 
 The script trains the model on the training weeks and prints, for the ten validation and test weeks, the estimate next to the true score with its range. Then it plays the live weeks **day by day**, from 5 September to 7 December. On each day it uses only orders from before that day. It prints a line whenever a list is scored (estimate), turns 7 days old (early label), or closes (true score, and the gain over the recency baseline with a 95% range). At the end it draws the wrong chart on purpose, for 24 October.
 
-> Run it yourself: `python late_labels_lab.py`
+> Run it yourself: `python code/late_labels_lab.py`
 
 How to read it:
 
@@ -222,7 +222,7 @@ How to read it:
 
 Now the case the estimate cannot see. This change is **injected**: from 10 October, a random half of all customers never buys again.
 
-> Run it yourself: `python late_labels_lab.py leavers`
+> Run it yourself: `python code/late_labels_lab.py leavers`
 
 - **Compare the estimate with the first run.** On 10 October it must be identical, because no feature has changed yet. Later it may move a little, as `days_since_order` grows for the customers who left. That is drift that follows the damage.
 - **Find the first early label that reacts, and the first closed score.** Count the days between them. That is what the early label is worth. Remember that lists made *before* 10 October are hit too, because part of their 30 days lies after it.

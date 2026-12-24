@@ -1,8 +1,8 @@
 """Lab for lesson 9.28. Not run yet as a whole: only its functions were checked on toy inputs.
 
-    python cost_lab.py                          the worked examples from the lesson
-    python cost_lab.py --template design.json   write an empty price form for three clouds
-    python cost_lab.py design.json              cost and sensitivity for a filled form
+    python code/cost_lab.py                          the worked examples from the lesson
+    python code/cost_lab.py --template design.json   write an empty price form for three clouds
+    python code/cost_lab.py design.json              cost and sensitivity for a filled form
 
 Every price is an input. The examples use the invented prices of the lesson.
 The script never contacts a cloud.

@@ -17,9 +17,8 @@ By the end you will be able to:
 Every number here comes from [`code/dpo_lab.py`](../code/dpo_lab.py), with raw output in [`code/results/dpo_lab.txt`](../code/results/dpo_lab.txt). The full training comparison in section 7 needs a GPU and has not been run yet.
 
 ```bash
-cd code
 pip install torch transformers peft trl datasets matplotlib numpy
-python dpo_lab.py maths
+python code/dpo_lab.py maths
 ```
 
 ## 1. The problem
@@ -287,7 +286,7 @@ The code trains `Qwen2.5-0.5B-Instruct` once over the 640 real pairs with a LoRA
 | `dpo-1` | $\beta$ high |
 | `dpo-0.01` | $\beta$ too low |
 
-> Run it yourself: `cd 07-llm-applications/code && for r in base sft dpo-0.1 dpo-0.1-balanced dpo-1 dpo-0.01; do python dpo_lab.py run $r; done && python dpo_lab.py report`
+> Run it yourself: `for r in base sft dpo-0.1 dpo-0.1-balanced dpo-1 dpo-0.01; do python code/dpo_lab.py run $r; done && python code/dpo_lab.py report`
 
 This has not been run in full. The code was tested on a tiny model with random weights, and training was tried on 32 real pairs. Neither says anything about quality.
 

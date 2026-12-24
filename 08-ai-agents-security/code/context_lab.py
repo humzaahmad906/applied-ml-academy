@@ -3,9 +3,9 @@
 What the model sees: trimming, masking and summarising an agent's history,
 and what each choice costs when the provider has a prompt cache.
 
-    python context_lab.py                scripted model, no key needed
-    python context_lab.py --hand         the sum from section 3, done by code
-    python context_lab.py --real NAME    a real model through agent_lab.real_model
+    python code/context_lab.py                scripted model, no key needed
+    python code/context_lab.py --hand         the sum from section 3, done by code
+    python code/context_lab.py --real NAME    a real model through agent_lab.real_model
 
 A scripted model shows that the code around it works. It says nothing about
 how well a real model uses its context.

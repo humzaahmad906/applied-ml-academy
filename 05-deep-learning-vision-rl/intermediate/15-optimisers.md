@@ -222,7 +222,7 @@ Give each weight array its own dictionary, or their averages get mixed.
 
 **Check it.** `check_by_hand` repeats every hand sum in this lesson. `check_against_torch` feeds the same 50 random gradients to our functions and to `torch.optim`, and stops if the final weights differ.
 
-> Run it yourself: `python optimiser_lab.py --check`
+> Run it yourself: `python code/optimiser_lab.py --check`
 
 ### What you use at work
 
@@ -263,7 +263,7 @@ You will also meet **Muon** (`torch.optim.Muon`). Adam scales each weight alone.
 - **Fresh seeds for the result:** the chosen rate is trained on ten new seeds and scored once on the test points. The winner of a search looks better than it is ([lesson 7.5](../../07-llm-applications/beginner/05-build-the-test-first.md)).
 - **Paired:** with the same seed, every method gets the same training points, starting weights and batches. We subtract SGD's accuracy seed by seed and give a 95% range.
 
-> Run it yourself: `python optimiser_lab.py`
+> Run it yourself: `python code/optimiser_lab.py`
 
 Read the output in this order:
 

@@ -14,7 +14,7 @@ By the end you will be able to:
 
 **You need:** softmax ([5.4](../beginner/04-many-classes.md)), residual connections ([5.19](../intermediate/19-residual-networks.md)), attention ([5.25](../intermediate/25-vision-transformers.md)), and boosted trees ([4.10](../../04-machine-learning/beginner/10-gradient-boosting.md)). **Time:** about 3 hours.
 
-The code is in [`code/graph_lab.py`](../code/graph_lab.py). `python graph_lab.py sums` repeats the sums below.
+The code is in [`code/graph_lab.py`](../code/graph_lab.py). `python code/graph_lab.py sums` repeats the sums below.
 
 ## 1. Why the networks you know do not fit
 
@@ -214,7 +214,7 @@ for batch in loader:
 
 Two more tools for section 8: `time_attr` makes the loader pick only neighbours that are not later than the node, and `RandomLinkSplit` with `is_undirected=True` keeps the two directions of an edge together.
 
-> Run it yourself: `pip install torch_geometric`, add the sampler `pyg_lib` as the [install page](https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html) shows for your PyTorch, then `python graph_lab.py library`
+> Run it yourself: `uv pip install torch_geometric`, add the sampler `pyg_lib` as the [install page](https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html) shows for your PyTorch, then `python code/graph_lab.py library`
 
 ## 11. The lab: does the graph earn its place?
 
@@ -230,7 +230,7 @@ We invent the graphs, so that we know what is in them. Each has 2,000 nodes, two
 
 **How it stays honest.** All methods get the same split: 40% training, 20% validation, 40% test. Each gets three settings to choose from, on validation. There are five separate graphs, and you compare methods *within* each graph, because some graphs are easier than others. The question is the transductive one of section 8.
 
-> Run it yourself: `python graph_lab.py compare --quick` for one graph, then `python graph_lab.py compare`
+> Run it yourself: `python code/graph_lab.py compare --quick` for one graph, then `python code/graph_lab.py compare`
 
 | You see | It means |
 |---|---|
@@ -242,9 +242,9 @@ We invent the graphs, so that we know what is in them. Each has 2,000 nodes, two
 
 The worlds are invented, so the size of a gain says nothing about your data.
 
-**Depth.** `python graph_lab.py depth` trains a GCN with 1 to 16 rounds, with and without a skip connection. It prints the *spread*: how much of the vectors differs from node to node, where 0 means that all are equal. A GCN need not reach 0 exactly, because its weights depend on the number of edges. If the training score and the spread fall together, the nodes have become alike. If training is fine and the test falls, it is ordinary overfitting.
+**Depth.** `python code/graph_lab.py depth` trains a GCN with 1 to 16 rounds, with and without a skip connection. It prints the *spread*: how much of the vectors differs from node to node, where 0 means that all are equal. A GCN need not reach 0 exactly, because its weights depend on the number of edges. If the training score and the spread fall together, the nodes have become alike. If training is fine and the test falls, it is ordinary overfitting.
 
-**Leak.** `python graph_lab.py leak` builds the column "share of class 1 among the neighbours", once from all labels and once from training labels only. The first line is the score you would have reported. The second is the same model on the day of use. The third is the honest model. The gap between lines one and two is what the leak hid. If line three is above line two, the leak also did damage: the model learned to trust a column that later became poor.
+**Leak.** `python code/graph_lab.py leak` builds the column "share of class 1 among the neighbours", once from all labels and once from training labels only. The first line is the score you would have reported. The second is the same model on the day of use. The third is the honest model. The gap between lines one and two is what the leak hid. If line three is above line two, the leak also did damage: the model learned to trust a column that later became poor.
 
 ## 12. Where it breaks
 

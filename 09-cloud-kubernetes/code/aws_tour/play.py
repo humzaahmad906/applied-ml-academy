@@ -2,12 +2,12 @@
 
 Tried on a laptop with the toy tickets below. The cloud part has never been run on AWS.
 
-    python play.py make data              write data/in/tickets.jsonl and data/in/bad.jsonl
-    python play.py run data               play pipeline.asl.json over both files, for free
-    python play.py run data --twice       the same events arrive a second time
-    python play.py run data --refuse 3    the model refuses the first 3 calls (throttling)
-    python play.py run data --refuse 99   the model refuses every call
-    python play.py check rows.json        compare a table scan from AWS with the known labels
+    python code/aws_tour/play.py make data              write data/in/tickets.jsonl and data/in/bad.jsonl
+    python code/aws_tour/play.py run data               play pipeline.asl.json over both files, for free
+    python code/aws_tour/play.py run data --twice       the same events arrive a second time
+    python code/aws_tour/play.py run data --refuse 3    the model refuses the first 3 calls (throttling)
+    python code/aws_tour/play.py run data --refuse 99   the model refuses every call
+    python code/aws_tour/play.py check rows.json        compare a table scan from AWS with the known labels
 
 "run" uses the real functions in functions/app.py and the real workflow file. Only three things are
 stand-ins: a folder for the bucket, a dictionary for the table, and a keyword rule for the model.

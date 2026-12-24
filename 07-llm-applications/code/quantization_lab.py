@@ -1,11 +1,11 @@
 """4-bit quantization and memory sums. This script has not been run yet, so lesson 7.31 quotes no results from it.
 
-python quantization_lab.py check     our NF4 values and blocks, against hand sums and bitsandbytes (seconds)
-python quantization_lab.py sums      the memory sums of the lesson (no model needed)
-python quantization_lab.py errors    rounding error on the real weights of a small model
-python quantization_lab.py loss      the loss of that model before and after rounding, on the 7.13 test rows
-python quantization_lab.py memory    the memory sum against measured memory (needs a GPU or an Apple chip)
-python quantization_lab.py           all of the above
+python code/quantization_lab.py check     our NF4 values and blocks, against hand sums and bitsandbytes (seconds)
+python code/quantization_lab.py sums      the memory sums of the lesson (no model needed)
+python code/quantization_lab.py errors    rounding error on the real weights of a small model
+python code/quantization_lab.py loss      the loss of that model before and after rounding, on the 7.13 test rows
+python code/quantization_lab.py memory    the memory sum against measured memory (needs a GPU or an Apple chip)
+python code/quantization_lab.py           all of the above
 """
 import gc
 import sys

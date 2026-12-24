@@ -356,7 +356,7 @@ You will write `A @ x` and `A @ B`, which run in fast compiled code. Three habit
 1. **Collapse.** Merge the five layers with `collapse`. Send 1,000 random inputs through the stack and through the merged layer. Record the largest difference in any output.
 2. **Midpoint.** Take pairs of inputs. Compare the output at the middle with the middle of the outputs, and record the largest gap.
 
-> Run it yourself: `python matrix_maps_lab.py`
+> Run it yourself: `python code/matrix_maps_lab.py`
 
 **How to read it.**
 

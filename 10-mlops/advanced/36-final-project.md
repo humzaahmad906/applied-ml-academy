@@ -96,16 +96,12 @@ The first three numbers are choices. Ask what a total that is 25% too high would
 
 ## 4. The stations
 
-```bash
-cd 10-mlops/code/final_project
-```
-
-Put the workbook in `code/data/`, as in lesson 10.1. Create your own `pyproject.toml` and `uv.lock` here, as in [project 1](../beginner/07-project-rebuild.md), and add `scipy`, which the canary lab needs.
+Put the workbook in `data/`, as in lesson 10.1. Create your own `pyproject.toml` and `uv.lock` here, as in [project 1](../beginner/07-project-rebuild.md), and add `scipy`, which the canary lab needs.
 
 ### Build
 
 ```bash
-python project.py build --today 2011-07-04 --why "first try"
+python code/final_project/project.py build --today 2011-07-04 --why "first try"
 ```
 
 `--today` sets the clock. The run sees nothing from later. It stores the raw file under its hash, checks the newest week, trains, judges and tracks.
@@ -118,7 +114,7 @@ The weeks follow from the date. The gate uses the five newest Mondays whose labe
 Try settings on this date as often as you like, and give each try a `--why`. Then commit, and open the test weeks **once**:
 
 ```bash
-python project.py build --today 2011-09-05 --why "release" --register
+python code/final_project/project.py build --today 2011-09-05 --why "release" --register
 ```
 
 On 5 September, the same rule gives the gate weeks 4 July to 1 August: our frozen test. The script tells you how many earlier runs used the same gate weeks. For this one the answer should be 0.
@@ -132,9 +128,9 @@ If the gate says no, that is a result too. Report it, and offer the planner the 
 Fill in `statement.json` as in [lesson 10.32](32-the-model-record.md). Then:
 
 ```bash
-python project.py record 1 --today 2011-09-05
-python project.py approve 1 --name "Sam" --role owner --today 2011-09-05
-python project.py promote 1 --who you --why "passed the gate" --today 2011-09-05
+python code/final_project/project.py record 1 --today 2011-09-05
+python code/final_project/project.py approve 1 --name "Sam" --role owner --today 2011-09-05
+python code/final_project/project.py promote 1 --who you --why "passed the gate" --today 2011-09-05
 ```
 
 `record` lists what is missing, and `promote` refuses until nothing is. Your own approval does not count for a promotion that you run, so find a real second person. Running `record` again deletes the approvals, because they covered the old text.
@@ -142,7 +138,7 @@ python project.py promote 1 --who you --why "passed the gate" --today 2011-09-05
 ### The weekly job
 
 ```bash
-python project.py monday --date 2011-09-05
+python code/final_project/project.py monday --date 2011-09-05
 ```
 
 It writes one list and one line per customer in the prediction log. A second run for the same date changes nothing. If a rule is broken, an estimate cannot be used, or the total jumps by more than a factor of 1.5, the list is **held**. A person can release it with a name and a reason, and both are saved next to the list.
@@ -154,8 +150,8 @@ Run the five Mondays up to 3 October.
 On 3 October, build a second version with newer data (`--register`), and record and approve it. Then let both answer:
 
 ```bash
-python project.py shadow --old 1 --new 2 --dates 2011-10-03 --today 2011-10-03
-python project.py monday --date 2011-10-10 --candidate 2 --share 0.1
+python code/final_project/project.py shadow --old 1 --new 2 --dates 2011-10-03 --today 2011-10-03
+python code/final_project/project.py monday --date 2011-10-10 --candidate 2 --share 0.1
 ```
 
 The shadow shows whether version 2 runs, and how much its list differs. It cannot say which one is better, because no label of that week is closed. Repeat it with `--today 2011-11-07`, and the script judges the closed week.
@@ -190,7 +186,7 @@ Everything so far could work only because *you* know where things are. Now test 
 Write a README of one page: what this is, how to install it, how to rebuild the champion, what to do on Monday, what to do when a list is held, and who to call. Then hide a fault:
 
 ```bash
-python project.py surprise
+python code/final_project/project.py surprise
 ```
 
 This picks one data fault from project 3 and one start date. It also moves the old lists aside, so that the ten Mondays can be played from the start. You do not know the answer either.
@@ -199,7 +195,7 @@ Give a person the repository, your `work/` folder and `stranger.md`. They need P
 
 Their six tasks are on the sheet. For these two, know what a good result looks like:
 
-- **The rebuild.** `python project.py rebuild 1` finds the run, takes the data from the store by its hash, trains again and compares every estimate. It warns if the code is not the code of that run. A careful stranger then goes back to the right commit. On another machine a tiny difference may appear ([lesson 10.3](../beginner/03-the-same-result-twice.md)). Note its size, and do not raise the tolerance to hide it.
+- **The rebuild.** `python code/final_project/project.py rebuild 1` finds the run, takes the data from the store by its hash, trains again and compares every estimate. It warns if the code is not the code of that run. A careful stranger then goes back to the right commit. On another machine a tiny difference may appear ([lesson 10.3](../beginner/03-the-same-result-twice.md)). Note its size, and do not raise the tolerance to hide it.
 - **The bad Monday.** The job may hold the list by itself. That is half of the answer. Does the stranger find out *why*, and do they know what to send instead? A good README names the stand-in, for example the last good list in `work/lists/`. If it says only "check the alarm", they will use `--release`. Nobody repairs the data in this drill, so all later Mondays stay held.
 
 At the end, look at the fault with `surprise --open`.

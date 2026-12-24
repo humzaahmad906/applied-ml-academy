@@ -235,7 +235,7 @@ For each kind of key, watch the miss rate, the calls that reach the source, and 
 
 ## 8. The experiments
 
-> Run it yourself: `python cache_lab.py`
+> Run it yourself: `python code/cache_lab.py`
 
 **1. Popularity, size and rule.** There are 10,000 items, wanted in proportion to $1/r$ or all equally, and three cache sizes. We compare LRU with a rule that drops a random key, on the same requests. No cache is the zero line, and the best fixed set is the ceiling. The first half of each run only fills the cache. The ranges come from five seeds. With flat popularity, no rule should beat the share of items that fit. If LRU leads by little on uneven traffic, then the size matters more than the rule. This traffic has no trends and real traffic does, so test on your own log too.
 

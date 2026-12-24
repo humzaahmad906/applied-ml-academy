@@ -4,11 +4,11 @@ What was tried: `check` below, with the toy assistant, on a CPU, through FastAPI
 own JavaScript for reading a stream. What was not tried: ModelAssistant (it downloads a model), and the
 Streamlit and Gradio pages (written from their documentation of 23 December 2026).
 
-python assistant_page.py check                              # hand sums and the web service, no model
-python assistant_page.py invite ana                         # one password for one person, and its hash
-ASSISTANT_USERS=ana:<hash> python assistant_page.py serve   # then open http://127.0.0.1:8000
-streamlit run assistant_page.py -- streamlit                # needs: pip install streamlit
-python assistant_page.py gradio                             # needs: pip install gradio
+python code/assistant_page.py check                              # hand sums and the web service, no model
+python code/assistant_page.py invite ana                         # one password for one person, and its hash
+ASSISTANT_USERS=ana:<hash> python code/assistant_page.py serve   # then open http://127.0.0.1:8000
+streamlit run code/assistant_page.py -- streamlit                # needs: pip install streamlit
+python code/assistant_page.py gradio                             # needs: pip install gradio
 
 Add `model` at the end of a serve, streamlit or gradio line to use Qwen2.5-0.5B-Instruct and not the toy.
 """

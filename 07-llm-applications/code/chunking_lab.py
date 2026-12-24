@@ -1,6 +1,6 @@
 """Cut long documents into pieces, and measure which way of cutting finds the answer.
 
-python chunking_lab.py path/to/qasper        # a folder with the dev and test JSON files
+python code/chunking_lab.py path/to/qasper        # a folder with the dev and test JSON files
 
 The first run downloads 41 papers from arXiv into that folder, three seconds apart.
 """

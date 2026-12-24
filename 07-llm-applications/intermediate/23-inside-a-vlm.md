@@ -17,10 +17,9 @@ A **VLM** (vision language model) is a model that takes pictures and text, and w
 The lab is [`code/vlm_parts_lab.py`](../code/vlm_parts_lab.py). It has not been run yet, so this lesson contains no measured results. Every shape and count below is computed from the model's published files, not printed from a run.
 
 ```bash
-cd code
 pip install torch torchvision transformers pillow numpy
-python vlm_parts_lab.py plan      # token counts, no model needed
-python vlm_parts_lab.py shapes    # the shape at every step, downloads about 0.5 GB
+python code/vlm_parts_lab.py plan      # token counts, no model needed
+python code/vlm_parts_lab.py shapes    # the shape at every step, downloads about 0.5 GB
 ```
 
 ## 1. Three parts
@@ -248,7 +247,7 @@ The last row is a control. A bigger setting brings both more pixels and more tok
 
 **The time.** One warm-up call for each condition, then the median. It depends on your machine.
 
-> Run it yourself: `python vlm_parts_lab.py shapes && python vlm_parts_lab.py reading`
+> Run it yourself: `python code/vlm_parts_lab.py shapes && python code/vlm_parts_lab.py reading`
 
 **How to read the result**, starting with the small type:
 

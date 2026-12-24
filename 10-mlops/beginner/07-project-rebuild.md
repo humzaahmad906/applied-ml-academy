@@ -28,7 +28,7 @@ The path: the raw file goes into the data store and gets a key, a fresh copy com
 | `put`, `get` | [10.5](05-data-versions.md) | store a file under the hash of its content |
 | `check_orders` | [10.6](06-data-checks.md) | refuse a broken delivery |
 
-Put the workbook at `code/data/online_retail_II.xlsx`, as in lesson 10.1. Then create the lock file:
+Put the workbook at `data/online_retail_II.xlsx`, as in lesson 10.1. Then create the lock file:
 
 ```bash
 cd 10-mlops/code/project_rebuild

@@ -2,8 +2,8 @@
 
 Check probabilities, and repair them in four ways.
 
-python calibration_lab.py                                   # check our code on made-up data
-python calibration_lab.py data/bank-additional-full.csv     # the experiment
+python code/calibration_lab.py                                   # check our code on made-up data
+python code/calibration_lab.py data/bank-additional-full.csv     # the experiment
 """
 import argparse
 

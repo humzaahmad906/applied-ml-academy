@@ -15,10 +15,9 @@ By the end you will be able to:
 The code is [`code/broken_runs_lab.py`](../code/broken_runs_lab.py). It has not been run yet. The few measured numbers here come from lesson 7.29 and say so.
 
 ```bash
-cd code
 pip install torch transformers datasets numpy matplotlib
-python broken_runs_lab.py check    # the small sums, checked with PyTorch
-python broken_runs_lab.py          # six training runs, the tables and the plot
+python code/broken_runs_lab.py check    # the small sums, checked with PyTorch
+python code/broken_runs_lab.py          # six training runs, the tables and the plot
 ```
 
 ## 1. A perfect curve and a useless model
@@ -133,7 +132,7 @@ for x, y in small_batches:
 optimizer.step()
 ```
 
-`python broken_runs_lab.py check` compares both ways with the gradient of one large batch, and stops with an error unless the first differs and the second agrees. Transformers uses the [right count](https://github.com/huggingface/transformers/blob/main/src/transformers/loss/loss_utils.py) when the trainer passes it (checked 23 December 2026). In your own loop, it is your job.
+`python code/broken_runs_lab.py check` compares both ways with the gradient of one large batch, and stops with an error unless the first differs and the second agrees. Transformers uses the [right count](https://github.com/huggingface/transformers/blob/main/src/transformers/loss/loss_utils.py) when the trainer passes it (checked 23 December 2026). In your own loop, it is your job.
 
 ### Padding and packing
 
@@ -246,7 +245,7 @@ The wrong chat template from 7.29 belongs to the second group too. The model lea
 
 **Score.** Correct answers on the 300 fresh rows, each run against the healthy one, with the bootstrap range.
 
-> Run it yourself: `python broken_runs_lab.py | tee results/broken_runs_lab.txt` (from `code/`; it also draws all six runs in `images/16-six-runs.svg`)
+> Run it yourself: `python code/broken_runs_lab.py | tee code/results/broken_runs_lab.txt` (it also draws all six runs in `images/16-six-runs.svg`)
 
 ### How to read what you get
 

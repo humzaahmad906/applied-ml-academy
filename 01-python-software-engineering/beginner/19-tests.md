@@ -87,7 +87,7 @@ The two lines with `wanted` read the parameter names of the test and prepare a v
 
 pytest does the same and adds comfort. It finds the files for you. It also rewrites the `assert` lines in test files before running them, which is how a failure can show you both sides of the `==`.
 
-> Run it yourself, from the `code` folder: `uv run --with pytest pytest test_spendlog_core.py`
+> Run it yourself: `uv run --with pytest pytest code/test_spendlog_core.py`
 
 `--with pytest` borrows the package for one run. In a project of your own, record it with `uv add --dev pytest`, as in [lesson 1.18](18-packages-and-environments.md). Add `-v` to see each test by name, `-x` to stop at the first failure, or `-k amount` to run only the tests with "amount" in their name. The exit code is 0 only if everything passed, and automatic checks rely on that.
 
@@ -358,7 +358,7 @@ There is a worse case. Delete both `assert` words, and the lines still run. Cove
 
 So read it in one direction only. **A line that never ran is certainly untested. A line that ran may still be untested.** Use the report to find forgotten places, often the error handling, and do not make the percentage a target.
 
-> Run it yourself, from the `code` folder: `uv run --with pytest --with pytest-cov pytest --cov=spendlog_core --cov-branch --cov-report=term-missing test_spendlog_core.py`
+> Run it yourself: `uv run --with pytest --with pytest-cov pytest --cov=spendlog_core --cov-branch --cov-report=term-missing code/test_spendlog_core.py`
 
 Look at the column of missing lines, not at the percentage. For each missing line, ask what input would reach it and whether a mistake there would hurt somebody. If yes, write that test. If no, leave it.
 
@@ -376,7 +376,7 @@ We compare the correct core with five broken versions, using the same test file.
 | 4 | in `read_entries`, remove `start=1` |
 | 5 | in `totals`, store `entry.cents` without adding the old value |
 
-> Run it yourself after each change: `uv run --with pytest pytest test_spendlog_core.py`
+> Run it yourself after each change: `uv run --with pytest pytest code/test_spendlog_core.py`
 
 How to read each run:
 

@@ -4,7 +4,7 @@ Part 1 checks the sums worked by hand in the lesson. A wrong sum stops the scrip
 Part 2 fits simple curves to many noisy training sets and asks when averaging
 two models helps. It needs NumPy only.
 
-    python variance_lab.py
+    python code/variance_lab.py
 """
 from itertools import product
 

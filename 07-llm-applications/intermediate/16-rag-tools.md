@@ -279,7 +279,7 @@ What do you find? For chat models, LlamaIndex adds a system message with rules. 
 
 In [lesson 7.9](../beginner/09-answers-you-can-check.md) we asked for the opposite: a passage number after every answer, so that the user can check it. If you add "cite your sources" to your question, the model has two orders that disagree, and you see only one. The default also gives no exact sentence for a refusal, so `refused` from 7.9 has nothing fixed to look for. And if the passages do not fit into one prompt, the default mode ("compact") calls the model again to refine the answer.
 
-> Run it yourself: `python rag_tools_lab.py --parts prompts` (downloads a small embedding model, calls no language model)
+> Run it yourself: `python code/rag_tools_lab.py --parts prompts` (downloads a small embedding model, calls no language model)
 
 ### When to use one, and when not
 
@@ -305,19 +305,19 @@ delete(ids)                     # an unknown id is ignored
 
 `contract(store)` is a list of small facts that must hold for any store: a filter returns two results if two exist, a replaced id loses its old payload, a deleted id is gone, and a score is a cosine even if the vector was not length 1.
 
-> Run it yourself: `python rag_tools_lab.py --parts toy`
+> Run it yourself: `python code/rag_tools_lab.py --parts toy`
 
 This needs only NumPy, and also checks the hand sums of section 3. With `qdrant-client` installed, it tests that adapter too.
 
 ### Then, the same questions
 
-> Run it yourself: `python rag_tools_lab.py path/to/cranfield-trec-dataset --parts stores`
+> Run it yourself: `python code/rag_tools_lab.py path/to/cranfield-trec-dataset --parts stores`
 
 **The trap.** Without a server address, the Qdrant client runs a small copy inside Python, meant for tests and demos. It compares exactly, without an index. So that run checks your *adapter*, not Qdrant's speed or recall. For those, start a server:
 
 ```bash
 docker run -p 6333:6333 qdrant/qdrant:latest
-python rag_tools_lab.py path/to/cranfield-trec-dataset --parts stores --url http://localhost:6333
+python code/rag_tools_lab.py path/to/cranfield-trec-dataset --parts stores --url http://localhost:6333
 ```
 
 There is a second trap. Qdrant builds the graph only when there is enough data, and the default limit is 10,000 KB or more. Our 1,400 papers need $1{,}400 \times 384 \times 4 / 1024 = 2{,}100$ KB. With default settings we would test exact search and praise the index for it. So the script lowers the limits, waits, and prints how many vectors are in the index. **Read that line first.**
@@ -336,7 +336,7 @@ How to read it:
 
 ### One vector against MaxSim
 
-> Run it yourself: `python rag_tools_lab.py path/to/cranfield-trec-dataset --parts late`
+> Run it yourself: `python code/rag_tools_lab.py path/to/cranfield-trec-dataset --parts late`
 
 BM25 makes one shortlist of 50 papers per question. MiniLM sorts it with one vector, and ColBERTv2 sorts it with `maxsim`. If the range of the difference includes zero, you have not shown that the extra storage buys anything here. If it is above zero, remember that two *different models* were compared, not only two ways to score.
 

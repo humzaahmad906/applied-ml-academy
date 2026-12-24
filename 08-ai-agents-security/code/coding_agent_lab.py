@@ -1,7 +1,7 @@
 """Lab for lesson 8.15 (coding agents and their box). The container and the real model have not been run yet.
 
-python coding_agent_lab.py              check the planted bugs, then play three scripted agents
-python coding_agent_lab.py --real NAME  a real model on 10 bugs, one try against five
+python code/coding_agent_lab.py              check the planted bugs, then play three scripted agents
+python code/coding_agent_lab.py --real NAME  a real model on 10 bugs, one try against five
 
 Everything the model writes runs only in a Docker container without network, secrets or
 a mounted folder. Without Docker the script stops. It never falls back to this computer.

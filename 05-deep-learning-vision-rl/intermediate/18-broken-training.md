@@ -14,9 +14,8 @@ By the end you will be able to:
 The code is [`code/broken_training_lab.py`](../code/broken_training_lab.py). It has not been run yet.
 
 ```bash
-cd code
-pip install numpy torch torchvision
-python broken_training_lab.py check
+uv pip install numpy torch torchvision
+python code/broken_training_lab.py check
 ```
 
 ## 1. The loss becomes NaN
@@ -269,7 +268,7 @@ This table is what our reasoning predicts, and the lab tests it. The starting lo
 
 **Setup.** A network with two hidden layers and dropout, on 10,000 Fashion-MNIST images, trained with plain gradient descent for five passes. One healthy run, then five runs with one fault each. The network, the images and the seed are the same. The checks run on copies of the untrained model.
 
-> Run it yourself: `python broken_training_lab.py`
+> Run it yourself: `python code/broken_training_lab.py`
 
 **How to read it.** For each run, first read only the checks and write down your verdict. Then look at the curve. Last, look at the line "scored correctly at the end", which always uses the right loss and evaluation mode.
 
@@ -280,7 +279,7 @@ This table is what our reasoning predicts, and the lab tests it. The starting lo
 
 It is better to do this blind:
 
-> Run it yourself: `python broken_training_lab.py mystery 7`
+> Run it yourself: `python code/broken_training_lab.py mystery 7`
 
 This prints the report without the name of the fault. Write down your answer *and your proof*, and compare with `reveal 7`. Then try other numbers. A run can also be healthy.
 

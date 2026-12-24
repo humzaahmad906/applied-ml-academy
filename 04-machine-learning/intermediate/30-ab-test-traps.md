@@ -231,7 +231,7 @@ The decision needs the +1. The test inside one city said five times as much.
 
 ## 8. The lab
 
-> Run it yourself: `cd code && python ab_traps_lab.py`
+> Run it yourself: `python code/ab_traps_lab.py`
 
 **Part 1, peeking.** 20,000 tests per rule, with 1, 5 and 20 looks, and with fixed, Bonferroni, Pocock and O'Brien-Fleming limits. Each rule meets two worlds: one with no effect, and one with the effect that a single look would find 80% of the time. The four columns:
 

@@ -1,7 +1,7 @@
 """Not run yet on the real data. Linear regression from scratch, then on daily bike rentals.
 
-python linear_regression_lab.py check              the hand sums, and our fit against scikit-learn
-python linear_regression_lab.py data/day.csv       the lab, on the UCI Bike Sharing file
+python code/linear_regression_lab.py check              the hand sums, and our fit against scikit-learn
+python code/linear_regression_lab.py data/day.csv       the lab, on the UCI Bike Sharing file
 """
 import sys
 from pathlib import Path

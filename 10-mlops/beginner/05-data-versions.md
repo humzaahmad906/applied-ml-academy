@@ -120,7 +120,7 @@ Rebuilding goes the other way: `get(key, "orders.json")`, then `restore_folder("
 
 **Keep the time and your name out of the pointer.** You may want to add "saved on 28 March by Sam". Then saving the same data twice gives two different keys, and the key no longer answers "is this the same data?". Such facts belong in the run, next to the key.
 
-> Run it yourself: `python data_store_lab.py hand`
+> Run it yourself: `python code/data_store_lab.py hand`
 
 It stores two versions of a tiny data set, restores the first, then damages a stored file. Before you look, work out how many files the store should hold. (Answer: 5. One February file, two March files, and two pointers.)
 
@@ -254,7 +254,7 @@ One difference: DVC uses the older hash MD5. People can build two different file
 
 **The scores.** For each layout: the first version, the store after 30 days, and 30 full copies, in MB.
 
-> Run it yourself: `python data_store_lab.py growth`
+> Run it yourself: `python code/data_store_lab.py growth`
 
 How to read it:
 

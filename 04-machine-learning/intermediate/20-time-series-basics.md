@@ -12,7 +12,7 @@ By the end you will be able to:
 
 **You need:** [lesson 4.3 (splits and leakage)](../beginner/03-splits-and-leakage.md), and means and variances from course 2. **Time:** about 2 hours with the lab.
 
-The code is in [`code/time_series_lab.py`](../code/time_series_lab.py). The data is `day.csv` from the [Bike Sharing dataset](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) (UCI, licence CC BY 4.0, checked 2026-12-23): daily bike rentals in Washington, D.C. in 2011 and 2012. Download it from that page and put `day.csv` in `code/data/`. We only use the date and `cnt`, the number of rentals that day.
+The code is in [`code/time_series_lab.py`](../code/time_series_lab.py). The data is `day.csv` from the [Bike Sharing dataset](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) (UCI, licence CC BY 4.0, checked 2026-12-23): daily bike rentals in Washington, D.C. in 2011 and 2012. Download it from that page and put `day.csv` in `data/`. We only use the date and `cnt`, the number of rentals that day.
 
 ## 1. The problem
 
@@ -275,7 +275,7 @@ The script does three things.
 
 **Third, it makes real forecasts.** It stands on 13 different days in the last 364 days, 28 days apart. Each time it forecasts the next 28 days with all three methods, using only values up to that day. One start could be a lucky one, so we take several. Lesson 4.21 turns this into a proper method.
 
-> Run it yourself: `python time_series_lab.py data/day.csv`
+> Run it yourself: `python code/time_series_lab.py data/day.csv`
 
 How to read it:
 

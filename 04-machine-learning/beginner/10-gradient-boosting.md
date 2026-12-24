@@ -210,9 +210,9 @@ All of them do the same job, and the choice rarely matters as much as the column
 
 ## 9. The lab: does boosting beat ridge?
 
-We predict the number of bikes rented per day, with `day.csv` from [Bike Sharing](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) (CC BY 4.0, 2011 and 2012). Put the file in `code/data/`.
+We predict the number of bikes rented per day, with `day.csv` from [Bike Sharing](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) (CC BY 4.0, 2011 and 2012). Put the file in `data/`.
 
-> Run it yourself: `python boosting_lab.py data/day.csv` from the `code/` folder.
+> Run it yourself: `python code/boosting_lab.py data/day.csv`.
 
 **What is compared.** The mean for the same month and weekday, ridge, a random forest, boosting, and one combination: fit ridge first, then boost its residuals. That last one starts from something better than the mean.
 

@@ -2,11 +2,11 @@
 
 Lesson 6.38, reasoning models and test-time compute. No model is needed.
 
-    python reasoning_lab.py maths
-    python reasoning_lab.py vote
-    python reasoning_lab.py best
-    python reasoning_lab.py steps
-    python reasoning_lab.py mine answers.jsonl
+    python code/reasoning_lab.py maths
+    python code/reasoning_lab.py vote
+    python code/reasoning_lab.py best
+    python code/reasoning_lab.py steps
+    python code/reasoning_lab.py mine answers.jsonl
 
 Each line of answers.jsonl is {"gold": "24", "answers": ["24", "18", null, ...]}.
 """

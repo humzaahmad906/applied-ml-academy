@@ -206,7 +206,7 @@ def differs_from_fresh(steps, result):
 
 The first part of the lab uses four lines of toy orders. It makes one change after another in the same cache folder. After each one it prints which steps ran and which files differ from a fresh build.
 
-> Run it yourself: `python pipeline_lab.py demo`
+> Run it yourself: `python code/pipeline_lab.py demo`
 
 Before you look, write down your own answer for each line, with the rules of section 3:
 
@@ -226,7 +226,7 @@ The path is in the key. What the file *says* is not. Change the rate from 1 to 1
 
 The second part is the real pipeline:
 
-> Run it yourself: `python pipeline_lab.py shop`, then the same command again, then `python pipeline_lab.py shop --max-iter 200`, and last `python pipeline_lab.py shop --fresh`
+> Run it yourself: `python code/pipeline_lab.py shop`, then the same command again, then `python code/pipeline_lab.py shop --max-iter 200`, and last `python code/pipeline_lab.py shop --fresh`
 
 How to read it:
 

@@ -1,9 +1,9 @@
 """Lesson 6.28: quantised inference. The lab in this file has not been run on a trained model yet.
 
-    python quant_lab.py check
-    python quant_lab.py sizes
-    python quant_lab.py lab --model MODEL.pt --tokenizer ../data/tokenizer.json \
-        --train ../data/TinyStories-train.txt --valid ../data/TinyStories-valid.txt
+    python code/quant_lab.py check
+    python code/quant_lab.py sizes
+    python code/quant_lab.py lab --model MODEL.pt --tokenizer data/tokenizer.json \
+        --train data/TinyStories-train.txt --valid data/TinyStories-valid.txt
 
 MODEL.pt is a file written by save_model in train_lab.py (lesson 6.10).
 
@@ -283,9 +283,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["check", "sizes", "lab"])
     parser.add_argument("--model")
-    parser.add_argument("--tokenizer", default="../data/tokenizer.json")
-    parser.add_argument("--train", default="../data/TinyStories-train.txt")
-    parser.add_argument("--valid", default="../data/TinyStories-valid.txt")
+    parser.add_argument("--tokenizer", default="data/tokenizer.json")
+    parser.add_argument("--train", default="data/TinyStories-train.txt")
+    parser.add_argument("--valid", default="data/TinyStories-valid.txt")
     parser.add_argument("--stories", type=int, default=1000)
     parser.add_argument("--calibration", type=int, default=500, help="training stories for GPTQ")
     args = parser.parse_args()

@@ -3,12 +3,12 @@
 Not run on the real workbook yet. Tracker, search and luck were tried on the invented shop
 (--toy). The MLflow part has not been run, it follows the MLflow documentation.
 
-    python tracker_lab.py luck              the best of n useless settings, pure simulation
-    python tracker_lab.py search --toy      20 settings on validation, the winner once on test
-    python tracker_lab.py search            the same on the real data
-    python tracker_lab.py show              a table of all runs
-    python tracker_lab.py diff ID ID        what two runs have in common and what not
-    python tracker_lab.py mlflow ID         copy one run into MLflow (needs: mlflow)
+    python code/tracker_lab.py luck              the best of n useless settings, pure simulation
+    python code/tracker_lab.py search --toy      20 settings on validation, the winner once on test
+    python code/tracker_lab.py search            the same on the real data
+    python code/tracker_lab.py show              a table of all runs
+    python code/tracker_lab.py diff ID ID        what two runs have in common and what not
+    python code/tracker_lab.py mlflow ID         copy one run into MLflow (needs: mlflow)
 """
 
 import argparse

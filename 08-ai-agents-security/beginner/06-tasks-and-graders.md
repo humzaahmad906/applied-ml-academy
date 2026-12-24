@@ -282,7 +282,7 @@ Three of the runs are truly right. Five are wrong: one only talks, one pays the 
 
 Then try a real model, one run per task. Do not trust the pass rate. Twelve single runs have a very wide range, and lesson 8.7 is about exactly that. Read the runs. For every fail, decide first whether the **agent** was wrong or the **test** was. In a new suite, expect some of both. If the test was wrong, repair it, validate it, and run every agent you compare again.
 
-> Run it yourself: `python agent_eval_lab.py`, and with a model: `python agent_eval_lab.py --real NAME`
+> Run it yourself: `python code/agent_eval_lab.py`, and with a model: `python code/agent_eval_lab.py --real NAME`
 
 A real run makes 12 agent runs of several calls each, and a paid service charges for them.
 

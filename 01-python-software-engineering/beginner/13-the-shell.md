@@ -277,7 +277,7 @@ A script is a text file with shell commands. This is the core of [`code/count_ca
 set -euo pipefail
 
 if [ "$#" -ne 1 ]; then
-    echo "usage: bash count_categories.sh FILE" >&2
+    echo "usage: bash code/count_categories.sh FILE" >&2
     exit 2
 fi
 
@@ -285,7 +285,7 @@ file=$1
 cut -d, -f2 -- "$file" | sort | uniq -c | sort -k1,1nr -k2
 ```
 
-> Run it yourself: `bash count_categories.sh ~/shell-practice/spending.csv` (from the course's `code/` folder)
+> Run it yourself: `bash code/count_categories.sh ~/shell-practice/spending.csv`
 
 Compare each count with the table above. Then run it with no file name, and with a name that does not exist. Type `echo $?` after each run: the three cases should give three different numbers.
 

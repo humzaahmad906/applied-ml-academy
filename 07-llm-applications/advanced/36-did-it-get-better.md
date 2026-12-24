@@ -17,9 +17,8 @@ By the end you will be able to:
 The code is in [`code/compare_models_lab.py`](../code/compare_models_lab.py). The experiment has not been run yet, so this lesson reports no scores for real models. The hand examples use made-up counts, and need no GPU:
 
 ```bash
-cd code
 pip install torch transformers peft datasets numpy
-python compare_models_lab.py maths
+python code/compare_models_lab.py maths
 ```
 
 ## 1. The problem
@@ -267,7 +266,7 @@ The rounding error is real. The memory saving is not. Real methods such as NF4 p
 
 **The margin** is 3 points, for every comparison. For your product, it depends on what a lost answer costs.
 
-> Run it yourself (after the runs of lesson 7.35): `cd 07-llm-applications/code && python compare_models_lab.py prompts && for s in base base-prompt tuned merged q8 q4; do python compare_models_lab.py run $s; done && python compare_models_lab.py parity && python compare_models_lab.py report`
+> Run it yourself (after the runs of lesson 7.35): `python code/compare_models_lab.py prompts && for s in base base-prompt tuned merged q8 q4; do python code/compare_models_lab.py run $s; done && python code/compare_models_lab.py parity && python code/compare_models_lab.py report`
 
 The report has four blocks.
 

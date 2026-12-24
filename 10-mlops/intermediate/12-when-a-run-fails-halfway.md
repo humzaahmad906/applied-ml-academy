@@ -226,7 +226,7 @@ Four versions are compared:
 
 Each goes through two tests. In the first, the month is lived once for **every single moment**, with one kill there. In the second, 300 months get **three random kills** each, for trouble that needs more than one. The final files must be the same, line by line, as those of a month without any kill.
 
-> Run it yourself: `python reruns_lab.py --toy` for an invented shop, or `python reruns_lab.py` with the real data
+> Run it yourself: `python code/reruns_lab.py --toy` for an invented shop, or `python code/reruns_lab.py` with the real data
 
 How to read it:
 

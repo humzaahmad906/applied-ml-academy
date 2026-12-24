@@ -261,23 +261,23 @@ So "version 7" can mean one model today and another tomorrow, with no new number
 
 Five small experiments, all with the fake model and 12 invented e-mails.
 
-> Run it yourself: `python prompt_release_lab.py comma`
+> Run it yourself: `python code/prompt_release_lab.py comma`
 
 Compare the score before and after the comma, and look at the last line: which check finds it, without calling the model?
 
-> Run it yourself: `python prompt_release_lab.py edit`
+> Run it yourself: `python code/prompt_release_lab.py edit`
 
 The rule about boxes. Compare three things: the one e-mail that started it, the static checks, and the count of fixed and broken cases. If you had looked only at the first two, would you have shipped it? Then find the broken e-mails and try to write a rule that fixes the complaint and breaks nothing.
 
-> Run it yourself: `python prompt_release_lab.py swap`
+> Run it yourself: `python code/prompt_release_lab.py swap`
 
 The bundle id stays the same and the provider's model changes. Which of the tests in section 3 can see this, and when would it run? Print one reply of `toy-2` to find the reason.
 
-> Run it yourself: `python prompt_release_lab.py rollback`
+> Run it yourself: `python code/prompt_release_lab.py rollback`
 
 First, late requests with 1, 4 and 32 copies of the service. The mean should be near the 60 from the hand sum in every row. Look at how the *largest* value changes with more copies, and explain it. Then one client is followed second by second, and the store is deleted while it runs.
 
-> Run it yourself: `python prompt_release_lab.py canary`
+> Run it yourself: `python code/prompt_release_lab.py canary`
 
 The share of mixed conversations, split by message and by conversation. Compare the first with the 47% above. The second must be exactly zero. Anything else is a bug in `pick`.
 

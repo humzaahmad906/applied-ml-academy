@@ -1,7 +1,7 @@
 """Lesson 10.18: from a change to the jobs that must run. Tried on toy inputs, never inside GitHub Actions.
 
-    python changes_lab.py                                  the lab: examples, costs and a forgotten link
-    git diff --name-only --no-renames -z HEAD~1 HEAD | python changes_lab.py --trigger push
+    python code/changes_lab.py                                  the lab: examples, costs and a forgotten link
+    git diff --name-only --no-renames -z HEAD~1 HEAD | python code/changes_lab.py --trigger push
                                                            one line per job, as model_ci.yml uses it
 
 Standard library only, so that CI can start it before anything is installed.

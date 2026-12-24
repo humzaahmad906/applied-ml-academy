@@ -3,7 +3,7 @@
 It checks the hand examples, then asks how the choice of units changes
 which flat counts as "nearest". The flats are generated, not real.
 
-Run it yourself: python vectors_lab.py
+Run it yourself: python code/vectors_lab.py
 """
 
 import math

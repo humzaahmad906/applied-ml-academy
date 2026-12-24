@@ -18,8 +18,7 @@ By the end you will be able to:
 The numbers come from [`code/testing_lab.py`](../code/testing_lab.py). It uses two search systems that we build in lessons 7.6 and 7.7, called **BM25** and **LSA**. You do not need to know how they work yet. All you need is this: each one answers the same 225 questions, and each question gets a score from 0 to 1.
 
 ```bash
-cd code
-python testing_lab.py path/to/cranfield-trec-dataset
+python code/testing_lab.py path/to/cranfield-trec-dataset
 ```
 
 ## 1. How wrong can a small test be?

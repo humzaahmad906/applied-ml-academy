@@ -229,7 +229,7 @@ Use the estimate to choose which rule deserves a live test. It does not replace 
 
 The visitors are made up, so we know the true rates and can count the regret. Each method runs 200 times with 20,000 visitors.
 
-> Run it yourself: `python bandit_lab.py check`, then `python bandit_lab.py` (from `code/`, less than a minute)
+> Run it yourself: `python code/bandit_lab.py check`, then `python code/bandit_lab.py` (less than a minute)
 
 **1. Regret.** You see the mean and the range that holds 80% of the runs. The baseline is equal shares for ever.
 

@@ -230,7 +230,7 @@ A step can still run twice, if it crashes after its work and before the save. Se
 
 ## 10. Lab 1: crash the workers
 
-> Run it yourself: `python queue_lab.py --lab` (from `code/`)
+> Run it yourself: `python code/queue_lab.py --lab`
 
 The script simulates 200 orders, 5 workers and 20 to 40 seconds of work, with a fixed seed. It compares a naive consumer (the baseline) with an idempotent one in five settings: calm; workers that die after 10% of the charges; a hidden time of 25 seconds; one of 15; and 15 with a heartbeat every 5.
 

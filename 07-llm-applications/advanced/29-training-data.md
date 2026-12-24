@@ -15,11 +15,10 @@ By the end you will be able to:
 Every number here comes from running [`code/sft_data_lab.py`](../code/sft_data_lab.py). The raw output is in [`code/results/sft_data_lab.txt`](../code/results/sft_data_lab.txt).
 
 ```bash
-cd code
 pip install torch transformers trl datasets numpy
-python sft_data_lab.py tokens    # the token tables, no training
-python sft_data_lab.py data      # the checks on the dataset
-python sft_data_lab.py           # everything, including the training runs
+python code/sft_data_lab.py tokens    # the token tables, no training
+python code/sft_data_lab.py data      # the checks on the dataset
+python code/sft_data_lab.py           # everything, including the training runs
 ```
 
 The training runs we made are saved in `code/results/sft_runs/`, and the last command reuses them. Delete that folder to train again. One run is about 3 minutes of training on an Apple laptop.
@@ -213,7 +212,7 @@ Then we ask the 300 test questions with the right template, as a chat server wou
 
 Two rows come from a single run, so we do not know how much they would move with another seed. The ranges below cover the choice of test questions, not the luck of training.
 
-> Run it yourself: `python sft_data_lab.py` (from `code/`; trains seeds 1 and 2 for "end token lost", "wrong template, no mask" and the leaky data below)
+> Run it yourself: `python code/sft_data_lab.py` (trains seeds 1 and 2 for "end token lost", "wrong template, no mask" and the leaky data below)
 
 **One token decides everything.** Look at the third row. The template is right, the mask is right, and one label per row is missing. Correct answers fall from 63.0% in the healthy run with the same seed to zero (a loss of 0.630, range 0.573 to 0.683). Yet the start is right about as often as before: the difference is 0.017, and its range, -0.017 to +0.050, includes zero. It learned the task, but not how to finish.
 

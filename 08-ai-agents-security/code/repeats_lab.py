@@ -1,8 +1,8 @@
 """Repeated runs, pass@k, pass^k and ranges, from lesson 8.7. The simulation was tried once; no part has been run with a real model yet.
 
-python repeats_lab.py                                 # hand examples, then a simulation: no key, no cost
-python repeats_lab.py --real NAME                     # 12 shop tasks x 5 runs: costs money on a paid service
-python repeats_lab.py --real NAME --save runs.json    # the same, and keep every run for lesson 8.8
+python code/repeats_lab.py                                 # hand examples, then a simulation: no key, no cost
+python code/repeats_lab.py --real NAME                     # 12 shop tasks x 5 runs: costs money on a paid service
+python code/repeats_lab.py --real NAME --save runs.json    # the same, and keep every run for lesson 8.8
 
 The simulated agents are random numbers with a known pass rate. They test our formulas, not any model.
 """

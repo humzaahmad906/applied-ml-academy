@@ -2,7 +2,7 @@
 
 A small copy of the idea behind Terraform: compare code, state and cloud, print a plan, apply it.
 
-    python mini_terraform.py            the worked example, a rename, drift, and two crashes
+    python code/mini_terraform.py            the worked example, a rename, drift, and two crashes
 
 The "cloud" is a dictionary in memory. Nothing here contacts a real cloud.
 

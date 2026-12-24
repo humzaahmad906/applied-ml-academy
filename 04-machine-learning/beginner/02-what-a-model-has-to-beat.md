@@ -246,7 +246,7 @@ That last one is the **floor**. It knows the true average of every day and still
 
 **How the test stays honest.** The first 48 weeks are for training and the last 12 weeks are the test. All methods share the same training and test days, and are scored with both MAE and MSE. For the linear model against the weekday mean, the script takes the difference in error on each day, averages it per week, and gives a 95% range by drawing whole weeks again at random. This is the bootstrap from lesson 2.14 (Confidence intervals and the bootstrap).
 
-> Run it yourself: `cd 04-machine-learning/code && python baselines_lab.py`
+> Run it yourself: `python code/baselines_lab.py`
 
 **How to read it.**
 

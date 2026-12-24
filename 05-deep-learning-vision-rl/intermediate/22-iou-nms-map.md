@@ -278,7 +278,7 @@ Before you run it, write down for each change: does AP50 go up, go down or stay?
 7. Give every box a random score.
 8. Add one empty box with score 1 to each picture.
 
-> Run it yourself: `cd code && python boxes_lab.py`
+> Run it yourself: `python code/boxes_lab.py`
 
 <details>
 <summary>How to reason about each one</summary>
@@ -307,7 +307,7 @@ If a row surprises you, take three pictures, write down the sorted hits and miss
 
 **Boxes and NMS: `torchvision.ops`.** [`box_iou`](https://docs.pytorch.org/vision/stable/generated/torchvision.ops.box_iou.html) and [`nms`](https://docs.pytorch.org/vision/stable/generated/torchvision.ops.nms.html) do what ours do, in compiled code. [`batched_nms`](https://docs.pytorch.org/vision/stable/generated/torchvision.ops.batched_nms.html) also takes a class number for each box and treats the classes apart. With tied scores, the CPU and the GPU may keep different boxes, so tests should avoid ties, as ours does.
 
-> Run it yourself: `cd code && python boxes_lab.py --check`
+> Run it yourself: `python code/boxes_lab.py --check`
 
 This needs `torchvision`. It compares both functions on 100 sets of 60 random boxes. Expect an IoU gap the size of rounding, and the same kept boxes in every round.
 

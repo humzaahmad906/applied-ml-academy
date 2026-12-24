@@ -1,9 +1,9 @@
 """Tried on the example brief with a few settings, against no real server. Project 2, lesson 11.24: design an LLM service.
 
-python project.py sums                         # load, memory, speed and GPUs for each kind of traffic
-python project.py routes                       # quality and share sent on: small, router, cascade, large
-python project.py cost --chat router --documents cascade --night small --gpus 7
-python project.py day --gpus 7 --lost 1 --surge 2 --chat router --documents cascade --night small
+python code/project_llm_service/project.py sums                         # load, memory, speed and GPUs for each kind of traffic
+python code/project_llm_service/project.py routes                       # quality and share sent on: small, router, cascade, large
+python code/project_llm_service/project.py cost --chat router --documents cascade --night small --gpus 7
+python code/project_llm_service/project.py day --gpus 7 --lost 1 --surge 2 --chat router --documents cascade --night small
 
 --scale 10 multiplies all traffic, --api-price 3 multiplies all API prices.
 Option A: the small model on your own GPUs, the large one from an API. Option B: both from an API.

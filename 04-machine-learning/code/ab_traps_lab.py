@@ -3,8 +3,8 @@
 Three simulations: looking at a test many times, testing many numbers at once,
 and losing people from one group. In each one we choose the truth ourselves.
 
-    python ab_traps_lab.py
-    python ab_traps_lab.py --rounds 50000
+    python code/ab_traps_lab.py
+    python code/ab_traps_lab.py --rounds 50000
 """
 import argparse
 import math

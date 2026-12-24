@@ -214,7 +214,7 @@ You cannot test this agent by waiting. So time is an argument: `wake(con, key, n
 
 **The scores.** *Found in time* and *messages without use* belong together. An agent that never speaks is perfect on the second, and one that always speaks on the first.
 
-> Run it yourself: `python proactive_agent.py`
+> Run it yourself: `python code/proactive_agent.py`
 
 How to read it:
 
@@ -225,7 +225,7 @@ How to read it:
 
 The rates and the hires come from the same author, so a good score only says that the code does what we meant. With a real reader:
 
-> Run it yourself: `python proactive_agent.py --real NAME`
+> Run it yourself: `python code/proactive_agent.py --real NAME`
 
 Only three notes are read. If the decisions change, look at which hour the model returned.
 

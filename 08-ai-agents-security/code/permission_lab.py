@@ -1,7 +1,7 @@
 """Rights, budgets and approval from lesson 8.21. Only the scripted part was tried once; it has not been run with a real model yet.
 
-python permission_lab.py                  # the guard's own tests, then the replay with scripted models: no key, no cost
-python permission_lab.py --real NAME      # the same replay with a real model: costs money on a paid service
+python code/permission_lab.py                  # the guard's own tests, then the replay with scripted models: no key, no cost
+python code/permission_lab.py --real NAME      # the same replay with a real model: costs money on a paid service
 
 The guard is a `before_tool` function for run_agent (lesson 8.2). It runs in our code, outside the model.
 """

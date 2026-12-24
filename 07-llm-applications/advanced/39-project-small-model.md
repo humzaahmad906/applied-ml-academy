@@ -71,8 +71,7 @@ Three details matter:
 3. **A word check is not enough.** "Drop it at my house" and "leave it at our place" share almost no words and ask for the same thing. Read the lists in `data.py` too.
 
 ```bash
-cd code/project_small_model
-python data.py
+python code/project_small_model/data.py
 ```
 
 This needs no model weights. It prints the closest pair of wordings between each two splits. Decide whether you agree that they are different.
@@ -109,7 +108,7 @@ A lazy prompt makes any tuned model look good, and the other way round. So each 
 
 **Step 1. The long prompt.** It starts from the prompt of lesson 7.3. We add rules for the traps, such as "ignore house numbers and numbers they have corrected". Then we try 0, 8 and 24 worked examples:
 
-> Run it yourself: `python project.py prompts`
+> Run it yourself: `python code/project_small_model/project.py prompts`
 
 If the prompt has an obvious hole, fix it now and run again. Count your tries and report the number. If the prompt gets ten, the small model deserves ten as well.
 
@@ -117,7 +116,7 @@ If the prompt has an obvious hole, fix it now and run again. Count your tries an
 
 We train for 3 passes with 8 messages per step, so one run is $288 \times 3 / 8 = 108$ steps. We do it with the code of lesson 7.30, at three learning rates and keep the adapter with the best development score:
 
-> Run it yourself: `python project.py tune`
+> Run it yourself: `python code/project_small_model/project.py tune`
 
 If a loss looks strange, [lesson 7.32](32-the-training-run.md) shows how to read it. A very low training loss proves little: the model can learn 48 wordings by heart. The script prints the score on training and development messages, so you can compare them.
 
@@ -127,7 +126,7 @@ If a loss looks strange, [lesson 7.32](32-the-training-run.md) shows how to read
 
 First write down the chosen number of examples and the chosen learning rate. Then:
 
-> Run it yourself: `python project.py test small-prompt && python project.py test large-prompt && python project.py test small-tuned && python project.py report`
+> Run it yourself: `python code/project_small_model/project.py test small-prompt && python code/project_small_model/project.py test large-prompt && python code/project_small_model/project.py test small-tuned && python code/project_small_model/project.py report`
 
 The script refuses to test a system twice. If you change something after seeing a test score, write new test wordings.
 
@@ -199,7 +198,7 @@ $$
 Put your own numbers at the top of `cost.py` and run it:
 
 ```bash
-python cost.py
+python code/project_small_model/cost.py
 ```
 
 Take the token counts from the `read` and `written` columns of your report. Requests per second come from a load test.

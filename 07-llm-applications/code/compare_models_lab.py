@@ -3,11 +3,11 @@
 Is the tuned model better, what did it lose, and does it survive merging and quantizing?
 It scores the 'careful' adapter of seed 0 from grpo_lab.py, so run that lab first.
 
-python compare_models_lab.py maths          # the hand examples of the lesson, no model needed
-python compare_models_lab.py prompts        # GPU: pick the best prompt for the base model, on training puzzles
-python compare_models_lab.py run base       # GPU: also base-prompt, tuned, merged, q8, q4
-python compare_models_lab.py parity         # GPU: largest gap in the logits between adapter and merged model
-python compare_models_lab.py report         # the tables, from the saved runs
+python code/compare_models_lab.py maths          # the hand examples of the lesson, no model needed
+python code/compare_models_lab.py prompts        # GPU: pick the best prompt for the base model, on training puzzles
+python code/compare_models_lab.py run base       # GPU: also base-prompt, tuned, merged, q8, q4
+python code/compare_models_lab.py parity         # GPU: largest gap in the logits between adapter and merged model
+python code/compare_models_lab.py report         # the tables, from the saved runs
 
 pip install torch transformers peft datasets numpy
 """

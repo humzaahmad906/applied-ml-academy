@@ -1,6 +1,6 @@
 """Lesson 1.3: text, code points, bytes. This script has not been run yet.
 
-Run it from the code/ folder:  uv run text_lab.py
+Run it from the course folder:  uv run code/text_lab.py
 """
 
 import unicodedata

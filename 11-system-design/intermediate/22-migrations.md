@@ -119,7 +119,7 @@ else:
 
 The error is on purpose. If unjudged rows were skipped, the hard cases could drop out without anyone noticing.
 
-> Run it yourself: `python parity_lab.py hand`
+> Run it yourself: `python code/parity_lab.py hand`
 
 It repeats the sums from section 2.
 
@@ -127,7 +127,7 @@ It repeats the sums from section 2.
 
 `power` invents groups for which we know the truth: one with no change, one that is 2 points worse and one that is 7 points worse. For each group size, it repeats the whole check 500 times and counts how often the rule lets the group move.
 
-> Run it yourself: `python parity_lab.py power`
+> Run it yourself: `python code/parity_lab.py power`
 
 Read the columns in this way:
 

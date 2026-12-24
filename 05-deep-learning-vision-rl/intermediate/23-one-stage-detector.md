@@ -100,7 +100,7 @@ Do not drop these pictures from the test set because "the network cannot get the
 
 Take the target grid of each test picture. Pretend it came out of a network, decode it, run NMS and score it. This is a detector that has learned its targets perfectly. **No amount of training is expected to beat it**, because it already gives what the loss asks for.
 
-> Run it yourself: `cd code && python detector_lab.py --ceiling`
+> Run it yourself: `python code/detector_lab.py --ceiling`
 
 It prints the objects lost to a shared cell and the AP of the perfect network:
 
@@ -197,7 +197,7 @@ Why do we need NMS if each object belongs to exactly one cell? If a centre lies 
 
 **Score.** AP50-95 on the test pictures, with AP50 next to it. For the gain we bootstrap the test pictures 500 times, and work out the difference in AP each time, averaged over the three seeds.
 
-> Run it yourself: `cd code && python detector_lab.py`
+> Run it yourself: `python code/detector_lab.py`
 
 To see that everything works, try `--epochs 2` first, and ignore the scores.
 
@@ -211,7 +211,7 @@ Do not pick the winner by its training or validation *loss*. The two losses meas
 
 ### Now make the shapes smaller
 
-> Run it yourself: `cd code && python detector_lab.py --small`
+> Run it yourself: `python code/detector_lab.py --small`
 
 This trains and tests on shapes of 6 to 12 pixels. Two effects push the score down:
 
@@ -260,7 +260,7 @@ model = fcos_resnet50_fpn(weights=weights).eval()
 found = model([weights.transforms()(image)])[0]      # boxes, labels, scores
 ```
 
-> Run it yourself: `cd code && python detector_lab.py --photo your_photo.jpg`
+> Run it yourself: `python code/detector_lab.py --photo your_photo.jpg`
 
 This downloads the weights the first time and writes `detections.png`. Try a crowd, a very small object, and an object that is not in COCO.
 
@@ -286,7 +286,7 @@ detector = pipeline("zero-shot-object-detection", model="google/owlv2-base-patch
 found = detector(image, candidate_labels=["a photo of a dog", "a photo of a harness"], threshold=0.1)
 ```
 
-> Run it yourself: `cd code && python detector_lab.py --photo your_photo.jpg --words "a photo of a dog" "a photo of a harness"`
+> Run it yourself: `python code/detector_lab.py --photo your_photo.jpg --words "a photo of a dog" "a photo of a harness"`
 
 This needs `transformers` and downloads the weights the first time. Ask for something that is in the photo, then for something that is *not*. A box for the second is the error to worry about.
 

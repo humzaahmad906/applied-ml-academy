@@ -283,7 +283,7 @@ At work you would combine two pieces of scikit-learn. [`StandardScaler`](https:/
 
 ## 7. The lab: change one unit and watch the neighbours
 
-> Run it yourself: `python vectors_lab.py` (from the `code/` folder)
+> Run it yourself: `python code/vectors_lab.py`
 
 The script first checks the main hand examples, and that the loop and NumPy versions agree. If not, it stops with an error.
 

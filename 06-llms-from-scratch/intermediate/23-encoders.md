@@ -269,17 +269,17 @@ trainer.train()
 
 **Toy: one mask apart.** A made-up language with the "Jordan" problem: names that can be a person or a place, where only later words tell. The same small network is trained with both-sided and with left-only attention, 3 seeds each.
 
-> Run it yourself: `python encoder_lab.py toy`
+> Run it yourself: `python code/encoder_lab.py toy`
 
 It needs no GPU. Section 1 tells you what to expect: the left-only model cannot do better than guess at the name, so look for an entity F1 near one half. Then look at its *word accuracy* next to it. That gap is the point of section 4. If the left-only model scores far above one half, its mask leaks.
 
 **Tags on real text.** [WNUT 17](https://huggingface.co/datasets/flaitenberger/wnut_17) has 3,394 training sentences from social media with six kinds of entities (licence CC BY 4.0). The rival is a dictionary that remembers every entity in the training set.
 
-> Run it yourself: `python encoder_lab.py tags`
+> Run it yourself: `python code/encoder_lab.py tags`
 
 **Labels on real text.** [Banking77](https://huggingface.co/datasets/PolyAI/banking77) has 10,003 training messages in 77 classes (CC BY 4.0). The rival is TF-IDF with logistic regression.
 
-> Run it yourself: `python encoder_lab.py labels`
+> Run it yourself: `python code/encoder_lab.py labels`
 
 Both labs download a model and data, and want a GPU. They score on validation data by default. Make all choices there, then run once with `--score-on test`. The gain comes with a range from paired resampling of the test rows.
 

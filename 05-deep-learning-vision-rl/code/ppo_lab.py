@@ -1,8 +1,8 @@
 """PPO in one file, tested on CartPole. This script has not been run yet.
 
-python ppo_lab.py sums       # the hand sums of the lesson, no training
-python ppo_lab.py compare    # one step per batch, many steps without a clip, PPO
-python ppo_lab.py library    # the same settings in Stable-Baselines3
+python code/ppo_lab.py sums       # the hand sums of the lesson, no training
+python code/ppo_lab.py compare    # one step per batch, many steps without a clip, PPO
+python code/ppo_lab.py library    # the same settings in Stable-Baselines3
 """
 import math
 import sys

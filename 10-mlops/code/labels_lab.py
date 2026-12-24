@@ -3,11 +3,11 @@
 Every command was tried on invented call notes only, for a few seconds each. No real note and no
 real person's label was used, so nothing it prints says how people or models behave on your data.
 
-    python labels_lab.py hand       # the sums of the lesson
-    python labels_lab.py agree      # two invented people, before and after one rule in the guide
-    python labels_lab.py rules      # labelling functions: plain vote against weighted vote
-    python labels_lab.py active     # picked notes against random notes, and the biased test
-    python labels_lab.py correct    # a share from model labels, repaired with a random sample
+    python code/labels_lab.py hand       # the sums of the lesson
+    python code/labels_lab.py agree      # two invented people, before and after one rule in the guide
+    python code/labels_lab.py rules      # labelling functions: plain vote against weighted vote
+    python code/labels_lab.py active     # picked notes against random notes, and the biased test
+    python code/labels_lab.py correct    # a share from model labels, repaired with a random sample
 
 Needs numpy and scikit-learn.
 """

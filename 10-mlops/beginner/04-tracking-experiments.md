@@ -136,7 +136,7 @@ Three things to take from the formula:
 
 - **It grows with $\sigma$.** Noisy validation data makes bigger phantoms. More customers in validation help more than anything else.
 - **It grows slowly with $n$.** From 20 to 400 tries, $\sqrt{2\ln n}$ goes from 2.45 to 3.46. Trying more is not a crime. Forgetting how many you tried is.
-- **The derivation never used independence.** So this limit also holds for our settings, which share their customers. It is a limit from above. The true average is lower, and you can simulate it: `python tracker_lab.py luck` prints both for independent noise.
+- **The derivation never used independence.** So this limit also holds for our settings, which share their customers. It is a limit from above. The true average is lower, and you can simulate it: `python code/tracker_lab.py luck` prints both for independent noise.
 
 Where do you get $\sigma$? From the range you already have. A 95% range is about $2 \times 1.96 = 3.92$ standard deviations wide. A gain with the range [-0.006, +0.010] has $\sigma \approx 0.016/3.92 = 0.004$.
 
@@ -189,7 +189,7 @@ To copy one of our runs and look at it:
 
 ```bash
 uv add mlflow
-uv run python tracker_lab.py mlflow <id>
+uv run python code/tracker_lab.py mlflow <id>
 uv run mlflow server --backend-store-uri sqlite:///mlflow.db --port 8080
 ```
 
@@ -210,12 +210,11 @@ MLflow will also sort your runs by score. It will not tell you how many of them 
 The script draws 20 settings, logs each one, picks the winner on validation, and scores it once on the test weeks.
 
 ```bash
-cd 10-mlops/code
-python tracker_lab.py luck             # pure simulation, no data needed
-python tracker_lab.py search --toy --folder runs_toy
-python tracker_lab.py search
-python tracker_lab.py show             # all runs, best validation score first
-python tracker_lab.py diff <id> <id>
+python code/tracker_lab.py luck             # pure simulation, no data needed
+python code/tracker_lab.py search --toy --folder runs_toy
+python code/tracker_lab.py search
+python code/tracker_lab.py show             # all runs, best validation score first
+python code/tracker_lab.py diff <id> <id>
 ```
 
 - **What is compared:** the winner of 20 against boosting with default settings, on the same rows.
@@ -223,7 +222,7 @@ python tracker_lab.py diff <id> <id>
 - **What keeps it honest:** the settings are drawn before any score is seen, the test rows play no part in the choice, and the script says how often this test data was used before.
 - **Which score:** the gain in log loss, with a 95% range over customers. The buy-again rate in the lowest 100 is logged next to it.
 
-> Run it yourself: `python tracker_lab.py search`
+> Run it yourself: `python code/tracker_lab.py search`
 
 Before you look at the test line, take the range of the winner on validation, compute $\sigma$, and multiply it by 2.45. Write down whether the gain is above that. Then read on.
 

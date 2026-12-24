@@ -302,7 +302,7 @@ At work you would use a library, for example [`MultinomialNB`](https://scikit-le
 
 ## 10. The lab: how much is a second ring worth?
 
-> Run it yourself: `python bayes_lab.py`
+> Run it yourself: `python code/bayes_lab.py`
 
 **What is compared.** The formula for two independent alarms, which says 76.6%, against what happens in a simulated world where the second alarm sometimes copies the first. The setting `copy` goes from 0 (its own opinion every time) to 1 (always the same as the first).
 

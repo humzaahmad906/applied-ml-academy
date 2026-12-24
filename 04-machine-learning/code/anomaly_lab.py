@@ -5,9 +5,9 @@ experiments were only started at a very small size, to see that the code works. 
 full, so lesson 4.19 states no results from them.
 
 pip install numpy scipy scikit-learn matplotlib
-python anomaly_lab.py check      # the hand sums, and EM against scikit-learn
-python anomaly_lab.py            # experiment 1: detectors on four kinds of odd rows
-python anomaly_lab.py maps       # experiment 2: t-SNE on data with and without groups; pictures go to runs/
+python code/anomaly_lab.py check      # the hand sums, and EM against scikit-learn
+python code/anomaly_lab.py            # experiment 1: detectors on four kinds of odd rows
+python code/anomaly_lab.py maps       # experiment 2: t-SNE on data with and without groups; pictures go to runs/
 """
 import sys
 from pathlib import Path

@@ -3,8 +3,8 @@
 The experiment has not been run yet. The store functions and both commands were tried on small
 made-up order tables only, never on the real workbook.
 
-    python data_store_lab.py hand      # the lesson's small examples, no data needed
-    python data_store_lab.py growth    # 30 daily versions of the shop's orders, three layouts
+    python code/data_store_lab.py hand      # the lesson's small examples, no data needed
+    python code/data_store_lab.py growth    # 30 daily versions of the shop's orders, three layouts
 
 `growth` needs data/online_retail_II.xlsx (lesson 10.1) and free disk space for its temporary stores.
 """

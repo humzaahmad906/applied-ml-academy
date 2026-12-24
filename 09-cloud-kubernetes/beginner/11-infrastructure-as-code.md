@@ -124,7 +124,7 @@ destroys += [("destroy", address, []) for address in now if address not in confi
 
 And if the name were not unique, as with virtual machines? Then the second run *succeeds*. You have two machines, one of them in no state, and it bills until somebody finds it.
 
-> Run it yourself: `python mini_terraform.py`
+> Run it yourself: `python code/mini_terraform.py`
 
 It plays the worked example, the new role name, a new label in the code, drift, and both crashes. Before you run it, write down the steps you expect for each. Compare the *order* too. If your list for "only the label changed" is empty, read section 8 twice.
 

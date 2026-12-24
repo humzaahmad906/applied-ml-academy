@@ -1,7 +1,7 @@
 """Lab for lesson 9.24. A model of volumes in a cluster. It was tried on its small built-in cases only.
 
-    python pvc_lab.py                 all four parts
-    python pvc_lab.py --gpu-zones 2   part 2 with free GPUs in two of the three zones
+    python code/pvc_lab.py                 all four parts
+    python code/pvc_lab.py --gpu-zones 2   part 2 with free GPUs in two of the three zones
 
 It starts nothing and touches no real cluster. The kind lab in the lesson was not run.
 Left out on purpose: sizes of volumes, time, broken nodes, and drivers that fail.

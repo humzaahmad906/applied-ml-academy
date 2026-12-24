@@ -3,10 +3,10 @@
 The experiment has not been run yet. The checks and all commands were tried on made-up order
 tables only, never on the real workbook.
 
-    python data_checks_lab.py hand       # the lesson's sums, no data needed
-    python data_checks_lab.py overlap    # do the sheets of the workbook share dates and lines?
-    python data_checks_lab.py quiet      # false alarms on training weeks, for several limits k
-    python data_checks_lab.py lab        # clean weeks and three injected faults
+    python code/data_checks_lab.py hand       # the lesson's sums, no data needed
+    python code/data_checks_lab.py overlap    # do the sheets of the workbook share dates and lines?
+    python code/data_checks_lab.py quiet      # false alarms on training weeks, for several limits k
+    python code/data_checks_lab.py lab        # clean weeks and three injected faults
 
 All but `hand` need data/online_retail_II.xlsx (lesson 10.1).
 """

@@ -75,8 +75,7 @@ Notice that the winner changed. Memory was the limit in lesson 11.16, and here s
 Now do documents and night by hand, then compare them with the script:
 
 ```bash
-cd code/project_llm_service
-python project.py sums
+python code/project_llm_service/project.py sums
 ```
 
 Two questions for the report:
@@ -87,7 +86,7 @@ Two questions for the report:
 ## Step 3: Choose a route for each kind
 
 ```bash
-python project.py routes
+python code/project_llm_service/project.py routes
 ```
 
 This prints the share that goes to the large model and the share of good answers, for four designs: small alone, router, cascade and large alone. Check one line by hand. For chat with a router:
@@ -113,7 +112,7 @@ The cascade. Its checker needs the complete small answer, which takes about 8 se
 This step is about option A. The script moves through one day, minute by minute, from noon to noon. Chat has priority, then documents, then the night work. A chat that would wait more than 1 second is refused. From 20:00 to 20:40, at the peak, one GPU is gone.
 
 ```bash
-python project.py day --gpus 7 --lost 1 --chat router --documents cascade --night small
+python code/project_llm_service/project.py day --gpus 7 --lost 1 --chat router --documents cascade --night small
 ```
 
 Replace the routes with yours. Then find three things:
@@ -132,7 +131,7 @@ How to read the result:
 ## Step 5: The cost sheet
 
 ```bash
-python project.py cost --gpus 7 --chat router --documents cascade --night small
+python code/project_llm_service/project.py cost --gpus 7 --chat router --documents cascade --night small
 ```
 
 It prints both options, line by line. Check two lines by hand. One is a month of chat at the small API price. A request costs $500 \times 0.10 + 2{,}000 \times 0.01 + 250 \times 0.50 = 195$ dollars per million, and a month has 18.25 million of them: \$3,559 if the small model answers all. The other is your GPU line.

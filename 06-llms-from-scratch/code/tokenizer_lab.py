@@ -1,7 +1,7 @@
 """Lesson 6.3: a byte-level BPE tokenizer. The full lab has not been run yet.
 
 Usage, from the code/ folder (pip install regex):
-    python tokenizer_lab.py ../data/TinyStories-train.txt ../data/TinyStories-valid.txt
+    python code/tokenizer_lab.py data/TinyStories-train.txt data/TinyStories-valid.txt
 
 Other lessons import train_bpe, encode, decode, save and load.
 Ids: 0 to 255 are the bytes, then one id per merge in order, then the special tokens.
@@ -163,7 +163,7 @@ def main():
     parser.add_argument("valid")
     parser.add_argument("--train-mb", type=int, default=100)
     parser.add_argument("--vocab-size", type=int, default=4096)
-    parser.add_argument("--out", default="../data/tokenizer.json")
+    parser.add_argument("--out", default="data/tokenizer.json")
     args = parser.parse_args()
 
     with open(args.train, "rb") as f:

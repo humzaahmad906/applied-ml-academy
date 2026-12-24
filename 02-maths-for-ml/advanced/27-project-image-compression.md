@@ -22,8 +22,7 @@ We use the two sample photos that come with [scikit-learn](https://scikit-learn.
 
 ```bash
 pip install numpy scikit-learn pillow
-cd code
-python image_compression_project.py check
+python code/image_compression_project.py check
 ```
 
 The `check` command needs no photo. It tests the code against the hand sums below.
@@ -85,7 +84,7 @@ copy = rebuild(U[:, :k], s[:k], Vt[:k])
 
 There is a strong test here. By lesson 2.25, the squared error of the copy is the sum of the dropped $\sigma^2$. So the code computes the error twice, once from the pixels and once from the singular values, and stops if they differ.
 
-> Run it yourself: `python image_compression_project.py grey`
+> Run it yourself: `python code/image_compression_project.py grey`
 
 Open the three pictures in `image_project_out/`, for $k$ = 5, 20 and 60. With a small $k$, look for a pattern of horizontal and vertical smears. Each piece $\sigma_i u_i v_i^T$ is one column pattern times one row pattern, so it always covers the full height and width. Find a sharp slanted edge in the photo, and watch how it recovers compared with a level one.
 
@@ -159,13 +158,13 @@ which gives a photo of 357 × 238 pixels, or 254,898 bytes.
 
 Run it on the photo you know. Try a few targets and settle on one:
 
-> Run it yourself: `python image_compression_project.py report china.jpg --target 30`
+> Run it yourself: `python code/image_compression_project.py report china.jpg --target 30`
 
 If the report says that the result is larger than the raw pixels, your target asks for more than 63 pieces. Write that down, and try a lower target.
 
 **Now freeze everything**: the target, the code, the way you count bytes. Then open the second photo, once:
 
-> Run it yourself: `python image_compression_project.py report flower.jpg --target 30`, with your own target in place of 30
+> Run it yourself: `python code/image_compression_project.py report flower.jpg --target 30`, with your own target in place of 30
 
 ### How to read the result
 

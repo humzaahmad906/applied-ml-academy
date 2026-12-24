@@ -1,6 +1,6 @@
 """Lab for lesson 2.3, a matrix is a map. This script has not been run yet.
 
-    python matrix_maps_lab.py
+    python code/matrix_maps_lab.py
 
 First it checks the sums worked by hand in the lesson. Then it asks whether a
 stack of layers can do more than one layer, with and without a ReLU between.

@@ -311,7 +311,7 @@ def curvatures(X):
 
 This stops with an error if the code and the examples above disagree:
 
-> Run it yourself: `python gradient_descent_lab.py check`
+> Run it yourself: `python code/gradient_descent_lab.py check`
 
 ### At work
 
@@ -325,7 +325,7 @@ The lab makes 200 rows with three features whose spreads are about 1, 10 and 0.1
 
 **Before you run it**, write down for each version and rate: will it converge, bounce or explode?
 
-> Run it yourself: `python gradient_descent_lab.py`
+> Run it yourself: `python code/gradient_descent_lab.py`
 
 *Extra loss* is the loss minus the loss of the exact answer from `lstsq`. The noise in $y$ keeps the loss above zero even there. *Distance* is how far the weights are from the exact ones, as a share of the length of the exact weights. This compares ways of solving one training problem. It says nothing about predictions on new rows.
 

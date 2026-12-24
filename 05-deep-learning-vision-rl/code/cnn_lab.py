@@ -1,7 +1,7 @@
 """A small CNN against an MLP. The full lab has not been run yet.
 
-Run: python cnn_lab.py            (downloads Fashion-MNIST once)
-     python cnn_lab.py --quick    (one small training set, two epochs, one seed)
+Run: python code/cnn_lab.py            (downloads Fashion-MNIST once)
+     python code/cnn_lab.py --quick    (one small training set, two epochs, one seed)
 
 Importing this file needs only torch and numpy, and downloads nothing.
 """

@@ -47,8 +47,7 @@ The 1% in mark 2 is our choice. For a model that runs on a phone you might accep
 ## 3. Step 1: more tokens
 
 ```bash
-cd 06-llms-from-scratch/code/final_project
-python final_project.py data ~/data/TinyStories
+python code/final_project/final_project.py data ~/data/TinyStories
 ```
 
 A smaller model at the same budget reads more tokens: $D = C / (6N)$. For the smallest size in our grid, width 128 with $N = 1{,}703{,}936$,
@@ -62,7 +61,7 @@ That is over three times what project 1 encoded. This step encodes that much wit
 ## 4. Step 2: choose the size
 
 ```bash
-python final_project.py search
+python code/final_project/final_project.py search
 ```
 
 The grid is three widths, all with 6 layers, heads of 32, 2 key-value heads and the other changes you kept in project 2. Set those in the `modern` function first, to match your project 2 report.
@@ -109,10 +108,10 @@ The search costs $3 \times (1/16 + 1/4) \times C = 0.9375\,C$. That goes in the 
 ## 5. Step 3: train and pass mark 1
 
 ```bash
-python final_project.py train --seed 0
-python final_project.py train --seed 1
-python final_project.py train --seed 2
-python final_project.py score
+python code/final_project/final_project.py train --seed 0
+python code/final_project/final_project.py train --seed 1
+python code/final_project/final_project.py train --seed 2
+python code/final_project/final_project.py score
 ```
 
 `score` loads the three project 1 models and the three final models and computes **bits per byte** for each, on the project 1 validation tokens. With one tokenizer for both, bits per byte puts the models in the same order as loss per token. We use it anyway because it is the number the model card needs: [lesson 6.20](../intermediate/20-evaluating-base-models.md) showed that it stays fair when someone compares your model with one that has a different tokenizer.
@@ -128,7 +127,7 @@ The byte count passed to `bits_per_byte` is the UTF-8 length of every predicted 
 ## 6. Step 4: quantise and pass mark 2
 
 ```bash
-python final_project.py quantise
+python code/final_project/final_project.py quantise
 ```
 
 It makes three weight-only copies of the seed 0 model with `quantize_model`: int8 with groups of 64, and int4 with groups of 64 and 128. For each it prints bits per byte, the change against the full model, and the largest difference in any logit on a fixed batch of 8 validation windows.
@@ -152,8 +151,8 @@ The tied embedding, $4{,}096 \times 256 = 1{,}048{,}576$ weights, is 2.10 MB mor
 ## 7. Step 5: a draft and pass mark 3
 
 ```bash
-python final_project.py draft
-python final_project.py speculate
+python code/final_project/final_project.py draft
+python code/final_project/final_project.py speculate
 ```
 
 The draft has 2 layers and width 128, with the same tokenizer. Its matrix-multiply weights are $2 \times 196{,}608 + 524{,}288 = 917{,}504$, and it is trained on C/16, which is 6.4 million tokens.
@@ -173,8 +172,8 @@ Lesson 6.30 worked $\alpha = 0.8$, $k = 4$ to 3.3616 tokens per call. If your me
 ## 8. Step 6: overlap and blind reading
 
 ```bash
-python final_project.py overlap ~/data/TinyStories
-python final_project.py samples
+python code/final_project/final_project.py overlap ~/data/TinyStories
+python code/final_project/final_project.py samples
 ```
 
 `overlap` reports the share of validation 13-grams that also appear in the first 20 million characters of the training file. TinyStories was written by a model following templates, so stories share phrases. A high share does not mean the test is broken. It means part of "predicting validation" is recalling phrases from training, and the model card must say so. Only part of the training text is searched, so the true share is at least this high.
@@ -184,7 +183,7 @@ python final_project.py samples
 ## 9. Step 7: the cost sheet
 
 ```bash
-python final_project.py cost --flops 2e12
+python code/final_project/final_project.py cost --flops 2e12
 ```
 
 `2e12` is an example. Put your own measured speed in its place: tokens per second from project 1's `budget` step, times its training FLOPs per token. Without `--flops`, the sheet shows FLOPs only.

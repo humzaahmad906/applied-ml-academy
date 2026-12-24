@@ -1,7 +1,7 @@
 """Attention by hand (lesson 6.6). The training part of this lab has not been run yet.
 
-python attention_lab.py checks    # the hand example, and tests against PyTorch
-python attention_lab.py lookup    # averaging against attention on a small lookup task
+python code/attention_lab.py checks    # the hand example, and tests against PyTorch
+python code/attention_lab.py lookup    # averaging against attention on a small lookup task
 """
 import argparse
 import math

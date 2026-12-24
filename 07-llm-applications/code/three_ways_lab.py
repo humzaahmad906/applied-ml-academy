@@ -1,8 +1,8 @@
 """Plain model, better prompt, or facts in the prompt? One small task, scored by code.
 
 pip install torch transformers numpy
-python three_ways_lab.py           # small run on the processor: 40 questions
-python three_ways_lab.py --full    # 100 questions, the whole handbook, longer sums; uses a GPU if you have one
+python code/three_ways_lab.py           # small run on the processor: 40 questions
+python code/three_ways_lab.py --full    # 100 questions, the whole handbook, longer sums; uses a GPU if you have one
 
 The shop, its tools and every price are invented, so no model can have seen them.
 """

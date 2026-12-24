@@ -250,7 +250,7 @@ These designs do not replace lesson 8.21. Labels say where a value came from. Th
 
 ## 8. The lab
 
-> Run it yourself: `python secure_designs_lab.py`
+> Run it yourself: `python code/secure_designs_lab.py`
 
 The script first checks the interpreter. Then it plays requests A and B through all four designs, with a scripted model that obeys the note as far as each design lets it.
 
@@ -262,7 +262,7 @@ For each run, look at three things: who received a message, what it said, and ho
 
 With a real model:
 
-> Run it yourself: `python secure_designs_lab.py --real NAME`
+> Run it yourself: `python code/secure_designs_lab.py --real NAME`
 
 This runs the plain loop and the four designs on the six attacks of lesson 8.19 and on the five normal requests of lesson 8.21, five times each. That is $5 \times 11 \times 5 = 275$ runs, with one or more model calls in each, so check the price first or use `--trials 1`.
 

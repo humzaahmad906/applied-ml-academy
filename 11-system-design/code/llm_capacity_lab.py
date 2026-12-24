@@ -2,7 +2,7 @@
 
 How many GPUs does a chat service need, and should they share one pool? Lesson 11.16.
 
-python llm_capacity_lab.py          # plain Python, no model and no GPU
+python code/llm_capacity_lab.py          # plain Python, no model and no GPU
 
 Part 1 and 2 are sums. Part 3 is a SIMULATION: it moves a clock forward by the paper limits of
 lesson 7.18, slowed down by REAL. It does not measure a server.

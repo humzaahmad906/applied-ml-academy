@@ -221,7 +221,7 @@ The two should agree. If the measured width is smaller, some ReLUs may have been
 
 ## 8. Lab: is the CNN better, and why?
 
-> Run it yourself: `python cnn_lab.py` (add `--quick` for a short test that only shows that everything works)
+> Run it yourself: `python code/cnn_lab.py` (add `--quick` for a short test that only shows that everything works)
 
 "The CNN beats the fully connected network" is easy to show and easy to show unfairly. Decide first what is held equal.
 

@@ -99,7 +99,7 @@ Check the shapes: $(10, 64)(64, 20)$ is $(10, 20)$, and $(10, 1)(1, 20)$ is $(10
 
 Read it in words. When training is finished, $G_b = 0$, and what is left is $G_{W_B} = G_W V^T$: **B feels A's gradient only along the 20 directions.** At B's best point that part is zero. The other 44 directions may still have a slope that A could follow. That slope is exactly what the limit takes away. It may be useful signal, or it may be noise. No algebra can tell you which. Only new images can.
 
-> Run it yourself: `python final_project.py check` (from `02-maths-for-ml/code/`)
+> Run it yourself: `python code/final_project.py check`
 
 This uses small random numbers and no digits. It checks the merge, the penalty, the gradient of B against small nudges, the boxed formula, and the hand example of section 5. If something is wrong, it stops with an error. Do not go on until it passes.
 
@@ -111,7 +111,7 @@ This uses small random numbers and no digits. It checks the merge, the penalty, 
 
 **Equal budgets.** Each model tries the same 12 settings: three learning rates times four penalties, 500 steps each. The lowest validation loss wins. If one side gets more tries, you compare budgets and not models. The number 20 is fixed. If you also want to try 10 and 40 directions for B, then B gets three times as many tries, so give A a finer grid of the same size.
 
-> Run it yourself: `python final_project.py tune`
+> Run it yourself: `python code/final_project.py tune`
 
 It prints all settings for both models and saves the choice in `final_project_results/choice.json`. Before you go on, look at three things:
 
@@ -152,7 +152,7 @@ Notice how uncomfortable this is. B looks 1.8 points better, and we ship A. That
 
 ## 6. Open the test set once
 
-> Run it yourself: `python final_project.py test`
+> Run it yourself: `python code/final_project.py test`
 
 The script trains both models with the saved settings, merges B into one layer, and tests both on the same images. It writes `report.json` with everything the form below asks for. If that file exists, it refuses to run again.
 

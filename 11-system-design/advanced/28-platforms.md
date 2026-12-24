@@ -245,7 +245,7 @@ A YAML file is not a policy that people can read. Put the policy on one page: ea
 
 `fair_share_lab.py` gives three teams 32, 32 and 36 GPUs, and plays twelve weeks of made-up jobs. Each team has busy weeks and quiet weeks. The same jobs are played under the three rules, for ten seeds.
 
-> Run it yourself: `python fair_share_lab.py`
+> Run it yourself: `python code/fair_share_lab.py`
 
 For each rule it prints the average, with the lowest and highest seed:
 
@@ -263,9 +263,9 @@ How to read it:
 Now look for cases where sharing helps less:
 
 ```bash
-python fair_share_lab.py --together            # all teams are busy in the same weeks
-python fair_share_lab.py --load 0.9            # more work: longer queues under every rule
-python fair_share_lab.py --save-every 4        # each stop loses more
+python code/fair_share_lab.py --together            # all teams are busy in the same weeks
+python code/fair_share_lab.py --load 0.9            # more work: longer queues under every rule
+python code/fair_share_lab.py --save-every 4        # each stop loses more
 ```
 
 The first one matters most. **Sharing works because teams are busy at different times.** If all of them rush before the same yearly sale, there is nothing to borrow when it counts. So first draw your teams' use over the last months on one time axis.

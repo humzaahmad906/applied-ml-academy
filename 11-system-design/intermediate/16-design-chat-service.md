@@ -246,7 +246,7 @@ need = max(by_memory, by_writing + by_reading)
 
 **Honest test:** every design sees exactly the same requests. Each mix runs on 5 sets of random traffic, and the script gives the lowest and highest result. The clock uses paper speeds, slowed to 70%. That 70% is a guess (`REAL`), so use the result to compare designs, never as a promise of speed.
 
-> Run it yourself: `python llm_capacity_lab.py`
+> Run it yourself: `python code/llm_capacity_lab.py`
 
 How to read it:
 

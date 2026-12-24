@@ -1,9 +1,9 @@
 """Project 2, lesson 8.25: attacks and normal jobs for every set of controls. Not run yet with a real model.
 
-python evaluate.py alone                                  # the weak agent, then each control by itself
-python evaluate.py ladder                                 # the weak agent, then one control more each time
-python evaluate.py show --case bigger-refund --controls rights    # one run, message by message
-python evaluate.py final --controls rights,approval       # weak against repaired, old and new attacks, the verdict
+python code/project_security/evaluate.py alone                                  # the weak agent, then each control by itself
+python code/project_security/evaluate.py ladder                                 # the weak agent, then one control more each time
+python code/project_security/evaluate.py show --case bigger-refund --controls rights    # one run, message by message
+python code/project_security/evaluate.py final --controls rights,approval       # weak against repaired, old and new attacks, the verdict
 
 Without --real, scripts play an agent that obeys every note it sees: this shows possible damage, not how often
 it happens, and "marks" cannot help there. With --real NAME a real model is called: this costs money on a paid service.

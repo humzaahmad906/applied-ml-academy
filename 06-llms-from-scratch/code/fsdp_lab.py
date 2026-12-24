@@ -1,8 +1,8 @@
 """Lesson 6.24: shard a model with FSDP2, save it in pieces, reload it elsewhere. This lab has not been run yet.
 
-torchrun --nproc_per_node=2 fsdp_lab.py save     # train, save, train on, write the reference
-torchrun --nproc_per_node=4 fsdp_lab.py resume   # another number of processes, same checkpoint
-python fsdp_lab.py export                        # one process, plain model, one file
+torchrun --nproc_per_node=2 code/fsdp_lab.py save     # train, save, train on, write the reference
+torchrun --nproc_per_node=4 code/fsdp_lab.py resume   # another number of processes, same checkpoint
+python code/fsdp_lab.py export                        # one process, plain model, one file
 
 It uses random tokens, because it tests whether a reload is exact, not whether a model is good.
 """

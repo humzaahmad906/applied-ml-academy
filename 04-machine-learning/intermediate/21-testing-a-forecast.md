@@ -195,7 +195,7 @@ This matters. If the horizons were scored on different days, a hard December cou
 
 **Which scores.** MAE, bias, MASE, and the ratio to seasonal naive. For the difference to seasonal naive, `paired_range` from lesson 4.8 gives a 95% bootstrap range. We resample whole blocks of 28 days, not single days, because the errors of neighbouring days are related.
 
-> Run it yourself: `python backtest_lab.py data/day.csv`
+> Run it yourself: `python code/backtest_lab.py data/day.csv`
 
 How to read it:
 
@@ -219,7 +219,7 @@ result = StatsForecast(models=models, freq="D").cross_validation(
 
 The table needs the columns `unique_id`, `ds` and `y`. The result has one column per model and a `cutoff`, the last date the model knew. `input_size` sets the length of a sliding window. The [reference page](https://nixtlaverse.nixtla.io/statsforecast/src/core/core.html) lists the rest.
 
-> Run it yourself: `python backtest_lab.py data/day.csv --library`
+> Run it yourself: `python code/backtest_lab.py data/day.csv --library`
 
 This compares the cutoffs, and the forecasts of two of our methods with the library's versions. The cutoffs should be equal, and the differences should be no more than rounding. If they are not, look for a shift of one day first. It is the most common mistake in a backtest.
 

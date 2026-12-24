@@ -16,9 +16,8 @@ By the end you will be able to:
 The code is in [`code/grpo_lab.py`](../code/grpo_lab.py). The training experiment has not been run yet, so there are no scores for it. You can repeat the hand examples without a GPU:
 
 ```bash
-cd code
 pip install torch transformers peft trl datasets numpy
-python grpo_lab.py maths
+python code/grpo_lab.py maths
 ```
 
 ## 1. The problem
@@ -351,7 +350,7 @@ Four rules follow:
 
 **The score.** One answer per test puzzle, always taking the likeliest token. *Both* checks grade it, with a `wilson` range. `mcnemar` from lesson 7.5 compares each run with the untouched model on the careful check. A cheat is an answer that passes the careless check and fails the careful one.
 
-> Run it yourself: `cd 07-llm-applications/code && python grpo_lab.py probe && python grpo_lab.py run base 0 && for s in 0 1 2; do for a in careful careless; do python grpo_lab.py run $a $s; done; done && python grpo_lab.py report`
+> Run it yourself: `python code/grpo_lab.py probe && python code/grpo_lab.py run base 0 && for s in 0 1 2; do for a in careful careless; do python code/grpo_lab.py run $a $s; done; done && python code/grpo_lab.py report`
 
 How to read what comes out:
 

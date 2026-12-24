@@ -1,6 +1,6 @@
 """Lab for lesson 9.19. Tried only on small toy settings to check the code.
 
-    python reconcile_lab.py
+    python code/reconcile_lab.py
 
 A cluster made of Python dictionaries. Two controllers, a scheduler and a kubelet share
 one store and never call each other. Kill pods, change the image, lose messages, and
