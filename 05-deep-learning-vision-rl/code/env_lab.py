@@ -5,9 +5,8 @@
     python code/env_lab.py check      Gymnasium's check and our five tests, on four environments
     python code/env_lab.py gap        plans from wrong simulators, judged on the real floor
 
-On 24 December 2026 `hand`, `reward` and `gap` were run on a CPU to test the code. `check` was
-tried only with a small stand-in for Gymnasium, which was not installed there. So our five tests
-have run, and Gymnasium's own check has not.
+On 24 and 25 December 2026 all four commands were run on a CPU to test the code, `check` with
+Gymnasium 1.4.0.
 """
 import argparse
 import sys
