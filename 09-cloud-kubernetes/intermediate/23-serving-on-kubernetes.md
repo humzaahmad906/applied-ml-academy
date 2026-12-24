@@ -167,15 +167,28 @@ Now 1% is one number, whatever the number of pods. Going back means setting a we
 
 The API is only the form. Something must carry it out, a **controller**, and you choose one. Your cloud's managed cluster may offer its own. Older guides use `ingress-nginx`. It was [retired in March 2026](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/) and gets no more security fixes, so do not start with it.
 
+<details>
+<summary>Go deeper: the size of the small side</summary>
+
 Mind the size of the small side. If v2 gets 10% of 50 requests per second, that is 5 per second. One pod may be enough, but then one restart removes the whole version.
+</details>
 
 ### Who changes the weight? GitOps
 
 Somebody must turn 10 into 50. With `kubectl edit` from a laptop, it works, and no file says so. The next person who applies the old file turns it back.
 
+**GitOps** repairs this. A program *inside* the cluster reads a git repository, compares it with the cluster, and closes the gap. It is the control loop of lesson 9.19 once more, with git as the place that says what is wanted. No outside system needs a key to the cluster. **Argo CD** and [**Flux**](https://fluxcd.io/flux/concepts/) are the two common tools. In Argo CD, two switches are [off unless you set them](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/): `selfHeal` undoes changes made by hand, and `prune` deletes what is no longer in git. Without `prune`, a Deployment that you removed from the repository keeps its GPUs.
+
+Two things go wrong at first. Git says `replicas: 4`, the autoscaler says 9, and self-heal puts it back: [leave `replicas` out](https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/) of the file. And with the tag `latest`, git stays the same while the image changes, so write exact versions, for the model too. To go back, use `git revert`, because `rollout undo` does not last.
+
+For one service and one person, `kubectl diff` and `kubectl apply` from a clean copy of the repository are enough. GitOps pays off when several people or several clusters must stay equal.
+
+<details>
+<summary>Go deeper: why not a CI job, the Argo CD file, and how long a change takes</summary>
+
 The first repair is a rule: every change goes through git, and a CI job (lesson [9.17](17-from-commit-to-production.md)) runs `kubectl apply`. Two gaps remain. The CI system now holds a key that can change your production cluster. And it acts only when someone commits, so a change by hand at noon stays unseen.
 
-**GitOps** turns the arrow around. A program *inside* the cluster reads the git repository, compares it with the cluster, and closes the gap. It is the control loop of lesson 9.19 once more, with git as the place that says what is wanted. No outside system needs a key to the cluster. **Argo CD** and [**Flux**](https://fluxcd.io/flux/concepts/) are the two common tools. For Argo CD you describe one application:
+For Argo CD you describe one application:
 
 ```yaml
 apiVersion: argoproj.io/v1alpha1
@@ -189,18 +202,10 @@ spec:
     automated: {prune: true, selfHeal: true}
 ```
 
-The two switches are [off unless you set them](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/). `selfHeal` undoes changes made by hand. `prune` deletes what is no longer in git. Without it, a Deployment that you removed from the repository keeps its GPUs.
-
 **How long does a change take?** Argo CD looks at git at least every 3 minutes by default. Then the update itself runs. For our 4 pods, one after the other, that is about $180 + 600 = 780$ seconds in a slow case, or 13 minutes. In an emergency, know how to start the sync by hand.
 
-Four things go wrong at first:
-
-- **Two loops fight.** Git says `replicas: 4`, the autoscaler says 9, and self-heal puts it back to 4. [Leave `replicas` out](https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/) of the file if an autoscaler owns it.
-- **`rollout undo` does not last.** Go back with `git revert`.
-- **The tag `latest`.** Git stays the same while the image changes, so git no longer says what runs. Write an exact version, for the model too.
 - **Secrets.** They do not belong in git. Lesson [9.24](24-storage-in-kubernetes.md) shows where they go.
-
-For one service and one person, `kubectl diff` and `kubectl apply` from a clean copy of the repository are enough. GitOps pays off when several people or several clusters must stay equal.
+</details>
 
 ## 6. Where does the model file come from?
 
@@ -249,11 +254,40 @@ What it costs you: another system to install, update and understand. When a pod 
 | One to a few models, one team | a plain Deployment |
 | A language model on your own GPUs | a plain Deployment that runs vLLM |
 | Many models, many teams, the same YAML copied again and again | KServe |
+| A language model on many pods, long shared prompts | section 8 |
 | No other reason to run a cluster | a managed endpoint, lesson [9.31](../advanced/31-managed-endpoints.md) |
 
 The sign for KServe is repetition, not size. If you maintain one good Deployment file, you do not need a system that writes such files.
 
-## 8. The experiment: what does each probe save?
+## 8. When one Service is not clever enough
+
+Four pods run the same language model. A Service sends each request to any of them. Why is that a waste?
+
+**The waste, by hand.** (Example numbers, ours.) A conversation has 6,000 tokens of history and a new question of 200. The pod that answered last time still holds the history in its **prefix cache** (lesson [6.29](../../06-llms-from-scratch/intermediate/29-serving-internals.md)), so it reads 200 tokens. Any other pod reads 6,200, which is 31 times more. A blind choice hits the right pod one time in four:
+
+$$
+0.25 \times 200 + 0.75 \times 6{,}200 = 4{,}700 \text{ tokens on average}
+$$
+
+**A door that knows the pods.** The [Gateway API Inference Extension](https://gateway-api-inference-extension.sigs.k8s.io/) adds two parts to the gateway of section 5. An **InferencePool** names the pods that serve one model. An **Endpoint Picker** scores them: who has the beginning of this prompt, and whose queue is short? The gateway sends the request to the winner.
+
+![A gateway asks an endpoint picker for the best pod; prefill pods read long prompts and hand the keys and values to decode pods, which write the answer](../images/llm-on-kubernetes.svg)
+
+The red box is what a plain Service does not have: it knows what each pod has read and how long its queue is. It can know this [in two ways](https://github.com/llm-d/llm-d/blob/main/docs/architecture/kv-management/prefix-cache-aware-routing.md). It remembers which pod it sent each beginning to, which is simple and sometimes out of date. Or the pods report every change in their caches. A pod can also [move old keys and values](https://github.com/llm-d/llm-d/blob/main/docs/architecture/kv-management/kv-offloader.md) from the GPU to CPU memory or a disk, so that a history stays useful for longer.
+
+**Reading and writing apart.** Reading a prompt is limited by the GPU's computing units, writing by its memory. So there can be two kinds of pods, the dashed part of the picture. The picker chooses the writing (**decode**) pod first. Only if [a large part of the prompt is not in that pod's cache](https://github.com/llm-d/llm-d/blob/main/docs/architecture/disaggregation/pd-disaggregation.md) does it add a reading (**prefill**) pod, whose keys and values then travel to the decode pod. That needs a very fast network between the machines. Lesson [11.16](../../11-system-design/intermediate/16-design-chat-service.md) does the sums for a chat service. There, the split needs 25 GPUs instead of 22.
+
+**A model that needs several machines.** Then the unit is not a pod but a group: one leader and its workers. [**LeaderWorkerSet**](https://lws.sigs.k8s.io/docs/overview/) creates, scales and updates such a group as one. Restarting the whole group when one pod fails is a switch that you must set.
+
+**Scaling.** GPU use says little here. Count the requests that wait plus those that run (section 3 of lesson [9.21](21-autoscaling.md)). The picker sees both.
+
+**Who puts it together?** [**llm-d**](https://llm-d.ai/docs/architecture) is an open project that joins these parts around servers such as vLLM (version 1.1.0, checked on 25 December 2026). KServe offers them as [`LLMInferenceService`](https://kserve.github.io/website/docs/model-serving/generative-inference/llmisvc/llmisvc-overview), while `InferenceService` stays the object for ordinary models.
+
+**When not.** With one or two pods, or short prompts without a shared beginning, a plain Service is enough. Every part here is one more that can fail. First measure the share of prompt tokens that come from the cache (lesson [7.18](../../07-llm-applications/intermediate/18-serving-and-cost.md)).
+
+**How it breaks.** Everybody shares the same long beginning, so the picker sends everybody to one pod. That pod is now the busy one, while the others rest. So the score must also count the queue.
+
+## 9. The experiment: what does each probe save?
 
 `rolling_update` replaces 4 pods under 50 requests per second, second by second. Every setting adds one part to the one before it:
 
@@ -276,16 +310,23 @@ Requests go to pods that *count*. They succeed at pods that are *loaded* and sti
 
 There is nothing random in this model, so one run per setting is enough. It is also why you must not read it as a prediction for your cluster: it checks your reasoning, not your network. Write down your four predictions first. All the sums are in sections 1 and 3.
 
-> Run it yourself: `python code/probes_lab.py`, then with `--load 20`, then with `--notice 0`
+> Run it yourself: `python code/probes_lab.py`, then with `--load 20`
 
 How to read it:
 
 - **Setting 2 needs two numbers.** It may lose nothing and still be a failure. Look at whether the update ever completes, and why the old pods saved you. What if there had been no old pods?
 - **Setting 3 against your 80.** If they differ, find out how many pods shared the traffic in each second.
 - **With `--load 20`**, compare 2 and 3. If they are equal, the startup probe brought nothing for this model. It is insurance for the next, larger one.
-- **With `--notice 0`**, draining should bring nothing. Real routers are never that fast.
 
-## 9. The lab: break it and repair it
+<details>
+<summary>Go deeper: routers that notice at once</summary>
+
+> Run it yourself: `python code/probes_lab.py --notice 0`
+
+- **With `--notice 0`**, draining should bring nothing. Real routers are never that fast.
+</details>
+
+## 10. The lab: break it and repair it
 
 **What this can cost:** nothing. It runs in Docker on your computer. `kubectl config current-context` must say `kind-serve`, not a cloud cluster.
 
@@ -393,7 +434,7 @@ kind get clusters
 
 The list must not contain `serve`.
 
-## 10. Where it breaks
+## 11. Where it breaks
 
 **Ready, and wrong.** A probe says that the model is loaded. It does not say that the answers are good. A file with the wrong model passes every check in this lesson. Send a few known rows after each update, and compare.
 
@@ -456,6 +497,7 @@ The eviction is refused, again and again. The machine cannot be emptied until so
 - Replicas split traffic roughly. Gateway API weights split it exactly, and take it back quickly.
 - With GitOps, a loop in the cluster follows git. A change by hand is undone, and going back is a commit.
 - Start with a plain Deployment. Add KServe when you copy the same file for many models.
+- Language models want a door that knows which pod has read the prompt before. For a few pods, a plain Service is enough.
 
 **Next: [9.24 Storage and Secrets in Kubernetes](24-storage-in-kubernetes.md).** The service runs and survives its updates. But a new pod starts with an empty disk, and it needs its weights and its keys from somewhere.
 
