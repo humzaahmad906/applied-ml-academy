@@ -206,7 +206,7 @@ Open `transformer/config.json` on the model page and look for the block counts:
 | [Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/blob/main/transformer/config.json) | `n_layers: 30`, `n_refiner_layers: 2` | one list of shared blocks, with two small blocks before it for each kind |
 | [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/blob/main/transformer/config.json) | `num_layers: 5`, `num_single_layers: 20` | two lists: first 5 blocks with two streams, then 20 with one |
 
-So one list of blocks means one stream, and two lists mean a mixture.
+Two lists mean a mixture. One list only says that all its blocks have the same design, not which design. The [code for Stable Diffusion 3](https://github.com/huggingface/diffusers/blob/main/src/diffusers/models/transformers/transformer_sd3.py) also has a single count, `num_layers`, and yet each block has two streams. So with one list, take the `_class_name` from the top of the file, find that class in `diffusers`, and look at the block it uses.
 
 Which is better? You cannot tell from two finished models: they differ in data, size and text encoder at the same time. Ask for a comparison in which only the block changes.
 
@@ -225,15 +225,15 @@ Adding inputs became easier. To edit a photo, put its tokens into the row as wel
 
 **The task** is our poster in small. The "latent" has 8 x 8 cells with 3 numbers each. It holds one coloured square in the left half and another in the right half, always in two different colours out of four. The prompt has four tokens, such as "red left blue right" or "blue right red left". Half of the prompts name the right side first, so the model cannot learn that the first colour belongs on the left. It must connect each colour with its place.
 
-**What is compared.** Two small diffusion transformers with three blocks each. One uses cross-attention followed by the `DiTBlock` of section 3. The other uses the `JointBlock`. Both are trained as flow models on the same examples in the same order.
+**What is compared.** Two small diffusion transformers with three blocks each. One uses cross-attention followed by the `DiTBlock` of section 3 (the left panel in section 4 has the two attentions in the other order). The other uses the `JointBlock`. Both are trained as flow models on the same examples in the same order.
 
 **Keeping it honest.**
 
 - A joint block of the same width has more weights. So the widths differ, 64 against 50, and the two models have about the same number of weights.
-- Both draw from the same starting noise and for the same 1,000 prompts, which were not used in training.
+- Both draw 1,000 pictures from the same starting noise and for the same prompts. There are only 24 different prompts: 12 pairs of colours, each said in two orders. Training shows all of them. So the test asks whether a model obeys a prompt that it knows, from new noise. It does not ask whether it understands a new prompt.
 - There are three training seeds. Compare seed by seed.
 - Each model is scored three times, after a third, two thirds and all of its updates. So you see which one learns the places first, not only who arrives.
-- The vectors for the word order start as large as the word vectors. If they start much smaller, the model hardly sees the order, and both designs stay at half right, half swapped.
+- The vectors for the word order start as large as the word vectors. If they start much smaller, the model hardly sees the order, and both designs can stay at half right, half swapped.
 - The reader that names the colours in a drawing is tested first on real examples, where it must be right every time.
 
 **The two scores.** *Both right* is the share of pictures with both colours in the right place. *Swapped* is the share with both colours exchanged. A drawing with two random colours gets $\frac14 \times \frac14 = 6\%$ in each.
@@ -295,7 +295,7 @@ It has more tokens, from smaller patches or a larger picture. The weights are us
 - A diffusion transformer is a ViT on latent patches. Each token ends as a guess for its own patch.
 - Time and class become a shift, a stretch and a gate in each half of each block. The gates start at 0, so the network starts by changing nothing.
 - This steering cost a third of the weights in DiT-XL. Later models share a part of it.
-- Text can be asked (cross-attention), can join the row with its own weights (two streams), or can share all weights (one stream). The block counts in the configuration show which.
+- Text can be asked (cross-attention), can join the row with its own weights (two streams), or can share all weights (one stream). The configuration shows the block counts and the name of the class, and the code of that class shows which.
 
 **Next: [5.41 Image and Video Generation Today](41-image-and-video-generation.md).** The method works, and it is slow. We see how current models need only a few steps, follow instructions, and make video.
 
