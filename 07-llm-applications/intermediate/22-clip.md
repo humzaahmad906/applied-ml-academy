@@ -9,12 +9,12 @@ By the end you will be able to:
 - label images with no training examples, and test label wordings fairly
 - show with numbers where CLIP fails: counting, left and right, and small text
 
-**You need:** lesson 7.7, and basic PyTorch. **Time:** about 2.5 hours with the lab.
+**You need:** lesson [7.7](../beginner/07-embeddings.md) **with its optional section 3** (the loss, the temperature and the gradient). For sections 3 and 4 also basic PyTorch (lessons [5.5](../../05-deep-learning-vision-rl/beginner/05-tensors-and-shapes.md) and [5.6](../../05-deep-learning-vision-rl/beginner/06-training-loop.md)). You can leave out those two sections: the lessons after this one do not need them. **Time:** about 2.5 hours with the lab.
 
 Every number here comes from [`code/clip_lab.py`](../code/clip_lab.py). The raw output is in [`code/results/clip_lab.txt`](../code/results/clip_lab.txt).
 
 ```bash
-pip install torch transformers pillow numpy pyarrow matplotlib
+uv pip install torch transformers pillow numpy pyarrow matplotlib
 python code/clip_lab.py toy     # sections 2 to 4, no downloads
 python code/clip_lab.py         # everything, downloads about 1.7 GB
 ```
