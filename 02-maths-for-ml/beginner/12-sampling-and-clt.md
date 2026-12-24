@@ -134,6 +134,8 @@ What do we gain? A normal variable is within 1.96 standard deviations of its mea
 
 ### Why the starting shape is forgotten
 
+> Optional, go deeper: the paragraph that starts with "Now add $n$ independent values". Read the definition of skewness before it and the formula after it. Section 5 uses both.
+
 A full proof needs more tools than we have, but one step shows how it works. Measure how lopsided a distribution is with its **skewness**:
 
 $$
