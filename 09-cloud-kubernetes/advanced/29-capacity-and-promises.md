@@ -69,7 +69,7 @@ You could hope to start a new node in another zone. But everybody else does the 
 
 Four nodes cost more than three and are no safer. Five are enough today.
 
-In code, with nodes spread as evenly as possible:
+In code:
 
 ```python
 def spread(nodes, zones):
@@ -85,7 +85,7 @@ def left_after_zone(nodes, zones):
 
 At an example price of \$0.10 an hour, one node costs \$73 a month. Two more nodes cost \$146, and three cost \$219. That is the price of surviving a lost zone.
 
-Is it worth it? Suppose a zone is away for 4 hours in a year, at busy times. Five nodes cost $12 \times 146 = 1{,}752$ dollars more each year than three. So they pay if an hour of a half-working shop costs more than $1{,}752 / 4 = 438$ dollars. An internal tool that colleagues can miss for a morning may be below that. Then write down "we do not survive the loss of a zone", and let its owner sign it. That is a good plan too.
+Is it worth it? Suppose a zone is away for 4 hours in a year, at busy times. Five nodes cost $12 \times 146 = 1{,}752$ dollars more each year than three. So they pay if an hour of a half-working shop costs more than $1{,}752 / 4 = 438$ dollars. An internal tool that colleagues can miss for a morning may be below that. Then write down "we do not survive the loss of a zone", and let its owner sign it.
 
 ### Room is not the same as pods
 
@@ -250,7 +250,7 @@ It first checks the hand sums of this lesson, then prints the page for the examp
 Change one thing at a time: `--nodes 5`, `--growth 0.03`, `--lead 3`. How to read it:
 
 - **The first limit does not move when you add nodes.** Then nodes are the wrong purchase.
-- **"Late by" appears.** The order date has passed. You need a way around: a smaller promise, less work for each request, or work that can wait in a queue.
+- **"Late by" appears.** You need a way around: a smaller promise, less work for each request, or work that can wait in a queue.
 
 Then open the file. `MINE` is an empty dictionary, and what you write there replaces the example. Start with `MINE = {"connections_per_pod": 2}`. The first limit should become 168, for two reasons at once. Then put in your own numbers.
 
@@ -289,7 +289,7 @@ docker compose down -v
 
 ### Part 3. A page for Project 4
 
-Fill in the page of section 8 for the cluster of lesson [9.27](../intermediate/27-project-train-and-serve.md), or for a service at work. The stated load there is 20 requests a second. Find at least five limits, and look for one that no chart shows. For each line write *measured*, *looked up* or *guessed*.
+Fill in the page of section 8 for the cluster of lesson [9.27](../intermediate/27-project-train-and-serve.md), or for a service at work. The stated load there is 20 requests a second. Find at least five limits. For each line write *measured*, *looked up* or *guessed*.
 
 ## 10. Where it breaks
 
