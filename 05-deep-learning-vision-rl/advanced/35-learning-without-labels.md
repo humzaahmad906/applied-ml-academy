@@ -192,6 +192,10 @@ Lesson 5.25 introduced the **masked autoencoder** ([MAE](https://arxiv.org/abs/2
 
 **Why is it cheap?** The large encoder sees only visible patches. *By hand:* of 196 patches, 49 remain. The pairs in attention fall from $196^2 = 38{,}416$ to $49^2 = 2{,}401$, which is 16 times fewer.
 
+![A masked autoencoder: 49 of 196 patches go through a large encoder. A small decoder gets them together with 147 placeholders and rebuilds the picture. The error counts only on hidden patches.](../images/masked-autoencoder.svg)
+
+The large box sees a quarter of the picture, and it is the only part you keep. The decoder is small and is thrown away after training.
+
 ```python
 def random_masking(tokens, hidden_share=0.75):
     b, n, d = tokens.shape

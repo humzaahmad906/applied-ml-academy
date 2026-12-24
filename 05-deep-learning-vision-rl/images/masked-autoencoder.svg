@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A masked autoencoder: 49 of 196 patches go through a large encoder. A small decoder gets them together with 147 placeholders and rebuilds the picture. The error counts only on hidden patches.">
+<defs><marker id="g" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#475569"/></marker><marker id="r" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#be123c"/></marker><marker id="b" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#1d4ed8"/></marker></defs>
+<rect width="860" height="300" fill="#ffffff"/>
+<rect x="15" y="85" width="24" height="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="41" y="85" width="24" height="24" fill="#94a3b8" stroke="#64748b" stroke-width="1.2"/>
+<rect x="67" y="85" width="24" height="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="93" y="85" width="24" height="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="15" y="111" width="24" height="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="41" y="111" width="24" height="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="67" y="111" width="24" height="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="93" y="111" width="24" height="24" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="137" width="24" height="24" fill="#64748b" stroke="#64748b" stroke-width="1.2"/>
+<rect x="41" y="137" width="24" height="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="67" y="137" width="24" height="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="93" y="137" width="24" height="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="15" y="163" width="24" height="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="41" y="163" width="24" height="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="67" y="163" width="24" height="24" fill="#94a3b8" stroke="#64748b" stroke-width="1.2"/>
+<rect x="93" y="163" width="24" height="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="66" y="210" font-size="13" text-anchor="middle" fill="#0f172a">196 patches,</text>
+<text x="66" y="227" font-size="13" text-anchor="middle" fill="#0f172a">147 hidden</text>
+<path d="M122,136 L148,136" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="153" y="85" width="24" height="24" fill="#94a3b8" stroke="#64748b" stroke-width="1.2"/>
+<rect x="153" y="111" width="24" height="24" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+<rect x="153" y="137" width="24" height="24" fill="#64748b" stroke="#64748b" stroke-width="1.2"/>
+<rect x="153" y="163" width="24" height="24" fill="#94a3b8" stroke="#64748b" stroke-width="1.2"/>
+<text x="165" y="210" font-size="13" text-anchor="middle" fill="#0f172a">49</text>
+<text x="165" y="227" font-size="13" text-anchor="middle" fill="#0f172a">visible</text>
+<path d="M181,136 L207,136" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="211" y="45" width="130" height="182" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="276" y="141" font-size="14" text-anchor="middle" fill="#0f172a">large encoder</text>
+<path d="M341,136 L371,136" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="376" y="85" width="24" height="24" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+<rect x="402" y="85" width="24" height="24" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2"/>
+<rect x="428" y="85" width="24" height="24" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+<rect x="454" y="85" width="24" height="24" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+<rect x="376" y="111" width="24" height="24" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+<rect x="402" y="111" width="24" height="24" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+<rect x="428" y="111" width="24" height="24" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+<rect x="454" y="111" width="24" height="24" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2"/>
+<rect x="376" y="137" width="24" height="24" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2"/>
+<rect x="402" y="137" width="24" height="24" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+<rect x="428" y="137" width="24" height="24" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+<rect x="454" y="137" width="24" height="24" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+<rect x="376" y="163" width="24" height="24" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+<rect x="402" y="163" width="24" height="24" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+<rect x="428" y="163" width="24" height="24" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2"/>
+<rect x="454" y="163" width="24" height="24" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+<text x="427" y="51" font-size="13" text-anchor="middle" fill="#1d4ed8">49 vectors</text>
+<text x="427" y="70" font-size="13" text-anchor="middle" fill="#1d4ed8">in their places</text>
+<text x="427" y="210" font-size="13" text-anchor="middle" fill="#b45309">147 times the same</text>
+<text x="427" y="227" font-size="13" text-anchor="middle" fill="#b45309">“hidden” vector</text>
+<path d="M483,136 L511,136" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="515" y="106" width="80" height="60" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="555" y="132.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">small</text>
+<text x="555" y="149.5" font-size="13" text-anchor="middle" fill="#0f172a">decoder</text>
+<path d="M595,136 L621,136" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="626" y="85" width="24" height="24" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+<rect x="652" y="85" width="24" height="24" fill="#94a3b8" stroke="#64748b" stroke-width="1.2"/>
+<rect x="678" y="85" width="24" height="24" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+<rect x="704" y="85" width="24" height="24" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+<rect x="626" y="111" width="24" height="24" fill="#94a3b8" stroke="#64748b" stroke-width="1.2"/>
+<rect x="652" y="111" width="24" height="24" fill="#64748b" stroke="#64748b" stroke-width="1.2"/>
+<rect x="678" y="111" width="24" height="24" fill="#94a3b8" stroke="#64748b" stroke-width="1.2"/>
+<rect x="704" y="111" width="24" height="24" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+<rect x="626" y="137" width="24" height="24" fill="#64748b" stroke="#64748b" stroke-width="1.2"/>
+<rect x="652" y="137" width="24" height="24" fill="#475569" stroke="#64748b" stroke-width="1.2"/>
+<rect x="678" y="137" width="24" height="24" fill="#64748b" stroke="#64748b" stroke-width="1.2"/>
+<rect x="704" y="137" width="24" height="24" fill="#94a3b8" stroke="#64748b" stroke-width="1.2"/>
+<rect x="626" y="163" width="24" height="24" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+<rect x="652" y="163" width="24" height="24" fill="#64748b" stroke="#64748b" stroke-width="1.2"/>
+<rect x="678" y="163" width="24" height="24" fill="#94a3b8" stroke="#64748b" stroke-width="1.2"/>
+<rect x="704" y="163" width="24" height="24" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+<text x="677" y="210" font-size="13" text-anchor="middle" fill="#0f172a">196 rebuilt</text>
+<text x="677" y="227" font-size="13" text-anchor="middle" fill="#0f172a">patches</text>
+<path d="M733,136 L759,136" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="763" y="91" width="85" height="90" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="805.5" y="115.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">error</text>
+<text x="805.5" y="132.5" font-size="13" text-anchor="middle" fill="#0f172a">on hidden</text>
+<text x="805.5" y="149.5" font-size="13" text-anchor="middle" fill="#0f172a">patches</text>
+<text x="805.5" y="166.5" font-size="13" text-anchor="middle" fill="#0f172a">only</text>
+<path d="M515,248 L515,256 L848,256 L848,248" fill="none" stroke="#475569" stroke-width="1.6"/>
+<text x="681" y="276" font-size="14" text-anchor="middle" fill="#0f172a">thrown away after training</text>
+<path d="M211,248 L211,256 L341,256 L341,248" fill="none" stroke="#475569" stroke-width="1.6"/>
+<text x="276" y="276" font-size="14" text-anchor="middle" fill="#0f172a">what you keep</text>
+</svg>
