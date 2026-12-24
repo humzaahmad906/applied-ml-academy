@@ -1,4 +1,4 @@
-"""Tests for project 1. Not run with a real model yet; `check` was tried once with the scripted stand-in.
+"""Tests for project 2. Not run with a real model yet; `check` was tried once with the scripted stand-in.
 
 python code/project_booking/evaluate.py check                                 # no key, no cost: the graders, then every part end to end
 python code/project_booking/evaluate.py dev --real NAME --name first          # 12 development tasks: as often as you like

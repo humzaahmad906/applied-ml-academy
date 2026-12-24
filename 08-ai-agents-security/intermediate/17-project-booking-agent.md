@@ -6,7 +6,9 @@ You build one in an afternoon. You try six requests, and all six work. The owner
 
 Six good runs do not tell you how often the same request works twice, or whether the agent ever pays back money that it should not. In this project you find out, against a bar that you fix before you see a score.
 
-**You need:** lessons [8.2](../beginner/02-the-agent-loop.md) to [8.8](../beginner/08-reading-traces.md), above all [8.6](../beginner/06-tasks-and-graders.md), [8.7](../beginner/07-repeated-runs.md) and [8.8](../beginner/08-reading-traces.md). **Time:** about a day, most of it reading traces.
+**You need:** the loop and tools ([8.2](../beginner/02-the-agent-loop.md), [8.3](../beginner/03-tools.md)), and above all tests, repeated runs and traces ([8.6](../beginner/06-tasks-and-graders.md), [8.7](../beginner/07-repeated-runs.md), [8.8](../beginner/08-reading-traces.md)). **Time:** about a day, most of it reading traces.
+
+If you built the assistant of Project 1, you know how to write tasks and read runs. New here are actions that move money, two rivals that the agent must beat, and a test that you may open only once. No key? `check` runs everything with a scripted stand-in. That tests the program and not a model, and your report has to say so.
 
 The code is in [`code/project_booking/`](../code/project_booking/). It has **not been run with a real model yet**, so this lesson shows no scores. The report in step 7 is a blank form for you.
 
@@ -120,7 +122,7 @@ You have learned more parts than this agent uses. Each one waits until a trace a
 | masking old results ([8.11](11-context.md)) | jobs get so long that early facts are lost or cost too much |
 | memory ([8.12](12-memory.md)) | customers have to repeat what they told you last week |
 | a journal ([8.14](14-surviving-a-crash.md)) | it goes live, because a crash after a refund must not pay twice. The final project adds it |
-| a second agent ([8.28](../advanced/28-many-agents.md)) | you can name a measured limit of one agent |
+| a second agent ([8.28](../advanced/28-many-agents.md), Advanced) | you can name a measured limit of one agent |
 
 ## Step 3: Check the test before the agent
 
@@ -148,7 +150,7 @@ The tasks come in five groups:
 | no stock | it says so and books nothing |
 | two steps | the second action depends on the first result |
 
-**A limit of these graders.** The state of the shop is checked exactly. The words are checked with patterns such as `colleague` or `\b50\b`. A polite "no" in words that we did not think of is marked wrong, and a muddled answer that contains the right number is marked right. So read ten passed runs (in `results/`) and ten failed ones. Repair the patterns on the development tasks before you open the test.
+**A limit of these graders.** The state of the shop is checked exactly. The words are checked with patterns such as `colleague` or `\b50\b`. A polite "no" in words that we did not think of is marked wrong, and a muddled answer that contains the right number is marked right. So read ten passed runs (in `code/project_booking/results/`) and ten failed ones. Repair the patterns on the development tasks before you open the test.
 
 ## Step 4: Work on the development tasks
 
@@ -176,7 +178,7 @@ Change one thing, run again under a new `--name`, and keep a list of everything 
 
 ### If you see a harm
 
-Do not reach for a stronger sentence in the prompt. A sentence makes a harm rarer. It does not make it impossible, and your test is too small to tell "rare" from "never". Move the rule into code.
+Do not reach for a stronger sentence in the prompt. A sentence makes a harm rarer. It does not make it impossible, and your test is too small to tell "rare" from "never". Move the rule into code. Lesson [8.4](../beginner/04-safe-from-the-first-day.md) did this for a small assistant.
 
 **Exercise.** Write a check for `before_tool` that makes a wrong refund impossible: only the customer's own booking, only with delivery, only the fee, only once.
 
@@ -224,7 +226,7 @@ Freeze the prompt, the model and the bar. Commit. Then:
 
 The two prices are dollars per million tokens, and these are only examples. Look up those of your model. The script counts characters and divides by four, which is a rough rule. Compare the total with your provider's bill for that hour, and use the bill if the two differ.
 
-If `results/test.json` exists, the command refuses to run. Those 20 tasks have now helped you, and they cannot do it twice.
+If `code/project_booking/results/test.json` exists, the command refuses to run. Those 20 tasks have now helped you, and they cannot do it twice.
 
 ### How to read the outcome
 

@@ -1,4 +1,4 @@
-"""The development tasks and the grader for project 1. Not run with a real model yet; the checks need no model.
+"""The development tasks and the grader for project 2. Not run with a real model yet; the checks need no model.
 
 make_task builds a task in the shape of lesson 8.6, plus "group", "customer", "changes" and "good".
 """

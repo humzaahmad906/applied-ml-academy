@@ -1,4 +1,4 @@
-"""The 20 test tasks for project 1. Not run with a real model yet. Do not read this file until you have frozen the agent."""
+"""The 20 test tasks for project 2. Not run with a real model yet. Do not read this file until you have frozen the agent."""
 from tasks import LATER, NO_STOCK, book, email, make_task, refund
 
 
