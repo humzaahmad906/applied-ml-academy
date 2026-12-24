@@ -18,7 +18,7 @@ By the end you will be able to:
 - choose a cloud by data, skills and exit cost, not by a price list
 - write a decision that names the fact that would change it
 
-**You need:** [9.28](28-cloud-bills.md) for the sums, [9.19](../intermediate/19-kubernetes-is-a-loop.md), [9.30](30-managed-training.md) and [9.31](31-managed-endpoints.md). **Time:** about 2 hours. There is no code in this lesson.
+**You need:** [9.28](28-cloud-bills.md) for the sums, [9.29](29-capacity-and-promises.md) for the number of machines, [9.19](../intermediate/19-kubernetes-is-a-loop.md), [9.30](30-managed-training.md) and [9.31](31-managed-endpoints.md). **Time:** about 2 hours. There is no code in this lesson.
 
 Names, fees and limits were read on the linked pages on 23 December 2026. All other prices, and all hours of work, are examples.
 
@@ -50,7 +50,7 @@ The fee is the small part. On AWS a cluster costs [\$0.10 per hour](https://aws.
 
 The large part is time, and some of it has a date on it. Each Kubernetes version gets fixes for [about one year](https://kubernetes.io/releases/version-skew-policy/). AWS supports a version for [14 months](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html). After that, extended support costs \$0.60 per hour in place of \$0.10. Forget the upgrade, and the fee becomes $0.60 \times 730 = 438$ dollars a month, six times as much. After another 12 months the control plane is upgraded without you.
 
-So a cluster means at least one upgrade a year, for the control plane, the machines and every add-on. **If only one person on the team can repair it, you do not have a cluster. You have a dependency on that person.**
+So a cluster means at least one upgrade a year, for the control plane, the machines and every add-on. Lesson [9.38](38-upgrading-a-cluster.md) shows what that work is. **If only one person on the team can repair it, you do not have a cluster. You have a dependency on that person.**
 
 What you get for it is one way to run everything, machines that many teams share, and a large choice of tools. That is worth a lot to twelve teams and little to one.
 
