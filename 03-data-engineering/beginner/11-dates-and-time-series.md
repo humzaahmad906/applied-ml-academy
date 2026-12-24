@@ -277,7 +277,7 @@ Filling a gap with the day before (`ffill`) is a third choice. It suits a **leve
 
 ## 9. The lab
 
-> Run it yourself: `cd 03-data-engineering/code && python dates_lab.py`
+> Run it yourself: `python code/dates_lab.py` (from the folder `03-data-engineering/`)
 
 It uses the paid orders of `make_shop` for 2026. Each part compares two ways to answer one question.
 
