@@ -213,7 +213,7 @@ In a seventh case the SQL is fine and one raw order arrives twice.
 
 Four checks compete: `unique` and `not_null` on every key (the baseline), the reconciling test, and the unit tests. The data is the small shop, then the generated shop with 5,000 orders.
 
-> Run it yourself: `python models_lab.py`
+> Run it yourself: `python code/models_lab.py`
 
 How to read it:
 

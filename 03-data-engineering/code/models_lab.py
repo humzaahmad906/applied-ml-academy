@@ -1,6 +1,6 @@
 """Lesson 3.20: a small runner for SQL models, with tests. Run at full size on 23 December 2026; the lesson quotes no results.
 
-Run from the code/ folder:  python models_lab.py
+Run from 03-data-engineering/:  python code/models_lab.py
 """
 import re
 import sqlite3
