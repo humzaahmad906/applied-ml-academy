@@ -133,6 +133,10 @@ def forward(self, x):
 
 `self.attn` is PyTorch's `nn.MultiheadAttention` with `batch_first=True`. Without that flag it expects the tokens on the first axis and the batch on the second. The shapes `(B, tokens, dim)` would still fit, and the pictures of a batch would quietly look at each other. `need_weights=False` lets PyTorch use its faster attention code.
 
+![One block: norm, attention, addition, then norm, MLP, addition](../images/vit-block.svg)
+
+Blue is the only place where patches exchange anything; the thick line carries the tokens past both halves.
+
 **From tokens to one answer.** We take the mean over all tokens and apply a linear layer. The original ViT does it differently. It adds one more learned token, the **class token**, which belongs to no patch. It collects information in every block, and only its final vector is used. The paper reports that both ways work about equally well, but that they needed different learning rates. We use the mean because it is simpler.
 
 **Count the weights.** Our model has patches of 4 x 4 on 28 x 28 grey pictures, so 49 tokens, each of size 64, and 4 blocks:
@@ -167,6 +171,10 @@ And coarse patches hurt small things. With patches of 16, a sign that is 10 pixe
 
 One way out is the [Swin Transformer](https://arxiv.org/abs/2103.14030). Tokens look only at tokens in the same window, and the windows shift between layers so that information can cross over. The cost then grows in step with the size of the picture, not with its square. In other words, it puts some of the CNN's habits back.
 
+![A token looks at all 64 tokens, at the 16 of its window, and at 16 others after the windows move](../images/swin-windows.svg)
+
+Follow the blue area: after two layers, news has crossed the old window lines. In the drawing a token compares itself with the 16 tokens of its window and not with 64, and the moved windows of the next layer join what the first ones had cut.
+
 ## 7. What a CNN knows before it has seen any data
 
 A convolution has two assumptions built in:
@@ -183,7 +191,7 @@ So you would expect the CNN to win with few pictures, because its assumptions re
 Three warnings before you turn that into a rule:
 
 1. **It depends on how you train.** [A later study](https://arxiv.org/abs/2106.10270) found that stronger augmentation and regularisation, with more computing, can match the effect of about ten times more data.
-2. **The CNN moved too.** [ConvNeXt](https://arxiv.org/abs/2201.03545) took a ResNet, borrowed design choices from transformers one at a time, and reported results that compete with Swin.
+2. **The CNN moved too.** [ConvNeXt](https://arxiv.org/abs/2201.03545) took a ResNet, borrowed design choices from transformers one at a time, and reported results that compete with Swin (its block is drawn in lesson [5.19](19-residual-networks.md)).
 3. **It is about training from zero.** Most people start from pretrained weights. Then the data that matters most is the data of the pretraining.
 
 ### Pretraining without labels
