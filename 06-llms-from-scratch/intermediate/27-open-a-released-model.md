@@ -308,7 +308,7 @@ The conversion to fp32 is exact, so both sides have identical weights and the re
 - Refuse config keys that you do not know, and never hide missing names with `strict=False`.
 - Climb the ladder (embedding, blocks, scores, tokens) against code you did not write, and stop at the first rung that fails. Plant a bug to prove that the test can fail.
 
-**Next: [6.28 Quantised Inference](28-quantised-inference.md).** The released model runs, and it matches. Now we make its weights smaller and see what that costs.
+**Next: [NEW-1 What Changed Since GPT-2](NEW-1-what-changed-since-gpt-2.md).** SmolLM2 was built like our own model. Many others are not. Next: six models on one drawing, and how to see in their files what is different.
 
 ## Further reading
 
