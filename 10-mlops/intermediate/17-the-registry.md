@@ -109,6 +109,10 @@ Our example has five moves, one of them an undo:
 
 **What if we undo now?** The top, 4, goes, and we are back at 2. Not at 3, although 3 was released just before 4. Version 3 was taken off for a reason, and the stack remembers that. One more undo gives 1. We never land on a version that somebody has already rejected.
 
+![Four model versions that never change, and the alias champion that points at version 4. A list of five moves, one of them an undo, says how it got there. The Monday job asks for the alias once.](../images/versions-and-alias.svg)
+
+Only the yellow label moves: the versions and the history stay as they are.
+
 The undo itself is a new line in the history. Nothing is erased. So the history can also answer "why did we leave version 3?".
 
 ### What this does not answer

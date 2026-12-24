@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 370" width="860" height="370" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Four model versions that never change, and the alias champion that points at version 4. A list of five moves, one of them an undo, says how it got there. The Monday job asks for the alias once.">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="860" height="370" fill="#ffffff"/>
+  <rect x="132" y="24" width="500" height="118" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="144" y="62" width="110" height="62" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <rect x="266" y="62" width="110" height="62" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <rect x="388" y="62" width="110" height="62" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <rect x="510" y="62" width="110" height="62" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <rect x="16" y="66" width="86" height="54" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="510" y="192" width="110" height="46" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="748" y="188" width="100" height="54" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="16" y="296" width="122" height="54" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <rect x="138" y="296" width="122" height="54" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <rect x="260" y="296" width="122" height="54" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <rect x="382" y="296" width="122" height="54" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+  <rect x="504" y="296" width="122" height="54" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <polyline points="102,93 131,93" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="565,192 565,125" fill="none" stroke="#475569" stroke-width="2.4" marker-end="url(#a)"/>
+  <polyline points="510,214 199,125" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <polyline points="510,214 321,125" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <polyline points="510,214 443,125" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <polyline points="748,215 621,215" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="798,188 798,93 621,93" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="565,296 565,239" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="144" y="45" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">Versions: never change</text>
+  <text x="199" y="98" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">version 1</text>
+  <text x="321" y="98" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">version 2</text>
+  <text x="443" y="89" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">version 3</text>
+  <text x="443" y="107" font-size="13" text-anchor="middle" fill="#475569">undone 5 Oct</text>
+  <text x="565" y="98" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">version 4</text>
+  <text x="59" y="98" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">training</text>
+  <text x="565" y="211" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">champion</text>
+  <text x="565" y="229" font-size="13" text-anchor="middle" fill="#475569">the alias</text>
+  <text x="250" y="214" font-size="13" text-anchor="middle" fill="#475569">dashed: where it pointed before</text>
+  <text x="798" y="220" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">Monday job</text>
+  <text x="684" y="207" font-size="13" text-anchor="middle" fill="#475569">asks once,</text>
+  <text x="684" y="232" font-size="13" text-anchor="middle" fill="#475569">at its start</text>
+  <text x="716" y="84" font-size="13" text-anchor="middle" fill="#475569">loads version 4</text>
+  <text x="16" y="282" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">History: only grows</text>
+  <text x="77" y="319" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">1: to 1</text>
+  <text x="77" y="337" font-size="13" text-anchor="middle" fill="#475569">5 Sept</text>
+  <text x="199" y="319" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">2: to 2</text>
+  <text x="199" y="337" font-size="13" text-anchor="middle" fill="#475569">19 Sept</text>
+  <text x="321" y="319" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">3: to 3</text>
+  <text x="321" y="337" font-size="13" text-anchor="middle" fill="#475569">3 Oct</text>
+  <text x="443" y="319" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">4: undo</text>
+  <text x="443" y="337" font-size="13" text-anchor="middle" fill="#475569">5 Oct, back to 2</text>
+  <text x="565" y="319" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">5: to 4</text>
+  <text x="565" y="337" font-size="13" text-anchor="middle" fill="#475569">24 Oct</text>
+  <text x="575" y="272" font-size="13" text-anchor="start" fill="#475569">the moves say where it points</text>
+</svg>
