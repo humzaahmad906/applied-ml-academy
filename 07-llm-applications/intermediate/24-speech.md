@@ -10,14 +10,14 @@ By the end of this lesson you will be able to:
 - score a transcript, and catch text that nobody said
 - explain how a computer speaks, what an audio token is, and what you need before you copy a voice
 
-**You need:** lessons [7.5](../beginner/05-build-the-test-first.md) and [7.23](23-inside-a-vlm.md). Cross-attention is in [7.40](../advanced/40-other-vlm-designs.md). **Time:** about 3 hours with the lab.
+**You need:** lessons [7.5](../beginner/05-build-the-test-first.md) and [7.23](23-inside-a-vlm.md). We explain cross-attention in section 5. **Time:** about 3 hours with the lab.
 
 This lesson is about the models. A product that listens and answers in real time is lesson [8.30](../../08-ai-agents-security/advanced/30-voice-agents.md).
 
 The lab is [`code/speech_lab.py`](../code/speech_lab.py). Its toy parts were checked on small inputs. The part with a real model has not been run yet, so there are no measured results here.
 
 ```bash
-pip install numpy torch transformers
+uv pip install numpy torch transformers
 python code/speech_lab.py sound
 ```
 
@@ -148,6 +148,8 @@ The **transducer** ([Graves, 2012](https://arxiv.org/abs/1211.3711)) repairs the
 ## 5. Encoder and decoder: Whisper
 
 We can also treat it as translation. An encoder reads all 1,500 vectors. A decoder writes text, token by token, and looks at the sound through cross-attention.
+
+In normal attention, each token looks back at the tokens before it, in the same text. In **cross-attention**, it looks at another list. The word being written asks a question (its query), each of the 1,500 sound vectors offers a key and a value, and the word takes a weighted mix of the values. Lesson [7.40](../advanced/40-other-vlm-designs.md) does the sum for pictures.
 
 The decoder is a language model that can hear. So it picks the word that fits the sentence. But **it can write a good sentence without any sound behind it.**
 
