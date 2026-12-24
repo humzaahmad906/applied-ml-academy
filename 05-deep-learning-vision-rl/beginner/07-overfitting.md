@@ -9,9 +9,11 @@ By the end you will be able to:
 - write dropout, and say what changes between training and use
 - choose a remedy, and test whether it helped
 
-**You need:** lesson 5.4 (a network for many classes) and lesson 5.15 (AdamW and weight decay). Splits come from lesson 4.3 (Splits and leakage). **Time:** about 3 hours with the lab.
+**You need:** lesson [5.4](04-many-classes.md) (a network for many classes) and lesson [5.6](06-training-loop.md) (the training loop). Splits come from lesson 4.3 (Splits and leakage). **Time:** about 3 hours with the lab.
 
-The code is [`code/overfitting_lab.py`](../code/overfitting_lab.py). It borrows its data loader, `fashion_loaders`, from lesson 5.6, where every line is explained.
+The lab trains with **AdamW**. That is Adam from lesson [2.21](../../02-maths-for-ml/intermediate/21-momentum-and-adam.md) with one addition: in each step it also makes every weight a little smaller. Section 4 shows what that does. Why the two parts are kept apart is the subject of lesson [5.15](../intermediate/15-optimisers.md).
+
+The code is [`code/overfitting_lab.py`](../code/overfitting_lab.py). Its data loader, `fashion_loaders`, is the one from lesson 5.6.
 
 ## 1. The problem: a network can memorise noise
 
@@ -180,7 +182,9 @@ The average of $\tilde h_i$ is $k \cdot h_i / k + (1-k) \cdot 0 = h_i$, so the n
 
 ![Dropout in training and in use](../images/dropout-train-and-use.svg)
 
-### What it does to the weights
+### What it does to the weights (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 For a single linear unit we can work it out. The output is $\sum_i w_i x_i m_i / k$. Its average is the normal output $\hat y$. The variance of $m_i/k$ is $k(1-k)/k^2 = (1-k)/k$. The average squared error is the squared error of the average plus the variance:
 
