@@ -37,24 +37,33 @@ def gke_pods(rate, cost_ms):
     return desired_replicas(LOW, busy, TARGET, LOW, HIGH)
 
 
-def run_items(rate, cost_ms, busy_hours):
-    """Upper bound: as if every instance had a request in work during every busy second."""
-    seconds = run_instances(rate, cost_ms) * busy_hours * 3600
+def run_bill(seconds, requests):
+    """Priced lines for instance-seconds and requests."""
     return [
         {"name": "run cpu", "unit_price": RUN_CPU, "units": seconds * INSTANCE["cpu"]},
         {"name": "run memory", "unit_price": RUN_MEMORY, "units": seconds * INSTANCE["memory"]},
-        {"name": "run requests", "unit_price": RUN_REQUEST, "units": rate * busy_hours * 3600},
+        {"name": "run requests", "unit_price": RUN_REQUEST, "units": requests},
     ]
+
+
+def gke_bill(pod_hours):
+    """Priced lines for one month of the cluster with this many pod-hours."""
+    return [
+        {"name": "gke fee", "unit_price": GKE_FEE, "units": HOURS_PER_MONTH},
+        {"name": "gke cpu", "unit_price": GKE_CPU, "units": pod_hours * POD["cpu"]},
+        {"name": "gke memory", "unit_price": GKE_MEMORY, "units": pod_hours * POD["memory"]},
+        {"name": "gke disk", "unit_price": GKE_DISK, "units": pod_hours * POD["disk"]},
+    ]
+
+
+def run_items(rate, cost_ms, busy_hours):
+    """Upper bound: as if every instance had a request in work during every busy second."""
+    busy = busy_hours * 3600
+    return run_bill(run_instances(rate, cost_ms) * busy, rate * busy)
 
 
 def gke_items(rate, cost_ms, busy_hours):
-    hours = gke_pods(rate, cost_ms) * busy_hours + LOW * (HOURS_PER_MONTH - busy_hours)
-    return [
-        {"name": "gke fee", "unit_price": GKE_FEE, "units": HOURS_PER_MONTH},
-        {"name": "gke cpu", "unit_price": GKE_CPU, "units": hours * POD["cpu"]},
-        {"name": "gke memory", "unit_price": GKE_MEMORY, "units": hours * POD["memory"]},
-        {"name": "gke disk", "unit_price": GKE_DISK, "units": hours * POD["disk"]},
-    ]
+    return gke_bill(gke_pods(rate, cost_ms) * busy_hours + LOW * (HOURS_PER_MONTH - busy_hours))
 
 
 def crossover(rate, cost_ms, fee=GKE_FEE):

@@ -101,10 +101,10 @@ def ask(url, body, extra):
 
 
 @contextmanager
-def tunnel(out):
+def tunnel(cluster, namespace, target):
     """A private road from this computer to one pod."""
     process = subprocess.Popen(
-        ["kubectl", "--context", context(out), "-n", "model", "port-forward", "service/model", f"{LOCAL_PORT}:80"],
+        ["kubectl", "--context", cluster, "-n", namespace, "port-forward", target, f"{LOCAL_PORT}:80"],
         stdout=subprocess.PIPE, text=True,
     )  # fmt: skip
     try:
@@ -121,17 +121,23 @@ def largest_gap(first, second):
     return max(abs(a - b) for a, b in zip(first, second, strict=True))
 
 
-def same():
+def fifty_rows(model):
+    """The same 50 rows every time, in realistic sizes."""
     import numpy as np
-    from model import FEATURES, load, predict
+
+    noise = np.random.default_rng(11).normal(size=(50, len(model["mean"])))
+    return (np.array(model["mean"]) + noise * np.array(model["scale"])).tolist()
+
+
+def same():
+    from model import load, predict
 
     out = outputs()
     model = load(str(HERE / "model" / "model.json"))
-    noise = np.random.default_rng(11).normal(size=(50, FEATURES))
-    rows = (np.array(model["mean"]) + noise * np.array(model["scale"])).tolist()  # realistic sizes
+    rows = fifty_rows(model)
     body = json.dumps({"rows": rows})
     here, cloud_run = predict(model, rows), ask(out["url"], body, headers())
-    with tunnel(out) as url:
+    with tunnel(context(out), "model", "service/model") as url:
         gke = ask(url, body, {"Content-Type": "application/json"})
     gaps = {"run and here": largest_gap(cloud_run, here), "gke and here": largest_gap(gke, here)}
     gaps["run and gke"] = largest_gap(cloud_run, gke)
