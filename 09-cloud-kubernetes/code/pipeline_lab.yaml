@@ -1,0 +1,50 @@
+# Lesson 9.17. Written from the documentation, never run. Copy it to .github/workflows/ship.yaml
+on:
+  push: {branches: [main]}
+  workflow_dispatch:
+    inputs:
+      digest: {description: "Go back to this digest (sha256:...)", required: true}
+permissions: {contents: read}
+concurrency: {group: ship}                 # the whole run is one lane, the build included
+jobs:
+  build:
+    if: github.event_name == 'push'        # going back builds nothing
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: {contents: read, packages: write}
+    outputs: {digest: "${{ steps.push.outputs.digest }}"}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: push
+        env: {TOKEN: "${{ github.token }}"}
+        run: |
+          NAME=ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$NAME" code/model_service
+          docker push "$NAME"
+          FULL=$(docker image inspect --format '{{index .RepoDigests 0}}' "$NAME")
+          echo "digest=${FULL#*@}" | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+  test:
+    needs: build
+    if: ${{ !cancelled() && (needs.build.result == 'success' || inputs.digest != '') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: {contents: read, packages: read}
+    steps: &check
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - env: {TOKEN: "${{ github.token }}", DIGEST: "${{ inputs.digest || needs.build.outputs.digest }}"}
+        run: |
+          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "not a digest"; exit 1; }
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          python3 code/pipeline_lab.py model model/model.json
+          docker run -d --name shop -p 127.0.0.1:8080:8080 -v "$PWD/model:/model:ro" \
+            "ghcr.io/${GITHUB_REPOSITORY,,}@$DIGEST"
+          python3 code/pipeline_lab.py smoke http://127.0.0.1:8080 || { docker logs shop; exit 1; }
+          echo "$GITHUB_JOB passed with $DIGEST" >> "$GITHUB_STEP_SUMMARY"
+  production:
+    needs: [build, test]
+    if: ${{ !cancelled() && needs.test.result == 'success' }}
+    environment: production                # waits for a reviewer
+    runs-on: ubuntu-24.04
+    permissions: {contents: read, packages: read}
+    steps: *check
