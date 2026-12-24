@@ -1,8 +1,8 @@
-"""Not run in full for the lesson. Sums and small experiments for owning a design (lesson 11.9).
+"""Sums and small experiments for owning a design (lesson 11.9). Run once in full on 25 December 2026.
 
 python code/launch_lab.py           # everything, plain Python, no packages
 
-Only toy checks were made: the hand sums of the lesson, and the experiments with few draws.
+The run only showed that it works. The lesson quotes no result of the experiments.
 All loads, prices and "measured" values are invented examples. Put in your own.
 """
 import math

@@ -189,8 +189,8 @@ If you switch the list on for everybody at once, your first real test has 2 mill
 |---|---|---|---|---|---|
 | Staff, 200 people | 1 week | every failed save is explained, and going back has been tried once | one saved article is lost | owner of the design | switch in the settings; the app keeps its own list |
 | 1%, 20,000 people | 1 week | at most 100 bad saves a day on average | 200 on any day, or one lost article | owner of the design | the same |
-| 10%, 200,000 people | 1 week | at most 1,000 a day | 2,000 on any day | owner, with operations | the same |
-| All, 2 million | 4 weeks of watching | at most 280,000 in 28 days | 20,000 on any day | owner of the product | the same, and we keep the events |
+| 10%, 200,000 people | 1 week | at most 1,000 a day | 2,000 on any day, or one lost article | owner, with operations | the same |
+| All, 2 million | 4 weeks of watching | at most 280,000 in 28 days | 20,000 on any day, or one lost article | owner of the product | the same, and we keep the events |
 
 **Where do the numbers come from?** From the promise. One save for each person a day makes 20,000 saves in the 1% step, and 0.5% of them is 100. If the true rate is right at the limit, the daily count jumps by about $\sqrt{100} = 10$ through luck alone. So 110 means nothing, and 200 is not bad luck. Write this down before you start: later, 180 looks "nearly fine" to people who have promised a date.
 
