@@ -254,7 +254,9 @@ def distances_in_chunks(a, b, rows=100):
 
 There is a Python loop again, and that is fine. It runs 100 times, not 100 million times. If you only need the nearest point for each row, keep one position per row with `argmin(axis=1)` and even the 800 MB table is not needed.
 
-### Measure the trade
+### Measure the trade (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 **What is compared.** The same 1,000 by 1,000 distances with 20 coordinates, all at once and in chunks of 500, 100, 10 and 1 rows. The script measures the peak memory with `tracemalloc` and the time in a separate run, because watching memory slows a program down. It also checks that every version gives the same distances.
 
