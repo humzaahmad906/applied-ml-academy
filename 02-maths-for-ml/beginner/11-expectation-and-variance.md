@@ -210,7 +210,7 @@ It is a good first look at a new table. Look for three things:
 - **A feature close to 1 with the target.** Be suspicious before you are happy. It may be a copy of the answer ([lesson 4.3](../../04-machine-learning/beginner/03-splits-and-leakage.md)).
 - **A block of related columns.** They may share one cause, and PCA ([lesson 2.26](../advanced/26-pca.md)) can replace them with fewer.
 
-**What it misses.** In our table no pair is above 0.71, yet total is *exactly* indoor plus outdoor. This is the dependence of [lesson 2.17](../intermediate/17-rank.md), called **multicollinearity** in statistics, and pairs do not show it. To find it, predict each feature from all the others with least squares ([lesson 2.18](../intermediate/18-least-squares.md)). If almost nothing is left over, that feature is repeated.
+**What it misses.** In our table no pair is above 0.71, yet total is *exactly* indoor plus outdoor. In statistics this is called **multicollinearity**, and pairs do not show it. Lesson [2.17](../intermediate/17-rank.md) shows how to find it. The idea: predict each feature from all the others. If almost nothing is left over, that feature is repeated.
 
 So do not delete columns by a fixed limit such as 0.9. Two features with correlation 0.95 can still differ in the part that matters, and a low correlation with the target does not make a feature useless (section 9, trap 3). Use the matrix to choose what to look at. Decide by the score on held-out data.
 
@@ -310,6 +310,8 @@ Dividing by $n$ gives half the truth on average. Dividing by $n - 1$ is right on
 
 **Where does the loss come from?** We measured distances from the *sample* mean, not from the true mean. The sample mean sits in the middle of its own sample, so the distances look too short.
 
+> Optional, go deeper: the exact amount. You can go on with section 9.
+
 Here is the exact amount. For any sample,
 
 $$
@@ -355,7 +357,7 @@ And a correlation, however strong, does not say what causes what: lesson 4.27 (P
 
 We forecast the error of an average from biases, variances and correlation, then test the forecast on new data.
 
-**The data.** The true curve is one wave of a sine. A training set is 20 points on that curve, with normal noise of standard deviation 0.3. The script makes 4,000 pairs of training sets, A and B. On each one it fits a polynomial by least squares ([lesson 2.18](../intermediate/18-least-squares.md)) and predicts at $x = 0.35$. We know the curve, so we know the exact error.
+**The data.** The true curve is one wave of a sine. A training set is 20 points on that curve, with normal noise of standard deviation 0.3. The script makes 4,000 pairs of training sets, A and B. On each one it fits a polynomial by least squares (the curve with the smallest sum of squared misses, see lesson [2.18](../intermediate/18-least-squares.md)) and predicts at $x = 0.35$. We know the curve, so we know the exact error.
 
 **What is compared.** The average against the better single model, for four pairs:
 
