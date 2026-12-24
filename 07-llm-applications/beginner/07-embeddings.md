@@ -8,11 +8,11 @@ By the end you will be able to:
 
 - explain what an embedding is, and why cosine similarity is used
 - build a working embedding with nothing but a word table and SVD
-- derive the contrastive loss, the loss behind modern embedding models, and train with it
-- test a fine-tuned model without fooling yourself
+- derive the contrastive loss, the loss behind modern embedding models, and train with it (optional, section 3)
+- say what data leakage is, and split your data so that it does not happen
 - choose and check a pretrained model
 
-**You need:** lesson 7.6, matrix multiplication, and softmax. **Time:** about 3 hours with the lab.
+**You need:** lesson 7.6, matrix multiplication (lesson [2.3](../../02-maths-for-ml/beginner/03-matrices-as-maps.md)), and softmax from lesson 7.3 for the optional parts. **Time:** about 3 hours with the lab.
 
 Every number here comes from running [`code/embeddings_lab.py`](../code/embeddings_lab.py), or small checks built on it. The one exception is WordLlama in section 6, which uses `pretrained_compare.py`. The lab uses only NumPy, needs no GPU, and takes about a minute.
 
@@ -86,7 +86,9 @@ One it loses is question 187, about "the buckling of circular-cylindrical shells
 
 The two methods make different mistakes. That is why real systems run both, which is lesson 7.13.
 
-## 3. Learning from pairs
+## 3. Learning from pairs (optional)
+
+> Optional, go deeper: how embedding models are trained. You can skip sections 3 and 4 now. Lesson 7.22 needs section 3.
 
 LSA was never told what we want. It only rebuilds a table. Modern embedding models are trained on the goal itself: **texts that belong together should be close, and everything else should be far.**
 
@@ -186,7 +188,9 @@ Two lessons here.
 
 *An honest note: we tried three learning rates for the last row and kept the best one, judged on these same questions. So 0.429 is slightly generous. The next one up gave 0.424.*
 
-## 4. Hard negatives
+## 4. Hard negatives (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Random wrong answers are easy. If the question is about wing flutter, a paper on rocket fuel teaches the model nothing. It needs wrong answers that *look* right. These are called **hard negatives**.
 
@@ -201,6 +205,8 @@ There is a danger. Some of those papers *are* relevant, and nobody marked them. 
 The same thing can happen inside a batch. If two questions share a relevant paper, each one's right answer shows up as the other's wrong answer. Our code blocks every case we know about, by setting the score to a huge negative number so softmax ignores it. If you forget this step, nothing crashes. The model just gets a little worse.
 
 ## 5. Fine-tune on real questions, and test it honestly
+
+> Optional, go deeper: the training. Do not skip the word **data leakage** and the rule at the end of this section. The rest of the course uses both.
 
 Now we train on the 225 real questions and their marked papers. We obviously cannot test on questions we trained on. So we use **cross-validation**: split the questions into 5 groups, train on 4, test on the one left out, and repeat until every question has been tested once.
 
@@ -249,7 +255,7 @@ vectors = model.encode(texts, normalize_embeddings=True)
 A transformer model is much stronger than that one. How strong on *this* data? Find out:
 
 ```bash
-pip install sentence-transformers
+uv pip install sentence-transformers
 python code/pretrained_compare.py path/to/cranfield-trec-dataset \
     sentence-transformers/all-MiniLM-L6-v2 BAAI/bge-small-en-v1.5
 ```
@@ -292,11 +298,11 @@ That is before any search index. Some models are trained so that you can cut the
 
 **1. By hand.** Two vectors: $u = (3, 4)$ and $v = (4, 3)$. Find their cosine. Then double $u$ and find it again. (Answer: 0.96 both times. Length does not matter.)
 
-**2. Temperature.** Use the scores 0.8, 0.6 and 0.1. For $\tau = 0.1$, work out the gradient for each of the three. Which wrong body is pushed harder, and by how many times? (Answer: the push depends on $p$, so the 0.6 body gets $e^{5}$, about 148 times, more than the 0.1 body.)
+**2. Temperature (optional, section 3).** Use the scores 0.8, 0.6 and 0.1. For $\tau = 0.1$, work out the gradient for each of the three. Which wrong body is pushed harder, and by how many times? (Answer: the push depends on $p$, so the 0.6 body gets $e^{5}$, about 148 times, more than the 0.1 body.)
 
-**3. Break the mask.** In `cross_validate`, stop passing `same` to the loss. How much does nDCG@10 change? Run it with three different seeds before you decide.
+**3. Break the mask (optional, section 4).** In `cross_validate`, stop passing `same` to the loss. How much does nDCG@10 change? Run it with three different seeds before you decide.
 
-**4. Make the task harder.** The model from a random start learned to match words. Remove from each title any word that also appears in its body, and train again. Does search improve? Explain what you see.
+**4. Make the task harder (optional, section 3).** The model from a random start learned to match words. Remove from each title any word that also appears in its body, and train again. Does search improve? Explain what you see.
 
 **5. Read the losses.** Find the 11 questions that BM25 answers and LSA loses. What do they have in common? Write a simple rule that chooses BM25 or LSA for each question, and test it fairly.
 
@@ -311,13 +317,13 @@ With more room, words no longer have to share patterns. The vectors move back to
 </details>
 
 <details>
-<summary>Your contrastive loss is almost zero but search is bad. What happened?</summary>
+<summary>(Optional, section 3.) Your contrastive loss is almost zero but search is bad. What happened?</summary>
 
 The training task was too easy. The model found a shortcut, such as matching shared words. Use harder negatives, or pairs that are closer to real questions.
 </details>
 
 <details>
-<summary>Why does a bigger batch usually help contrastive training?</summary>
+<summary>(Optional, section 3.) Why does a bigger batch usually help contrastive training?</summary>
 
 Every other item in the batch is a wrong answer. More items make the choice harder, and make it more likely that some of the wrong answers are confusing ones. It also raises the risk of false negatives.
 </details>
