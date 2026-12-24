@@ -268,7 +268,7 @@ Read `in_use_log.txt`. Would a colleague understand what happened?
 
 **Two starts in the same minute.** Both see no status, and both do the work. They also write to the same `.tmp` file. Lesson 10.12 deals with this.
 
-**Another time zone.** The shop is in London, and the server's clock runs in another zone. At 00:15 on the server, it may still be Sunday in the shop, and orders are still coming in. The Monday belongs to the shop, so set the job to the shop's time.
+**Another time zone.** The shop is in the UK, and the server's clock runs in another zone. At 00:15 on the server, it may still be Sunday in the shop, and orders are still coming in. The Monday belongs to the shop, so set the job to the shop's time.
 
 **The orders change later.** The job can make an old Monday again only if the orders before that Monday are still the same. Late lines and corrections change the past. [Lesson 10.13](../intermediate/13-point-in-time-join.md) shows how to ask what was known at the time.
 
