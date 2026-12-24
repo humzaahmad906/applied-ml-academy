@@ -119,6 +119,10 @@ The script checks that a closed gate leaves the text unchanged. It also prints t
 
 Flamingo combines both ideas: a resampler makes 64 tokens, and cross-attention reads them.
 
+![Three ways for a picture to reach a language model: 832 image tokens in the row, 64 tokens from learned queries, or eight extra cross-attention layers and no image tokens in the row](../images/two-ways-around-the-row.svg)
+
+Compare the length of the row: 932, 164 and 100 tokens.
+
 ## 4. Which image encoder?
 
 ### SigLIP: a yes or no question for each pair
@@ -256,30 +260,11 @@ If frames are $g$ seconds apart and an event lasts $d$ seconds, starting at a ra
 
 To see *movement* you need at least two frames. The chance that two fall inside the event is $d/g - 1$, limited to between 0 and 1.
 
-### Where does each token sit?
-
-A language model marks positions by counting: 0, 1, 2 and so on. With RoPE, a query and a key are turned by an angle that depends on that number ([lesson 6.7](../../06-llms-from-scratch/beginner/07-heads-and-rope.md)). For a picture, one count is a poor description. In a grid 26 tokens wide, the token directly below is 26 places away. In a grid 16 wide, it is 16 away. The same neighbour, two distances.
-
-**M-RoPE**, from the [Qwen2-VL paper](https://arxiv.org/abs/2409.12191), gives each token three numbers: time, height and width. The pairs of numbers in each head are shared out, so some turn by time, some by height and some by width. For text, all three numbers are equal, and it works like normal RoPE.
-
-*By hand.* Three words, then a picture of 2 rows and 3 columns, then one word:
-
-| Token | Time | Height | Width |
-|---|---|---|---|
-| words 1 to 3 | 0, 1, 2 | 0, 1, 2 | 0, 1, 2 |
-| picture, top row | 3, 3, 3 | 3, 3, 3 | 3, 4, 5 |
-| picture, bottom row | 3, 3, 3 | 4, 4, 4 | 3, 4, 5 |
-| word 4 | 6 | 6 | 6 |
-
-"Directly below" is now always one step in height, whatever the width of the picture. The next word starts at the largest number so far plus one: $5 + 1 = 6$. Plain counting would give 9. So pictures also use up fewer positions, though the same number of *tokens*. The cost does not change.
-
-In Qwen2-VL the time number grows with each frame. Qwen3-VL treats each pair of frames as its own picture and writes the time as text, as we see next. It also mixes the three kinds over fast and slow pairs. In blocks, its [report](https://arxiv.org/abs/2511.21631) says, the speeds were unbalanced, which hurt on long videos.
-
-**Where it breaks.** The table has 10 tokens, but the next position is 7. Code that continues an answer with "position = number of tokens in the cache" gives 10, and the text after the picture is placed wrongly. The [`transformers` code](https://github.com/huggingface/transformers/blob/v5.27.1/src/transformers/models/qwen3_vl/modeling_qwen3_vl.py) keeps the difference, here $7 - 10 = -3$, for this reason. If you export such a model or write your own loop, compare its positions with the original for one prompt with a picture. Text alone will not show the bug.
+Where each token of a picture or a video *sits* is a question of its own. Lesson [7-NEW-1](NEW-1-comparing-vlms.md) answers it.
 
 ### Which second is this?
 
-The order of the frames does not say how many seconds lie between them. The time has to be put in. Flamingo sampled 1 frame per second and added a learned vector for the position in time. Qwen3-VL [writes the time as text](https://github.com/huggingface/transformers/blob/v5.27.1/src/transformers/models/qwen3_vl/processing_qwen3_vl.py), such as `<12.3 seconds>`, before each pair of frames.
+The order of the frames does not say how many seconds lie between them. The time has to be put in. Flamingo sampled 1 frame per second and added a learned vector for the position in time. Qwen3-VL treats each pair of frames as its own picture and [writes the time as text](https://github.com/huggingface/transformers/blob/v5.27.1/src/transformers/models/qwen3_vl/processing_qwen3_vl.py), such as `<12.3 seconds>`, before each pair of frames.
 
 This text is computed from the frame rate. If you pass frames without the rate, that code assumes 24 per second and logs a warning, and the times can all be wrong.
 
@@ -289,11 +274,7 @@ Could you answer your question from pictures of that size, at that gap?
 
 **For a long video,** search first, then look. Find the right minute with something cheap, such as a transcript or one [CLIP](../intermediate/22-clip.md) vector for each second. Then send only that minute, with more frames per second.
 
-## 7. Models that also make pictures
-
-One way is to turn a picture into tokens from a fixed list, so that the model can write it like a sentence. [Chameleon](https://arxiv.org/abs/2405.09818) turns 512 x 512 pixels into 1,024 tokens from a list of 8,192. Its authors say that these rebuild pictures with a lot of text badly. [Transfusion](https://arxiv.org/abs/2408.11039) predicts tokens for text and uses diffusion for pictures, in one transformer. Course 5 teaches diffusion. To *read* documents you need neither.
-
-## 8. Choosing a design
+## 7. Choosing a design
 
 | Task | What limits it | Design to look for |
 |---|---|---|
@@ -308,7 +289,7 @@ One way is to turn a picture into tokens from a fixed list, so that the model ca
 
 The design tells you what can go wrong. Your test set ([lesson 7.5](../beginner/05-build-the-test-first.md)) tells you whether it does.
 
-## 9. The experiment: find out what the boxes mean
+## 8. The experiment: find out what the boxes mean
 
 If the documentation is missing or old, use drawings.
 
@@ -326,7 +307,7 @@ If the documentation is missing or old, use drawings.
 
 This finds the format, not the skill. For skill, test on your own photos.
 
-## 10. Where it breaks
+## 9. Where it breaks
 
 **Small text after pooling.** The model describes the page well and invents the batch number. Work out the characters for each token. Crop the field or use a model with more tokens.
 
@@ -364,7 +345,7 @@ Maybe, or your conversion is wrong. A model's errors are scattered. A conversion
 - A box is just written numbers. Find out the scale, order, resizing and padding first.
 - For video, work out the gap between frames before you ask about an event.
 
-**Next: [7.41 Fine-Tuning a VLM: Which Part Should Learn?](41-fine-tuning-a-vlm.md)** What if the model reads the page well enough, but keeps getting your fields wrong? We train a small VLM on receipts, and ask which part of it should learn.
+**Next: [7-NEW-1 Comparing Vision-Language Models](NEW-1-comparing-vlms.md).** You know the parts. Now we open the config files of present models, and find out why one page costs 266 tokens in one and 3,328 in another.
 
 ## Further reading
 
