@@ -1,13 +1,13 @@
 # 9.11 Infrastructure as Code
 
-Your team has a test setup in the cloud: a bucket, a role, a queue and a few permissions. Somebody made it by clicking, eight months ago. Now you need a second copy for another region, and nobody can say what is in the first one.
+Your team has a test setup in the cloud: a bucket, a role, a queue (a list of messages between two programs, lesson [9.16](../intermediate/16-queues-and-functions.md)) and a few permissions. Somebody made it by clicking, eight months ago. Now you need a second copy for another region, and nobody can say what is in the first one.
 
 You could put the commands in a script. It works once. This lesson shows why it fails the second time, what replaces it, and how to read the one screen that stands between you and a deleted database.
 
 By the end you will be able to:
 
 - explain why a tool needs three records: the code, the state and the cloud
-- write a small Terraform that plans, applies and survives a crash
+- say what a crash in the middle of an apply leaves behind (writing a small Terraform is optional)
 - find the dangerous line in a plan before you approve it
 - say which changes made by hand a plan will never show
 
@@ -90,6 +90,8 @@ To get an order, take every resource that waits for nothing, put them in the lis
 
 ## 5. Build it
 
+> Optional, go deeper: the code of `plan`. Read "Kill it halfway" at the end of this section in any case, and run the script.
+
 [`code/mini_terraform.py`](../code/mini_terraform.py) does all of this against a fake cloud, which is a dictionary. The heart of `plan` is short:
 
 ```python
@@ -149,7 +151,7 @@ Four commands do the daily work:
 | Command | What it does |
 |---|---|
 | `terraform init` | downloads the providers and writes their exact versions to `.terraform.lock.hcl`. [Commit that file](https://developer.hashicorp.com/terraform/language/files/dependency-lock) |
-| `terraform plan -out=tfplan` | refreshes, compares, prints the steps and saves them |
+| `terraform plan -out=tfplan` | refreshes (reads each resource in the state from the cloud again), compares, prints the steps and saves them |
 | `terraform apply tfplan` | carries out exactly the saved steps, without asking again |
 | `terraform destroy` | removes everything in the state |
 
@@ -242,6 +244,8 @@ Terraform works with all three clouds. Each also has its own tool:
 Choose the cloud's own tool if you live in one cloud and want nothing to store or lock. Choose Terraform or OpenTofu if you also manage GitHub or a second cloud. The language moves with you. The code does not: an `aws_s3_bucket` never becomes a Google bucket.
 
 ## 10. Lab: what does a plan see? (AWS)
+
+> **No cloud account?** Say for each of the three changes below whether a plan will show it, and why. Then read how the lab answers. `python code/mini_terraform.py` plays drift and two crashes without a cloud. Nothing later needs what the lab builds.
 
 **The question.** You make three changes by hand. How many does the plan show?
 
@@ -420,7 +424,7 @@ For the shared state, use the [`azurerm`](https://developer.hashicorp.com/terraf
 
 **The state is lost.** The next plan wants to create everything again. Do not apply. Restore an old version of the file, or import the resources one by one.
 
-**Somebody applies from a laptop with old code.** The plan then "repairs" the newer work of others. Let one place apply: a CI job that plans on each pull request and applies after the merge, with a short-lived role ([9.15](../intermediate/15-secrets-and-keys.md)).
+**Somebody applies from a laptop with old code.** The plan then "repairs" the newer work of others. Let one place apply: a pipeline that plans on each pull request and applies after the merge. Lesson [9.17](../intermediate/17-from-commit-to-production.md) builds it.
 
 **The plan is fine and the apply fails.** A plan does not know your quota, or a name taken by someone else. Repair and apply again.
 
@@ -430,7 +434,7 @@ For the shared state, use the [`azurerm`](https://developer.hashicorp.com/terraf
 
 **2. Lists.** Buckets come from the list `[a, b, c, d]` with `count`. You remove `c`. What does the plan destroy? (Answer: `bucket[2]` changes from c to d, so it is replaced, and `bucket[3]` is destroyed. Both c and d are destroyed, and one empty d is created.)
 
-**3. Harder.** Add `prevent_destroy` to `mini_terraform.py`: `plan` raises an error if a protected address would be destroyed. Where do you store the mark, so that it also holds when the lines are removed from the code? (Answer: in the state. Terraform reads it from the code, and that is why its version has the hole.)
+**3. Harder (optional, section 5).** Add `prevent_destroy` to `mini_terraform.py`: `plan` raises an error if a protected address would be destroyed. Where do you store the mark, so that it also holds when the lines are removed from the code? (Answer: in the state. Terraform reads it from the code, and that is why its version has the hole.)
 
 ## Check yourself
 
