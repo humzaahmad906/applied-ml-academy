@@ -13,8 +13,8 @@ By the end you will be able to:
 
 - split attention into heads, and explain why this costs no extra parameters
 - derive RoPE, the way Llama and many other open models mark positions, and work it out by hand
-- explain what position interpolation, NTK-aware scaling and YaRN each change
-- say why a long context window does not mean the model uses it well
+- explain what position interpolation, NTK-aware scaling and YaRN each change (optional)
+- say why a long context window does not mean the model uses it well (optional)
 
 **You need:** lesson 6.6, and sine and cosine. **Time:** about 2.5 hours with the lab.
 
@@ -190,7 +190,7 @@ def rope(x, positions, freqs, factor=1.0):
     return torch.stack([a * cos - b * sin, a * sin + b * cos], dim=-1).flatten(-2)
 ```
 
-The last line is the matrix $R$ written out. (`factor` stays at 1 until we reach YaRN.) The layer calls it between splitting and attention:
+The last line is the matrix $R$ written out. (`factor` stays at 1, except for YaRN in the optional section 7.) The layer calls it between splitting and attention:
 
 ```python
 pos = torch.arange(start_pos, start_pos + T, device=x.device)
@@ -219,7 +219,9 @@ Shift all positions by 1,000, and no score may move. The last line makes sure th
 
 **2. Low precision.** Compute the angles in 32-bit floats. The 16-bit format bf16 keeps only 8 significant bits, so it stores 257 as 256. Two neighbouring tokens would get the same position.
 
-## 7. Longer than the training text
+## 7. Longer than the training text (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Our model trains on 256 tokens. What happens at 1,024? A learned table has no row for position 256. RoPE has no table, so it runs. But running is not the same as working. The model has never seen a distance above 255. In training, the angle of pair 8 goes from 0 to 2.55. At distance 1,000 it is 10, which the layers have never met.
 
@@ -279,7 +281,7 @@ PI is called `"linear"` there, and `"dynamic"` is the NTK-aware kind. For a publ
 
 **The task.** The text is random tokens, 32 kinds. At each position the model must repeat the token it saw three steps earlier. One attention layer with 4 heads trains on texts of 64 tokens and is tested on new texts of 256.
 
-**What we compare.** No positions, learned positions, and RoPE, with three seeds each. We report the accuracy inside the training length and beyond it separately, on the same test texts. The learned table has 256 rows, but rows 64 to 255 are never trained. For RoPE, we then change the speeds with PI, NTK-aware scaling and YaRN, for $s = 4$, **without** any extra training.
+**What we compare.** No positions, learned positions, and RoPE, with three seeds each. We report the accuracy inside the training length and beyond it separately, on the same test texts. The learned table has 256 rows, but rows 64 to 255 are never trained. For RoPE, we then change the speeds with PI, NTK-aware scaling and YaRN, for $s = 4$, **without** any extra training (optional, section 7).
 
 > Run it yourself: `python code/rope_lab.py lookback`. Each line shows the accuracy inside the training length, then beyond it. Guessing gives $1/32$.
 
@@ -288,10 +290,12 @@ How to read the result:
 - **No positions.** It can only guess among the tokens it has seen. If it does well, the mask is leaking.
 - **Learned positions, good inside and near guessing beyond.** This is the wall from section 3.
 - **RoPE, good inside and about equal beyond.** Looking three back is the same angle everywhere, so distance alone should not break it. If accuracy falls, a likely reason is the extra tokens at distances the head never learned to ignore.
-- **RoPE with PI.** By our reasoning, the head should now look 12 back and fail, even inside the training length. If it does not, our picture of the head is wrong. Look at its weights.
-- **NTK-aware and YaRN.** They keep pair 0, but they change others. Compare them with plain RoPE too. If plain RoPE wins, that is a fair result. This task needs only short distances, so it shows the *cost* of scaling and none of its benefit. It does not rank the methods for real long texts.
+- **RoPE with PI (optional, section 7).** By our reasoning, the head should now look 12 back and fail, even inside the training length. If it does not, our picture of the head is wrong. Look at its weights.
+- **NTK-aware and YaRN (optional, section 7).** They keep pair 0, but they change others. Compare them with plain RoPE too. If plain RoPE wins, that is a fair result. This task needs only short distances, so it shows the *cost* of scaling and none of its benefit. It does not rank the methods for real long texts.
 
-## 9. A long window is not a good memory
+## 9. A long window is not a good memory (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Suppose the model now accepts 128,000 tokens. Two problems remain.
 
@@ -317,7 +321,7 @@ So there are three different lengths: what the software accepts, what the angles
 
 **3. Rotate the value too.** Change the layer so that $v$ is rotated as well. Does the shift test on the scores still pass? Does the layer's output still stay the same? (Answer: the scores do not involve $v$, so that test still passes. The output now changes when all positions shift, because each value arrives turned by its own absolute position. A test on scores alone misses this bug.)
 
-**4. Harder.** Change the look-back task to need a long distance, for example 40 back, and train on 64 tokens. Which of the four RoPE versions do you expect to suffer least, and why? Write it down before you run it.
+**4. Harder (optional, section 7).** Change the look-back task to need a long distance, for example 40 back, and train on 64 tokens. Which of the four RoPE versions do you expect to suffer least, and why? Write it down before you run it.
 
 ## Check yourself
 
@@ -328,13 +332,13 @@ The dot product of two vectors depends on the angle between them. Moving both by
 </details>
 
 <details>
-<summary>Why does position interpolation need fine-tuning, even for short texts?</summary>
+<summary>Why does position interpolation need fine-tuning, even for short texts? (optional)</summary>
 
 It slows every pair, the fast ones too. Heads that learned to look a few tokens back now point at tokens s times further away.
 </details>
 
 <details>
-<summary>A model passes a needle test at 128,000 tokens. Can you trust it to summarise a contract of that length?</summary>
+<summary>A model passes a needle test at 128,000 tokens. Can you trust it to summarise a contract of that length? (optional)</summary>
 
 No. The test shows that it can find one odd sentence. A summary needs many facts from all over the text. Test that task, at that length.
 </details>
@@ -344,8 +348,8 @@ No. The test shows that it can find one odd sentence. A summary needs many facts
 - One head can only blend. Heads split the vector, so a token can make several choices for the same number of parameters.
 - A learned position table teaches "one back" separately at every place, and ends at a wall.
 - RoPE turns queries and keys by an angle that grows with position. The score then depends only on the distance.
-- To go beyond the training length, slow the rotation. PI slows every pair. The others protect the fast ones.
-- Accepting a long text and using it well are different things.
+- To go beyond the training length, slow the rotation. PI slows every pair. The others protect the fast ones. (Optional, section 7.)
+- Accepting a long text and using it well are different things. (Optional, section 9.)
 
 **Next: [6.8 The Transformer Block](08-transformer-block.md).** Attention moves information around. We add the part that computes with it, and stack the two into a deep model.
 
