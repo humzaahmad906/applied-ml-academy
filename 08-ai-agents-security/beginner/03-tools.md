@@ -216,7 +216,7 @@ my_record = fix_args(tools["get_customer"], customer="C1")
 
 The argument disappears from the schema. If the model sends it anyway, `check_args` rejects it, and if that check is missing, our value still wins, because `known` is merged last.
 
-Now the agent *cannot* open Ben's record with this tool, whatever a message or a review tells it. This is stronger than any sentence in a prompt, because it does not depend on the model at all. `refund` needs one more step: check in code that the booking belongs to C1. Lesson 8.21 builds on this idea.
+Now the agent *cannot* open Ben's record with this tool, whatever a message or a review tells it. This is stronger than any sentence in a prompt, because it does not depend on the model at all. `refund` needs one more step: check in code that the booking belongs to C1. Lesson [8.4](04-safe-from-the-first-day.md) writes this check.
 
 ## 8. The lab
 
