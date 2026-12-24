@@ -13,7 +13,7 @@ By the end you will be able to:
 - decide between a bandit and an A/B test
 - estimate from old logs what a new rule would have earned
 
-**You need:** [4.28](../intermediate/28-designing-an-ab-test.md) to [4.30](../intermediate/30-ab-test-traps.md) (A/B tests) and [4.35](35-uplift.md) (the value of a policy). [Lesson 4.36](36-bayesian-models.md) helps for section 5. **Time:** about 2.5 hours with the lab.
+**You need:** [4.28](../intermediate/28-designing-an-ab-test.md) to [4.30](../intermediate/30-ab-test-traps.md) (A/B tests) and [4.35](35-uplift.md) (the value of a policy). Section 5 uses the belief about a rate from [lesson 4.36](36-bayesian-models.md). **Time:** about 2.5 hours with the lab.
 
 The code is in [`code/bandit_lab.py`](../code/bandit_lab.py).
 
