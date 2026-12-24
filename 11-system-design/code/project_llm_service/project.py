@@ -1,4 +1,4 @@
-"""Tried on the example brief with a few settings, against no real server. Project 2, lesson 11.24: design an LLM service.
+"""Tried on the example brief with a few settings, against no real server. Project 3, lesson 11.24: design an LLM service.
 
 python code/project_llm_service/project.py sums                         # load, memory, speed and GPUs for each kind of traffic
 python code/project_llm_service/project.py routes                       # quality and share sent on: small, router, cascade, large

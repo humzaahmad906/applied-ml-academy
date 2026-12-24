@@ -1,4 +1,4 @@
-"""The brief of project 2 (lesson 11.24) as data. Every number here is an EXAMPLE made up for the exercise.
+"""The brief of project 3 (lesson 11.24) as data. Every number here is an EXAMPLE made up for the exercise.
 
 Change this file to use your own service. project.py reads everything from here.
 """
