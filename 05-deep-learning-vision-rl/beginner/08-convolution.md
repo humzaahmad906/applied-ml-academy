@@ -1,6 +1,6 @@
 # 5.8 Convolution by Hand
 
-In part A you gave Fashion-MNIST pictures to a fully connected network by flattening each one into 784 numbers. That falls apart for photographs. This lesson shows why, then builds the operation that replaced it: the **convolution**, a small grid of weights that slides over the picture and does the same sum at every stop.
+In lesson [5.6](06-training-loop.md) you gave Fashion-MNIST pictures to a fully connected network by flattening each one into 784 numbers. That falls apart for photographs. This lesson shows why, then builds the operation that replaced it: the **convolution**, a small grid of weights that slides over the picture and does the same sum at every stop.
 
 By the end you will be able to:
 
@@ -104,7 +104,9 @@ Now 3 free weights are left. Multiply out the first row and you get $y_1 = a x_1
 
 So it can never represent something that a full layer could not. It wins only when the options it gives up were useless, which is the case when patterns are local and can appear anywhere.
 
-### What the gradient does with a shared weight
+### What the gradient does with a shared weight (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Training needs the slope of the loss for each weight. A shared weight is used at many places, so its slope is the **sum** over those places. It is the rule from [lesson 5.3](03-gradient-engine.md): a value used twice collects two contributions.
 
