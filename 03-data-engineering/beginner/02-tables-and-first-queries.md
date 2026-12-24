@@ -292,7 +292,9 @@ WHERE ordered_at >= '2026-01-01' AND ordered_at < '2026-01-08'
 
 The next week starts at `>= '2026-01-08'`, with no gap and no overlap.
 
-## 7. Build a WHERE in Python
+## 7. Build a WHERE in Python (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Python already has the three values we need: `True`, `False` and `None`.
 
@@ -367,7 +369,7 @@ So the row passes the filter and adds nothing to the total. `typeof(price_pence)
 
 It has four parts.
 
-**Part 1: is our logic the same as SQLite's?** It compares `both` and `either` with the real `AND` and `OR` on all nine pairs of true, false and unknown. Then it runs five filters on the four customers, and on 500 customers with planted faults, in Python and in SQL. If any answer differs, the script stops with an error. Work out the five counts for the four customers on paper first. For both shops, "in London", "not in London" and `city IS NULL` must add up to all customers.
+**Part 1: is our logic the same as SQLite's?** (It tests the code of the optional section 7. The five filters are worth doing on paper in any case.) It compares `both` and `either` with the real `AND` and `OR` on all nine pairs of true, false and unknown. Then it runs five filters on the four customers, and on 500 customers with planted faults, in Python and in SQL. If any answer differs, the script stops with an error. Work out the five counts for the four customers on paper first. For both shops, "in London", "not in London" and `city IS NULL` must add up to all customers.
 
 **Part 2: how many cities?** The script damages the city names on purpose and counts them as typed, and again after `TRIM` (remove spaces at the ends) and `LOWER` (small letters). The shop has six cities. If the second count is six, these two functions were enough for the faults we planted. They may not be enough for your data: they cannot repair `Lodnon`. A count below the true number means that cleaning joined two real places, which is worse than leaving them apart.
 
