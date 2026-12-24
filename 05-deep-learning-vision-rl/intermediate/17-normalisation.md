@@ -11,12 +11,9 @@ By the end you will be able to:
 
 **You need:** [lesson 5.16](16-signals-and-initialisation.md) for the size of a signal, and [lesson 5.4](../beginner/04-many-classes.md) for batches as matrices. **Time:** about 2 hours, plus the training runs.
 
-The code is [`code/norms_lab.py`](../code/norms_lab.py). It has not been run yet.
+The code is [`code/norms_lab.py`](../code/norms_lab.py). It has not been run yet. The packages are in the [set-up of the course](../README.md#setup).
 
-```bash
-uv pip install numpy torch torchvision
-python code/norms_lab.py check
-```
+> Run it yourself: `python code/norms_lab.py check` repeats the hand sums, with no download.
 
 ## 1. One image, two answers
 
@@ -74,7 +71,7 @@ Weights that are twice as large get a gradient that is half as large. The step i
 This has two consequences:
 
 - **A brake.** If a step that is too long makes the weights grow, the next relative steps get smaller. This is one reason why networks with BatchNorm accept higher learning rates.
-- **Weight decay changes its meaning.** Shrinking these weights does not make the function simpler, because the size has no effect on the output. It raises the effective learning rate instead. We come back to weight decay in [lesson 5.7](../beginner/07-overfitting.md).
+- **Weight decay changes its meaning.** Shrinking these weights does not make the function simpler, because the size has no effect on the output. It raises the effective learning rate instead. What weight decay does in a network without BatchNorm is in [lesson 5.7](../beginner/07-overfitting.md).
 
 ## 3. Two modes
 
