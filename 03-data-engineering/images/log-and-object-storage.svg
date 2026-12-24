@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three designs for a log. Copies on the disks of three servers, the same with old parts in object storage, and brokers that write every batch to object storage while a coordinator keeps the order.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="860" height="400" fill="#ffffff"/>
+<text x="145" y="26" font-size="15" fill="#0f172a" text-anchor="middle" font-weight="bold">Copies on disks</text>
+<text x="145" y="45" font-size="13" fill="#475569" text-anchor="middle">(classic)</text>
+<rect x="95" y="62" width="100" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="145" y="84.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">writer</text>
+<path d="M120 98 L64 148" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="150" width="74" height="50" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="57" y="171" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">leader</text>
+<text x="57" y="188" font-size="13" fill="#475569" text-anchor="middle">disk</text>
+<rect x="108" y="150" width="74" height="50" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="145" y="171" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">follower</text>
+<text x="145" y="188" font-size="13" fill="#475569" text-anchor="middle">disk</text>
+<rect x="196" y="150" width="74" height="50" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="233" y="171" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">follower</text>
+<text x="233" y="188" font-size="13" fill="#475569" text-anchor="middle">disk</text>
+<path d="M94 175 H106" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M57 200 V222 H233 V202" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="320" width="250" height="56" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="145" y="352.5" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="bold">object storage: not used</text>
+<text x="430" y="26" font-size="15" fill="#0f172a" text-anchor="middle" font-weight="bold">Old parts moved out</text>
+<text x="430" y="45" font-size="13" fill="#475569" text-anchor="middle">(tiered)</text>
+<rect x="380" y="62" width="100" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="430" y="84.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">writer</text>
+<path d="M405 98 L349 148" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="305" y="150" width="74" height="50" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="342" y="171" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">leader</text>
+<text x="342" y="188" font-size="13" fill="#475569" text-anchor="middle">disk</text>
+<rect x="393" y="150" width="74" height="50" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="430" y="171" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">follower</text>
+<text x="430" y="188" font-size="13" fill="#475569" text-anchor="middle">disk</text>
+<rect x="481" y="150" width="74" height="50" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="518" y="171" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">follower</text>
+<text x="518" y="188" font-size="13" fill="#475569" text-anchor="middle">disk</text>
+<path d="M379 175 H391" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M342 200 V222 H518 V202" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M325 200 V318" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="335" y="274" font-size="13" fill="#475569">closed parts</text>
+<rect x="305" y="320" width="250" height="56" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="430" y="344" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">object storage</text>
+<text x="430" y="361" font-size="13" fill="#475569" text-anchor="middle">old, closed parts</text>
+<text x="715" y="26" font-size="15" fill="#0f172a" text-anchor="middle" font-weight="bold">No disks to protect</text>
+<text x="715" y="45" font-size="13" fill="#475569" text-anchor="middle">(diskless)</text>
+<rect x="665" y="62" width="100" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="715" y="84.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">writer</text>
+<rect x="590" y="150" width="74" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="627" y="179.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">broker</text>
+<rect x="678" y="150" width="74" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="715" y="179.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">broker</text>
+<rect x="766" y="150" width="74" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="803" y="179.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">broker</text>
+<path d="M715 98 V148" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M685 98 L632 148" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M745 98 L798 148" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M730 200 V318" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="740" y="264" font-size="13" fill="#475569">1 the batch</text>
+<path d="M694 200 V236" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="686" y="224" font-size="13" fill="#475569" text-anchor="end">2</text>
+<rect x="590" y="238" width="122" height="56" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="651" y="262" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">coordinator</text>
+<text x="651" y="279" font-size="13" fill="#475569" text-anchor="middle">keeps the order</text>
+<rect x="590" y="320" width="250" height="56" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="3"/>
+<text x="715" y="344" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">object storage</text>
+<text x="715" y="361" font-size="13" fill="#475569" text-anchor="middle">every batch</text>
+<rect x="802" y="309" width="34" height="18" rx="9" fill="#be123c"/>
+<text x="819" y="322.5" font-size="13" fill="#ffffff" text-anchor="middle">new</text>
+</svg>

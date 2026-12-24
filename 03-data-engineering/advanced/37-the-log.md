@@ -106,6 +106,20 @@ So that no partition is lost with its server, each has **replicas** on other ser
 
 The last row has a trap. "In sync" means the followers that are keeping up right now. If both followers fall behind, the list contains only the leader, and "all" means one. The setting `min.insync.replicas` puts a floor under it, and its default is 1. With three replicas and a floor of 2, one server can stop and writes continue. If two stop, writes are refused. An error that you can see is better than a promise that is not kept.
 
+### When the copies live somewhere else
+
+Three copies need three disks, and in a cloud often also paid traffic between zones. Two designs move data to shared **object storage**, the cheap storage for files that clouds rent out.
+
+![Copies on three disks, old parts in object storage, and every batch in object storage with a coordinator](../images/log-and-object-storage.svg)
+
+From left to right, the copies move from the servers' disks into shared storage.
+
+**Tiered storage** moves only the old, closed parts of a partition. The newest part still has a leader and followers. Its [proposal page](https://cwiki.apache.org/confluence/display/KAFKA/KIP-405%3A+Kafka+Tiered+Storage) calls it ready for production since Kafka 3.9.
+
+A **diskless topic** goes further. Any server (Kafka says **broker**) takes a batch and writes it to object storage (1), and a **coordinator** gives the batch its place in the order (2). The price is time: the writer waits until the object is stored.
+
+Kafka has [accepted the idea](https://cwiki.apache.org/confluence/display/KAFKA/KIP-1150%3A+Diskless+Topics). The [page with the design](https://cwiki.apache.org/confluence/display/KAFKA/KIP-1163%3A+Diskless+Core) is still under discussion, and aims at about 500 ms for a typical write. The [topic settings of Kafka 4.4](https://kafka.apache.org/44/configuration/topic-configs/) do not mention it (all checked 25 December 2026).
+
 ## 6. What a crash does to a total
 
 A reader does two things for each record: it **changes a result**, and it **saves its position**. A crash can come between them.
@@ -228,7 +242,13 @@ A reseller sends 400 of every 1,000 scans, all under one key. The other 600 are 
 
 With 8 partitions, the busy one holds $400 + 600/8 = 475$. With 100 it is 406. **It never goes below 400**, because one key lives in one partition, and one partition has one reader. This is the skew of [lesson 3.29](../intermediate/29-warehouses-and-clusters.md).
 
+A finer key, such as the order id, spreads it. The price is the order across the reseller's orders.
+
+<details>
+<summary>Go deeper: two ways to spread one busy key</summary>
+
 First try a finer key, such as the order id. You lose the order across the reseller's orders, which usually nobody needs. Or add a number from 0 to 3 to this one key. Then its order is gone, and its totals need a second step.
+</details>
 
 The last part of the lab prints the fullest partition for several sizes. A real hash spreads the other keys a little unevenly.
 
