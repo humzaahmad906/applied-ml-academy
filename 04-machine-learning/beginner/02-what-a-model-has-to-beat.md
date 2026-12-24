@@ -16,7 +16,7 @@ By the end you will be able to:
 - say when no model is the right answer
 - write a one-page problem statement
 
-**You need:** basic NumPy, averages, and derivatives (lesson 2.5, Derivatives). **Time:** about 2 hours with the lab.
+**You need:** [lesson 4.1](01-the-job.md), basic NumPy, averages, and derivatives (lesson 2.5, Derivatives). **Time:** about 2 hours with the lab.
 
 Two questions start here and return in every lesson of this course:
 
@@ -201,7 +201,7 @@ Rule 1 of Google's [Rules of Machine Learning](https://developers.google.com/mac
 - **Nothing would change.** If the bakery's contract fixes the delivery at 40 loaves a day, a perfect forecast changes nothing.
 - **The rule is already known.** Tax on a bill is a formula. There is nothing to learn.
 - **There are no labels, or the wrong ones.** If a shop sells out at noon, the till shows what was *sold* and not what people *wanted*. A model trained on it learns to keep running out.
-- **The question is about a change.** "Who will leave?" is a prediction. "Would a discount make them stay?" is a question about cause, and an accurate prediction does not answer it. Part 4 of this course does.
+- **The question is about a change.** "Who will leave?" is a prediction. "Would a discount make them stay?" is a question about cause, and an accurate prediction does not answer it. The lessons from [4.27](../intermediate/27-predicting-is-not-changing.md) on do.
 - **The gain is too small.** This one needs a sum.
 
 Suppose each loaf of error costs 2 (all the numbers here are examples). The baseline has an MAE of 3.4 and a hoped-for model reaches 3.0. The gain is $0.4 \times 2 = 0.8$ per day, or $0.8 \times 365 = 292$ per year. If the model takes five days of work at 400 a day, it costs 2,000 to build. It pays back after $2000/292 = 6.8$ years. For one shop, keep the sticky note. For 200 shops with the same gain, it pays back in under two weeks.
