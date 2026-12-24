@@ -1,4 +1,4 @@
-"""PCA from scratch, checked and then tested on digits. Not run on the digits yet.
+"""PCA from scratch, checked and then tested on digits. Run once on a CPU without errors.
 
 Lesson 2.26. Needs numpy and scikit-learn.
 Usage: python code/pca_lab.py

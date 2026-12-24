@@ -1,4 +1,4 @@
-"""Lesson 2.22: entropy, cross-entropy and KL with correct zeros. Only a quick check was run; the lesson quotes no results."""
+"""Lesson 2.22: entropy, cross-entropy and KL with correct zeros. Run once on a CPU without errors. The lesson quotes no results."""
 import numpy as np
 from scipy import stats
 from scipy.special import logsumexp

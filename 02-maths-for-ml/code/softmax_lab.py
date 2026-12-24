@@ -1,4 +1,4 @@
-"""Lesson 2.23. This script has not been run yet.
+"""Lesson 2.23. Run once on a CPU without errors.
 
 Softmax, a cross-entropy that does not break on large scores, and the gradient
 p - y, checked by hand sums, by small nudges and by SciPy.

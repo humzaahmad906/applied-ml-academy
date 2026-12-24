@@ -1,4 +1,4 @@
-"""This script has not been run yet as a whole. Lesson 2.19: eigenvalues and power iteration.
+"""Run once on a CPU without errors. Lesson 2.19: eigenvalues and power iteration.
 
 Usage: python code/eigen_lab.py
 Needs: numpy

@@ -1,4 +1,4 @@
-"""This script has not been run yet as a whole. Lesson 2.25: SVD from scratch and the best small copy.
+"""Run once on a CPU without errors. Lesson 2.25: SVD from scratch and the best small copy.
 
 Usage: python code/svd_lab.py
 Needs: numpy

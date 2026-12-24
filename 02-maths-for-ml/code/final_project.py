@@ -1,4 +1,4 @@
-"""Not run yet. Final project of course 2: 64 pixels or 20 PCA scores, which model do we ship?
+"""Run once on a CPU without errors. Final project of course 2: 64 pixels or 20 PCA scores, which model do we ship?
 
 python code/final_project.py check    gradient and merge checks on random numbers, no digits needed
 python code/final_project.py tune     choose the settings of A and B on the validation images

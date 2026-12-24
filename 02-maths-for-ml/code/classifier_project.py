@@ -1,4 +1,4 @@
-"""Lesson 2.24, project 2. This script has not been run yet.
+"""Lesson 2.24, project 2. Run once on a CPU without errors.
 
 A softmax classifier in NumPy, and the tool that checks its gradient first.
 
