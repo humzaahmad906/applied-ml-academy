@@ -164,6 +164,8 @@ This leads to two rules.
 
 **When you write files yourself, fix everything that is free.** Sort the rows by a complete key, name the columns in a fixed order, and lock the library version (lesson 10.3).
 
+> Optional, go deeper: comparing two tables by their values. You can jump to section 6.
+
 When you still need to know "are these two tables equal in content?", compute a second hash from the values:
 
 ```python
@@ -207,7 +209,7 @@ A store is not a backup. If the laptop burns, all versions are gone. Keep a seco
 [DVC](https://doc.dvc.org/) does what we built, and works together with Git. Its licence is Apache-2.0. Version 3.67.1 was the newest on 23 December 2026.
 
 ```bash
-pip install dvc
+uv pip install dvc
 dvc init
 dvc remote add -d shopstore /path/to/dvcstore
 dvc add data/orders
@@ -244,7 +246,9 @@ One difference: DVC uses the older hash MD5. People can build two different file
 | A database that must show old values to its users | History tables (lesson 3.19, Keeping history) |
 | One export a month, never changed | A folder that nobody may overwrite, plus a list of hashes |
 
-## 8. The lab: which layout, on real orders?
+## 8. The lab: which layout, on real orders? (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 **The question.** For 30 daily versions of the shop's orders, how much space do three layouts need: one file, one file per month, one file per day?
 
@@ -306,7 +310,7 @@ The model may have kept something about the customer too: see lesson 8.33 (What 
 
 **1. Costs by hand.** You have 12 monthly files of 5 MB. Every day the newest file and one older file change. How much does the store hold after 10 daily versions? And 10 full copies? (Answer: $60 + 9 \times 10 = 150$ MB. Full copies: 600 MB.)
 
-**2. Same or not?** For each change, say whether the byte hash and the `table_key` change: (a) rows sorted differently, (b) one price corrected, (c) a file copied to another folder, (d) the Parquet library updated and the file written again, (e) one of two identical lines removed. (Answer: (a) byte hash only. (b) Both. (c) Neither: the name is not part of the content. (d) The byte hash, because the file names its writer. The table key stays the same as long as pandas itself did not change. (e) Both.)
+**2. Same or not?** For each change, say whether the byte hash and the `table_key` change: (a) rows sorted differently, (b) one price corrected, (c) a file copied to another folder, (d) the Parquet library updated and the file written again, (e) one of two identical lines removed. (Answer: (a) byte hash only. (b) Both. (c) Neither: the name is not part of the content. (d) The byte hash, because the file names its writer. The table key stays the same as long as pandas itself did not change. (e) Both.) (If you skipped the optional part, answer for the byte hash only.)
 
 **3. Write the clean-up.** Write `unused(pointers, store)`: it takes a list of pointer files and returns the keys in the store that none of them needs. Return them and do not delete. Which keys will it list by mistake, given that `save_folder` also stores the pointers? (Answer: the keys of the pointer files themselves. Hash each pointer you were given, and keep those keys too.)
 
