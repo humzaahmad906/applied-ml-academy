@@ -114,7 +114,7 @@ With $\lambda = 0$ this is the slope from lesson 4.4. A larger $\lambda$ makes t
 |---|---|---|---|
 | ridge weight $5/(2 + \lambda)$ | 2.5 | 1.25 | 0.5 |
 
-With many columns, the same steps give $w = (X^\top X + \lambda I)^{-1} X^\top y$. Adding $\lambda$ along the diagonal also repairs the case where two columns are copies of each other and $X^\top X$ has no inverse.
+With many columns, the same steps give one formula with matrices: $w = (X^\top X + \lambda I)^{-1} X^\top y$. (If you skipped the matrix lines in lesson 4.4, read it as $S_{xy}/(S_{xx} + \lambda)$ for all columns at once, and go on with the two rules.) Adding $\lambda$ along the diagonal also repairs the case where two columns are copies of each other and $X^\top X$ has no inverse.
 
 Two rules follow from the formula:
 
@@ -188,6 +188,8 @@ def ridge_fit(X, y, lam):
     w = np.linalg.solve(Xc.T @ Xc + lam * np.eye(X.shape[1]), Xc.T @ yc)
     return w, y_mean - x_mean @ w
 ```
+
+The line with `solve` finds all weights at once. For a single column, `Xc.T @ Xc` is $S_{xx}$ and `Xc.T @ yc` is $S_{xy}$, so it gives the $S_{xy}/(S_{xx} + \lambda)$ from section 3.
 
 Centring keeps the intercept out of the penalty. It is worked out at the end from the means.
 
