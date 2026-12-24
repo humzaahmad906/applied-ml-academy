@@ -113,6 +113,10 @@ Why a person who approves everything? People get tired. An attack test with a ca
 
 Everything is in `product.py`. Read it in this order. For each part, ask what would break without it.
 
+![The whole product. Ana's request enters the agent process with the loop, the guard, the journal and the trace. A person approves refunds. Calls travel as JSON to the shop's server, which checks the owner, the amount and the key before it touches the data. Reviews from strangers reach the model as a tool result](../images/whole-agent.svg)
+
+Everything left of the line may be fooled or crash; everything right of it checks for itself. Each part has its lesson: loop ([8.2](../beginner/02-the-agent-loop.md)), guard and person ([8.21](../intermediate/21-permissions-and-approval.md)), journal and key ([8.14](../intermediate/14-surviving-a-crash.md)), messages ([8.10](../intermediate/10-mcp.md)), habit ([8.12](../intermediate/12-memory.md)), trace ([8.8](../beginner/08-reading-traces.md)), and the line itself ([8.18](../intermediate/18-threat-model.md)). Now go through them one at a time.
+
 **Rights live on the shop's side.** `ShopServer` gets the customer's id from the login. A call for another customer is refused, whatever the model writes:
 
 ```python
