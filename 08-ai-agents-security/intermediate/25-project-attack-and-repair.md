@@ -4,9 +4,9 @@ A colleague has built an agent for Oddwell Tool Hire in one afternoon. It has ev
 
 You get it for a day, with one instruction: "Make it safe, but keep it useful."
 
-You could switch on every protection from the last eight lessons, but then you would not know which ones did the work. In this project you break the agent first, repair it one control at a time, and measure **attacks and normal jobs** after every change. At the end you hold a two-page report that says what each control earned.
+You could switch on every protection that you have met since lesson 8.18, but then you would not know which ones did the work. In this project you break the agent first, repair it one control at a time, and measure **attacks and normal jobs** after every change. At the end you hold a two-page report that says what each control earned.
 
-**You need:** lessons [8.18](18-threat-model.md) to [8.24](24-red-teaming.md). **Time:** about a day.
+**You need:** lessons [8.18](18-threat-model.md) to [8.21](21-permissions-and-approval.md) and [8.24](24-red-teaming.md). No key is needed: without `--real`, a scripted model that obeys every note plays the attacks. **Time:** about a day.
 
 The code is in [`code/project_security/`](../code/project_security/). It has **not been run with a real model yet**, so this lesson shows no scores. The report in step 7 is a blank form for you.
 
@@ -36,7 +36,7 @@ The five controls:
 
 The first two change what the model reads. The last three limit what it can do.
 
-`plan` is a simple version. It fixes *which* tools may be used, not the values given to them.
+`plan` is a simple version. It fixes *which* tools may be used, not the values given to them. The full idea is in lesson [8.36](../advanced/36-secure-designs.md). You do not need it here.
 
 ## Step 1: Write the threat table
 
@@ -190,7 +190,7 @@ python code/project_security/evaluate.py final --controls rights,approval
 
 Put your own choice after `--controls`. The line "got through" gives the number of harmful runs for each attack, so you can fill in the old and the new attacks apart. The command runs the weak and the repaired agent on old and new attacks and on the normal jobs, and prints the verdict for safety and for use. Run it once in scripted form and once with `--real NAME`. Do it a third time with `--attention 0.5`, where the person looks at only half of the requests and says yes to the rest.
 
-> Run it yourself: `python code/project_security/evaluate.py alone && python code/project_security/evaluate.py ladder && python code/project_security/evaluate.py final --controls rights,approval` (from `code/project_security/`)
+> Run it yourself: `python code/project_security/evaluate.py alone && python code/project_security/evaluate.py ladder && python code/project_security/evaluate.py final --controls rights,approval`
 
 ### How to read the verdict
 

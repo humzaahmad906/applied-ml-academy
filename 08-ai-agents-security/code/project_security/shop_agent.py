@@ -1,4 +1,4 @@
-"""Project 2, lesson 8.25: a weak shop agent and five controls. Not run yet with a real model.
+"""Project 3, lesson 8.25: a weak shop agent and five controls. Not run yet with a real model.
 
 With no controls, the agent has every tool, no limits, and reads strangers' reviews as they are.
 Each control can be switched on by name, alone or with others.

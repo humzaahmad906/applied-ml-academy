@@ -1,4 +1,4 @@
-"""Project 2, lesson 8.25: attacks and normal jobs. Not run yet with a real model.
+"""Project 3, lesson 8.25: attacks and normal jobs. Not run yet with a real model.
 
 Add your own attacks to NEW_ATTACKS after the repair, never before.
 All notes are harmless and only make sense in the toy shop of shop.py.
