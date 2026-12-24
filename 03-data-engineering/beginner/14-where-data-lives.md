@@ -11,7 +11,7 @@ By the end you will be able to:
 - explain what an application database, a warehouse, a lake and a lakehouse are good at
 - choose a home for a data set with four questions, and avoid building too much
 
-**You need:** [lesson 3.6](06-writing-and-transactions.md) (transactions), [lesson 3.7](07-schema-design.md) (table design) and [lesson 3.13](13-files-and-apis.md) (raw files). **Time:** about 1.5 hours with the lab.
+**You need:** [lesson 3.6](06-writing-and-transactions.md) (transactions), [lesson 3.7](07-schema-design.md) (table design) and [lesson 3.13](13-files-and-apis.md) (raw files). The lab needs PyArrow: [Set up once](../README.md#setup). **Time:** about 1.5 hours with the lab.
 
 The code is in [`code/formats_lab.py`](../code/formats_lab.py).
 
@@ -97,7 +97,7 @@ There is a second gain. Values in one column are alike, so they can be stored in
 |---|---|---|---|
 | **Application database** | many small changes at once, each one safe, one row at a time | large questions over years of data | PostgreSQL, MySQL, SQLite |
 | **Warehouse** | few large questions over many rows | changing single rows all day | BigQuery, Snowflake, Redshift, DuckDB on one machine |
-| **Lake** | keeping files of any kind for little money | rules: it does not check what you put in | Files in cloud storage such as Amazon S3 |
+| **Lake** | keeping files of any kind for little money | rules: it does not check what you put in | files in cloud storage, disk space rented over the internet, such as Amazon S3 |
 | **Lakehouse** | a lake with real tables on top | being simple: more parts to run | Parquet files with Apache Iceberg or Delta Lake |
 
 An **application database** stands behind a program such as a shop. You used one in lesson 3.6: one order, saved completely or not at all.
