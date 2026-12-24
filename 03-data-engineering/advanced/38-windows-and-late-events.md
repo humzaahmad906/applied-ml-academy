@@ -303,6 +303,10 @@ Section 4 let a nightly batch job repair the live numbers. A system with a fast 
 
 The **Kappa architecture** keeps only the stream. The name and [the idea](https://www.oreilly.com/radar/questioning-the-lambda-architecture/) come from Jay Kreps (2014). To correct the past, start a second copy of the job with the new code at the beginning of the log, let it write to a new table, and switch the readers when it has caught up. One program, but the log must reach back far enough. Lesson 3.37 worked out 121 GB for 7 days. A full year is $121 / 7 \times 365 \approx 6{,}300$ GB for one copy, and the replay must read all of it.
 
+![Lambda with a stream program and a batch program, and Kappa with one program that is started again from the beginning of the log](../images/lambda-and-kappa.svg)
+
+Lambda pays with two programs, Kappa pays with a long log.
+
 Choose by the size of the correction. If you repair only the last few days, one path with a longer retention is simpler. If finance needs an exact figure from the payment provider anyway, you have a batch path already, so use it to check the stream. The final project does that.
 
 **Do you need it?** A job with state must run day and night, and somebody must repair it. If the board may be ten minutes old, run a scheduled query over the last two days of scans, grouped by event time. It counts late events without any watermark, because it counts everything again. Start there, and move to a stream when the delay costs more than the work.

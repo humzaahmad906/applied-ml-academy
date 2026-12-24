@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" width="860" height="430" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Lambda runs a stream program and a batch program side by side. Kappa runs one program, and corrects the past by starting a second copy at the beginning of the log and then switching the readers.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="860" height="430" fill="#ffffff"/>
+<text x="16" y="28" font-size="16" fill="#0f172a" font-weight="bold">Lambda</text>
+<text x="16" y="238" font-size="16" fill="#0f172a" font-weight="bold">Kappa</text>
+<path d="M16 210 H844" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="16" y="92" width="120" height="50" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="76" y="121.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">log of events</text>
+<rect x="210" y="40" width="190" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="305" y="67.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">stream program</text>
+<rect x="210" y="146" width="190" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="305" y="167" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">batch program</text>
+<text x="305" y="184" font-size="13" fill="#475569" text-anchor="middle">every night</text>
+<rect x="210" y="100" width="190" height="32" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="305" y="120.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">the same rule, twice</text>
+<path d="M136 108 L208 66" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M136 126 L208 168" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="460" y="40" width="140" height="46" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="530" y="67.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">today</text>
+<rect x="460" y="146" width="140" height="50" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="530" y="175.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">up to last night</text>
+<path d="M400 63 H458" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M400 171 H458" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="752" y="92" width="92" height="50" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="798" y="121.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">screen</text>
+<path d="M600 63 L750 108" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M600 171 L750 126" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="16" y="300" width="120" height="62" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="76" y="327" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">log of events</text>
+<text x="76" y="344" font-size="13" fill="#475569" text-anchor="middle">kept long enough</text>
+<rect x="210" y="256" width="190" height="50" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="305" y="285.5" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="bold">program, old code</text>
+<rect x="210" y="350" width="190" height="60" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+<text x="305" y="376" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">the same program</text>
+<text x="305" y="393" font-size="13" fill="#475569" text-anchor="middle">new code, from the start</text>
+<rect x="362" y="339" width="34" height="18" rx="9" fill="#be123c"/>
+<text x="379" y="352.5" font-size="13" fill="#ffffff" text-anchor="middle">new</text>
+<path d="M136 318 L208 283" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M136 344 L208 378" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="460" y="256" width="140" height="50" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="530" y="285.5" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="bold">table 1</text>
+<rect x="460" y="350" width="140" height="60" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="530" y="384.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">table 2</text>
+<path d="M400 281 H458" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M400 380 H458" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="640" y="300" width="82" height="62" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="681" y="327" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">switch</text>
+<text x="681" y="344" font-size="13" fill="#475569" text-anchor="middle">the readers</text>
+<path d="M600 281 L638 312" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M600 380 L638 350" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="752" y="306" width="92" height="50" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="798" y="335.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">screen</text>
+<path d="M722 331 H750" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>
