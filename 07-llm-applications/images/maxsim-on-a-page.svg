@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="340" viewBox="0 0 860 340" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0f172a" role="img" aria-label="Two question tokens look for their best patch on two pages. On page A both find an exact match, sum 2. On page B both find 0.8, sum 1.6.">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+  <rect width="860" height="340" fill="#ffffff"/>
+  <text x="165" y="28" text-anchor="middle" font-weight="bold">Page A: four patches</text>
+  <rect x="20" y="40" width="290" height="240" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="695" y="28" text-anchor="middle" font-weight="bold">Page B: four patches</text>
+  <rect x="550" y="40" width="290" height="240" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="35" y="55" width="120" height="80" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="95" y="90" text-anchor="middle" fill="#0f172a" font-weight="bold">(1, 0)</text>
+  <text x="95" y="110" text-anchor="middle" fill="#475569">shows torque</text>
+  <rect x="175" y="55" width="120" height="80" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="235" y="90" text-anchor="middle" fill="#0f172a" font-weight="bold">(0, 1)</text>
+  <text x="235" y="110" text-anchor="middle" fill="#475569">shows M8</text>
+  <rect x="35" y="185" width="120" height="80" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+  <text x="95" y="220" text-anchor="middle" fill="#0f172a">(0, 0)</text>
+  <text x="95" y="240" text-anchor="middle" fill="#475569">empty</text>
+  <rect x="175" y="185" width="120" height="80" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+  <text x="235" y="220" text-anchor="middle" fill="#0f172a">(0, 0)</text>
+  <text x="235" y="240" text-anchor="middle" fill="#475569">empty</text>
+  <rect x="565" y="55" width="120" height="80" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="625" y="90" text-anchor="middle" fill="#0f172a" font-weight="bold">(0.6, 0.8)</text>
+  <text x="625" y="110" text-anchor="middle" fill="#475569">a bit of both</text>
+  <rect x="705" y="55" width="120" height="80" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+  <text x="765" y="90" text-anchor="middle" fill="#0f172a">(0, 0)</text>
+  <text x="765" y="110" text-anchor="middle" fill="#475569">empty</text>
+  <rect x="565" y="185" width="120" height="80" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+  <text x="625" y="220" text-anchor="middle" fill="#0f172a">(0, 0)</text>
+  <text x="625" y="240" text-anchor="middle" fill="#475569">empty</text>
+  <rect x="705" y="185" width="120" height="80" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="765" y="220" text-anchor="middle" fill="#0f172a" font-weight="bold">(0.8, 0.6)</text>
+  <text x="765" y="240" text-anchor="middle" fill="#475569">a bit of both</text>
+  <text x="430" y="58" text-anchor="middle" fill="#475569">question tokens</text>
+  <rect x="365" y="73" width="130" height="44" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="430" y="100" text-anchor="middle" fill="#0f172a" font-weight="bold">M8 (0, 1)</text>
+  <rect x="365" y="138" width="130" height="44" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="430" y="165" text-anchor="middle" fill="#0f172a" font-weight="bold">torque (1, 0)</text>
+  <path d="M365 95 H298" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M365 160 H95 V138" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M495 95 H562" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M495 160 H765 V182" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="338" y="87" text-anchor="middle" font-weight="bold">1</text>
+  <text x="338" y="152" text-anchor="middle" font-weight="bold">1</text>
+  <text x="523" y="87" text-anchor="middle" font-weight="bold">0.8</text>
+  <text x="523" y="152" text-anchor="middle" font-weight="bold">0.8</text>
+  <rect x="75" y="292" width="180" height="36" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+  <text x="165" y="315" text-anchor="middle" fill="#0f172a" font-weight="bold">A: 1 + 1 = 2.0</text>
+  <rect x="605" y="292" width="180" height="36" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+  <text x="695" y="315" text-anchor="middle" fill="#0f172a" font-weight="bold">B: 0.8 + 0.8 = 1.6</text>
+  <text x="430" y="315" text-anchor="middle" fill="#475569">MaxSim: add the best matches</text>
+</svg>

@@ -364,7 +364,7 @@ So that only the input differs. With two different models you could not tell whe
 - Models also invent objects. Ask about absent things on purpose, and look at the share of "yes".
 - Use controls. Perfect OCR shows whether the OCR or the reader is at fault.
 
-**Next: [7.26 Project 3: Document Reader](26-project-document-reader.md).** Now we build the reader: a picture goes in, checked JSON comes out, and doubtful documents go to a person.
+**Next: [7-NEW-3 Searching Pages as Pictures](NEW-3-searching-pages-as-pictures.md).** You can read one page. How do you find the right one among 20,000 scans, when half of what they say is not text?
 
 ## Further reading
 
