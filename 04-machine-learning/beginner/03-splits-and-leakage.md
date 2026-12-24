@@ -222,7 +222,7 @@ assert not set(groups[train]) & set(groups[test])
 
 **The score.** We use **AUC**: pick one buyer and one non-buyer at random, and ask how often the model gives the buyer the higher score. 0.5 is guessing and 1 is perfect order. [Lesson 4.11](11-scores-thresholds-rare-classes.md) explains it in full. The simple rule to beat is "call the people who said yes in an earlier campaign first".
 
-**The model** is logistic regression ([lesson 4.5](05-logistic-regression.md)). It is never tuned, so we need no validation part.
+**The model** is logistic regression, which gives each row a probability. You build it yourself in [lesson 4.5](05-logistic-regression.md). Here it is only a tool. It is never tuned, so we need no validation part.
 
 **Three experiments:**
 
