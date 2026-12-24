@@ -114,7 +114,7 @@ The method knows the queries that we gave it. State the rest openly, for example
 - **Exports.** After a CSV file leaves, lineage ends.
 - **`select *`** reads everything. Treat that reader as a reader of each column.
 - **Too much.** Read through a view, this method lists every column that the view uses, even if you ask for one.
-- **Too little.** With `join ... using (customer_id)`, SQLite reports only one of the two columns. The script tests this limit and the one above.
+- **Too little.** With `join ... using (customer_id)`, SQLite does not report that the join reads `customer_id`, in either table. Write `on` instead. The script tests this limit and the one above.
 
 It also cannot tell direct from indirect. For that a tool has to take the SQL apart. For your most important table, do it by hand once, as in section 2.
 
@@ -188,13 +188,15 @@ marked = line["columns"] if lost else [c for c in line["columns"] if c in privat
 
 Before you run it, say for each of the eight outputs whether it carries a label. Then set `CLEARED = {}` in the file and run it again. The difference is what a person has taken responsibility for.
 
+The rule still has a gap. If a query gives out `email` *and* `lower(email) as send_to`, the name `email` comes out, nothing seems lost, and `send_to` gets no label. So look at real values as well (section 9).
+
 **No label does not mean harmless.** `daily_sales` has one row for Leeds on 7 January: 2500 pence. Only one customer lives in Leeds. Whoever knows Ben now knows what he spent. A sum over one person is a fact about that person, so count the people behind each row before you hand such a table out (3.32, section 3). And `packing_list` has an order number, which leads to a person for everybody who can read `orders`. Where you stop is a decision. Write it down.
 
 ### Three questions for each label
 
 What is it for? How long do we keep it? Who may see it?
 
-For the European Union, the page for [Article 5 of the GDPR](https://gdpr-info.eu/art-5-gdpr/) says that personal data shall be collected "for specified, explicit and legitimate purposes", be "limited to what is necessary" for them, and be kept in a form that identifies people "for no longer than is necessary". [Article 30](https://gdpr-info.eu/art-30-gdpr/) asks for a record that includes the purposes, the kinds of people and data, the kinds of recipients and, where possible, the time limits for erasure. It has an exception for organisations with fewer than 250 people, which has conditions of its own. (Both read on 24 December 2026. Other countries have other laws.)
+For the European Union, the page for [Article 5 of the GDPR](https://gdpr-info.eu/art-5-gdpr/) says that personal data shall be collected "for specified, explicit and legitimate purposes", be "limited to what is necessary" for them, and be kept in a form that identifies people "for no longer than is necessary". [Article 30](https://gdpr-info.eu/art-30-gdpr/) asks for a record that includes the purposes, the kinds of people and data, the kinds of recipients and, where possible, the time limits for erasure. It has an exception for organisations with fewer than 250 people, with conditions of its own. That exception is changing: a [new text](https://data.consilium.europa.eu/doc/document/PE-49-2026-INIT/en/pdf) with 1,000 people and other conditions was [signed on 16 December 2026](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0130%28COD%29) and was waiting for publication. (All read on 24 December 2026. gdpr-info.eu is an unofficial copy. The official text is on [EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679). Other countries have other laws.)
 
 **This is not legal advice, and the decision is not yours.** Whether a purpose is good enough, how long is necessary, and whether a law forces you to keep something are questions for your data protection officer or a lawyer. Your part is the facts without which they cannot decide. Give them a table like this one, with the last column empty:
 
@@ -204,7 +206,7 @@ For the European Union, the page for [Article 5 of the GDPR](https://gdpr-info.e
 | `delivery_plan` | name | the driver's list | for ever, one file a day | |
 | `customer_ltv` | customer number | choosing whom to write to | until the next build | |
 
-The second line hides a cost that you *can* work out. One file a day for two years is 730 files. If Ben has the right to be erased, somebody must search all of them. If the files go after 30 days, it is 30, and after a month without orders none. So bring a proposal: "The drivers need the plan for one day, and questions come within two weeks. We suggest 30 days." Then let the person who may decide, decide. Erasing somebody from table files is in [3.31](../intermediate/31-table-formats.md).
+The second line hides a cost that you *can* work out. One file a day for two years is 730 files. If it is decided that Ben must be erased, somebody must search all of them. If the files go after 30 days, it is 30, and after a month without orders none. So bring a proposal: "The drivers need the plan for one day, and questions come within two weeks. We suggest 30 days." Then let the person who may decide, decide. Erasing somebody from table files is in [3.31](../intermediate/31-table-formats.md). Lineage gives you the list of tables for such a request. Add what it does not see: raw files, exports, logs and backups. A rebuild from an old raw file, or a restore, brings Ben back ([3.32](../intermediate/32-access-and-backups.md), section 6).
 
 The best column is the one that never arrives. `clean_orders` does not take `email`, so nothing built only from it can leak an address.
 
@@ -218,7 +220,7 @@ Back to `customers.city`. The shop team has three options. The hours are example
 | **Both for a time:** fill old and new, move the readers, then drop | 3 for writing and checking both, 1 for each of 3 readers: 6 | small, but it takes weeks |
 | **Never drop it** | none today | two cities per customer that slowly disagree |
 
-The work is about the same, and the risk is not. I would choose the second. **What would change my mind:** if the column does harm while it exists, for example a private field that should never have been there. Then drop it today and accept the broken reports.
+The work is about the same, and the risk is not. I would choose the second. **What would change my mind:** if the column does harm while it exists, for example a private field that should never have been there. Then take away the right to read it today, accept the broken reports, and ask your data protection officer before you delete anything.
 
 The steps are those of [3.33](../intermediate/33-shipping-a-pipeline.md). Lineage adds the first and the last:
 

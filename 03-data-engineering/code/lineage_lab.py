@@ -130,6 +130,7 @@ def spread_labels(lines, labels, cleared):
     A labelled column that comes out under its own name passes the label on. If it
     was renamed, changed or only used in a condition, the program cannot tell where
     it went, so every column is labelled until a person clears the output.
+    One gap: `select email, lower(email) as send_to` keeps the name, so send_to is missed.
     """
     labelled, result = set(labels), {}
     for name, line in lines.items():
@@ -181,6 +182,8 @@ def check():
         "delivery_plan": ["order_id", "name", "city"]}
     assert set(spread_labels(lines, LABELS, {"repeat_buyers": "counts"})) == {
         "clean_orders", "customer_ltv", "marketing_list", "delivery_plan"}
+    twice = {"list": {"reads": {("customers", "email")}, "columns": ["email", "send_to"]}}
+    assert spread_labels(twice, LABELS, {}) == {"list": ["email"]}          # the gap: send_to is missed
     assert unowned(TABLES) == ["repeat_buyers"]
     assert list(TABLES) == list(QUERIES)
 
@@ -188,9 +191,9 @@ def check():
     for name in ("clean_orders", "daily_sales", "finance_page"):
         db.execute(f"create table {name} as {QUERIES[name]}")
     assert dict(db.execute("select * from finance_page")) == {"London": 6700, "Leeds": 2500, "no city": 2400}
-    # Two limits of the method: a join with USING hides one side, and a view shows all its columns.
-    assert ("customers", "customer_id") not in columns_read(
-        db, "select o.order_id from orders o join customers c using (customer_id)")
+    # Two limits of the method: a join with USING hides its column, and a view shows all its columns.
+    assert columns_read(db, "select o.order_id from orders o join customers c using (customer_id)") == {
+        ("orders", "order_id")}
     db.execute("create view people as select customer_id, name, email from customers")
     assert ("customers", "email") in columns_read(db, "select customer_id from people")
 
