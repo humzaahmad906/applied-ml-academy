@@ -400,4 +400,4 @@ Give one point for each line that you can **show**, not only claim.
 
 Pick a real problem, write one page about it, and begin.
 
-This is the end of the course. You can turn a vague wish into a tested product, say what it costs, repair it, and explain why you built it that way. If your next product has to act and not only answer, course 8 starts there, with lesson [8.2 (The Agent Loop)](../../08-ai-agents-security/beginner/02-the-agent-loop.md).
+This is the end of the course. You can turn a vague wish into a tested product, say what it costs, repair it, and explain why you built it that way. If your next product has to act and not only answer, [course 8](../../08-ai-agents-security/README.md) starts there.

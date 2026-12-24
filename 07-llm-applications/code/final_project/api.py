@@ -1,8 +1,8 @@
 """Not run yet with a real model. The product behind a web API.
 
-pip install fastapi uvicorn          # and the packages listed in project.py
+uv pip install fastapi uvicorn          # and the packages listed in project.py
 export LOG_SECRET="a long random text"
-DATA=dev-v2.0.json SEARCH=bm25 uvicorn api:app
+DATA=dev-v2.0.json SEARCH=bm25 uvicorn api:app --app-dir code/final_project
 """
 import logging
 import os
