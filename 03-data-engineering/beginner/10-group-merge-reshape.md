@@ -281,6 +281,8 @@ The formula also shows the price of a wide table. Its size is rows times columns
 
 ### The pandas calls
 
+Turning a long table into a wide one is called a **pivot**.
+
 | Call | What it does |
 |---|---|
 | `pivot(index, columns, values)` | Only moves values. Raises an error if two rows want the same cell |
@@ -308,7 +310,7 @@ Decide first, then fill. No fill can repair one more gap. 9 January has no paid 
 
 The report shows paid revenue by month and city: the number of orders, the number of buyers, the revenue, and the share of that month's revenue. We build it in SQL (SQLite) and in pandas, from the 5,000 orders of `make_shop`.
 
-> Run it yourself: `cd 03-data-engineering/code && python reshape_lab.py`
+> Run it yourself: `python code/reshape_lab.py` (from the folder `03-data-engineering/`)
 
 The lab first computes one number in a simple way: the total of paid orders before any customer is merged in. Both reports must reach it to the penny.
 
@@ -392,7 +394,7 @@ Left rows may have no match. Use `indicator=True` to see them.
 - `agg` gives one row per group. `transform` sends the group's number back to every row.
 - You can calculate the rows of a merge before you run it. `validate` catches repeated keys, and `indicator` catches missing matches. Use both.
 - In pandas, missing keys match each other. In SQL they do not.
-- A pivot is a group-by with two keys, folded into a grid. Store long, show wide.
+- A pivot turns a long table into a grid. Store long, show wide.
 - An empty cell means "no rows". Whether that is zero is your decision, not a default.
 
 **Next: [3.11 Dates and Time Series](11-dates-and-time-series.md).** An order placed at 23:30 belongs to two different days, depending on whose clock you read.

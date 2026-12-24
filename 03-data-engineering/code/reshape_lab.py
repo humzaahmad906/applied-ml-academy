@@ -1,7 +1,7 @@
 """Group, merge and reshape for lesson 3.10. Run at full size on 23 December 2026; the lesson quotes no results.
 
 Builds a group-by and a pivot from integer codes, checks merges, and makes one
-report in SQL and in pandas. Run from the code folder: python reshape_lab.py
+report in SQL and in pandas. Run: python code/reshape_lab.py
 """
 import numpy as np
 import pandas as pd
