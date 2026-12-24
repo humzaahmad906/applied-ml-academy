@@ -18,7 +18,7 @@ The code is in [`code/choose_model_lab.py`](../code/choose_model_lab.py). Its fi
 
 ## 1. First, what rules a model out
 
-A proper test takes work. So begin with the questions that need no test. One "no" is enough.
+A proper test takes work. So begin with questions that need no test. One "no" is enough.
 
 1. **Does the text fit?** The **context window** is the most a model can read and write in one call. Count your longest prompt plus the answer, not the average.
 2. **Can it read what you have?** Your language, and pictures or sound if you use them.
@@ -124,7 +124,7 @@ A saves you a wrong answer for about 7 cents. If a wrong answer costs you more t
 
 ### What does a wrong answer cost?
 
-Nobody has this number ready. You can still get close. Write down what happens after a wrong answer, step by step, and put a price on each step.
+Nobody has this number ready. Write down what happens after a wrong answer, step by step, and put a price on each step.
 
 *Example.* Staff time costs 24 dollars an hour. The assistant gives a shelf number that does not exist. The colleague sees it at once and asks again: 5 seconds, 3 cents. Now it gives a shelf that exists and is the wrong one. They walk there, find nothing, and look it up: two minutes, 80 cents. And if it tells a *customer* a deposit that is 100 pounds too low, there is an argument at the counter.
 
