@@ -33,7 +33,7 @@ A column times a row rebuilds everything. It is one "taste": how much each perso
 
 Real tables are not this tidy. The second column is only *roughly* twice the first, and no column times row fits exactly. Then which column and which row come closest?
 
-**Second try: eigenvectors.** In the last lesson, a few special directions explained a whole matrix. But $R$ takes in 2 numbers and gives out 3. The equation $Rv = \lambda v$ compares a list of 3 with a list of 2. It cannot even be written down.
+**Second try: eigenvectors.** In lesson [2.19](../intermediate/19-eigenvalues.md), a few special directions explained a whole matrix. But $R$ takes in 2 numbers and gives out 3. The equation $Rv = \lambda v$ compares a list of 3 with a list of 2. It cannot even be written down.
 
 We need directions for a map whose input and output live in different spaces. The idea is to use **two** sets of directions: one for the input, one for the output.
 
