@@ -29,7 +29,7 @@ A research engineer on language models turns a question about a model into runs 
 | Start here if you can | train a small network in PyTorch, and use gradients, softmax and probability | build and train a small transformer, and say why its loss starts where it does | test a change against luck, profile a step, and serve a model you trained |
 | You learn to | build every part of a language model and train it on a budget fixed in advance | test changes fairly, make training and serving fast, score models, reason about training at scale | plan a run from a vague goal, weigh architectures, keep a long run alive, run RL as a system |
 | Lessons | 6.1 to 6.13 | 6.14 to 6.31 | 6.32 to 6.41 |
-| Time | about 27 hours and a project of 1 to 2 days | about 40 hours and two projects of 2 to 3 days each | about 26 hours and a project of 4 to 5 days |
+| Time | about 26 hours plus training, and a project of 1 to 2 days | about 36 hours plus training, and two projects of 2 to 3 days each | about 24 hours plus training, and a project of 4 to 5 days |
 | At the end | a story model that beats a fair baseline on every seed | five changes tested one at a time, and a small inference engine | a model trained to a budget, a plan you defended, a run that went wrong and how you found out why |
 
 **Not sure?** The page of each level begins with a short check. Each question names the lesson that closes the gap. You may start at any level, and stop at the end of any level.

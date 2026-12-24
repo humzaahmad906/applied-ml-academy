@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [6.32 From a Vague Goal to a Run Plan](32-from-goal-to-run-plan.md) |
-| Size | 10 lessons, 1 of them a project. About 26 hours for the lessons and 4 to 5 days for the project |
+| Size | 10 lessons, 1 of them a project. About 24 hours for the lessons, plus training, and 4 to 5 days for the project |
 | Before you start | The [Intermediate](../intermediate/README.md) level, or a job in which you train, tune or serve language models |
 | Tools used | PyTorch, NumPy. Small simulations for what needs a cluster. The ideas of expert parallelism, state space models, verifiers and asynchronous RL |
 | Install | [Set up once](../README.md#setup) |

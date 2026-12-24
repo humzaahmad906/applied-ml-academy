@@ -13,7 +13,7 @@
 | | |
 | --- | --- |
 | Start here | [6.14 An Experiment That Answers a Question](14-an-experiment-that-answers.md) |
-| Size | 18 lessons, 2 of them projects. About 40 hours for the lessons and 2 to 3 days for each project |
+| Size | 18 lessons, 2 of them projects. About 36 hours for the lessons, plus training, and 2 to 3 days for each project |
 | Before you start | The [Beginner](../beginner/README.md) level, or a small transformer that you have built and trained yourself |
 | Tools used | PyTorch, NumPy. Transformers and tokenizers for a few checks. The ideas of FlashAttention, FSDP, vLLM and GGUF |
 | Install | [Set up once](../README.md#setup) |
