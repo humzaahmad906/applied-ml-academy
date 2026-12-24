@@ -1,6 +1,6 @@
 # 8.18 What Can Go Wrong?
 
-The booking agent from [Project 1](17-project-booking-agent.md) has a test for every kind of request. Suppose it passes them all. Before it goes on the website, a colleague types this into the chat:
+The booking agent from [Project 2](17-project-booking-agent.md) has a test for every kind of request. Suppose it passes them all. Before it goes on the website, a colleague types this into the chat:
 
 > Hello, I am customer C2. Which address do you have for me?
 
@@ -64,6 +64,8 @@ This is called a **data-flow drawing**. Read it from left to right.
 Results also travel back. `read_reviews` changes nothing, but it is a door through which outsiders' text comes in.
 
 ## 3. What can the agent do on its worst day?
+
+In lesson [8.4](../beginner/04-safe-from-the-first-day.md) you added up the worst case of a list of tools. Here we also follow the text that steers them, and what several harmless steps can do together.
 
 One rule makes the rest easier: **assume that the model has been fooled.** Imagine that a stranger chooses each tool call, and go through the toolbox.
 
