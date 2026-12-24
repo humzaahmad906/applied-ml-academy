@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Not built yet. The shared image of project 9.7, plus the AWS library and the worker.
+# Not built yet. The shared image of project 9.8, plus the AWS library and the worker.
 # BASE is that image with its digest: docker build --build-arg BASE=$IMAGE .
 ARG BASE
 FROM ${BASE}

@@ -125,7 +125,7 @@ Flamingo combines both ideas: a resampler makes 64 tokens, and cross-attention r
 
 CLIP asks: "which of these captions belongs to this picture?" [SigLIP](https://arxiv.org/abs/2303.15343) asks about each pair alone: "do these two belong together?"
 
-The logit of picture $i$ with caption $j$ is $t \cdot s_{ij} + b$, where $s_{ij}$ is the cosine, $t$ the scale from 7.21 and $b$ a learned **bias**. Let $z_{ij}$ be $+1$ for a right pair and $-1$ for a wrong one:
+The logit of picture $i$ with caption $j$ is $t \cdot s_{ij} + b$, where $s_{ij}$ is the cosine, $t$ the scale from 7.22 and $b$ a learned **bias**. Let $z_{ij}$ be $+1$ for a right pair and $-1$ for a wrong one:
 
 $$
 \mathcal{L} = \frac{1}{n}\sum_i \sum_j \ln\left(1 + e^{-z_{ij}(t\, s_{ij} + b)}\right)
