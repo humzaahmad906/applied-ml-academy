@@ -28,7 +28,7 @@ The sums are in [`code/request_to_decision_lab.py`](../code/request_to_decision_
 4. **What happens when it is wrong?** Who notices, and what does it cost?
 5. **How would we see in a month that it helped?** Name one number that should move.
 
-Here is what the shop replies, as example values:
+The shop replies, as example values:
 
 - Two people at the counter answer 300 messages a day, in 3 minutes on average. That is $300 \times 3 = 900$ minutes, or 15 hours. At 20 pounds an hour, the inbox costs 300 pounds a day.
 - With more time they would check returned tools, which now wait until the next morning.
@@ -55,7 +55,7 @@ An hour of this decides more than a week of building:
 - **45 need data that is not in any handbook.** An assistant that searches documents cannot help with them. It first needs access to bookings and contracts, which takes days to build and brings its own risks.
 - **10 should never wait for a machine.** Somebody has a generator that smokes.
 
-Are 100 messages enough? If 30 of 100 are simple, the true share is between 22% and 40% (the Wilson range of lesson [7.5](../beginner/05-build-the-test-first.md)). That is enough here.
+Are 100 messages enough? If 30 of 100 are simple, the true share is between 22% and 40% (the Wilson range of lesson [7.5](../beginner/05-build-the-test-first.md)).
 
 Keep the 100 messages: they are the start of your test set. They hold names and phone numbers, so ask who may read them, and whether they may leave the shop, before you send even one to a model.
 
