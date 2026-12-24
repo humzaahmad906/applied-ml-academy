@@ -231,6 +231,10 @@ Oddwell's owner asks: "Should we start hiring out electric cement mixers?" No pa
 5. **Write from the notes only**, and link each claim to its note.
 6. **Check each claim** against its quote. Mark what nobody could find.
 
+![A plan that a person approves, three searchers that fill one store of notes, gaps that go back to the searchers, a writer that uses only the notes, and a check of every claim](../images/deep-research.svg)
+
+The notes are the centre: what is not in the box cannot be in the report.
+
 Why so much care at the end? **By hand:** a report makes 40 claims, and each is right with chance 0.95 (an example). On average $40 \times 0.05 = 2$ claims are wrong. If the errors were independent, all 40 would be right with chance $0.95^{40} = 13\%$. A report with a good score for each claim is still usually wrong somewhere, and its smooth text does not show where. The notes do.
 
 Two traps are special to reports:
