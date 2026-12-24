@@ -214,7 +214,7 @@ So the first pull request adds the colleague's statement to the list, word for w
 <details>
 <summary>Part B: the three groups of rows</summary>
 
-Count first. The three queries must give 37, 1,180 and 20:
+Count first. On the untouched copy, the three queries must give 37, 1,180 and 20. (Each round of the old app adds one to the second number.)
 
 ```sql
 SELECT COUNT(*) FROM entry WHERE person <> '' AND person <> lower(trim(person));

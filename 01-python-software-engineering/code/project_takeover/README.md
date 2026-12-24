@@ -14,4 +14,4 @@ The keys follow a pattern, so that you can test as any person: `practice-p017` b
 
 `make_incident` in `make_takeover.py` contains the answer to part D. Read it afterwards.
 
-All parts were tried on Python 3.13, on macOS, with a solution of our own that is not in this folder. Windows has not been tried.
+All parts were tried on Python 3.12 and 3.13, on macOS, with a solution of our own that is not in this folder. Windows has not been tried.
