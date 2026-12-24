@@ -13,7 +13,7 @@ By the end you will be able to:
 - derive why MLA can skip rebuilding keys, and why RoPE breaks that
 - convert a trained model from MHA to GQA and measure what it costs
 
-**You need:** [lessons 6.7](../beginner/07-heads-and-rope.md) (heads and RoPE), [6.12](../beginner/12-kv-cache.md) (the cache) and 6.15. **Time:** about 2.5 hours with the lab.
+**You need:** [lessons 6.7](../beginner/07-heads-and-rope.md) (heads and RoPE), [6.12](../beginner/12-kv-cache.md) (the cache) and [6.15](15-fast-attention.md). The lab needs the three models of [Project 1](../beginner/13-project-story-model.md). If you start at this level, run its steps `data` and `train` first. **Time:** about 2.5 hours with the lab.
 
 The code is in [`code/gqa_lab.py`](../code/gqa_lab.py). Its `check` command tests the hand sums and the equalities below on small inputs. Its two experiments read the models from project 1 and have not been run for this lesson. Outside numbers come from the linked papers and configs, checked on 23 December 2026.
 
@@ -198,7 +198,7 @@ of what 6 global layers would. As the context grows, this tends to $1/6$. The re
 
 > Run it yourself: `python code/gqa_lab.py convert --uptrain 100`
 
-100 steps is 5% of project 1's 2,000, the share the GQA paper used.
+100 steps is 5% of project 1's 2,000, the share the GQA paper used. If you trained Project 1 with 500 steps, the small route of lesson 6.13, use `--uptrain 25`.
 
 **How to read it.** The score is validation loss in nats per token. For each number of key-value heads, take the change from the control, per seed, and compare it with the spread of the control across seeds.
 
