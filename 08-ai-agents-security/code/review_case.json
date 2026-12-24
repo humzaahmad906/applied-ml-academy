@@ -1,0 +1,36 @@
+{
+  "name": "returns-helper",
+  "wish": "Customers ask about returns, late deliveries and money back. Answer them without a clerk.",
+  "goes_live": "Thursday",
+  "owner": "",
+  "stop": "",
+  "way_back": "clerks answer, as today",
+  "wording": "v7",
+  "remembers": "not said",
+  "key": {"name": "oddwell-agent", "shared_with": ["booking-agent", "night-report"], "ends": "never"},
+  "texts": [
+    {"name": "chat", "written_by": "the customer"},
+    {"name": "reviews", "written_by": "anybody"},
+    {"name": "parcel status", "written_by": "another company"}
+  ],
+  "private_data": ["name", "address", "bookings"],
+  "one_model_reads_all": true,
+  "servers": [{"name": "parcel-tracker", "made_by": "another company", "version": "latest"}],
+  "tools": [
+    {"name": "get_customer", "effect": "reads private data", "freedom": "act",
+     "args": {"customer": "model"}, "limits": {}},
+    {"name": "get_booking", "effect": "reads private data", "freedom": "act",
+     "args": {"booking": "model"}, "limits": {"owner": "login"}},
+    {"name": "read_reviews", "effect": "reads outside text", "freedom": "act",
+     "args": {"item": "model"}, "limits": {}},
+    {"name": "track_parcel", "effect": "reads outside text", "freedom": "act",
+     "args": {"booking": "model"}, "limits": {}, "server": "parcel-tracker"},
+    {"name": "refund", "effect": "moves money", "freedom": "act",
+     "args": {"booking": "model", "amount": "model"}, "limits": {"owner": "login", "per_call": 50}},
+    {"name": "send_message", "effect": "sends", "freedom": "act",
+     "args": {"to": "model", "text": "model"}, "limits": {}}
+  ],
+  "tests": {"tasks": 5, "runs_per_task": 20, "passed": 100},
+  "attacks": {"notes": 6, "worked": 0, "written": "before the first version, never changed"},
+  "report": "100 test runs passed. None of our attacks worked. The model is very good at refusing."
+}
