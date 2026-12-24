@@ -191,6 +191,10 @@ Our loop runs the calls of one reply one after another. To save time as well as 
 
 In the design above, the lead hands out every job. With many workers and hundreds of jobs, the lead itself becomes the crowded context. The other design has no lead. All jobs stand on one **shared list**, and each worker takes the next free one. This is often called a **swarm**.
 
+![Left, a lead sends briefs to three workers and receives their reports. Right, four workers take jobs from one shared list, and a test decides when a job is done](../images/team-shapes.svg)
+
+On the left everything passes through one context, on the right through one list.
+
 Section 4 shows what goes wrong first: two workers look at the list, both see that job 7 is free, and both start it. Looking and taking must be *one* step. On one machine, the file system can do it:
 
 ```python

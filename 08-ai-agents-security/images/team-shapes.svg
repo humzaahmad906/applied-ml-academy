@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 436" width="860" height="436" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Left, a lead sends briefs to three workers and receives their reports. Right, four workers take jobs from one shared list, and a test decides when a job is done.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="860" height="436" fill="#ffffff"/>
+<path d="M428 16 L428 420" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="205" y="30" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">a lead and workers</text>
+<text x="627" y="30" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">a shared list</text>
+<rect x="145" y="54" width="120" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="205" y="77.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">request</text>
+<path d="M205 92 L205 148" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="145" y="150" width="120" height="56" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="205" y="182.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">lead</text>
+<rect x="302" y="142" width="114" height="72" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="359" y="165.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">record:</text>
+<text x="359" y="182.5" font-size="13" text-anchor="middle" fill="#0f172a">limits, jobs,</text>
+<text x="359" y="199.5" font-size="13" text-anchor="middle" fill="#0f172a">status</text>
+<path d="M267 178 L300 178" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="18" y="330" width="110" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="73" y="359.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">worker</text>
+<rect x="150" y="330" width="110" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="205" y="359.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">worker</text>
+<rect x="282" y="330" width="110" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="337" y="359.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">worker</text>
+<path d="M155 206 L55 328" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M93 328 L180 208" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M196 206 L196 328" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M214 328 L214 208" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M230 206 L317 328" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M355 328 L255 208" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="190" y="300" font-size="13" text-anchor="end" fill="#475569">brief</text>
+<text x="220" y="300" font-size="13" text-anchor="start" fill="#475569">report</text>
+<rect x="567" y="54" width="120" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="627" y="77.5" font-size="13" text-anchor="middle" fill="#94a3b8">no lead</text>
+<rect x="487" y="140" width="280" height="52" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="627" y="162" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">list</text>
+<text x="627" y="179" font-size="13" text-anchor="middle" fill="#0f172a">job, needs, claimed by, status</text>
+<rect x="444" y="252" width="84" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="486" y="277.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">worker</text>
+<path d="M500 192 L486 250" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M486 294 L486 358" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="538" y="252" width="84" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="580" y="277.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">worker</text>
+<path d="M580 192 L580 250" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M580 294 L580 358" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="632" y="252" width="84" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="674" y="277.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">worker</text>
+<path d="M674 192 L674 250" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M674 294 L674 358" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="726" y="252" width="84" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="768" y="277.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">worker</text>
+<path d="M754 192 L768 250" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M768 294 L768 358" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="627" y="228" font-size="13" text-anchor="middle" fill="#475569">take one</text>
+<text x="627" y="332" font-size="13" text-anchor="middle" fill="#475569">result</text>
+<rect x="444" y="360" width="366" height="40" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="627" y="384.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">test decides “done”</text>
+<path d="M810 380 L838 380 L838 166 L769 166" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="830" y="346" font-size="13" text-anchor="end" fill="#475569">done</text>
+</svg>
