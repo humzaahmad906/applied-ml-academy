@@ -55,7 +55,7 @@ There is a second way to finish well. If no method beats seasonal naive on the d
 ## Step 2: Prepare the data
 
 ```bash
-pip install numpy pandas scikit-learn statsmodels
+uv pip install numpy pandas scikit-learn statsmodels
 python code/project_load/prepare.py data/LD2011_2014.txt
 ```
 
