@@ -29,8 +29,8 @@ The file `spending.csv` holds one purchase per line: the date, the category, the
 
 The program must do three things:
 
-1. `uv run code/project_script/spendlog.py spending.csv` shows the total for each category, largest first, and then the total of everything.
-2. `uv run code/project_script/spendlog.py spending.csv --month 2026-03` does the same for one month only.
+1. `uv run spendlog.py spending.csv` shows the total for each category, largest first, and then the total of everything.
+2. `uv run spendlog.py spending.csv --month 2026-03` does the same for one month only.
 3. If a line is wrong, it names the file, the line number and the reason, and shows **no totals at all**.
 
 A first attempt could be five lines long:
@@ -194,7 +194,7 @@ The `except` names three kinds of error and no more. `OSError` covers a missing 
 
 The message goes to `sys.stderr`, a second channel for messages about the run. If someone saves the report to a file with `>`, the error still appears on the screen.
 
-> Run it yourself: `uv run code/project_script/spendlog.py spending.csv`
+> Run it yourself: `uv run code/project_script/spendlog.py code/project_script/spending.csv`
 
 Compare each number with your table in section 2. If one category differs, add its lines by hand. If only the order is wrong, look at the sort key.
 
@@ -214,7 +214,7 @@ Compare each number with your table in section 2. If one category differs, add i
 
 Find them on paper first, with line number and reason. Then:
 
-> Run it yourself: `uv run code/project_script/spendlog.py broken.csv`
+> Run it yourself: `uv run code/project_script/spendlog.py code/project_script/broken.csv`
 
 The program stops at the first one. Repair that line, run it again, and go on until you see a report. You should need three repairs. If the program names a line that is not on your list, look at the blank line 2 first: one of you may not have counted it.
 
