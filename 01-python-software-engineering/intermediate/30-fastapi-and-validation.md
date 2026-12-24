@@ -320,7 +320,7 @@ For the first body `changes` is `{}`. For the second it is `{"note": None}`. Now
 
 **Checking shape and forgetting meaning.** A model can check that a day is a real day. It cannot know that you closed the books for March. Rules that need stored data belong in your function, and they often answer 409, "conflict with the present state".
 
-**Reading the whole file for each request.** `GET /totals` reads every line every time. The work grows with the file. For a few thousand lines that is a fair price for having no second copy that could disagree. For more, you want a database, which course 3 brings.
+**Reading the whole file for each request.** `GET /totals` reads every line every time. The work grows with the file. For a few thousand lines that is a fair price for having no second copy that could disagree. For more, you want a database: lesson [1.32](32-a-service-with-a-database.md).
 
 **Why FastAPI and not another framework?** Flask and Django are also solid choices. Django brings a database layer, user accounts and admin pages, which is good for a full website. FastAPI fits here because checks, documentation and types come from the same hints. If your team already runs Django, that is a better reason than any feature list.
 
@@ -364,7 +364,7 @@ Add `("day as a number", GOOD | {"day": 0}, 422)` to `BAD_BODIES`. Run the test 
 
 **5.** The client's form comes back (`Food`, `3`), so two clients see two forms of the same thing. And any field added later to the internal data goes out without anyone deciding that it should.
 
-**6.** It stores two entries, and the total is too high. The two requests look the same as two real purchases of the same kind, so the service cannot guess. The client must send a key of its own with each purchase, and the service must remember the keys it has seen. That is an idempotency key, from lesson 1.29. The final project adds it.
+**6.** It stores two entries, and the total is too high. The two requests look the same as two real purchases of the same kind, so the service cannot guess. The client must send a key of its own with each purchase, and the service must remember the keys it has seen. That is an idempotency key, from lesson 1.29. Lesson 1.32 and Project 4 add it.
 </details>
 
 ## Check yourself
