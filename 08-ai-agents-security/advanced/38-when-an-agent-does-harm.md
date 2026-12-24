@@ -295,5 +295,5 @@ No. It is clean, and the next note will work again. It is repaired when R7 is ba
 ## Further reading
 
 - CoSAI, [*AI Incident Response Framework*, version 1.0](https://www.coalitionforsecureai.org/wp-content/uploads/2026/03/AI-Incident-Response-1.pdf) (2025). Read section 3.3.3, with its table for memory, search and agents. It also has a playbook for poisoned memory.
-- [Article 33 of the GDPR](https://gdpr-info.eu/art-33-gdpr/). One page. Paragraph 5 says what you must write down in any case.
+- [Article 33 of the GDPR](https://gdpr-info.eu/art-33-gdpr/). One page. Paragraph 5 says what you must write down in any case. The official text of the whole law is on [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng).
 - Lesson [11.23](../../11-system-design/intermediate/23-reading-failures.md), on learning from other people's failures.
