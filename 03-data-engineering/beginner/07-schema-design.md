@@ -201,7 +201,7 @@ If you delete an order, what about its items? You decide this once, in the forei
 - `ON DELETE CASCADE` deletes the children too. Use it for parts that mean nothing alone, such as items of an order.
 - `ON DELETE SET NULL` keeps the child and forgets the parent.
 
-SQLite does not make an index on the child column for you. Without one, each delete of a customer scans all orders (lesson [3.25](../intermediate/25-b-tree-indexes.md)).
+SQLite does not make an index on the child column for you. An **index** is a sorted list next to the table that lets the database find rows without reading all of them. Without one, each delete of a customer scans all orders (lesson [3.25](../intermediate/25-b-tree-indexes.md)).
 
 ## 7. When to store a total
 
