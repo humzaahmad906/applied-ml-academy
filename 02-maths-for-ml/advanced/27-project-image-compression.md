@@ -6,7 +6,7 @@ A photo of 427 × 640 pixels with three colours is 819,840 numbers. Send it as i
 
 **You need:** [lesson 2.25](25-svd.md) and [lesson 2.26](26-pca.md). **Time:** about half a day.
 
-The code is in [`code/image_compression_project.py`](../code/image_compression_project.py). It has not been run on the photos yet, so this lesson shows no scores. You fill in the report at the end.
+The code is in [`code/image_compression_project.py`](../code/image_compression_project.py). This lesson shows no scores on purpose. You fill in the report at the end.
 
 ## The task
 
