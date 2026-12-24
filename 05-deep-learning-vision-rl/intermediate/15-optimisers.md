@@ -1,6 +1,6 @@
 # 5.15 Optimisers: from SGD to AdamW
 
-Lesson 5.4 gave us a gradient for every weight in a network. The **optimiser** is the rule that turns those gradients into a change of the weights. So far we just subtracted the gradient times a small number. Now we see where that wastes time, build the rule most people use today (**AdamW**), and learn to compare optimisers fairly.
+Lesson 5.4 gave us a gradient for every weight in a network. The **optimiser** is the rule that turns those gradients into a change of the weights. In the labs since lesson 5.6 we handed the gradients to a ready optimiser and did not ask what it does. Now we see where the simplest rule wastes time, build the one most people use today (**AdamW**), and learn to compare optimisers fairly.
 
 By the end you will be able to:
 
