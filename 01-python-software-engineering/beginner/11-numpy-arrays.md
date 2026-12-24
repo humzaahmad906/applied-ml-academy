@@ -14,6 +14,8 @@ By the end you will be able to:
 
 **You need:** lessons [1.5](05-collections.md) (lists, dicts and sets), [1.6](06-functions-and-modules.md) (functions) and [1.10](10-classes-and-types.md) (classes). **Time:** about 3 hours with the lab.
 
+**Is this lesson for you?** Courses 2 to 6 stand on it. If you only want to write software, read sections 1 and 2, on measuring, and then go to lesson [1.13](13-the-shell.md). Nothing later in this course needs the rest.
+
 The code is in [`code/numpy_speed_lab.py`](../code/numpy_speed_lab.py). NumPy does not come with Python. For now, let `uv` fetch it for one run, from the course folder:
 
 ```bash
@@ -93,7 +95,9 @@ For any script of your own, use `python -m cProfile -s tottime your_script.py`. 
 
 One warning: the profiler adds a cost to every function call, so programs with many tiny calls look worse than they are. Choose a target with the profile, then measure the gain with `timeit`.
 
-### Which line, and a program that is already running
+### Which line, and a program that is already running (optional)
+
+> Optional, go deeper. You can skip this now and come back before lesson 1.38.
 
 `cProfile` stops at the function. If the guilty function has 40 lines, a **line profiler** goes further. Mark the function and run the script with a switch ([line_profiler](https://github.com/pyutils/line_profiler), checked 23 December 2026):
 
@@ -308,7 +312,11 @@ The table shows nanoseconds (billionths of a second) per item. Read it like this
 - **`convert` plus `np.sum`, against `sum()`.** This is the true price if your data starts as a list and you need one sum. If it is higher, NumPy does not help here.
 - **`loop on array`.** Each step must wrap a raw number in a new object. If this column is no better than the first, you see why an array alone fixes nothing.
 
-### The break-even point by hand
+**Convert once, at the edge of the program, and stay in arrays.**
+
+### The break-even point by hand (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Say the loop costs $a$ per item, the array $b$ per item plus a fixed $c$ per call, and the conversion $d$ per item. For one use, the array wins when
 
@@ -320,7 +328,7 @@ Take made-up costs: $a = 30$, $b = 1$, $d = 20$ and $c = 2000$ nanoseconds. Then
 
 Now let the conversion cost $d = 35$. The loop is cheaper than converting alone, so for one use the array *never* wins, however long the list. Use the array twice, and the comparison is $60n$ against $35n + 2n + 4000$. It wins above $4000/23 = 173.9$, so from 174 items.
 
-So **convert once, at the edge of the program, and stay in arrays.** Then put your own measured values in the formula.
+Then put your own measured values in the formula.
 
 ## 10. Where it breaks
 
