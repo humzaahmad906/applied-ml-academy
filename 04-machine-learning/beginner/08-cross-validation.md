@@ -8,7 +8,7 @@ By the end you will be able to:
 - compare two models with paired differences and a bootstrap range
 - tune settings with random search, and say what the winning score is worth
 - show that a search over useless models finds a "good" one
-- use nested cross-validation when you need an honest number for the whole procedure
+- use nested cross-validation when you need an honest number for the whole procedure (optional)
 
 **You need:** [4.3 Splits and leakage](03-splits-and-leakage.md) and [4.7 Too simple, too flexible](07-overfitting-and-regularization.md). **Time:** about 2.5 hours with the lab.
 
@@ -102,6 +102,8 @@ Overlapping spreads do not show that two models are equal. And the spread of the
 
 It is tempting to divide 0.0055 by $\sqrt 5$, get 0.0025, and report a tiny p-value. That treats the five differences as independent. They are not. With five folds, any two training parts share three of their four folds, so 75% of their rows.
 
+> Optional, go deeper: how large the mistake is. The rule for daily work is in the last paragraph of this part.
+
 What does that do? If each difference has variance $s^2$ and any two have correlation $\rho$, the mean of $k$ of them has variance
 
 $$
@@ -186,6 +188,8 @@ Your choice is not wrong because of this. The winner may well be the best settin
 1. **A locked test part.** Tune with cross-validation on the rest, refit the winner, score it once.
 2. **Nested cross-validation.** When you have too few rows to lock some away, put the whole search inside another cross-validation. The outer loop holds out a fold. The inner loop runs the complete search on the remaining rows. The winner is scored on the outer fold, which played no part in choosing it.
 
+> Optional, go deeper. You need this only when you have too few rows to lock some away.
+
 Nested cross-validation scores the *procedure* "search like this, then refit". Each outer round may choose a different setting. If the choices jump around, the data cannot tell those settings apart. It is expensive: with 5 outer folds, 5 inner folds and 30 settings, you train $5 \times (30 \times 5 + 1) = 755$ models, against 151 for the plain search. And if you then compare several procedures and report the best one, you have started a new competition, with the same problem one level up.
 
 ## 7. The labs
@@ -215,7 +219,7 @@ How to read it:
 - **Fold error against locked error.** Which of the two fold plans came closer to the truth? With shuffled folds, the days before and after each validation day are in training, which will never be so in real use. If the shuffled folds promise much more than the locked days deliver, that is the reason to use time folds here.
 - **If neither is close,** the locked period differs from the past. Rentals grew over the two years, and no way of folding the past can show a future that behaves differently.
 - **Against the baseline.** A range fully below zero is a win. If it includes zero, the tuning has not bought anything you can show.
-- **The nested scores** come one per outer fold, with the penalty chosen in each. Look at whether the choices agree.
+- **The nested scores** (optional) come one per outer fold, with the penalty chosen in each. Look at whether the choices agree.
 
 The locked days are used four times here, because the lab wants to show you all four numbers. In a real project, you would pick one model from the fold scores and open the test once.
 
@@ -239,7 +243,7 @@ The locked days are used four times here, because the lab wants to show you all 
 
 **4. In code.** In lab B, change the number of rows from 200 to 2,000. What should happen to the best fold score of 500 settings, and why? (Answer: it should move closer to 0.5. The luck in each score shrinks with the square root of the number of rows, so by about 3.2 times.)
 
-**5. Harder.** Add nested cross-validation to lab B: put the search over 100 settings inside five outer folds. What should the outer score be? (Answer: near 0.5, give or take the noise of 200 rows, which is $\sqrt{0.25/200} = 0.035$. If it is far above that, some step still sees the outer fold.)
+**5. Harder (optional).** Add nested cross-validation to lab B: put the search over 100 settings inside five outer folds. What should the outer score be? (Answer: near 0.5, give or take the noise of 200 rows, which is $\sqrt{0.25/200} = 0.035$. If it is far above that, some step still sees the outer fold.)
 
 ## Check yourself
 
@@ -262,7 +266,7 @@ Each score contains luck. Taking the maximum prefers the lucky ones.
 </details>
 
 <details>
-<summary>What does nested cross-validation measure?</summary>
+<summary>(Optional.) What does nested cross-validation measure?</summary>
 
 The whole procedure, search included. It does not give you a single best setting.
 </details>
