@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#22303c" role="img" aria-labelledby="t d">
+  <title id="t">One service on one server</title>
+  <desc id="d">The laptop holds the files, the registry and the model. A request enters the server at port 80, passes nginx and reaches the container on 127.0.0.1:8080, which reads the model folder. The image comes through an SSH tunnel on port 22. The firewall lets only ports 22 and 80 in.</desc>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#55626e"/></marker></defs>
+  <rect width="760" height="330" fill="#ffffff"/>
+  <rect x="16" y="40" width="220" height="250" rx="8" fill="#f6f8fa" stroke="#55626e"/>
+  <text x="30" y="64" font-weight="bold">Your laptop</text>
+  <rect x="32" y="80" width="188" height="44" rx="6" fill="#eef3fb" stroke="#4a6fa5"/>
+  <text x="126" y="107" text-anchor="middle">a request, watch.py</text>
+  <rect x="32" y="152" width="188" height="44" rx="6" fill="#fff4dd" stroke="#b98a2b"/>
+  <text x="126" y="179" text-anchor="middle">registry, port 5001</text>
+  <rect x="32" y="224" width="188" height="50" rx="6" fill="#fff4dd" stroke="#b98a2b"/>
+  <text x="126" y="245" text-anchor="middle">files, runbook,</text>
+  <text x="126" y="263" text-anchor="middle">model.json</text>
+  <rect x="360" y="40" width="384" height="250" rx="8" fill="#f6f8fa" stroke="#55626e"/>
+  <text x="396" y="64" font-weight="bold">The server (a virtual machine)</text>
+  <rect x="352" y="76" width="16" height="204" fill="#b03030"/>
+  <text x="360" y="312" text-anchor="middle" font-size="13" fill="#b03030">firewall: only 22 and 80</text>
+  <rect x="396" y="80" width="104" height="44" rx="6" fill="#e6f4ea" stroke="#3d8b57"/>
+  <text x="448" y="107" text-anchor="middle">nginx</text>
+  <rect x="592" y="80" width="136" height="44" rx="6" fill="#e6f4ea" stroke="#3d8b57"/>
+  <text x="660" y="107" text-anchor="middle">container</text>
+  <rect x="396" y="152" width="104" height="44" rx="6" fill="#e6f4ea" stroke="#3d8b57"/>
+  <text x="448" y="179" text-anchor="middle">Docker</text>
+  <rect x="592" y="224" width="136" height="50" rx="6" fill="#fff4dd" stroke="#b98a2b"/>
+  <text x="660" y="254" text-anchor="middle">/srv/model</text>
+  <g stroke="#55626e" stroke-width="1.5" fill="none">
+    <path d="M220 102 H394" marker-end="url(#a)"/>
+    <path d="M500 102 H590" marker-end="url(#a)"/>
+    <path d="M220 174 H394" stroke-dasharray="6 4" marker-end="url(#a)"/>
+    <path d="M500 174 H640 V126" marker-end="url(#a)"/>
+    <path d="M220 249 H590" stroke-dasharray="6 4" marker-end="url(#a)"/>
+    <path d="M690 224 V126" marker-end="url(#a)"/>
+  </g>
+  <g font-size="12" fill="#55626e" text-anchor="middle">
+    <text x="294" y="94">port 80</text>
+    <text x="545" y="94">127.0.0.1:8080</text>
+    <text x="294" y="166">image, tunnel</text>
+    <text x="294" y="190">port 22</text>
+    <text x="570" y="166">starts it by digest</text>
+    <text x="294" y="241">rsync, port 22</text>
+    <text x="712" y="180">reads</text>
+  </g>
+</svg>

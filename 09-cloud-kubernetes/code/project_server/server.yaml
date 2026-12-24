@@ -1,0 +1,29 @@
+#cloud-config
+# The server of Project 2. Never started yet: written from the cloud-init documentation.
+# PUBLIC_KEY and PROXY_CONF are filled in by:  python release.py render ~/.ssh/id_ed25519.pub
+# cloud-init reads this file once, at the first start of the machine.
+
+ssh_authorized_keys:
+  - PUBLIC_KEY
+
+package_update: true
+packages: [docker.io, docker-compose-v2, nginx, ufw]
+
+write_files:
+  # drill.py breaks only machines that have this file.
+  - path: /etc/course-lab
+    content: "This machine belongs to a lab. It may be broken and deleted.\n"
+  # defer: write it after nginx is installed.
+  - path: /etc/nginx/sites-available/shop
+    content: PROXY_CONF
+    defer: true
+
+runcmd:
+  - install -d -o ubuntu -g ubuntu -m 755 /srv/app /srv/model
+  - rm -f /etc/nginx/sites-enabled/default
+  - ln -sf /etc/nginx/sites-available/shop /etc/nginx/sites-enabled/shop
+  - systemctl enable nginx
+  - systemctl restart nginx
+  - ufw allow 22/tcp
+  - ufw allow 80/tcp
+  - ufw --force enable
