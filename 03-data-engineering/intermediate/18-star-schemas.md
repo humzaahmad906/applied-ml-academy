@@ -14,6 +14,8 @@ By the end you will be able to:
 
 The code is in [`code/star_schema_lab.py`](../code/star_schema_lab.py). It uses only Python and SQLite.
 
+Do you start the course here? The tables of the shop, and five words that we use without explaining them, are on [the page of this level](README.md#the-shop).
+
 ## 1. Three right answers
 
 Here are the six orders, with the value of their items in pence:
@@ -114,7 +116,7 @@ A query starts at the fact and takes one step to each dimension it needs. Every 
 - **`list_price_pence`** is on the product. It is the price in the catalogue now. The two names must differ, or someone will multiply quantity by the wrong one.
 - **`status`** stays on the fact, because one small word does not need a table.
 
-Should `category` get its own table, linked from the product? Lesson 3.7 would say yes, because "indoor" is repeated. A star says no. The dimension is small, the dictionary encoding of lesson [3.28](28-column-files.md) makes repeats cheap, and each extra table is another join for every reader. A star with split dimensions is called a **snowflake**. Use it when a dimension is really large.
+Should `category` get its own table, linked from the product? Lesson 3.7 would say yes, because "indoor" is repeated. A star says no. The dimension is small, a warehouse stores a repeated word almost for free (lesson [3.28](28-column-files.md) shows how), and each extra table is another join for every reader. A star with split dimensions is called a **snowflake**. Use it when a dimension is really large.
 
 ### Its own key
 
