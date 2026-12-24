@@ -9,7 +9,7 @@ By the end you will be able to:
 - store moments in UTC, and count days on the shop's own clock
 - read dates written day first, without guessing
 - group a series by day, week or month and know which edge each row falls on
-- build a rolling sum over time with two pointers
+- build a rolling sum over time with two pointers (optional)
 - say whether an empty day is zero or unknown
 - compute "before this order" without including the order
 
@@ -187,6 +187,8 @@ Also, `rolling(3)` gives a missing value until it has 3 rows. `rolling("3D")` gi
 
 ## 6. Build it: two pointers
 
+> Optional, go deeper: the code and the table. Read "The pandas version, and ties" at the end of this section in any case.
+
 Say that we want, for every order, the total of the 7 days before it. The direct way looks at all $n$ orders for each of the $n$ orders. For 5,000 orders that is $5000^2 = 25$ million comparisons.
 
 But from one order to the next, the window only slides forward. Some orders enter at the front and some leave at the back. So keep one running total and two positions:
@@ -228,7 +230,7 @@ Whole pence keep the running total exact. With decimal numbers, tiny rounding er
 
 ### The pandas version, and ties
 
-In pandas, `closed="left"` is our first version and the default, `closed="right"`, is close to the second. Close, but not equal. Orders 104 and 105 have the same time. For the default window, pandas stops at the current **row**, so order 104 does not see order 105. It gets $800 + 2500 + 3000 = 6300$, and order 105 gets 8700. With `closed="left"` this cannot happen, because rows with the same time are all left out.
+One window leaves out the present moment, the other counts it. For 7 days they are $[\text{now} - 7, \text{now})$ and $(\text{now} - 7, \text{now}]$, so an order exactly 7 days old is only in the first. In pandas, `closed="left"` is our first version and the default, `closed="right"`, is close to the second. Close, but not equal. Orders 104 and 105 have the same time. For the default window, pandas stops at the current **row**, so order 104 does not see order 105. With 7 days, it gets $800 + 2500 + 3000 = 6300$, and order 105 gets 8700. With `closed="left"` this cannot happen, because rows with the same time are all left out.
 
 SQL has the same split between RANGE and ROWS ([lesson 3.5](05-window-functions.md)).
 
@@ -287,7 +289,7 @@ It uses the paid orders of `make_shop` for 2026. Each part compares two ways to 
 
 **Three days that never arrived.** It removes 10 to 12 June and computes the June average twice. The gap is the error you make by calling an unknown day zero.
 
-**Rolling sums.** It checks the two-pointer version against the slow version on 500 orders, and against pandas for every customer. Both checks should agree exactly. If the pandas check fails, look at ties and at the sorting first. Then compare the average spending before an order, with and without the order itself.
+**Rolling sums (the first check is optional, section 6).** It checks the two-pointer version against the slow version on 500 orders, and against pandas for every customer. Both checks should agree exactly. If the pandas check fails, look at ties and at the sorting first. Then compare the average spending before an order, with and without the order itself.
 
 ## 10. Where it breaks
 
@@ -303,7 +305,7 @@ It uses the paid orders of `make_shop` for 2026. Each part compares two ways to 
 
 **1. By hand.** An order is placed at `2026-10-24T23:15:00Z`. Which day is it in London? And one hour later, at `2026-10-25T00:15:00Z`?
 
-**2. Ties.** For the five paid orders, work out the 5-day sum with `include_now=True` for each order. What would pandas give with its default?
+**2. Ties (optional, section 6).** For the five paid orders, work out the 5-day sum with `include_now=True` for each order. What would pandas give with its default?
 
 **3. Count the damage.** A supplier sends day-first dates for all 31 days of January, and your code reads them as month first with `errors="coerce"`. How many become missing, how many are wrong, and how many are right?
 
