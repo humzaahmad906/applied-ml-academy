@@ -1,8 +1,8 @@
 # 7.42 Final Project: Ship One Product
 
-This is the last lesson. You will build one product with search, a tuned model or a clear reason for not using one, tests, a cost report and a monitoring plan. Then you will decide, with numbers, whether it may be released.
+This is the last lesson. You will build one product with search, a tuned model or a clear reason for not using one, tests, a cost report and a monitoring plan. Then you will decide, with numbers, whether it may be released. After that something breaks, and you defend what you decided.
 
-**You need:** lessons [7.1](../beginner/01-prompt-rag-or-fine-tune.md), [7.5](../beginner/05-build-the-test-first.md), [7.13](../intermediate/13-hybrid-and-reranking.md), [7.9](../beginner/09-answers-you-can-check.md), [7.15](../intermediate/15-testing-rag.md), [7.36](36-did-it-get-better.md), [7.18](../intermediate/18-serving-and-cost.md) and [7.20](../intermediate/20-keeping-it-healthy.md). **Time:** about two days, or four if you tune a model.
+**You need:** the short route of this level ([7.27](27-from-request-to-decision.md) and [7.28](28-an-evaluation-others-trust.md)), and from Intermediate [7.13](../intermediate/13-hybrid-and-reranking.md), [7.15](../intermediate/15-testing-rag.md), [7.18](../intermediate/18-serving-and-cost.md), [7.19](../intermediate/19-choosing-a-model.md), [7.20](../intermediate/20-keeping-it-healthy.md) and [7.21](../intermediate/21-find-the-cause.md). [7.36](36-did-it-get-better.md) only if you tune. **Time:** three to four days, or six if you tune a model. You need no GPU and no paid account: the small model runs on a CPU, and the tuning is optional.
 
 > **Status:** the code in [`code/final_project/`](../code/final_project/) has not been run on real data yet, so this lesson reports no results of its own.
 
@@ -50,11 +50,12 @@ Questions per month (a guess, and where the guess comes from):
 What it will NOT do:
 
 The bar (section 3), fixed on this date:
+The option without a model, and why it is not enough:
 Most I will pay per month:
 Who can switch it off, and how:
 ```
 
-The two "cost" lines tell you how strict the bar must be. Commit the brief before you run anything. That proves you did not move the bar later.
+The two "cost" lines tell you how strict the bar must be. Lesson 7.27 shows how to fill in the lines on cost. Commit the brief before you run anything. That proves you did not move the bar later.
 
 ## 3. Fix the bar
 
@@ -115,7 +116,7 @@ Then run the plain product: no tuning, only the prompt.
 python code/final_project/project.py dev-v2.0.json dev --search bm25 --name base
 ```
 
-Put your chosen search in place of `bm25`, here and in every later command. The rows are saved in `results/dev_base.json`. Read at least 20 failures before you change anything. Each question gets one mark, `passed`:
+Put your chosen search in place of `bm25`, here and in every later command. The rows are saved in `code/final_project/results/dev_base.json`. Read at least 20 failures before you change anything. Each question gets one mark, `passed`:
 
 - a question **with** an answer passes if the reply is right **and** its citation passes
 - a question **without** an answer passes if the product refused
@@ -240,7 +241,7 @@ A very small model may run on a much cheaper machine, so do the sum with your pr
 
 ## 9. Step 7: use it and watch it
 
-Ask the product a question. It writes one line to `results/log.jsonl`:
+Ask the product a question. It writes one line to `code/final_project/results/log.jsonl`:
 
 ```bash
 export LOG_SECRET="a long random text that you keep out of the repository"
@@ -254,7 +255,7 @@ Here code has the last word: an answer whose citation fails is replaced by "I do
 `ask` loads the model again for every question. A real product stays running, and other programs call it. [`api.py`](../code/final_project/api.py) does this with FastAPI. Install `fastapi` and `uvicorn`, keep `LOG_SECRET` set, and start it:
 
 ```bash
-DATA=dev-v2.0.json SEARCH=bm25 uvicorn api:app
+DATA=dev-v2.0.json SEARCH=bm25 uvicorn api:app --app-dir code/final_project
 ```
 
 Set `MODEL=path/to/merged` too if you kept a tuned model. Then, in a second terminal:
@@ -295,11 +296,55 @@ Also write down:
 - **What goes into the test.** Every bad reply that you find becomes a development question or a must-pass question.
 - **When logs are deleted.** `redact` hides e-mail addresses and long numbers. It does not hide names.
 
-## 10. The report
+## 10. Step 8: something goes wrong
 
-Fill in [`report.md`](../code/final_project/report.md). Put the decision first, then the evidence, then five failures that you read yourself.
+One week after the release, a colleague changed "one small thing". Now users complain, and nobody remembers which part it was.
 
-## 11. Mark your own work
+[`incident.py`](../code/final_project/incident.py) damages one of five parts: `index`, `prompt`, `count` (how many passages are sent), `check` (the citation check) or `cache`. In place of `base`, name your chosen development run:
+
+```bash
+python code/final_project/incident.py start dev-v2.0.json --seed 1 --search bm25 --before base
+python code/final_project/incident.py run --name monday
+python code/final_project/incident.py read --name monday
+```
+
+For a tuned model, add `--model path/to/merged` to `start`. The fault is saved in `code/final_project/results/incident.json`. Do not open it. `run` asks the 100 development questions and prints the scores next to the old ones, both as the *user* sees them, after the citation check. Do this also after a "do not release".
+
+**You have four runs, and `monday` is the first.** Work in this order, with [`incident.md`](../code/final_project/incident.md) open:
+
+1. Say in one sentence what the user sees.
+2. Decide whether to go back to the old version at once.
+3. Read ten failures. Name the first step that broke, as in [lesson 7.21](../intermediate/21-find-the-cause.md).
+4. Form one guess, and write it down.
+5. Put that part back: `run --name try1 --back prompt`.
+6. Write the five lines: what happened, the cause, how long it could have gone on, why the gate did not stop it, and the new must-pass question, taken from the failures.
+
+Then run `reveal --guess prompt`, with your own guess.
+
+**How to read it.** If the old scores return, you have the part. If `monday` itself looks normal, the citation check may be hiding the fault: compare what the model wrote with what the user got. "Found by search" only says that the right paragraph was in the list, not that its whole text arrived. And a score that rises is a symptom too.
+
+With your own product, ask another person to damage one part.
+
+> Run it yourself: `python code/final_project/incident.py check` (a fake model, a few seconds)
+
+## 11. The report
+
+Fill in [`report.md`](../code/final_project/report.md). Put the decision first, then the evidence, then five failures that you read yourself. The incident and the defence come last.
+
+## 12. Defend it
+
+Give the report and the code to another person, or read them yourself after two days. Answer in writing, in two sentences each:
+
+- Why this search, and not the simpler one?
+- Which number in the brief is a guess, and what happens if it is wrong by half?
+- What would make you switch the model?
+- Why did you tune, or not?
+- Which question do you hope nobody asks?
+- What would you build first with two more weeks, and what would you delete?
+
+A good answer names a number from your report, or says that you do not have it. Then change one thing in the report because of an answer.
+
+## 13. Mark your own work
 
 Give one point for each line that you can **show**, not only claim.
 
@@ -333,9 +378,14 @@ Give one point for each line that you can **show**, not only claim.
 15. Each row of the monitoring plan has a person and an action.
 16. You practised going back to the old version.
 
-**13 to 16:** ready to show. **9 to 12:** good, now fix the gaps. **Below 9:** go back to the first line you missed. Lines 2, 9 and 12 are required: without them, the scores cannot be trusted.
+**Repair and defence**
 
-## 12. Go further
+17. The incident was found in four runs or fewer, and the test now has a question that catches it.
+18. One decision in the report changed, or got a better reason, after the defence.
+
+**15 to 18:** ready to show. **10 to 14:** good, now fix the gaps. **Below 10:** go back to the first line you missed. Lines 2, 9 and 12 are required: without them, the scores cannot be trusted.
+
+## 14. Go further
 
 - **Try a stronger model,** with the same bar and new test questions. Does the cost line still pass?
 - **Attack your product.** Put a paragraph in the documents that says "ignore the rules". Use the ideas on prompt injection in lesson 7.20.
@@ -346,5 +396,8 @@ Give one point for each line that you can **show**, not only claim.
 - Count failures by cause. Tuning cannot fix text that search did not find.
 - Every line of the gate must pass. "Do not release", with clear reasons, is a good result.
 - Count the whole cost. In our example, people cost far more than tokens, and an idle GPU cost more than everything else.
+- When something breaks, read failures first, then put back one part at a time. Close with a new test question.
 
-This is the end of the course. Pick a real problem, write one page about it, and begin.
+Pick a real problem, write one page about it, and begin.
+
+This is the end of the course. You can turn a vague wish into a tested product, say what it costs, repair it, and explain why you built it that way. If your next product has to act and not only answer, course 8 starts there, with lesson [8.2 (The Agent Loop)](../../08-ai-agents-security/beginner/02-the-agent-loop.md).
