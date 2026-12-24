@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Full attention looks at every cell. Deformable attention looks at a few learned points around a reference point. RF-DETR joins this with a pretrained vision transformer.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="860" height="440" fill="#ffffff"/>
+<text x="20" y="30" font-size="16" fill="#0f172a" text-anchor="start" font-weight="bold">DETR: look everywhere</text>
+<text x="440" y="30" font-size="16" fill="#0f172a" text-anchor="start" font-weight="bold">Deformable: look at 4 learned points</text>
+<rect x="20" y="48" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="44" y="48" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="68" y="48" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="92" y="48" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="116" y="48" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="140" y="48" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="164" y="48" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="188" y="48" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="20" y="72" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="44" y="72" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="68" y="72" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="92" y="72" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="116" y="72" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="140" y="72" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="164" y="72" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="188" y="72" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="20" y="96" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="44" y="96" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="68" y="96" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="92" y="96" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="116" y="96" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="140" y="96" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="164" y="96" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="188" y="96" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="20" y="120" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="44" y="120" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="68" y="120" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="92" y="120" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="116" y="120" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="140" y="120" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="164" y="120" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="188" y="120" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="20" y="144" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="44" y="144" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="68" y="144" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="92" y="144" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="116" y="144" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="140" y="144" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="164" y="144" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="188" y="144" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="20" y="168" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="44" y="168" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="68" y="168" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="92" y="168" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="116" y="168" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="140" y="168" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="164" y="168" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="188" y="168" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="20" y="192" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="44" y="192" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="68" y="192" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="92" y="192" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="116" y="192" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="140" y="192" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="164" y="192" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="188" y="192" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="20" y="216" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="44" y="216" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="68" y="216" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="92" y="216" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="116" y="216" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="140" y="216" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="164" y="216" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="188" y="216" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="440" y="48" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="464" y="48" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="488" y="48" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="512" y="48" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="536" y="48" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="560" y="48" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="584" y="48" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="608" y="48" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="440" y="72" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="464" y="72" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="488" y="72" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="512" y="72" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="536" y="72" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="560" y="72" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="584" y="72" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="608" y="72" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="440" y="96" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="464" y="96" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="488" y="96" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="512" y="96" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="536" y="96" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="560" y="96" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="584" y="96" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="608" y="96" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="440" y="120" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="464" y="120" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="488" y="120" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="512" y="120" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="536" y="120" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="560" y="120" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="584" y="120" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="608" y="120" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="440" y="144" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="464" y="144" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="488" y="144" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="512" y="144" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="536" y="144" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="560" y="144" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="584" y="144" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="608" y="144" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="440" y="168" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="464" y="168" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="488" y="168" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="512" y="168" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="536" y="168" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="560" y="168" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="584" y="168" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="608" y="168" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="440" y="192" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="464" y="192" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="488" y="192" width="24" height="24" fill="#dbeafe" stroke="#93b4f0" stroke-width="1"/>
+<rect x="512" y="192" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="536" y="192" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="560" y="192" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="584" y="192" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="608" y="192" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="440" y="216" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="464" y="216" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="488" y="216" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="512" y="216" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="536" y="216" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="560" y="216" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="584" y="216" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="608" y="216" width="24" height="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<path d="M516.8 128.4L478.7 109.3" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M529.7 126.3L569.9 86.1" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M531.6 134.5L593.2 155.1" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M521.5 139.6L500.9 201.2" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="524.0" cy="132.0" r="6" fill="#be123c"/>
+<text x="230" y="78" font-size="14" fill="#0f172a" text-anchor="start">One query reads</text>
+<text x="230" y="100" font-size="14" fill="#0f172a" text-anchor="start">every blue cell.</text>
+<text x="230" y="122" font-size="14" fill="#0f172a" text-anchor="start"></text>
+<text x="230" y="144" font-size="14" fill="#475569" text-anchor="start">A finer map means</text>
+<text x="230" y="166" font-size="14" fill="#475569" text-anchor="start">many more cells</text>
+<text x="230" y="188" font-size="14" fill="#475569" text-anchor="start">to read.</text>
+<circle cx="656" cy="73" r="6" fill="#be123c"/>
+<text x="670" y="78" font-size="14" fill="#0f172a" text-anchor="start">reference point</text>
+<text x="670" y="100" font-size="14" fill="#0f172a" text-anchor="start"></text>
+<text x="650" y="108" font-size="14" fill="#0f172a" text-anchor="start">The query learns where</text>
+<text x="650" y="130" font-size="14" fill="#0f172a" text-anchor="start">its points go. It reads</text>
+<text x="650" y="152" font-size="14" fill="#0f172a" text-anchor="start">only the blue cells.</text>
+<text x="650" y="174" font-size="14" fill="#0f172a" text-anchor="start"></text>
+<text x="650" y="196" font-size="14" fill="#475569" text-anchor="start">A finer map costs</text>
+<text x="650" y="218" font-size="14" fill="#475569" text-anchor="start">no more per query.</text>
+<path d="M20 268H840" stroke="#cbd5e1" stroke-width="1"/>
+<text x="20" y="298" font-size="16" fill="#0f172a" text-anchor="start" font-weight="bold">RF-DETR (2025) puts the repairs together</text>
+<rect x="20" y="320" width="80" height="84" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="60.0" y="367.0" font-size="14" fill="#0f172a" text-anchor="middle">photo</text>
+<rect x="130" y="320" width="170" height="84" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="215.0" y="358.0" font-size="14" fill="#0f172a" text-anchor="middle">pretrained ViT,</text>
+<text x="215.0" y="376.0" font-size="14" fill="#0f172a" text-anchor="middle">with windows</text>
+<path d="M100 362.0H128" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="330" y="320" width="150" height="84" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="405.0" y="358.0" font-size="14" fill="#0f172a" text-anchor="middle">projector:</text>
+<text x="405.0" y="376.0" font-size="14" fill="#0f172a" text-anchor="middle">several sizes</text>
+<path d="M300 362.0H328" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="510" y="320" width="170" height="84" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="595.0" y="358.0" font-size="14" fill="#0f172a" text-anchor="middle">deformable decoder,</text>
+<text x="595.0" y="376.0" font-size="14" fill="#0f172a" text-anchor="middle">few layers</text>
+<path d="M480 362.0H508" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="710" y="320" width="130" height="84" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="775.0" y="358.0" font-size="14" fill="#0f172a" text-anchor="middle">boxes,</text>
+<text x="775.0" y="376.0" font-size="14" fill="#0f172a" text-anchor="middle">no NMS</text>
+<path d="M680 362.0H708" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>
