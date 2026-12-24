@@ -8,7 +8,7 @@ By the end you will be able to:
 
 - explain why text comes out of a PDF in the wrong order, and fix it
 - cut documents by size, by sentence and by structure
-- work out how often a cut destroys an answer
+- work out how often a cut destroys an answer (optional, section 4)
 - compare chunk sizes fairly, and pick one from a table instead of from habit
 
 **You need:** lessons 7.6 and 7.7. **Time:** about 2 hours with the lab.
@@ -20,7 +20,8 @@ mkdir ~/qasper && cd ~/qasper
 curl -O https://qasper-dataset.s3.us-west-2.amazonaws.com/qasper-train-dev-v0.3.tgz
 curl -O https://qasper-dataset.s3.us-west-2.amazonaws.com/qasper-test-and-evaluator-v0.3.tgz
 for f in *.tgz; do tar xzf $f; done
-pip install numpy pypdf pdfplumber matplotlib sentence-transformers
+cd -        # back to the course folder
+uv pip install numpy pypdf pdfplumber matplotlib sentence-transformers
 python code/chunking_lab.py ~/qasper
 ```
 
@@ -155,7 +156,9 @@ def chunk(text, size=200, overlap=0):
 
 Now the Norway chunk comes first instead of fourth, and it starts with `| Country | Up to 2 kg | 2 to 10 kg | 10 to 30 kg | Days |`. The answer is 21 euros. The repeated lines come on top of `size`.
 
-## 4. How often does a cut destroy the answer?
+## 4. How often does a cut destroy the answer? (optional)
+
+> Optional, go deeper. Take two things with you. **Overlap** means that each chunk repeats the end of the one before it. And with chunks of 200 tokens, an overlap of 40 lowered the share of answers that were cut in two from 31% to 15%.
 
 **Overlap** means that each chunk repeats the end of the one before it. An answer cut in two by one chunk may then be whole in the next. We can work out how much this helps.
 
@@ -287,7 +290,9 @@ Does all this hold when we search by meaning? We ran `granite-embedding-small-en
 
 The same size wins. On the test papers it scores **0.709** too, against 0.550 for fixed chunks of the same size. That is a gain of +0.159 (range +0.128 to +0.190). It beats BM25 on the same chunks by +0.115 (range +0.082 to +0.150). Lesson 7.13 joins the two.
 
-### Two more ideas, not tested here
+### Two more ideas, not tested here (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 We did not run these two. Here is how they work, and what others measured (read in December 2026).
 
@@ -340,7 +345,7 @@ Docling's `HybridChunker` cuts by structure, and [repeats table headers](https:/
 
 ## Exercises
 
-**1. By hand.** Your answers are about 60 tokens long and your chunks are 300. How many answers are cut without overlap? How much overlap brings it to zero? (Answer: $59/300 = 19.7\%$. An overlap of 59 tokens.)
+**1. By hand (optional, section 4).** Your answers are about 60 tokens long and your chunks are 300. How many answers are cut without overlap? How much overlap brings it to zero? (Answer: $59/300 = 19.7\%$. An overlap of 59 tokens.)
 
 **2. The price of overlap.** You have 1,000,000 tokens and chunks of 200. About how many chunks do you store with no overlap, and with an overlap of 100? (Answer: 5,000 and about 10,000. A new chunk starts every 200 tokens, then every 100.)
 
