@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Five boxes in a row: question, table, rule, test on new rows, decision. Under the decision stands the person who acts.">
+  <rect width="760" height="250" fill="#ffffff"/>
+  <g stroke="#777" stroke-width="1.5">
+    <line x1="142" y1="75" x2="160" y2="75"/><line x1="290" y1="75" x2="308" y2="75"/>
+    <line x1="438" y1="75" x2="456" y2="75"/><line x1="586" y1="75" x2="604" y2="75"/>
+    <line x1="676" y1="110" x2="676" y2="138"/>
+  </g>
+  <g fill="#777">
+    <path d="M168 75 l-9 -5 v10 z"/><path d="M316 75 l-9 -5 v10 z"/>
+    <path d="M464 75 l-9 -5 v10 z"/><path d="M612 75 l-9 -5 v10 z"/>
+    <path d="M676 146 l-5 -9 h10 z"/>
+  </g>
+  <g fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.5">
+    <rect x="20" y="40" width="122" height="70" rx="6"/><rect x="168" y="40" width="122" height="70" rx="6"/>
+    <rect x="316" y="40" width="122" height="70" rx="6"/><rect x="464" y="40" width="122" height="70" rx="6"/>
+  </g>
+  <rect x="612" y="40" width="128" height="70" rx="6" fill="#fdf1e8" stroke="#c2571a" stroke-width="1.5"/>
+  <g text-anchor="middle" font-weight="bold" fill="#222">
+    <text x="81" y="70">Question</text><text x="229" y="70">Table</text><text x="377" y="70">Rule</text>
+    <text x="525" y="70">Test</text><text x="676" y="70">Decision</text>
+  </g>
+  <g text-anchor="middle" font-size="12" fill="#444">
+    <text x="81" y="92">who, when, what</text><text x="229" y="92">one row per case</text>
+    <text x="377" y="92">found in old rows</text><text x="525" y="92">on new rows</text><text x="676" y="92">with a price</text>
+  </g>
+  <g fill="none" stroke="#c2571a" stroke-width="2">
+    <circle cx="676" cy="162" r="10" fill="#fdf1e8"/>
+    <path d="M656 202 v-8 a20 18 0 0 1 40 0 v8 z" fill="#fdf1e8"/>
+  </g>
+  <text x="676" y="226" text-anchor="middle" fill="#a34410">the person who acts</text>
+</svg>
