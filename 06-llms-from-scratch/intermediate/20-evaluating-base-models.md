@@ -102,7 +102,7 @@ Take `n_bytes` from the text: `len(text.encode("utf-8"))`. A common mistake is `
 
 Tokens in one story are not independent: a story about a dragon is hard from start to end. So we redraw whole stories, not tokens. For each story we store the total surprise under A and under B, and its bytes. The bootstrap picks stories at random, with repeats, adds up all three, and takes the difference. This is the paired comparison of lesson 7.5, for a ratio instead of an average.
 
-This range covers the luck of the *test text*, not the luck of *training*. For that you need several seeds, as in project 6.19.
+This range covers the luck of the *test text*, not the luck of *training*. For that you need several seeds, as in [Project 2](19-project-modern-model.md).
 
 ## 3. What an average hides
 
@@ -237,7 +237,7 @@ $$
 P(\text{A wins}) = \frac{1}{1 + 10^{(R_B - R_A)/400}}
 $$
 
-This is the Bradley-Terry model of [lesson 6.25](25-post-training-theory.md) with other units: 400 points are odds of 10 to 1.
+This is the Bradley-Terry model, which [lesson 6.25](25-post-training-theory.md) uses to turn choices into a reward, with other units: 400 points are odds of 10 to 1.
 
 **By hand.** A has 1,200 and B has 1,100. Then $10^{-100/400} = 0.562$, and A wins with chance $1/1.562 = 0.64$. Now B wins a vote. The classic update moves each side by a step $K$ times the surprise. With $K = 32$ that is $32 \times 0.64 = 20.5$, so A falls to 1,179.5 and B rises to 1,120.5. Had A won, the move would have been only $32 \times 0.36 = 11.5$.
 
@@ -256,7 +256,7 @@ What the number does not say:
 The [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) from EleutherAI fixes the prompt, the examples and the scoring rule for many tasks (command form checked on 23 December 2026):
 
 ```bash
-pip install "lm_eval[hf]"
+uv pip install "lm_eval[hf]"
 lm-eval run --model hf \
     --model_args pretrained=HuggingFaceTB/SmolLM2-135M \
     --tasks hellaswag,wikitext \
@@ -273,11 +273,11 @@ SmolLM2-135M is a small base model with an Apache 2.0 licence. HellaSwag asks fo
 
 ## 10. The lab
 
-All commands start in `06-llms-from-scratch/code`. `TOK` is the `tokenizer.json` that project 6.13 saved in its `data` folder. The script takes the first 1,000 validation stories, unless you change `--stories`.
+All commands run from the course folder. `TOK` is `code/project_story_model/data/tokenizer.json`, saved by [Project 1](../beginner/13-project-story-model.md). The script takes the first 1,000 validation stories, unless you change `--stories`.
 
 ### Part 1: project 1 against project 2
 
-> Run it yourself: `python code/eval_lab.py bpb --a A_gpt2:0 --b E_gqa:0 --tokenizer TOK --valid PATH/TinyStories-valid.txt`
+> Run it yourself: `python code/eval_lab.py bpb --a A_gpt2:0 --b E_gqa:0 --tokenizer TOK --valid data/TinyStories-valid.txt`
 
 `A_gpt2:0` is the GPT-2-style model with seed 0, and `E_gqa:0` the modern one. Both were trained on the same tokens, so the comparison is fair. The output is the bits per byte of each, and the difference A minus B with its range.
 
@@ -292,7 +292,7 @@ These two share a tokenizer, so perplexity would name the same winner. Bits per 
 
 ### Part 2: is validation in the training file?
 
-> Run it yourself: `python code/eval_lab.py overlap --train PATH/TinyStories-train.txt --valid PATH/TinyStories-valid.txt`
+> Run it yourself: `python code/eval_lab.py overlap --train data/TinyStories-train.txt --valid data/TinyStories-valid.txt`
 
 This reads the whole training file in plain Python, so it is slow. `--train-stories 100000` gives a faster first look, but then the overlap can only be too low.
 
@@ -302,7 +302,7 @@ If there are copies, remove those stories and repeat part 1. If the winner chang
 
 ### Part 3: one model, four rules
 
-> Run it yourself: `python code/eval_lab.py endings --a A_gpt2:0 --tokenizer TOK --valid PATH/TinyStories-valid.txt`
+> Run it yourself: `python code/eval_lab.py endings --a A_gpt2:0 --tokenizer TOK --valid data/TinyStories-valid.txt`
 
 This mixes the last sentence of each story with the last sentences of three other stories. Guessing gives 25%. The script counts the hits for all four rules of section 4.
 
@@ -312,7 +312,7 @@ This is a home-made test with a weakness. A wrong ending often names the wrong c
 
 ## 11. Where it breaks
 
-- **Better bits per byte is not a better assistant.** After the training of lesson 6.25, a model may describe web text *worse* and still be far more useful.
+- **Better bits per byte is not a better assistant.** After post-training (lesson 6.25, later in this level), a model may describe web text *worse* and still be far more useful.
 - **The test text decides.** A model trained on stories will beat a much larger one on stories, and lose on code. Always name the text.
 - **A base model score is not your product's score.** Test the finished system on your own examples (lesson 7.5).
 
