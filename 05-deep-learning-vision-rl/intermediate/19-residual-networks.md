@@ -225,7 +225,7 @@ Compare the widths: one block squeezes in the middle, the other one opens up. Th
 
 Looking around (7x7) and thinking (1x1) are now two separate steps, as attention and MLP are in a transformer. The final network reached 82.0%, against 81.3% for Swin-T, a transformer of about the same cost. So much of the gain came from what stands around attention.
 
-**When to use it:** a pretrained ConvNeXt is a good body for a detector, or for a small device without fast attention.
+**When to use it:** a pretrained ConvNeXt is a good body for a detector.
 
 ## 8. Lab: depth with and without the addition
 
