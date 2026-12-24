@@ -67,7 +67,7 @@ Passwords do not belong here, and neither do paths on your own machine. Only the
 
 Your project says "I need scikit-learn, 1.8 or newer". That is a **wish**, and many versions satisfy it. scikit-learn itself needs NumPy, SciPy and others, again as wishes. When you install, a program picks one version of each, so that all wishes hold. This is called resolving. Do it again in three months, and new versions exist, so the answer can be another one. Nobody changed a line of your code.
 
-A **lock file** stores the answer: the exact version of every package, also of those that you never asked for by name. With [uv](https://docs.astral.sh/uv/concepts/projects/layout/), the tool from lesson 1.18, run this once in the folder of your code:
+A **lock file** stores the answer: the exact version of every package, also of those that you never asked for by name. With [uv](https://docs.astral.sh/uv/concepts/projects/layout/), the tool from lesson 1.18, run this once in the course folder:
 
 ```bash
 uv init --bare
@@ -149,6 +149,10 @@ Training is made of sums over all rows. With several threads, each thread adds u
 
 ### Which tolerance?
 
+We use **$10^{-9}$**. That is far above rounding, and far below any difference that could matter to somebody who calls customers.
+
+> Optional, go deeper: where this number comes from. You can jump to **Two warnings**.
+
 Each step rounds by at most a share of $2^{-53} \approx 1.1 \times 10^{-16}$. In a sum of $n$ positive numbers, these errors can add up to about $n$ times that share. For 100,000 rows:
 
 $$
@@ -163,7 +167,9 @@ Two warnings:
 
 **Do not raise the tolerance until the check is green.** If two runs differ by 0.01, writing 0.02 into the test repairs nothing.
 
-### On a GPU
+### On a GPU (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Our shop model trains on the CPU. A neural network on a GPU adds two more reasons for a changed last digit, and in training a last digit grows: it changes a weight, which changes the next gradient, and so on for thousands of steps.
 
@@ -289,7 +295,7 @@ The script first checks that both runs scored the same customers, on the same Mo
 
 **4. Find the hidden input.** Add a feature to a copy of the script that uses `pd.Timestamp.now()`. Does the fingerprint notice between two runs? Which row of the experiment can? (Answer: the fingerprint does not. The code is the same text in both runs. The row "nothing changed" can, because it trains twice at different moments. But if the feature is, say, the days from `as_of` to now, both runs differ only by a tiny equal shift in every row, and neither trees nor a scaled logistic regression care about that. So the row may stay clean. Search the code for `now` as well.)
 
-**5. Harder.** Create two environments with different versions of scikit-learn, for example with `uv run --with "scikit-learn==1.8.0"` and one other version. Save the predictions in both and compare. If they differ, read the change log of the newer version and find the reason.
+**5. Harder (optional).** Create two environments with different versions of scikit-learn, for example with `uv run --with "scikit-learn==1.8.0"` and one other version. Save the predictions in both and compare. If they differ, read the change log of the newer version and find the reason.
 
 ## Check yourself
 
