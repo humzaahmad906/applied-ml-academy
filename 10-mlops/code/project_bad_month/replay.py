@@ -1,6 +1,6 @@
 """Not run on the real shop data yet. Project 4: ten live Mondays, one at a time, with hidden faults.
 
-Tried only on a small invented shop. Order of the commands, from this folder:
+Tried only on a small invented shop. Order of the commands, from the course folder:
 
 python code/project_bad_month/replay.py quiet                          # numbers from quiet weeks; then fill in code/project_bad_month/limits.json
 python code/project_bad_month/replay.py start                          # trains, freezes the limits, seals the faults
