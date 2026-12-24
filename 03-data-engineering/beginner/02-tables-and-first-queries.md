@@ -1,8 +1,6 @@
 # 3.2 Tables, Keys and First Queries
 
-"How many cities do we sell to?" sounds like the easiest question in the world. Yet the first answer is often wrong, and nothing warns you.
-
-This lesson is about asking simple questions and knowing exactly which rows the answer left out.
+"How many cities do we sell to?" sounds like an easy question. Yet the first answer is often wrong, and nothing warns you. Here you learn to know which rows an answer left out.
 
 By the end you will be able to:
 
@@ -18,7 +16,7 @@ The code is in [`code/first_queries_lab.py`](../code/first_queries_lab.py) and [
 
 ## 1. The problem
 
-The whole course follows one business: **Mossgate Plants**, an online plant shop. We invented it, so that we can know the right answer to every question.
+The whole course follows one business: **Mossgate Plants**, a small plant shop with a website and a till.
 
 The shop began with a spreadsheet, one line per order:
 
@@ -34,7 +32,7 @@ How many cities are there? Collect the different values: `London`, `Leeds`, `LON
 
 There are two faults here, and they need different repairs:
 
-1. **The same fact is stored many times.** Ada's city is typed once per order. Three copies give three chances to disagree, and here two of them do.
+1. **The same fact is stored many times.** Ada's city is typed once per order. Here two of the three copies disagree.
 2. **Nothing says which spellings are allowed.** Even with one line per customer, Ada could be in `London` and Chloe in `LONDON`.
 
 Tables and keys remove the first fault, because each fact is stored once. They do not fix spelling: the second fault needs cleaning (lesson 3.9) or a rule in the database (lesson 3.7).
@@ -127,7 +125,17 @@ FROM customers
 WHERE city = 'London';
 ```
 
-`FROM` names the table, `WHERE` keeps the rows that pass a test, and `SELECT` chooses the columns. Text goes in single quotes.
+`FROM` names the table, `WHERE` keeps the rows that pass a test, and `SELECT` chooses the columns. Text goes in single quotes, and `--` starts a comment.
+
+To try a query, save this as `code/try.py` and run `python code/try.py`:
+
+```python
+from shop_data import TINY, load_sqlite
+
+db = load_sqlite(TINY)        # the tables above, as a database in memory
+for row in db.execute("SELECT name, city FROM customers WHERE city = 'London'"):
+    print(row)
+```
 
 `SELECT` can also calculate. `AS` gives the new column a name:
 
@@ -161,7 +169,7 @@ Join tests with `AND`, `OR` and `NOT`. `AND` binds more tightly than `OR`, just 
 
 Two things surprise people:
 
-- **Capitals.** In SQLite, `'London' LIKE 'l%'` is true, because `LIKE` [ignores capitals for the plain letters A to Z](https://www.sqlite.org/lang_expr.html), but not for letters such as Æ. PostgreSQL does not ignore them and has [`ILIKE`](https://www.postgresql.org/docs/current/functions-matching.html) for that (both checked December 2026).
+- **Capitals.** In SQLite, `'London' LIKE 'l%'` is true, because `LIKE` [ignores capitals for the plain letters A to Z](https://www.sqlite.org/lang_expr.html), but not for letters such as Æ. PostgreSQL (or Postgres), a database that many companies use, does not ignore them and has [`ILIKE`](https://www.postgresql.org/docs/current/functions-matching.html) for that (both checked December 2026).
 - **Text that contains `%` or `_`.** To find a coupon called `10%`, name an escape character: `code LIKE '10\%' ESCAPE '\'`. Without it, `'10%'` also finds `100`.
 
 These functions cover most of the tidying. They work in `SELECT` and in `WHERE`:
@@ -242,7 +250,7 @@ WHERE city IS DISTINCT FROM 'London'         -- treats NULL as a value; SQLite n
 WHERE COALESCE(city, 'unknown') <> 'London'  -- replaces NULL first
 ```
 
-`COALESCE(a, b, ...)` returns its first value that is not NULL. It is useful for labels in a report and dangerous for numbers. `COALESCE(amount_pence, 0)` claims that the amount *was* zero. If it is only not known yet, every average you build on it is too low.
+`COALESCE(a, b, ...)` returns its first value that is not NULL. It is useful for labels and dangerous for numbers. `COALESCE(amount_pence, 0)` claims that the amount *was* zero. If it is only not known yet, every average is too low.
 
 Arithmetic follows the same rule: `NULL + 1` is NULL.
 
@@ -255,7 +263,7 @@ Arithmetic follows the same rule: `NULL + 1` is NULL.
 
 ## 6. Order, ties and pages
 
-Without `ORDER BY`, the order of rows is not defined. [SQLite's documentation](https://www.sqlite.org/lang_select.html) says so, and so does [PostgreSQL's](https://www.postgresql.org/docs/current/queries-order.html): the order "must not be relied on" (both checked December 2026). You will often see rows in the order you inserted them, but that is a habit, not a promise.
+Without `ORDER BY`, the order of rows is not defined. [SQLite's documentation](https://www.sqlite.org/lang_select.html) says so, and so does [PostgreSQL's](https://www.postgresql.org/docs/current/queries-order.html): the order "must not be relied on" (both checked December 2026). Rows often come in the order you inserted them, but nobody promises it.
 
 Sorting by a column with repeated values has the same gap. Take the three newest paid orders:
 
@@ -266,7 +274,7 @@ ORDER BY ordered_on DESC
 LIMIT 3;
 ```
 
-Do it by hand. The paid orders are 100, 101, 102, 104 and 105. Newest first, 104 and 105 share 12 January. Then 101 and 102 share 7 January, and only one place is left. Which one gets it? The query does not say, so either answer is correct, and tomorrow's may differ from today's.
+Do it by hand. The paid orders are 100, 101, 102, 104 and 105. `DESC` sorts from high to low, so newest first. 104 and 105 share 12 January. Then 101 and 102 share 7 January, and only one place is left. Which one gets it? The query does not say, so either answer is correct, and tomorrow's may differ from today's.
 
 Now imagine a program that reads a long list in pages: rows 1 to 3 first, then rows 4 to 6. On page 1 the tie goes to 102. Before page 2 the database reorganises its file, and now it puts 101 before 102. Row 4 is then 102 again. Order 102 was processed twice and order 101 never. No error is raised.
 
@@ -278,13 +286,13 @@ ORDER BY ordered_on DESC, order_id
 
 Now only one order is possible. Do this whenever you use `LIMIT`. (New rows can still shift the list between two pages. Exercise 4 deals with that.)
 
-**Where do NULLs go?** SQLite puts them first in rising order, since it treats NULL as smaller than everything. PostgreSQL and DuckDB put them last. If it matters, write `NULLS LAST` or `NULLS FIRST`.
+**Where do NULLs go?** SQLite puts them first in rising order, since it treats NULL as smaller than everything. PostgreSQL and DuckDB, a database for large questions, put them last. If it matters, write `NULLS LAST` or `NULLS FIRST`.
 
 ### Dates stored as text
 
 SQLite has no date type, so our dates are text, and text is compared one character at a time from the left. `2026-01-05` sorts correctly that way: year first, then month, then day. With `05/01/2026` the day is compared first, and 5 January comes after 4 December.
 
-A date and a timestamp together set another trap. The timestamp `2026-01-07T09:30:00Z` begins with the same ten characters as `2026-01-07` and then goes on, so it counts as larger. A test `ordered_at <= '2026-01-07'` therefore loses the whole day of 7 January. Use a range that includes the start and leaves out the end:
+A **timestamp** is a date with a time, and it sets another trap. `2026-01-07T09:30:00Z` (the `Z` means UTC, the world's reference clock) begins with the same ten characters as `2026-01-07` and then goes on, so it counts as larger. A test `ordered_at <= '2026-01-07'` therefore loses the whole day of 7 January. Use a range that includes the start and leaves out the end:
 
 ```sql
 WHERE ordered_at >= '2026-01-01' AND ordered_at < '2026-01-08'
@@ -338,7 +346,7 @@ rows = db.execute(
 ).fetchall()
 ```
 
-The `?` is a **placeholder**, and the value travels separately in the tuple. This is called a **bound parameter**. The tempting alternative is to paste the value into the text:
+The `?` is a **placeholder**, and the value travels separately in the tuple. This is called a **bound parameter**. `fetchall()` gives the rows as a list of tuples. With names, write `:city` and pass `{"city": city}`. The tempting alternative is to paste the value into the text:
 
 ```python
 f"SELECT name FROM customers WHERE city = '{city}'"     # never do this
@@ -365,15 +373,13 @@ So the row passes the filter and adds nothing to the total. `typeof(price_pence)
 
 ## 9. The lab
 
-> Run it yourself: `python first_queries_lab.py` (from the `code/` folder)
-
-It has four parts.
+> Run it yourself: `python code/first_queries_lab.py` (from the folder `03-data-engineering/`)
 
 **Part 1: is our logic the same as SQLite's?** (It tests the code of the optional section 7. The five filters are worth doing on paper in any case.) It compares `both` and `either` with the real `AND` and `OR` on all nine pairs of true, false and unknown. Then it runs five filters on the four customers, and on 500 customers with planted faults, in Python and in SQL. If any answer differs, the script stops with an error. Work out the five counts for the four customers on paper first. For both shops, "in London", "not in London" and `city IS NULL` must add up to all customers.
 
 **Part 2: how many cities?** The script damages the city names on purpose and counts them as typed, and again after `TRIM` (remove spaces at the ends) and `LOWER` (small letters). The shop has six cities. If the second count is six, these two functions were enough for the faults we planted. They may not be enough for your data: they cannot repair `Lodnon`. A count below the true number means that cleaning joined two real places, which is worse than leaving them apart.
 
-**Part 3: does the tie-breaker matter?** It reads 1,000 orders in pages of 50 and stores the rows in a new random order before each page. That is harsher than real life, and stands in for a database that changes its plan between two requests. It counts orders never seen and orders seen again, first for `ORDER BY ordered_on` and then with `order_id` added. The two counts are always equal to each other, because the number of rows read is fixed: each repeat takes the place of a missing order. With the tie-breaker both must be zero, whatever the seed. Without it, a zero would mean only that no page happened to end inside a tie. Try another seed or page size before you believe it.
+**Part 3: does the tie-breaker matter?** It reads 1,000 orders in pages of 50 and stores the rows in a new random order before each page. That is harsher than real life, and stands in for a database that changes its plan between two requests. It counts orders never seen and orders seen again, first for `ORDER BY ordered_on` and then with `order_id` added. The two counts are always equal to each other, because the number of rows read is fixed: each repeat takes the place of a missing order. With the tie-breaker both must be zero, whatever the **seed**, the number that fixes the random order. Without it, a zero would mean only that no page happened to end inside a tie.
 
 **Part 4** sends an injection attempt through a placeholder, and stores four prices in an `INTEGER` column to show which type each one really gets.
 
@@ -381,8 +387,8 @@ It has four parts.
 
 - **Filling gaps too early.** `COALESCE(x, 0)` turns "not known" into "nothing". Keep the NULL and report how many there are.
 - **A key that was only unique so far.** Test it on every load, not once.
-- **A move to another database.** Loose types and names in `WHERE` that SQLite accepted are refused elsewhere. That is good news: it found a fault.
-- **Wrong values that look right.** A query can only tell you what is stored. If the wrong city was typed, no `WHERE` will find it.
+- **A move to another database.** Loose types and names in `WHERE` that SQLite accepted are refused elsewhere.
+- **Wrong values that look right.** A query can only tell you what is stored.
 
 ## Exercises
 
