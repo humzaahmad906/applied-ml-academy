@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="860" height="390" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" role="img" aria-label="Qwen3-Omni. Encoders feed the Thinker, which writes text. The Talker reads that text and the Thinker's vectors for sound and pictures, and writes sound codes 12.5 times a second. A convolutional network turns them into a voice.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="860" height="390" fill="#ffffff"/>
+<text x="15" y="30" font-size="15" font-weight="bold">What to say</text>
+<text x="590" y="30" font-size="15" font-weight="bold">How it sounds</text>
+<g fill="#f1f5f9" stroke="#64748b" stroke-width="1.5">
+<rect x="15" y="70" width="76" height="44" rx="6"/><rect x="15" y="158" width="76" height="44" rx="6"/><rect x="15" y="246" width="76" height="44" rx="6"/>
+<rect x="418" y="82" width="82" height="50" rx="6"/><rect x="735" y="318" width="110" height="44" rx="6"/>
+</g>
+<g fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"><rect x="122" y="66" width="104" height="52" rx="6"/><rect x="122" y="154" width="104" height="52" rx="6"/></g>
+<rect x="262" y="66" width="112" height="228" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<rect x="590" y="66" width="110" height="228" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+<rect x="735" y="66" width="110" height="76" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="3"/>
+<rect x="735" y="204" width="110" height="60" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>
+<g text-anchor="middle">
+<text x="53" y="97">sound</text><text x="53" y="185">picture</text><text x="53" y="273">text</text>
+<text x="174" y="89">sound</text><text x="174" y="106">encoder</text><text x="174" y="177">vision</text><text x="174" y="194">encoder</text>
+<text x="318" y="172" font-size="16" font-weight="bold">Thinker</text><text x="318" y="192" font-size="13" fill="#475569">writes text</text>
+<text x="459" y="104">text</text><text x="459" y="121">answer</text>
+<text x="645" y="172" font-size="16" font-weight="bold">Talker</text><text x="645" y="192" font-size="13" fill="#475569">writes the first</text><text x="645" y="208" font-size="13" fill="#475569">code of a frame</text>
+<text x="790" y="92">small network:</text><text x="790" y="110">remaining</text><text x="790" y="128">codebooks</text>
+<text x="790" y="230">ConvNet</text><text x="790" y="249" font-size="13" fill="#475569">makes the wave</text>
+<text x="790" y="345">voice</text>
+<text x="545" y="56" font-size="13" fill="#be123c">a filter can</text><text x="545" y="72" font-size="13" fill="#be123c">check here</text>
+<text x="482" y="262" font-size="13" fill="#475569">the Thinker's vectors</text><text x="482" y="279" font-size="13" fill="#475569">for sound and picture</text>
+<text x="645" y="318" font-size="13" fill="#475569">12.5 frames</text><text x="645" y="334" font-size="13" fill="#475569">a second</text>
+</g>
+<g stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<path d="M91 92H121"/><path d="M91 180H121"/><path d="M91 268H261"/><path d="M226 92H261"/><path d="M226 180H261"/>
+<path d="M374 107H417"/><path d="M500 107H588"/><path d="M374 240H588"/><path d="M700 104H733"/><path d="M790 142V202"/><path d="M790 264V317"/>
+</g>
+<path d="M545 80V134" stroke="#be123c" stroke-width="2.5" stroke-dasharray="6 4"/>
+<g fill="#be123c"><rect x="664" y="57" width="36" height="18" rx="9"/><rect x="809" y="57" width="36" height="18" rx="9"/><rect x="809" y="195" width="36" height="18" rx="9"/></g>
+<g fill="#ffffff" font-size="13" text-anchor="middle"><text x="682" y="70">new</text><text x="827" y="70">new</text><text x="827" y="208">new</text></g>
+</svg>
