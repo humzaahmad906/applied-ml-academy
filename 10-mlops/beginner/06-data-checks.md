@@ -18,7 +18,7 @@ By the end you will be able to:
 - write a check that looks at a new batch the way the model will
 - plant faults on purpose, and measure which of them your checks see
 
-**You need:** lessons [10.1](01-a-notebook-is-not-a-product.md) and [10.5](05-data-versions.md). Lesson 3.24 (Data checks and contracts) teaches row rules, quarantine and contracts in full. **Time:** about 2 hours with the lab.
+**You need:** lessons [10.1](01-a-notebook-is-not-a-product.md) and [10.5](05-data-versions.md). Lesson 3.24 (Data checks and contracts) goes further, with row rules, quarantine and contracts. You do not need it here. **Time:** about 2 hours with the lab.
 
 The code is in [`code/data_checks_lab.py`](../code/data_checks_lab.py). The lab has not been run on the real orders yet, so this lesson shows how to read its results and does not predict them.
 
@@ -129,7 +129,9 @@ That is wide, but it shows how much this number really moves when nothing is wro
 
 **The blocks must be as long as the batch.** A share over one day jumps more than a share over a month. `reference_blocks` cuts the training data into pieces as long as the new batch.
 
-### Counts need another scale
+### Counts need another scale (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Lines per day can double in a busy season, and they can never fall below zero. Suppose the median is 1,500 lines, with a median distance of 300. The range $1500 \pm 5 \times 300$ goes from 0 to 3,000. **A nearly empty file would pass.**
 
@@ -226,7 +228,9 @@ How to read it:
 
 These are three faults that we chose, and we built the checks knowing them. High scores show that the checks work, not that your data is safe.
 
-## 8. The tool: Pandera
+## 8. The tool: Pandera (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 For shape and values, you do not have to write your own code. [Pandera](https://pandera.readthedocs.io/en/stable/) (version 0.37.1, MIT licence, checked on 23 December 2026) lets you describe a table once:
 
@@ -279,7 +283,7 @@ Lesson 3.24 has three answers: stop, hold single orders, or warn. For a model th
 | Invoices already in the reference | Stop. It is an old file, or the time spans overlap |
 | Unusual number of lines, unusual share | Ask someone who knows the shop. It may be true |
 
-"Stop" needs a plan B, or people will switch the check off on the first busy Monday. For our shop, that is last week's list, or a list from the simple baseline. Lesson 10.28 decides between them.
+"Stop" needs a plan B, or people will switch the check off on the first busy Monday. For our shop, that is last week's list, or a list from the simple baseline. Lesson 10.8 gives a first answer, and lesson 10.28 weighs all of them.
 
 Put the check **before** everything else: before the batch goes into the store under a trusted name, before features, before training. In project [10.7](07-project-rebuild.md) a broken delivery stops the run before any model is trained. If a person decides to accept a batch that rang, write down who and why, next to the data key.
 
