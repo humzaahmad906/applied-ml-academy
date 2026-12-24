@@ -6,7 +6,7 @@ In this project you take the exact compute of one project 1 run and spend it pro
 
 **You need:** projects [1](../beginner/13-project-story-model.md) and [2](../intermediate/19-project-modern-model.md), and lessons [6.20](../intermediate/20-evaluating-base-models.md), [6.21](../intermediate/21-scaling-laws.md), [6.28](../intermediate/28-quantised-inference.md), [6.30](../intermediate/30-speculative-decoding.md), [6.32](32-from-goal-to-run-plan.md) and [6.37](37-when-a-long-run-goes-wrong.md). **Time:** four to five days.
 
-**Starting at this level?** Run Project 1 first: the script loads its tokenizer, validation tokens and models. Without Project 2, leave `modern` at rung E and say so in the card.
+**Starting at this level?** Run Project 1 first: the script loads its tokenizer, validation tokens and models. Without Project 2, leave `modern` as it is, and say so in the card: it has the changes of rung E, but not its wider feed-forward.
 
 The code is in [`code/final_project/final_project.py`](../code/final_project/final_project.py), a blank [`model_card.md`](../code/final_project/model_card.md), and [`incident.py`](../code/final_project/incident.py) and [`watch.py`](../code/final_project/watch.py) for section 12. **Nothing has been run on the project yet** (the incident commands only on lesson 6.37's tiny model), so this lesson shows no scores.
 

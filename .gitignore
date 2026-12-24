@@ -53,3 +53,6 @@ image_project_out/
 07-llm-applications/code/project_assistant/results/
 07-llm-applications/code/results/project_small_model/
 08-ai-agents-security/refusal_runs.jsonl
+06-llms-from-scratch/code/project_story_model/results/
+06-llms-from-scratch/code/project_modern_model/results/
+06-llms-from-scratch/code/final_project/results/

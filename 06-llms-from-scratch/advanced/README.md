@@ -55,7 +55,7 @@ All lessons use one small model, trained on **TinyStories** with a byte-level BP
 
 **The budget unit.** One Project 1 run is $C_1 = 6ND = 5.67 \times 10^{14}$ FLOPs (16,384,000 tokens). Plans and the final project count compute in $C_1$. On the small route for a laptop, a run is 500 steps and a quarter of that.
 
-**If you start here,** the final project needs the models of Projects 1 and 2. Run [Project 1](../beginner/13-project-story-model.md) on its small route (an afternoon). If you skip [Project 2](../intermediate/19-project-modern-model.md), set the final project's `modern()` to rung E and say so in your plan.
+**If you start here,** the final project needs the models of Projects 1 and 2. Run [Project 1](../beginner/13-project-story-model.md) on its small route (an afternoon). If you skip [Project 2](../intermediate/19-project-modern-model.md), leave the final project's `modern()` as it is and say so in your plan: it has the changes of rung E, but not its wider feed-forward.
 
 **Words we use without explaining them again**
 
