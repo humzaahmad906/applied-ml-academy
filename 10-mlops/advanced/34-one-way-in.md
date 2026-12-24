@@ -154,7 +154,7 @@ Read `PLANTS` first, and write down which tests you expect to fail. Then compare
 - **Not caught.** The *test* is weak, not the copy. Do not trust its green line until you have repaired it.
 - **Also failed.** One mistake can break several tests.
 
-Then run `planted code/final_project/task.py`. A mistake that is found in one model may slip through in another. For example, set the margins of both files to 1.0 and look at test 7. A gate can refuse the empty model for another reason, such as a wide range, and then the bad margin stays hidden. A person should still read the margins.
+Then run `planted code/final_project/task.py`. A mistake that is found in one model may slip through in another. For example, set the margins of both files to 1.0 and look at test 7. In the call list it can find the bad margin. In the spending model a few very large customers make the range wide, so it may reach past even this margin. Then the gate refuses the empty model, test 7 says "ok", and the bad margin stays hidden. So a person should still read the margins.
 
 ## 5. What a machine cannot see
 
