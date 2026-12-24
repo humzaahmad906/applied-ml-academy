@@ -71,7 +71,7 @@ KEYS = {key: question for question, keys in {
     2: "rope_theta rope_scaling rope_parameters partial_rotary_factor no_rope_layers no_rope_layer_interval "
        "mla_use_nope initial_context_length",
     3: "num_attention_heads n_head num_key_value_heads num_global_key_value_heads head_dim global_head_dim "
-       "kv_lora_rank q_lora_rank qk_rope_head_dim qk_nope_head_dim v_head_dim attention_bias attention_k_eq_v "
+       "kv_lora_rank q_lora_rank qk_head_dim qk_rope_head_dim qk_nope_head_dim v_head_dim attention_bias attention_k_eq_v "
        "attn_output_gate mla_use_output_gate",
     4: "layer_types layers_block_type sliding_window use_sliding_window max_window_layers "
        "use_bidirectional_attention index_topk index_n_heads index_head_dim indexer_types indexer_budget "
@@ -158,7 +158,12 @@ def read_parts(name_or_config):
         used.update(keys)
         return pick(config, *keys)
 
-    norm = "LayerNorm" if "layer_norm_epsilon" in config else "RMSNorm" if "rms_norm_eps" in config else "not stated"
+    if "rms_norm_eps" in config:
+        norm = "RMSNorm"
+    elif config.get("model_type") == "gpt2":
+        norm = "LayerNorm"
+    else:                                                         # some models with RMSNorm say layer_norm_epsilon
+        norm = "kind of norm not stated, read the code"
     norm += ", place not in the config: read the names of the weights" if names is None else f", {norm_place(names)}"
     if set(QK) <= set(names or ()):
         norm += ", QK-norm"
@@ -185,6 +190,10 @@ def read_parts(name_or_config):
         width = pick(config, "hidden_size", "n_embd")
         note = "" if size else " (width / heads)"
         attention = f"{heads} query heads, {kv or heads} KV heads of {size or width // heads}{note}"
+        if config.get("kv_lora_rank"):                            # MLA: the width does not give the size of a key
+            parts_of_key = [take("qk_rope_head_dim"), take("qk_nope_head_dim")]
+            key = take("qk_head_dim") or (sum(parts_of_key) if all(parts_of_key) else "a size that is not stated")
+            attention = f"{heads} query heads, MLA with a latent of {take('kv_lora_rank')}, keys of {key}"
         if take("num_global_key_value_heads"):
             attention += (f"; in full layers {config['num_global_key_value_heads']} KV heads of "
                           f"{take('global_head_dim')}")
@@ -314,8 +323,9 @@ def card(name_or_file):
     model = MODELS[found] if isinstance(found, str) else {"config": found, "names": None, "source": name_or_file}
     config, names = model["config"], model["names"]
     log.info("%s\nsource: %s", name_or_file, model["source"])
-    log.info("size: %s layers, width %s", pick(config, "num_hidden_layers", "n_layer"),
-             short(pick(config, "hidden_size", "n_embd")))
+    layers, blocks = pick(config, "num_hidden_layers", "n_layer"), config.get("layers_block_type")
+    depth = f"{layers} layers" if layers else f"{len(blocks)} parts in layers_block_type" if blocks else "depth not stated"
+    log.info("size: %s, width %s", depth, short(pick(config, "hidden_size", "n_embd")))
     for question, text in read_parts(found).items():
         log.info("%d %-14s %s", question, QUESTIONS[question], text)
     log.info("weights: %s", "not counted, the config alone does not give the norm names" if names is None
@@ -378,6 +388,11 @@ def check():
             "a cache of an unknown kind of layer is refused")
     parts = read_parts("gpt-oss-20b")
     require("swiglu_limit=7.0" in parts[5] and parts[7] == "none", "swiglu_limit belongs to question 5")
+    norm = read_parts({"model_type": "nemotron_h", "layer_norm_epsilon": 1e-5})[1]
+    require(norm.startswith("kind of norm not stated"), "layer_norm_epsilon does not prove a LayerNorm")
+    mla = {"hidden_size": 6144, "num_attention_heads": 64, "kv_lora_rank": 512}
+    require("keys of 256" in read_parts(mla | {"qk_rope_head_dim": 64, "qk_nope_head_dim": 192})[3],
+            "the size of a key in MLA")
 
 
 if __name__ == "__main__":
