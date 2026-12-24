@@ -80,6 +80,10 @@ The feature system hurts most *per team*, so the two teams that need it will ask
 
 So the first version is a template and a list of models with an owner and a version. Lesson 10.17 (The registry) shows how to make that list. It is finished in ten weeks.
 
+![Two teams use the template, one goes around it, and all three register their models in the list](../images/smallest-platform.svg)
+
+Two boxes are the whole first version, and the dashed line shows that a team may go around one of them but not around the list.
+
 **Build the first version inside one team**, on its real next launch. A platform tested only on its own example falls over at the first strange data file.
 
 ### Easy by default, with a way out
