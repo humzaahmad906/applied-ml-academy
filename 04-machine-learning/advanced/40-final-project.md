@@ -1,10 +1,10 @@
 # 4.40 Final Project: Predict, Forecast, Decide
 
-This is the last lesson of the course. One shop asks you three questions. You get its data, and the data has problems in it that nobody will point out to you. You will check it, build three small systems, make three decisions, and write one report. Only then do you open the file with the truth.
+This is the last lesson of the course. One shop asks you three questions. You get its data, and the data has problems in it that nobody will point out to you. You will check it, build three small systems, make three decisions, and write one report. Three months later you defend one of the decisions. Only then do you open the file with the truth.
 
-**You need:** lessons [4.3](../beginner/03-splits-and-leakage.md), [4.11](../beginner/11-scores-thresholds-rare-classes.md), [4.12](../beginner/12-calibration.md), [4.21](../intermediate/21-testing-a-forecast.md), [4.25](../intermediate/25-forecast-ranges.md) and [4.28](../intermediate/28-designing-an-ab-test.md) to [4.35](35-uplift.md). **Time:** about two days.
+**You need:** lessons [4.3](../beginner/03-splits-and-leakage.md), [4.11](../beginner/11-scores-thresholds-rare-classes.md), [4.12](../beginner/12-calibration.md), [4.21](../intermediate/21-testing-a-forecast.md), [4.25](../intermediate/25-forecast-ranges.md), [4.28](../intermediate/28-designing-an-ab-test.md) to [4.30](../intermediate/30-ab-test-traps.md), [4.32](32-the-number-that-decides.md) to [4.35](35-uplift.md) and [4.39](39-reviewing-the-work-of-others.md). **Time:** two to three days.
 
-The code is in [`code/final_project/`](../code/final_project/). It has not been run as a whole yet, so this lesson reports no results.
+The code is in [`code/final_project/`](../code/final_project/). It was run only to check that every step works, so this lesson reports no results.
 
 ## 1. The shop
 
@@ -19,12 +19,13 @@ The first question needs a good probability, and the second a good range. The th
 | File | What it is |
 |---|---|
 | `world.py` | builds the data; `make_world(seed)` returns a dict of tables |
+| `later.py` | builds the months after your decision |
 | `choices.py` | the settings that you change |
 | `project.py` | runs one step at a time |
 | `report.md` | the blank report |
 | `truth.py` | the answers |
 
-**Do not open `truth.py` or read the code of `world.py` until your report is finished.** You need neither: the first step prints the list of columns.
+**Do not open `truth.py` or read the code of `world.py` and `later.py` until your report is finished.** You need neither: the first step prints the list of columns.
 
 ### The tables
 
@@ -73,7 +74,7 @@ So we do not staff for the forecast. We staff for a level that is enough on 80 d
 ## 3. Step 1: audit
 
 ```bash
-pip install numpy pandas scipy statsmodels scikit-learn
+uv pip install numpy pandas scipy statsmodels scikit-learn
 python code/final_project/project.py audit
 ```
 
@@ -229,13 +230,69 @@ Fill in [`report.md`](../code/final_project/report.md). Put the three decisions 
 
 Every number needs a range, or a sentence that says why it has none.
 
-Commit the report. **Now you may open the truth:**
+Commit the report.
+
+## 8. Step 5: three months later
+
+It is Monday 5 April 2027. The shop used your policy on every customer it looked at from 1 December to 4 January, and kept a random 10% without the policy. The 90 days are over, and the owner writes:
+
+> "Fewer customers stay than in your test. I pay for these offers, and I cannot see that they do anything. I want to stop them today."
+
+> Run it yourself: `python code/final_project/project.py later`
+
+The script puts the numbers into the message and stops. If you locked "nobody", it says so and lets you defend "effect" instead.
+
+**Before you answer, write in the report which two groups you want to compare, and why.** Then ask for that comparison: `before` (this winter against the test), `offered` (everybody who got the offer against everybody else) or `holdout` (the customers whom the policy picked, with the offer against without it).
+
+```bash
+python code/final_project/project.py later --compare NAME
+```
+
+The first comparison you ask for is saved. After it you may look at the others, for your answer to the owner.
+
+<details>
+<summary>Stuck? Which groups?</summary>
+
+Who received the offer? People whom your policy picked, and it did not pick them by coin. Compare them with whom? Look for people who were picked in the same way, and who differ only by a coin.
+</details>
+
+**The sum, with example numbers.** 3,000 customers got the offer and 70% stayed. 300 customers were picked and held out, and 60% stayed. The difference is 10 points, with the standard error
+
+$$
+\sqrt{\frac{0.7 \times 0.3}{3000} + \frac{0.6 \times 0.4}{300}} = 0.0295
+$$
+
+The 95% range is $10 \pm 1.96 \times 2.95$, so 10 points plus or minus 5.8. Almost all of the doubt comes from the 300.
+
+**How to read your result.** More customers who stay is not yet a gain, because each offer costs \$5. The second line of the output has the offers paid, so it decides about money.
+
+- **Its range is above zero:** the offer pays. Keep it.
+- **It contains zero:** the data cannot say yet. "Keep it, and look again in three months" can be right, and so can "offer it to fewer people". Say what each one risks.
+- **It is below zero:** the owner is right to stop, even if the reason in the message is wrong.
+
+A comparison is not fair because it supports you. Ask the same question of each one: did a coin make these two groups?
+
+**Now answer the owner,** in at most 150 words:
+
+1. what is true in the message
+2. what does not follow from it
+3. the number that decides, with its range
+4. what you recommend
+5. when you look again, and what would change your mind
+
+**Then say what you watch from now on.** The holdout costs money. As an example, if an offer gains \$3 for each picked customer, 300 held-out customers cost \$900. Without them the next message from the owner has no answer. Say how long you keep the holdout, and how large.
+
+Lesson [4.32](32-the-number-that-decides.md) helps you to choose the number, and lesson [4.39](39-reviewing-the-work-of-others.md) to check your own answer as if a colleague had written it. Fill in the part "Three months later" and commit the report again.
+
+## 9. Open the truth
+
+**Now you may open the truth:**
 
 ```bash
 python code/final_project/project.py truth
 ```
 
-It refuses to run until all three locked steps are done. It lists the planted problems, the true effect in each group of customers, and the true gain of each policy next to the best one possible.
+It refuses to run until all three locked steps and the step `later` are done. It lists the planted problems, what happened in the winter, the true effect in each group of customers, and the true gain of each policy next to the best one possible.
 
 Fill in the last section of the report without changing anything above it:
 
@@ -247,7 +304,7 @@ Fill in the last section of the report without changing anything above it:
 
 Change `SEED` in `choices.py`: this makes a new shop with the same rules and new customers. Move the `results` folder away, start again from the audit, and mention it in the report. With real data you would have to wait for new months.
 
-## 8. Mark your own work
+## 10. Mark your own work
 
 One point for each line that you can **show**.
 
@@ -280,9 +337,14 @@ One point for each line that you can **show**.
 14. At least one thing that the data cannot tell, with a way to find out.
 15. The part written after the truth is separate, and names what you missed.
 
-**12 to 15:** ready to show to someone else. **8 to 11:** good, now close the gaps. **Below 8:** return to the first line you missed. Lines 4, 10 and 13 are required, because without them the other numbers cannot be trusted.
+**Defend**
 
-## 9. Go further
+16. The answer to the owner compares only customers whom the policy picked, with the offer and in the holdout.
+17. It says what is checked next, on which date, and what would change the decision.
+
+**14 to 17:** ready to show to someone else. **9 to 13:** good, now close the gaps. **Below 9:** return to the first line you missed. Lines 4, 10 and 13 are required, because without them the other numbers cannot be trusted.
+
+## 11. Go further
 
 - **Try five seeds.** Repeat your final choices in five new shops. How often does each policy win? This shows how much of your result was luck, which a single shop never can.
 - **Plant a sixth problem** in a copy of `world.py`, and give it to a friend.
@@ -294,5 +356,6 @@ One point for each line that you can **show**.
 - Check the data before the model. Ask when each column was known, what one row is, and how each person came to be treated.
 - Put a plan without a model beside every model. If the model does not win clearly, use the plan.
 - Costs turn a prediction into a decision. Fix them in the plan.
+- Keep a holdout. Without it, nobody can say later whether the policy or the season moved the number.
 
-This is the end of the Machine Learning course. The next one, Deep Learning, Vision and Reinforcement Learning, replaces the columns that you made by hand with features that a network learns by itself.
+This is the end of the course. You can choose the number that decides, say what caused it, and defend a decision when the results look bad. The next course, Deep Learning, Vision and Reinforcement Learning, replaces the columns that you made by hand with features that a network learns by itself.

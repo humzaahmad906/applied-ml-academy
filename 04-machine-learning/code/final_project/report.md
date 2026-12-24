@@ -47,6 +47,17 @@ The data I refused, and why: fill in.
 
 At least one thing, and what I would do to find out: fill in.
 
+## Three months later
+
+Written on: fill in. The groups I decided to compare before I saw any numbers, and why: fill in.
+
+| Comparison (mark the one you asked for first) | Sizes | Difference in the share who stayed, with range | Difference in margin, offers paid, with range |
+|---|---|---|---|
+| | | | |
+
+My answer to the owner, at most 150 words: fill in.
+How long I keep the holdout, what I watch, and when I look again: fill in.
+
 ## After opening the truth
 
 Written later, without changing anything above. What I missed: fill in.
