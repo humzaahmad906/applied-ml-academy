@@ -111,7 +111,9 @@ To find `rent`, with hash 5, look at slots 5, 6 and 7, then go round to 0. Slot 
 
 Python's own dict follows the same plan, but does not try the slots in this simple order. It uses more of the hash to jump around, so that crowded areas break up. The [source code](https://github.com/python/cpython/blob/main/Objects/dictobject.c) explains it in long comments.
 
-### In code
+### In code (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 The table is a list. A free slot holds `None`, and a used one holds a pair.
 
@@ -294,7 +296,7 @@ Parts 1 to 3 repeat the examples of this lesson, so check them against your own 
 
 **Part 4: duplicates.** It counts the comparisons and the lookups for 10, 100 and 1,000 items without a duplicate. This is the worst case, because neither method can stop early. Check the last row against section 5, then look at how each number changes when the list is ten times longer. We count steps and not seconds, because steps are the same on every computer. Lesson [1.11](11-numpy-arrays.md) shows how to measure time properly.
 
-**Part 5: a crowded table.** It fills our own table of 1,024 slots to different levels with random keys (fixed seed 5), then counts how many slots we look at for a missing key, on average over 100 tables. Read the numbers from top to bottom:
+**Part 5: a crowded table (optional).** This part belongs to "In code" in section 4. It fills our own table of 1,024 slots to different levels with random keys (fixed seed 5), then counts how many slots we look at for a missing key, on average over 100 tables. Read the numbers from top to bottom:
 
 - If they stay low at first and then climb steeply, you can see why Python makes the table larger before it is full.
 - If two levels near the top come out in an unexpected order, that is chance. A few long rows of used slots decide the average. Raise the number of tables from 100 to 1,000 and look again.
