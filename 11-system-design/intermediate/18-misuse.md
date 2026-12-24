@@ -139,7 +139,7 @@ The app gets 5 million messages a day. How many lie there on the day of the acci
 - kept for 30 days: $5 \times 30 = 150$ million
 - kept for a year: $5 \times 365 = 1{,}825$ million, twelve times as many
 
-The teachers' page shows the last two weeks. Who needs the other fifty? If nobody has an answer, delete them. This is cheap, and helps against every kind of misuse.
+The teachers' page shows the last two weeks. Who needs the other fifty? If nobody has an answer, delete them. It is cheap, and helps against every kind of leak.
 
 Then follow the copies. A message is not in one place:
 
@@ -298,6 +298,6 @@ The damage that is left when everything works as planned, as a number if possibl
 
 All read on 24 December 2026.
 
-- [Broken Object Level Authorization](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/), OWASP. Three short examples, and how to prevent them.
-- [OWASP Top 10, 2025](https://top10.owasp.org/2025/). Read the list, and ask of each line where it could sit in your picture.
-- [Threat Modeling Manifesto](https://www.threatmodelingmanifesto.org/). Two pages by people who do this for a living.
+- [Broken Object Level Authorization](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/), OWASP.
+- [OWASP Top 10, 2025](https://top10.owasp.org/2025/).
+- [Threat Modeling Manifesto](https://www.threatmodelingmanifesto.org/).
