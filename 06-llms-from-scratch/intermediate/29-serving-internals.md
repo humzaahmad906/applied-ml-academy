@@ -194,6 +194,10 @@ The new user pays almost nothing: only the $10 \times 32 = 320$ writing tokens t
 
 Chunks soften the conflict, but reading and writing still share each step. The other way is to separate them. One group of GPUs only reads prompts. When a prompt is done, its cache is sent to a second group that only writes. This is called **split** or **disaggregated** prefill and decode.
 
+![One group of GPUs reads prompts, and the finished cache of 2.95 GB travels over the network to a second group that writes the answers](../images/split-prefill-decode.svg)
+
+The new cost is the arrow in the middle: the cache must travel. Both examples below are in the picture: the cache of one long prompt, and then the number of GPUs in each group.
+
 **What does it cost?** The cache must travel. One token of Qwen3-8B has 147,456 bytes of cache, so a prompt of 20,000 tokens has 2.95 GB. Over an example link of 50 GB per second, that takes 59 ms, compared with 331 ms for reading. Over 12.5 GB per second it takes 236 ms.
 
 When does sending take longer than reading? Both grow with the length, so it cancels:

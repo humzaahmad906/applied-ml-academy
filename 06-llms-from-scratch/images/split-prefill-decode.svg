@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 188" width="860" height="188" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="One group of GPUs reads prompts. The finished cache of 2.95 gigabytes travels over the network to a second group that writes the answers.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="860" height="188" fill="#ffffff"/>
+<rect x="20" y="60" width="86" height="70" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="63" y="99.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">requests</text>
+<path d="M106 95 L136 95" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="136" y="45" width="200" height="100" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="236" y="91" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">reading group, 1 GPU</text>
+<text x="236" y="108" font-size="13" fill="#0f172a" text-anchor="middle">prompt of 20,000 tokens</text>
+<path d="M336 95 L410 95" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="410" y="60" width="116" height="70" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="468" y="91" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">cache</text>
+<text x="468" y="108" font-size="13" fill="#0f172a" text-anchor="middle">2.95 GB</text>
+<path d="M526 95 L576 95" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="576" y="45" width="174" height="100" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="663" y="82.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">writing group, 2 GPUs</text>
+<text x="663" y="99.5" font-size="13" fill="#0f172a" text-anchor="middle">one token per step</text>
+<text x="663" y="116.5" font-size="13" fill="#0f172a" text-anchor="middle">for all users</text>
+<path d="M750 95 L776 95" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="776" y="60" width="66" height="70" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="809" y="99.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">answers</text>
+<text x="456" y="34" font-size="13" fill="#475569" text-anchor="middle">sent once, over the network</text>
+<text x="236" y="168" font-size="13" fill="#475569" text-anchor="middle">limited by arithmetic</text>
+<text x="663" y="168" font-size="13" fill="#475569" text-anchor="middle">limited by reading memory</text>
+</svg>
