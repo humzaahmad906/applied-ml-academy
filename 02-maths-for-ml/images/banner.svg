@@ -15,7 +15,7 @@
 <text x="560" y="146" font-size="56" font-weight="800" fill="#0f172a">Maths for ML</text>
 <text x="560" y="200" font-size="24" fill="#334155">Vectors, gradients and probability, worked by</text>
 <text x="560" y="232" font-size="24" fill="#334155">hand and then built in NumPy.</text>
-<rect x="560" y="330" width="144" height="40" rx="20" fill="#fff" stroke="#16a34a" stroke-width="2"/><text x="632.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#16a34a">27 lessons</text>
-<rect x="716" y="330" width="124" height="40" rx="20" fill="#fff" stroke="#16a34a" stroke-width="2"/><text x="778.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#16a34a">Beginner</text>
+<rect x="560" y="330" width="144" height="40" rx="20" fill="#fff" stroke="#16a34a" stroke-width="2"/><text x="632.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#16a34a">31 lessons</text>
+<rect x="716" y="330" width="124" height="40" rx="20" fill="#fff" stroke="#16a34a" stroke-width="2"/><text x="778.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#16a34a">3 levels</text>
 <rect x="852" y="330" width="84" height="40" rx="20" fill="#fff" stroke="#16a34a" stroke-width="2"/><text x="894.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#16a34a">Free</text>
 </svg>

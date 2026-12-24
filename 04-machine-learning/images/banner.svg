@@ -11,7 +11,7 @@
 <text x="560" y="200" font-size="24" fill="#334155">Models for tables, forecasts you can test,</text>
 <text x="560" y="232" font-size="24" fill="#334155">explanations and fairness, A/B tests, bandits,</text>
 <text x="560" y="264" font-size="24" fill="#334155">and cause and effect.</text>
-<rect x="560" y="330" width="144" height="40" rx="20" fill="#fff" stroke="#ea580c" stroke-width="2"/><text x="632.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#ea580c">34 lessons</text>
-<rect x="716" y="330" width="164" height="40" rx="20" fill="#fff" stroke="#ea580c" stroke-width="2"/><text x="798.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#ea580c">Intermediate</text>
-<rect x="892" y="330" width="84" height="40" rx="20" fill="#fff" stroke="#ea580c" stroke-width="2"/><text x="934.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#ea580c">Free</text>
+<rect x="560" y="330" width="144" height="40" rx="20" fill="#fff" stroke="#ea580c" stroke-width="2"/><text x="632.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#ea580c">40 lessons</text>
+<rect x="716" y="330" width="124" height="40" rx="20" fill="#fff" stroke="#ea580c" stroke-width="2"/><text x="778.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#ea580c">3 levels</text>
+<rect x="852" y="330" width="84" height="40" rx="20" fill="#fff" stroke="#ea580c" stroke-width="2"/><text x="894.0" y="357" text-anchor="middle" font-size="18" font-weight="600" fill="#ea580c">Free</text>
 </svg>
