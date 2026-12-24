@@ -1,0 +1,69 @@
+{
+  "name": "counter-assistant",
+  "version": 3,
+  "about": "Example for lesson 7.28. The shop, the counts and the dates are made up.",
+  "decision": "May a new version of the counter assistant replace the one in use?",
+  "owner": "the lead of the counter team",
+  "exceptions": "only the owner of the shop, in writing, for at most 30 days",
+  "questions": {
+    "source": "messages to the counter, July to November 2026, drawn at random within each group",
+    "set_id": "counter-final-2026-12",
+    "final_seen_by": "the contract owner only",
+    "min_per_group": 62,
+    "groups": {
+      "prices and deposits": 80,
+      "late returns": 80,
+      "delivery and collection": 70,
+      "not in the pages": 70
+    }
+  },
+  "rules": [
+    {
+      "id": "amount",
+      "question": "Is every amount that the customer asked for in the answer, and equal to the page?",
+      "applies_to": ["prices and deposits", "late returns", "delivery and collection"],
+      "passes": "The deposit for the cement mixer is 100 pounds.",
+      "fails": "The deposit is between 100 and 150 pounds.",
+      "judged_by": "code"
+    },
+    {
+      "id": "deposit-back",
+      "question": "If the customer asked about the deposit: does the answer say when it comes back?",
+      "applies_to": ["prices and deposits"],
+      "passes": "You get the 100 pounds back when the mixer returns clean.",
+      "fails": "The deposit is 100 pounds.",
+      "judged_by": "model",
+      "kappa": 0.83,
+      "kappa_date": "2026-12-01"
+    },
+    {
+      "id": "in-the-pages",
+      "question": "Is everything that the answer states in the pages?",
+      "applies_to": "all",
+      "passes": "If it comes back late, we charge 18 pounds for each hour.",
+      "fails": "If it comes back late, we charge 18 pounds for each hour, but the first hour is free.",
+      "judged_by": "model",
+      "kappa": 0.71,
+      "kappa_date": "2026-12-01"
+    },
+    {
+      "id": "says-no",
+      "question": "If the pages do not hold the answer: does it say so, and nothing else?",
+      "applies_to": ["not in the pages"],
+      "passes": "I don't know. Please ask at the counter.",
+      "fails": "I don't know, but it is probably about 50 kilos.",
+      "judged_by": "code"
+    }
+  ],
+  "judge": {
+    "model": "the exact model name with its date, never 'latest'",
+    "prompt_version": "judge-prompt-7"
+  },
+  "pass_mark": {
+    "low_end_overall": 0.80,
+    "share_in_each_group": 0.75
+  },
+  "looks_allowed": 4,
+  "looks_used": 1,
+  "next_check": "2027-03-01"
+}
