@@ -209,6 +209,10 @@ $$
 
 4. Throw the batch away.
 
+![One round of PPO: the actor plays in eight worlds, the steps go into a batch, advantages are computed once, actor and critic are trained on small batches several times, and the batch is thrown away.](../images/ppo-parts.svg)
+
+The actor stands at both ends: it makes the data and it is changed by them, and that is why the batch must go.
+
 The **entropy** is high when the chances are even. Rewarding it a little keeps the policy from settling on one action too early. The weight is a choice. Too much, and the agent never commits.
 
 The centre of `train_ppo` is short:

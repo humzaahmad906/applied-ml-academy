@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 370" width="860" height="370" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="One round of PPO: the actor plays in eight worlds, the steps go into a batch, advantages are computed once, actor and critic are trained on small batches several times, and the batch is thrown away.">
+<defs><marker id="g" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#475569"/></marker><marker id="r" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#be123c"/></marker><marker id="b" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#1d4ed8"/></marker></defs>
+<rect width="860" height="370" fill="#ffffff"/>
+<rect x="15" y="45" width="190" height="245" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="110" y="32" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">1. Play</text>
+<rect x="35" y="65" width="150" height="60" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="110" y="91.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">8 copies</text>
+<text x="110" y="108.5" font-size="13" text-anchor="middle" fill="#0f172a">of the world</text>
+<rect x="35" y="210" width="150" height="60" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="110" y="236.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">actor</text>
+<text x="110" y="253.5" font-size="13" text-anchor="middle" fill="#0f172a">chances of actions</text>
+<path d="M75,125 L75,206" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="68" y="170" font-size="13" text-anchor="end" fill="#475569">state</text>
+<path d="M145,210 L145,129" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="152" y="170" font-size="13" text-anchor="start" fill="#475569">action</text>
+<path d="M205,168 L236,168" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="315" y="32" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">Store</text>
+<rect x="240" y="90" width="150" height="155" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.6"/>
+<text x="315" y="130" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">batch</text>
+<text x="315" y="147" font-size="13" text-anchor="middle" fill="#0f172a">states</text>
+<text x="315" y="164" font-size="13" text-anchor="middle" fill="#0f172a">actions</text>
+<text x="315" y="181" font-size="13" text-anchor="middle" fill="#0f172a">rewards</text>
+<text x="315" y="198" font-size="13" text-anchor="middle" fill="#0f172a">values</text>
+<text x="315" y="215" font-size="13" text-anchor="middle" fill="#0f172a">old log-chances</text>
+<path d="M390,168 L426,168" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="490" y="32" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">2. Compute</text>
+<rect x="430" y="128" width="120" height="80" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="490" y="156" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">advantages</text>
+<text x="490" y="173" font-size="13" text-anchor="middle" fill="#0f172a">and targets</text>
+<text x="490" y="190" font-size="13" text-anchor="middle" fill="#0f172a">only once</text>
+<path d="M550,168 L581,168" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="585" y="45" width="260" height="245" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="715" y="32" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">3. Train</text>
+<rect x="600" y="65" width="95" height="55" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="647.5" y="97.5" font-size="14" text-anchor="middle" fill="#0f172a">actor</text>
+<rect x="735" y="65" width="95" height="55" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="782.5" y="89" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">clipped</text>
+<text x="782.5" y="106" font-size="13" text-anchor="middle" fill="#0f172a">loss</text>
+<path d="M695,92 L731,92" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="600" y="215" width="95" height="55" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="647.5" y="247.5" font-size="14" text-anchor="middle" fill="#0f172a">critic</text>
+<rect x="735" y="215" width="95" height="55" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="782.5" y="239" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">squared</text>
+<text x="782.5" y="256" font-size="13" text-anchor="middle" fill="#0f172a">error</text>
+<path d="M695,242 L731,242" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<path d="M 628,190 A 27,27 0 1 1 650,184" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="675" y="164" font-size="13" text-anchor="start" fill="#475569">several passes</text>
+<text x="675" y="181" font-size="13" text-anchor="start" fill="#475569">in small batches</text>
+<path d="M715,290 L715,325 L110,325 L110,294" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#g)"/>
+<text x="412" y="346" font-size="14" text-anchor="middle" fill="#0f172a">4. The new actor plays again. The batch is thrown away.</text>
+</svg>
