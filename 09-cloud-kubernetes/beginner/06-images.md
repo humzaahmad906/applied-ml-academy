@@ -6,7 +6,7 @@ By the end you will be able to:
 
 - predict, before you press Enter, which steps of a build will run again
 - cut a build tool out of the final image with a second stage
-- say which part of the GPU software belongs in the image and which part never does
+- say which part of the GPU software belongs in the image and which part never does (optional)
 - name an image so that it cannot change behind your back
 - keep passwords out of every layer
 
@@ -102,7 +102,9 @@ A pattern without `**/` matches only in the top folder.
 
 The cache breaks less often, large files stay out of the image, and secrets in `.env` never reach it.
 
-## 4. Build the cache yourself
+## 4. Build the cache yourself (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 [`code/build_cache_lab.py`](../code/build_cache_lab.py) needs no Docker. Its core is the formula from section 2:
 
@@ -181,7 +183,9 @@ The saving is exactly the compilers, 38%. Of the 980 MB left, 900 are the packag
 
 A virtual environment does not contain Python. Its `bin/python` is normally a link to the Python that made it. If the final stage has no Python at that exact path, the copied environment is dead, and the container stops with "no such file". It happens when the two stages start from different images, or when a tool such as `uv` downloaded its own Python in the first stage, outside the folder you copy. **Start both stages from the same Python image, and copy the environment to the same path.**
 
-## 6. GPU images
+## 6. GPU images (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 A GPU program stands on a stack of software. The useful question is which part belongs to the machine and which to the image.
 
@@ -351,9 +355,9 @@ If a secret was ever in a pushed image, treat it as public: replace it first, cl
 
 **2. By hand.** Installing takes 180 s, of which 60 s are system packages. Copying takes 2 s. In one day you edit the code 20 times and `requirements.txt` 3 times. How long do you wait with "packages first"? (Answer: $20 \times 2 + 3 \times (120 + 2) = 40 + 366 = 406$ s.) The 3 package edits cost 90% of it, so a cache mount is the next thing to try.
 
-**3. Driver.** A server has driver 535. Can it run an image with CUDA 12.8? With CUDA 13.2? (Answer: yes for 12.8, because 12.x needs 525 or newer, although features that need a newer driver may be missing. No for 13.2, which needs 580.)
+**3. Driver (optional, section 6).** A server has driver 535. Can it run an image with CUDA 12.8? With CUDA 13.2? (Answer: yes for 12.8, because 12.x needs 525 or newer, although features that need a newer driver may be missing. No for 13.2, which needs 580.)
 
-**4. Change the code.** Add a recipe to `build_cache_lab.py` where the code is copied in the *first* stage, before the packages. How long does a code edit take now, and why did two stages not help? (Answer: everything after the copy runs again: copy 2, compilers 60, packages 120, then the copy between stages 10 and the final code copy 2. That is 194 s. Stages repair size. Order repairs time.)
+**4. Change the code (optional, section 4).** Add a recipe to `build_cache_lab.py` where the code is copied in the *first* stage, before the packages. How long does a code edit take now, and why did two stages not help? (Answer: everything after the copy runs again: copy 2, compilers 60, packages 120, then the copy between stages 10 and the final code copy 2. That is 194 s. Stages repair size. Order repairs time.)
 
 ## Check yourself
 
@@ -364,7 +368,7 @@ The server probably starts with an empty cache. Order helps only if there is a c
 </details>
 
 <details>
-<summary>The image has CUDA, and PyTorch still finds no GPU. What do you check first?</summary>
+<summary>(Optional part.) The image has CUDA, and PyTorch still finds no GPU. What do you check first?</summary>
 
 Whether `docker run --rm --gpus all ubuntu nvidia-smi` works on that host. If not, the driver, the toolkit or the `--gpus` flag is missing. If yes, compare the driver version with the CUDA version of your PyTorch.
 </details>
@@ -380,7 +384,7 @@ When nothing in the first stage is thrown away. If all packages are ready-made w
 - A step is reused if its text, its files and everything before it are the same. So put what changes often at the end.
 - Order saves rebuild time, 40 s against 3,640 s in our example. A second stage saves size, 980 MB against 1,580 MB. They solve different problems.
 - Pin versions, use `.dockerignore`, and deploy by digest.
-- On a GPU machine the driver is on the host and must be new enough. CUDA comes into the image once, usually with PyTorch.
+- (Optional part.) On a GPU machine the driver is on the host and must be new enough. CUDA comes into the image once, usually with PyTorch.
 - What was in a layer stays in the image. Use secret mounts.
 
 **Next: [9.7 Running a Model Service](07-running-a-service.md).** The image is ready. Now it has to answer requests, and to stop without losing any.
