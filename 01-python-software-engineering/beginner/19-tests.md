@@ -305,9 +305,11 @@ Four things to see:
 
 If a value is needed back, set `return_value=...` in the same way. If you need five patches for one test, the function does too much. Pass things in instead.
 
-### Tests for `async` functions
+### Tests for `async` functions (optional)
 
-Come back to this after [lesson 1.33](../intermediate/33-async-and-streaming.md). pytest cannot run an `async def` test by itself, and reports it as failed. For a single one, start the event loop in an ordinary test. Here `load_both` is an `async` function that fetches two amounts:
+> Optional. Come back to this after lesson [1.33](../intermediate/33-async-and-streaming.md).
+
+pytest cannot run an `async def` test by itself, and reports it as failed. For a single one, start the event loop in an ordinary test. Here `load_both` is an `async` function that fetches two amounts:
 
 ```python
 import asyncio
@@ -366,7 +368,7 @@ Look at the column of missing lines, not at the percentage. For each missing lin
 
 Coverage cannot say whether your tests would notice a bug. There is a direct way to find out: put a bug in and look.
 
-We compare the correct core with five broken versions, using the same test file. The rule that keeps this honest: write down which test you expect to fail **before** each run. Commit first, so that `git restore spendlog_core.py` brings the file back.
+We compare the correct core with five broken versions, using the same test file. The rule that keeps this honest: write down which test you expect to fail **before** each run. Commit first, so that `git restore code/spendlog_core.py` brings the file back. (If you have the course as a ZIP file, make a copy of the file in place of the commit.)
 
 | | Change in `spendlog_core.py` |
 |---|---|
