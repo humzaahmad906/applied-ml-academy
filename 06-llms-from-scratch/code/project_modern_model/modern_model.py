@@ -1,7 +1,7 @@
 """Not run yet: no rung of the ladder has been trained or timed with this script.
 
 Project 2 of course 6: change the story model of project 1 one step at a time, and keep only what earns its place.
-It reuses the token files and the three seeds of project 1 as rung A. From code/project_modern_model/:
+It reuses the token files and the three seeds of project 1 as rung A. From the course folder:
 
 python code/project_modern_model/modern_model.py check                        # parameters of every rung, within 1% of rung A
 python code/project_modern_model/modern_model.py speed                        # tokens per second, memory and cache bytes of every rung
