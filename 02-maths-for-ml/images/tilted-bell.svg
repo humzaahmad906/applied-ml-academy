@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="sans-serif" font-size="14">
+  <title>Two ellipses of equal height for correlation 0.6, with the points (2, 2) and (2, -2) and the vertical line at x = 2</title>
+  <rect width="640" height="420" fill="#ffffff"/>
+  <line x1="40" y1="210" x2="450" y2="210" stroke="#888"/>
+  <line x1="240" y1="400" x2="240" y2="15" stroke="#888"/>
+  <text x="455" y="215" fill="#444">x</text>
+  <text x="225" y="26" fill="#444">y</text>
+  <g transform="rotate(-45 240 210)" fill="none" stroke="#1f6fb2" stroke-width="2">
+    <ellipse cx="240" cy="210" rx="226.3" ry="113.1"/>
+    <ellipse cx="240" cy="210" rx="113.1" ry="56.6" fill="#dbeafe" fill-opacity="0.6"/>
+  </g>
+  <g stroke="#1f6fb2" stroke-width="1.5" stroke-dasharray="3 4">
+    <line x1="80" y1="370" x2="400" y2="50"/>
+    <line x1="160" y1="130" x2="320" y2="290"/>
+  </g>
+  <line x1="320" y1="15" x2="320" y2="400" stroke="#475569" stroke-width="2"/>
+  <text x="328" y="396" fill="#475569">x = 2</text>
+  <circle cx="320" cy="130" r="6" fill="#333"/>
+  <text x="332" y="140">(2, 2)</text>
+  <circle cx="320" cy="290" r="6" fill="#c0504d"/>
+  <text x="332" y="300" fill="#c0504d">(2, -2)</text>
+  <circle cx="320" cy="162" r="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="332" y="176" fill="#475569">expected y: 1.2</text>
+  <g fill="#1f6fb2">
+    <text x="470" y="60">outer ellipse:</text>
+    <text x="470" y="78">squared distance 20</text>
+    <text x="470" y="112">inner ellipse:</text>
+    <text x="470" y="130">squared distance 5</text>
+    <text x="470" y="164">dashed: the axes,</text>
+    <text x="470" y="182">[1, 1] and [1, -1]</text>
+  </g>
+</svg>
