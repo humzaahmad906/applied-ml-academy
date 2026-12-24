@@ -207,6 +207,8 @@ The state already tells you the direction. **Pending:** no machine fits (lesson 
 
 Be quick, or be prepared. The cluster keeps events for [one hour](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/) by default. When a pod is moved off its node, its logs [go with it](https://kubernetes.io/docs/concepts/cluster-administration/logging/). So a small program on every node must send the logs away while the pod still lives. A fault at night that you look at in the morning needs this.
 
+Lesson [9.26](26-find-the-fault.md) turns this table into a method, with nine faults to find.
+
 ### GPUs
 
 Normal monitoring does not see inside a GPU. NVIDIA's **DCGM Exporter** offers its numbers to Prometheus. You need four:
@@ -250,7 +252,7 @@ The repair: keep every error, and 10% of the successes. With 1% errors you keep 
 The script starts two copies of the shared service, sends them 20 requests per second through a small router, and may break something. The router counts, times and logs each request. You may read `/metrics` and `hunt.log`. You may not read the table `CASES` in the script.
 
 ```bash
-pip install -r code/model_service/requirements.txt
+uv pip install -r code/model_service/requirements.txt
 MODEL_PATH=/tmp/shop-model.json python code/model_service/model.py
 ```
 
