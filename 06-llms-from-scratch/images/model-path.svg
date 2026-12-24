@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="The path of a model in seven boxes: text, tokens, model, training, score, tuning, serving. Pre-training covers the first five, post-training the sixth, inference the seventh. A score sends you back to change something and train again.">
+<rect width="900" height="250" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect x="17" y="85" width="110" height="62" rx="8" fill="#eff6ff" stroke="#1d4ed8"/><g text-anchor="middle" fill="#0f172a"><text x="72.0" y="111" font-weight="bold">Text</text><text x="72.0" y="132" font-size="12">stories</text><text x="72.0" y="167" font-size="12" fill="#475569">6.22</text></g>
+<path d="M127 116H142" stroke="#475569" marker-end="url(#a)"/>
+<rect x="143" y="85" width="110" height="62" rx="8" fill="#eff6ff" stroke="#1d4ed8"/><g text-anchor="middle" fill="#0f172a"><text x="198.0" y="111" font-weight="bold">Tokens</text><text x="198.0" y="132" font-size="12">pieces of text</text><text x="198.0" y="167" font-size="12" fill="#475569">6.2, 6.3</text></g>
+<path d="M253 116H268" stroke="#475569" marker-end="url(#a)"/>
+<rect x="269" y="85" width="110" height="62" rx="8" fill="#eff6ff" stroke="#1d4ed8"/><g text-anchor="middle" fill="#0f172a"><text x="324.0" y="111" font-weight="bold">Model</text><text x="324.0" y="132" font-size="12">the parts</text><text x="324.0" y="167" font-size="12" fill="#475569">6.4 to 6.8</text></g>
+<path d="M379 116H394" stroke="#475569" marker-end="url(#a)"/>
+<rect x="395" y="85" width="110" height="62" rx="8" fill="#eff6ff" stroke="#1d4ed8"/><g text-anchor="middle" fill="#0f172a"><text x="450.0" y="111" font-weight="bold">Training</text><text x="450.0" y="132" font-size="12">cost and loop</text><text x="450.0" y="167" font-size="12" fill="#475569">6.9, 6.10</text><text x="450.0" y="183" font-size="12" fill="#475569">6.21, 6.24</text></g>
+<path d="M505 116H520" stroke="#475569" marker-end="url(#a)"/>
+<rect x="521" y="85" width="110" height="62" rx="8" fill="#eff6ff" stroke="#1d4ed8"/><g text-anchor="middle" fill="#0f172a"><text x="576.0" y="111" font-weight="bold">Score</text><text x="576.0" y="132" font-size="12">is it better?</text><text x="576.0" y="167" font-size="12" fill="#475569">6.20</text></g>
+<path d="M631 116H646" stroke="#475569" marker-end="url(#a)"/>
+<rect x="647" y="85" width="110" height="62" rx="8" fill="#fffbeb" stroke="#b45309"/><g text-anchor="middle" fill="#0f172a"><text x="702.0" y="111" font-weight="bold">Tuning</text><text x="702.0" y="132" font-size="12">follow requests</text><text x="702.0" y="167" font-size="12" fill="#475569">6.25, 6.26</text></g>
+<path d="M757 116H772" stroke="#475569" marker-end="url(#a)"/>
+<rect x="773" y="85" width="110" height="62" rx="8" fill="#f0fdf4" stroke="#15803d"/><g text-anchor="middle" fill="#0f172a"><text x="828.0" y="111" font-weight="bold">Serving</text><text x="828.0" y="132" font-size="12">write for users</text><text x="828.0" y="167" font-size="12" fill="#475569">6.11, 6.12</text><text x="828.0" y="183" font-size="12" fill="#475569">6.27 to 6.31</text></g>
+<path d="M576 85V50H324V83" stroke="#475569" stroke-dasharray="5 4" fill="none" marker-end="url(#a)"/><text x="450" y="38" text-anchor="middle" fill="#475569">change one thing, train again</text>
+<path d="M17 194V202H631V194" stroke="#1d4ed8" fill="none" stroke-width="1.5"/><text x="324.0" y="224" text-anchor="middle" fill="#1d4ed8" font-weight="bold">Pre-training hands over a base model</text>
+<path d="M647 194V202H757V194" stroke="#b45309" fill="none" stroke-width="1.5"/><text x="702.0" y="224" text-anchor="middle" fill="#b45309" font-weight="bold">Post-training</text>
+<path d="M773 194V202H883V194" stroke="#15803d" fill="none" stroke-width="1.5"/><text x="828.0" y="224" text-anchor="middle" fill="#15803d" font-weight="bold">Inference</text>
+</svg>
