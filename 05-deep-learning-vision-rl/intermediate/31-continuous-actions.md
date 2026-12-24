@@ -216,6 +216,10 @@ After each step in the world, the loop draws one batch from the buffer and makes
 - **The first 1,000 actions are drawn evenly from the whole range,** so that the buffer starts with variety.
 - **Tests use $\tanh$ of the mean, without noise.**
 
+![The parts of SAC: an actor, two critics, slow copies of both critics, a buffer of old steps and a temperature alpha. The slow copies make the target for the critics, and the smaller critic value trains the actor.](../images/sac-parts.svg)
+
+Unlike PPO, nothing is thrown away: the buffer feeds every update.
+
 The small class `Pendulum` uses the equations of the Gymnasium version, so the lab needs no extra package.
 
 > Run it yourself: `python code/sac_lab.py one`

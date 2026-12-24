@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" width="860" height="410" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The parts of SAC: an actor, two critics, slow copies of both critics, a buffer of old steps and a temperature alpha. The slow copies make the target for the critics, and the smaller critic value trains the actor.">
+<defs><marker id="g" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#475569"/></marker><marker id="r" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#be123c"/></marker><marker id="b" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#1d4ed8"/></marker></defs>
+<rect width="860" height="410" fill="#ffffff"/>
+<rect x="20" y="45" width="140" height="65" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="90" y="82.5" font-size="14" text-anchor="middle" fill="#0f172a">world</text>
+<rect x="20" y="215" width="140" height="70" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="90" y="246.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">actor</text>
+<text x="90" y="263.5" font-size="13" text-anchor="middle" fill="#0f172a">mean and spread</text>
+<path d="M60,110 L60,211" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="53" y="165" font-size="13" text-anchor="end" fill="#475569">state</text>
+<path d="M120,215 L120,114" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="127" y="165" font-size="13" text-anchor="start" fill="#475569">action</text>
+<path d="M160,77 L221,77" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="190" y="67" font-size="13" text-anchor="middle" fill="#475569">steps</text>
+<rect x="225" y="45" width="130" height="65" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.6"/>
+<text x="290" y="74" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">buffer</text>
+<text x="290" y="91" font-size="13" text-anchor="middle" fill="#0f172a">old steps, kept</text>
+<path d="M355,77 L441,77" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="398" y="50" font-size="13" text-anchor="middle" fill="#475569">one batch</text>
+<text x="398" y="67" font-size="13" text-anchor="middle" fill="#475569">per step</text>
+<rect x="445" y="37" width="165" height="82" rx="6" fill="#dcfce7" stroke="#4338ca" stroke-width="1.6"/>
+<text x="527.5" y="66" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">slow copies</text>
+<text x="527.5" y="83" font-size="13" text-anchor="middle" fill="#0f172a">of both critics</text>
+<text x="527.5" y="100" font-size="13" text-anchor="middle" fill="#0f172a">score a fresh action</text>
+<path d="M610,77 L676,77" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="643" y="50" font-size="13" text-anchor="middle" fill="#475569">take the</text>
+<text x="643" y="67" font-size="13" text-anchor="middle" fill="#475569">smaller</text>
+<rect x="680" y="37" width="165" height="82" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="762.5" y="66" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">target</text>
+<text x="762.5" y="83" font-size="13" text-anchor="middle" fill="#0f172a">reward + next value</text>
+<text x="762.5" y="100" font-size="13" text-anchor="middle" fill="#0f172a">- alpha x log-density</text>
+<path d="M290,110 L290,185 L480,185 L480,197" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="385" y="177" font-size="13" text-anchor="middle" fill="#475569">the same batch</text>
+<rect x="437" y="201" width="181" height="98" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="445" y="215" width="78" height="70" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="484" y="255" font-size="14" text-anchor="middle" fill="#0f172a">critic 1</text>
+<rect x="532" y="215" width="78" height="70" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="571" y="255" font-size="14" text-anchor="middle" fill="#0f172a">critic 2</text>
+<path d="M570,201 L570,123" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#g)"/>
+<text x="579" y="170" font-size="13" text-anchor="start" fill="#475569">follow slowly</text>
+<path d="M762,119 L762,250 L622,250" fill="none" stroke="#be123c" stroke-width="2.4" marker-end="url(#r)"/>
+<text x="693" y="272" font-size="14" text-anchor="middle" fill="#be123c" font-weight="bold">trains the critics</text>
+<path d="M437,250 L389,250" fill="none" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#b)"/>
+<rect x="285" y="220" width="100" height="60" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="335" y="246.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">take the</text>
+<text x="335" y="263.5" font-size="13" text-anchor="middle" fill="#0f172a">smaller</text>
+<path d="M285,250 L164,250" fill="none" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#b)"/>
+<text x="224" y="240" font-size="14" text-anchor="middle" fill="#1d4ed8" font-weight="bold">trains the actor</text>
+<rect x="20" y="340" width="250" height="55" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="145" y="364" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">alpha</text>
+<text x="145" y="381" font-size="13" text-anchor="middle" fill="#0f172a">keeps the entropy at its goal</text>
+<path d="M90,340 L90,289" fill="none" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#b)"/>
+<text x="100" y="320" font-size="14" text-anchor="start" fill="#1d4ed8" font-weight="bold">trains the actor</text>
+</svg>
