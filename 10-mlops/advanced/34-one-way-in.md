@@ -189,7 +189,7 @@ So people may leave, if they fill in this table:
 | the phone at night | |
 | the line in the list of section 1 | *not optional: every model stays in the list* |
 
-An empty cell is not a no. It is the thing to talk about. Often they need to replace only one part. So build the way in parts that work alone.
+An empty cell is not a no. It is the thing to talk about. Often only one part must go. So build the way in parts.
 
 When a shared way pays, and what you must promise to its users, is lesson [11.28](../../11-system-design/advanced/28-platforms.md).
 
