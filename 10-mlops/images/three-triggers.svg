@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three triggers start different steps. Changed code runs unit tests. Changed data or a new night runs data checks, training and the gate, and stores a version. A separate step moves the alias.">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="860" height="400" fill="#ffffff"/>
+  <rect x="16" y="70" width="124" height="56" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="16" y="206" width="124" height="56" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="16" y="300" width="124" height="56" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="184" y="62" width="210" height="72" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="438" y="70" width="124" height="56" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="184" y="206" width="92" height="56" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+  <rect x="306" y="206" width="92" height="56" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="428" y="206" width="72" height="56" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+  <rect x="530" y="206" width="112" height="56" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <rect x="700" y="70" width="144" height="56" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="700" y="206" width="144" height="56" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="700" y="320" width="144" height="56" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <polyline points="140,98 183,98" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="394,98 437,98" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="140,234 183,234" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="276,234 305,234" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="398,234 427,234" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="500,234 529,234" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="140,328 230,328 230,263" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="500,126 500,160 230,160 230,205" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <polyline points="666,30 666,376" fill="none" stroke="#0f172a" stroke-width="4"/>
+  <polyline points="772,126 772,205" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="772,262 772,319" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="642,234 699,234" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="78" y="103" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">code changed</text>
+  <text x="78" y="239" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">data changed</text>
+  <text x="78" y="324" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">time passed</text>
+  <text x="78" y="342" font-size="13" text-anchor="middle" fill="#475569">every night</text>
+  <text x="289" y="94" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">unit tests, small training</text>
+  <text x="289" y="112" font-size="13" text-anchor="middle" fill="#475569">on invented data</text>
+  <text x="500" y="103" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">ready to merge</text>
+  <text x="230" y="230" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">data</text>
+  <text x="230" y="248" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">checks</text>
+  <text x="352" y="230" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">full</text>
+  <text x="352" y="248" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">training</text>
+  <text x="464" y="239" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">gate</text>
+  <text x="586" y="230" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">registry</text>
+  <text x="586" y="248" font-size="13" text-anchor="middle" fill="#475569">version 24</text>
+  <text x="365" y="153" font-size="13" text-anchor="middle" fill="#475569">the next full run uses this code</text>
+  <text x="184" y="46" font-size="16" text-anchor="start" fill="#0f172a" font-weight="bold">CI</text>
+  <text x="184" y="194" font-size="16" text-anchor="start" fill="#0f172a" font-weight="bold">CT</text>
+  <text x="530" y="194" font-size="16" text-anchor="start" fill="#0f172a" font-weight="bold">CD</text>
+  <text x="654" y="302" font-size="14" text-anchor="end" fill="#0f172a" font-weight="bold">nothing is live yet</text>
+  <text x="772" y="103" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">a person says yes</text>
+  <text x="772" y="230" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">move champion</text>
+  <text x="772" y="248" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">to 24</text>
+  <text x="772" y="344" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">Monday job</text>
+  <text x="772" y="362" font-size="13" text-anchor="middle" fill="#475569">asks for champion</text>
+  <text x="684" y="46" font-size="16" text-anchor="start" fill="#0f172a" font-weight="bold">Release</text>
+</svg>

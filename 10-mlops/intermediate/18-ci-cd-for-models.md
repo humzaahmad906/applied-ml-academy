@@ -246,6 +246,10 @@ We keep two steps apart:
 
 Between the two, the file does not change by one byte. The registry's hash shows it. And a release that only moves an alias can be undone just as fast.
 
+![Three triggers start different steps. Changed code runs unit tests. Changed data or a new night runs data checks, training and the gate, and stores a version. A separate step moves the alias.](../images/three-triggers.svg)
+
+Nothing right of the line trains, so the file that was tested is the file that goes live.
+
 ```yaml
   release:
     if: needs.choose.outputs.release == 'true' && github.ref == 'refs/heads/main'
