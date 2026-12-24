@@ -248,6 +248,10 @@ The label is [all that Kueue needs](https://kueue.sigs.k8s.io/docs/tasks/run/tra
 | `torchrun` on several machines | `TrainJob` |
 | Data preparation, training and tuning in one Python program | `RayJob` |
 
+![One training run on four machines: a queue, named workers with ranks, a ring of gradients, and a checkpoint outside the pods](../images/training-on-four-machines.svg)
+
+The four needs from the start of this section are all here: all or nothing, names, numbers and a fast network.
+
 ### `/dev/shm`: a crash that looks like bad luck
 
 PyTorch's data loader starts extra processes. They hand over batches through **shared memory**, the folder `/dev/shm`. Docker gives a container [64 MiB](https://github.com/moby/moby/blob/master/daemon/config/config.go) of it, and pods are usually in the same position. PyTorch says that the default [is not enough](https://github.com/pytorch/pytorch#docker-image).

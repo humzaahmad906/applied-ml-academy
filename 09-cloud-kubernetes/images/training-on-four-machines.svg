@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="One training run on four machines. A queue admits all four workers or none, each worker has a name and a rank, gradients travel around a ring, and a checkpoint lies outside the pods.">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#475569"/></marker><marker id="t" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b45309"/></marker></defs>
+<rect width="860" height="440" fill="#ffffff"/>
+<rect x="16" y="56" width="150" height="70" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="91.0" y="78.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">TrainJob</text>
+<text x="91.0" y="95.5" font-size="13" text-anchor="middle" fill="#0f172a">4 nodes,</text>
+<text x="91.0" y="112.5" font-size="13" text-anchor="middle" fill="#0f172a">1 GPU each</text>
+<rect x="16" y="182" width="150" height="70" rx="7" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="91.0" y="213.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">Kueue</text>
+<text x="91.0" y="230.0" font-size="13" text-anchor="middle" fill="#0f172a">all 4 or none</text>
+<rect x="16" y="308" width="150" height="70" rx="7" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="91.0" y="339.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">scheduler</text>
+<text x="91.0" y="356.0" font-size="13" text-anchor="middle" fill="#0f172a">which machine?</text>
+<path d="M91 126V180" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M91 252V306" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M166 343H204" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="206" y="28" width="400" height="396" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="6 4"/>
+<rect x="222" y="44" width="140" height="124" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+<text x="292" y="64" font-size="13" text-anchor="middle" fill="#475569">machine</text>
+<rect x="230" y="74" width="124" height="82" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="292.0" y="119.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">worker, rank 3</text>
+<rect x="450" y="44" width="140" height="124" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+<text x="520" y="64" font-size="13" text-anchor="middle" fill="#475569">machine</text>
+<rect x="458" y="74" width="124" height="82" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="520.0" y="102.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">worker, rank 0</text>
+<text x="520.0" y="119.5" font-size="13" text-anchor="middle" fill="#0f172a">the others find</text>
+<text x="520.0" y="136.5" font-size="13" text-anchor="middle" fill="#0f172a">me by name</text>
+<rect x="450" y="284" width="140" height="124" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+<text x="520" y="304" font-size="13" text-anchor="middle" fill="#475569">machine</text>
+<rect x="458" y="314" width="124" height="82" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="520.0" y="359.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">worker, rank 1</text>
+<rect x="222" y="284" width="140" height="124" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+<text x="292" y="304" font-size="13" text-anchor="middle" fill="#475569">machine</text>
+<rect x="230" y="314" width="124" height="82" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="292.0" y="359.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">worker, rank 2</text>
+<path d="M364 106H444" fill="none" stroke="#b45309" stroke-width="4.5" marker-end="url(#t)"/>
+<path d="M520 170V278" fill="none" stroke="#b45309" stroke-width="4.5" marker-end="url(#t)"/>
+<path d="M448 346H368" fill="none" stroke="#b45309" stroke-width="4.5" marker-end="url(#t)"/>
+<path d="M292 282V174" fill="none" stroke="#b45309" stroke-width="4.5" marker-end="url(#t)"/>
+<text x="406" y="206" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">gradients</text>
+<text x="406" y="225" font-size="13" text-anchor="middle" fill="#475569">go around in a ring:</text>
+<text x="406" y="243" font-size="13" text-anchor="middle" fill="#475569">each worker sends</text>
+<text x="406" y="261" font-size="13" text-anchor="middle" fill="#475569">1.5 GB in each step</text>
+<rect x="722" y="68" width="126" height="76" rx="7" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="785.0" y="93.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">checkpoints</text>
+<text x="785.0" y="110.5" font-size="13" text-anchor="middle" fill="#0f172a">outside</text>
+<text x="785.0" y="127.5" font-size="13" text-anchor="middle" fill="#0f172a">the pods</text>
+<path d="M590 106H720" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="664" y="96" font-size="13" text-anchor="middle" fill="#475569">saves (usual)</text>
+<path d="M785 144V226H608" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="700" y="246" font-size="13" text-anchor="middle" fill="#475569">after a stop, the new</text>
+<text x="700" y="263" font-size="13" text-anchor="middle" fill="#475569">pods read it</text>
+</svg>
