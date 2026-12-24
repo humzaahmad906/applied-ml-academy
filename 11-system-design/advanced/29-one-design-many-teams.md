@@ -188,14 +188,14 @@ The early join tests the borders, not the idea. The largest doubt here is: *can 
 
 You can test this alone. Take last month's parcels. For each one, use only what was known when the order was placed, let a rough forecast name a day, and compare it with the day of arrival. Write the pass mark first (lesson [11.25](25-decisions.md)). For example: "With days that are on average no more than one day later than the carrier's own, 95 of 100 arrive in time. If the rough version reaches 90, we go on. Below that, we stop and talk about the promise."
 
-So each step of the plan answers the largest question that is still open:
+So each step of the plan answers the largest question that is still open. The weeks are those of the plan with the early join, 16 in all:
 
 | Step | Question | If the answer is no |
 |---|---|---|
 | Week 2: old parcels | Can the day be forecast at all? | Change the promise, before four teams build |
 | Week 4: fixed answers | Do the parts mean the same thing? | Repair a contract |
-| Week 12: real answers | Is it fast enough, and right? | Repair one part |
-| Week 15: one region | Do we keep the promise with real customers? | Show a later day, or stop |
+| Week 13: real answers | Is it fast enough, and right? | Repair one part |
+| Week 16: one region | Do we keep the promise with real customers? | Show a later day, or stop |
 
 One public [career framework](https://dropbox.github.io/dbx-career-framework/ic6_principal_software_engineer.html) lists this at its principal level, as "designing an appropriately staged validation plan".
 
