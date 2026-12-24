@@ -4,9 +4,15 @@ A shop puts an assistant on its help pages. A customer asks, "Can I return an op
 
 In this project you build an assistant that does better. It answers questions from a set of documents, shows where each answer comes from, and says "I don't know" when the documents hold no answer. Then you test it against a pass mark that you wrote down before you saw any result.
 
-**You need:** lessons 7.5 to 7.15. **Time:** about a day, most of it reading outputs.
+[Project 1](../beginner/11-project-first-assistant.md) used nine pages that you could read in half an hour. This library has 35 documents that you did not write, so you can no longer see by eye whether the search missed something. You need two searches, a reranker, a judge and a gate.
+
+**You need:** lessons 7.5 to 7.9, with section 4 of lesson [7.9](../beginner/09-answers-you-can-check.md), and lessons [7.13](13-hybrid-and-reranking.md) and [7.15](15-testing-rag.md). **Time:** about a day, most of it reading outputs.
 
 The code is in [`code/project_assistant/`](../code/project_assistant/). It has two files: `assistant.py` is the product and `evaluate.py` is the test. **Neither has been run on the real data yet**, so this lesson shows no scores. The report in step 7 is a blank form for you to fill in.
+
+**Without a GPU.** Everything also runs on a CPU, only slowly: the answers come from a model with 1.5 billion weights. `audit` needs no model. For `dev`, add `--model Qwen/Qwen2.5-0.5B-Instruct`. `test` then uses the same model, because `dev` saves its name. The test part writes up to 400 answers and asks up to 400 yes or no questions, 200 for each of the two systems, so let it run overnight. The judge stays the 1.5B model, because a weaker judge would tell you less.
+
+The small model will probably miss parts of the pass mark. That is a result too, so report it. If the runs are still too slow, lower `PER_KIND` in `evaluate.py` **before** your first run, `audit` included, and say in the report that the ranges are wider. No paid account is needed.
 
 ## The task
 
@@ -36,7 +42,7 @@ Get the data and the packages:
 
 ```bash
 curl -LO https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json
-pip install numpy torch transformers sentence-transformers
+uv pip install numpy torch transformers sentence-transformers
 ```
 
 The data is SQuAD 2.0, the set from lesson 7.9: questions about Wikipedia articles, shared under CC BY-SA 4.0. We join the paragraphs of each article into one long document. That gives a library of 35 documents, and the assistant has to find the right place in all of them.
@@ -183,7 +189,7 @@ The script uses the saved model and cut-off. It scores both systems on 100 quest
 
 The split uses a new seed, but some of these questions may still have appeared in lessons 7.9 and 7.15, and the yes or no check in step 4 was picked because it did well there. So the test is not completely fresh. For a stricter one, write your own questions.
 
-> Run it yourself: `python code/project_assistant/evaluate.py dev-v2.0.json audit && python code/project_assistant/evaluate.py dev-v2.0.json dev && python code/project_assistant/evaluate.py dev-v2.0.json test` (from `code/project_assistant/`, best on a GPU; a person fills in the audit file between the first and second command)
+> Run it yourself: `python code/project_assistant/evaluate.py dev-v2.0.json audit && python code/project_assistant/evaluate.py dev-v2.0.json dev && python code/project_assistant/evaluate.py dev-v2.0.json test` (from the course folder, best on a GPU; a person fills in the audit file between the first and second command)
 
 What if it fails? Report the failure. You may go back to the development questions and improve, but these test questions are now used. For the next honest score you need new ones. You can delete the file and run again, but the number will no longer mean what your report says.
 
