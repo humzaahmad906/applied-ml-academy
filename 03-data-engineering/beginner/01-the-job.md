@@ -177,6 +177,8 @@ We cannot promise you a job. But each level ends with a project of your own that
 
 > Run it yourself: `python code/job_lab.py` (from the folder `03-data-engineering/`)
 
+All commands of this course start from that folder. If your computer does not know `python`, see [Set up once](../README.md#setup).
+
 The tables from section 1 are in [`code/shop_data.py`](../code/shop_data.py), as lists of dicts. First the script compares its results with the sums from this lesson. If one is different, it stops with an `AssertionError`.
 
 ```python
