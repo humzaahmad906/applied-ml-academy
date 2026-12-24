@@ -2,7 +2,7 @@
 
 An example. One person at Mossgate Plants starts the pipeline every morning. Then they go on holiday. On Monday 12 January the owner opens the sales page, and it still ends at 7 January.
 
-Nothing on the page is red. The numbers look normal, because they are right, as far as they go. Four days are missing, and nobody can see it.
+Nothing on the page is red. The numbers look normal. Four days are missing, and nobody can see it.
 
 In this lesson the pipeline learns to run alone, to catch up, and to make noise when it cannot.
 
@@ -228,13 +228,13 @@ Page wrong     Tell the owner first, then look for the reason.
 Call           [name and number], from 08:00 to 18:00
 ```
 
-Test it: give it to somebody who has never seen the pipeline. Every question they ask is a line that is missing.
+Test it: give it to somebody who has never seen the pipeline. Every question is a missing line.
 
 ## 10. The lab: a week in January
 
 > Run it yourself: `python code/daily_run.py data/daily_lab` (from the folder `03-data-engineering/`)
 
-You do not have to wait a week, because the date is an argument. The lab plays the mornings from 8 to 13 January, and checks each result itself. It needs a new or empty folder, and it keeps the files there.
+The date is an argument, so nobody has to wait. The lab plays the mornings from 8 to 13 January, and checks each result itself. It needs a new or empty folder, and it keeps the files there.
 
 1. **8 January.** The first run loads the 5th, 6th and 7th.
 2. **Four mornings without a start.** Each day at 08:00 the outside check must say "late". The pipeline itself says nothing at all.
