@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 394" width="860" height="394" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Left, six layers with six caches. Right, layers four to six have no cache of their own and read the keys and values of layer three.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="860" height="394" fill="#ffffff"/>
+<text x="210" y="28" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">Every layer owns a cache</text>
+<text x="650" y="28" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">The upper half borrows</text>
+<rect x="745" y="13" width="38" height="19" rx="9" fill="#be123c"/><text x="764" y="27" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">new</text>
+<text x="650" y="50" font-size="13" fill="#475569" text-anchor="middle">layers 4 to 6: own queries, borrowed keys and values</text>
+<rect x="40" y="306" width="130" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="105" y="327.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">layer 1</text>
+<path d="M170 323 L210 323" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="210" y="306" width="170" height="34" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="295" y="327.5" font-size="13" fill="#0f172a" text-anchor="middle">own keys, values</text>
+<rect x="470" y="306" width="130" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="535" y="327.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">layer 1</text>
+<path d="M600 323 L660 323" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="660" y="306" width="170" height="34" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="745" y="327.5" font-size="13" fill="#0f172a" text-anchor="middle">own keys, values</text>
+<rect x="40" y="258" width="130" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="105" y="279.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">layer 2</text>
+<path d="M170 275 L210 275" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="210" y="258" width="170" height="34" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="295" y="279.5" font-size="13" fill="#0f172a" text-anchor="middle">own keys, values</text>
+<rect x="470" y="258" width="130" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="535" y="279.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">layer 2</text>
+<path d="M600 275 L660 275" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="660" y="258" width="170" height="34" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="745" y="279.5" font-size="13" fill="#0f172a" text-anchor="middle">own keys, values</text>
+<rect x="40" y="210" width="130" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="105" y="231.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">layer 3</text>
+<path d="M170 227 L210 227" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="210" y="210" width="170" height="34" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="295" y="231.5" font-size="13" fill="#0f172a" text-anchor="middle">own keys, values</text>
+<rect x="470" y="210" width="130" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="535" y="231.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">layer 3</text>
+<path d="M600 234 L660 234" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="660" y="210" width="170" height="34" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="745" y="231.5" font-size="13" fill="#0f172a" text-anchor="middle">own keys, values</text>
+<rect x="40" y="162" width="130" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="105" y="183.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">layer 4</text>
+<path d="M170 179 L210 179" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="210" y="162" width="170" height="34" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="295" y="183.5" font-size="13" fill="#0f172a" text-anchor="middle">own keys, values</text>
+<rect x="470" y="162" width="130" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+<text x="535" y="183.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">layer 4</text>
+<rect x="660" y="162" width="170" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="745" y="183.5" font-size="13" fill="#94a3b8" text-anchor="middle">no cache</text>
+<path d="M630 179 L602 179" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="40" y="114" width="130" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="105" y="135.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">layer 5</text>
+<path d="M170 131 L210 131" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="210" y="114" width="170" height="34" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="295" y="135.5" font-size="13" fill="#0f172a" text-anchor="middle">own keys, values</text>
+<rect x="470" y="114" width="130" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+<text x="535" y="135.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">layer 5</text>
+<rect x="660" y="114" width="170" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="745" y="135.5" font-size="13" fill="#94a3b8" text-anchor="middle">no cache</text>
+<path d="M630 131 L602 131" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="40" y="66" width="130" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="105" y="87.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">layer 6</text>
+<path d="M170 83 L210 83" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="210" y="66" width="170" height="34" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="295" y="87.5" font-size="13" fill="#0f172a" text-anchor="middle">own keys, values</text>
+<rect x="470" y="66" width="130" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+<text x="535" y="87.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">layer 6</text>
+<rect x="660" y="66" width="170" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="745" y="87.5" font-size="13" fill="#94a3b8" text-anchor="middle">no cache</text>
+<path d="M630 83 L602 83" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M660 219 L630 219 L630 83" fill="none" stroke="#475569" stroke-width="1.6"/>
+<text x="210" y="374" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">1,536 bytes per token</text>
+<text x="650" y="374" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">768 bytes per token</text>
+</svg>

@@ -4,7 +4,7 @@
 
 [Lesson 7.18](../../07-llm-applications/intermediate/18-serving-and-cost.md) worked out that Qwen3-8B keeps 147,456 bytes per token. Its config has 32 query heads but only 8 key-value heads. With one key-value head per query head, the cache would be 4 times bigger: 589,824 bytes per token. That gap decides how many users fit on a GPU.
 
-This lesson covers four ways to shrink the cache, each cutting a different term of one formula.
+This lesson covers five ways to shrink the cache, each cutting a different term of one formula.
 
 By the end you will be able to:
 
@@ -27,7 +27,7 @@ $$
 
 for $L$ layers, $H_{kv}$ key-value heads of $d_\text{head}$ numbers, at $b$ bytes each. For our model: $2 \times 6 \times 8 \times 32 \times 2 = 6{,}144$ bytes.
 
-Each factor is a lever. Fewer layers makes a weaker model. Fewer bytes per number is quantisation, [lesson 6.28](28-quantised-inference.md). That leaves heads, the numbers per head, and the number of tokens kept.
+Each factor is a lever. Fewer layers makes a weaker model, but not every layer needs a cache of its own (section 6). Fewer bytes per number is quantisation, [lesson 6.28](28-quantised-inference.md). That leaves heads, the numbers per head, and the number of tokens kept.
 
 The obvious fix is to use fewer heads. [Shazeer (2019)](https://arxiv.org/abs/1911.02150), the paper that introduced multi-query attention, tried that first. On English-to-German translation, with parameters held equal, the baseline with 8 heads reached a dev log-perplexity of 1.424. Cutting to 1 head of the same width gave 1.518, worse than every other option in the table. Fewer heads means fewer different things each layer can look at.
 
@@ -126,6 +126,12 @@ $$
 
 Compute $\tilde{q} = W_{UK}^\top q$ once per step, and take its dot product with each cached latent. The keys never exist. The paper calls this absorbing $W_{UK}$ into the query. The same works for values: the output $\sum_j p_j W_{UV} c_j = W_{UV} \sum_j p_j c_j$, so weight the latents first and apply $W_{UV}$ once, or merge it into the output projection.
 
+![Each token vector is shrunk to a latent of 512 numbers, and only that is stored; the keys and values of all 128 heads are never built](../images/mla-latent.svg)
+
+Look at the one indigo box: it takes the place of the two dashed ones. The sizes are those of DeepSeek-V3, which we count below: $128 \times 128 = 16{,}384$ numbers for the keys of all heads, and the same for the values.
+
+The upper row happens once per token, when it is read. The lower row happens for each new token. The enlarging matrices $W_{UK}$ and $W_{UV}$ work once per step on the side of the new token, and not once per stored token. (The small extra key for the position is left out of the picture. The part on RoPE adds it.)
+
 **By hand.** Latent $c = [1, 2]$, $W_{UK} = \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix}$, query $q = [2, 1]$.
 
 - The long way: $k = W_{UK} c = [1, 3]$, and $q \cdot k = 2 + 3 = 5$.
@@ -168,7 +174,7 @@ The DeepSeek-V2 paper puts it another way: since $d_c = 4 d_h$ and $d_R = d_h / 
 
 ## 6. Sliding windows
 
-The last lever is the number of tokens. With a **sliding window** of $W$, query $i$ sees only keys $i - W + 1$ to $i$. The cache never holds more than $W$ tokens. A **rolling buffer** stores the keys of position $i$ in slot $i \bmod W$, overwriting the oldest.
+The next lever is the number of tokens. With a **sliding window** of $W$, query $i$ sees only keys $i - W + 1$ to $i$. The cache never holds more than $W$ tokens. A **rolling buffer** stores the keys of position $i$ in slot $i \bmod W$, overwriting the oldest.
 
 For our model with $W = 64$: $64 \times 6{,}144 = 393{,}216$ bytes, whatever the length. That equals the full 256-token cache of GQA-2, $256 \times 1{,}536$.
 
@@ -185,6 +191,28 @@ $$
 $$
 
 of what 6 global layers would. As the context grows, this tends to $1/6$. The report states that changing the local-to-global ratio had minimal impact on perplexity in its tests.
+
+![Six layers over sixteen tokens: five store only the last four tokens, one stores all sixteen](../images/window-and-full-layers.svg)
+
+The full layer is the only one that can still look up the oldest token. Count the filled cells: $5 \times 4 + 16 = 36$ of 96, or 37.5%. With the real numbers of Gemma 3 it was 19.3%. The longer the text, the more the one full layer decides the size of the cache.
+
+### Fewer layers that own a cache
+
+One factor in the formula is still untouched: $L$, the number of layers. Must every layer keep its own keys and values?
+
+No. A layer needs its own queries, but it may read keys and values that a lower layer has stored. There are two forms. In [Cross-Layer Attention](https://arxiv.org/abs/2405.12981) (2024), neighbouring layers share. In [YOCO](https://arxiv.org/abs/2405.05254) (2024), "you only cache once", the lower half of the model makes one cache and the whole upper half reads it.
+
+**By hand.** Our model with GQA-2 caches 1,536 bytes per token over 6 layers, so 256 per layer. Let layers 4 to 6 borrow from layer 3. Now three layers own a cache: $3 \times 256 = 768$ bytes, half.
+
+![Left, six layers with six caches. Right, layers four to six have no cache and read the keys and values of layer three](../images/layers-that-borrow.svg)
+
+The upper layers still ask their own questions; they only stop keeping their own answers.
+
+**A real one.** [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it/blob/main/config.json) has 42 layers in groups of 6: 5 with a window of 512, then 1 full. The last 18 layers borrow. Window layers read the last window layer that has a cache, and full layers the last such full layer. So 20 of 35 window layers and 4 of 7 full layers own a cache. Both shares are $4/7$, so 57% of the memory is left, at any length.
+
+**The second gain is time.** While the model only reads a prompt, the borrowing layers have nothing to store, so most prompt tokens can skip them. [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) (September 2026) builds on this. The lower 20 of its 40 layers read the prompt. The upper 20 take the keys and values for the whole text from the result of layer 20. Only their small windows still need the last tokens of the prompt. The report calls this a causal encoder-decoder. [Lesson 6.36](../advanced/36-sparse-attention-and-new-residuals.md), section 4, gives its bytes per token.
+
+**What it costs.** The borrowed keys were made for another layer, so the model must be trained this way. You cannot switch it on in a finished model and expect the same text.
 
 ## 7. The lab: what conversion costs
 
@@ -267,7 +295,7 @@ You cannot tell without a control. Give the unchanged model the same 100 steps a
 
 ## Summary
 
-- The cache is $2 L H_{kv} d_\text{head} b$ per token. MQA and GQA cut $H_{kv}$, MLA replaces $2 H_{kv} d_\text{head}$ with $d_c + d_R$, and windows cap the tokens.
+- The cache is $2 L H_{kv} d_\text{head} b$ per token. MQA and GQA cut $H_{kv}$, MLA replaces $2 H_{kv} d_\text{head}$ with $d_c + d_R$, and windows cap the tokens. Layers can also borrow the cache of a lower layer.
 - For our model GQA-2 cuts the cache from 6,144 to 1,536 bytes per token and 589,824 parameters, which $d_{ff} = 832$ gives back.
 - MLA's trick is algebra: $q^\top W_{UK} c = (W_{UK}^\top q)^\top c$. RoPE breaks it, so position goes in a separate shared key. DeepSeek-V3 caches 576 numbers per layer instead of 32,768.
 - Windows reach $L(W-1)$ tokens, but recall fades; models mix local and global layers.

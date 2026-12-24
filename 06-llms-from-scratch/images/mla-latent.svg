@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="860" height="340" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Each token vector is shrunk to a latent of 512 numbers, and only that is stored. The keys and values of all 128 heads are never built, because the new query is translated once and compared with the stored latents.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="860" height="340" fill="#ffffff"/>
+<text x="20" y="30" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="start">What is stored: once per token, when it is read</text>
+<rect x="20" y="62" width="130" height="76" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="85" y="96" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">token vector h</text>
+<text x="85" y="113" font-size="13" fill="#0f172a" text-anchor="middle">7,168 numbers</text>
+<path d="M150 100 L190 100" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="190" y="62" width="120" height="76" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="250" y="96" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">W_DKV</text>
+<text x="250" y="113" font-size="13" fill="#0f172a" text-anchor="middle">shrinks</text>
+<path d="M310 100 L355 100" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="355" y="62" width="180" height="76" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="3"/>
+<text x="445" y="87.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">latent c</text>
+<text x="445" y="104.5" font-size="13" fill="#0f172a" text-anchor="middle">512 numbers</text>
+<text x="445" y="121.5" font-size="13" fill="#0f172a" text-anchor="middle">the only thing stored</text>
+<text x="714" y="50" font-size="13" fill="#475569" text-anchor="middle">never built</text>
+<rect x="590" y="62" width="120" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="650" y="87.5" font-size="13" fill="#94a3b8" text-anchor="middle">keys of</text>
+<text x="650" y="104.5" font-size="13" fill="#94a3b8" text-anchor="middle">128 heads</text>
+<text x="650" y="121.5" font-size="13" fill="#94a3b8" text-anchor="middle">16,384 numbers</text>
+<rect x="720" y="62" width="120" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="780" y="87.5" font-size="13" fill="#94a3b8" text-anchor="middle">values of</text>
+<text x="780" y="104.5" font-size="13" fill="#94a3b8" text-anchor="middle">128 heads</text>
+<text x="780" y="121.5" font-size="13" fill="#94a3b8" text-anchor="middle">16,384 numbers</text>
+<text x="20" y="200" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="start">What one new token does</text>
+<rect x="20" y="240" width="90" height="76" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="65" y="282.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">query q</text>
+<path d="M110 278 L138 278" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="138" y="240" width="126" height="76" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="201" y="265.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">W_UK</text>
+<text x="201" y="282.5" font-size="13" fill="#0f172a" text-anchor="middle">turned around,</text>
+<text x="201" y="299.5" font-size="13" fill="#0f172a" text-anchor="middle">once per step</text>
+<path d="M264 278 L296 278" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="296" y="240" width="146" height="76" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="369" y="265.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">compare</text>
+<text x="369" y="282.5" font-size="13" fill="#0f172a" text-anchor="middle">with every</text>
+<text x="369" y="299.5" font-size="13" fill="#0f172a" text-anchor="middle">stored latent</text>
+<path d="M442 278 L482 278" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="482" y="240" width="130" height="76" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="547" y="265.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">mix</text>
+<text x="547" y="282.5" font-size="13" fill="#0f172a" text-anchor="middle">the latents</text>
+<text x="547" y="299.5" font-size="13" fill="#0f172a" text-anchor="middle">by the scores</text>
+<path d="M612 278 L642 278" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="642" y="240" width="104" height="76" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="694" y="274" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">W_UV</text>
+<text x="694" y="291" font-size="13" fill="#0f172a" text-anchor="middle">once per step</text>
+<path d="M746 278 L774 278" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="774" y="240" width="66" height="76" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="807" y="282.5" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">output</text>
+<path d="M398 138 L398 238" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M508 138 L508 238" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>
