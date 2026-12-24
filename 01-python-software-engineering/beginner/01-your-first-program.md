@@ -19,7 +19,7 @@ Eight numbers are not hard to add. But every step is a chance to slip: skip a li
 
 What we want is to write the steps down **once**, in a form that a machine can follow exactly. Then we can read them again, correct one number, and repeat the whole job. Such steps are a **program**.
 
-These eight purchases stay with us. By the end of the course they feed a program called Spendlog, with tests, a history and its own web service. Today it is one small file.
+These eight purchases stay with us. By the end of this level they feed a program called Spendlog, with a history and tests. In Intermediate it becomes a web service. Today it is one small file.
 
 ## 2. What the parts are
 
@@ -261,7 +261,9 @@ Notice:
 
 The finished version is in [`code/first_program.py`](../code/first_program.py). It has two additions. The text between three double quotes at the top is a note for the reader. The line `if __name__ == "__main__":` means "do the following when this file is run directly", and the lines below it are moved in by four spaces to show that they belong to it. Every script in this course has that line, and lesson 1.6 ([Functions and modules](06-functions-and-modules.md)) explains why.
 
-> Run it yourself: `uv run code/first_program.py`
+> Run it yourself: in the course folder `01-python-software-engineering/`, type `uv run code/first_program.py`
+
+How to get this folder is on the [course page](../README.md#setup). All commands in this course run from there, unless a lesson says otherwise.
 
 Compare the number with the last row of the table. If they agree, two separate calculations gave the same answer. If they differ, either one may be wrong. Print `total` after each step and find the first row where the table and the program part ways. The mistake is in that row.
 
