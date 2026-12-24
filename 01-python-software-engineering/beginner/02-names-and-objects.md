@@ -187,9 +187,11 @@ A `float` has a fixed amount of space: 64 bits. A **bit** is a single 0 or 1. So
 
 Write 1/3 with decimal digits: 0.333... It never ends. If you have room for three digits, you must write 0.333. Add it three times and you get 0.999, not 1. Nobody made a mistake in the adding. The number was already slightly off when you wrote it down.
 
-A decimal fraction ends only if its bottom part can be built from 2s and 5s, because 10 = 2 × 5. A 3 does not fit. For **binary** fractions the only building block is 2. So 1/2, 1/4 and 3/8 end. But 0.1 is 1/10, and 10 contains a 5. In binary, 0.1 never ends.
+A decimal fraction ends only if its bottom part can be built from 2s and 5s, because 10 = 2 × 5. A 3 does not fit. For **binary** fractions the only building block is 2. So 1/2, 1/4 and 3/8 end. But 0.1 is 1/10, and 10 contains a 5. In binary, 0.1 never ends. A float has room for 53 binary digits. Python stores the nearest number that fits, and for 0.1 that is a tiny bit too large.
 
-### Work it out
+### Work it out (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Behind the point, the places in binary are worth 1/2, 1/4, 1/8, 1/16 and so on. To find the digits of 0.1, keep doubling. When the result reaches 1, write down a 1 and take it off. Otherwise write a 0.
 
