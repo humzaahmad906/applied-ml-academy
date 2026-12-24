@@ -1,0 +1,63 @@
+diff --git a/src/flatlog/shares.py b/src/flatlog/shares.py
+index 30cc03c..4f0298e 100644
+--- a/src/flatlog/shares.py
++++ b/src/flatlog/shares.py
+@@ -6,9 +6,12 @@ from flatlog.model import Purchase
+ 
+ 
+ def split_evenly(cents: int, people: Sequence[str]) -> dict[str, int]:
+-    """Split an amount between people. Return name -> share in cents."""
+-    share = cents // len(people)
+-    return {name: share for name in people}
++    """Split an amount between people. Return name -> share in cents.
++
++    The shares add up to the amount. Cents that are left over go to the first people, one each.
++    """
++    share, left_over = divmod(cents, len(people))
++    return {name: share + 1 if place < left_over else share for place, name in enumerate(people)}
+ 
+ 
+ def balances(purchases: Iterable[Purchase], people: Sequence[str]) -> dict[str, int]:
+diff --git a/tests/test_shares.py b/tests/test_shares.py
+index 1d0018b..47722fa 100644
+--- a/tests/test_shares.py
++++ b/tests/test_shares.py
+@@ -1,5 +1,7 @@
+ from datetime import date
+ 
++import pytest
++
+ from flatlog.model import Purchase
+ from flatlog.shares import balances, split_evenly
+ 
+@@ -14,6 +16,30 @@ def test_split_evenly():
+     assert split_evenly(900, PEOPLE) == {"Ann": 300, "Ben": 300, "Cara": 300}
+ 
+ 
++@pytest.mark.parametrize(
++    ("cents", "people", "shares"),
++    [
++        (1000, PEOPLE, [334, 333, 333]),
++        (1001, PEOPLE, [334, 334, 333]),
++        (1000, ["Cara", "Ann", "Ben"], [334, 333, 333]),
++        (2, PEOPLE, [1, 1, 0]),
++        (1000, ["Ann"], [1000]),
++        (1000, list("ABCDEFG"), [143, 143, 143, 143, 143, 143, 142]),
++    ],
++)
++def test_first_people_carry_the_rest(cents, people, shares):
++    assert split_evenly(cents, people) == dict(zip(people, shares, strict=True))
++
++
++@pytest.mark.parametrize("count", range(1, 8))
++def test_shares_add_up_and_are_fair(count):
++    people = list("ABCDEFG")[:count]
++    for cents in range(1, 10_001):
++        shares = split_evenly(cents, people).values()
++        assert sum(shares) == cents
++        assert max(shares) - min(shares) <= 1
++
++
+ def test_one_purchase():
+     assert balances([buy(900, "Ann")], PEOPLE) == {"Ann": 600, "Ben": -300, "Cara": -300}
+ 

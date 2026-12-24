@@ -1,0 +1,163 @@
+diff --git a/README.md b/README.md
+index cbaf63a..06e2c3c 100644
+--- a/README.md
++++ b/README.md
+@@ -8,8 +8,9 @@ uv run pytest                                       # tests
+ ```
+ 
+ One purchase per line: `date,category,amount,note,payer`. The note may be empty.
++A sixth field may name the people who were away, joined by `;`, for example `Ben;Cara`.
+ 
+-- Everybody named after `--people` pays an equal share of every purchase.
++- Everybody named after `--people` pays an equal share of every purchase, except those who were away.
+ - The shares of a purchase always add up to its amount.
+ - A balance above zero means that this person gets money back.
+ 
+diff --git a/src/flatlog/cli.py b/src/flatlog/cli.py
+index 7a429d5..9d35be8 100644
+--- a/src/flatlog/cli.py
++++ b/src/flatlog/cli.py
+@@ -22,7 +22,7 @@ def name_list(text: str) -> list[str]:
+ def main(argv: Sequence[str] | None = None) -> int:
+     """Run the command. Return 0 if it worked, 1 if the file is bad."""
+     parser = argparse.ArgumentParser(prog="flatlog", description="Say who owes whom.")
+-    parser.add_argument("file", type=Path, help="a CSV file: date,category,amount,note,payer")
++    parser.add_argument("file", type=Path, help="a CSV file: date,category,amount,note,payer,away")
+     parser.add_argument(
+         "--people", type=name_list, required=True, help="who shares, for example Ann,Ben,Cara"
+     )
+diff --git a/src/flatlog/model.py b/src/flatlog/model.py
+index b2bd209..2084192 100644
+--- a/src/flatlog/model.py
++++ b/src/flatlog/model.py
+@@ -13,6 +13,7 @@ class Purchase:
+     cents: int  # greater than zero
+     note: str
+     payer: str
++    away: tuple[str, ...] = ()  # these people do not pay for it
+ 
+ 
+ @dataclass(frozen=True)
+diff --git a/src/flatlog/reader.py b/src/flatlog/reader.py
+index fce3a84..990485a 100644
+--- a/src/flatlog/reader.py
++++ b/src/flatlog/reader.py
+@@ -28,19 +28,23 @@ def parse_amount(text: str) -> int:
+ 
+ def parse_row(row: list[str]) -> Purchase:
+     """Turn the fields of one line into a Purchase. Raise ValueError if one is wrong."""
+-    if len(row) != 5:
+-        raise ValueError(f"expected 5 fields, got {len(row)}")
+-    day, category, amount, note, payer = (field.strip() for field in row)
++    if len(row) not in (5, 6):
++        raise ValueError(f"expected 5 or 6 fields, got {len(row)}")
++    day, category, amount, note, payer = (field.strip() for field in row[:5])
+     if not category:
+         raise ValueError("the category is empty")
+-    return Purchase(date.fromisoformat(day), category.lower(), parse_amount(amount), note, payer)
++    away_text = row[5] if len(row) == 6 else ""
++    away = tuple(name.strip() for name in away_text.split(";") if name.strip())
++    cents = parse_amount(amount)
++    return Purchase(date.fromisoformat(day), category.lower(), cents, note, payer, away)
+ 
+ 
+ def read_purchases(path: Path, people: Sequence[str]) -> Iterator[Purchase]:
+     """Yield the purchases of a file one at a time. Blank lines are skipped.
+ 
+     Raises:
+-        BadLine: If a line is wrong or names somebody who is not in people.
++        BadLine: If a line is wrong, names somebody who is not in people,
++            or says that everybody was away.
+             The message holds the file and the line number.
+     """
+     with open(path, encoding="utf-8") as file:
+@@ -49,8 +53,11 @@ def read_purchases(path: Path, people: Sequence[str]) -> Iterator[Purchase]:
+                 continue
+             try:
+                 purchase = parse_row(next(csv.reader([line], strict=True)))
+-                if purchase.payer not in people:
+-                    raise ValueError(f"nobody with this name in --people: {purchase.payer!r}")
++                for name in (purchase.payer, *purchase.away):
++                    if name not in people:
++                        raise ValueError(f"nobody with this name in --people: {name!r}")
++                if set(purchase.away) == set(people):
++                    raise ValueError("everybody was away, so nobody can pay")
+             except (ValueError, csv.Error) as error:
+                 raise BadLine(f"{path}, line {number}: {error}") from error
+             yield purchase
+diff --git a/src/flatlog/shares.py b/src/flatlog/shares.py
+index 4f0298e..d8f8c99 100644
+--- a/src/flatlog/shares.py
++++ b/src/flatlog/shares.py
+@@ -19,6 +19,7 @@ def balances(purchases: Iterable[Purchase], people: Sequence[str]) -> dict[str,
+     result = dict.fromkeys(people, 0)
+     for purchase in purchases:
+         result[purchase.payer] += purchase.cents
+-        for name, share in split_evenly(purchase.cents, people).items():
++        present = [name for name in people if name not in purchase.away]
++        for name, share in split_evenly(purchase.cents, present).items():
+             result[name] -= share
+     return result
+diff --git a/tests/test_reader.py b/tests/test_reader.py
+index 6258da0..24b6a5a 100644
+--- a/tests/test_reader.py
++++ b/tests/test_reader.py
+@@ -22,12 +22,22 @@ def test_parse_row_reads_all_fields():
+     assert parse_row(row) == Purchase(date(2026, 3, 1), "food", 900, "bread, milk", "Ann")
+ 
+ 
++@pytest.mark.parametrize(
++    ("field", "away"), [("Ben", ("Ben",)), ("Ben; Cara", ("Ben", "Cara")), ("", ())]
++)
++def test_parse_row_reads_who_was_away(field, away):
++    assert parse_row(["2026-03-14", "fun", "15.00", "cinema", "Cara", field]).away == away
++
++
+ @pytest.mark.parametrize(
+     "bad_line",
+     [
+         "2026-03-02,food,9.00,lunch",
+         "2026-02-30,food,9.00,lunch,Ann",
+         "2026-03-02,food,9.00,lunch,Dan",
++        "2026-03-02,food,9.00,lunch,Ann,Bne",
++        "2026-03-02,food,9.00,lunch,Ann,Ann;Ben;Cara",
++        "2026-03-02,food,9.00,lunch,Ann,Ben,Cara",
+     ],
+ )
+ def test_error_names_file_and_line(tmp_path, bad_line):
+diff --git a/tests/test_shares.py b/tests/test_shares.py
+index 47722fa..83d64a2 100644
+--- a/tests/test_shares.py
++++ b/tests/test_shares.py
+@@ -8,8 +8,8 @@ from flatlog.shares import balances, split_evenly
+ PEOPLE = ["Ann", "Ben", "Cara"]
+ 
+ 
+-def buy(cents, payer):
+-    return Purchase(date(2026, 3, 1), "food", cents, "", payer)
++def buy(cents, payer, away=()):
++    return Purchase(date(2026, 3, 1), "food", cents, "", payer, away)
+ 
+ 
+ def test_split_evenly():
+@@ -49,5 +49,20 @@ def test_two_purchases():
+     assert result == {"Ann": -400, "Ben": 1700, "Cara": -1300}
+ 
+ 
++def test_who_was_away_carries_nothing():
++    result = balances([buy(1500, "Cara", away=("Ben",))], PEOPLE)
++    assert result == {"Ann": -750, "Ben": 0, "Cara": 750}
++
++
++def test_the_rest_goes_to_the_first_who_was_there():
++    result = balances([buy(1001, "Ben", away=("Ann",))], PEOPLE)
++    assert result == {"Ann": 0, "Ben": 500, "Cara": -500}
++
++
++def test_a_payer_who_was_away_gets_everything_back():
++    result = balances([buy(1000, "Ann", away=("Ann",))], PEOPLE)
++    assert result == {"Ann": 1000, "Ben": -500, "Cara": -500}
++
++
+ def test_nothing_was_bought():
+     assert balances([], PEOPLE) == {"Ann": 0, "Ben": 0, "Cara": 0}
