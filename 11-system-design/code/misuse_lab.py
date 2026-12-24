@@ -1,8 +1,8 @@
-"""Not run in full for the lesson. A toy service with a forgotten check, and a test that looks for it (lesson 11.18).
+"""A toy service with a forgotten check, and a test that looks for it (lesson 11.18). Run once in full on 25 December 2026.
 
 python code/misuse_lab.py           # everything, plain Python, no packages
 
-Only toy checks were made: the hand sums of the lesson, and the experiments with a few seeds.
+The run only showed that it works. The lesson quotes no result of the experiments.
 There is no network and no real login here. Schools, people and prices are invented.
 """
 import random

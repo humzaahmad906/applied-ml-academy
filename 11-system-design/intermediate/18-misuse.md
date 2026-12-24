@@ -111,7 +111,7 @@ $$
 2{,}000 \times 3{,}600 = 7.2 \text{ million messages}
 $$
 
-What does the job really need? Yesterday's rows, at about 50 a second. With that as a limit, the same hour gives
+What does the job really need? Only yesterday's messages of the schools, an example 300,000. Read between 2 and 4 at night, that is $300{,}000 / 7{,}200 = 42$ a second. With 50 a second as a limit, the same hour gives
 
 $$
 50 \times 3{,}600 = 180{,}000
@@ -151,7 +151,7 @@ Then follow the copies. A message is not in one place:
 | the table for reports | the nightly job copied it |
 | an export from May | it is on somebody's laptop |
 
-**A promise to delete is a promise about each of them.** In the European Union, people can ask you to delete their data (article 17 of the [GDPR](https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.03/DOC_1)), with some exceptions. You must tell them within one month what you did, and can extend this in difficult cases (article 12). Article 5 asks you to hold no more data than you need, and no longer than you need it. This is not legal advice, and data of children has rules of its own. Ask the person who is responsible for it before you draw the tables.
+**A promise to delete is a promise about each of them.** In the European Union, people can ask you to delete their data (article 17 of the [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng)), with some exceptions. You must tell them within one month what you did, and can extend this in difficult cases (article 12). Article 5 asks you to hold no more data than you need, and no longer than you need it. This is not legal advice, and data of children has rules of its own. Ask the person who is responsible for it before you draw the tables.
 
 One trap is worth a line in the design. A pupil is deleted on Monday. On Friday you restore a backup from Sunday, and the pupil is back. So keep a list of the deleted ids, without anything else, and apply it after each restore. Lesson 3.32 has more on backups, and lesson [3.41](../../03-data-engineering/advanced/41-ownership-lineage-privacy.md) finds copies across teams.
 
@@ -169,7 +169,7 @@ Now set a limit of 200 messages a day for each account. The most that one accoun
 
 Is 200 fair? The average user sends 5, so it is 40 times the average. But an average hides the busiest honest person. Before you choose, look in the log for the largest number that a real user ever sent, and stay above it.
 
-The limit moves the problem, it does not end it. Go through the next ideas that the same person will have:
+The limit moves the problem, it does not end it. Go through the next ideas that the same person will have. All limits are examples:
 
 | Misuse | A limit | A sign to watch | What honest users pay |
 |---|---|---|---|
