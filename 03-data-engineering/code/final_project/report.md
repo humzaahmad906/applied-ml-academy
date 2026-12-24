@@ -56,3 +56,32 @@ Fill in every line. Write "not done" where that is the truth.
 
 ## 9. A stranger's rebuild
 - Who tried, on what date, and where they got stuck:
+
+
+## 10. Design
+- Date of the first version of `design.md`, and date of the first run:
+- My choice, in one sentence:
+- The objection that was hardest to answer, and my number for it:
+- What changed between the two versions:
+
+## 11. The incident
+- My rules in `checks.py`, one line each:
+- Alarms on the calm days (at most two):
+- Seed, and the day of the first true alarm:
+- First bad day / last bad day:
+- Cause, and the evidence that proves it:
+- Another cause that I ruled out, and how:
+- Results that were wrong / results that were right all the time:
+- Number of tries with `score`:
+- Fingerprint equal to the calm run after the repair? (yes / no)
+
+**Message to the readers**, four lines, written before I knew the cause:
+
+>
+
+**Review**, one page:
+- What readers saw, from when to when:
+- Times: began, noticed, readers told, repaired:
+- The longest gap, and why it was so long:
+- Why the project's own checks stayed green:
+- One change that would have shown it earlier, with an owner and a date. Did I test it with a second `plant`?

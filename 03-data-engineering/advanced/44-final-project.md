@@ -1,10 +1,10 @@
 # 3.44 Final Project: One Business, Two Speeds
 
-This is the last lesson of the course. You will build a daily warehouse that people can trust, and a live delivery board from the same scans. Then you will argue whether the live board should exist at all.
+This is the last lesson of the course. You will build a daily warehouse that people can trust, and a live delivery board from the same scans. Then you will argue whether the live board should exist at all, and handle an incident.
 
-**You need:** [3.18](../intermediate/18-star-schemas.md), [3.19](../intermediate/19-history-and-as-of.md), [3.23](../intermediate/23-orchestration-and-backfills.md), [3.24](../intermediate/24-data-quality-and-contracts.md), [3.31](../intermediate/31-table-formats.md) and [3.38](38-windows-and-late-events.md). **Time:** two to three days.
+**You need:** [3.18](../intermediate/18-star-schemas.md), [3.19](../intermediate/19-history-and-as-of.md), [3.23](../intermediate/23-orchestration-and-backfills.md), [3.24](../intermediate/24-data-quality-and-contracts.md), [3.31](../intermediate/31-table-formats.md), [3.35](35-from-request-to-data-design.md), [3.38](38-windows-and-late-events.md) and [3.40](40-when-data-breaks.md). **Time:** four to six days.
 
-> **Status:** the code is in [`code/final_project/`](../code/final_project/). It was run once from start to end on 23 December 2026. This lesson reports no results, because they belong in your report. It needs macOS or Linux, like the table of lesson 3.31.
+> **Status:** the code is in [`code/final_project/`](../code/final_project/). Sections 4 to 10 were run once from start to end on 23 December 2026. Section 11 was tried on 24 December. This lesson reports no results, because they belong in your report. It needs macOS or Linux, like the table of lesson 3.31.
 
 ## 1. The job
 
@@ -24,9 +24,12 @@ The two numbers cannot be equal at every moment, because the board had to answer
 | [`shop_pipeline.py`](../code/final_project/shop_pipeline.py) | the contract, both paths and the four daily tasks |
 | [`project.py`](../code/final_project/project.py) | one command for each step |
 | [`prices.json`](../code/final_project/prices.json) | inputs of the cost sheet |
-| [`report.md`](../code/final_project/report.md) | the form you hand in |
+| [`design.md`](../code/final_project/design.md) | the design form |
+| [`checks.py`](../code/final_project/checks.py) | your own alarms, with one example |
+| [`incident.py`](../code/final_project/incident.py) | plants a fault; do not open it, the answers are inside |
+| [`report.md`](../code/final_project/report.md) | the report. Hand it in with `design.md` and `checks.py` |
 
-The rest is imported from the labs. The default is to run our code, break it, and defend the decision. For a harder project, write the four tasks yourself and use the commands in `project.py` as your tests.
+The rest is imported from the labs. You write the design and your own checks first. Then you run our code, break it, and repair a fault that you have not seen. For a harder project, write the four tasks yourself and use the commands in `project.py` as your tests.
 
 ## 2. Decide first who needs it fast
 
@@ -43,6 +46,14 @@ $$
 A scan at 09:59 is shown after 31 minutes at the earliest. "Live" here means half an hour to an hour and a half old.
 
 Now take a plain query that counts the rows of the current hour every 10 minutes. Its number is at most about 10 minutes old, plus the time the query takes. It is incomplete, but the board can say "so far".
+
+### Write the design before you run anything
+
+All you have is the request in section 1. Fill in [`design.md`](../code/final_project/design.md), the form of lesson 3.35. Where only those two people know the answer, write the question and what you assume. Sections 3 to 9 show our choices. Write yours first.
+
+Compare four options: nightly only, with a count every ten minutes, with a stream, and one bought tool. When does each win? Promise in numbers how fresh and how right each result is. Say when you would switch the board off.
+
+The form ends with five objections, from "One Postgres can do all of this" to "Next year we have 50 times as many parcels. What breaks first?" **Answer them twice:** now, and at the end, then each with a number from your own run or cost sheet. Keep both versions. If an objection wins, change the design.
 
 ## 3. Write down the definitions
 
@@ -223,7 +234,57 @@ The test has a blind spot. If you add `status`, it reports nothing, because the 
 
 Course 4 takes over here, with lesson 4.2 (Splits and leakage). Course 10 does the same for a model in use, in lesson 10.9 (The join that must not see the future).
 
-## 11. Mark your own work
+## 11. Something breaks
+
+The project's own checks will not see this fault. Its two paths read the same source, so both can be wrong together.
+
+**1. Write your checks first.** `check(day, work)` in `checks.py` returns a list of alarm texts for one day. At most five rules, which read only what the pipeline wrote. The example is not enough: what is always true of each result on a good day?
+
+**2. Count the false alarms** of 59 nights without a fault.
+
+> Run it yourself: `python final_project/incident.py calm`
+
+With more than two alarms, change the rules now. Then leave `checks.py` alone until the review.
+
+**3. Plant a fault.** Let somebody else choose the seed.
+
+> Run it yourself: `python final_project/incident.py plant --seed 5`
+
+You get a new shop in `final_project/incident/shop/`. One fault lasts three days, and every night is green. The command prints your alarms. If none, you only have a call from the owner: "Something looks odd."
+
+**4. Lead the incident,** in the order of 3.40.
+
+- Copy the folder `shop` first, because the repair overwrites the evidence.
+- Write the message to the readers *before* you know the cause: four lines.
+- Then search. Which results are wrong, from which day to which, and which are right? You may read all of `shop`, source included.
+- Write down two possible causes, and look for evidence that separates them.
+
+Do not compare with the healthy shop in `work/`: real life has none. And `plant` replaces the shop, so wait for the review.
+
+**5. Repair it.** The sender delivers a `DAY` again, and you run it again:
+
+```bash
+python final_project/incident.py resend --first DAY --last DAY
+python final_project/project.py run --work final_project/incident/shop --first DAY --last DAY --again
+```
+
+Go **one day at a time, oldest first**. If you ask for all days at once, `compare` may stop the run. Say why. (The way out: run each day alone, also after a failure, then all once more.)
+
+**6. Score it.**
+
+> Run it yourself: `python final_project/incident.py score --help`
+
+You name the source, what happened to its rows, the first and last day (for scans, the day of arrival), and the cause in one sentence. `score` says which parts are right, compares the fingerprint with the calm run, and counts your tries.
+
+**7. Write the review,** one page, as in 3.40. Name **one** change that would have shown the fault earlier. If it is a rule, add it, run `calm` and the same `plant` again, and see when the alarm comes.
+
+<details>
+<summary><b>For the person who marks. Do not open this while you are still searching.</b></summary>
+
+`python final_project/incident.py answer --seed 5` prints the cause, the days, the evidence and the wrong results. The student's tries are in `incident/game.json`. `score` cannot read the sentence with the cause, so judge it yourself.
+</details>
+
+## 12. Mark your own work
 
 One point for each line that you can **show**.
 
@@ -257,11 +318,18 @@ One point for each line that you can **show**.
 15. Your cost sheet compares three designs with your own inputs, people included.
 16. A stranger rebuilt the project from your notes.
 
-**13 to 16:** ready to show. **9 to 12:** good, now close the gaps. **Below 9:** go back to the first line you missed. Lines 5, 8 and 11 are required, because without them nobody should trust the tables.
+**Design and incident**
 
-For line 16, give someone the folder and stay silent. Every question they ask is a missing line in your notes.
+17. The design was written before the first run, and each second answer has a number of your own.
+18. Your checks gave at most two alarms on the calm days, and that number is in the report.
+19. The alarm came on the first or second bad day, or the review names a check that would have, and you tested it.
+20. Cause, first and last day are right, and the repaired fingerprint equals the calm one.
 
-## 12. Go further
+**17 to 20:** ready to show. **12 to 16:** good, now close the gaps. **Below 12:** go back to the first line you missed. Lines 5, 8, 11, 17 and 20 are required, because without them nobody should trust the tables.
+
+For line 16, give someone the folder and stay silent. Each question is a missing line in your notes.
+
+## 13. Go further
 
 - **Correct the board.** Keep each window open after it is first shown, and publish a second number.
 - **Move one part to a real tool.** Put the log in Kafka, or the lake in Iceberg. Keep `crash` and `future` as your tests.
@@ -273,4 +341,4 @@ For line 16, give someone the folder and stay silent. Every question they ask is
 - Removing a person includes the source, old snapshots and unused pages.
 - A fast number is worth its cost only if someone acts on it in time.
 
-This is the end of the course. Course 4 starts from here, with lesson 4.1 (What a model has to beat).
+This is the end of the course. You can design a data system, defend it with your own numbers, and repair it when it breaks. Course 4 starts from here, with lesson 4.1 (What a model has to beat).
