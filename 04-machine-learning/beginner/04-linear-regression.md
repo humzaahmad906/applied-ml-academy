@@ -133,6 +133,8 @@ $$
 \hat y = a + w_1x_1 + w_2x_2 + \dots + w_kx_k
 $$
 
+> Optional, go deeper: the next lines write the same sum with matrices. You can read on from the paragraph that begins with "Linear" and come back in Intermediate.
+
 Put the features in a table $X$, with one row per case and a column of ones for the intercept, and put all weights in $w$. Setting the derivative to zero for every weight gives one equation per column. Together:
 
 $$
