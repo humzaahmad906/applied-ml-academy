@@ -181,7 +181,9 @@ For every fallback, ask three questions:
 
 Amazon's engineers go further and [mostly avoid fallbacks](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/) in their systems, for these reasons. They prefer to make the main path stronger, for example with several copies in use all the time. The simplest fallback has few of these problems: do less, and leave out the row.
 
-### A second region
+### A second region (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 A cloud region is a group of sites in one area. The largest fallback is a copy of the whole service in another one. How long a switch takes, and how data gets there, is the subject of [lesson 9.39](../../09-cloud-kubernetes/advanced/39-losing-a-region.md). Here is the design question: is it worth it, and what should stand there?
 
