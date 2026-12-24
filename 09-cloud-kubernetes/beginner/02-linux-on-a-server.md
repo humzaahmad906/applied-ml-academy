@@ -135,6 +135,8 @@ A 1 in front is the **sticky** bit. `/tmp` uses it, with mode 1777. Everybody ma
 
 ## 6. Build it
 
+> Optional, go deeper: the Python code. Read on from "On a real machine, `namei -l` does the same walk for you" in any case. You need those two commands in the lab.
+
 A **permission check** fits in a few lines. An **inode** is the record that the kernel keeps for each file. Our toy version has a name, an owner, a group and a mode. This picks the class:
 
 ```python
@@ -289,7 +291,7 @@ Repair 1 should change nothing. Repair 2 should let `trainer` in, but also every
 
 **Part B: a polite stop and a hard one.**
 
-> Run it yourself: `python3 code/permissions_lab.py work state.json & wait $!; echo "exit code $?"`
+> Run it yourself: `python3 permissions_lab.py work state.json & wait $!; echo "exit code $?"`
 
 It works for about 100 seconds and prints its process id. Open a second shell with `multipass shell lab`, and stop it during step 15 or so with `kill <pid>`. Read `state.json` and the exit code. Start it again: it should continue from the saved step. Now stop it with `kill -9 <pid>`, not directly after a multiple of ten, and look at both again.
 
@@ -323,7 +325,7 @@ It works for about 100 seconds and prints its process id. Open a second shell wi
 
 **3. Decide.** `/work` belongs to Maya and has mode 755. In it lies `result.bin`, owned by root, mode 600. Can Maya read it? Can Maya delete it? What if the directory were `/tmp`?
 
-**4. Code.** Write `can_delete(uid, gids, path_entries)` with the functions of this lesson. Remember the sticky bit.
+**4. Code (optional, section 6).** Write `can_delete(uid, gids, path_entries)` with the functions of this lesson. Remember the sticky bit.
 
 <details>
 <summary>Answers</summary>
