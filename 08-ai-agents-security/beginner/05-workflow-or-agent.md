@@ -128,7 +128,11 @@ Use the cost rule and the example sizes of lesson 8.2: 2,000 tokens at the start
 - **Plan first:** one call reads 2,000 tokens. If it needs one replan after two steps, the second call reads 3,000, so 5,000 together.
 - **The chain:** two short calls, without tool descriptions or history.
 
-### Does planning first give worse answers?
+Plan first has a weak side. If step 1 returns news that should change step 2, the plan does not notice. Only an error stops it.
+
+### Does planning first give worse answers? (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 The ReWOO paper compared it with ReAct, using `gpt-3.5-turbo`. Look at two of its test sets:
 
@@ -140,11 +144,11 @@ The ReWOO paper compared it with ReAct, using `gpt-3.5-turbo`. Look at two of it
 
 The plan read far fewer tokens and was more often correct. But look at the first row. On TriviaQA, **one plain call beat both agents by a wide margin**. It is an old model, and yours will give other numbers. Still, always put the plain call in your comparison.
 
-Plan first has a weak side. If step 1 returns news that should change step 2, the plan does not notice. Only an error stops it.
-
 [LLMCompiler](https://arxiv.org/abs/2312.04511) also plans first, and runs steps that do not need each other at the same time. [Tree of Thoughts](https://arxiv.org/abs/2305.10601) lets a model try several next steps, score them, and go back when a path looks bad. [LATS](https://arxiv.org/abs/2310.04406) does the same with real actions, which needs a world where you *can* go back. You cannot unsend a message.
 
-## 5. Learning from a failed try
+## 5. Learning from a failed try (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 After a failed run, the simplest retry starts again and hopes for better luck. **Reflexion** ([Shinn and others](https://arxiv.org/abs/2303.11366), 2023) adds a note:
 
@@ -182,7 +186,7 @@ def chain(model, tools, request):
         return ended("handed_over", 1, problem)
     try:
         due = tools["work_out_refund"]["run"](booking=fields["booking"], used_days=fields["used_days"])
-        customer = tools["get_customer"]["run"](../customer=due["customer"])
+        customer = tools["get_customer"]["run"](customer=due["customer"])
     except ValueError as err:
         return ended("handed_over", 1, str(err))
     ...                                                                         # model call 2: write the note
@@ -290,7 +294,7 @@ A scripted model shows that the code works. It does not say how often a real mod
 
 > Run it yourself: `python code/patterns_lab.py --real NAME`
 
-This makes several hundred model calls. On a paid service, set a spending limit and start with `--runs 1`. The ranges come from `repeats_lab.py` of lesson 8.7.
+This makes several hundred model calls. On a paid service, set a spending limit and start with `--runs 1`. The ranges come from `repeats_lab.py`. Lesson [8.7](07-repeated-runs.md) explains them. Until then, read the three counts: right, stopped, wrong.
 
 **Requests.** All designs get the same model, tools and refund rule. Four requests are routine early returns in different words. Four are surprises: no booking number, two returns in one request, a return plus a new booking, and a booking that was already partly refunded.
 
