@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="sans-serif" role="img" aria-label="One Spark job with two stages. Four read tasks add up their own rows, a shuffle sends the partial sums, and two tasks add them up and write.">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#666"/></marker></defs>
+<rect width="760" height="400" fill="#fff"/>
+<text x="380" y="26" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">One action = one job. This job has two stages.</text>
+<rect x="130" y="46" width="270" height="300" rx="6" fill="#f7f9fc" stroke="#8aa5c4" stroke-dasharray="6 4"/>
+<rect x="520" y="46" width="226" height="300" rx="6" fill="#f6fbf6" stroke="#8bb894" stroke-dasharray="6 4"/>
+<text x="265" y="68" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Stage 1</text>
+<text x="633" y="68" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Stage 2</text>
+<rect x="14" y="90" width="80" height="40" rx="6" fill="#eee" stroke="#444" />
+<text x="54" y="115" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">piece 1</text>
+<line x1="94" y1="110" x2="142" y2="110" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="150" y="84" width="230" height="52" rx="6" fill="#e8f1fa" stroke="#444" />
+<text x="265" y="105" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">task 1</text>
+<text x="265" y="124" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">read, filter, join, add up</text>
+<line x1="380" y1="110" x2="532" y2="142" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="380" y1="110" x2="532" y2="270" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="14" y="154" width="80" height="40" rx="6" fill="#eee" stroke="#444" />
+<text x="54" y="179" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">piece 2</text>
+<line x1="94" y1="174" x2="142" y2="174" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="150" y="148" width="230" height="52" rx="6" fill="#e8f1fa" stroke="#444" />
+<text x="265" y="169" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">task 2</text>
+<text x="265" y="188" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">read, filter, join, add up</text>
+<line x1="380" y1="174" x2="532" y2="142" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="380" y1="174" x2="532" y2="270" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="14" y="218" width="80" height="40" rx="6" fill="#eee" stroke="#444" />
+<text x="54" y="243" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">piece 3</text>
+<line x1="94" y1="238" x2="142" y2="238" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="150" y="212" width="230" height="52" rx="6" fill="#e8f1fa" stroke="#444" />
+<text x="265" y="233" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">task 3</text>
+<text x="265" y="252" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">read, filter, join, add up</text>
+<line x1="380" y1="238" x2="532" y2="142" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="380" y1="238" x2="532" y2="270" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="14" y="282" width="80" height="40" rx="6" fill="#eee" stroke="#444" />
+<text x="54" y="307" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">piece 4</text>
+<line x1="94" y1="302" x2="142" y2="302" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="150" y="276" width="230" height="52" rx="6" fill="#e8f1fa" stroke="#444" />
+<text x="265" y="297" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">task 4</text>
+<text x="265" y="316" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">read, filter, join, add up</text>
+<line x1="380" y1="302" x2="532" y2="142" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="380" y1="302" x2="532" y2="270" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="540" y="116" width="190" height="52" rx="6" fill="#e4f3e6" stroke="#444" />
+<text x="635" y="137" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">task 1</text>
+<text x="635" y="156" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">add up again, write</text>
+<rect x="540" y="244" width="190" height="52" rx="6" fill="#e4f3e6" stroke="#444" />
+<text x="635" y="265" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">task 2</text>
+<text x="635" y="284" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">add up again, write</text>
+<rect x="424" y="190" width="72" height="24" rx="6" fill="#fff" stroke="#fff" />
+<text x="460" y="207" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">shuffle</text>
+<text x="265" y="368" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">one task per piece of the files</text>
+<text x="633" y="368" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">one task per part of the shuffle</text>
+<text x="380" y="390" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">Stage 2 starts only after the last task of stage 1 has ended.</text>
+</svg>
