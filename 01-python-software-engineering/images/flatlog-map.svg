@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+  <title id="t">Which file of flatlog imports which</title>
+  <desc id="d">The file cli.py imports reader, shares, settle and report. Each of these four imports model. All arrows point down towards model, and only cli knows everybody.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="760" height="350" fill="#ffffff"/>
+  <g stroke="#334155" stroke-width="1.5">
+    <rect x="295" y="24" width="170" height="56" rx="6" fill="#e0f2fe"/>
+    <rect x="24" y="140" width="160" height="56" rx="6" fill="#f1f5f9"/>
+    <rect x="208" y="140" width="160" height="56" rx="6" fill="#f1f5f9"/>
+    <rect x="392" y="140" width="160" height="56" rx="6" fill="#f1f5f9"/>
+    <rect x="576" y="140" width="160" height="56" rx="6" fill="#f1f5f9"/>
+    <rect x="295" y="256" width="170" height="56" rx="6" fill="#dcfce7"/>
+  </g>
+  <g fill="#0f172a" text-anchor="middle">
+    <g font-weight="bold">
+      <text x="380" y="48">cli</text><text x="104" y="164">reader</text><text x="288" y="164">shares</text>
+      <text x="472" y="164">settle</text><text x="656" y="164">report</text><text x="380" y="280">model</text>
+    </g>
+    <text x="380" y="68">the command</text><text x="104" y="184">file to purchases</text><text x="288" y="184">who carries what</text>
+    <text x="472" y="184">who pays whom</text><text x="656" y="184">numbers to text</text><text x="380" y="300">Purchase, Payment</text>
+  </g>
+  <g stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M320 80 L120 138"/><path d="M360 80 L300 138"/><path d="M400 80 L460 138"/><path d="M440 80 L640 138"/>
+    <path d="M120 196 L318 254"/><path d="M300 196 L358 254"/><path d="M460 196 L402 254"/><path d="M640 196 L442 254"/>
+  </g>
+  <text x="24" y="338" fill="#334155">An arrow means "imports". Start reading at the top, then look at the bottom.</text>
+</svg>
