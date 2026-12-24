@@ -15,7 +15,7 @@ By the end you will be able to:
 
 The code is in [`code/prediction_log_lab.py`](../code/prediction_log_lab.py). It was tried on small made-up tables and on the invented shop in `shop_lab.py`. It has not been run on the real workbook, so no results from it appear here.
 
-This opens Part 4. The model is live, and the ten live Mondays from lesson 10.1 begin.
+From here on the model is live, and the ten live Mondays from lesson 10.1 begin.
 
 ## 1. Why you cannot recompute it later
 
