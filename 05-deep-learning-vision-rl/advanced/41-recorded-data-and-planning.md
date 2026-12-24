@@ -111,7 +111,7 @@ $$
 \text{loss} = \text{TD loss} + \alpha\, \underbrace{\Big( \ln \sum_a e^{Q(s, a)} \;-\; Q(s, a_{\text{log}}) \Big)}_{\text{penalty}}
 $$
 
-The first part is a soft version of the max over all actions, the second the value of the recorded action. (This $\alpha$ is a weight, not the temperature of the last lesson.)
+The first part is a soft version of the max over all actions, the second the value of the recorded action. (This $\alpha$ is a weight, not the temperature of lesson 5.31.)
 
 You have met this formula. It is the **cross-entropy** of lesson [5.4](../beginner/04-many-classes.md), with the Q values as logits and the recorded action as the label. So its slope is known: softmax minus one-hot. Actions with high values are pushed down, and the recorded one is lifted.
 
