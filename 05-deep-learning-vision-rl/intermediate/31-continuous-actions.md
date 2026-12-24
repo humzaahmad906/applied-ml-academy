@@ -128,7 +128,7 @@ Example: $r = 1$, $\gamma = 0.9$, the critics say 5 and 4, $\ln \pi = -1.2$ and 
 
 The actor climbs the critic, with the bonus: minimise $\alpha \ln \pi(a \mid s) - \min_i Q_i(s, a)$.
 
-The slope must flow from the critic, through the sampled action, into the actor. A random draw blocks it. As in the VAE of lesson [5.38](../advanced/38-latent-diffusion.md), we draw plain noise $\xi$ outside the network and compute $u = m + \sigma \xi$, which has a slope for the mean $m$ and the spread $\sigma$. In PyTorch this is `rsample()`. The function `sample()` cuts the slope, without a warning.
+The slope must flow from the critic, through the sampled action, into the actor. A random draw blocks it. So we draw plain noise $\xi$ outside the network and compute $u = m + \sigma \xi$, which has a slope for the mean $m$ and the spread $\sigma$. In PyTorch this is `rsample()`. The function `sample()` cuts the slope, without a warning.
 
 ## 5. The squashed bell curve
 
@@ -286,7 +286,7 @@ The border is moving. [FastTD3](https://arxiv.org/abs/2505.22642) (2025) runs TD
 
 **The bonus becomes the goal.** Take a robot with several joints. With $\alpha = 0.2$, an entropy of 1 per step and $\gamma = 0.99$, staying alive for ever is worth $0.2 / 0.01 = 20$ without any reward. If the real prize is worth 5, the agent may prefer to wander. So judge the agent by reward alone.
 
-**No contact with the world.** Off-policy sounds as if any old data would do. It will not. When the agent plays, a value that is too high is tried and corrected. Without play, nothing corrects it. That is the next lesson.
+**No contact with the world.** Off-policy sounds as if any old data would do. It will not. When the agent plays, a value that is too high is tried and corrected. Without play, nothing corrects it. That is lesson [5.41](../advanced/41-recorded-data-and-planning.md).
 
 **A real machine.** Random torques can break things or hurt someone. Limits on speed and force belong outside the learned policy.
 
