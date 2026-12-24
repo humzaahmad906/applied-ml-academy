@@ -146,7 +146,7 @@ Raise the limit to 0.7 and both dogs survive. So does every duplicate with an Io
 
 - Choose the limit on validation photos that include crowds.
 - **[Soft-NMS](https://arxiv.org/abs/1704.04503)** lowers the score of an overlapping box instead of deleting it. The second dog slides down the list but does not vanish.
-- Train the network to give one box for each object, so that NMS is not needed. DETR does this (lesson 5.23).
+- Train the network to give one box for each object, so that NMS is not needed. DETR does this (lesson [5-NEW-1](NEW-1-detector-families.md)).
 
 ## 5. Which boxes are hits?
 
