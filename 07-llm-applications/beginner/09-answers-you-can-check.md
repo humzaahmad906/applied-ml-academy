@@ -14,7 +14,7 @@ By the end you will be able to:
 
 - write a RAG prompt that asks for citations your code can verify
 - write that check, and say exactly what it misses
-- measure the two kinds of error in "I don't know", and choose between them
+- measure the two kinds of error in "I don't know" (choosing between them with a price is optional)
 - test whether the position of a passage changes the answer
 - handle two documents that disagree
 
@@ -23,7 +23,7 @@ By the end you will be able to:
 Every result comes from [`code/answers_lab.py`](../code/answers_lab.py), and the raw output is in [`code/results/answers_lab.txt`](../code/results/answers_lab.txt). The model is [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct), with half a billion weights and an Apache 2.0 licence. It is weak and fails often, which is useful here. Do not read its scores as those of a large model.
 
 ```bash
-pip install torch transformers numpy matplotlib nltk
+uv pip install torch transformers numpy matplotlib nltk
 curl -LO https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json
 python code/answers_lab.py dev-v2.0.json --parts checker      # seconds, no model
 python code/answers_lab.py dev-v2.0.json --device cpu --parts refuse --per-kind 60
@@ -120,7 +120,9 @@ A system that may refuse can fail in two ways:
 
 Push one down and the other tends to go up. A system that always refuses never makes anything up, and is useless. Report both.
 
-### When should it answer?
+### When should it answer? (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Give each error a price. A wrong answer costs $c_w$. A needless refusal costs $c_r$. A right answer, or a right refusal, costs nothing. Let $p$ be the chance that the answer we have is right.
 
@@ -143,7 +145,9 @@ $$
 
 The price is a business decision. Ask for it before you tune anything.
 
-### Where do we get p?
+### Where do we get p? (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 We do not have $p$, only signals that might rise and fall with it. We test two.
 
@@ -170,7 +174,9 @@ The first three columns cover the 60 questions with an answer.
 
 The extra line cut made-up answers, but not enough. The model still made something up for 45 of the 60 questions with no answer, and needlessly refused 10 others. We did not test a larger model.
 
-### Sounding sure means nothing here
+### Sounding sure means nothing here (optional)
+
+> Optional, go deeper. Take one result with you: how sure the model sounds did not tell a good answer from an invented one.
 
 How often does each signal rank a question with an answer above one without? A coin flip gives 0.5, and a perfect signal gives 1.
 
@@ -185,7 +191,9 @@ The first signal is no better than a coin, as far as we can tell. Look at the Ob
 
 Each line shows the cut-offs for one signal. Down and to the left is better. The orange line follows the dotted diagonal, which is refusing at random. The blue line bends away from it. At one point on it, 12% of the answerable questions are refused and 52% of the others get a made-up answer. The prompt alone gave 17% and 75%. We chose that point on the test data, so it is a description, not a promise.
 
-### Now put a price on it
+### Now put a price on it (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 We tuned twice on the 60 tuning questions, choosing between both signals, 41 cut-offs for each, and "refuse everything". We added that last option after a first run.
 
@@ -290,17 +298,17 @@ Here the code knew that both facts were versions of one document. In real data, 
 
 **2. Splitting sentences is hard.** An unusual abbreviation can cut a sentence in half, and one half then has no citation.
 
-**3. The cut-off goes stale.** We tuned it for one model, one prompt and one set of questions. Change any of them and tune again.
+**3. The cut-off goes stale (optional, section 5).** We tuned it for one model, one prompt and one set of questions. Change any of them and tune again.
 
 **4. The mix matters.** Half our questions had no answer. If only 5% of yours do, needless refusals will be a much larger share of your errors. Test with your real mix.
 
 ## Exercises
 
-**1. By hand.** A wrong answer costs 9 and a needless refusal costs 1. How sure must you be before you answer? (Answer: above $9/10 = 0.9$.)
+**1. By hand (optional, section 4).** A wrong answer costs 9 and a needless refusal costs 1. How sure must you be before you answer? (Answer: above $9/10 = 0.9$.)
 
 **2. By hand.** Passage 2 says "The tunnel closed in 1950 after a fire." The answer says "The tunnel closed in 1950 after a flood [2]." Does our check pass it? (Answer: yes. After common words are removed, the words are tunnel, closed, 1950, after, flood. Four of the five match, which is 0.8, and the number is right. The false word gets through.)
 
-**3. Work out the cost.** From the table in section 5, find the average cost at 4:1 for "told it may refuse". (Answer: 45 made up and 21 wrong make 66 errors, so 264. Add 10 needless refusals to get 274. Divide by 120 to get 2.28.)
+**3. Work out the cost (optional, section 5).** From the table in section 5, find the average cost at 4:1 for "told it may refuse". (Answer: 45 made up and 21 wrong make 66 errors, so 264. Add 10 needless refusals to get 274. Divide by 120 to get 2.28.)
 
 **4. Catch the "not".** Add a rule that flags a sentence when it contains "not" or "never" and the cited passage does not. Measure it with `--parts checker`. Then find a true sentence that it flags by mistake.
 
@@ -315,7 +323,7 @@ Not necessarily. The passage may not support the sentence. Our check passed ever
 </details>
 
 <details>
-<summary>Why is a high token probability a poor sign that the answer is right?</summary>
+<summary>(Optional, section 5.) Why is a high token probability a poor sign that the answer is right?</summary>
 
 It says the words were easy to predict. Copying a sentence is easy to predict, even when it does not answer the question.
 </details>
