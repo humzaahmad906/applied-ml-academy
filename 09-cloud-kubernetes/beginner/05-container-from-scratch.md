@@ -72,7 +72,9 @@ Your login shell is in namespaces too. `ls -l /proc/self/ns` lists them.
 
 So a process can be root inside and nobody outside. This is a strong protection, but Docker's documentation says it is [available and not enabled by default](https://docs.docker.com/engine/security/) (checked 2026-12-23). In a default Docker container, **root inside is the same user 0 as root outside**. If a folder of the host is mounted into it, the container writes there as root. So run your service as a normal user, as lesson 9.7 does.
 
-### Making one
+### Making one (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 The system call is `unshare`: "from now on, do not share this with the others". Python has it since 3.12, as [`os.unshare`](https://docs.python.org/3/library/os.html#os.unshare):
 
@@ -136,7 +138,9 @@ When the group reaches `memory.max`, the kernel first takes back memory that can
 
 SIGKILL cannot be caught, so your program prints no error and saves nothing. You see only the exit code: $128 + 9 = 137$, the rule for signals from lesson 9.2. Note that 137 says "killed by signal 9", not "out of memory". To be sure, read `oom_kill` in the file `memory.events`, or ask Docker with `docker inspect --format '{{.State.OOMKilled}}' NAME`.
 
-## 4. A new root directory
+## 4. A new root directory (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 The process now has a private list of mounts, but it started as a copy of the host's. We want `/` to mean our own folder.
 
@@ -192,7 +196,9 @@ A container sees 75 MB of files. The image weighs **375 MB**. Every machine that
 
 If one step downloads the file, uses it and deletes it, the layer is recorded only at the end of the step. The file was never in it, and the image is 75 MB. That is why Dockerfiles have long lines joined with `&&`. It is also why a password in a layer is a leak even if the next line removes it.
 
-### Build it
+### Build it (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 [`code/layers_lab.py`](../code/layers_lab.py) does all of this with dictionaries. A layer maps a path to its content. A deleted file is stored as the [image standard](https://github.com/opencontainers/image-spec/blob/main/layer.md) stores it: an empty file with the prefix `.wh.` in the same folder.
 
@@ -219,7 +225,9 @@ Two details are worth a look:
 
 It builds the hand example twice, with KB in place of MB. Compare "visible" and "stored" for the two images, then look at what a one-byte edit copies.
 
-## 6. Put the parts together
+## 6. Put the parts together (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 [`code/mini_container.py`](../code/mini_container.py) is a small `docker run`. Its steps:
 
@@ -337,7 +345,7 @@ Look for exit code 137 and the missing message. Now replace `b'x' * 200_000_000`
 
 **3. By hand.** An image has 900 MB of packages in one layer. The next step is `RUN chmod -R a+rX /opt/packages`, and it changes every file. How big is the image, and why? (Answer: about 1,800 MB. In an image, a file whose permissions change is stored again in full in the new layer. Set permissions in the step that creates the files.)
 
-**4. Harder.** Take the line that mounts `/proc` out of `mini_container.py` and run `ps` in the VM. Then put it back and remove `os.CLONE_NEWNET` instead, and look at `ip addr`. Explain both. (Answer: without the mount, `/proc` is an empty folder from the root file system, so `ps` has nothing to read. Without the flag, the container shares the host's network and sees all its cards.)
+**4. Harder (optional, section 6).** Take the line that mounts `/proc` out of `mini_container.py` and run `ps` in the VM. Then put it back and remove `os.CLONE_NEWNET` instead, and look at `ip addr`. Explain both. (Answer: without the mount, `/proc` is an empty folder from the root file system, so `ps` has nothing to read. Without the flag, the container shares the host's network and sees all its cards.)
 
 ## Check yourself
 
