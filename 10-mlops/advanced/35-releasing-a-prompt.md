@@ -200,6 +200,10 @@ def current(self):
 
 Two costs come with this. While the store is down, **a rollback cannot reach anyone.** And the local copy gets old: update it with each release of the service, or a restart during an outage brings back last spring's prompt. It is a whole bundle, so at least its prompt, model and schema still fit together. Set an alarm for "old value" and "local copy" (lesson 10.26).
 
+![Seven parts are released as one bundle with an id. The service asks which bundle is live, keeps the answer for 60 seconds, and falls back to the old value and then to a local copy. Every request logs the id.](../images/prompt-bundle.svg)
+
+Seven parts go in, and one id comes out: it is the id that is released, taken back and logged.
+
 ## 5. When the provider changes the model
 
 Your bundle did not change, and yet the answers did. There are two ways this happens.
