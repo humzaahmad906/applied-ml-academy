@@ -233,7 +233,7 @@ After each parameter comes a colon and its type, and `->` gives the type of the 
 
 What are they for, then? A **type checker** is a separate program. It reads your code without running it, follows every path, and reports where the types do not fit. One such tool is `ty`:
 
-> Run it yourself: `uvx ty check classes_lab.py`
+> Run it yourself: `uvx ty check code/classes_lab.py`
 >
 > `uvx` fetches a tool and runs it, without adding it to your project. The file has one planted mistake, in `headline`. Do the next section by hand first, then see whether the tool names the same line.
 
@@ -281,7 +281,9 @@ This is the greatest value of hints. `Entry | None` is a promise that the result
 
 Two warnings. The hint `Any` turns checking off for that value, so use it rarely. And a checker finds types that do not fit, not wrong ideas: adding the tax in place of the amount passes, because both are `int`.
 
-### `Protocol`: say what you need, not what it is
+### `Protocol`: say what you need, not what it is (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 A function needs entries from somewhere: a file, a web service, or a fixed list in a test. It cares about one thing only, that the object has a method `entries()`:
 
@@ -295,7 +297,7 @@ def total_of(source: Source) -> int:
     return sum(entry.cents for entry in source.entries())
 ```
 
-Any class with a fitting `entries` method is accepted. It need not mention `Source`. When the program runs, Python only looks for the method, as it always did. The protocol lets the checker look for it too. In lesson 1.19 you will use this to swap a slow part for a simple stand-in.
+Any class with a fitting `entries` method is accepted. It need not mention `Source`. When the program runs, Python only looks for the method, as it always did. The protocol lets the checker look for it too. Lesson 1.35 uses this to keep a mail program out of the rules.
 
 ## 7. Inheritance, in one page
 
@@ -329,7 +331,7 @@ Our `Ledger` **has** a list. `ListLedger` **is** a list. Having is called **comp
 | 4, 5 | One ledger gets an entry. How long is the other one? | section 2 |
 | 6 | Which ledger lets a refund in? | sections 5 and 7 |
 | 7 | An entry made with wrong types: is there an error? | section 6 |
-| 8 | Can `total_of` use a class that never mentions `Source`? | section 6 |
+| 8 | (optional) Can `total_of` use a class that never mentions `Source`? | section 6 |
 
 Then change one thing at a time and predict again. Remove `frozen=True`: which numbers change, and does the program reach its end? Move `entries = []` in `SharedLedger` into an `__init__`: which number changes? A wrong prediction is the useful result here. It shows you which part of your picture of memory needs repair.
 
