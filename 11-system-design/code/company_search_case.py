@@ -1,6 +1,5 @@
-"""Lesson 11.19: search over a company's documents. The full experiments have not been run yet.
-
-Only the functions were checked, on toy inputs and with small settings.
+"""Lesson 11.19: search over a company's documents. Run once in full with its default settings
+on 25 December 2026, to see that it works. The lesson quotes no result of it.
 
     python code/company_search_case.py
 

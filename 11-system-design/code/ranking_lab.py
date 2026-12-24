@@ -3,7 +3,7 @@
 uv pip install numpy
 python code/ranking_lab.py
 
-Tried only on a toy world (a few hundred users) to check that the code works.
+The lesson quotes no result of the run.
 No result from this file is quoted in the lesson. No GPU, no downloads.
 """
 from dataclasses import dataclass
