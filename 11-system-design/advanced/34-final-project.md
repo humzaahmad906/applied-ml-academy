@@ -261,7 +261,7 @@ A month of delay costs \$14,600 for the second set of machines, and \$16,280 of 
 
 > Run it yourself: `python code/final_project/project.py plan code/final_project/my_month.json --brief code/final_project/month_three.json`
 
-With `money` in place of `plan`, you get the payback of the pool and of Search. The script counts from today, so the time to build is included.
+With `money` in place of `plan`, you get the payback of the pool and of Search. The script counts from today, so the time to build is included. The step `brief` always shows the first brief, also with `--brief`.
 
 **Write the letter.** One page, to the head of engineering:
 
