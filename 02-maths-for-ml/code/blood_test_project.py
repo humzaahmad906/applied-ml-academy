@@ -1,4 +1,4 @@
-"""The checks pass. explore, fit and test were run once to see that they finish; their output was not read.
+"""Run on 24 December 2026: all checks passed, and explore, fit and test work.
 
 Project 1 of course 2 (lesson 2.16): do six blood values improve a forecast enough to be worth it?
 

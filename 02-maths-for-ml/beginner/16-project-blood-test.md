@@ -10,7 +10,7 @@ At the end you will have:
 - a rule for the decision, written before you saw the result
 - one page that answers the clinic's question with a range
 
-**You need:** lessons [2.2](02-dot-products.md), [2.7](07-gradients.md), [2.8](08-gradient-descent.md), [2.11](11-expectation-and-variance.md), [2.14](14-confidence-intervals.md) and [2.15](15-permutation-tests.md). **Time:** about a day.
+**You need:** lessons [2.2](02-dot-products.md), [2.7](07-gradients.md), [2.8](08-gradient-descent.md), [2.10](10-distributions.md), [2.11](11-expectation-and-variance.md), [2.13](13-maximum-likelihood.md), [2.14](14-confidence-intervals.md) and [2.15](15-permutation-tests.md). **Time:** about a day.
 
 The code is in [`code/blood_test_project.py`](../code/blood_test_project.py). You get most of it. The maths, the decision and the report are yours. This lesson shows no results: you find them.
 
@@ -160,7 +160,7 @@ This runs `descend` from lesson 2.8 for 5,000 steps from zero, next to the exact
 
 - **All three agree.** Done.
 - **Loss and predictions nearly agree, but some weights do not.** Two or more columns say nearly the same thing. Raise one weight and lower the other, and the predictions hardly move. Find the most correlated pair of blood columns in the matrix from `explore`. Are theirs the weights that differ?
-- **The loss is clearly higher than the exact one.** Descent has not arrived. Raise `steps`.
+- **The loss is clearly higher than the exact one.** Descent has not arrived. Raise `steps` in the function `fit`.
 
 Such a model can still forecast well. But do not read a single weight of the pair as an "effect". Lesson [2.17](../intermediate/17-rank.md) explains why.
 
