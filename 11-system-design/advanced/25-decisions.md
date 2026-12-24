@@ -16,7 +16,7 @@ By the end you will be able to:
 
 **You need:** lesson [11.21](../intermediate/21-unit-cost.md), whose sum we use here. **Time:** about 2 hours, on paper.
 
-All companies, people and money amounts below are examples, unless a link says otherwise. For people we use \$20,000 a month, as in the rest of this part. With 46 weeks of 40 hours, that is \$240,000 / 1,840, or about \$130 an hour.
+All companies, people and money amounts below are examples, unless a link says otherwise. For people we use \$20,000 a month, as in the rest of this course. With 46 weeks of 40 hours, that is \$240,000 / 1,840, or about \$130 an hour.
 
 ## 1. What changes when you become a principal
 
