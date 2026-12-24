@@ -2,15 +2,16 @@
 
 You have built a loop, tools, a view of the history, a memory, crash recovery, a guard and tests. Then somebody asks: "Our cloud has a service for agents. Can we use that and throw all this away?"
 
-Some of it, yes. This appendix sorts out which part. It looks at two services: **Microsoft Foundry** with its Agent Service, and **Amazon Bedrock AgentCore**. It is not a tour. For each part you built, it asks what the service takes over, and what stays your job.
+Some of it, yes. This lesson sorts out which part. It looks at two services: **Microsoft Foundry** with its Agent Service, and **Amazon Bedrock AgentCore**. It is not a tour. For each part you built, it asks what the service takes over, and what stays your job.
 
 By the end you will be able to:
 
 - name the parts of an agent that a managed service replaces, and those that it cannot
 - say what can cost money before you create anything
-- start a small agent on each cloud, give it documents, read its traces, delete it again, and leave without starting from zero
+- plan how to leave a service without starting from zero
+- start a small agent on each cloud, give it documents, read its traces and delete it again (optional)
 
-**You need:** the lessons of this course that the table points to. Cloud accounts, permissions and bills belong to course 9: see lesson 9.10 (Who may do what) and lesson 9.28 (Reading a cloud bill). There is no script here.
+**You need:** what you built in Beginner and in lessons 8.10 to 8.22. The table in section 2 names the lesson for each part. Cloud accounts, permissions and bills belong to course 9: see lesson 9.10 (Who may do what) and lesson 9.28 (Reading a cloud bill). **Time:** about 1.5 hours to read and decide. The two cloud paths take half a day each and are optional. There is no script here.
 
 All facts about the services come from the official pages linked below, read on 23 December 2026. Names, prices and commands in this area change every few months. Trust the pages over this text.
 
@@ -46,7 +47,7 @@ And one habit for both clouds: **put everything for a test in one place that you
 | Sandbox (8.15) | A separate virtual machine for each session | A small virtual machine for each session | What the agent can reach from inside |
 | Tests (8.6, 8.7) | Evaluations | *Evaluations* | The tasks, the graders, the pass mark |
 | Traces (8.8) | Traces in Application Insights | Traces in CloudWatch | Reading them |
-| Permissions (8.21) | An identity for each agent, and roles | *Identity*, and *Policy* on calls through the Gateway | Which actions are allowed, and why |
+| Permissions (8.21) and identity (8.22) | An identity for each agent, and roles | *Identity*, and *Policy* on calls through the Gateway | Which actions are allowed, and why |
 | Approval (8.21) | MCP tools can ask before each call | A policy can demand an earlier approval | The person, the screen, and what it shows |
 | Threat model (8.18) | Content filters | Guardrails inside policies | All of it |
 
@@ -81,7 +82,17 @@ Level 3 fits a prototype, or an internal helper that only reads. Before you let 
 
 Whichever you pick, run the same tasks from [8.6](../beginner/06-tasks-and-graders.md) on both versions, several times each, as in [8.7](../beginner/07-repeated-runs.md). The managed one must be at least as good, and you must know what a successful job costs.
 
-## 4. A short path on Azure
+### Without a cloud account
+
+You can do this lesson on paper, with sections 1 to 3 and 6.
+
+1. Decide the level for Oddwell's bookings agent, and for one agent from your own work.
+2. For each of the two, go through the table in section 2. Write one sentence for each row: hand it over or keep it, and why.
+3. Fill in the table of section 6 for your Project 2. What would you have to rebuild?
+
+Nothing later in the course needs the two cloud paths.
+
+## 4. A short path on Azure (optional, costs money)
 
 This follows two official quickstarts: [set up the resources](https://learn.microsoft.com/en-us/azure/foundry/tutorials/quickstart-create-foundry-resources) and [create a prompt agent](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent). Use a test subscription without any real customer data.
 
@@ -121,7 +132,7 @@ Do not add a tool that changes data until you have seen an approval request arri
 
 An [agent evaluation](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluate-agent) sends each line to a named version of your agent and lets graders score the answers. The built-in graders judge general things, such as whether a text hangs together. They do not know Oddwell's rules, so add a grader with your own criteria, and check it against answers that you marked by hand ([8.6](../beginner/06-tasks-and-graders.md)). Then change one instruction, and compare the two versions on the same file.
 
-## 5. A short path on AWS
+## 5. A short path on AWS (optional, costs money)
 
 This follows [Get started with AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html). You need Node.js, Python, `uv` and AWS credentials for a test account.
 
@@ -197,7 +208,7 @@ Plan the exit on the first day, when it is cheap. Look at what would have to be 
 | Tools | Yes, if they speak MCP (8.10) | Keep the logic in your own server, and not in the service |
 | Instructions and settings | Yes, if you have them as files | Git, and a script that creates the agent |
 | Tasks and graders | Yes | Never keep the only copy inside the service |
-| Loop | Level 2: mostly. Level 3: you write one | You have one from 8.1 |
+| Loop | Level 2: mostly. Level 3: you write one | You have one from 8.2 |
 | Memory and conversations | Hard | Export them regularly in your own format, with owner and date |
 | Permissions and policies | Hard | A written table of rules: who, what, why |
 
@@ -259,7 +270,7 @@ No. The policy checks calls that pass through the Gateway. Send the tool through
 </details>
 
 <details>
-<summary>You ran `agentcore remove all --yes` and closed the laptop. Are you still paying?</summary>
+<summary>(Only for the AWS path.) You ran `agentcore remove all --yes` and closed the laptop. Are you still paying?</summary>
 
 Possibly. That command changes only the project file. The deployed resources disappear after the next `agentcore deploy --yes`.
 </details>
@@ -272,4 +283,4 @@ Possibly. That command changes only the project file. The deployed resources dis
 - Keep tools, instructions, tasks and rules in files that you own. Then you can leave.
 - Delete on the same day, and look at the bill two days later.
 
-Back to the [final project](../advanced/39-final-project.md).
+**Next: [8.24 Attack It Before Others Do](24-red-teaming.md).** Built or bought, the agent has defences now. Next you attack them yourself, and count.
