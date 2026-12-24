@@ -10,7 +10,7 @@ By the end you will be able to:
 - choose between `ROW_NUMBER`, `RANK` and `DENSE_RANK`
 - say exactly which rows a running total adds up, including when dates repeat
 - keep only the latest version of each order
-- split a list of times into sessions
+- split a list of times into sessions (optional)
 
 **You need:** lessons [3.3](03-joins.md) and [3.4](04-groups-and-ctes.md), above all `GROUP BY` and CTEs. **Time:** about 2 hours with the lab.
 
@@ -216,7 +216,9 @@ DuckDB has a real date type and takes a length of time: `ORDER BY CAST(ordered_o
 
 A window function never invents rows. If nobody bought anything on 13 January, the 13th has no row, although its seven-day total is not zero. To show every day, build a calendar as in lesson [3.4](04-groups-and-ctes.md) and join the sales to it.
 
-## 8. Sessions: two windows, one after the other
+## 8. Sessions: two windows, one after the other (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 A visitor opens five pages, at 09:00, 09:10, 09:40, 10:11 and 10:20. How many visits is that? A common rule is that a **session** ends after a silence of more than 30 minutes.
 
@@ -249,7 +251,9 @@ FROM marked;
 
 `once` holds each event one time, with its time in seconds. The test `previous IS NULL` handles the first event, which has no gap. With several visitors, add `PARTITION BY visitor_id` to **both** windows.
 
-## 9. Build it
+## 9. Build it (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 To see why this is cheap, write it in Python. This function does the work of `LAG` and a `ROWS` running sum:
 
@@ -290,7 +294,7 @@ Section 5 tells you which count to expect above zero for which method. Predict b
 
 **Part 3, seven days.** For each customer and date, the script adds up the last 7 days in plain Python with a loop. Then it counts how often each SQL version differs: by day number, by rows, and by text. The day-number version should never differ. The version by rows is right mainly where the customer has no older orders to reach back to.
 
-**Part 4, sessions.** The delivery scans show when each parcel was packed. We cut them into sessions, with limits of 15, 30, 60 and 120 minutes, and compare the SQL with the Python version. Look at how the number of sessions falls as the limit grows. It can never rise, because a longer limit can only join sessions. If the count changes a lot between 30 and 60 minutes, "number of sessions" says as much about your limit as about the packers.
+**Part 4, sessions (optional, section 8).** The delivery scans show when each parcel was packed. We cut them into sessions, with limits of 15, 30, 60 and 120 minutes, and compare the SQL with the Python version. Look at how the number of sessions falls as the limit grows. It can never rise, because a longer limit can only join sessions. If the count changes a lot between 30 and 60 minutes, "number of sessions" says as much about your limit as about the packers.
 
 ## 11. Where it breaks
 
@@ -312,13 +316,13 @@ The result for the three rows is 100, 101, 104, not 104 three times. The default
 
 **1. By hand.** Rank the eight order items by quantity, highest first, with all three functions. The quantities are 2, 1, 1, 1, 2, 1, 2, 3. (Answer: `ROW_NUMBER` gives 1 to 8, `RANK` gives 1, 2, 2, 2, 5, 5, 5, 5, and `DENSE_RANK` gives 1, 2, 2, 2, 3, 3, 3, 3.)
 
-**2. A shorter limit.** Cut the page views of section 8 into sessions again with a limit of 20 minutes. (Answer: the gaps 30 and 31 are both too long, so the session numbers are 1, 1, 2, 3, 3. That is three sessions.)
+**2. A shorter limit (optional, section 8).** Cut the page views of section 8 into sessions again with a limit of 20 minutes. (Answer: the gaps 30 and 31 are both too long, so the session numbers are 1, 1, 2, 3, 3. That is three sessions.)
 
 **3. Shares.** Write a query that shows each of Ada's paid orders as a percentage of Ada's total. (Answer: `ROUND(100.0 * total / SUM(total) OVER (PARTITION BY customer_id), 1)`, which gives $2900/6700 = 43.3\%$, $800/6700 = 11.9\%$ and $3000/6700 = 44.8\%$.)
 
 **4. First orders.** Return the first order of each known customer, cancelled ones included. (Answer: `ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY ordered_on, order_id)` in a CTE with `WHERE customer_id IS NOT NULL`, then `rn = 1` outside. The orders are 100, 102 and 103. Dev has no orders and is not in the result.)
 
-**5. Harder.** Add a "last 7 days" column to `previous_and_running`. Keep a queue of recent rows: add the new row at one end, and remove rows older than 6 days from the other, taking their value off the sum. Test it against `SEVEN_DAYS` in the script. Empty the queue when the customer changes.
+**5. Harder (optional, section 9).** Add a "last 7 days" column to `previous_and_running`. Keep a queue of recent rows: add the new row at one end, and remove rows older than 6 days from the other, taking their value off the sum. Test it against `SEVEN_DAYS` in the script. Empty the queue when the customer changes.
 
 ## Check yourself
 
@@ -340,7 +344,7 @@ When there is exactly one row for every day, with no gaps, or when there is noth
 - The default frame includes ties. Write `ROWS` and a tie-breaker when you mean single rows.
 - `ROW_NUMBER` with `rn = 1` keeps the latest version of each key. `DISTINCT` and `RANK` do not.
 - Seven rows are not seven days. Use `RANGE` on a number or a real date.
-- For sessions, mark the starts with `LAG`, then sum the marks.
+- For sessions (optional, section 8), mark the starts with `LAG`, then sum the marks.
 
 **Next: [3.6 Changing Data Safely](06-writing-and-transactions.md).** So far we have only read data. Now we change it, and the program will stop at the worst possible moment.
 
