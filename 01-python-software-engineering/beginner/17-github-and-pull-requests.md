@@ -123,7 +123,9 @@ On a shared branch, use neither.
 
 To prove that you know a password, you must send it, and the other side could copy it. A key pair avoids this. You have two files. The **private key** stays on your computer. The **public key** may be known to everyone, and you give it to GitHub. They belong together through a calculation that is easy in one direction. With the private key you can **sign** a message. With the public key anyone can check the signature, but not make one.
 
-### A toy signature by hand
+### A toy signature by hand (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 This uses RSA, an older method, with numbers so small that you can follow them. "mod 33" means: divide by 33 and keep the remainder.
 
@@ -373,7 +375,7 @@ Anyone who really made that check would have found problems 1 and 2. Never write
 Ann's push is a fast-forward from B to C. Ben's is refused, because the server is now at C, and C is not in the past of D. After the rebase, Ben has A, B, C, D', and the push moves the server from C to D'.
 </details>
 
-**2. Change the sum.** With the toy keys, sign the message 5. Then check the signature with the public number.
+**2. Change the sum (optional).** With the toy keys, sign the message 5. Then check the signature with the public number.
 
 <details>
 <summary>Answer</summary>
