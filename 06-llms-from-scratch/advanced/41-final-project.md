@@ -266,7 +266,7 @@ No pass mark notices a run that broke and went on: a loss a little high looks li
 
 > Run it yourself: `python code/final_project/incident.py calm`
 
-**3. Plant a fault.** `plant` runs again from another seed, with one hidden fault of lesson 6.37 starting between steps 150 and 300. It saves the log to `code/final_project/incident/seed_3/log.csv` with a checkpoint every 50 steps, and prints the alarms. Do not open `incident/answer.json`.
+**3. Plant a fault.** `plant` runs again from another seed, with one hidden fault of lesson 6.37 starting between steps 150 and 300. It saves the log to `code/final_project/incident/seed_3/log.csv` with a checkpoint every 50 steps, and prints the alarms. Do not open `incident/answer.json`. If a gradient stops being finite, the run stops at once and saves no log: that is the loudest alarm of all. Write it in the review, and plant again with another seed.
 
 > Run it yourself: `python code/final_project/incident.py plant --seed 3`
 

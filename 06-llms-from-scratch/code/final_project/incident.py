@@ -2,7 +2,8 @@
 
 Tried on a CPU on 25 December 2026 only with --tiny (the small model and made-up data of lesson 6.37):
 calm with three seeds, and plant, replay and score with every fault three times. Not yet run on the
-project's own model and training tokens.
+project's own model and training tokens. A review checked that the width 128 model of modern(), with fused
+attention, replays exactly on a CPU (40 steps on random tokens, with and without a bad batch).
 
 From the course folder:
     python code/final_project/incident.py calm                          # 400 steps, no fault: how many alarms?

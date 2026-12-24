@@ -1,10 +1,10 @@
 """Not run yet: no size search, model, draft or quantised copy has been made with this script.
 
 The final project of course 6: the best story model you can train for the FLOP budget of project 1.
-It uses the tokenizer, the validation ids and the three checkpoints of project 1. From code/final_project/:
+It uses the tokenizer, the validation ids and the three checkpoints of project 1. From the course folder:
 
 python code/final_project/final_project.py data PATH/TO/TinyStories     # more training tokens with the same tokenizer, and a new held-out part
-python code/final_project/final_project.py search                       # IsoFLOP: 3 sizes at C/16 and at C/4, scored on held-out training tokens
+python code/final_project/final_project.py search                       # IsoFLOP: 3 sizes at C/16 and C/4 (C/8 and C/2 on the small route), on held-out training tokens
 python code/final_project/final_project.py train --seed 0               # the chosen size at the full budget C; then seeds 1 and 2
 python code/final_project/final_project.py score                        # bits per byte against project 1: pass mark 1
 python code/final_project/final_project.py quantise                     # weight-only int8 and int4 copies: pass mark 2
