@@ -5,7 +5,7 @@ A random forest grows trees that know nothing of each other and averages them. *
 By the end you will be able to:
 
 - carry out boosting by hand for a few rounds, and write it in Python
-- explain why the "errors" are a gradient, and use the same recipe for probabilities
+- use the same recipe for probabilities, and (optional) explain why the "errors" are a gradient
 - set the learning rate, tree size and number of trees, and stop at the right moment
 - test boosting honestly against a simple model on data with a time order
 
@@ -66,7 +66,9 @@ $$
 
 Each $h_m$ is a small tree. No tree is ever changed after it was added.
 
-## 3. Why it is called *gradient* boosting
+## 3. Why it is called *gradient* boosting (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate. The result: what is left, label minus prediction, tells each row which way to move. For another loss, only this number changes.
 
 Fitting residuals looks like a trick for squared error. It is a special case of gradient descent, and seeing this lets us use any smooth loss.
 
@@ -109,7 +111,9 @@ $$
 
 It is "label minus prediction" once more. A buyer to whom the model gives 0.9 pulls with 0.1. A buyer at 0.2 pulls with 0.8. So the trees inside a boosted classifier are regression trees: they predict pulls, not classes.
 
-### How big should the step in a leaf be?
+### How big should the step in a leaf be? (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 The mean of $y - p$ is a pull on the probability scale, but the leaf value is added to the log-odds. To find a good size, approximate the loss of all rows in the leaf around the current point. Let the leaf add $w$, let $g_i = p_i - y_i$ be the gradient, and $h_i = p_i(1-p_i)$ the second derivative:
 
@@ -152,7 +156,7 @@ So give boosted trees enough depth for the interactions, and no more. A deep tre
 ### Sampling and penalties
 
 - **Rows and columns.** Fit each tree on a random part of the rows, and offer it only some of the columns. Trees become less alike, as in a forest.
-- **Leaf size and $\lambda$.** Both stop a leaf from making a big step on little evidence.
+- **Leaf size and a penalty $\lambda$ on the leaf values.** Both stop a leaf from making a big step on little evidence.
 
 ## 6. When to stop
 
@@ -167,6 +171,8 @@ More trees never hurt a forest. They do hurt boosting. Each round lowers the tra
 A detail in scikit-learn: `HistGradientBoostingRegressor` turns early stopping on by itself when there are more than 10,000 rows, and takes a *random* 10% for it. For time data, switch it off or pass your own block with `fit(X, y, X_val=..., y_val=...)`, which exists since version 1.7. ([Documentation](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html), read on 2026-12-23.)
 
 ## 7. Build it
+
+> The branch "else" in the code belongs to the optional parts above. The branch for squared error is the method of section 2.
 
 The stump search works like the one in lesson 4.9: sort once, keep running sums, and score every cut. The boosting loop is short, and the two losses differ in one place:
 
@@ -202,7 +208,7 @@ Sorting every column at every split is slow. Modern libraries first put each col
 | `HistGradientBoosting...` in scikit-learn | The default for this course: no extra package, handles missing values, fits into a `Pipeline` |
 | `GradientBoosting...` in scikit-learn | You have a small table and want exact cuts or row sampling (`subsample`) |
 | LightGBM (MIT licence) | You need more control: row sampling, ranking losses, very large tables |
-| XGBoost (Apache 2.0 licence) | The same needs, or your team already runs it. It uses the second derivative and $\lambda$ from section 4 |
+| XGBoost (Apache 2.0 licence) | The same needs, or your team already runs it. It uses the second derivative and $\lambda$ from the optional part of section 4 |
 
 All of them do the same job, and the choice rarely matters as much as the columns do. Watch how they grow a tree. LightGBM always splits the leaf with the largest gain, wherever it is, and XGBoost by default grows level by level. So limit LightGBM by the number of leaves, `num_leaves`. Its [tuning guide](https://lightgbm.readthedocs.io/en/stable/Parameters-Tuning.html) explains how.
 
@@ -238,7 +244,7 @@ All of this is one test period, so the result is about autumn 2012. In [lesson 4
 
 **Growth beyond the training range.** After the last cut on a column, every tree gives the same value, so the sum is flat too. Three repairs are common: start from a linear model as in the lab, predict the change or ratio to a recent level instead of the level, or supply recent values as columns. [Lesson 4.24](../intermediate/24-boosting-for-forecasts.md) does this properly.
 
-**Outliers under squared error.** Boosting goes where the gradient is large, and with squared error the gradient is the whole residual. Take a leaf with residuals $-1, 0, 1, 2, 98$. Its mean is 20, so four normal rows are pushed far off to please one strange row. The next trees then have to repair those four. With absolute error, the gradient is only $+1$ or $-1$, and the leaf value is the median, 1. Use `loss="absolute_error"` if the outliers are mistakes. If they are real and expensive, you may want squared error after all. The two losses answer different questions: mean or median (lesson 4.2).
+**Outliers under squared error.** Boosting works hardest on the rows with the largest pull, and with squared error the pull is the whole residual. Take a leaf with residuals $-1, 0, 1, 2, 98$. Its mean is 20, so four normal rows are pushed far off to please one strange row. The next trees then have to repair those four. With absolute error, the pull is only $+1$ or $-1$, and the leaf value is the median, 1. Use `loss="absolute_error"` if the outliers are mistakes. If they are real and expensive, you may want squared error after all. The two losses answer different questions: mean or median (lesson 4.2).
 
 **Wrong labels.** The same effect hits classification. A row with a wrong label keeps a large $y - p$ in every round, and later trees work harder and harder on it. Read the rows with the largest loss before you add trees.
 
@@ -250,13 +256,13 @@ All of this is one test period, so the result is about autumn 2012. In [lesson 4
 
 **1. By hand.** Finish round 3 of the example with the cut at 1.5 and $\nu = 0.5$. (Answer: the left mean is $-1.75$, the right mean is $(0.25 - 0.25 + 1.75)/3 = 0.583$. The predictions become 2.875, 4.042, 8.542, 8.542 and the SSE is 3.19.)
 
-**2. The effect of $\lambda$.** A leaf holds five rows, all at $p = 0.2$, with three positives. Find the leaf value for $\lambda = 0$ and $\lambda = 1$. (Answer: the sum of $y - p$ is $3 - 1 = 2$ and the sum of $p(1-p)$ is $5 \times 0.16 = 0.8$. So $2/0.8 = 2.5$ and $2/1.8 = 1.11$.)
+**2. The effect of $\lambda$ (optional).** A leaf holds five rows, all at $p = 0.2$, with three positives. Find the leaf value for $\lambda = 0$ and $\lambda = 1$. (Answer: the sum of $y - p$ is $3 - 1 = 2$ and the sum of $p(1-p)$ is $5 \times 0.16 = 0.8$. So $2/0.8 = 2.5$ and $2/1.8 = 1.11$.)
 
 **3. Slower.** How many rounds does a rate of 0.02 need to get below 5% in the setting of section 5? (Answer: $\ln 0.05/\ln 0.98 = 148.3$, so 149.)
 
 **4. Drop the day counter.** Remove `day` from `CALENDAR` and run the lab again. Before you do, write down which models you expect to get worse and what the mean error will do. (Hint: without `day`, no column tells any model that the service is growing.)
 
-**5. Harder.** Add absolute error to `boost`: the residual becomes `np.sign(y - score)`, the start value the median, and each leaf value the median of `y - score` in that leaf. Check it against `GradientBoostingRegressor(loss="absolute_error", max_depth=1)`. Then multiply one label by 100 and compare how far both losses move the other predictions.
+**5. Harder (optional).** Add absolute error to `boost`: the residual becomes `np.sign(y - score)`, the start value the median, and each leaf value the median of `y - score` in that leaf. Check it against `GradientBoostingRegressor(loss="absolute_error", max_depth=1)`. Then multiply one label by 100 and compare how far both losses move the other predictions.
 
 ## Check yourself
 
@@ -286,7 +292,7 @@ The latest month, because it asks the question you will face: later days. The ra
 
 ## Summary
 
-- Boosting adds small trees one after another. Each is fitted to the negative gradient of the loss, which is `y - F` for squared error and `y - p` for log loss.
+- Boosting adds small trees one after another. Each is fitted to what is left, which is `y - F` for squared error and `y - p` for log loss.
 - A small learning rate needs more trees and usually gives a steadier model. Fix the rate and choose the number of trees by early stopping.
 - Tree depth decides how many columns can work together. A sum of stumps holds no interactions.
 - Stop on data that looks like the future, report on a separate test, and always keep a simple model beside it.
