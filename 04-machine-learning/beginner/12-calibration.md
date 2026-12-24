@@ -20,7 +20,7 @@ Same ranking, different money. In lesson [4.11](11-scores-thresholds-rare-classe
 By the end you will be able to:
 
 - read a reliability table, and say when its gaps are only luck
-- explain what the Brier score rewards, by splitting it into two parts
+- say what the Brier score rewards, and which constant belongs beside it
 - repair probabilities with Platt scaling, isotonic regression and temperature
 - undo the shift that undersampling causes, with one formula
 
@@ -84,6 +84,8 @@ $$
 **Model B.** The first group is now $3 \times 0.16 + 2 \times 0.36 = 1.20$. The second is still 0.80. The Brier score is $2.0/10 = \mathbf{0.20}$. It is better, although the ranking has not changed.
 
 ### Why it rewards honesty
+
+> Optional, go deeper: the proof. The result: the best thing to say is the truth. A model that separates people better also gets a lower score. Read the last paragraph of this part in any case, because it gives the constant that belongs beside each Brier score.
 
 Take a group where the true share is $q$ and we say $p$. The average squared distance is
 
@@ -303,7 +305,7 @@ You cannot say yet. Compare it with the error a perfect model would show by luck
 ## Summary
 
 - Calibrated means: of the people who get 0.3, three in ten are positive. AUC cannot see it.
-- The Brier score splits into our mistake $(p-q)^2$ and the luck that remains, $q(1-q)$. Compare it with a constant.
+- The Brier score rewards the truth, and also good separation. Compare it with a constant.
 - Platt learns a slope and a shift, temperature only a slope, isotonic a whole staircase. Fit them on rows the model has not seen.
 - Undersampling and class weights multiply the odds. One formula undoes it.
 - A repair holds for the period and the groups it was fitted on. Check it on later rows, and for each group.
