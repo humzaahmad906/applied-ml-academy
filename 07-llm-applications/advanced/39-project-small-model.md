@@ -42,6 +42,8 @@ The contest is between the first two. The third answers a different question: di
 
 Both models come from earlier lessons. "Large" here means three times as many parameters, small enough for a laptop. At work your large model will probably be far bigger. **This result will not carry over**, so run it again with the model you would really use.
 
+**Without a GPU.** `python code/project_small_model/data.py` and `python code/project_small_model/cost.py` need no model. Both models also run on a CPU, only slowly. Training is the slowest part: 108 steps for each of three learning rates. Do the prompts first, then leave `tune` running overnight. If your computer cannot finish it, try one learning rate: set `RATES = (3e-4,)` in `project.py`. Then give the prompt one try as well, for example `SHOTS = (8,)`, so that the contest stays fair, and say so in the report. No paid account is needed.
+
 ## 3. Rule out leaks first
 
 A tuned model can score well by remembering. [Lesson 7.7](../beginner/07-embeddings.md) showed how a careless split flatters a trained model, and [lesson 7.29](29-training-data.md) did the same for chat data.
