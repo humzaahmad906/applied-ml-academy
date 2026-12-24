@@ -223,7 +223,7 @@ What to look at:
 <details>
 <summary>A number in a report is data plus something else. What is the other part?</summary>
 
-Decisions, such as "a cancelled order does not count". Two people can use the same rows, add up correctly and still get different numbers.
+Decisions, such as "a cancelled order does not count". Two people can add up the same rows correctly and get different numbers.
 </details>
 
 <details>
