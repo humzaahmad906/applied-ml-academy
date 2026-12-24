@@ -1,4 +1,4 @@
-"""Not run in full for the lesson. A waiting line simulated with the standard library only (lesson 11.3).
+"""Not run in full for the lesson. A waiting line simulated with the standard library only (lesson 11.5).
 
 python queue_lab.py            # all four experiments, plain Python, no packages
 

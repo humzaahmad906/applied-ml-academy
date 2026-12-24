@@ -107,7 +107,7 @@ def features(world, user, items, user_vec, item_vec, rate):
 
 def fit_logistic(x, target, steps=25, ridge=1.0):
     """Logistic regression by Newton's method. The target may be 0 or 1, or a corrected
-    click above 1 (lesson 11.7): the gradient is x'(p - target) in both cases."""
+    click above 1 (lesson 11.11): the gradient is x'(p - target) in both cases."""
     w = np.zeros(x.shape[1])
     keep = ridge * np.eye(x.shape[1])
     for _ in range(steps):

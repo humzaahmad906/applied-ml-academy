@@ -16,7 +16,7 @@ from bm25_lab import BM25
 from hybrid_lab import build_searches, rerank, rrf
 from testing_lab import wilson
 
-SEED = 28                       # not the seed of lessons 7.10 and 7.11, so the split is a new one
+SEED = 28                       # not the seed of lessons 7.9 and 7.15, so the split is a new one
 PER_KIND_DEV, PER_KIND_TEST = 50, 100
 K = 5                           # passages sent to the model
 RERANK_DEPTH = 20
@@ -41,7 +41,7 @@ def load_data(path):
 
 # ---------- 2. Search: text in, ids out, best first ----------
 def make_searches(docs, names=("bm25", "hybrid", "rerank")):
-    """bm25 needs no download. hybrid and rerank download the two small models of lesson 7.8."""
+    """bm25 needs no download. hybrid and rerank download the two small models of lesson 7.13."""
     bm25 = BM25(docs)
     searches = {"bm25": lambda text: [d for d, _ in bm25.search(text, K)]}
     if set(names) - {"bm25"}:

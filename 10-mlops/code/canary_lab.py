@@ -1,4 +1,4 @@
-"""Lesson 10.18: a canary with a stop rule.
+"""Lesson 10.22: a canary with a stop rule.
 
 Tried briefly to see that it works. The lesson quotes no results of the experiment.
 

@@ -1,4 +1,4 @@
-"""Attention by hand (lesson 6.4). The training part of this lab has not been run yet.
+"""Attention by hand (lesson 6.6). The training part of this lab has not been run yet.
 
 python attention_lab.py checks    # the hand example, and tests against PyTorch
 python attention_lab.py lookup    # averaging against attention on a small lookup task
@@ -78,7 +78,7 @@ def check_no_leak():
 
 
 def check_order_is_ignored():
-    """Shuffling the past must not change the last output. This is the flaw lesson 6.5 repairs."""
+    """Shuffling the past must not change the last output. This is the flaw lesson 6.7 repairs."""
     torch.manual_seed(2)
     x = torch.randn(10, 32, dtype=torch.float64)
     order = torch.cat([torch.randperm(9), torch.tensor([9])])

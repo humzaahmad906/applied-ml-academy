@@ -1,4 +1,4 @@
-"""Lesson 6.8b, encoders. The hand sums and the toy lab were tried on a CPU, and the fine-tuning code
+"""Lesson 6.23, encoders. The hand sums and the toy lab were tried on a CPU, and the fine-tuning code
 only on a tiny random model with made-up sentences. The two labs on real data have not been run yet.
 
     python encoder_lab.py check      # hand sums, masking, padding and alignment tests, no data needed
@@ -45,7 +45,7 @@ def mask_tokens(ids, mask_id, vocab_size, special, generator, share=0.15):
 # ---------------------------------------------------------------- a small encoder
 
 class EncoderBlock(nn.Module):
-    """The block of lesson 6.6. The only change is who may look at whom."""
+    """The block of lesson 6.8. The only change is who may look at whom."""
 
     def __init__(self, d, heads):
         super().__init__()

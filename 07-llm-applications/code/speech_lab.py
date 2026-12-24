@@ -1,4 +1,4 @@
-"""Lab for lesson 7.22c (speech). The toy parts were checked on the CPU. `real` has NOT BEEN RUN YET with a trained model or real speech.
+"""Lab for lesson 7.24 (speech). The toy parts were checked on the CPU. `real` has NOT BEEN RUN YET with a trained model or real speech.
 
 pip install numpy torch            # `real` also needs: transformers
 python speech_lab.py sound         # shifted tones, aliasing, a spectrum by hand

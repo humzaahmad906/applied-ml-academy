@@ -1,4 +1,4 @@
-"""Two versions of Spendlog's API at once, for lesson 1.26b.
+"""Two versions of Spendlog's API at once, for lesson 1.36.
 
 What was tried: the tests in this file, once, with FastAPI 0.135 and pytest 9.0, through the test
 client. What was not tried: a real server, the newest FastAPI, and max_body_size, which needs 0.164.
@@ -7,7 +7,7 @@ Start the server:   uv run --with "fastapi[standard]" --with pytest growing_api.
 Run the tests:      uv run --with "fastapi[standard]" --with pytest pytest -v growing_api.py
 
 Needs Python 3.12 or newer, "fastapi[standard]" and pytest. Purchases live in memory and are gone when it stops.
-There are no keys here: lesson 1.26 adds them. Keep the server on 127.0.0.1.
+There are no keys here: lesson 1.31 adds them. Keep the server on 127.0.0.1.
 """
 
 import base64

@@ -1,4 +1,4 @@
-"""Lesson 4.15: rolling origins, MASE and error by horizon step. This script has not been run yet.
+"""Lesson 4.21: rolling origins, MASE and error by horizon step. This script has not been run yet.
 
 Usage, from the code/ folder:
   python backtest_lab.py data/day.csv

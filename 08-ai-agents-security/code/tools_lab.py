@@ -1,4 +1,4 @@
-"""Tools for lesson 8.2: check arguments, build schemas from type hints, compare a vague and a careful toolbox.
+"""Tools for lesson 8.3: check arguments, build schemas from type hints, compare a vague and a careful toolbox.
 
 The scripted checks were tried once; no part has been run with a real model yet.
 

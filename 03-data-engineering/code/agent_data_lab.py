@@ -24,7 +24,7 @@ EMBEDDING_MODEL = "example-model-1"          # part of the hash: another model m
 
 # ---------- 1. A document index is a copy ----------
 def chunks_of(document):
-    """One chunk per paragraph, with the facts that must travel with it. Better cuts: lesson 7.7."""
+    """One chunk per paragraph, with the facts that must travel with it. Better cuts: lesson 7.8."""
     return [{"document": document["id"], "version": document["version"], "position": position,
              "hash": hashlib.sha256(f"{EMBEDDING_MODEL}\n{text}".encode()).hexdigest(),
              "valid_from": document["valid_from"], "groups": tuple(sorted(document["groups"])), "text": text}
@@ -167,7 +167,7 @@ READING = {sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_FUNCTION, 
 
 
 def run_readonly(path, sql, question="", max_rows=50, max_ticks=1000):
-    """The function of lesson 7.9, section 7. New: a log, and an error when the answer is cut off."""
+    """The function of lesson 7.14, section 7. New: a log, and an error when the answer is cut off."""
     entry = {"question": question, "sql": sql, "result": "refused"}
     db = sqlite3.connect(f"{Path(path).resolve().as_uri()}?mode=ro", uri=True)
     db.set_authorizer(lambda action, *_: sqlite3.SQLITE_OK if action in READING else sqlite3.SQLITE_DENY)

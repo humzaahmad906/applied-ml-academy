@@ -1,11 +1,11 @@
-"""Lesson 6.13: smaller attention. The two experiments in this file have not been run yet.
+"""Lesson 6.17: smaller attention. The two experiments in this file have not been run yet.
 
 python gqa_lab.py check                     # hand sums, GQA against SDPA, MLA absorbed against plain, windows
 python gqa_lab.py convert                   # project 1 models: mean-pool key-value heads, loss before and after
 python gqa_lab.py convert --uptrain 100     # the same, then a short extra training for every model, control included
 python gqa_lab.py window                    # project 1 models: loss with a sliding window added after training
 
-The experiments read the three models and val.npy saved by project 1 (lesson 6.11).
+The experiments read the three models and val.npy saved by project 1 (lesson 6.13).
 Nothing here is imported by other lessons.
 """
 import argparse

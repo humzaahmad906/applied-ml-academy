@@ -1,4 +1,4 @@
-"""Lesson 4.11b: explanations and fairness.
+"""Lesson 4.17: explanations and fairness.
 
 What was tried: the hand checks, and the whole lab once on its made-up data, on a CPU with scikit-learn 1.8.
 The numbers are not quoted in the lesson. The functions `with_shap` and `with_fairlearn` were not run,

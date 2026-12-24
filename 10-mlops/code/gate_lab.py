@@ -1,4 +1,4 @@
-"""Lesson 10.12: a gate that a new model must pass. It has not been run on the real data yet.
+"""Lesson 10.16: a gate that a new model must pass. It has not been run on the real data yet.
 
 Tried only on a small made-up shop: the functions work and the gate refuses planted faults.
 The experiment in main() needs the Online Retail II file from lesson 10.1.

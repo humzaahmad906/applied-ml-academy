@@ -1,4 +1,4 @@
-"""Not run in full for the lesson. Caches in plain Python: LRU, expiry, a crowd at one key, a restart (lesson 11.4).
+"""Not run in full for the lesson. Caches in plain Python: LRU, expiry, a crowd at one key, a restart (lesson 11.6).
 
 python cache_lab.py            # all five experiments, plain Python, no packages
 

@@ -87,7 +87,7 @@ def load_hotpot():
     return library, dev, test
 
 
-# ---------- 3. One search: BM25 and embeddings, joined with RRF as in lesson 7.8 ----------
+# ---------- 3. One search: BM25 and embeddings, joined with RRF as in lesson 7.13 ----------
 class Search:
     def __init__(self, library):
         from sentence_transformers import SentenceTransformer

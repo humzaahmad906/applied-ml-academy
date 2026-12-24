@@ -1,4 +1,4 @@
-"""Embeddings from scratch in NumPy, on the same 225 questions as lesson 7.4."""
+"""Embeddings from scratch in NumPy, on the same 225 questions as lesson 7.6."""
 import re
 import sys
 from collections import Counter

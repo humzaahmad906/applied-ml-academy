@@ -1,4 +1,4 @@
-# Lesson 10.14: small tests on pull requests, full training on main and at night, release by hand.
+# Lesson 10.18: small tests on pull requests, full training on main and at night, release by hand.
 # It has never been run. To use it, copy it to .github/workflows/model.yml.
 # It expects changes_lab.py in tools/, and your own modules shop.pipeline and shop.release.
 
@@ -84,7 +84,7 @@ jobs:
       group: training
     permissions:
       contents: read
-      id-token: write                           # ask GitHub for a signed note, lesson 9.12
+      id-token: write                           # ask GitHub for a signed note, lesson 9.15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

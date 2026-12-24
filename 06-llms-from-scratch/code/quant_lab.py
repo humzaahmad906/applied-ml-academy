@@ -1,11 +1,11 @@
-"""Lesson 6.21: quantised inference. The lab in this file has not been run on a trained model yet.
+"""Lesson 6.28: quantised inference. The lab in this file has not been run on a trained model yet.
 
     python quant_lab.py check
     python quant_lab.py sizes
     python quant_lab.py lab --model MODEL.pt --tokenizer ../data/tokenizer.json \
         --train ../data/TinyStories-train.txt --valid ../data/TinyStories-valid.txt
 
-MODEL.pt is a file written by save_model in train_lab.py (lesson 6.8).
+MODEL.pt is a file written by save_model in train_lab.py (lesson 6.10).
 
 Other lessons import quantize_weight, dequantize_weight and quantize_model from here.
 """

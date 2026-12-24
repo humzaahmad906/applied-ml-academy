@@ -1,4 +1,4 @@
-"""Draw images/13-what-each-mistake-does.svg for lesson 7.13, from the saved runs in results/sft_runs/.
+"""Draw images/what-each-mistake-does.svg for lesson 7.29, from the saved runs in results/sft_runs/.
 
 Run from code/: python figure_13_what_each_mistake_does.py OUT.svg
 Needs matplotlib and datasets. The test questions are not in the repo: load_rows() downloads the dataset.

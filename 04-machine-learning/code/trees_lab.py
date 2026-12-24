@@ -1,4 +1,4 @@
-"""Lesson 4.8: trees and forests. This script has not been run yet.
+"""Lesson 4.9: trees and forests. This script has not been run yet.
 
 Run from the code/ folder:  python trees_lab.py
 Needs numpy and scikit-learn. The data is generated, so the true answer is known.

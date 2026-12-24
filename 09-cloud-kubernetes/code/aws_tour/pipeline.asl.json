@@ -1,5 +1,5 @@
 {
-  "Comment": "Lesson 9.26b: one file in, one table row per ticket out",
+  "Comment": "Lesson 9.33: one file in, one table row per ticket out",
   "QueryLanguage": "JSONata",
   "StartAt": "ReadFile",
   "TimeoutSeconds": 1800,

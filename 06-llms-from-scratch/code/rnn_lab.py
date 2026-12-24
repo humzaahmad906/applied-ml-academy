@@ -1,9 +1,9 @@
-"""Lesson 6.14: recurrent networks and the LSTM. The experiments in this file have not been run yet.
+"""Lesson 6.34: recurrent networks and the LSTM. The experiments in this file have not been run yet.
 
 python rnn_lab.py check       # the hand sums, and our cells against nn.RNN and nn.LSTM
 python rnn_lab.py gradients   # how much of the gradient survives, by distance, before training
 python rnn_lab.py recall      # remember the first symbol of a sequence, at growing distance
-python rnn_lab.py stories     # RNN, LSTM and transformer on TinyStories, as in lesson 6.8
+python rnn_lab.py stories     # RNN, LSTM and transformer on TinyStories, as in lesson 6.10
 """
 import argparse
 import logging
@@ -219,7 +219,7 @@ class RecurrentLM(nn.Module):
 
 
 def stories(args):
-    """The same tokens, data and loop as lesson 6.8 (train_lab.py), for three kinds of model."""
+    """The same tokens, data and loop as lesson 6.10 (train_lab.py), for three kinds of model."""
     from bigram_lab import ALPHAS, bigram_perplexity
     from block_lab import Config, TinyLM
     from train_lab import evaluate, load_ids, load_tokenizer, train

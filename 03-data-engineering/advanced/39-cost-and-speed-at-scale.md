@@ -200,12 +200,12 @@ So a clean-up needs something that stays. Four guards, from cheap to strict:
 
 1. **Show the cost** next to each scheduled query, in a list that its owner sees. Most waste is made by people who do not know.
 2. **An owner for every large table and every schedule.** No owner, no schedule.
-3. **A warning per team** when a day costs much more than usual. Lesson [9.15](../../09-cloud-kubernetes/15-cloud-bills.md) builds the rule.
+3. **A warning per team** when a day costs much more than usual. Lesson [9.28](../../09-cloud-kubernetes/advanced/28-cloud-bills.md) builds the rule.
 4. **A limit per query and per day.** In BigQuery, a query with a [maximum of bytes billed](https://docs.cloud.google.com/bigquery/docs/best-practices-costs) that would read more fails without a charge. A [custom quota](https://docs.cloud.google.com/bigquery/docs/custom-quotas) limits a project, or each user, per day. The default for a project is 200 TiB a day. At our price that is 1,250 dollars, so do not wait for it to save you. In Snowflake, a [resource monitor](https://docs.snowflake.com/en/user-guide/resource-monitors) can warn or suspend a warehouse. (Pages read on 24 December 2026.)
 
 A limit is a machine that says no at the worst moment. Give people and scheduled jobs different limits, or an analyst's experiment on the 31st stops the month-end report. In BigQuery that takes two projects, because the user quota is the same for everybody in a project.
 
-And growth alone is not waste. If the shop sells three times as much and the bill doubles, each order became cheaper. Divide by orders before you worry (lesson [11.17](../../11-system-design/17-unit-cost.md)).
+And growth alone is not waste. If the shop sells three times as much and the bill doubles, each order became cheaper. Divide by orders before you worry (lesson [11.21](../../11-system-design/intermediate/21-unit-cost.md)).
 
 ## 9. When to stop, and when to do nothing
 

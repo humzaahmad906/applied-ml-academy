@@ -1,4 +1,4 @@
-"""Lab for lesson 9.17. Tried only on small toy settings to check the code.
+"""Lab for lesson 9.19. Tried only on small toy settings to check the code.
 
     python reconcile_lab.py
 

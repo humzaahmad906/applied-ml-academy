@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >
-  Lesson 9.26b. A file arrives, a workflow reads it, a hosted model labels each row, a table keeps
+  Lesson 9.33. A file arrives, a workflow reads it, a hosted model labels each row, a table keeps
   the result. Never deployed by its author: read the change set before you run it.
 
 Parameters:

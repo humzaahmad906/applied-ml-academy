@@ -1,4 +1,4 @@
-"""Lesson 6.6: the transformer block. The experiment in this file has not been run yet.
+"""Lesson 6.8: the transformer block. The experiment in this file has not been run yet.
 
 python block_lab.py check    # hand sums, parameter counts, causality, cache, and a comparison with Llama
 python block_lab.py signal   # gradient size at each depth, before any training
@@ -110,7 +110,7 @@ def rope_tables(d_head, ctx, theta):
 
 
 def rotate(x, cos, sin):
-    """Turn each neighbouring pair of x [B, heads, T, d_head] by the angle of its position (lesson 6.5)."""
+    """Turn each neighbouring pair of x [B, heads, T, d_head] by the angle of its position (lesson 6.7)."""
     a, b = x[..., 0::2].float(), x[..., 1::2].float()
     return torch.stack((a * cos - b * sin, a * sin + b * cos), dim=-1).flatten(-2).to(x.dtype)
 
@@ -136,7 +136,7 @@ class Attention(nn.Module):
         present = (k, v)
 
         repeat = self.cfg.n_heads // self.cfg.n_kv_heads
-        if repeat > 1:                                                      # GQA, lesson 6.13
+        if repeat > 1:                                                      # GQA, lesson 6.17
             k, v = k.repeat_interleave(repeat, dim=1), v.repeat_interleave(repeat, dim=1)
 
         total = k.shape[2]

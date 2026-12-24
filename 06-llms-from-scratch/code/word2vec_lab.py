@@ -1,4 +1,4 @@
-"""Lesson 6.3b, word vectors. The sums of the lesson and a tiny made-up language were checked on a CPU.
+"""Lesson 6.5, word vectors. The sums of the lesson and a tiny made-up language were checked on a CPU.
 The full lab on TinyStories has not been run yet.
 
     python word2vec_lab.py check                                 # hand sums and a toy language, no data needed

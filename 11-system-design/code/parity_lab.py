@@ -1,4 +1,4 @@
-"""Lesson 11.20: compare an old and a new system, group by group, before a move.
+"""Lesson 11.22: compare an old and a new system, group by group, before a move.
 
 The full script has not been run yet. The small functions were checked on toy
 input only: the counts worked by hand in the lesson. The `power` command was
@@ -24,7 +24,7 @@ log = logging.getLogger(__name__)
 def paired_range(broke, fixed, n):
     """Change in the share of right decisions, with a 95% range.
 
-    The formula of lesson 7.19: half an example is added to each of the four
+    The formula of lesson 7.36: half an example is added to each of the four
     cells, so that "nothing changed" does not give a range of zero width.
     """
     b, c, m = broke + 0.5, fixed + 0.5, n + 2

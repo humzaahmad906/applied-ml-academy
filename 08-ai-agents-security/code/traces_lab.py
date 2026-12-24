@@ -1,4 +1,4 @@
-"""Reading traces and replaying them, from lesson 8.14. The scripted parts were tried once; no part has been run with a real model yet.
+"""Reading traces and replaying them, from lesson 8.8. The scripted parts were tried once; no part has been run with a real model yet.
 
 python traces_lab.py                       # list the 20 broken traces, without their causes
 python traces_lab.py --show 7              # read one trace

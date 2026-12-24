@@ -1,4 +1,4 @@
-"""Tests for project 9.16. They ran on a laptop with toy models; nothing here needs a cloud.
+"""Tests for project 9.18. They ran on a laptop with toy models; nothing here needs a cloud.
 
     python -m pytest test_batch.py -v
 """

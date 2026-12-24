@@ -1,4 +1,4 @@
-"""Lab for lesson 9.8. Not run yet as a whole: only its functions were checked on toy inputs.
+"""Lab for lesson 9.9. Not run yet as a whole: only its functions were checked on toy inputs.
 
     python spot_lab.py
 

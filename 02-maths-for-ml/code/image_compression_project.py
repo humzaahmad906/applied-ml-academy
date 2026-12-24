@@ -1,6 +1,6 @@
 """Project 1: compress a photo with the SVD and compare it with JPEG. Not run on the photos yet.
 
-Lesson 2.10. Needs numpy, scikit-learn and Pillow.
+Lesson 2.27. Needs numpy, scikit-learn and Pillow.
 Usage:
   python image_compression_project.py check
   python image_compression_project.py grey

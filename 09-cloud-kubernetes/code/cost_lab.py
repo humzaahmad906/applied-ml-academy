@@ -1,4 +1,4 @@
-"""Lab for lesson 9.15. Not run yet as a whole: only its functions were checked on toy inputs.
+"""Lab for lesson 9.28. Not run yet as a whole: only its functions were checked on toy inputs.
 
     python cost_lab.py                          the worked examples from the lesson
     python cost_lab.py --template design.json   write an empty price form for three clouds

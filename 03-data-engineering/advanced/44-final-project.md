@@ -232,7 +232,7 @@ To see it work, let `rows_at_order_time` count every earlier order that was *eve
 
 The test has a blind spot. If you add `status`, it reports nothing, because the source keeps only the newest value and both builds read the same one. No test finds a leak in a column that has no history. City has a smaller gap: a move has a date but no time, so we cannot order it against an order on the same day.
 
-Course 4 takes over here, with lesson 4.2 (Splits and leakage). Course 10 does the same for a model in use, in lesson 10.9 (The join that must not see the future).
+Course 4 takes over here, with lesson 4.3 (Splits and leakage). Course 10 does the same for a model in use, in lesson 10.13 (The join that must not see the future).
 
 ## 11. Something breaks
 
@@ -341,4 +341,4 @@ For line 16, give someone the folder and stay silent. Each question is a missing
 - Removing a person includes the source, old snapshots and unused pages.
 - A fast number is worth its cost only if someone acts on it in time.
 
-This is the end of the course. You can design a data system, defend it with your own numbers, and repair it when it breaks. Course 4 starts from here, with lesson 4.1 (What a model has to beat).
+This is the end of the course. You can design a data system, defend it with your own numbers, and repair it when it breaks. Course 4 starts from here, with lesson 4.2 (What a model has to beat).

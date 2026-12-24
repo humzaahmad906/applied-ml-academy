@@ -1,4 +1,4 @@
-"""Lesson 6.8, the training loop. This script has not been run as a whole yet.
+"""Lesson 6.10, the training loop. This script has not been run as a whole yet.
 
     python train_lab.py check                # small tests, no data needed
     python train_lab.py --data-dir ../data      # model against bigram, three seeds
@@ -131,7 +131,7 @@ def read_stories(path, megabytes):
 
 
 def load_tokenizer(data_dir, vocab_size=4096):
-    """The tokenizer of lesson 6.2. If it is not there, train one on 10 MB."""
+    """The tokenizer of lesson 6.3. If it is not there, train one on 10 MB."""
     import tokenizer_lab
     path = Path(data_dir) / "tokenizer.json"
     if not path.exists():

@@ -26,7 +26,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CODE = HERE.parent
 sys.path[:0] = [str(CODE / "model_service"), str(CODE / "project_k8s")]
-from load import BODY, summary  # noqa: E402  the counting from project 9.23
+from load import BODY, summary  # noqa: E402  the counting from project 9.27
 
 RATE, SECONDS = 20, 300
 LOCAL_PORT = 18090

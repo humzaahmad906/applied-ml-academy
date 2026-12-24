@@ -203,7 +203,7 @@ and is now $200 / 5 = 40$. The data looks calmer than it is, and we claim five v
 
 It is also a claim that the missing rows are like the others, and often they are not. If the shop's till fails when an order is large, the missing totals are the large ones, and any average of the rest is too low. So before dropping or filling, compare rows with and without the value. If the two groups differ, the gap itself is information.
 
-Filling values for a model has its own rules: see lesson 4.5 (Preparing features).
+Filling values for a model has its own rules: see lesson 4.6 (Preparing features).
 
 ## 8. The pipeline: nothing disappears
 

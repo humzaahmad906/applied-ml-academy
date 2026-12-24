@@ -85,7 +85,7 @@ So promise the end, and measure the end. The [SRE workbook](https://sre.google/w
 
 ## 4. What may ring a phone
 
-Lesson [10.22](../../10-mlops/22-alarms.md) works out why people stop reading alarms. For data, two events deserve a phone:
+Lesson [10.26](../../10-mlops/intermediate/26-alarms.md) works out why people stop reading alarms. For data, two events deserve a phone:
 
 1. a promise is about to be broken, while there is still time to act
 2. something wrong has been **published**
@@ -219,7 +219,7 @@ If a line changes that you did not expect, stop. Either there is a second fault,
 
 ## 9. The review
 
-Within a few days, write one page. Lesson [10.24](../../10-mlops/24-incidents.md) shows a full one for a model. It carries [no blame](https://sre.google/sre-book/postmortem-culture/), because people who expect punishment stop telling you what happened. Four parts are enough.
+Within a few days, write one page. Lesson [10.28](../../10-mlops/intermediate/28-incidents.md) shows a full one for a model. It carries [no blame](https://sre.google/sre-book/postmortem-culture/), because people who expect punishment stop telling you what happened. Four parts are enough.
 
 **What readers saw.** A page 21.6% too low, on six mornings. One forecast. One letter not sent.
 
@@ -345,4 +345,4 @@ Readers have the old one in their files. With both, they can find it and replace
 - Google, [Data Processing Pipelines](https://sre.google/workbook/data-processing/) in the SRE workbook. Freshness, correctness and measuring from end to end.
 - Google, [Implementing SLOs](https://sre.google/workbook/implementing-slos/). The error budget, and what to agree on for the day it is gone.
 - Google, [Postmortem Culture](https://sre.google/sre-book/postmortem-culture/). How to write a review that people are not afraid of.
-- Lesson [11.21](../../11-system-design/21-reading-failures.md) reads the public reports of four large failures.
+- Lesson [11.23](../../11-system-design/intermediate/23-reading-failures.md) reads the public reports of four large failures.

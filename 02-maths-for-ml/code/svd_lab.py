@@ -1,9 +1,9 @@
-"""This script has not been run yet as a whole. Lesson 2.8: SVD from scratch and the best small copy.
+"""This script has not been run yet as a whole. Lesson 2.25: SVD from scratch and the best small copy.
 
 Usage: python svd_lab.py
 Needs: numpy
 
-Lesson 2.10 imports truncate and rebuild.
+Lesson 2.27 imports truncate and rebuild.
 """
 import math
 

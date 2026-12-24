@@ -1,4 +1,4 @@
-"""Lab for lesson 5.4. This script has not been run yet.
+"""Lab for lesson 5.15. This script has not been run yet.
 
 Four optimisers from scratch, a warm-up and cosine schedule, and a fair race
 between the optimisers on a small spiral classifier. NumPy only, no downloads.

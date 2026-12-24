@@ -1,4 +1,4 @@
-"""Lesson 4.5. Scaling, encoding, missing values and target encoding. Not run yet.
+"""Lesson 4.6. Scaling, encoding, missing values and target encoding. Not run yet.
 
 python features_lab.py                                        # the hand examples, no data needed
 python features_lab.py --bank data/bank-additional-full.csv   # adds the Bank Marketing lab

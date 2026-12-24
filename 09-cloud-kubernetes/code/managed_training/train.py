@@ -58,6 +58,6 @@ def main(argv=None):
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    # Process 1 must handle SIGTERM itself (lesson 9.6). Checkpoints are already on disk.
+    # Process 1 must handle SIGTERM itself (lesson 9.7). Checkpoints are already on disk.
     signal.signal(signal.SIGTERM, lambda signum, frame: sys.exit(128 + signum))
     main()

@@ -1,4 +1,4 @@
-"""STOP. Do not open this file until your report is finished. It holds the answers of lesson 4.28.
+"""STOP. Do not open this file until your report is finished. It holds the answers of lesson 4.40.
 
 Not run yet as part of the project. world.py imports it to build the shop.
 """

@@ -1,4 +1,4 @@
-"""Not run yet: no experiment in this file has been run, so lesson 7.11 states no results from it.
+"""Not run yet: no experiment in this file has been run, so lesson 7.15 states no results from it.
 
 Test a RAG system in parts: search, context, answer, faithfulness, and a gate for changes.
 
@@ -110,7 +110,7 @@ def first_words(text, n):
 
 def systems(docs):
     """name -> (search engine, words kept from each passage, prompt)"""
-    good, bad = BM25(docs), CountOverlap(docs)              # CountOverlap is the word counter from lesson 7.4
+    good, bad = BM25(docs), CountOverlap(docs)              # CountOverlap is the word counter from lesson 7.6
     return {"working": (good, None, build_prompt),
             "worse search": (bad, None, build_prompt),
             "cut context": (good, 40, build_prompt),
@@ -324,7 +324,7 @@ def read_labels(path):
 
 
 def agreement(first, second, seed=0, rounds=5000):
-    """Agreement, kappa with a bootstrap range, and the two rates from lesson 7.3. `first` is the reference."""
+    """Agreement, kappa with a bootstrap range, and the two rates from lesson 7.5. `first` is the reference."""
     keys = sorted(first.keys() & second.keys())
     a, b = (np.array([d[k] for k in keys], int) for d in (first, second))
     n, good, bad = len(keys), int(a.sum()), int((1 - a).sum())

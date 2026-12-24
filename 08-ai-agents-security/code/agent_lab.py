@@ -1,4 +1,4 @@
-"""The agent loop from lesson 8.1. The scripted checks were tried once; no part has been run with a real model yet.
+"""The agent loop from lesson 8.2. The scripted checks were tried once; no part has been run with a real model yet.
 
 python agent_lab.py                          # the loop's own tests, with a scripted model: no key, no cost
 python agent_lab.py --real NAME              # ten shop requests with a real model: costs money on a paid service

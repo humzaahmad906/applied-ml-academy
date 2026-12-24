@@ -1,4 +1,4 @@
-"""Routing, a DNS cache and a connection probe (lesson 9.3). The labs in this script have not been run yet.
+"""Routing, a DNS cache and a connection probe (lesson 9.4). The labs in this script have not been run yet.
 
     python code/network_lab.py route                          # our routing against ipaddress
     python code/network_lab.py probe 10.0.1.77 8000           # name the layer that fails

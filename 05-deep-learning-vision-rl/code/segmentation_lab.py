@@ -1,4 +1,4 @@
-"""Lesson 5.19: segmentation with a U-Net. This script has not been run yet.
+"""Lesson 5.24: segmentation with a U-Net. This script has not been run yet.
 
     python segmentation_lab.py --check        # hand sums, no data needed
     python segmentation_lab.py --quick        # small subset, one seed

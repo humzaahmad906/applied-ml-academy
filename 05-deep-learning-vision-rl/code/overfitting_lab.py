@@ -8,7 +8,7 @@ Dropout and early stopping from scratch, then a comparison: four remedies on
     python overfitting_lab.py --quick           one seed and few epochs, to see that it works
     python overfitting_lab.py                   the full comparison
 
-Needs torch, torchvision and numpy. Uses training_lab.py from lesson 5.9.
+Needs torch, torchvision and numpy. Uses training_lab.py from lesson 5.6.
 """
 
 import argparse

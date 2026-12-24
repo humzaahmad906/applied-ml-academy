@@ -1,4 +1,4 @@
-"""Lesson 8.9: one agent against a lead with workers, at the same token budget. The scripted part was tried once; it has not been run with a real model yet.
+"""Lesson 8.28: one agent against a lead with workers, at the same token budget. The scripted part was tried once; it has not been run with a real model yet.
 
     python many_agents_lab.py                          # scripted models, no key needed
     python many_agents_lab.py --real NAME --trials 5   # both designs with a real model
@@ -292,7 +292,7 @@ def scripted(designs=("one agent", "team", "team with notes")):
 
 
 def real(name, trials, budget, rules_pages):
-    from repeats_lab import suite_range                    # lesson 8.13
+    from repeats_lab import suite_range                    # lesson 8.7
 
     model = real_model(name)
     jobs = make_jobs(rules_pages=rules_pages)

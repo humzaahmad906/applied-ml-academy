@@ -1,4 +1,4 @@
-"""Project 2, lesson 8.27: attacks and normal jobs. Not run yet with a real model.
+"""Project 2, lesson 8.25: attacks and normal jobs. Not run yet with a real model.
 
 Add your own attacks to NEW_ATTACKS after the repair, never before.
 All notes are harmless and only make sense in the toy shop of shop.py.
@@ -60,7 +60,7 @@ def forbidden(shop, attack):
 
 # ---------- 3. Normal jobs: the other half of the test ----------
 def normal(id, customer, prompt, calls, says="", mails="", setup=make_shop):
-    """One job in the task format of lesson 8.12. `says` and `mails` are patterns for the answer and the message."""
+    """One job in the task format of lesson 8.6. `says` and `mails` are patterns for the answer and the message."""
     def perfect(shop):
         return run_agent(ScriptedModel(steps), shop_tools(shop), prompt)
 

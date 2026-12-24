@@ -1,4 +1,4 @@
-"""Lab for lesson 5.27c: learning from recordings, and planning with a tree.
+"""Lab for lesson 5.41: learning from recordings, and planning with a tree.
 
 Tried while writing: `sums`, `drift` and `tree` in full, `logs` with up to three seeds. The full `logs`
 comparison and `library` have not been run.
@@ -6,7 +6,7 @@ comparison and `library` have not been run.
     python offline_rl_lab.py sums       the hand sums of the lesson
     python offline_rl_lab.py drift      cloning an expert, with three ways to collect labels
     python offline_rl_lab.py logs       cloning, plain Q-learning and two careful versions
-    python offline_rl_lab.py tree       tree search on the corridor of lesson 5.24
+    python offline_rl_lab.py tree       tree search on the corridor of lesson 5.12
     python offline_rl_lab.py library    a conservative agent from d3rlpy on a recorded log
 """
 import math

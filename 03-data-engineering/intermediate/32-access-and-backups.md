@@ -18,7 +18,7 @@ By the end you will be able to:
 
 **You need:** lessons [3.6](../beginner/06-writing-and-transactions.md), [3.21](21-write-ahead-log-and-isolation.md) and [3.24](24-data-quality-and-contracts.md). **Time:** about 2.5 hours with the lab.
 
-The code is in [`code/access_lab.py`](../code/access_lab.py). It needs only Python. Access to cloud services is lesson [9.9](../../09-cloud-kubernetes/09-identity.md). Here we stay inside the database, with Postgres as the example. We read its manual (version 19) on 23 December 2026 and did not run the commands.
+The code is in [`code/access_lab.py`](../code/access_lab.py). It needs only Python. Access to cloud services is lesson [9.10](../../09-cloud-kubernetes/beginner/10-identity.md). Here we stay inside the database, with Postgres as the example. We read its manual (version 19) on 23 December 2026 and did not run the commands.
 
 ## 1. Roles: name the job, not the person
 
@@ -104,7 +104,7 @@ SELECT * FROM orders;                       -- now only shop 2
 COMMIT;
 ```
 
-The `true` matters. Programs share a small pool of connections. A setting that outlives the transaction is still there when the next shop gets the same connection. If somebody forgets the setting, the query fails with an error, which is the better failure. (Lesson [8.22](../../08-ai-agents-security/22-permissions-and-approval.md) limits an agent in the same way.)
+The `true` matters. Programs share a small pool of connections. A setting that outlives the transaction is still there when the next shop gets the same connection. If somebody forgets the setting, the query fails with an error, which is the better failure. (Lesson [8.21](../../08-ai-agents-security/intermediate/21-permissions-and-approval.md) limits an agent in the same way.)
 
 ### Where it leaks
 
@@ -153,7 +153,7 @@ The repair is a hash with a secret key, called an **HMAC**:
 hmac.new(key, phone.encode(), hashlib.sha256).hexdigest()
 ```
 
-Without the key, the list cannot be made. So the key must not lie beside the data or in the code (lesson [9.12](../../09-cloud-kubernetes/12-secrets-and-keys.md)). The other way is a random code for each person and a small, well-guarded table that links the two.
+Without the key, the list cannot be made. So the key must not lie beside the data or in the code (lesson [9.15](../../09-cloud-kubernetes/intermediate/15-secrets-and-keys.md)). The other way is a random code for each person and a small, well-guarded table that links the two.
 
 ### Who is it anyway?
 
@@ -170,7 +170,7 @@ Even perfect codes leave the other columns. Six people without names:
 
 By town alone, each group has 3 people. By town and birth year, the groups have 2, 1, 2 and 1. So two people stand alone. A neighbour who knows "York, born 1991" now also knows the plan. With all three columns, *everybody* is alone.
 
-So count the smallest group before you hand out a table, and use ten-year steps or whole regions if it is too small. Even that is no proof: if all people in a group have the same plan, the group gives it away. A promise you can prove is in lesson [8.24](../../08-ai-agents-security/24-privacy.md).
+So count the smallest group before you hand out a table, and use ten-year steps or whole regions if it is too small. Even that is no proof: if all people in a group have the same plan, the group gives it away. A promise you can prove is in lesson [8.33](../../08-ai-agents-security/advanced/33-privacy.md).
 
 The law draws the same line. In the GDPR, [recital 26](https://gdpr-info.eu/recitals/no-26/) says that data which can be linked to a person with additional information is still personal data. Ask a lawyer what applies to you.
 
@@ -264,7 +264,7 @@ The steps are from the manual's page on [continuous archiving](https://www.postg
 
 **Deleted people come back.** You erased a customer on Monday, and on Friday you restore Sunday. The person is there again. Keep a list of erased customer numbers outside the database, and run it again after each restore. And let old backups expire.
 
-**Losing a whole region** is lesson [9.25b](../../09-cloud-kubernetes/25b-losing-a-region.md).
+**Losing a whole region** is lesson [9.39](../../09-cloud-kubernetes/advanced/39-losing-a-region.md).
 
 ## 7. Only a restore counts
 
@@ -284,7 +284,7 @@ The last useful check is the **control total** of lesson 3.24. At a fixed time e
 
 There is a trap in the fourth line. If row policies apply to the backup role, it could save one shop only, and the file looks perfect. By default `pg_dump` [stops with an error](https://www.postgresql.org/docs/current/app-pgdump.html) in this case. Do not switch that off.
 
-Make the test a job, not an intention: each week, restore the newest backup to an empty machine, run the checks, write down the minutes it took, and delete the machine. Those minutes are your real recovery time. Lesson [10.24](../../10-mlops/24-incidents.md) does the same drill for a model.
+Make the test a job, not an intention: each week, restore the newest backup to an empty machine, run the checks, write down the minutes it took, and delete the machine. Those minutes are your real recovery time. Lesson [10.28](../../10-mlops/intermediate/28-incidents.md) does the same drill for a model.
 
 ## 8. The lab
 

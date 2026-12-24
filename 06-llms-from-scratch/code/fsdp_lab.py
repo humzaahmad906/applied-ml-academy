@@ -1,4 +1,4 @@
-"""Lesson 6.20: shard a model with FSDP2, save it in pieces, reload it elsewhere. This lab has not been run yet.
+"""Lesson 6.24: shard a model with FSDP2, save it in pieces, reload it elsewhere. This lab has not been run yet.
 
 torchrun --nproc_per_node=2 fsdp_lab.py save     # train, save, train on, write the reference
 torchrun --nproc_per_node=4 fsdp_lab.py resume   # another number of processes, same checkpoint

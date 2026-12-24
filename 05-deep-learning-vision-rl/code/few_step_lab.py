@@ -1,4 +1,4 @@
-"""Lesson 5.23b: flow matching, a transformer block for it, and drawing in one or a few steps.
+"""Lesson 5.39: flow matching, a transformer block for it, and drawing in one or a few steps.
 
 What was tried: `hand` passes, and `points --quick` was run on a CPU to see that the code
 works. The full `points` lab and `pictures` have not been run.
@@ -7,7 +7,7 @@ works. The full `points` lab and `pictures` have not been run.
     python few_step_lab.py points                # eight spots, three seeds, on a CPU
     python few_step_lab.py pictures "a red boot" # needs a graphics card and diffusers, large download
 
-Needs torch and numpy. It imports diffusion_lab.py of lesson 5.22, which needs torchvision for its
+Needs torch and numpy. It imports diffusion_lab.py of lesson 5.37, which needs torchvision for its
 own picture lab.
 """
 import argparse
@@ -56,7 +56,7 @@ def keep_known(x, original, noise, mask, t):
 # ---------- a diffusion transformer block ----------
 
 class DiTBlock(nn.Module):
-    """The block of lesson 5.20, steered by the time vector. At the start it changes nothing."""
+    """The block of lesson 5.25, steered by the time vector. At the start it changes nothing."""
 
     def __init__(self, dim, heads):
         super().__init__()
@@ -216,7 +216,7 @@ def hand():
     close("shifted time", shift_time(0.5, 3), 0.75)
     ab = 0.36
     t = math.sqrt(1 - ab) / (math.sqrt(ab) + math.sqrt(1 - ab))
-    close("level of lesson 5.22 as a time", t, 0.571)
+    close("level of lesson 5.37 as a time", t, 0.571)
     close("video tokens", 21 * 30 * 52, 32760)
 
     torch.manual_seed(0)

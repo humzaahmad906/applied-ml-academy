@@ -1,4 +1,4 @@
-"""Lab for lesson 9.25. The simulation was checked on toy traffic only; "ask" was never sent to a real endpoint.
+"""Lab for lesson 9.31. The simulation was checked on toy traffic only; "ask" was never sent to a real endpoint.
 
     python endpoint_lab.py                      four shapes, three kinds of traffic
     python endpoint_lab.py --instances 3        more machines behind the online endpoint

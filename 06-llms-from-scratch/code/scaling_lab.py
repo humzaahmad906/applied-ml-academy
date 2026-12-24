@@ -1,4 +1,4 @@
-"""Lesson 6.18: scaling laws. The experiment in this file has not been run yet; only `check` was tried.
+"""Lesson 6.21: scaling laws. The experiment in this file has not been run yet; only `check` was tried.
 
 From the code/ folder:
     python scaling_lab.py check                 # hand sums, and the fitters on data with a known answer

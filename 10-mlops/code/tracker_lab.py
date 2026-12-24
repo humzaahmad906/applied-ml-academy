@@ -1,4 +1,4 @@
-"""Lab for lesson 10.3: a run tracker, and what picking the best of many runs does to a score.
+"""Lab for lesson 10.4: a run tracker, and what picking the best of many runs does to a score.
 
 Not run on the real workbook yet. Tracker, search and luck were tried on the invented shop
 (--toy). The MLflow part has not been run, it follows the MLflow documentation.

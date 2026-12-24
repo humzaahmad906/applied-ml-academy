@@ -491,7 +491,7 @@ def toy(worlds=50):
         ax.spines[["top", "right"]].set_visible(False)
     axes[0].legend(frameon=False, fontsize=8)
     fig.tight_layout()
-    fig.savefig(HERE.parent / "images" / "17-dpo-beta.svg")
+    fig.savefig(HERE.parent / "images" / "dpo-beta.svg")
 
 
 # --- the report -------------------------------------------------------------

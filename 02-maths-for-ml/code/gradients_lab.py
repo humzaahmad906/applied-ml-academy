@@ -1,4 +1,4 @@
-"""Lesson 2.13, gradients. This script has not been run yet.
+"""Lesson 2.7, gradients. This script has not been run yet.
 
 Usage: python gradients_lab.py
 Needs only NumPy. Importing this file runs nothing.

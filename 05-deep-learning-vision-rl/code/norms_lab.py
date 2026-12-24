@@ -1,8 +1,8 @@
-"""Normalisation layers from scratch, for lesson 5.6. This script has not been run yet, so the lesson quotes no results.
+"""Normalisation layers from scratch, for lesson 5.17. This script has not been run yet, so the lesson quotes no results.
 
 python norms_lab.py check     the hand sums, and our three layers against torch.nn (seconds, no data)
 python norms_lab.py           check, then four networks at batch sizes 2, 16 and 128.
-                              Downloads Fashion-MNIST through lesson 5.9's training_lab.py.
+                              Downloads Fashion-MNIST through lesson 5.6's training_lab.py.
 """
 import copy
 import math

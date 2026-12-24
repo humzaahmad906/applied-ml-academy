@@ -136,7 +136,7 @@ def last_word(row):
 
 
 def write_log(user, question, reply, **facts):
-    secret = os.environ["LOG_SECRET"].encode()                  # a key kept outside the log, see lesson 7.27
+    secret = os.environ["LOG_SECRET"].encode()                  # a key kept outside the log, see lesson 7.20
     RESULTS.mkdir(exist_ok=True)
     with open(RESULTS / "log.jsonl", "a") as f:
         f.write(log_record(user, question, reply, secret, version=VERSION, **facts) + "\n")

@@ -1,9 +1,9 @@
-"""Not run yet with measured values. The cost sum of lesson 7.20. The settings are examples: put in your own.
+"""Not run yet with measured values. The cost sum of lesson 7.39. The settings are examples: put in your own.
 
 python cost.py        (no model needed)
 """
 
-READ, WRITE, CACHED = 0.30, 1.20, 0.006     # dollars per million tokens, the DeepSeek V4.1 Flash row of lesson 7.26
+READ, WRITE, CACHED = 0.30, 1.20, 0.006     # dollars per million tokens, the DeepSeek V4.1 Flash row of lesson 7.18
 LONG, REUSED, WRITTEN = 1200, 1100, 25      # tokens in the long prompt, the part that never changes, the answer
 GPU_HOUR, PER_SECOND, BUSY = 0.80, 20, 0.25     # example: rent, requests a second when busy, share of time busy
 LABEL_HOURS, LABEL_WAGE = 4.8, 25           # example: 288 messages at one minute each

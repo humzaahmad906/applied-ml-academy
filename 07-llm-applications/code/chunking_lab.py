@@ -151,7 +151,7 @@ def positions(text, answer):
 
 # ---------- 3. Search the pieces, hand over exactly BUDGET tokens, look for the answer ----------
 def by_keywords(texts):
-    engine = BM25(dict(enumerate(texts)))          # lesson 7.4
+    engine = BM25(dict(enumerate(texts)))          # lesson 7.6
     return lambda question: [i for i, _ in engine.search(question, len(texts))]
 
 
@@ -160,7 +160,7 @@ def by_luck(texts, rng=np.random.default_rng(0)):
 
 
 def by_meaning(model):
-    def index(texts):                              # lesson 7.5
+    def index(texts):                              # lesson 7.7
         vectors = model.encode(texts, normalize_embeddings=True)
         return lambda q: np.argsort(-(vectors @ model.encode(q, normalize_embeddings=True)), kind="stable").tolist()
     return index
@@ -413,7 +413,7 @@ def draw(unfair, fair, folder):
     axes[0].set_ylim(0, 1)
     axes[1].legend(frameon=False)
     fig.tight_layout()
-    fig.savefig(folder / "07-fair-budget.svg")
+    fig.savefig(folder / "fair-budget.svg")
 
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.8))
     for ax, title in zip(axes, ("Left edge to right edge", "Column by column")):
@@ -430,7 +430,7 @@ def draw(unfair, fair, folder):
         axes[1].annotate("", (x, 0.06), (x, 0.94), arrowprops=arrow)
     axes[1].annotate("", (0.73, 0.94), (0.27, 0.06), arrowprops=dict(arrow, linestyle="dashed"))
     fig.tight_layout()
-    fig.savefig(folder / "07-reading-order.svg")
+    fig.savefig(folder / "reading-order.svg")
 
 
 # ---------- 7. The experiments ----------

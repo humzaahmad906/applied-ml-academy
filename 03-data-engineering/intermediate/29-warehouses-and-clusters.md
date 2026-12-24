@@ -299,7 +299,7 @@ Only 16 of those 112 minutes are work. If nobody sets the sleep, it runs all day
 
 **Redshift adds one idea.** You can do the shuffle *before* the query, when the table is loaded. With [`DISTSTYLE KEY`](https://docs.aws.amazon.com/redshift/latest/dg/c_choosing_dist_sort.html), rows with the same key always sit on the same machine, so two big tables that share that key join without moving. `ALL` stores a full copy of a table on every machine, which is a broadcast paid in advance. Each table has only one such key, and a hot key makes one machine full for good. The default, `AUTO`, chooses for you.
 
-**Which one?** Usually the one where your data and your team already are. Athena suits rare questions about files in S3, because nothing runs in between. A warehouse paid by time suits steady work all day. Compare them on ten of your own queries, not on a public benchmark. The cloud lessons of course 9 show the AWS and Google ones in use: [9.26b](../../09-cloud-kubernetes/26b-aws-for-ml.md) and [9.26d](../../09-cloud-kubernetes/26d-google-cloud-for-ml.md).
+**Which one?** Usually the one where your data and your team already are. Athena suits rare questions about files in S3, because nothing runs in between. A warehouse paid by time suits steady work all day. Compare them on ten of your own queries, not on a public benchmark. The cloud lessons of course 9 show the AWS and Google ones in use: [9.33](../../09-cloud-kubernetes/advanced/33-aws-for-ml.md) and [9.35](../../09-cloud-kubernetes/advanced/35-google-cloud-for-ml.md).
 
 ## 10. One machine or a cluster?
 
@@ -315,7 +315,7 @@ Then all 1,024 nights must be computed again. That is $1{,}024 \times 60 = 61{,}
 
 There is a third choice. The nights are independent, so ten separate machines can each take 102 or 103 of them and run the same simple program, with no shuffle. **If a job splits into parts that never need each other's rows, you need many machines, but not a cluster.**
 
-A cluster earns its place when the big step is itself a shuffle: joining two huge tables, or removing duplicates over the full history. Which platform to buy belongs to lesson 11.18 (Build or buy).
+A cluster earns its place when the big step is itself a shuffle: joining two huge tables, or removing duplicates over the full history. Which platform to buy belongs to lesson 11.26 (Build or buy).
 
 ## 11. Where it breaks
 

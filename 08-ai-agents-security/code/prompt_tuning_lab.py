@@ -1,4 +1,4 @@
-"""Prompt tuning from lesson 8.16. It has not been run yet with a real model; only the scripted part was tried on toy input.
+"""Prompt tuning from lesson 8.31. It has not been run yet with a real model; only the scripted part was tried on toy input.
 
 python prompt_tuning_lab.py                                  # scripted clerk and scripted editor: no key, no cost
 python prompt_tuning_lab.py --real NAME --editor NAME2       # costs money: read the printed number of runs first
@@ -332,8 +332,8 @@ def with_gepa(name, editor, train, choice, budget):
 
 # ---------- 9. The comparison ----------
 def report(prompts, make_model, test, runs):
-    from agent_eval_lab import run_trials                  # lesson 8.12
-    from repeats_lab import suite_range                    # lesson 8.13
+    from agent_eval_lab import run_trials                  # lesson 8.6
+    from repeats_lab import suite_range                    # lesson 8.7
 
     def rate(values):
         return sum(values) / len(values)

@@ -104,7 +104,7 @@ An **application database** stands behind a program such as a shop. You used one
 
 A **warehouse** is a database for questions. The data is copied into it, for example once a night. Now the report from the start of this lesson can run at noon, and no till waits for it. The price is that the warehouse is a little behind.
 
-A **lake** is a large, cheap folder. It takes the raw answers, the photos and the logs. The storage behind it is explained in [lesson 9.11](../../09-cloud-kubernetes/11-storage.md).
+A **lake** is a large, cheap folder. It takes the raw answers, the photos and the logs. The storage behind it is explained in [lesson 9.14](../../09-cloud-kubernetes/intermediate/14-storage.md).
 
 In a plain lake, a table is just a folder of files. If a program stops while it writes, readers see half a table. A **lakehouse** adds small files that say which data files belong to the table right now. [Lesson 3.31](../intermediate/31-table-formats.md) builds one.
 

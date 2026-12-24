@@ -1,4 +1,4 @@
-"""Lesson 10.5: checks on a batch of orders before it reaches the model.
+"""Lesson 10.6: checks on a batch of orders before it reaches the model.
 
 The experiment has not been run yet. The checks and all commands were tried on made-up order
 tables only, never on the real workbook.

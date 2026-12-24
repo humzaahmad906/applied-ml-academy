@@ -1,4 +1,4 @@
-"""Lab for lesson 8.11 (agents that use a screen). The real model and the browser part have not been run yet.
+"""Lab for lesson 8.29 (agents that use a screen). The real model and the browser part have not been run yet.
 
 python screen_lab.py              a toy screen: five ways to click, six changes, no key needed
 python screen_lab.py --aim        a simulation: how large may the aiming error be?

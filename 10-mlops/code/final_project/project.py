@@ -56,7 +56,7 @@ def registry(today):
 
 
 def write_whole(path, text):
-    """The file appears only when it is complete (lesson 10.8)."""
+    """The file appears only when it is complete (lesson 10.12)."""
     path.parent.mkdir(parents=True, exist_ok=True)
     part = path.with_suffix(".part")
     part.write_text(text)
@@ -277,7 +277,7 @@ def weekly(date, candidate, share, release):
 
 
 def canary(candidate, monday, failed):
-    """Adds this Monday to the count and replays the stop rule of lesson 10.18 over all Mondays so far."""
+    """Adds this Monday to the count and replays the stop rule of lesson 10.22 over all Mondays so far."""
     file = WORK / f"canary-{candidate}.json"
     weeks = json.loads(file.read_text()) if file.exists() else {}
     weeks[str(monday.date())] = [bool(f) for f in failed]

@@ -1,4 +1,4 @@
-"""Lesson 8.8b: an agent that starts itself. The scripted part was tried once; it has not been run with a real model yet.
+"""Lesson 8.27: an agent that starts itself. The scripted part was tried once; it has not been run with a real model yet.
 
     python proactive_agent.py               # five days with a fake clock and a scripted reader, no key needed
     python proactive_agent.py --real NAME   # the same days, and a real model reads the notes

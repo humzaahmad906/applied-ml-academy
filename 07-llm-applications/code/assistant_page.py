@@ -36,7 +36,7 @@ PAGES = {
     "warranty.md": "Power tools have a warranty of 2 years. The warranty does not cover batteries.",
 }
 # Dollars per million tokens equals millionths of a dollar per token, so the sums below stay whole numbers.
-READ_PRICE, WRITE_PRICE = 2, 10                       # the example prices from lesson 7.26
+READ_PRICE, WRITE_PRICE = 2, 10                       # the example prices from lesson 7.18
 MAX_READ, MAX_WRITTEN = 1500, 300                     # tokens, for one question
 MAX_QUESTION = 500                                    # characters
 KEEP_DAYS = 30                                        # the page promises this to its readers

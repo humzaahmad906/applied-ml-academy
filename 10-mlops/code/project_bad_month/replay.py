@@ -66,7 +66,7 @@ def week_facts(orders, monday):
 
 
 def broken_rules(orders, monday, reference_end):
-    """The rules of lesson 10.5 for the last seven days, against the 13 weeks before `reference_end`."""
+    """The rules of lesson 10.6 for the last seven days, against the 13 weeks before `reference_end`."""
     week = orders[(orders["time"] >= monday - WEEK) & (orders["time"] < monday)]
     usual = orders[(orders["time"] >= reference_end - 13 * WEEK) & (orders["time"] < reference_end)]
     return check_orders(week, usual, until=monday)

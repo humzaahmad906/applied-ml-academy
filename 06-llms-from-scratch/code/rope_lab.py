@@ -1,4 +1,4 @@
-"""Many heads, RoPE and long context (lesson 6.5). The training part of this lab has not been run yet.
+"""Many heads, RoPE and long context (lesson 6.7). The training part of this lab has not been run yet.
 
 python rope_lab.py checks      # the hand example and the tests
 python rope_lab.py lookback    # no positions, learned positions and RoPE on a small task

@@ -1,4 +1,4 @@
-"""A small object store, a loading model, and a test of files against shards (lesson 9.11).
+"""A small object store, a loading model, and a test of files against shards (lesson 9.14).
 
 Not run as a lab yet. The store and the model were tried on toy input. The commands `make`, `bench`
 and `empty` talk to Amazon S3, cost money, and have never been run.

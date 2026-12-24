@@ -1,4 +1,4 @@
-"""Not run yet. Permutation tests from scratch, and three ways to fool yourself (lesson 2.26).
+"""Not run yet. Permutation tests from scratch, and three ways to fool yourself (lesson 2.15).
 
 python tests_lab.py
 """

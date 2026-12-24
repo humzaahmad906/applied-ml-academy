@@ -137,7 +137,7 @@ def evaluate(name, processor, model, receipts, images=None):
 
 
 def data(args):
-    test = load_receipts("test")                                # the same 100 receipts as in lesson 7.23
+    test = load_receipts("test")                                # the same 100 receipts as in lesson 7.25
     val = drop_shared(load_receipts("validation"), test)
     pool = load_receipts("train")
     clean = drop_shared(pool, val + test)

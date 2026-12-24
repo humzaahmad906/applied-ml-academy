@@ -1,4 +1,4 @@
-"""A small feature store on SQLite, lesson 10.11. The full lab has not been run yet.
+"""A small feature store on SQLite, lesson 10.31. The full lab has not been run yet.
 
 Tried on toy data only: the store, the checks, and the experiment on invented orders.
 The Feast code in the lesson was never run: Feast was not installed.

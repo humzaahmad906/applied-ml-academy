@@ -4,7 +4,7 @@
     python predict.py --rate 30 --cost-ms 60
     python predict.py --cluster             also read the nodes and predict where pods go
 
-It uses the scheduler from lesson 9.18 and the autoscaler rule from lesson 9.19.
+It uses the scheduler from lesson 9.20 and the autoscaler rule from lesson 9.21.
 """
 
 import argparse

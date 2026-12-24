@@ -1,4 +1,4 @@
-"""Not run yet: the Bank Marketing experiment in this file has not been run, so lesson 4.11 states no results from it.
+"""Not run yet: the Bank Marketing experiment in this file has not been run, so lesson 4.12 states no results from it.
 
 Check probabilities, and repair them in four ways.
 

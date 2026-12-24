@@ -1,4 +1,4 @@
-"""Causes without an experiment (lesson 4.25). NOT RUN YET: nobody has run its experiment.
+"""Causes without an experiment (lesson 4.33). NOT RUN YET: nobody has run its experiment.
 
 pip install numpy scikit-learn
 python adjustment_lab.py hand       # the drug table from the lesson

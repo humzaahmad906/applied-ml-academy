@@ -14,7 +14,7 @@ By the end you will be able to:
 - find the days that ran with a bad version, and repair them
 - write a release that one person can take back
 
-**You need:** models and tests ([3.20](20-sql-models-and-tests.md)), loads that can run again ([3.23](23-orchestration-and-backfills.md)) and contracts ([3.24](24-data-quality-and-contracts.md)). From course 1: pull requests ([1.17](../../01-python-software-engineering/17-github-and-pull-requests.md)), tests ([1.19](../../01-python-software-engineering/19-tests.md)) and automatic checks ([1.20](../../01-python-software-engineering/20-automatic-checks.md)). **Time:** about 2 hours with the lab.
+**You need:** models and tests ([3.20](20-sql-models-and-tests.md)), loads that can run again ([3.23](23-orchestration-and-backfills.md)) and contracts ([3.24](24-data-quality-and-contracts.md)). From course 1: pull requests ([1.17](../../01-python-software-engineering/beginner/17-github-and-pull-requests.md)), tests ([1.19](../../01-python-software-engineering/beginner/19-tests.md)) and automatic checks ([1.22](../../01-python-software-engineering/intermediate/22-automatic-checks.md)). **Time:** about 2 hours with the lab.
 
 The code is in [`code/ship_lab.py`](../code/ship_lab.py). It needs only Python and SQLite.
 
@@ -31,7 +31,7 @@ SETTINGS = {
 }
 ```
 
-The settings hold the *name* of an environment variable, never the password ([lesson 1.21](../../01-python-software-engineering/21-settings-secrets-logs.md)). An `if env == "prod"` inside the job gives you two programs again, and one of them is never tested.
+The settings hold the *name* of an environment variable, never the password ([lesson 1.23](../../01-python-software-engineering/intermediate/23-settings-secrets-logs.md)). An `if env == "prod"` inside the job gives you two programs again, and one of them is never tested.
 
 **Only the job writes to production.** Not a laptop, not a person with a good reason. Then every change of the data comes from code that is in git. A small check at the start stops the honest mistake, a terminal that still has yesterday's settings:
 
@@ -119,7 +119,7 @@ Suppose sales are counted on the day of the order, and finance means the day of 
 
 ## 4. The checks in CI
 
-A gate that a person must remember is not a gate (lesson 1.20). So the first three run on every pull request:
+A gate that a person must remember is not a gate (lesson 1.22). So the first three run on every pull request:
 
 ```yaml
 name: pipeline
@@ -143,7 +143,7 @@ jobs:
       - run: uv run python code/ship_lab.py check v1   # the double run, in memory
 ```
 
-We wrote this file from the documentation and have not run it. [Lesson 1.20](../../01-python-software-engineering/20-automatic-checks.md) explains every line: the permissions, the long numbers behind `@`, `--locked`, and how to make the check *required*. The last line is the only new one. In your project it calls your own double run. It ends with exit code 1 if a gate complains, and that is all GitHub looks at. In the lab, gate 1 is a small check of our own that stands in for `ruff`.
+We wrote this file from the documentation and have not run it. [Lesson 1.22](../../01-python-software-engineering/intermediate/22-automatic-checks.md) explains every line: the permissions, the long numbers behind `@`, `--locked`, and how to make the check *required*. The last line is the only new one. In your project it calls your own double run. It ends with exit code 1 if a gate complains, and that is all GitHub looks at. In the lab, gate 1 is a small check of our own that stands in for `ruff`.
 
 **In a dbt project** (lesson 3.20) the CI job builds into a schema of its own (a named group of tables), and only what changed and what comes after it:
 
@@ -159,7 +159,7 @@ On GitHub you can put this behind an **environment**. An environment can [ask fo
 
 ## 5. What do we ship?
 
-We ship one **image**: the code together with the exact versions of Python and all packages. Lessons [9.4](../../09-cloud-kubernetes/04-container-from-scratch.md) and [9.5](../../09-cloud-kubernetes/05-images.md) show what is inside. What the gates tested is then what runs at night. Otherwise a new release of a package can change your numbers while your code stands still.
+We ship one **image**: the code together with the exact versions of Python and all packages. Lessons [9.5](../../09-cloud-kubernetes/beginner/05-container-from-scratch.md) and [9.6](../../09-cloud-kubernetes/beginner/06-images.md) show what is inside. What the gates tested is then what runs at night. Otherwise a new release of a package can change your numbers while your code stands still.
 
 The image has a version: the name of the **commit** it was built from. Each run writes it down, next to the day it loaded:
 
@@ -197,7 +197,7 @@ You know this rule from [lesson 3.24](24-data-quality-and-contracts.md), section
 
 The four steps are the price of having readers. If you are the only reader, stop the job, change both, and start it again.
 
-For moving a whole system in this way, see [lesson 11.20](../../11-system-design/20-migrations.md).
+For moving a whole system in this way, see [lesson 11.22](../../11-system-design/intermediate/22-migrations.md).
 
 ## 7. Going back
 
@@ -227,7 +227,7 @@ All this works only because the day is an argument and the write replaces the wh
 
 ### Servers and tables as code
 
-The pipeline also needs a database, a storage bucket and rights. If somebody creates them by clicking, you have Friday's problem again: no second version, no review. **Terraform** and similar tools keep them in text files that go through the same pull request ([lesson 9.14](../../09-cloud-kubernetes/14-infrastructure-as-code.md)). The passwords stay out of these files and live in a store for secrets ([9.12](../../09-cloud-kubernetes/12-secrets-and-keys.md)).
+The pipeline also needs a database, a storage bucket and rights. If somebody creates them by clicking, you have Friday's problem again: no second version, no review. **Terraform** and similar tools keep them in text files that go through the same pull request ([lesson 9.11](../../09-cloud-kubernetes/beginner/11-infrastructure-as-code.md)). The passwords stay out of these files and live in a store for secrets ([9.15](../../09-cloud-kubernetes/intermediate/15-secrets-and-keys.md)).
 
 ## 8. A quiet release
 
@@ -250,7 +250,7 @@ Back:    release the commit before. The new column may stay, nobody reads it yet
 
 Without the last line, the change is not ready.
 
-A model has more to release than code: the data it was trained on, too. That is [lesson 10.14](../../10-mlops/14-ci-cd-for-models.md).
+A model has more to release than code: the data it was trained on, too. That is [lesson 10.18](../../10-mlops/intermediate/18-ci-cd-for-models.md).
 
 ## 9. The lab
 

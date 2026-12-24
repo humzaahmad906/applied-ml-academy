@@ -118,7 +118,7 @@ def promote(registry, record, today, made_by, why, alias="champion"):
 
 
 def wilson(good, n, z=1.96):
-    """95% range for a share (lesson 7.3)."""
+    """95% range for a share (lesson 7.5)."""
     p = good / n
     mid = (p + z * z / (2 * n)) / (1 + z * z / n)
     half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)

@@ -12,7 +12,7 @@ By the end you will be able to:
 - turn one nested JSON order into rows of two tables
 - work out how long a download will take before you start it
 
-**You need:** JSON from [lesson 3.4](04-groups-and-ctes.md#a-list-inside-one-column-json), cleaning from [lesson 3.9](09-look-then-clean.md), and [lesson 1.24](../../01-python-software-engineering/24-calling-an-api.md) on calling an API. **Time:** about 2 hours with the lab.
+**You need:** JSON from [lesson 3.4](04-groups-and-ctes.md#a-list-inside-one-column-json), cleaning from [lesson 3.9](09-look-then-clean.md), and [lesson 1.29](../../01-python-software-engineering/intermediate/29-calling-an-api.md) on calling an API. **Time:** about 2 hours with the lab.
 
 The code is in [`code/fetch_lab.py`](../code/fetch_lab.py). It talks to [`code/shop_api.py`](../code/shop_api.py), a small server that runs on your own computer, so you disturb nobody. The next lessons use both files.
 
@@ -31,7 +31,7 @@ This lesson does the first two. Reading a busy database is in [lesson 3.22](../i
 
 ## 2. Pages: count what you got
 
-An API does not send a long list in one answer. It sends a **page** and tells you how to ask for the next one. If the list changes while you read, orders can move to another page, and you miss some or see some twice. [Lesson 1.24, section 7](../../01-python-software-engineering/24-calling-an-api.md#7-long-lists-come-in-pages) shows how.
+An API does not send a long list in one answer. It sends a **page** and tells you how to ask for the next one. If the list changes while you read, orders can move to another page, and you miss some or see some twice. [Lesson 1.29, section 7](../../01-python-software-engineering/intermediate/29-calling-an-api.md#7-long-lists-come-in-pages) shows how.
 
 Our shop answers `GET /orders?page=1` like this, shortened:
 
@@ -189,7 +189,7 @@ The next saving is to ask only for what is new. Our API takes a day: `/orders?pa
 
 ## 8. Keys and private fields
 
-Most APIs want a **key**, a secret text that shows who you are. The key never goes into the code, because code is copied, shared and stored in git for years. Read it from the environment, as in [lesson 1.21](../../01-python-software-engineering/21-settings-secrets-logs.md#4-secrets):
+Most APIs want a **key**, a secret text that shows who you are. The key never goes into the code, because code is copied, shared and stored in git for years. Read it from the environment, as in [lesson 1.23](../../01-python-software-engineering/intermediate/23-settings-secrets-logs.md#4-secrets):
 
 ```python
 key = os.environ["SHOP_API_KEY"]       # stops at once if it is not set
@@ -201,7 +201,7 @@ Also leave out fields that you do not need. Our API sends the customer's number 
 
 ## 9. What people use at work
 
-- **`httpx` or `requests`** make the call. Our lab uses `urllib` from the standard library, so that you need to install nothing. It has a time limit, but it does not try again. Against a real API, use `get_with_retry` from lesson 1.24.
+- **`httpx` or `requests`** make the call. Our lab uses `urllib` from the standard library, so that you need to install nothing. It has a time limit, but it does not try again. Against a real API, use `get_with_retry` from lesson 1.29.
 - **Ready-made connectors.** For well-known sources, somebody has already written the pages, the limits and the retries. dlt is a Python library for this, and there are paid services too. Lesson 3.22 shows how dlt is used.
 
 A connector does not remove your work. You still have to compare counts, keep the raw answers and know whom to call.

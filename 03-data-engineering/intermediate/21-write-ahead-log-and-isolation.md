@@ -308,7 +308,7 @@ SQLite's developers fixed a rare fault in March 2026 that could [damage a WAL da
 
 **Copying the file.** If you copy only `shop.db` while its `-wal` file holds newer commits, the copy lacks them. Use the database's own backup command.
 
-**Retries that all come back together.** Programs that fail and retry at once collide again. Lesson 1.24 (Calling an API that fails) shows how to spread them out.
+**Retries that all come back together.** Programs that fail and retry at once collide again. Lesson 1.29 (Calling an API that fails) shows how to spread them out.
 
 ## Exercises
 

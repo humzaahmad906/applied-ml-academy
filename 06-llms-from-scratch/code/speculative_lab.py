@@ -1,11 +1,11 @@
-"""Lesson 6.23: speculative decoding. The lab in this file has not been run on trained models yet.
+"""Lesson 6.30: speculative decoding. The lab in this file has not been run on trained models yet.
 
     python speculative_lab.py check
     python speculative_lab.py train --layers 2 --out ../runs/draft.pt      # the draft
     python speculative_lab.py train --layers 6 --out ../runs/target.pt     # only if you have no target
     python speculative_lab.py lab --target ../runs/target.pt --draft ../runs/draft.pt
 
-The data and the tokenizer of lessons 6.2 and 6.8 are read from ../data.
+The data and the tokenizer of lessons 6.3 and 6.10 are read from ../data.
 
 Other lessons import speculative_generate from here.
 """

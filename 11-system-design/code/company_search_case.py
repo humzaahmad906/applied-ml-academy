@@ -1,4 +1,4 @@
-"""Lesson 11.13: search over a company's documents. The full experiments have not been run yet.
+"""Lesson 11.19: search over a company's documents. The full experiments have not been run yet.
 
 Only the functions were checked, on toy inputs and with small settings.
 
@@ -7,7 +7,7 @@ Only the functions were checked, on toy inputs and with small settings.
 Part 1 prints the sums of the design. Part 2 compares filtering after the search
 with filtering inside it. Part 3 delivers document changes late, twice and out of
 order, and counts the wrong records that stay in the index.
-All documents, users and loads are made up. Needs numpy, and sums_lab.py from lesson 11.2.
+All documents, users and loads are made up. Needs numpy, and sums_lab.py from lesson 11.4.
 """
 
 import math
@@ -22,7 +22,7 @@ PIECES_EACH = 8
 NUMBERS = 768
 CHANGED_A_DAY = 0.01
 EMBED_RATE = 2_000              # pieces a second, example value
-LINK_BYTES = 128                # HNSW with 16 links per piece, lesson 7.6
+LINK_BYTES = 128                # HNSW with 16 links per piece, lesson 7.12
 QUESTIONS_A_DAY = 5_000 * 10    # staff x questions each, example value
 PEAK_FACTOR = 9                 # 3 for "eight working hours, not 24", times 3 for the busiest hour
 

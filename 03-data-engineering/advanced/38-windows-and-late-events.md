@@ -224,7 +224,7 @@ Two ways to get this right:
 
 Do the second from the first day, and use it to test the first: replay a day and compare the counts with the saved ones. If they differ often, find out why before you train.
 
-See also lesson 4.2 (Splits and leakage), lesson 10.10 (Same name, different number), and lesson 10.11 (Do you need a feature store?), which says when a model needs values this fresh. First test whether a count from last night does nearly as well. It costs much less to run.
+See also lesson 4.3 (Splits and leakage), lesson 10.14 (Same name, different number), and lesson 10.31 (Do you need a feature store?), which says when a model needs values this fresh. First test whether a count from last night does nearly as well. It costs much less to run.
 
 ## 9. Where it breaks
 

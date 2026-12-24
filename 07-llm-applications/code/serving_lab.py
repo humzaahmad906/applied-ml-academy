@@ -2,7 +2,7 @@
 
 python serving_lab.py          # plain Python, no packages, no model and no GPU
 
-The simulation does not measure a real server. It turns the sums from lesson 7.26 into a clock.
+The simulation does not measure a real server. It turns the sums from lesson 7.18 into a clock.
 To measure a real one, use `vllm bench serve`, as shown in the lesson.
 """
 import random

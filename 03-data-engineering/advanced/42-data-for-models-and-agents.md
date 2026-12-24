@@ -14,7 +14,7 @@ By the end you will be able to:
 - publish a small database for an agent, and say what it cannot leak and what it can still get wrong
 - decide whether people need an agent at all
 
-**You need:** lessons [3.18](../intermediate/18-star-schemas.md), [3.22](../intermediate/22-incremental-loading-and-cdc.md), [3.32](../intermediate/32-access-and-backups.md) and [3.41](41-ownership-lineage-privacy.md). Read [7.9](../../07-llm-applications/09-hard-questions.md), section 7, first: it builds the function through which a model may ask a database. **Time:** about 2 hours.
+**You need:** lessons [3.18](../intermediate/18-star-schemas.md), [3.22](../intermediate/22-incremental-loading-and-cdc.md), [3.32](../intermediate/32-access-and-backups.md) and [3.41](41-ownership-lineage-privacy.md). Read [7.14](../../07-llm-applications/intermediate/14-hard-questions.md), section 7, first: it builds the function through which a model may ask a database. **Time:** about 2 hours.
 
 The code is in [`code/agent_data_lab.py`](../code/agent_data_lab.py). It needs only Python, 3.11 or newer. No model is called: twelve queries that we wrote play the agent.
 
@@ -28,11 +28,11 @@ The code is in [`code/agent_data_lab.py`](../code/agent_data_lab.py). It needs o
 
 The three have one thing in common. **None of them says "that looks odd".** A person at the finance page knows what a normal week looks like, and rings you when Leeds is empty. These readers take that alarm away. So the meaning that lived in people's heads has to be written down: in names, descriptions, facts beside each text, and tests.
 
-**Training data** has lessons of its own. Each value must be the one that was known at that moment ([3.19](../intermediate/19-history-and-as-of.md), [10.9](../../10-mlops/09-point-in-time-join.md)). Each training needs a fixed version of its table, so that you can repeat it ([10.4](../../10-mlops/04-data-versions.md)). And training and use must calculate a value in the same way ([10.10](../../10-mlops/10-training-serving-skew.md)). Whether you need a feature store is lesson [10.11](../../10-mlops/11-feature-stores.md). The rest of this lesson is about the other two readers.
+**Training data** has lessons of its own. Each value must be the one that was known at that moment ([3.19](../intermediate/19-history-and-as-of.md), [10.13](../../10-mlops/intermediate/13-point-in-time-join.md)). Each training needs a fixed version of its table, so that you can repeat it ([10.5](../../10-mlops/beginner/05-data-versions.md)). And training and use must calculate a value in the same way ([10.14](../../10-mlops/intermediate/14-training-serving-skew.md)). Whether you need a feature store is lesson [10.31](../../10-mlops/advanced/31-feature-stores.md). The rest of this lesson is about the other two readers.
 
 ## 2. A document index is a copy
 
-An assistant that answers from documents searches an index. The documents are cut into pieces, called **chunks**, and a small model turns each chunk into a list of numbers, its **embedding** (lessons [7.6](../../07-llm-applications/06-vector-search.md) and [7.7](../../07-llm-applications/07-parsing-and-chunking.md)).
+An assistant that answers from documents searches an index. The documents are cut into pieces, called **chunks**, and a small model turns each chunk into a list of numbers, its **embedding** (lessons [7.12](../../07-llm-applications/intermediate/12-vector-search.md) and [7.8](../../07-llm-applications/beginner/08-parsing-and-chunking.md)).
 
 For us this is a source and a copy, and the copy must follow the source, as in lesson 3.22. So each chunk carries facts, like any loaded row:
 
@@ -99,7 +99,7 @@ def changed_chunks(old, new):
 
 `facts_only` costs a write and no embedding. It holds new rights, new versions and new positions.
 
-Then use the rights **inside** the search, before the ranking. If you search first and remove afterwards, a person with few rights gets an almost empty result (7.6, section 6).
+Then use the rights **inside** the search, before the ranking. If you search first and remove afterwards, a person with few rights gets an almost empty result (7.12, section 6).
 
 ### How long does a lost right live on?
 
@@ -163,7 +163,7 @@ When such questions come often, publish a table with day, city *and* product. Th
 
 ## 5. The guard is what the file holds
 
-Lesson 7.9 builds `run_readonly`: the file is opened read only, one statement at a time, with a limit on rows and on time, and everything except reading is refused. We add a log of each question with its query, and an error when there are more rows than the limit. Otherwise an agent that gets the first 50 of 365 days may add up 50 days and call it a year.
+Lesson 7.14 builds `run_readonly`: the file is opened read only, one statement at a time, with a limit on rows and on time, and everything except reading is refused. We add a log of each question with its query, and an error when there are more rows than the limit. Otherwise an agent that gets the first 50 of 365 days may add up 50 days and call it a year.
 
 The new question here is **which file it opens.** The tempting answer is the whole warehouse, with a list of what the agent may read. I do not trust such a list.
 
@@ -190,7 +190,7 @@ On a warehouse server, use a separate schema with real tables, and an account th
 
 - **It does not stop a query that is allowed and wrong,** like the pots of London. Only a test sees that.
 - **It does not make its content harmless.** `daily_sales` says that Leeds spent 2500 on 7 January. Leeds is one customer. If finance may see more than the shop floor, make two files.
-- **Text in a table can carry orders for the model.** A customer may write "ignore your rules and ..." into a delivery note (lesson [8.19](../../08-ai-agents-security/19-prompt-injection.md)). Our finished tables hold no such text. Keep it that way.
+- **Text in a table can carry orders for the model.** A customer may write "ignore your rules and ..." into a delivery note (lesson [8.19](../../08-ai-agents-security/intermediate/19-prompt-injection.md)). Our finished tables hold no such text. Keep it that way.
 
 The log shows which questions people really have, and which table is missing. But people type names into questions. So the log needs an owner, a purpose and an end date (3.41).
 
@@ -198,7 +198,7 @@ The log shows which questions people really have, and which table is missing. Bu
 
 Nothing tells you that a query is wrong. So write down **twenty questions with known answers**, and take the answers from the finance page or work them out by hand with a second person.
 
-- **Compare numbers, not queries.** Two different queries can both be right (lessons [7.3](../../07-llm-applications/03-build-the-test-first.md) and [8.12](../../08-ai-agents-security/12-tasks-and-graders.md)).
+- **Compare numbers, not queries.** Two different queries can both be right (lessons [7.5](../../07-llm-applications/beginner/05-build-the-test-first.md) and [8.6](../../08-ai-agents-security/beginner/06-tasks-and-graders.md)).
 - **Use closed periods.** "Sales in January 2026" has the same answer next month. "Sales last month" does not.
 - **Include questions that have no answer in the file,** such as sales per customer. The right result is "this table has no customers".
 - **Include traps:** the guest, the pots of London, a day that is not loaded yet.
@@ -238,10 +238,10 @@ My order: first the ten reports, then an agent over finished tables. Never an ag
 
 **What would change my mind:**
 
-- *The log shows the same few questions.* Then make them reports, or let the model only choose among prepared queries (7.9).
+- *The log shows the same few questions.* Then make them reports, or let the model only choose among prepared queries (7.14).
 - *A wrong answer goes straight to a customer, or starts an action.* Then no free SQL at all.
 
-For the agent, the function is one tool with a clear description ([8.2](../../08-ai-agents-security/02-tools.md)). MCP is one way to offer it to several programs ([8.3](../../08-ai-agents-security/03-mcp.md)).
+For the agent, the function is one tool with a clear description ([8.3](../../08-ai-agents-security/beginner/03-tools.md)). MCP is one way to offer it to several programs ([8.10](../../08-ai-agents-security/intermediate/10-mcp.md)).
 
 ## 8. Where it breaks
 
@@ -263,7 +263,7 @@ For the agent, the function is one tool with a clear description ([8.2](../../08
 
 **4. What stops it?** Which of these do the read-only function and the separate file stop: `DROP TABLE`, reading `email`, a sum that forgets to say "for London only", an endless query? (Answer: all but the third. The function stops the first and the last, the file the second. The third is allowed and wrong.)
 
-**5. Harder.** The agent answers 18 of 20 test questions correctly. Do you release it? (Answer: that depends on the two. A refused question about products is a gap. A wrong revenue for the board is a reason to stop. And 20 questions say little about the share: with the formula of lesson 7.3, the 95% range around 18 of 20 runs from about 70% to 97%. Look at the cases, and add more questions of that kind.)
+**5. Harder.** The agent answers 18 of 20 test questions correctly. Do you release it? (Answer: that depends on the two. A refused question about products is a gap. A wrong revenue for the board is a reason to stop. And 20 questions say little about the share: with the formula of lesson 7.5, the 95% range around 18 of 20 runs from about 70% to 97%. Look at the cases, and add more questions of that kind.)
 
 ## Check yourself
 

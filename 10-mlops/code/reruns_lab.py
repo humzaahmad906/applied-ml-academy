@@ -1,4 +1,4 @@
-"""Lesson 10.8: a weekly job that can be killed at any moment and started again.
+"""Lesson 10.12: a weekly job that can be killed at any moment and started again.
 
 Tried with --toy (an invented shop) only, never on the real workbook. The Prefect version in the lesson was written
 from the docs and never executed.

@@ -61,7 +61,7 @@ Type the `activate` line again in each new terminal. All commands in the lessons
 uv pip install pandas pyarrow matplotlib pytest
 ```
 
-Later lessons name what else they need. What an environment is: lesson [1.18](../01-python-software-engineering/18-packages-and-environments.md).
+Later lessons name what else they need. What an environment is: lesson [1.18](../01-python-software-engineering/beginner/18-packages-and-environments.md).
 
 <a id="lessons"></a>
 ## Lessons

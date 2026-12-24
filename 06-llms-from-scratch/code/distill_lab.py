@@ -1,9 +1,9 @@
-"""Lesson 6.25: distillation. Not run in full yet: `maths` was checked, `run` only on a tiny random teacher.
+"""Lesson 6.26: distillation. Not run in full yet: `maths` was checked, `run` only on a tiny random teacher.
 
     python distill_lab.py maths
     python distill_lab.py run --teacher ../runs/gpt2_style_seed0.pt --data-dir ../data
 
-The teacher is the 6-layer model of lesson 6.8 or project 6.11. The student has 2 layers.
+The teacher is the 6-layer model of lesson 6.10 or project 6.13. The student has 2 layers.
 """
 import argparse
 import math

@@ -1,4 +1,4 @@
-"""Lab for lesson 9.20. Run in full on a laptop, on invented jobs.
+"""Lab for lesson 9.22. Run in full on a laptop, on invented jobs.
 
     python kueue_lab.py
     python kueue_lab.py --save-every 0       jobs without checkpoints

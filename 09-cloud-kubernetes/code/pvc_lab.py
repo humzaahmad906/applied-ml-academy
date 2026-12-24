@@ -1,4 +1,4 @@
-"""Lab for lesson 9.21b. A model of volumes in a cluster. It was tried on its small built-in cases only.
+"""Lab for lesson 9.24. A model of volumes in a cluster. It was tried on its small built-in cases only.
 
     python pvc_lab.py                 all four parts
     python pvc_lab.py --gpu-zones 2   part 2 with free GPUs in two of the three zones

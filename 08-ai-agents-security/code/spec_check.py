@@ -1,11 +1,11 @@
-"""Lesson 8.10b: check a written spec, the code built from it, and the diff. Tried once on the toy example below, never on a real project.
+"""Lesson 8.16: check a written spec, the code built from it, and the diff. Tried once on the toy example below, never on a real project.
 
     python spec_check.py                                     # the late fee example, with five wrong versions
     python spec_check.py --spec SPEC.md                      # is this spec ready to hand over?
     python spec_check.py --spec SPEC.md --function pricing:late_fee    # does the code give the results in the spec?
     git diff main...HEAD | python spec_check.py --spec SPEC.md --diff -   # does the change stay inside the spec?
 
---function imports and runs code from the current folder. Do that in the box of lesson 8.10 if nobody has read it.
+--function imports and runs code from the current folder. Do that in the box of lesson 8.15 if nobody has read it.
 """
 import argparse
 import ast

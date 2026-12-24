@@ -191,7 +191,7 @@ Other frames are written the same way. `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
 
 A very useful one is `ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING`. It answers "what had this customer spent **before** this order?" For Ada it gives NULL, 2900 and 3700. A sum over no rows is NULL. Here 0 is the true answer, so wrap it in `COALESCE(..., 0)`.
 
-Be careful when such a column will feed a model that makes a prediction at order time. `SUM(total) OVER (PARTITION BY customer_id)` has no order, so it also adds the orders that came later. The value contains the future. Lesson 4.2 (Splits and leakage) covers this problem in full.
+Be careful when such a column will feed a model that makes a prediction at order time. `SUM(total) OVER (PARTITION BY customer_id)` has no order, so it also adds the orders that came later. The value contains the future. Lesson 4.3 (Splits and leakage) covers this problem in full.
 
 ## 7. Seven days is not seven rows
 

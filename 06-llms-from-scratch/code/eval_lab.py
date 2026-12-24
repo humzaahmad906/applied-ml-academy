@@ -1,13 +1,13 @@
 """Not run on real data or a trained model yet: only the hand sums and toy inputs were tried.
 
-Lesson 6.27, evaluating a base model.
+Lesson 6.20, evaluating a base model.
 
     python eval_lab.py maths
     python eval_lab.py bpb     --a A_gpt2:0 --b E_gqa:0 --tokenizer TOK --valid TinyStories-valid.txt
     python eval_lab.py overlap --train TinyStories-train.txt --valid TinyStories-valid.txt
     python eval_lab.py endings --a A_gpt2:0 --tokenizer TOK --valid TinyStories-valid.txt
 
-A model is either RUNG:SEED, for the checkpoints of the projects in lessons 6.11 and 6.17,
+A model is either RUNG:SEED, for the checkpoints of the projects in lessons 6.13 and 6.19,
 or the path of a file written by save_model in train_lab.py.
 """
 import argparse

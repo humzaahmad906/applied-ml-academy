@@ -1,4 +1,4 @@
-"""Lesson 1.10d: linked lists, search trees, tries, tables of answers and two graph methods.
+"""Lesson 1.27: linked lists, search trees, tries, tables of answers and two graph methods.
 
 Tried on the toy data below and on small random cases, never on large data.
 Run it from the code/ folder:  uv run trees_and_tables_lab.py

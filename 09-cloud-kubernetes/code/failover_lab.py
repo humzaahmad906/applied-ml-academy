@@ -1,4 +1,4 @@
-"""Lab for lesson 9.25b. The parts were tried on toy settings; no cloud was used.
+"""Lab for lesson 9.39. The parts were tried on toy settings; no cloud was used.
 
     python failover_lab.py plans                  four ways to stand by, with random waits for GPUs
     python failover_lab.py plans --gpu-wait 30    the same when machines are easy to get
@@ -18,7 +18,7 @@ import urllib.request
 from dataclasses import dataclass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-HOUR_PRICE = 0.8048                 # dollars, one g6.xlarge in Virginia, see lesson 9.8
+HOUR_PRICE = 0.8048                 # dollars, one g6.xlarge in Virginia, see lesson 9.9
 MONTH = 730                         # hours
 
 

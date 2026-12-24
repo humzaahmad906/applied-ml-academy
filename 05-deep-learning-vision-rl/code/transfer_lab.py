@@ -1,4 +1,4 @@
-"""Not run yet. Lesson 5.16: scratch, frozen or fine-tuned ResNet-18 on 37 pet breeds.
+"""Not run yet. Lesson 5.10: scratch, frozen or fine-tuned ResNet-18 on 37 pet breeds.
 
     python transfer_lab.py --check     # parameter counts, frozen layers, the weights' own transforms
     python transfer_lab.py --quick     # a few steps, to see that everything is connected
@@ -152,7 +152,7 @@ def hits(model, loader, device):
 
 
 def mean_range(values):
-    """Mean of one number per photo, with its 95% range (lesson 7.3)."""
+    """Mean of one number per photo, with its 95% range (lesson 7.5)."""
     values = np.asarray(values, dtype=float)
     half = 1.96 * values.std(ddof=1) / math.sqrt(len(values))
     return float(values.mean()), float(values.mean() - half), float(values.mean() + half)

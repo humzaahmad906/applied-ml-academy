@@ -13,7 +13,7 @@ By the end you will be able to:
 - let other teams build tables without waiting for you, and say what stays central
 - replace a pipeline that nobody understands, or decide to leave it alone
 
-**You need:** lessons [3.20](../intermediate/20-sql-models-and-tests.md), [3.24](../intermediate/24-data-quality-and-contracts.md) and [3.33](../intermediate/33-shipping-a-pipeline.md), and pull requests from [1.17](../../01-python-software-engineering/17-github-and-pull-requests.md). **Time:** about 2 hours.
+**You need:** lessons [3.20](../intermediate/20-sql-models-and-tests.md), [3.24](../intermediate/24-data-quality-and-contracts.md) and [3.33](../intermediate/33-shipping-a-pipeline.md), and pull requests from [1.17](../../01-python-software-engineering/beginner/17-github-and-pull-requests.md). **Time:** about 2 hours.
 
 The code is in [`code/standards_lab.py`](../code/standards_lab.py). It needs only Python, 3.11 or newer.
 
@@ -49,7 +49,7 @@ Your new rule is broken in 300 old files. At 10 minutes each, that is 50 hours f
 A rule can live in three places:
 
 - **A template** gives the right thing before anybody makes a mistake. It costs the author nothing.
-- **A program** finds the mistake in seconds and is never on holiday. Lesson [1.20](../../01-python-software-engineering/20-automatic-checks.md) builds one.
+- **A program** finds the mistake in seconds and is never on holiday. Lesson [1.22](../../01-python-software-engineering/intermediate/22-automatic-checks.md) builds one.
 - **A person** understands what the numbers mean.
 
 So whatever a program can check, a person should not. Here is the core of ours:
@@ -109,7 +109,7 @@ Lesson 1.17 shows how to review code. In a data change, the code can be tidy and
 7. **Who reads this table,** and do they know? ([3.41](41-ownership-lineage-privacy.md))
 8. **How do we go back?** ([3.33](../intermediate/33-shipping-a-pipeline.md))
 
-Answer them with one real order in your hand. Code that an agent wrote goes through the same eight. Its tidy names say nothing about guests ([8.10b](../../08-ai-agents-security/10b-working-with-a-coding-agent.md)).
+Answer them with one real order in your hand. Code that an agent wrote goes through the same eight. Its tidy names say nothing about guests ([8.16](../../08-ai-agents-security/intermediate/16-working-with-a-coding-agent.md)).
 
 ## 4. One review from start to end
 
@@ -203,7 +203,7 @@ Check your own numbers against the second table. In the third, every old column 
 
 ### Talk, when writing does not help
 
-After two rounds of comments on the same line, call the person, and then write down in the pull request what you agreed. If you still disagree, the owner of the table decides. Lesson [11.24](../../11-system-design/24-influence.md) is about harder cases, and [11.22](../../11-system-design/22-decisions.md) about recording what was decided.
+After two rounds of comments on the same line, call the person, and then write down in the pull request what you agreed. If you still disagree, the owner of the table decides. Lesson [11.31](../../11-system-design/advanced/31-influence.md) is about harder cases, and [11.25](../../11-system-design/advanced/25-decisions.md) about recording what was decided.
 
 ## 5. Small changes
 
@@ -235,7 +235,7 @@ So others can build without a ticket. What stays central? Ask for each thing wha
 | private data and its labels | one team's leak is everybody's | which charts they build |
 | a limit on cost for each team | one query can use up the month | how they write their SQL |
 
-Lesson [11.19](../../11-system-design/19-platforms.md) works out when such a platform pays.
+Lesson [11.28](../../11-system-design/advanced/28-platforms.md) works out when such a platform pays.
 
 ### Measure one thing
 
@@ -272,7 +272,7 @@ I would leave it alone, and spend two days on checks around it. **What would cha
 6. **Move the readers one by one,** with a date for each.
 7. **Switch the old one off on a day that was announced,** and keep its code and last output. Two pipelines "for safety" are two truths and two bills.
 
-Lesson [11.20](../../11-system-design/20-migrations.md) does this for a live system, with the sums for how long to compare.
+Lesson [11.22](../../11-system-design/intermediate/22-migrations.md) does this for a live system, with the sums for how long to compare.
 
 ## 8. Teaching without a course
 

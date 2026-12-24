@@ -1,4 +1,4 @@
-"""Lesson 6.2: a byte-level BPE tokenizer. The full lab has not been run yet.
+"""Lesson 6.3: a byte-level BPE tokenizer. The full lab has not been run yet.
 
 Usage, from the code/ folder (pip install regex):
     python tokenizer_lab.py ../data/TinyStories-train.txt ../data/TinyStories-valid.txt

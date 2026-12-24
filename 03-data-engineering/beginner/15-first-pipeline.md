@@ -14,7 +14,7 @@ By the end you will be able to:
 - stop it at every point, and show that a new run repairs it
 - give the code a home with settings and a test
 
-**You need:** [lesson 3.6](06-writing-and-transactions.md) (transactions), [lesson 3.9](09-look-then-clean.md) (cleaning), [lesson 3.13](13-files-and-apis.md) (raw files and the shop's API) and [lesson 3.14](14-where-data-lives.md). From course 1: [git](../../01-python-software-engineering/14-what-a-commit-stores.md) and [tests](../../01-python-software-engineering/19-tests.md). **Time:** about 2 hours.
+**You need:** [lesson 3.6](06-writing-and-transactions.md) (transactions), [lesson 3.9](09-look-then-clean.md) (cleaning), [lesson 3.13](13-files-and-apis.md) (raw files and the shop's API) and [lesson 3.14](14-where-data-lives.md). From course 1: [git](../../01-python-software-engineering/beginner/14-what-a-commit-stores.md) and [tests](../../01-python-software-engineering/beginner/19-tests.md). **Time:** about 2 hours.
 
 The code is in [`code/first_pipeline.py`](../code/first_pipeline.py). It needs only Python and the files of lesson 3.13.
 
@@ -248,8 +248,8 @@ shop-pipeline/
     .gitignore           data/ and .env
 ```
 
-- **Settings in one place.** The address and the folder differ between your laptop and a server. Read them once, at the start, as in [lesson 1.21](../../01-python-software-engineering/21-settings-secrets-logs.md).
-- **No data and no secrets in git.** The folder `data/` can be large and private. Keys go into the environment, or into a `.env` file that git ignores ([lesson 1.14](../../01-python-software-engineering/14-what-a-commit-stores.md#7-files-that-do-not-belong-in-the-history)).
+- **Settings in one place.** The address and the folder differ between your laptop and a server. Read them once, at the start, as in [lesson 1.23](../../01-python-software-engineering/intermediate/23-settings-secrets-logs.md).
+- **No data and no secrets in git.** The folder `data/` can be large and private. Keys go into the environment, or into a `.env` file that git ignores ([lesson 1.14](../../01-python-software-engineering/beginner/14-what-a-commit-stores.md#7-files-that-do-not-belong-in-the-history)).
 - **One test.** If you write only one, write this one:
 
 ```python

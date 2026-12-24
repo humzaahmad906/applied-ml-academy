@@ -1,4 +1,4 @@
-"""Linux permission checks and signals (lesson 9.1). The labs in this script have not been run yet.
+"""Linux permission checks and signals (lesson 9.2). The labs in this script have not been run yet.
 
     python code/permissions_lab.py walk                 # decide six cases on toy files
     python code/permissions_lab.py work state.json      # a worker that you stop with signals

@@ -1,4 +1,4 @@
-"""Lab for lesson 2.20. It has not been run yet, so check it as you go.
+"""Lab for lesson 2.12. It has not been run yet, so check it as you go.
 
 Part 1 checks the sums worked by hand in the lesson. A wrong sum stops the script.
 Part 2 draws many samples from four populations and looks at their means.

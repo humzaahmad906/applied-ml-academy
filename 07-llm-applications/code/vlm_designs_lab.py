@@ -3,7 +3,7 @@
 pip install torch
 python vlm_designs_lab.py pool     # learned queries: shapes, and the fixed number of tokens
 python vlm_designs_lab.py cross    # a gated cross-attention block, and the cost against tokens in the prompt
-python vlm_designs_lab.py sigmoid  # the sigmoid loss against the softmax loss on the table of lesson 7.21
+python vlm_designs_lab.py sigmoid  # the sigmoid loss against the softmax loss on the table of lesson 7.22
 python vlm_designs_lab.py boxes    # a box through resizing and padding, and back
 python vlm_designs_lab.py video    # frames, sizes and tokens for clips of several lengths
 
@@ -79,7 +79,7 @@ def sigmoid_loss(scores, scale, bias):
 
 
 def softmax_loss(scores, scale):
-    """The loss of lesson 7.21, from a table of cosines."""
+    """The loss of lesson 7.22, from a table of cosines."""
     right = torch.arange(len(scores), device=scores.device)
     logits = scale * scores
     return (F.cross_entropy(logits, right) + F.cross_entropy(logits.T, right)) / 2

@@ -1,7 +1,7 @@
-"""Lesson 6.9, choosing the next token. This script has not been run as a whole yet.
+"""Lesson 6.11, choosing the next token. This script has not been run as a whole yet.
 
     python sampling_lab.py check             # small tests, no model needed
-    python sampling_lab.py --data-dir ../data   # six decoders on the model from lesson 6.8
+    python sampling_lab.py --data-dir ../data   # six decoders on the model from lesson 6.10
 """
 import argparse
 

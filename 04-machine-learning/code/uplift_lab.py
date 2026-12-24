@@ -1,4 +1,4 @@
-"""Not run yet. Lesson 4.27: who should get a voucher? Uplift on a generated randomised test.
+"""Not run yet. Lesson 4.35: who should get a voucher? Uplift on a generated randomised test.
 
 Only t_learner and x_learner were tried, on a small made-up table. The experiment itself has not been run.
 

@@ -1,4 +1,4 @@
-"""Lab for lesson 8.24. The parts coin and copy were run once as a short check. The parts canary and
+"""Lab for lesson 8.33. The parts coin and copy were run once as a short check. The parts canary and
 member have not been run as a whole yet; only their small functions were tried on toy input.
 
 python privacy_lab.py                 # all four parts

@@ -1,4 +1,4 @@
-"""Lesson 10.4: a small store that names files by their content.
+"""Lesson 10.5: a small store that names files by their content.
 
 The experiment has not been run yet. The store functions and both commands were tried on small
 made-up order tables only, never on the real workbook.

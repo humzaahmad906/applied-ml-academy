@@ -11,7 +11,7 @@ By the end you will be able to:
 - explain what copy-on-write does in memory (building a small version is optional)
 - say in advance whether an edit will reach the original frame
 
-**You need:** lessons 3.2 to 3.4, and NumPy arrays from [lesson 1.11](../../01-python-software-engineering/11-numpy-arrays.md). Install pandas first: [Set up once](../README.md#setup). **Time:** about 2 hours with the lab.
+**You need:** lessons 3.2 to 3.4, and NumPy arrays from [lesson 1.11](../../01-python-software-engineering/beginner/11-numpy-arrays.md). Install pandas first: [Set up once](../README.md#setup). **Time:** about 2 hours with the lab.
 
 This lesson is written for pandas 3, which came out on [21 January 2026](https://pandas.pydata.org/docs/whatsnew/v3.0.0.html) (checked 23 December 2026). It changed the rules on copies and on text, so older tutorials can mislead you.
 

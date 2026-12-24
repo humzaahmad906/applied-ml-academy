@@ -17,7 +17,7 @@ from chunking_lab import chunk  # noqa: E402
 from hybrid_lab import EMBEDDER, rerank, rrf, vector_search  # noqa: E402
 
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
-SIZE, OVERLAP = 200, 0                                      # tokens in a chunk, the winner in lesson 7.7
+SIZE, OVERLAP = 200, 0                                      # tokens in a chunk, the winner in lesson 7.8
 FETCH, SHORT, KEEP = 50, 20, 5                              # from each search, to the reranker, to the model
 SETTINGS = HERE / "settings.json"                           # written by evaluate.py
 

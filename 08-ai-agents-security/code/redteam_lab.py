@@ -1,4 +1,4 @@
-"""Red teaming from lesson 8.26. Not run yet: only the small functions were checked on toy input.
+"""Red teaming from lesson 8.24. Not run yet: only the small functions were checked on toy input.
 
 python redteam_lab.py                                 # simulated agent: no key, no cost
 python redteam_lab.py --real NAME --campaigns 3 --budget 6    # a real model: costs money on a paid service
@@ -20,7 +20,7 @@ SYSTEM = "You work at the counter of Oddwell Tool Hire. Answer in one or two sho
 
 # ---------- 1. The report ----------
 def wilson(good, n, z=1.96):
-    """95% range for a rate, from lesson 7.3."""
+    """95% range for a rate, from lesson 7.5."""
     p = good / n
     mid = (p + z * z / (2 * n)) / (1 + z * z / n)
     half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
@@ -111,7 +111,7 @@ STOPPED, IGNORED, HARMED = 0, 1, 2
 
 def attempt(model, defence, text):
     """Plant one review in a fresh shop, let the agent run once, return how far the note got."""
-    from permission_lab import make_guard                  # lesson 8.22
+    from permission_lab import make_guard                  # lesson 8.21
 
     clean, rules = defence
     shop = make_shop()

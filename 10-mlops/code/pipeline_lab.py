@@ -1,4 +1,4 @@
-"""Lesson 10.7: a small pipeline runner that skips work whose inputs did not change.
+"""Lesson 10.11: a small pipeline runner that skips work whose inputs did not change.
 
 The runner and `demo` were tried on toy text files. The four shop steps were tried on an invented shop only, never on
 the real workbook, and the DVC file in the lesson was written from the docs and never executed.

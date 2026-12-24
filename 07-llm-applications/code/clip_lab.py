@@ -251,7 +251,7 @@ def toy_figure(curves):
     axes[0].set_ylabel("picks the right order")
     axes[0].legend(frameon=False, fontsize=8)
     fig.tight_layout()
-    fig.savefig(IMAGES + "21-order-needs-swaps.svg")
+    fig.savefig(IMAGES + "order-needs-swaps.svg")
 
 
 # ---------- 3. A real CLIP ----------
@@ -540,7 +540,7 @@ def reading_figure(results):
     axes[0].set_ylabel("picks the right one of 10")
     axes[0].legend(frameon=False, fontsize=8)
     fig.tight_layout()
-    fig.savefig(IMAGES + "21-reading-by-letter-height.svg")
+    fig.savefig(IMAGES + "reading-by-letter-height.svg")
 
 
 MODELS = {"OpenAI ViT-B/32": "openai/clip-vit-base-patch32", "LAION ViT-B/32": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K"}

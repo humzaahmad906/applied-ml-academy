@@ -5,7 +5,7 @@ metadata:
   name: ama
 ---
 # A folder of the node. It works because both kind workers mount the same host
-# folder. On a real cluster, use a file share or a bucket (lesson 9.11).
+# folder. On a real cluster, use a file share or a bucket (lesson 9.14).
 apiVersion: v1
 kind: PersistentVolume
 metadata:

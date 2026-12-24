@@ -1,4 +1,4 @@
-"""Lesson 11.14: ten million pages a day. The full experiment has not been run yet.
+"""Lesson 11.20: ten million pages a day. The full experiment has not been run yet.
 
 Only the functions were checked, on toy inputs and with small settings.
 
@@ -7,7 +7,7 @@ Only the functions were checked, on toy inputs and with small settings.
 Part 1 prints the sums: machines for each deadline, people, money. Part 2 simulates a
 queue with crashing workers, repeated messages, broken pages and a deadline, and counts
 lost, doubled and late pages. All loads, speeds and prices are example values.
-Needs only the standard library, and sums_lab.py from lesson 11.2.
+Needs only the standard library, and sums_lab.py from lesson 11.4.
 """
 
 import heapq

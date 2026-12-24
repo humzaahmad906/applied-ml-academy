@@ -1,4 +1,4 @@
-"""Lesson 5.8: shapes, strides and six broken functions. Not run yet.
+"""Lesson 5.5: shapes, strides and six broken functions. Not run yet.
 
     python shapes_lab.py check      # every broken function next to its repair
     python shapes_lab.py quiz       # predict shapes, then see which kind you miss

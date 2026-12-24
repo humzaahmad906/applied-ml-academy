@@ -1,6 +1,6 @@
-"""Lesson 6.3: next-token models trained by gradient descent. The full lab has not been run yet.
+"""Lesson 6.4: next-token models trained by gradient descent. The full lab has not been run yet.
 
-Usage, from the code/ folder, after lesson 6.2 has written ../data/tokenizer.json:
+Usage, from the code/ folder, after lesson 6.3 has written ../data/tokenizer.json:
     python neural_bigram_lab.py ../data/TinyStories-train.txt ../data/TinyStories-valid.txt
 """
 import argparse

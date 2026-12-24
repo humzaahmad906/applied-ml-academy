@@ -1,4 +1,4 @@
-"""Helpers for project 9.23. The pure parts were checked; no cluster was used yet.
+"""Helpers for project 9.27. The pure parts were checked; no cluster was used yet.
 
     python lab.py up            apply the base, train v1, start both versions and the gateway
     python lab.py split 90 10   send 90% to v1 and 10% to v2

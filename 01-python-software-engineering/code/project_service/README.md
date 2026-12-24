@@ -1,12 +1,12 @@
 # Spendlog
 
-Adds up spending per category, as a command and as a web service. This is project 1.28 of the course.
+Adds up spending per category, as a command and as a web service. This is project 1.34 of the course.
 It has not been run yet.
 
 ```bash
 uv sync --locked                          # install (run `uv lock` first if there is no uv.lock)
 uv run pytest                             # tests
-uv run spendlog spending.csv              # the command, unchanged since 1.22
+uv run spendlog spending.csv              # the command, unchanged since 1.24
 ```
 
 ## Start the service

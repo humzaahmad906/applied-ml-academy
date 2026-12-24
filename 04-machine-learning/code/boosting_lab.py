@@ -1,4 +1,4 @@
-"""Lesson 4.9: gradient boosting. This script has not been run yet.
+"""Lesson 4.10: gradient boosting. This script has not been run yet.
 
 Run from the code/ folder:  python boosting_lab.py data/day.csv
 Needs numpy, pandas and scikit-learn, and day.csv from the UCI Bike Sharing page:

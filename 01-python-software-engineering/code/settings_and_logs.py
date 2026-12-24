@@ -1,4 +1,4 @@
-"""Settings and logs for Spendlog (lesson 1.21). The lab in this script has not been run yet.
+"""Settings and logs for Spendlog (lesson 1.23). The lab in this script has not been run yet.
 
 Run from the code/ folder:
 

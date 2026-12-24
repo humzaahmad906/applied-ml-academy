@@ -20,7 +20,7 @@ The code is in [`code/design_lab.py`](../code/design_lab.py). It needs only Pyth
 
 ## 1. From the request to the decision
 
-Six questions, and the buyer's answers (lesson [11.1](../../11-system-design/01-from-request-to-design.md) does this for any system):
+Six questions, and the buyer's answers (lesson [11.1](../../11-system-design/beginner/01-from-request-to-design.md) does this for any system):
 
 | Ask | The buyer says | What it does to the design |
 |---|---|---|
@@ -122,7 +122,7 @@ Here B wins. C would also pass, but it makes 144 counts a day for a number that 
 
 ### When to build nothing
 
-Compare with today too (lesson [11.18](../../11-system-design/18-build-or-buy.md)). The buyer counts for 40 minutes on 250 days a year. At £20 an hour that is
+Compare with today too (lesson [11.26](../../11-system-design/advanced/26-build-or-buy.md)). The buyer counts for 40 minutes on 250 days a year. At £20 an hour that is
 
 $$
 \tfrac{40}{60} \times 20 \times 250 = 3{,}333 \text{ pounds a year}
@@ -244,7 +244,7 @@ If the first line fails, look at the four parts before you blame the load. **A p
 
 **"Can we not just query the shop's database?"** For sales, yes, on a read copy, and for one question on one day that is the right answer. But the database knows one of the four parts. It would say 15 where the truth is 22.
 
-Record the decision with its reason and its "look again if" (lesson [11.22](../../11-system-design/22-decisions.md)).
+Record the decision with its reason and its "look again if" (lesson [11.25](../../11-system-design/advanced/25-decisions.md)).
 
 ## 9. The lab
 

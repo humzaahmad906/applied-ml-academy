@@ -1,4 +1,4 @@
-"""Lesson 10.14: from a change to the jobs that must run. Tried on toy inputs, never inside GitHub Actions.
+"""Lesson 10.18: from a change to the jobs that must run. Tried on toy inputs, never inside GitHub Actions.
 
     python changes_lab.py                                  the lab: examples, costs and a forgotten link
     git diff --name-only --no-renames -z HEAD~1 HEAD | python changes_lab.py --trigger push

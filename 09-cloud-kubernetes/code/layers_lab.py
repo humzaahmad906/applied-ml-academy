@@ -1,4 +1,4 @@
-"""Image layers in plain Python, for lesson 9.4. This script has not been run yet.
+"""Image layers in plain Python, for lesson 9.5. This script has not been run yet.
 
 A layer is a dict from path to file content (bytes). A deletion is stored the way
 the OCI image format stores it: an empty file called ".wh.<name>" in the same folder.

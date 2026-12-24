@@ -12,7 +12,7 @@ By the end you will be able to:
 - ask four questions before you build anything
 - say who does what in a data team, and how the work changes with experience
 
-**You need:** Python up to lesson [1.8](../../01-python-software-engineering/08-files-and-iterators.md). You need no SQL, and this lesson shows none. **Time:** about 1 hour.
+**You need:** Python up to lesson [1.8](../../01-python-software-engineering/beginner/08-files-and-iterators.md). You need no SQL, and this lesson shows none. **Time:** about 1 hour.
 
 The code is in [`code/job_lab.py`](../code/job_lab.py). It needs only Python.
 

@@ -1,4 +1,4 @@
-"""Lab for lesson 9.13. The simulation was tried on a laptop. It never spoke to a real cloud queue.
+"""Lab for lesson 9.16. The simulation was tried on a laptop. It never spoke to a real cloud queue.
 
 A small message queue with visible time, and workers that crash on purpose.
 

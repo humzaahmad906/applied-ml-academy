@@ -1,4 +1,4 @@
-"""Lesson 6.12: fast attention. The memory and timing lab in this file has not been run yet.
+"""Lesson 6.15: fast attention. The memory and timing lab in this file has not been run yet.
 
 python flash_lab.py check            # the hand sums, tiled attention against plain attention, SDPA against both
 python flash_lab.py memory           # peak memory and time of plain attention against SDPA as the context grows

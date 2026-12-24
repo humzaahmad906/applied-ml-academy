@@ -2,7 +2,7 @@
 
 python data.py        counts, and the closest pair of wordings across the splits (seconds, no model)
 
-Development data is the 20 wordings of lesson 7.2. The training and test wordings below are new.
+Development data is the 20 wordings of lesson 7.3. The training and test wordings below are new.
 """
 import random
 import re
@@ -109,7 +109,7 @@ TEST = [
 
 
 def messages(wordings, seed):
-    """Every wording with every tool, in the form of lesson 7.2: (number of the wording, message, right answer)."""
+    """Every wording with every tool, in the form of lesson 7.3: (number of the wording, message, right answer)."""
     rng, out = random.Random(seed), []
     for w, (text, days, delivery) in enumerate(wordings):
         for tool in TOOLS:

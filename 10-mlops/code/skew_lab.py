@@ -1,4 +1,4 @@
-"""The skew check of lesson 10.10. The full lab has not been run yet.
+"""The skew check of lesson 10.14. The full lab has not been run yet.
 
 Tried on toy data only: the hand examples, the checks, and the experiment on invented orders.
 

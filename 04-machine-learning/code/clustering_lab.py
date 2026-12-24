@@ -1,4 +1,4 @@
-"""Not run yet: the experiment in this file has not been run, so lesson 4.12 states no results from it.
+"""Not run yet: the experiment in this file has not been run, so lesson 4.18 states no results from it.
 
 k-means, silhouette and stability from scratch, on data where we know the truth.
 

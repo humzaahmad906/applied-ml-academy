@@ -1,4 +1,4 @@
-"""Lesson 8.4. This script has only been checked on toy input, never with a real model.
+"""Lesson 8.11. This script has only been checked on toy input, never with a real model.
 
 What the model sees: trimming, masking and summarising an agent's history,
 and what each choice costs when the provider has a prompt cache.
@@ -253,7 +253,7 @@ def run_once(model, case, prepare):
 
 
 def wilson(good, n, z=1.96):
-    """The range from lesson 7.3."""
+    """The range from lesson 7.5."""
     p = good / n
     middle = p + z * z / (2 * n)
     spread = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))

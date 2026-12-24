@@ -1,4 +1,4 @@
-"""A small MCP server and client for lesson 8.3, over standard input and output.
+"""A small MCP server and client for lesson 8.10, over standard input and output.
 
 The scripted checks were tried once with our own server. The official SDK server and real models have not been run yet.
 

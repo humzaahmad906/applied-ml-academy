@@ -296,7 +296,7 @@ def plot_trade(curves, points):
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(frameon=False, fontsize=9)
     fig.tight_layout()
-    fig.savefig(IMAGES / "10-refusal-trade.svg")
+    fig.savefig(IMAGES / "refusal-trade.svg")
 
 
 # ---------- 6. Experiment 2: move the right passage from place 1 to place 10 ----------
@@ -363,7 +363,7 @@ def plot_position(right, cited, places):
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(frameon=False)
     fig.tight_layout()
-    fig.savefig(IMAGES / "10-position.svg")
+    fig.savefig(IMAGES / "position.svg")
 
 
 # ---------- 7. What does check_citations catch? ----------

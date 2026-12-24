@@ -1,4 +1,4 @@
-"""Lab for lesson 5.24. The full comparison has not been run yet.
+"""Lab for lesson 5.12. The full comparison has not been run yet.
 
 A small grid world, value iteration, and a comparison of three agents.
 Other lessons import GridWorld and value_iteration from this file.

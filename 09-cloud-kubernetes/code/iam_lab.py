@@ -1,4 +1,4 @@
-"""Lab for lesson 9.9. Not run against a real cloud account; checked on toy policies only.
+"""Lab for lesson 9.10. Not run against a real cloud account; checked on toy policies only.
 
 A small evaluator for permission policies in the AWS JSON shape.
 

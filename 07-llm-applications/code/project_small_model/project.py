@@ -40,7 +40,7 @@ Rules:
 
 
 def long_prompt(shots):
-    """The prompt of lesson 7.2, more rules, and examples taken from training wordings only."""
+    """The prompt of lesson 7.3, more rules, and examples taken from training wordings only."""
     train = splits()["train"]
     chosen = [train[i * len(train) // shots + i % 6] for i in range(shots)]     # spread over wordings and tools
     lines = [f"Message: {text}\nAnswer: {json.dumps(truth)}" for _, text, truth in chosen]
@@ -90,7 +90,7 @@ def tune():
         for chat, (_, _, truth) in zip(chats(SHORT, s["train"]), s["train"]):
             e = encode(chat + [{"role": "assistant", "content": json.dumps(truth)}], model.tok)
             items.append((e["input_ids"], e["labels"]))
-        model.model.float()                 # train in 32 bits, as in lesson 7.14
+        model.model.float()                 # train in 32 bits, as in lesson 7.30
         add_lora(model.model, RANK, ALPHA)
         losses, seconds = fit(model.model, items, rate, epochs=EPOCHS)
         model.model.eval()

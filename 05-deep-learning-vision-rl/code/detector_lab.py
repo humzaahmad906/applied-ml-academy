@@ -1,4 +1,4 @@
-"""Lab for lesson 5.18. No model has been trained with this script yet.
+"""Lab for lesson 5.23. No model has been trained with this script yet.
 
 A one-stage detector on pictures of shapes that the script draws itself.
 

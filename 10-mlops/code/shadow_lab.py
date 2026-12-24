@@ -1,4 +1,4 @@
-"""Lesson 10.17: run a new model in the shadow. Not run on the shop data yet.
+"""Lesson 10.21: run a new model in the shadow. Not run on the shop data yet.
 
 Both parts were tried on the invented shop only (add --toy, no download needed).
 
@@ -147,7 +147,7 @@ def waiting(orders, requests=300, per_second=8, new_seconds=0.2):
                     new(row)
             except ValueError:
                 failed += 1
-            waits.append(time.perf_counter() - planned)  # from the planned time, as in lesson 9.6
+            waits.append(time.perf_counter() - planned)  # from the planned time, as in lesson 9.7
             if shadow:
                 shadow.offer(i, row)
         print(f"{setup:<11} median {np.median(waits):.3f} s  slowest {max(waits):.3f} s  "

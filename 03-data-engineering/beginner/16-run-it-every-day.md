@@ -14,7 +14,7 @@ By the end you will be able to:
 - catch up on missed days, and stop at the first day that is not good
 - notice that a job never started
 
-**You need:** [lesson 3.15](15-first-pipeline.md). From course 1: [the shell](../../01-python-software-engineering/13-the-shell.md) and [logs](../../01-python-software-engineering/21-settings-secrets-logs.md#5-why-print-is-not-a-log). **Time:** about 2 hours.
+**You need:** [lesson 3.15](15-first-pipeline.md). From course 1: [the shell](../../01-python-software-engineering/beginner/13-the-shell.md) and [logs](../../01-python-software-engineering/intermediate/23-settings-secrets-logs.md#5-why-print-is-not-a-log). **Time:** about 2 hours.
 
 The code is in [`code/daily_run.py`](../code/daily_run.py). It puts a shell around `land`, `clean` and `publish` from the last lesson.
 
@@ -53,7 +53,7 @@ A star means "every". Read from left to right:
 
 `crontab -e` opens your list, and `crontab -l` shows it. Windows has the Task Scheduler, where you choose the same things in a window.
 
-GitHub can start a program on a schedule too, with the workflows from [lesson 1.20](../../01-python-software-engineering/20-automatic-checks.md). Its [documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) names some limits (read on 24 December 2026). A run can be delayed at busy times, and some may be dropped. The times are in UTC unless you set a time zone. And in a public repository, the schedule is switched off after 60 days without activity.
+GitHub can start a program on a schedule too, with the workflows from [lesson 1.22](../../01-python-software-engineering/intermediate/22-automatic-checks.md). Its [documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) names some limits (read on 24 December 2026). A run can be delayed at busy times, and some may be dropped. The times are in UTC unless you set a time zone. And in a public repository, the schedule is switched off after 60 days without activity.
 
 ## 3. It works in my terminal, but not in cron
 
@@ -210,7 +210,7 @@ By hand: it is 9 January, 08:00, and the status says 7 January. Yesterday was th
 
 Computer off, API down, old lock: one question catches them all.
 
-"Outside" means on another computer. If both run on one machine and the machine is off, both are silent. [Lesson 10.22](../../10-mlops/22-alarms.md) is about good alarms.
+"Outside" means on another computer. If both run on one machine and the machine is off, both are silent. [Lesson 10.26](../../10-mlops/intermediate/26-alarms.md) is about good alarms.
 
 ## 9. One page for the person on duty
 
@@ -261,7 +261,7 @@ Start `python code/shop_api.py --port 8103` in one terminal. In another, play th
 ## 11. Where it breaks
 
 - **The alarm lives on the same machine as the job.** One power cut, and both are silent.
-- **The laptop sleeps at 06:30.** Cron does not make up for a missed start. The next run catches up, but only when it comes. Use a computer that is always on. On a Linux server, a timer can start a missed run later ([lesson 9.2](../../09-cloud-kubernetes/02-remote-work.md#5-logs-and-timers)).
+- **The laptop sleeps at 06:30.** Cron does not make up for a missed start. The next run catches up, but only when it comes. Use a computer that is always on. On a Linux server, a timer can start a missed run later ([lesson 9.3](../../09-cloud-kubernetes/beginner/03-remote-work.md#5-logs-and-timers)).
 - **The log grows until the disk is full,** and then the pipeline stops because of its own log. Delete old logs, for example after 30 days.
 - **A check warns every day.** After two weeks nobody reads it, and the real warning goes past as well. Repair the cause, or remove the check.
 - **The status file is lost.** Without it, the program cannot know where to start. Ours stops and asks for `--first-day`. A program that quietly starts with yesterday would leave a hole.

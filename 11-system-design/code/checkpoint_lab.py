@@ -1,4 +1,4 @@
-"""Lab for lesson 11.15. Not run yet at full size: its functions were checked on toy inputs,
+"""Lab for lesson 11.27. Not run yet at full size: its functions were checked on toy inputs,
 and short trial runs only showed that it starts and ends.
 
     python checkpoint_lab.py

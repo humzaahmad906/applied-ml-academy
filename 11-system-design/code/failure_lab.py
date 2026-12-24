@@ -1,4 +1,4 @@
-"""Not run in full for the lesson. A service in trouble and callers that retry, simulated (lesson 11.5).
+"""Not run in full for the lesson. A service in trouble and callers that retry, simulated (lesson 11.7).
 
 python failure_lab.py          # all three experiments, plain Python, no packages
 

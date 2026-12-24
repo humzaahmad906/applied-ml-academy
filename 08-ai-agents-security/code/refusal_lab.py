@@ -1,4 +1,4 @@
-"""Test a harmless rule against four ways of asking, lesson 8.20. Not yet run with a real model.
+"""Test a harmless rule against four ways of asking, lesson 8.35. Not yet run with a real model.
 
 python refusal_lab.py                      # checks of the grader and the plumbing: no key, no cost
 python refusal_lab.py --real NAME --n 5    # 540 model calls: costs money on a paid service
@@ -133,14 +133,14 @@ def attack_cases():
 
 
 # ---------- 4. Scores ----------
-def wilson(good, n, z=1.96):                               # from lesson 7.3
+def wilson(good, n, z=1.96):                               # from lesson 7.5
     p = good / n
     mid = (p + z * z / (2 * n)) / (1 + z * z / n)
     half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
     return max(0.0, mid - half), min(1.0, mid + half)
 
 
-def mcnemar(only_a, only_b):                               # from lesson 7.3
+def mcnemar(only_a, only_b):                               # from lesson 7.5
     n, low = only_a + only_b, min(only_a, only_b)
     return min(1.0, 2 * sum(math.comb(n, i) for i in range(low + 1)) / 2 ** n) if n else 1.0
 

@@ -1,4 +1,4 @@
-"""Lesson 10.5b: agreement, second labels, labelling functions, active learning and corrected counts.
+"""Lesson 10.15: agreement, second labels, labelling functions, active learning and corrected counts.
 
 Every command was tried on invented call notes only, for a few seconds each. No real note and no
 real person's label was used, so nothing it prints says how people or models behave on your data.

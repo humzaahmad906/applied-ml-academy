@@ -46,7 +46,7 @@ def smoothing(past):
         scale = y.mean()                                          # the optimiser likes numbers near 1
         fit = ExponentialSmoothing(y / scale, trend="add", damped_trend=True, seasonal="add",
                                    seasonal_periods=SEASON, initialization_method="estimated").fit()
-        # not fit.forecast(): in statsmodels 0.14.6 and 0.15.0 it is off at 7, 14, 21 and 28 days (lesson 4.16)
+        # not fit.forecast(): in statsmodels 0.14.6 and 0.15.0 it is off at 7, 14, 21 and 28 days (lesson 4.22)
         state = (fit.level[-1], fit.trend[-1], fit.season[-SEASON:])
         columns.append(forecast_from(state, 0, HORIZON, SEASON, fit.params["damping_trend"]) * scale)
     return np.column_stack(columns)

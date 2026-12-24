@@ -1,4 +1,4 @@
-"""Two small filters, a tuned limit, and safe output handling, lesson 8.21. The filter comparison has not been run yet.
+"""Two small filters, a tuned limit, and safe output handling, lesson 8.20. The filter comparison has not been run yet.
 
 python guardrail_lab.py                    # checks of the code on toy input
 python guardrail_lab.py --compare          # word rule and word counts, no download, a few seconds
@@ -292,7 +292,7 @@ def to_html(text):
 
 
 # ---------- 5. Compare ----------
-def wilson(good, n, z=1.96):                               # from lesson 7.3
+def wilson(good, n, z=1.96):                               # from lesson 7.5
     p = good / n
     mid = (p + z * z / (2 * n)) / (1 + z * z / n)
     half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)

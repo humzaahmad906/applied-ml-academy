@@ -1,4 +1,4 @@
-"""Lesson 6.10, the KV cache. This script has not been run as a whole yet.
+"""Lesson 6.12, the KV cache. This script has not been run as a whole yet.
 
     python kv_cache_lab.py check    # cached and uncached must agree, random weights
     python kv_cache_lab.py          # times both for growing answers, random weights

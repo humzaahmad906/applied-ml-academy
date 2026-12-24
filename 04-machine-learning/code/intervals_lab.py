@@ -1,6 +1,6 @@
 """Not run yet. Put a range around a forecast, then count how often the truth falls inside it.
 
-python intervals_lab.py check               # the hand examples of lesson 4.19, no data needed
+python intervals_lab.py check               # the hand examples of lesson 4.25, no data needed
 python intervals_lab.py data/day.csv        # five kinds of range on Bike Sharing, same origins
 """
 import math
@@ -117,7 +117,7 @@ def boosting_limits(history):
 def load_days(path):
     days = pd.read_csv(path, parse_dates=["dteday"])
     if not (days["dteday"].diff().dropna() == pd.Timedelta(days=1)).all():
-        raise SystemExit("a day is missing or out of order: repair the dates first (lesson 4.14)")
+        raise SystemExit("a day is missing or out of order: repair the dates first (lesson 4.20)")
     return days["dteday"], days["cnt"].to_numpy(float)
 
 

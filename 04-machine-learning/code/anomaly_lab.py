@@ -1,8 +1,8 @@
-"""Lesson 4.12b. Four ways to score odd rows, and maps that show groups which may not exist.
+"""Lesson 4.19. Four ways to score odd rows, and maps that show groups which may not exist.
 
 What was tried: `check` ran without an error (hand sums, and our EM against scikit-learn 1.8). The two
 experiments were only started at a very small size, to see that the code works. They have not been run in
-full, so lesson 4.12b states no results from them.
+full, so lesson 4.19 states no results from them.
 
 pip install numpy scipy scikit-learn matplotlib
 python anomaly_lab.py check      # the hand sums, and EM against scikit-learn

@@ -1,4 +1,4 @@
-"""A build cache in plain Python, for lesson 9.5. This script has not been run yet.
+"""A build cache in plain Python, for lesson 9.6. This script has not been run yet.
 
 It answers two questions about a Dockerfile: which steps run again after an edit,
 and what does the final image weigh? Seconds and MB are the example values from the

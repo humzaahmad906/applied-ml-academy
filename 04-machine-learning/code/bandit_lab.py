@@ -1,4 +1,4 @@
-"""Lesson 4.27b: bandits on made-up visitors: regret, groups of visitors, late answers, and old logs.
+"""Lesson 4.37: bandits on made-up visitors: regret, groups of visitors, late answers, and old logs.
 
 Tried on a CPU: every part below. There is no real data in this lab. Needs only numpy.
 
@@ -88,7 +88,7 @@ def line(name, regret):
 
 # ---------- 3. A linear bandit ----------
 class LinUCB:
-    """One ridge regression per arm (lesson 4.6). Score = prediction + alpha * doubt."""
+    """One ridge regression per arm (lesson 4.7). Score = prediction + alpha * doubt."""
     def __init__(self, n_arms, n_features, alpha=1.0):
         self.alpha = alpha
         self.A = np.stack([np.eye(n_features)] * n_arms)

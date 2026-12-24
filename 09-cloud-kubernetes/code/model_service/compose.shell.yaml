@@ -1,4 +1,4 @@
-# The mistake from lesson 9.6, section 5: a shell is process 1 and hides SIGTERM.
+# The mistake from lesson 9.7, section 5: a shell is process 1 and hides SIGTERM.
 services:
   one:
     command: ["sh", "-c", "python app.py; echo stopped"]

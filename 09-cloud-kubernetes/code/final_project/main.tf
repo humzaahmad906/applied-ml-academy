@@ -1,4 +1,4 @@
-# Lesson 9.27: one model on Cloud Run and on GKE Autopilot. Never applied yet.
+# Lesson 9.40: one model on Cloud Run and on GKE Autopilot. Never applied yet.
 # "image" is empty in the first apply, because the registry must exist before the image.
 
 terraform {

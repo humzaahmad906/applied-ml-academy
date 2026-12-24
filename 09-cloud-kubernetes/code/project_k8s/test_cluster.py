@@ -1,4 +1,4 @@
-"""The pass mark of project 9.23 as tests. Not run on a cluster yet.
+"""The pass mark of project 9.27 as tests. Not run on a cluster yet.
 
     python -m pytest test_cluster.py -v        about 15 minutes
 

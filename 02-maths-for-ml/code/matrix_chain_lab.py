@@ -1,7 +1,7 @@
-"""Lesson 2.14, the chain rule with matrices. This script has not been run yet.
+"""Lesson 2.20, the chain rule with matrices. This script has not been run yet.
 
 Usage: python matrix_chain_lab.py
-Needs only NumPy and gradients_lab.py from lesson 2.13.
+Needs only NumPy and gradients_lab.py from lesson 2.7.
 """
 import numpy as np
 

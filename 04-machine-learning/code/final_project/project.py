@@ -1,4 +1,4 @@
-"""Not run yet. The steps of the final project (lesson 4.28). Set your choices in choices.py first.
+"""Not run yet. The steps of the final project (lesson 4.40). Set your choices in choices.py first.
 
 pip install numpy pandas scipy statsmodels scikit-learn
 python project.py audit                        # look at the data and run the checks

@@ -1,10 +1,10 @@
-"""When to search, and when to search again, from lesson 8.7. Not run with a real model yet; the scripted checks were tried once.
+"""When to search, and when to search again, from lesson 8.13. Not run with a real model yet; the scripted checks were tried once.
 
 python search_agent_lab.py                          # scripted: tests our code, no key, no cost
 python search_agent_lab.py --real NAME              # 16 questions x 5 methods: costs money on a paid service
 python search_agent_lab.py --real NAME --base-url http://localhost:11434/v1
 
-Needs agent_lab.py (8.1). The real comparison also uses repeats_lab.py (8.13) for its ranges.
+Needs agent_lab.py (8.2). The real comparison also uses repeats_lab.py (8.7) for its ranges.
 """
 import argparse
 import json
@@ -80,7 +80,7 @@ QUESTIONS = [
 ]
 
 
-# ---------- 2. A small BM25, the formula of lesson 7.4 ----------
+# ---------- 2. A small BM25, the formula of lesson 7.6 ----------
 def words(text):
     return re.findall(r"[a-z0-9.]*[a-z0-9]", text.lower())
 
@@ -212,7 +212,7 @@ def one_search(model, desk, question):
 
 
 def two_searches(model, desk, question):
-    """The fixed way of lesson 7.9: search, read, search. Half of the budget each time."""
+    """The fixed way of lesson 7.14: search, read, search. Half of the budget each time."""
     full, desk.left = desk.left, desk.left // 2
     desk.search(question, k=len(desk.pages))
     desk.left = full - sum(len(desk.pages[name].split()) for name in desk.shown)
@@ -304,7 +304,7 @@ def scripted_checks():
 
 # ---------- 8. The real comparison ----------
 def compare(model, runs):
-    from repeats_lab import suite_range                    # whole questions are resampled, see 8.13
+    from repeats_lab import suite_range                    # whole questions are resampled, see 8.7
 
     kinds = list(dict.fromkeys(q[1] for q in QUESTIONS))
     for method, answer in METHODS.items():

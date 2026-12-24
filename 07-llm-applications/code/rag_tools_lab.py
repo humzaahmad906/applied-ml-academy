@@ -1,4 +1,4 @@
-"""Not run yet: no experiment in this file has been run, so lesson 7.11b states no results from it.
+"""Not run yet: no experiment in this file has been run, so lesson 7.16 states no results from it.
 
 One small interface for vector stores, MaxSim from scratch, and a look at the prompts that frameworks write.
 
@@ -141,7 +141,7 @@ def collection_name(base, model, chunk_size, version):
     return re.sub(r"[^a-zA-Z0-9]+", "-", f"{base} {model} {chunk_size} v{version}").strip("-").lower()
 
 
-# ---------- 3. Compare the stores with the tests of lesson 7.11 ----------
+# ---------- 3. Compare the stores with the tests of lesson 7.15 ----------
 def embedder():
     from sentence_transformers import SentenceTransformer
     model = SentenceTransformer(EMBEDDER)

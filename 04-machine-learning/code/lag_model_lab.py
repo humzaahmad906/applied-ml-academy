@@ -1,4 +1,4 @@
-"""Lesson 4.18: forecasting with a table of lags and boosting. This script has not been run yet.
+"""Lesson 4.24: forecasting with a table of lags and boosting. This script has not been run yet.
 
 Usage, from the code/ folder:
   python lag_model_lab.py data/day.csv
@@ -127,7 +127,7 @@ def run_bikes(path):
 
 # ---------- 5. Lab two: many series ----------
 def load_clients(path, n_clients=20):
-    """Daily kWh, 2012-01-01 to 2014-09-30. Later days stay locked for the project in 4.20."""
+    """Daily kWh, 2012-01-01 to 2014-09-30. Later days stay locked for the project in 4.26."""
     import pandas as pd
 
     table = pd.read_csv(path, sep=";", decimal=",", index_col=0, parse_dates=True)

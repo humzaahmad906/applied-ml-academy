@@ -1,4 +1,4 @@
-"""Lab for lesson 11.19. Not run yet at full size: its functions were checked on toy inputs,
+"""Lab for lesson 11.28. Not run yet at full size: its functions were checked on toy inputs,
 and short trial runs only showed that it starts and ends.
 
     python fair_share_lab.py

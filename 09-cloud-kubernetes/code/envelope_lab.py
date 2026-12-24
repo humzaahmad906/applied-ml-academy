@@ -1,4 +1,4 @@
-"""Lab for lesson 9.12. Not run against a real key service; checked on toy data only.
+"""Lab for lesson 9.15. Not run against a real key service; checked on toy data only.
 
 Envelope encryption with AES-GCM from the `cryptography` package.
 KeyService is a stand-in for a cloud key service: it keeps the master keys, and

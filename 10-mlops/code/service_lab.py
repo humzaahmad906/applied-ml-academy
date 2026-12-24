@@ -1,4 +1,4 @@
-"""Lesson 10.16: a weekly list and a prediction service. Not run on the shop data yet.
+"""Lesson 10.20: a weekly list and a prediction service. Not run on the shop data yet.
 
 Every part was tried on the invented shop only (prepare --toy, no download needed).
 
@@ -8,7 +8,7 @@ Every part was tried on the invented shop only (prepare --toy, no download neede
     python service_lab.py faults     break things on purpose
     python service_lab.py serve      start the service on http://127.0.0.1:8000
 
-Needs fastapi, uvicorn, httpx, pyarrow and the files of lessons 10.1 and 10.13.
+Needs fastapi, uvicorn, httpx, pyarrow and the files of lessons 10.1 and 10.17.
 """
 
 import argparse
@@ -152,7 +152,7 @@ def prepare(monday, toy):
             path = Path(folder) / "model.joblib"
             joblib.dump(shop_lab.train_model(train), path)
             version = registry.add(path, record)
-        registry.point("champion", version, "you", "lesson 10.16: first model")
+        registry.point("champion", version, "you", "lesson 10.20: first model")
     table = shop_lab.snapshot(orders, monday)
     table["fallback"] = shop_lab.baseline(train, table)  # the rate of the recency bucket
     write_whole(table, TABLE)

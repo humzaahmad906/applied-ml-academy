@@ -94,7 +94,7 @@ QWEN = dict(layers=28, hidden=1536, inner=8960, heads=12, kv_heads=2, head=128, 
 
 
 def qwen_parts(m=QWEN):
-    """Number of weights in one block, split into parts. Lesson 7.19b has the same model."""
+    """Number of weights in one block, split into parts. Lesson 7.37 has the same model."""
     h, kv = m["hidden"], m["kv_heads"] * m["head"]
     inner = 3 * h * m["inner"]
     attention = (h * h + h) + 2 * (h * kv + kv) + h * h

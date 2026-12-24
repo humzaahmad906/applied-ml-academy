@@ -1,4 +1,4 @@
-"""Not run yet: the Bank Marketing experiment in this file has not been run, so lesson 4.10 states no results from it.
+"""Not run yet: the Bank Marketing experiment in this file has not been run, so lesson 4.11 states no results from it.
 
 Scores, a threshold chosen from costs, and three ways to train on a rare class.
 

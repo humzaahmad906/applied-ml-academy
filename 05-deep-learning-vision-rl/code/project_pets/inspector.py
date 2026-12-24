@@ -1,4 +1,4 @@
-"""Not run yet. Lesson 5.21: name the breed, draw the pet, and say "not sure".
+"""Not run yet. Lesson 5.28: name the breed, draw the pet, and say "not sure".
 
 Run from the course's code/ folder:
 

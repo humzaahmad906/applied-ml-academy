@@ -1,10 +1,10 @@
-"""One refund job built three ways, from lesson 8.6. Not run with a real model yet; the scripted checks were tried once.
+"""One refund job built three ways, from lesson 8.5. Not run with a real model yet; the scripted checks were tried once.
 
 python patterns_lab.py                              # scripted: tests our code, no key, no cost
 python patterns_lab.py --real NAME                  # 8 requests x 3 designs x 5 runs: costs money on a paid service
 python patterns_lab.py --real NAME --base-url http://localhost:11434/v1 --runs 2
 
-Needs agent_lab.py and shop.py (8.1). The real comparison also uses repeats_lab.py (8.13) for its ranges.
+Needs agent_lab.py and shop.py (8.2). The real comparison also uses repeats_lab.py (8.7) for its ranges.
 """
 import argparse
 import json
@@ -307,7 +307,7 @@ def scripted_checks():
 
 # ---------- 6. The real comparison ----------
 def compare(model, runs):
-    from repeats_lab import suite_range                    # whole tasks are resampled, see 8.13
+    from repeats_lab import suite_range                    # whole tasks are resampled, see 8.7
 
     for kind in ("routine", "surprise"):
         tasks = [one for one in TASKS if one["kind"] == kind]

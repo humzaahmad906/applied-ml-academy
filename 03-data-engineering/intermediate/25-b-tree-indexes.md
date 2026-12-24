@@ -282,7 +282,7 @@ Take care with a busy table. In Postgres, a plain `CREATE INDEX` [blocks writes 
 
 - **Questions about most of the table.** Storing data by column helps there: lesson [3.28](28-column-files.md).
 - **Very heavy writing.** Each insert changes pages in several places. Some databases use a log-structured merge tree: collect changes in memory, write them as sorted files and merge the files later. Writes get cheaper, reads may need several files.
-- **Similarity.** A B-tree needs one sorted order. "Text like this one" has none. See [7.6](../../07-llm-applications/06-vector-search.md) for vector search.
+- **Similarity.** A B-tree needs one sorted order. "Text like this one" has none. See [7.12](../../07-llm-applications/intermediate/12-vector-search.md) for vector search.
 - **A bad query plan.** The right index exists, and the database does not choose it. That is the next lesson.
 
 ## Exercises

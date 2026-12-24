@@ -1,4 +1,4 @@
-"""Difference in differences (lesson 4.26). NOT RUN YET: nobody has run its experiment.
+"""Difference in differences (lesson 4.34). NOT RUN YET: nobody has run its experiment.
 
 pip install numpy scipy pandas statsmodels
 python did_lab.py hand         # the two-city table and the synthetic control from the lesson

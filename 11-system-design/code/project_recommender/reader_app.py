@@ -52,7 +52,7 @@ class Recommender:
         self.world, items = world, len(world.item_topic)        # of the world it reads follows and authors
         self.look = np.maximum(estimate_look(log.clicked, log.shuffled), FLOOR) if correct else np.ones(SLOTS)
         users, pages, _ = log.shown.shape
-        target = log.clicked / self.look                        # lesson 11.7: a click counts 1 / chance
+        target = log.clicked / self.look                        # lesson 11.11: a click counts 1 / chance
         half = pages // 2                                       # older pages: vectors. Newer pages: ranker
         old_shown = log.shown[:, :half].reshape(users, -1)
         old_target = target[:, :half].reshape(users, -1)

@@ -1,8 +1,8 @@
-"""Repeated runs, pass@k, pass^k and ranges, from lesson 8.13. The simulation was tried once; no part has been run with a real model yet.
+"""Repeated runs, pass@k, pass^k and ranges, from lesson 8.7. The simulation was tried once; no part has been run with a real model yet.
 
 python repeats_lab.py                                 # hand examples, then a simulation: no key, no cost
 python repeats_lab.py --real NAME                     # 12 shop tasks x 5 runs: costs money on a paid service
-python repeats_lab.py --real NAME --save runs.json    # the same, and keep every run for lesson 8.14
+python repeats_lab.py --real NAME --save runs.json    # the same, and keep every run for lesson 8.8
 
 The simulated agents are random numbers with a known pass rate. They test our formulas, not any model.
 """
@@ -61,7 +61,7 @@ def suite_range(results, score, rounds=10_000, seed=0):
 
 
 def wilson(good, n, z=1.96):
-    """95% range for a pass rate, from lesson 7.3. Only for results that are independent."""
+    """95% range for a pass rate, from lesson 7.5. Only for results that are independent."""
     p = good / n
     mid = (p + z * z / (2 * n)) / (1 + z * z / n)
     half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)

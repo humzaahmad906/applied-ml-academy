@@ -1,10 +1,10 @@
-"""The sums of lesson 11.8, product search: sums only. The sums were checked against the lesson, no load test was run.
+"""The sums of lesson 11.12, product search: sums only. The sums were checked against the lesson, no load test was run.
 
 It works out memory, machines and money for three designs, then moves one guess
 at a time. No search engine and no model is used here.
 
 Every value in EXAMPLE and RANGES is an example, not a measurement. Replace them
-with the results of your own load tests. Needs sums_lab.py from lesson 11.2.
+with the results of your own load tests. Needs sums_lab.py from lesson 11.4.
 """
 
 import math
@@ -43,7 +43,7 @@ def vector_gb(count: float, numbers: int, bytes_each: float) -> float:
 
 
 def link_gb(count: float, links: int = 16) -> float:
-    """HNSW links: 2 x M on the lowest level, 4 bytes each (lesson 7.6)."""
+    """HNSW links: 2 x M on the lowest level, 4 bytes each (lesson 7.12)."""
     return count * 2 * links * 4 / 1e9
 
 

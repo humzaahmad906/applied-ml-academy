@@ -1,4 +1,4 @@
-"""Lesson 6.16: mixture of experts. The experiment in this file has not been run yet.
+"""Lesson 6.33: mixture of experts. The experiment in this file has not been run yet.
 
 python moe_lab.py check                    # hand sums, and the layer against simpler versions of itself
 python moe_lab.py --data-dir ../data       # dense against MoE with three ways of balancing, three seeds
@@ -94,7 +94,7 @@ def moe_model(cfg, **moe):
     model = TinyLM(cfg)
     for block in model.blocks:
         block.ffn = MoE(cfg.d_model, **moe)
-    for block in model.blocks:                                       # the scaled start of lesson 6.6
+    for block in model.blocks:                                       # the scaled start of lesson 6.8
         for expert in list(block.ffn.experts) + list(block.ffn.shared):
             nn.init.normal_(expert.down.weight, std=0.02 / math.sqrt(2 * cfg.n_layers))
     return model
@@ -182,7 +182,7 @@ def check():
 # ---------------------------------------------------------------- the experiment
 
 def train_moe(model, train_ids, val_ids, steps, batch_size, lr, alpha, z_coef, seed, device):
-    """The loop of lesson 6.8 with the router losses added. Returns validation loss and load per layer."""
+    """The loop of lesson 6.10 with the router losses added. Returns validation loss and load per layer."""
     from train_lab import evaluate, lr_at, make_optimizer, random_batch
     model.to(device).train()
     optimizer = make_optimizer(model, lr)

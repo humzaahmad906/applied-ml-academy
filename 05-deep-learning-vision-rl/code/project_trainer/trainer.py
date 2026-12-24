@@ -1,4 +1,4 @@
-"""Not run yet. Lesson 5.12: train, resume and test Fashion-MNIST classifiers from one plan file.
+"""Not run yet. Lesson 5.21: train, resume and test Fashion-MNIST classifiers from one plan file.
 
 Run from the course's code/ folder:
 
@@ -91,7 +91,7 @@ def train_run(config, loaders, folder, device, stop_after=None):
         seed_epoch(train, config["seed"], epoch)
         history = fit(model, train, val, loss_fn, optimizer, epochs=1, device=device, scheduler=scheduler)
         if not math.isfinite(history["val_loss"][0]):
-            raise SystemExit(f"{folder}: the validation loss is not a number in epoch {epoch}. See lesson 5.10.")
+            raise SystemExit(f"{folder}: the validation loss is not a number in epoch {epoch}. See lesson 5.18.")
         for key in ("train_loss", "val_loss", "val_score"):
             state[key].append(history[key][0])
         state["epochs_done"] = epoch + 1
@@ -138,7 +138,7 @@ def check(plan, loaders, device):
         first, last = fit_one_batch(build_model(name).to(device), images, labels)
         print(f"{name}: one batch, loss {first:.3f} at the start (ln 10 = 2.303), {last:.3f} at the end")
         if not last < first / 4:
-            raise SystemExit(f"{name} cannot fit 32 images. Something is wired wrongly. See lesson 5.10.")
+            raise SystemExit(f"{name} cannot fit 32 images. Something is wired wrongly. See lesson 5.18.")
 
 
 # ---------- predictions and ranges ----------
@@ -157,7 +157,7 @@ def predict(config, out, loader, device):
 
 
 def mean_range(values):
-    """Mean of one number per image, with its 95% range (lesson 7.3)."""
+    """Mean of one number per image, with its 95% range (lesson 7.5)."""
     values = np.asarray(values, dtype=float)
     half = 1.96 * values.std(ddof=1) / math.sqrt(len(values))
     return float(values.mean()), float(values.mean() - half), float(values.mean() + half)

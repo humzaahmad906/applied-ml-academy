@@ -1,7 +1,7 @@
-"""Draws images/01-three-ways.svg for lesson 7.1 from the committed output of three_ways_lab.py.
+"""Draws images/three-ways.svg for lesson 7.1 from the committed output of three_ways_lab.py.
 
 pip install matplotlib
-python figure_01_three_ways.py [output.svg]     # default: ../images/01-three-ways.svg
+python figure_01_three_ways.py [output.svg]     # default: ../images/three-ways.svg
 """
 import re
 import sys
@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 
 HERE = Path(__file__).parent
 RESULTS = HERE / "results" / "three_ways_lab.txt"
-OUT = HERE.parent / "images" / "01-three-ways.svg"
+OUT = HERE.parent / "images" / "three-ways.svg"
 # (label in the figure, how the row starts in the results file)
 ROWS = [("No help", "plain question"), ("Better prompt", "better prompt"), ("Right page", "right page, plain"),
         ("Right page +\nbetter prompt", r"searched page \+ better prompt")]

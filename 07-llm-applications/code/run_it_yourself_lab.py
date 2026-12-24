@@ -41,7 +41,7 @@ def lora_params(m, rank):
 
 
 def cache_gb(m, tokens, value_bytes=2):
-    """KV cache for this many tokens in total, over all conversations (lesson 7.26)."""
+    """KV cache for this many tokens in total, over all conversations (lesson 7.18)."""
     return 2 * m["layers"] * m["kv_heads"] * m["head"] * value_bytes * tokens / 1e9
 
 

@@ -1,4 +1,4 @@
-"""Lesson 5.9: a module, a data loader and a training loop. Not run yet.
+"""Lesson 5.6: a module, a data loader and a training loop. Not run yet.
 
 Other lessons import the functions in this file. Importing it downloads
 nothing and trains nothing.

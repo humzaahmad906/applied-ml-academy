@@ -1,6 +1,6 @@
 """Sums on paper: this script has not been run in full yet; only small checks of its functions were made.
 
-Lesson 11.2. It turns a guess about users into requests a second, machines,
+Lesson 11.4. It turns a guess about users into requests a second, machines,
 storage and money, and then shows which guess matters most.
 
 All inputs in RANGES are example values, not measurements. Replace them.

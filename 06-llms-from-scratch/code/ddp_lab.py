@@ -1,4 +1,4 @@
-"""Lesson 6.20: data parallelism by hand and with DDP. This lab has not been run yet.
+"""Lesson 6.24: data parallelism by hand and with DDP. This lab has not been run yet.
 
 python ddp_lab.py paper                          # the sums of the lesson, one process
 torchrun --nproc_per_node=2 ddp_lab.py           # the comparison, two CPU processes

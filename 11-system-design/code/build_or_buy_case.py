@@ -1,4 +1,4 @@
-"""Sums for lesson 11.18. Tried once to see that it works, and checked against the hand sums of the lesson.
+"""Sums for lesson 11.26. Tried once to see that it works, and checked against the hand sums of the lesson.
 
     python build_or_buy_case.py        plain Python, needs breakeven_lab.py next to it
 

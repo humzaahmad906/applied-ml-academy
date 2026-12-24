@@ -1,10 +1,10 @@
-"""Lesson 5.11: where the time goes, 16-bit training and torch.compile. Not run yet.
+"""Lesson 5.20: where the time goes, 16-bit training and torch.compile. Not run yet.
 
     python speed_lab.py --quick     # small subset, to see what your machine supports
     python speed_lab.py             # the full lab
 
 A variant that your device does not support is skipped with a message.
-Needs: torch, torchvision, numpy, and the files of lessons 5.9, 5.14 and 5.15
+Needs: torch, torchvision, numpy, and the files of lessons 5.6, 5.9 and 5.19
 """
 
 import argparse

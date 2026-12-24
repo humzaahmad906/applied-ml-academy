@@ -1,4 +1,4 @@
-"""Follow one connection through a small cloud network (lesson 9.10).
+"""Follow one connection through a small cloud network (lesson 9.13).
 
 The full script has not been run as a lab yet; its functions were tried on the toy network below.
 It is a model on paper: it sends no packet and calls no cloud.

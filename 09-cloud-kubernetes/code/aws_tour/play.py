@@ -1,4 +1,4 @@
-"""Plays the workflow of lesson 9.26b on a laptop, and checks the rows that came back from AWS.
+"""Plays the workflow of lesson 9.33 on a laptop, and checks the rows that came back from AWS.
 
 Tried on a laptop with the toy tickets below. The cloud part has never been run on AWS.
 

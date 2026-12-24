@@ -1,4 +1,4 @@
-"""Lesson 4.24: how A/B tests go wrong. Written for the lesson, not run yet.
+"""Lesson 4.30: how A/B tests go wrong. Written for the lesson, not run yet.
 
 Three simulations: looking at a test many times, testing many numbers at once,
 and losing people from one group. In each one we choose the truth ourselves.

@@ -1,4 +1,4 @@
-"""The brief of project 2 (lesson 11.16) as data. Every number here is an EXAMPLE made up for the exercise.
+"""The brief of project 2 (lesson 11.24) as data. Every number here is an EXAMPLE made up for the exercise.
 
 Change this file to use your own service. project.py reads everything from here.
 """
@@ -34,7 +34,7 @@ MONEY_LIMIT = 60_000             # dollars a month, all in
 PEOPLE = {"A": 1.0, "B": 0.25}   # people needed to keep each option running: an example, argue about it
 PERSON = 20_000                  # dollars a month
 
-# Dollars per million tokens (read, read from cache, written), as listed in lesson 7.26, read on 23 December 2026.
+# Dollars per million tokens (read, read from cache, written), as listed in lesson 7.18, read on 23 December 2026.
 # Writing to the cache and minimum cache lengths are left out.
 SMALL_API = (0.10, 0.01, 0.50)   # Claude Haiku 5.5
 LARGE_API = (2.00, 0.10, 10.00)  # Claude Sonnet 5.6

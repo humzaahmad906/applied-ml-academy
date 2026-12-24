@@ -170,7 +170,7 @@ The function `attempt` calls the task in a loop and logs each error. With `retri
 | "too many requests" | a bug in our own code |
 | a file that is not there yet | a check that found bad data |
 
-A task raises our own exception, `DoNotRetry`, when trying again is useless. The loop then stops at once. A real runner also waits between attempts, longer each time, so that a struggling server gets a rest. Lesson 1.24 builds that, and we leave it out here.
+A task raises our own exception, `DoNotRetry`, when trying again is useless. The loop then stops at once. A real runner also waits between attempts, longer each time, so that a struggling server gets a rest. Lesson 1.29 builds that, and we leave it out here.
 
 ## 6. The lab: stop it everywhere
 

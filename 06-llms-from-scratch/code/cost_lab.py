@@ -1,4 +1,4 @@
-"""Lesson 6.7: counting the cost. The measurements in this file have not been run yet.
+"""Lesson 6.9: counting the cost. The measurements in this file have not been run yet.
 
 python cost_lab.py check                    # the hand sums of the lesson, and FLOPs counted by PyTorch
 python cost_lab.py price --tokens 300e6     # the bill for a run, on paper

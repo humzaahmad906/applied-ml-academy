@@ -1,4 +1,4 @@
-# Lesson 1.20: a workflow that checks every pull request. It has not been run yet.
+# Lesson 1.22: a workflow that checks every pull request. It has not been run yet.
 # To use it, copy it to .github/workflows/checks.yml in a uv project
 # that has ruff, ty and pytest in its "dev" dependency group.
 

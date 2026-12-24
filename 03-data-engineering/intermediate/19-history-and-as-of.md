@@ -232,7 +232,7 @@ Which one do you need?
 
 - **A report for managers:** true then. Correct the past, and say when the figures were last corrected.
 - **An audit:** known then. "Why did you pay the Leeds driver for one order from the 7th, and not for two?" Because on that day the system said that Ada lived in London.
-- **Rows for training a model:** known then. A model that predicts on 8 January cannot use news from the 12th. If it trains on corrected values, it learns from information it will not have. Lesson 10.9 (The join that must not see the future) builds on this.
+- **Rows for training a model:** known then. A model that predicts on 8 January cannot use news from the 12th. If it trains on corrected values, it learns from information it will not have. Lesson 10.13 (The join that must not see the future) builds on this.
 
 A late change also costs work. Facts that already carry a `customer_key` point to the old version. After the news of the 12th, look up the key again for Ada's orders from the 6th on. Lesson [3.23](23-orchestration-and-backfills.md) shows how to replace whole days safely.
 

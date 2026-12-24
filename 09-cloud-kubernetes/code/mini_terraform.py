@@ -1,4 +1,4 @@
-"""Lab for lesson 9.14. The lab has not been run yet: only its functions were checked on toy inputs.
+"""Lab for lesson 9.11. The lab has not been run yet: only its functions were checked on toy inputs.
 
 A small copy of the idea behind Terraform: compare code, state and cloud, print a plan, apply it.
 

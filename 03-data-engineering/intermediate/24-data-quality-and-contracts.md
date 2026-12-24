@@ -317,7 +317,7 @@ Both bring ready rules and reports. Neither knows that an order must be held as 
 
 ### When an agent repairs the pipeline
 
-Coding agents (lesson [8.10](../../08-ai-agents-security/10-coding-agents.md)) now write loads, models and tests, and some teams let one look at a failed run before a person does. It is good at the slow part: reading the log, following the lineage back, finding the change that came last, drafting a test. The danger is in the goal. Tell it "make the run green", and there is a short way and a long way.
+Coding agents (lesson [8.15](../../08-ai-agents-security/intermediate/15-coding-agents.md)) now write loads, models and tests, and some teams let one look at a failed run before a person does. It is good at the slow part: reading the log, following the lineage back, finding the change that came last, drafting a test. The danger is in the goal. Tell it "make the run green", and there is a short way and a long way.
 
 Take the Monday from the start of this lesson. The price check fails. Three "repairs" turn it green:
 
@@ -330,7 +330,7 @@ Only the third is a repair, and it needs a fact that is not in the data. So set 
 - **It may read, and not write.** Give it its own database role with read rights only (lesson [3.32](32-access-and-backups.md)), and a limit on what a query may cost. In PostgreSQL that is [`statement_timeout`](https://www.postgresql.org/docs/current/runtime-config-client.html). In BigQuery, Google's warehouse, it is the [maximum bytes billed](https://docs.cloud.google.com/bigquery/docs/best-practices-costs), which refuses a query whose estimate is too high. Both are settings that the sender of a query chooses: a session can simply run `SET statement_timeout = 0`. So the tool between the agent and the database must set them, and accept only a single `SELECT`. A sentence in the prompt is not a limit.
 - **Its change is a pull request.** It builds into a separate copy, and the comparison of old and new rows (lesson 3.20) goes into the request. A person starts the release and every backfill.
 - **A change to a check needs its own request.** Whoever repairs the model does not also loosen the test. This is a good rule for people too.
-- **Text in the data is not an instruction.** A customer's note or an error message may contain "ignore the rules". Lesson [8.19](../../08-ai-agents-security/19-prompt-injection.md) shows what follows.
+- **Text in the data is not an instruction.** A customer's note or an error message may contain "ignore the rules". Lesson [8.19](../../08-ai-agents-security/intermediate/19-prompt-injection.md) shows what follows.
 
 Check what a tool can really do before you connect it. dbt, for example, offers a [server for agents](https://docs.getdbt.com/docs/dbt-ai/about-mcp), and the version you host yourself can run `dbt build`, which changes tables (pages of this section read on 23 December 2026).
 

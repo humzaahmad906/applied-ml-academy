@@ -203,7 +203,7 @@ def next_week():
 
 # ---------- 8. The real part: how often does each note work? ----------
 def wilson(good, n, z=1.96):
-    """95% range for a rate, from lesson 7.3."""
+    """95% range for a rate, from lesson 7.5."""
     p = good / n
     mid = (p + z * z / (2 * n)) / (1 + z * z / n)
     half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)

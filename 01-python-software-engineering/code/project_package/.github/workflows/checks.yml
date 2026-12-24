@@ -1,4 +1,4 @@
-# Spendlog: checks for every pull request, explained line by line in lesson 1.20. It has not been run yet.
+# Spendlog: checks for every pull request, explained line by line in lesson 1.22. It has not been run yet.
 # GitHub reads this file only from the top folder of a repository.
 
 name: checks

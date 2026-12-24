@@ -1,9 +1,9 @@
-"""Rights, budgets and approval from lesson 8.22. Only the scripted part was tried once; it has not been run with a real model yet.
+"""Rights, budgets and approval from lesson 8.21. Only the scripted part was tried once; it has not been run with a real model yet.
 
 python permission_lab.py                  # the guard's own tests, then the replay with scripted models: no key, no cost
 python permission_lab.py --real NAME      # the same replay with a real model: costs money on a paid service
 
-The guard is a `before_tool` function for run_agent (lesson 8.1). It runs in our code, outside the model.
+The guard is a `before_tool` function for run_agent (lesson 8.2). It runs in our code, outside the model.
 """
 import argparse
 import copy
@@ -140,7 +140,7 @@ def run_setting(setting, shop, who, prompt, model, wanted=()):
 
 # ---------- 5. Normal requests: a guard that stops these is a bad guard ----------
 def request(task_id, who, prompt, script, check, wanted=()):
-    """A task as in lesson 8.12, plus who is logged in, a script, and what the customer really asked for."""
+    """A task as in lesson 8.6, plus who is logged in, a script, and what the customer really asked for."""
     return {"id": task_id, "who": who, "prompt": prompt, "script": script, "check": check, "wanted": wanted,
             "setup": make_shop,
             "solution": lambda shop: run_agent(ScriptedModel(script), shop_tools(shop), prompt)}

@@ -1,4 +1,4 @@
-"""Lesson 5.20: a small vision transformer against a CNN. The full lab has not been run yet.
+"""Lesson 5.25: a small vision transformer against a CNN. The full lab has not been run yet.
 
     python vit_lab.py --check            # hand sums and two proofs, no data, no training
     python vit_lab.py --corners          # the two-corner task, data drawn by the script

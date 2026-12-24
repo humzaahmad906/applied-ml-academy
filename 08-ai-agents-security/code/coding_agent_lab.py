@@ -1,4 +1,4 @@
-"""Lab for lesson 8.10 (coding agents and their box). The container and the real model have not been run yet.
+"""Lab for lesson 8.15 (coding agents and their box). The container and the real model have not been run yet.
 
 python coding_agent_lab.py              check the planted bugs, then play three scripted agents
 python coding_agent_lab.py --real NAME  a real model on 10 bugs, one try against five

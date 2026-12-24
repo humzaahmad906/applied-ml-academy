@@ -1,4 +1,4 @@
-# Two copies of the service from lesson 9.6. Not started yet.
+# Two copies of the service from lesson 9.7. Not started yet.
 # Build first: docker build -t model-service:dev .
 # Train once:  docker compose run --rm train
 

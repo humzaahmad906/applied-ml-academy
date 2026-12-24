@@ -1,6 +1,6 @@
 # Spendlog
 
-Adds up spending per category from a text file. This is project 1.22 of the course. It has not been run yet.
+Adds up spending per category from a text file. This is project 1.24 of the course. It has not been run yet.
 
 ```bash
 uv sync --locked                                 # install (run `uv lock` first if there is no uv.lock)

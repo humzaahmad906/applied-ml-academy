@@ -1,4 +1,4 @@
-"""Input files and the final check for project 9.16. Checked on toy files only.
+"""Input files and the final check for project 9.18. Checked on toy files only.
 
     python files.py make data --files 20 --rows 500     write data/in/*.jsonl and one bad file
     python files.py check data                          compare data/in with data/out/<version>

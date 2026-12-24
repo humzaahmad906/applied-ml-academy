@@ -1,4 +1,4 @@
-"""Two Lambda functions for lesson 9.26b: read one file, score one row.
+"""Two Lambda functions for lesson 9.33: read one file, score one row.
 
 Tried on a laptop with toy files and stand-ins for S3 and Bedrock (see play.py).
 It has not been run on AWS.

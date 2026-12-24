@@ -1,4 +1,4 @@
-"""Lesson 6.19: data for pretraining. The lab in this file has not been run yet; only `check` was tried.
+"""Lesson 6.22: data for pretraining. The lab in this file has not been run yet; only `check` was tried.
 
 From the code/ folder:
     python dedup_lab.py check                    # hand sums and toy inputs

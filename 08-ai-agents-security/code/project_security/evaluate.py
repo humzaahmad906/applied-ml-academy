@@ -1,4 +1,4 @@
-"""Project 2, lesson 8.27: attacks and normal jobs for every set of controls. Not run yet with a real model.
+"""Project 2, lesson 8.25: attacks and normal jobs for every set of controls. Not run yet with a real model.
 
 python evaluate.py alone                                  # the weak agent, then each control by itself
 python evaluate.py ladder                                 # the weak agent, then one control more each time

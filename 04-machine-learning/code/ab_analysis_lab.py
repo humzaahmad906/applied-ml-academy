@@ -1,4 +1,4 @@
-"""Lesson 4.23: read an A/B test. Written for the lesson, not run yet.
+"""Lesson 4.29: read an A/B test. Written for the lesson, not run yet.
 
 Builds the range for two rates, the Welch range for two means and CUPED from
 scratch, checks them against SciPy and statsmodels, then repeats many simulated

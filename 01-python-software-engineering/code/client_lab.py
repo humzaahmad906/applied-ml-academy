@@ -1,4 +1,4 @@
-"""Calling an API that fails (lesson 1.24). This script has not been run yet.
+"""Calling an API that fails (lesson 1.29). This script has not been run yet.
 
 Needs httpx. Start flaky_server.py in another terminal first, then:
 

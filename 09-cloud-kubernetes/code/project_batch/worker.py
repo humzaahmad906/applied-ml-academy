@@ -1,4 +1,4 @@
-"""Worker for project 9.16. Checked on toy files on a laptop; it has not been run on AWS yet.
+"""Worker for project 9.18. Checked on toy files on a laptop; it has not been run on AWS yet.
 
 One message names one file. The worker fetches it, scores it with batch.score_file,
 writes the result under a name that follows from the input, and deletes the message.

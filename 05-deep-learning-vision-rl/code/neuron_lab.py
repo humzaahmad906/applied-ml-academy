@@ -83,7 +83,7 @@ def network(params, x, hidden):
 
 
 def nudge_gradient(loss, params, size=1e-5):
-    """Slope of every parameter by nudging it up and down. Slow on purpose: see lesson 5.2."""
+    """Slope of every parameter by nudging it up and down. Slow on purpose: see lesson 5.3."""
     grad = np.zeros_like(params)
     for i in range(params.shape[1]):
         up, down = params.copy(), params.copy()
@@ -121,7 +121,7 @@ def clouds(labels, per_corner, spread, seed):
 
 
 def wilson(hits, n, z=1.96):
-    """95% range for a share (lesson 7.3)."""
+    """95% range for a share (lesson 7.5)."""
     share = hits / n
     middle = share + z * z / (2 * n)
     half = z * math.sqrt(share * (1 - share) / n + z * z / (4 * n * n))

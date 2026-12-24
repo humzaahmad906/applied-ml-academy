@@ -1,4 +1,4 @@
-"""Lab for lesson 5.17. The torchvision check (--check) has not been run yet.
+"""Lab for lesson 5.22. The torchvision check (--check) has not been run yet.
 
 IoU, non-maximum suppression and average precision from scratch, then an
 experiment: change one thing about a made-up detector and see how AP moves.

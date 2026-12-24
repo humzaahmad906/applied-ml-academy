@@ -1,6 +1,6 @@
 """The full experiments have not been run yet; the functions were tried on toy input only.
 
-One model or several? Lesson 11.12.
+One model or several? Lesson 11.17.
 
 python routing_lab.py          # plain Python, no model and no API
 
@@ -121,7 +121,7 @@ def run_agent(step, max_steps, max_dollars, step_ceiling):
 
 
 def step_price(k, first=2000, more=1000, written=150, read_price=2.00, write_price=10.00):
-    """Dollars for step k without a prefix cache, at the Sonnet 5.6 prices of lesson 7.26."""
+    """Dollars for step k without a prefix cache, at the Sonnet 5.6 prices of lesson 7.18."""
     return ((first + (k - 1) * more) * read_price + written * write_price) / 1e6
 
 

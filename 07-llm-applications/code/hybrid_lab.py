@@ -140,7 +140,7 @@ def main():
         rows[name] = measure(ids_only[name], qids, relevant)
         show(name, rows[name])
         show_time("one question", ms[name])
-    print("check: lesson 7.5 has nDCG@10 0.349 for BM25 and 0.403 for LSA")
+    print("check: lesson 7.7 has nDCG@10 0.349 for BM25 and 0.403 for LSA")
 
     print("\n--- 2. Fusion of pairs")
     fused = {}

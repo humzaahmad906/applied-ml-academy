@@ -88,7 +88,7 @@ def price_gaps(known, known_price, new, new_price, scale):
 
 
 def middle_95(values, rng, rounds=10_000):
-    """Bootstrap range for a mean (explained in lesson 2.25)."""
+    """Bootstrap range for a mean (explained in lesson 2.14)."""
     n = len(values)
     means = [values[rng.integers(0, n, n)].mean() for _ in range(rounds)]
     return np.percentile(means, [2.5, 97.5])

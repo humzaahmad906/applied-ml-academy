@@ -1,4 +1,4 @@
-"""Lesson 10.13: a model registry in one folder. It has not been run on the real data yet.
+"""Lesson 10.17: a model registry in one folder. It has not been run on the real data yet.
 
 Tried on toy files: versions, moves, undo, a damaged file and two writers at once.
 The part behind --orders needs the Online Retail II file from lesson 10.1.
@@ -148,7 +148,7 @@ NEEDED = ("code", "data", "schema", "environment")
 
 
 def make_record(rows, features, code, data, **extra):
-    """rows: the training rows. code: a commit. data: a key from lesson 10.4."""
+    """rows: the training rows. code: a commit. data: a key from lesson 10.5."""
     schema = {}
     for name in features:
         column = rows[name].astype(float)

@@ -1,6 +1,6 @@
-"""Lab for lesson 5.25. The experiments have not been run yet.
+"""Lab for lesson 5.13. The experiments have not been run yet.
 
-Q-learning with a table on the grid of lesson 5.24, then DQN on CartPole.
+Q-learning with a table on the grid of lesson 5.12, then DQN on CartPole.
 
     python q_learning_lab.py maths     repeat the hand sums of the lesson
     python q_learning_lab.py table     Q-learning against the exact answer

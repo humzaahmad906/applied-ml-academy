@@ -1,8 +1,8 @@
-"""Lesson 6.1: count-based language models. The full lab has not been run yet.
+"""Lesson 6.2: count-based language models. The full lab has not been run yet.
 
 Usage, from the code/ folder:
     python bigram_lab.py ../data/TinyStories-train.txt ../data/TinyStories-valid.txt
-    python bigram_lab.py TRAIN VALID --tokenizer ../data/tokenizer.json   (after lesson 6.2)
+    python bigram_lab.py TRAIN VALID --tokenizer ../data/tokenizer.json   (after lesson 6.3)
 
 Other lessons import bigram_perplexity.
 """

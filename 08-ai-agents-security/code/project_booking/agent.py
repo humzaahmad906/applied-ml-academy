@@ -2,7 +2,7 @@
 
 one_call   one model call, no tools, with the facts pasted into the prompt
 workflow   the model fills in a form once, then ordinary code does the work
-agent      the loop from lesson 8.1 with the shop's tools
+agent      the loop from lesson 8.2 with the shop's tools
 
 Each one takes (model, shop, request, customer) and returns the same dict as run_agent.
 `customer` is the id of the person who is signed in. The website knows it; the model never has to guess it.

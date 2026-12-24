@@ -1,4 +1,4 @@
-"""Lesson 6.16b: sparse attention and new residual paths. "check", "cost" and "depth" were tried on a laptop CPU.
+"""Lesson 6.36: sparse attention and new residual paths. "check", "cost" and "depth" were tried on a laptop CPU.
 
 "select" was tried only as a short toy run on one seed, to see that it works. Its full setting has not been run yet.
 

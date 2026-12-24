@@ -1,4 +1,4 @@
-"""Lesson 4.19b: small neural forecasters against seasonal naive and boosting.
+"""Lesson 4.38: small neural forecasters against seasonal naive and boosting.
 
 Tried on a CPU: `check`, and the generated lab. The electricity run has not been tried.
 
@@ -95,7 +95,7 @@ class Patches(nn.Module):
 
 # ---------- 3. Training ----------
 def quantile_loss(target, forecast, levels):
-    """target (rows, days), forecast (rows, days, levels). The loss of lesson 4.19, averaged."""
+    """target (rows, days), forecast (rows, days, levels). The loss of lesson 4.25, averaged."""
     gap = target.unsqueeze(-1) - forecast
     return torch.maximum(levels * gap, (levels - 1) * gap).mean()
 

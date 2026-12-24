@@ -181,7 +181,7 @@ Then ask what each kind keeps *next to each other* on the disk. That decides wha
 
 **Wide-column** (Cassandra, Bigtable). A key decides which machine holds the data, and inside that key the rows are sorted. "The scans of parcel 7, newest first" is one short read, even with billions of rows on many machines. But you [start from the queries](https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_queries.html). A second question, "all scans of depot 3 today", needs a second table with another key. Take it when one machine cannot hold the writes and the questions are fixed.
 
-**Search** (Elasticsearch, OpenSearch). For each word, a list of the documents that contain it, plus a ranking. Lesson [7.4](../../07-llm-applications/04-keyword-search-bm25.md) builds one, and [7.6](../../07-llm-applications/06-vector-search.md) does it for vectors. New documents are [searchable within about a second](https://www.elastic.co/docs/manage-data/data-store/near-real-time-search), not at once. Use it as a second copy that you can rebuild.
+**Search** (Elasticsearch, OpenSearch). For each word, a list of the documents that contain it, plus a ranking. Lesson [7.6](../../07-llm-applications/beginner/06-keyword-search-bm25.md) builds one, and [7.12](../../07-llm-applications/intermediate/12-vector-search.md) does it for vectors. New documents are [searchable within about a second](https://www.elastic.co/docs/manage-data/data-store/near-real-time-search), not at once. Use it as a second copy that you can rebuild.
 
 **Warehouses** read a few columns of very many rows. Lesson [3.29](../intermediate/29-warehouses-and-clusters.md) explains them.
 

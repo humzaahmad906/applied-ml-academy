@@ -1,4 +1,4 @@
-# Lab for lesson 9.20. Parsed as YAML only; not applied to a cluster yet.
+# Lab for lesson 9.22. Parsed as YAML only; not applied to a cluster yet.
 # 100m of CPU stands for one GPU: each team owns 800m.
 apiVersion: kueue.x-k8s.io/v1beta2
 kind: ResourceFlavor

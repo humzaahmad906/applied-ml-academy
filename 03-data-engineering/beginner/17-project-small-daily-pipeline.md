@@ -130,7 +130,7 @@ An order belongs to the folder of its day, so "delete the day, then insert" work
 
 1. It replaces the rows of this day in `daily_sales`.
 2. It empties `unpaid` and fills it again from all clean orders and payments.
-3. It writes `review.csv` new, from all clean orders whose city was sent but is not known. The first line holds the three column names from section 1. `csv.writer` is in [lesson 1.8](../../01-python-software-engineering/08-files-and-iterators.md).
+3. It writes `review.csv` new, from all clean orders whose city was sent but is not known. The first line holds the three column names from section 1. `csv.writer` is in [lesson 1.8](../../01-python-software-engineering/beginner/08-files-and-iterators.md).
 
 **Look back at** [lesson 3.15, step 3](15-first-pipeline.md#step-3-publish) for the sales, and at [lesson 3.3, section 5](03-joins.md#5-repairing-the-170) for the unpaid orders.
 
@@ -253,7 +253,7 @@ No mark would notice any of these. They are the subject of [Project 3](../interm
 
 ## Go further
 
-- **Give it a home.** Put the pipeline into a repository of its own, with a README, your runbook and one test that runs on each push ([lesson 1.20](../../01-python-software-engineering/20-automatic-checks.md)).
+- **Give it a home.** Put the pipeline into a repository of its own, with a README, your runbook and one test that runs on each push ([lesson 1.22](../../01-python-software-engineering/intermediate/22-automatic-checks.md)).
 - **Give it a time.** Write the crontab line for 06:30 into your runbook. Cron does not know today's date, so let `run` work it out when it is left out. You do not have to install the line.
 - **A real source.** Fetch the bank holidays from lesson 3.13, exercise 4, and mark them on the page.
 

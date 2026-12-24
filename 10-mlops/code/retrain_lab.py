@@ -53,7 +53,7 @@ def best_interval(ageing, retrain):
 def retrain(rows, now, old_model, broken_rules, gate_weeks=4):
     """Returns (model to use, reason). Keeps the old model if anything is in doubt.
 
-    `old_model` must not have seen the gate weeks. `broken_rules` comes from the data checks of lesson 10.5.
+    `old_model` must not have seen the gate weeks. `broken_rules` comes from the data checks of lesson 10.6.
     """
     if broken_rules:
         return old_model, "not trained, the data is broken: " + "; ".join(broken_rules)

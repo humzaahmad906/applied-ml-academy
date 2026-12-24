@@ -1,11 +1,11 @@
 """The full simulation has not been run yet; the sums and a very short simulation were tried on toy input.
 
-How many GPUs does a chat service need, and should they share one pool? Lesson 11.11.
+How many GPUs does a chat service need, and should they share one pool? Lesson 11.16.
 
 python llm_capacity_lab.py          # plain Python, no model and no GPU
 
 Part 1 and 2 are sums. Part 3 is a SIMULATION: it moves a clock forward by the paper limits of
-lesson 7.26, slowed down by REAL. It does not measure a server.
+lesson 7.18, slowed down by REAL. It does not measure a server.
 """
 import random
 from collections import deque
@@ -13,7 +13,7 @@ from collections import deque
 from queue_lab import percentile, simulate_queue
 from sums_lab import machines, monthly_cost, peak_rate
 
-# Qwen3-8B and one H100, exactly as in lesson 7.26. Change them to your own model, GPU and price.
+# Qwen3-8B and one H100, exactly as in lesson 7.18. Change them to your own model, GPU and price.
 WEIGHTS = 8_190_735_360                      # numbers in the model
 WEIGHT_BYTES = WEIGHTS * 2                   # bfloat16
 TOKEN_BYTES = 2 * 36 * 8 * 128 * 2           # keys and values of one token

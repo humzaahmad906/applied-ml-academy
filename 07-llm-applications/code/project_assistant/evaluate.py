@@ -19,7 +19,7 @@ from rag_eval_lab import JUDGE, faithfulness, gate
 from testing_lab import wilson
 
 PER_KIND = {"dev": 50, "test": 100}                         # with an answer, and the same number without
-SEED = 12                                                   # not the seed of lessons 7.10 and 7.11
+SEED = 12                                                   # not the seed of lessons 7.9 and 7.15
 PRICE = 2.0                                                 # one wrong answer costs this many needless refusals
 AUDIT = HERE / "no_answer_questions.csv"
 RESULTS = HERE / "results"

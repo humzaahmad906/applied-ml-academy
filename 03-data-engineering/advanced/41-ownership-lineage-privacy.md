@@ -236,7 +236,7 @@ For a **new value** in a column there is nothing to offer twice. Send the owner 
 
 ## 8. Central, or spread out?
 
-**One central data team** owns every table. It knows the tools, and definitions agree, because the same people write them. But it becomes a queue, and it does not know what "cancelled" means to the shop. Lesson [11.19](../../11-system-design/19-platforms.md) does the sums for the queue.
+**One central data team** owns every table. It knows the tools, and definitions agree, because the same people write them. But it becomes a queue, and it does not know what "cancelled" means to the shop. Lesson [11.28](../../11-system-design/advanced/28-platforms.md) does the sums for the queue.
 
 **Each team owns its tables.** The people who know the data are responsible for it. But each of them soon has its own `customer`. Is a guest a customer? Is somebody who only ever cancelled?
 
@@ -253,7 +253,7 @@ That does not mean one definition for every word. Marketing calls a customer act
 - Tables come fast and are wrong, because the meaning lives elsewhere: move the ownership.
 - Two reports disagree every month: strengthen the shared ideas first, whichever shape you have.
 
-If you do move, start with one table. How to win agreement is lesson [11.24](../../11-system-design/24-influence.md).
+If you do move, start with one table. How to win agreement is lesson [11.31](../../11-system-design/advanced/31-influence.md).
 
 ## 9. Where it breaks
 

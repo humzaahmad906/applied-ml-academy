@@ -1,4 +1,4 @@
-"""Lab for lesson 2.19. It has not been run yet, so check it as you go.
+"""Lab for lesson 2.11. It has not been run yet, so check it as you go.
 
 Part 1 checks the sums worked by hand in the lesson. A wrong sum stops the script.
 Part 2 fits simple curves to many noisy training sets and asks when averaging

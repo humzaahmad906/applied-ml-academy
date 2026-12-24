@@ -1,4 +1,4 @@
-# Project 9.16 on AWS. Not applied yet, and not checked with "terraform validate".
+# Project 9.18 on AWS. Not applied yet, and not checked with "terraform validate".
 # It was written from the documentation of provider version 6.75.
 #
 #   terraform init

@@ -1,4 +1,4 @@
-"""The as-of join of lesson 10.9. The full lab has not been run yet.
+"""The as-of join of lesson 10.13. The full lab has not been run yet.
 
 Tried on toy data only: the example, the plain Python, pandas and SQLite joins, and the
 experiment on invented orders. DuckDB was not installed, so duckdb_join was never run.

@@ -1,4 +1,4 @@
-"""Lesson 8.5. This script has only been checked on toy input, never with a real model.
+"""Lesson 8.12. This script has only been checked on toy input, never with a real model.
 
 A dated store of facts about customers, a careful way to change it, and a test
 with three kinds of cases: recall, update and never told.
@@ -250,7 +250,7 @@ def run_case(case, way, gap, model, folder):
 
 
 def wilson(good, n, z=1.96):
-    """The range from lesson 7.3."""
+    """The range from lesson 7.5."""
     p = good / n
     middle = p + z * z / (2 * n)
     spread = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))

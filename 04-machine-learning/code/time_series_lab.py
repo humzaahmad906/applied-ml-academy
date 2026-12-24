@@ -1,4 +1,4 @@
-"""Lesson 4.14: trend, season and three naive forecasts. This script has not been run yet.
+"""Lesson 4.20: trend, season and three naive forecasts. This script has not been run yet.
 
 Usage, from the code/ folder:  python time_series_lab.py data/day.csv
 """

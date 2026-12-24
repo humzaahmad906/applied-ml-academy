@@ -1,4 +1,4 @@
-"""Lab for lesson 2.6, Least squares. This script has not been run yet.
+"""Lab for lesson 2.18, Least squares. This script has not been run yet.
 
 Usage: python least_squares_lab.py
 Needs: numpy

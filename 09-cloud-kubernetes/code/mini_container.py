@@ -1,4 +1,4 @@
-"""A container from Linux parts, for lesson 9.4. This script has not been run yet.
+"""A container from Linux parts, for lesson 9.5. This script has not been run yet.
 
 WARNING: for a disposable Linux VM only. It runs as root and it is NOT a safe
 sandbox: root inside is root outside, and no capability or system call is blocked.

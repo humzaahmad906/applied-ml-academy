@@ -1,11 +1,11 @@
-"""Draws images/01-decision.svg for lesson 7.1. Plain Python, no packages and no input files.
+"""Draws images/decision.svg for lesson 7.1. Plain Python, no packages and no input files.
 
-python figure_01_decision.py [output.svg]       # default: ../images/01-decision.svg
+python figure_01_decision.py [output.svg]       # default: ../images/decision.svg
 """
 import sys
 from pathlib import Path
 
-OUT = Path(__file__).parent.parent / "images" / "01-decision.svg"
+OUT = Path(__file__).parent.parent / "images" / "decision.svg"
 W, H = 780, 400
 cols = [
     (20, "#257de0", ["Facts are missing", "or out of date"], ["Paste the right page", "into the prompt by hand"],

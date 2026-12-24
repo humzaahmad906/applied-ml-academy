@@ -1,4 +1,4 @@
-"""Lesson 4.11c: Bayesian models.
+"""Lesson 4.36: Bayesian models.
 
 What was tried: the hand checks, and the whole lab once on its made-up data, on a CPU. The numbers are not
 quoted in the lesson. `with_pymc` was not run, because PyMC was not installed.

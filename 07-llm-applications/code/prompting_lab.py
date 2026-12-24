@@ -219,7 +219,7 @@ def run(model, variant, messages):
 
 # ---------- 4. Comparing ----------
 def compare(old, new, truth):
-    """Fixed and broken messages, and the paired test of lesson 7.3."""
+    """Fixed and broken messages, and the paired test of lesson 7.5."""
     fixed = [i for i, t in enumerate(truth) if old[i] != t and new[i] == t]
     broke = [i for i, t in enumerate(truth) if old[i] == t and new[i] != t]
     return fixed, broke, mcnemar(len(broke), len(fixed))

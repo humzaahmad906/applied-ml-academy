@@ -1,4 +1,4 @@
-"""Final project 11.26. The three steps were tried on the example brief. No real company's data was used.
+"""Final project 11.34. The three steps were tried on the example brief. No real company's data was used.
 
 Fennick Home is an invented company. Every number in brief.json is an example.
 

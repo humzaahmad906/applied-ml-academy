@@ -1,4 +1,4 @@
-"""Lesson 4.6. Bias, variance, k-NN, ridge and lasso. Not run yet.
+"""Lesson 4.7. Bias, variance, k-NN, ridge and lasso. Not run yet.
 
 python regularization_lab.py                       # hand examples and generated data
 python regularization_lab.py --bike data/day.csv   # adds ridge on Bike Sharing

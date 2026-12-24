@@ -1,4 +1,4 @@
-"""Send only what changed: fixed blocks against a rolling checksum (lesson 9.2). Not run in full yet.
+"""Send only what changed: fixed blocks against a rolling checksum (lesson 9.3). Not run in full yet.
 
     python code/sync_lab.py
 """

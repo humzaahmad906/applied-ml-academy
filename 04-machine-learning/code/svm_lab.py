@@ -1,8 +1,8 @@
-"""Lesson 4.9b. A support vector machine from scratch, and a fair race against its rivals.
+"""Lesson 4.16. A support vector machine from scratch, and a fair race against its rivals.
 
 What was tried: `check` ran without an error (hand sums, and our solver against scikit-learn 1.8). The
 experiment was only started on a very small sample, to see that the code works. The full experiment has not
-been run, so lesson 4.9b states no results from it.
+been run, so lesson 4.16 states no results from it.
 
 pip install numpy pandas scipy scikit-learn
 python svm_lab.py check          # the hand sums, and our solver against scikit-learn

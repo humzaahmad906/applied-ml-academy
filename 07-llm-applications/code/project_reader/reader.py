@@ -18,7 +18,7 @@ RULE_FILE = HERE / "rule.json"
 
 
 def load_reader(name, adapter=None):
-    """The untuned model from lesson 7.23, or a base model with an adapter saved in lesson 7.24."""
+    """The untuned model from lesson 7.25, or a base model with an adapter saved in lesson 7.41."""
     if adapter is None:
         return load_model(name)
     from peft import PeftModel

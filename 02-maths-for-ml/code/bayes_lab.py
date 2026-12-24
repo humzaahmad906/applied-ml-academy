@@ -1,4 +1,4 @@
-"""Lesson 2.17 lab: Bayes by table, by odds and by simulation. This script has not been run yet.
+"""Lesson 2.9 lab: Bayes by table, by odds and by simulation. This script has not been run yet.
 
 Run from the code/ folder:  python bayes_lab.py
 Needs only NumPy.

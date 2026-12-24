@@ -1,4 +1,4 @@
-# Lab for lesson 9.20. Parsed as YAML only; not applied to a cluster yet.
+# Lab for lesson 9.22. Parsed as YAML only; not applied to a cluster yet.
 # Use `kubectl create`, not `apply`: every call makes a new Job with its own name.
 apiVersion: batch/v1
 kind: Job

@@ -34,7 +34,7 @@ class Settings:
     def from_env(
         cls, env: Mapping[str, str], file_values: Mapping[str, str] | None = None
     ) -> "Settings":
-        """Build the settings. The environment wins over the file, as in lesson 1.21.
+        """Build the settings. The environment wins over the file, as in lesson 1.23.
 
         Raise ValueError, naming the variable, if a value is bad.
         """

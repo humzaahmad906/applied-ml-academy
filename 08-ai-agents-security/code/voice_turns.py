@@ -1,4 +1,4 @@
-"""Lab for lesson 8.11b (voice agents). The toy parts were checked. `--real` HAS NOT BEEN RUN YET.
+"""Lab for lesson 8.30 (voice agents). The toy parts were checked. `--real` HAS NOT BEEN RUN YET.
 
 python voice_turns.py              all toy parts: delay, end of turn, interruption, confirmation, noise
 python voice_turns.py --real NAME  a real model answers spoken-style requests, given as text (costs money

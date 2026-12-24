@@ -244,7 +244,7 @@ SQL has the same split between RANGE and ROWS ([lesson 3.5](05-window-functions.
 | 101 | 800 | 2900 | 3700 |
 | 104 | 3000 | $2900 + 800 = 3700$ | $800 + 3000 = 3800$ |
 
-The default includes the order itself. If you then ask whether past spending predicts the size of an order, the answer is already inside the question. The result looks excellent and is useless in practice, because the order has not happened yet. This is called **leakage**, and lesson 4.2 (Splits and leakage) treats it in full. The rule for this lesson: a value for "before X" may use only rows with a time strictly earlier than X.
+The default includes the order itself. If you then ask whether past spending predicts the size of an order, the answer is already inside the question. The result looks excellent and is useless in practice, because the order has not happened yet. This is called **leakage**, and lesson 4.3 (Splits and leakage) treats it in full. The rule for this lesson: a value for "before X" may use only rows with a time strictly earlier than X.
 
 For each customer separately, in pandas:
 
