@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The whole platform for a model in three rows: make a model, use it, and learn from it. Solid parts are needed on day one. Gate, registry, live service, feature store and automatic retraining are dashed, because they can come later.">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="860" height="500" fill="#ffffff"/>
+  <rect x="304" y="22" width="114" height="50" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="28" y="118" width="114" height="60" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <rect x="166" y="118" width="114" height="60" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+  <rect x="304" y="118" width="114" height="60" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="442" y="118" width="114" height="60" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="580" y="118" width="114" height="60" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="718" y="118" width="114" height="60" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="442" y="262" width="114" height="70" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="718" y="262" width="114" height="70" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="583" y="278" width="108" height="54" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="442" y="388" width="390" height="66" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <rect x="166" y="388" width="134" height="66" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+  <rect x="250" y="262" width="172" height="70" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <polyline points="142,148 165,148" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="280,148 303,148" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="418,148 441,148" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="556,148 579,148" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <polyline points="694,148 717,148" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <polyline points="361,118 361,73" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <polyline points="418,47 846,47 846,303 833,303" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <polyline points="480,178 480,261" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="775,178 775,261" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <polyline points="775,222 535,222 535,261" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <polyline points="556,305 582,305" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="718,305 692,305" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <polyline points="499,332 499,387" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="637,332 637,387" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="775,332 775,387" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <polyline points="442,421 301,421" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="233,388 233,222 462,222 462,179" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <polyline points="268,284 300,284" fill="none" stroke="#475569" stroke-width="2"/>
+  <polyline points="268,312 300,312" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="28" y="50" font-size="16" text-anchor="start" fill="#0f172a" font-weight="bold">1  Make a model</text>
+  <text x="28" y="300" font-size="16" text-anchor="start" fill="#0f172a" font-weight="bold">2  Use it</text>
+  <text x="28" y="428" font-size="16" text-anchor="start" fill="#0f172a" font-weight="bold">3  Learn from it</text>
+  <text x="361" y="43" font-size="14" text-anchor="middle" fill="#475569" font-weight="bold">feature store</text>
+  <text x="361" y="61" font-size="13" text-anchor="middle" fill="#475569">10.31</text>
+  <text x="85" y="144" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">data</text>
+  <text x="85" y="162" font-size="13" text-anchor="middle" fill="#475569">with a key: 10.5</text>
+  <text x="223" y="144" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">checks</text>
+  <text x="223" y="162" font-size="13" text-anchor="middle" fill="#475569">at the door: 10.6</text>
+  <text x="361" y="144" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">features</text>
+  <text x="361" y="162" font-size="13" text-anchor="middle" fill="#475569">10.13, 10.14</text>
+  <text x="499" y="144" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">training</text>
+  <text x="499" y="162" font-size="13" text-anchor="middle" fill="#475569">10.2, 10.3</text>
+  <text x="637" y="144" font-size="14" text-anchor="middle" fill="#475569" font-weight="bold">gate</text>
+  <text x="637" y="162" font-size="13" text-anchor="middle" fill="#475569">10.16</text>
+  <text x="775" y="144" font-size="14" text-anchor="middle" fill="#475569" font-weight="bold">registry</text>
+  <text x="775" y="162" font-size="13" text-anchor="middle" fill="#475569">and alias: 10.17</text>
+  <text x="620" y="39" font-size="13" text-anchor="middle" fill="#475569">the same features, ready to read</text>
+  <text x="499" y="293" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">weekly job</text>
+  <text x="499" y="311" font-size="13" text-anchor="middle" fill="#475569">10.8</text>
+  <text x="775" y="293" font-size="14" text-anchor="middle" fill="#475569" font-weight="bold">live service</text>
+  <text x="775" y="311" font-size="13" text-anchor="middle" fill="#475569">10.20</text>
+  <text x="637" y="301" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">people act</text>
+  <text x="637" y="319" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">on the answer</text>
+  <text x="637" y="250" font-size="13" text-anchor="middle" fill="#475569">no answer: stand-in</text>
+  <text x="637" y="268" font-size="13" text-anchor="middle" fill="#475569">bad one: way back, 10.28</text>
+  <text x="488" y="202" font-size="13" text-anchor="start" fill="#475569">a model file</text>
+  <text x="655" y="215" font-size="13" text-anchor="middle" fill="#475569">release: 10.18, 10.22</text>
+  <text x="637" y="417" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">log</text>
+  <text x="637" y="435" font-size="13" text-anchor="middle" fill="#475569">inputs, answer, version, action, random group: 10.23</text>
+  <text x="645" y="365" font-size="13" text-anchor="start" fill="#475569">what they did</text>
+  <text x="233" y="417" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">alarms, drift</text>
+  <text x="233" y="435" font-size="13" text-anchor="middle" fill="#475569">10.24 to 10.26</text>
+  <text x="371" y="412" font-size="13" text-anchor="middle" fill="#475569">labels arrive later</text>
+  <text x="241" y="215" font-size="13" text-anchor="start" fill="#475569">retrain by itself: 10.27</text>
+  <text x="308" y="288" font-size="13" text-anchor="start" fill="#475569">on day one</text>
+  <text x="308" y="316" font-size="13" text-anchor="start" fill="#475569">later, with a sign</text>
+  <text x="28" y="486" font-size="13" text-anchor="start" fill="#475569">The numbers are lessons of this course.</text>
+</svg>

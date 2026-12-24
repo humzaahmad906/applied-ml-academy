@@ -207,6 +207,12 @@ Most of the first seven are only a file, a column or a name.
 
 **A sign is something that you can see happen.** "When we scale" is not a sign. "When a second service reads `spend_90d`" is one.
 
+Here are the main parts of this course in one drawing. The solid ones are there on day one, with simple alarms among them, and the dashed ones wait for their sign.
+
+![The whole platform for a model in three rows: make a model, use it, and learn from it. Solid parts are needed on day one. Gate, registry, live service, feature store and automatic retraining are dashed, because they can come later.](../images/whole-platform.svg)
+
+Cover the dashed boxes with your hand: what remains is a complete system, and it is enough for the first day.
+
 The table depends on the case. For the web shop the basket is always newer than last night, so a live service is needed from day one. For a model that decides about credit, the record with approval moves up.
 
 ## 7. One page
