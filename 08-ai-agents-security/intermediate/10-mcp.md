@@ -17,6 +17,8 @@ By the end you will be able to:
 
 **You need:** lessons [8.2](../beginner/02-the-agent-loop.md) and [8.3](../beginner/03-tools.md). **Time:** about 2 hours.
 
+Do you start the course here? The shop, its eight tools and six words that we use without explaining them are on [the page of this level](README.md#the-shop).
+
 The code is in [`code/mcp_lab.py`](../code/mcp_lab.py). It has not been run against a real model or against the official library yet. The lesson follows [version 2026-07-28 of the specification](https://modelcontextprotocol.io/specification/2026-07-28). All pages of the specification and the library were read on 23 December 2026.
 
 ## 1. When is a protocol worth it?
@@ -262,7 +264,7 @@ def remote(client, name):
 Every tool gets a `run` function that sends a message. If the tool failed, we raise, and `run_agent` turns that into a text beginning with "Error: ", as always. So this works with no change to the loop:
 
 ```python
-with Client([sys.executable, "mcp_lab.py", "--serve"]) as client:
+with Client([sys.executable, "code/mcp_lab.py", "--serve"]) as client:
     result = run_agent(model, mcp_toolbox(client), "What does a cement mixer cost?")
 ```
 
@@ -282,7 +284,7 @@ mcp = MCPServer("oddwell-shop")
 def check_stock(item: str) -> int:
     """How many of one item are free to hire now. Call this before you promise an item."""
     try:
-        return tools["check_stock"]["run"](../item=item)
+        return tools["check_stock"]["run"](item=item)
     except ValueError as err:
         raise ToolError(str(err)) from err
 
@@ -312,7 +314,7 @@ The second check answers a question that often starts long debates: *does MCP ma
 
 You will get an error and not a list. Read the message, add what is missing, and try again. Then call `check_stock` for a ladder.
 
-**Then try the official library** as the server, with our small client: `python code/mcp_lab.py --sdk --trace` (after `pip install "mcp>=2,<3"`). Compare its replies with ours. One difference is documented: for an unknown tool, the library's client sees a [result with the error flag](https://py.sdk.modelcontextprotocol.io/client/), not a protocol error. If the client fails, the trace shows the last message, and section 8 tells you how to read it. The model would see different schemas here, because we wrote only `item: str` in that version. How would you bring back the list of allowed names? (Lesson 8.3 has the answer: `Literal`.)
+**Then try the official library** as the server, with our small client: `python code/mcp_lab.py --sdk --trace` (after `uv pip install "mcp>=2,<3"`). Compare its replies with ours. One difference is documented: for an unknown tool, the library's client sees a [result with the error flag](https://py.sdk.modelcontextprotocol.io/client/), not a protocol error. If the client fails, the trace shows the last message, and section 8 tells you how to read it. The model would see different schemas here, because we wrote only `item: str` in that version. How would you bring back the list of allowed names? (Lesson 8.3 has the answer: `Literal`.)
 
 For servers that you did not write, the [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) shows tools and messages in a browser.
 
