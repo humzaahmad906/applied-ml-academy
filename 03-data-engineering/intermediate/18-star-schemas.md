@@ -307,7 +307,7 @@ So build the star, and make wide tables *from* it for the people who want them. 
 
 ### When many systems disagree: Data Vault
 
-A star has another weakness. To build `dim_customer` you must decide what is true *while you load*. Suppose Mossgate opens a real shop, and its till has customers too. The web shop says that Ada lives in London. In February the till says Leeds. A star has one city column, so somebody writes a rule, say "the web shop wins", and the other value is thrown away. If the rule changes next year, or an auditor asks what the till said, there is nothing to look up.
+A star has another weakness. To build `dim_customer` you must decide what is true *while you load*. Suppose Mossgate opens a second shop, and its till keeps customers of its own. The web shop says that Ada lives in London. In February the till says Leeds. A star has one city column, so somebody writes a rule, say "the web shop wins", and the other value is thrown away. If the rule changes next year, or an auditor asks what the till said, there is nothing to look up.
 
 **Data Vault** is a way to store everything first and decide later. It splits each subject into three kinds of table:
 
