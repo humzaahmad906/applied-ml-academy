@@ -234,6 +234,10 @@ Suppose the log is at position 40 when the copy begins, and at 42 when it ends. 
 
 So: **position first, then the copy, then everything after that position.** Store the snapshot rows with position 40, and `upsert_newer` handles the rest. A row can go back to an older state while it catches up, so do not publish the copy before it has passed 42.
 
+![A snapshot at position 40 and the changes 41 and 42 from the log meet in one step that writes the copy](../images/cdc-path.svg)
+
+Two paths lead to one copy, and the position decides which row wins.
+
 It is the overlap idea again: between a gap and a repeat, choose the repeat.
 
 ## 8. The lab: four ways through the same day

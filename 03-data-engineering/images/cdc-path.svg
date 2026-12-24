@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 370" width="860" height="370" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Change data capture. A snapshot is stored with position 40, then a reader of the database log delivers changes 41 and 42, and the step that writes the copy keeps the higher position.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="860" height="370" fill="#ffffff"/>
+<rect x="14" y="40" width="136" height="60" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="82" y="66" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">shop database</text>
+<text x="82" y="83" font-size="13" fill="#475569" text-anchor="middle">the tables</text>
+<rect x="14" y="166" width="136" height="130" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="82" y="201.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">its log</text>
+<text x="82" y="218.5" font-size="13" fill="#475569" text-anchor="middle">...</text>
+<text x="82" y="235.5" font-size="13" fill="#475569" text-anchor="middle">40</text>
+<text x="82" y="252.5" font-size="13" fill="#475569" text-anchor="middle">41  order 7</text>
+<text x="82" y="269.5" font-size="13" fill="#475569" text-anchor="middle">42  order 9</text>
+<path d="M82 100 V164" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="92" y="137" font-size="13" fill="#475569">each change</text>
+<path d="M150 70 H596 V170" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="373" y="60" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">first: snapshot, stored with position 40</text>
+<text x="355" y="186" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">then: every change after 40</text>
+<path d="M150 231 H190" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="192" y="200" width="146" height="62" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="265" y="227" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">reader of the log</text>
+<text x="265" y="244" font-size="13" fill="#475569" text-anchor="middle">(Debezium)</text>
+<rect x="200" y="296" width="130" height="34" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="265" y="317.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">saved position</text>
+<path d="M265 262 V294" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M338 231 H378" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="380" y="200" width="136" height="62" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="448" y="227" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">list of messages</text>
+<text x="448" y="244" font-size="13" fill="#475569" text-anchor="middle">(Kafka)</text>
+<text x="448" y="281" font-size="13" fill="#475569" text-anchor="middle">often between them</text>
+<path d="M516 231 H540" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="542" y="172" width="108" height="118" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="596" y="218.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">apply:</text>
+<text x="596" y="235.5" font-size="13" fill="#475569" text-anchor="middle">the higher</text>
+<text x="596" y="252.5" font-size="13" fill="#475569" text-anchor="middle">position wins</text>
+<path d="M650 231 H684" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="686" y="130" width="160" height="202" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="766" y="149" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">copy</text>
+<rect x="694" y="160" width="144" height="34" rx="4" fill="#ffffff" stroke="#4338ca"/>
+<text x="766" y="182" font-size="13" fill="#0f172a" text-anchor="middle">order 7, paid, 41</text>
+<rect x="694" y="204" width="144" height="34" rx="4" fill="#ffffff" stroke="#4338ca"/>
+<text x="766" y="226" font-size="13" fill="#0f172a" text-anchor="middle">order 9, paid, 42</text>
+<rect x="694" y="248" width="144" height="34" rx="4" fill="#ffffff" stroke="#4338ca"/>
+<text x="766" y="270" font-size="13" fill="#0f172a" text-anchor="middle">order 3, deleted, 38</text>
+<text x="766" y="302" font-size="13" fill="#475569" text-anchor="middle">a tombstone</text>
+<text x="766" y="320" font-size="13" fill="#475569" text-anchor="middle">(example row)</text>
+</svg>
