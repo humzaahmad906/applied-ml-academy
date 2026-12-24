@@ -193,7 +193,7 @@ In Qwen3.5, [Qwen3.8](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.j
 **Grown together.** Pictures are part of the language model's pretraining.
 
 - InternVL3 and 3.5 start from finished parts, but then train all of them on text and pictures in one stage.
-- [DeepSeek-V4.1](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) and [Mistral Large 4](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) mix in pictures from the start. Their own encoders are trained first and then frozen: at DeepSeek until the last part of pretraining, at Mistral until fine-tuning.
+- [DeepSeek-V4.1](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) and [Mistral Large 4](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) mix in pictures from the start. Their own encoders are trained first and then frozen: at DeepSeek until the last part of pretraining ([report](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf)), at Mistral until fine-tuning ([report](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/assets/technical_report.pdf)).
 - Kimi K3 trains its encoder from zero on "guess the next token". Its report gives training stability as the main reason: with a start from SigLIP, the gradients kept jumping.
 
 **No encoder.** [Gemma 4 12B](https://github.com/huggingface/transformers/blob/main/docs/source/en/model_doc/gemma4_unified.md) drops the first box. A square of 48 x 48 pixels with three colours is $48 \times 48 \times 3 = 6{,}912$ raw numbers. A matrix turns them into 3,840, a learned vector for the place is added, and a second matrix of 3,840 x 3,840 follows, with norms around them. *By hand:*
@@ -216,18 +216,18 @@ This is the drawing of lesson 7.23, turned upright. Start at the bottom. The fir
 
 ## 7. The big comparison
 
-Read this table **down the columns**. Most cells in a column are nearly the same, and the few that differ are what you should test. "Not stated" means that we found no source from the maker.
+Read this table **down the columns**. Most cells in a column are nearly the same, and the few that differ are what you should test. "Not stated" means that we found no source from the maker. "RoPE, no M-RoPE key" means that the config sets up RoPE but does not split it into time, height and width.
 
 | Model | Encoder | Cut | Pixels per token | Connector | Positions in the row | Picture enters | Training |
 |---|---|---|---|---|---|---|---|
 | [InternVL3.5-8B](https://huggingface.co/OpenGVLab/InternVL3_5-8B-HF/blob/main/config.json), Aug 2025 | InternViT, 24 layers, width 1,024 | tiles of 448, up to 12 | 28 x 28 of a tile | 2 x 2, MLP | counting | row | finished parts, then all together |
 | [Qwen3-VL-2B](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/blob/main/config.json), Oct 2025 | from SigLIP 2, 24 layers, 1,024 | native | 32 x 32 | 2 x 2, MLP | M-RoPE, interleaved | row, and DeepStack in 3 layers | merger first, then all |
-| [Gemma 4 31B](https://huggingface.co/google/gemma-4-31B-it/blob/main/config.json), Mar 2026 | 27 layers, 1,152, about 550M | budget 70 to 1,120 | 48 x 48 | 3 x 3 pooled, one matrix | not stated | row, both ways inside a picture | not stated |
-| [Gemma 4 12B](https://huggingface.co/google/gemma-4-12B-it/blob/main/config.json), Jun 2026 | none | budget 70 to 1,120 | 48 x 48 | two matrices, norms | not stated | row, both ways inside a picture | no encoder to train |
+| [Gemma 4 31B](https://huggingface.co/google/gemma-4-31B-it/blob/main/config.json), Mar 2026 | 27 layers, 1,152, about 550M | budget 70 to 1,120 | 48 x 48 | 3 x 3 pooled, one matrix | RoPE, no M-RoPE key | row, both ways inside a picture | not stated |
+| [Gemma 4 12B](https://huggingface.co/google/gemma-4-12B-it/blob/main/config.json), Jun 2026 | none | budget 70 to 1,120 | 48 x 48 | two matrices, norms | RoPE, no M-RoPE key | row, both ways inside a picture | no encoder to train |
 | [Kimi K3](https://huggingface.co/moonshotai/Kimi-K3/blob/main/config.json), Jun 2026 | own, 27 layers, 1,024, about 0.4B | native, up to 16,384 tokens | 28 x 28 | 2 x 2, MLP | none in full attention | row | together from the start |
 | [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json), Aug 2026 | 27 layers, 1,152 | native | 32 x 32 | 2 x 2, MLP | M-RoPE, interleaved | row | not stated |
-| [DeepSeek-V4.1-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/config.json), Sep 2026 | own, 32 layers, 1,024 | native, up to 1,024 tokens | 42 x 42 | 3 x 3, MLP | not stated | row | together, encoder frozen until late |
-| [Mistral Large 4](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/config.json), Sep 2026 | own, 30 layers, 2,048, 1.6B | native, side up to 1,540 | 28 x 28 | 2 x 2, MLP | not stated | row | together, encoder frozen until fine-tuning |
+| [DeepSeek-V4.1-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/config.json), Sep 2026 | own, 32 layers, 1,024 | native, up to 1,024 tokens | 42 x 42 | 3 x 3, MLP | RoPE, no M-RoPE key | row | together, encoder frozen until late |
+| [Mistral Large 4](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/config.json), Sep 2026 | own, 30 layers, 2,048, 1.6B | native, side up to 1,540 | 28 x 28 | 2 x 2, MLP | RoPE, no M-RoPE key | row | together, encoder frozen until fine-tuning |
 
 ## 8. Place a new one
 
@@ -236,7 +236,7 @@ A new model appears. Go in this order:
 1. Find `vision_config`. Count the layers. No layers means no encoder.
 2. Multiply `patch_size` by the block size. That is the side of one token in pixels.
 3. Open the preprocessor file. Look for tiles, a limit or a budget. Compute your own page.
-4. Look for `mrope_section` in the text part.
+4. Look for `mrope_section` in the text part. If you find only other RoPE settings, write "RoPE, no M-RoPE key".
 5. Look for keys that send the picture somewhere other than the row. Check that the list is not empty.
 6. Read the model card for "frozen" and "pretraining". If you find nothing, write "not stated".
 

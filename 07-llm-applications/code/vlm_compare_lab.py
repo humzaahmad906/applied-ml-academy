@@ -162,13 +162,15 @@ CONFIGS = {
     },
     "deepseek-ai/DeepSeek-V4.1-Flash": {
         "image_token_id": 129264,
-        "text_config": {"num_hidden_layers": 40, "hidden_size": 5120},
+        "text_config": {"num_hidden_layers": 40, "hidden_size": 5120, "rope_scaling": {"rope_type": "yarn"}},
         "vision_config": {"num_hidden_layers": 32, "hidden_size": 1024, "patch_size": 14, "downsample_ratio": 3,
                           "max_image_tokens": 1024},
     },
     "google/gemma-4-12B-it": {
         "image_token_id": 258880,
-        "text_config": {"num_hidden_layers": 48, "hidden_size": 3840},
+        "text_config": {"num_hidden_layers": 48, "hidden_size": 3840,
+                        "rope_parameters": {"full_attention": {"rope_type": "proportional"},
+                                            "sliding_attention": {"rope_type": "default"}}},
         "vision_config": {"model_patch_size": 48, "patch_size": 16, "pooling_kernel_size": 3, "num_soft_tokens": 280,
                           "mm_embed_dim": 3840},
     },
@@ -213,6 +215,8 @@ def place(config):
     if "mrope_section" in rope:
         order = "interleaved" if rope.get("mrope_interleaved") else "in blocks"
         positions = f"M-RoPE {rope['mrope_section']}, {order}"
+    elif rope:
+        positions = "RoPE, no M-RoPE key"
 
     enters = "in the row" if "image_token_id" in config else "not stated"
     if vision.get("deepstack_visual_indexes"):
