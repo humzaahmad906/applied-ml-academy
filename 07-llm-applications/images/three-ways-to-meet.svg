@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 380" width="860" height="380" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three ways a question meets a passage. A bi-encoder compares one stored vector. Late interaction compares each question token with every stored passage token. A cross-encoder reads both together and stores nothing.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="860" height="380" fill="#ffffff"/>
+<rect x="10" y="8" width="270" height="362" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="145" y="34" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">bi-encoder</text>
+<rect x="24" y="312" width="88" height="42" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="68" y="338" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">question</text>
+<rect x="122" y="312" width="96" height="42" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="170" y="338" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">passage</text>
+<polyline points="68,312 68,278" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="24" y="232" width="88" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="68" y="260" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">encoder</text>
+<polyline points="68,232 68,184" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="68,162 68,116" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="170,312 170,278" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="122" y="232" width="96" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="170" y="260" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">encoder</text>
+<polyline points="170,232 170,184" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="170,162 170,116" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="58" y="163" width="20" height="20" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+<rect x="160" y="163" width="20" height="20" rx="2" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.3"/>
+<text x="186" y="170" text-anchor="start" font-size="13" fill="#4338ca">stored in</text>
+<text x="186" y="186" text-anchor="start" font-size="13" fill="#4338ca">advance</text>
+<rect x="24" y="58" width="242" height="58" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="145" y="92" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">one dot product</text>
+<rect x="295" y="8" width="270" height="362" rx="8" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+<text x="430" y="34" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">late interaction</text>
+<rect x="309" y="312" width="88" height="42" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="353" y="338" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">question</text>
+<rect x="407" y="312" width="96" height="42" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="455" y="338" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">passage</text>
+<polyline points="353,312 353,278" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="309" y="232" width="88" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="353" y="260" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">encoder</text>
+<polyline points="353,232 353,184" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="353,162 353,116" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="455,312 455,278" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="407" y="232" width="96" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="455" y="260" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">encoder</text>
+<polyline points="455,232 455,184" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="455,162 455,116" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="332" y="163" width="20" height="20" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+<rect x="354" y="163" width="20" height="20" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+<rect x="412" y="163" width="20" height="20" rx="2" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.3"/>
+<rect x="434" y="163" width="20" height="20" rx="2" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.3"/>
+<rect x="456" y="163" width="20" height="20" rx="2" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.3"/>
+<rect x="478" y="163" width="20" height="20" rx="2" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.3"/>
+<text x="504" y="170" text-anchor="start" font-size="13" fill="#4338ca">stored in</text>
+<text x="504" y="186" text-anchor="start" font-size="13" fill="#4338ca">advance</text>
+<rect x="309" y="58" width="242" height="58" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="430" y="83" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">best match for each</text>
+<text x="430" y="101" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">question token, then add</text>
+<rect x="580" y="8" width="270" height="362" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="715" y="34" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">cross-encoder</text>
+<rect x="594" y="312" width="88" height="42" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="638" y="338" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">question</text>
+<rect x="692" y="312" width="96" height="42" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="740" y="338" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">passage</text>
+<polyline points="638,312 638,278" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="740,312 740,278" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="594" y="163" width="242" height="115" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="715" y="225.5" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">one model reads both</text>
+<polyline points="715,163 715,116" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="594" y="58" width="242" height="58" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="715" y="92" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">one score</text>
+</svg>

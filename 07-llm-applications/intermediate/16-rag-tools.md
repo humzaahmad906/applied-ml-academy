@@ -140,6 +140,10 @@ So far, one vector had to stand for everything a passage says. A cross-encoder r
 | **Late interaction** | **one vector per token** | **each question token looks for its best match** |
 | Cross-encoder | nothing | a full model run for every pair |
 
+![A bi-encoder, late interaction and a cross-encoder side by side, from question and passage up to the score](../images/three-ways-to-meet.svg)
+
+The indigo squares can be made before anyone asks; the cross-encoder has none.
+
 ### MaxSim
 
 For each token in the question, find the most similar token in the passage. Add up those best scores:
@@ -202,7 +206,7 @@ That is 25 times more storage, or 3.5 times with compression. The 36 bytes come 
 
 You do not need a special index to try it. Use it as a **reranker**: take a shortlist of 100 from cheap search, and compute MaxSim for those. With 32 question tokens and 150 passage tokens, that is $100 \times 32 \times 150 = 480{,}000$ short dot products. The model runs only once, on the question.
 
-Try it when questions hold several exact conditions, or when a cross-encoder is too slow. Skip it when hybrid search with a cross-encoder already meets your time limit.
+Try it when questions hold several exact conditions, or when a cross-encoder is too slow. Skip it when hybrid search with a cross-encoder already meets your time limit. The same trick works on pictures of pages, see lesson [7-NEW-3](NEW-3-searching-pages-as-pictures.md).
 
 [PyLate](https://github.com/lightonai/pylate) (MIT licence) loads and trains such models. Qdrant can store several vectors per point and compare them with `max_sim`.
 
