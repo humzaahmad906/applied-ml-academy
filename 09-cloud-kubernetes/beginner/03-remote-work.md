@@ -11,7 +11,7 @@ By the end you will be able to:
 - reach a notebook on a server without opening it to the internet
 - estimate a copy before you start it, and explain what `rsync` sends the second time
 - add a disk without destroying one
-- read `nvidia-smi` without being fooled
+- read `nvidia-smi` without being fooled (optional)
 
 **You need:** [lesson 9.2](02-linux-on-a-server.md), above all signals and exit codes. **Time:** about 3 hours with the lab.
 
@@ -193,7 +193,9 @@ It saves work at two levels:
 1. **Whole files.** If size and time of last change are the same on both sides, the file is skipped without being read. A file that changed but kept both is missed. With `--checksum`, every file is read and compared.
 2. **Parts of files.** If a file did change, only the new parts are sent.
 
-### Fixed blocks, and how they fail
+### Fixed blocks, and how they fail (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Cut the old file into blocks of equal size and compute a **hash** of each, a short fingerprint. The other side does the same for the new file. Where the hashes of block $n$ agree, nothing is sent.
 
@@ -203,7 +205,9 @@ This works when bytes are changed in place or added at the end. Now insert **one
 
 The old blocks are all still there, only not at the places where we looked. So we must look for them at **every** position. With blocks of 1,024 bytes that means hashing 1,024 bytes for each single step.
 
-### A checksum that rolls
+### A checksum that rolls (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 rsync solves this with a weak but quick checksum of two sums ([the original report](https://rsync.samba.org/tech_report/node3.html)). For a window of $S$ bytes $x_1 \dots x_S$:
 
@@ -273,7 +277,9 @@ sudo umount /mnt/data && sudo mount -a && findmnt /mnt/data
 
 `nofail` moves the danger somewhere else. If the disk is missing, `/mnt/data` is an ordinary empty directory on the system disk, and your job happily fills that one. Put `RequiresMountsFor=/mnt/data` in the `[Unit]` part of the service. Then it does not start without the disk.
 
-## 9. Is the GPU really working?
+## 9. Is the GPU really working? (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 `nvidia-smi` shows memory, processes and **GPU-Util**. The last number is easy to misread. NVIDIA defines it as the percentage of time in which one or more kernels (programs on the GPU) were running ([manual](https://docs.nvidia.com/deploy/nvidia-smi/index.html)). It says **how often** the GPU was busy, not **how much** of it.
 
@@ -352,11 +358,11 @@ rm disk.img
 
 **1. By hand.** A service loads a model for 60 s and then crashes. `RestartSec=5`, burst 4, interval 60 s. Does systemd ever give up? Which interval would you set?
 
-**2. By hand.** The window 2, 0, 1 has $a = 3$. Compute $b$. Then 2 leaves and 4 enters. Compute both sums by rolling, and check them directly.
+**2. By hand (optional, section 7).** The window 2, 0, 1 has $a = 3$. Compute $b$. Then 2 leaves and 4 enters. Compute both sums by rolling, and check them directly.
 
-**3. Diagnose.** (a) A service ran for months and is gone after a reboot, without an error. (b) A job writes to `/mnt/data`, and the system disk fills up. (c) GPU-Util is 100%, power is far below the limit, and training is slow.
+**3. Diagnose.** (a) A service ran for months and is gone after a reboot, without an error. (b) A job writes to `/mnt/data`, and the system disk fills up. (c, optional, section 9) GPU-Util is 100%, power is far below the limit, and training is slow.
 
-**4. Code.** In `sync_lab.py`, add a fifth change: the two halves of the file swapped. Predict what each method sends, then run it.
+**4. Code (optional, section 7).** In `sync_lab.py`, add a fifth change: the two halves of the file swapped. Predict what each method sends, then run it.
 
 <details>
 <summary>Answers</summary>
@@ -365,7 +371,7 @@ rm disk.img
 
 **2.** $b = 3 \times 2 + 2 \times 0 + 1 \times 1 = 7$. Rolling: $a' = 3 - 2 + 4 = 5$, and $b' = 7 - 3 \times 2 + 5 = 6$. Directly on 0, 1, 4: $a = 5$ and $b = 0 + 2 + 4 = 6$.
 
-**3.** (a) Started, never enabled. (b) The disk is not mounted, and the directory is on the system disk. Mount it, move the files, and add `RequiresMountsFor`. (c) The GPU is always busy, but with small work. Try larger batches, and measure samples per second.
+**3.** (a) Started, never enabled. (b) The disk is not mounted, and the directory is on the system disk. Mount it, move the files, and add `RequiresMountsFor`. (c, optional, section 9) The GPU is always busy, but with small work. Try larger batches, and measure samples per second.
 
 **4.** The swap point is at a block border (128 of 256 blocks). Fixed: block $n$ meets a different block everywhere, so everything is sent. Rolling: every block is found at its new place, so no new data is sent.
 </details>
@@ -379,7 +385,7 @@ The terminal inside tmux belongs to a process on the server, so no SIGHUP comes 
 </details>
 
 <details>
-<summary>Why does rsync use a weak checksum and a strong one?</summary>
+<summary>(Optional part.) Why does rsync use a weak checksum and a strong one?</summary>
 
 The weak one can be moved by one byte for almost no cost, so it can test every position. It can be wrong, so the strong one confirms each match.
 </details>
