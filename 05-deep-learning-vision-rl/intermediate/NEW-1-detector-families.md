@@ -230,13 +230,13 @@ chosen, _ = best_matching(cost)                           # and each shoe has at
 
 > Run it yourself: `python code/matching_lab.py lab`
 
-It trains with three seeds on a CPU. `python code/matching_lab.py hand` checks the sums of this lesson.
+It trains with three seeds and takes about a minute on a laptop's CPU. `python code/matching_lab.py hand` checks the sums of this lesson.
 
 **How to read it:**
 
 - **"many" without NMS has many more doubles than "one" without NMS, for all seeds:** the assignment makes the doubles, not the network.
 - **NMS at 0.5 lowers the doubles of "many", but the missed pairs jump up:** this is the boots problem. A limit of 0.7 should lose fewer pairs and leave more doubles.
-- **NMS makes "one" worse:** the network had already given one box for each shoe, and NMS deleted right ones, as in the DETR paper.
+- **NMS at 0.5 makes "one" worse:** the network had already given one box for each shoe, and NMS deleted right ones, as in the DETR paper. A limit of 0.7 deletes far fewer and can even remove a few leftover doubles.
 - **"one" has as many doubles as "many", or misses as many pairs as "many" with NMS:** then one-to-one did not help here. Train longer before you believe it: one-to-one gives fewer right examples and can need more steps.
 - **The seeds disagree:** use more seeds.
 
