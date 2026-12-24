@@ -93,6 +93,8 @@ The features are few and plain, so that you can recompute each one by hand:
 
 **The labels overlap.** The label of 6 June covers 6 June to 5 July. The label of 13 June covers 13 June to 12 July. They share 23 of 30 days. An order on 20 June makes both labels 1.
 
+> Optional, go deeper: how strong is this trick? You can jump to **The features work like a name tag**.
+
 How often do two neighbours agree? Take an invented customer who buys at a steady random rate, with a 50% chance to buy in any 30 days. The chance of no purchase in a period of $d$ days is then $0.5^{d/30}$.
 
 - Both labels are 0 when nothing happens for $30 + 7 = 37$ days: $0.5^{37/30} = 0.425$.
@@ -101,7 +103,7 @@ How often do two neighbours agree? Take an invented customer who buys at a stead
 
 So anyone who can look up last week's row is right 85% of the time, for a customer who is a pure coin flip. For two labels at least 30 days apart, the same sum gives $0.25 + 0.25 = 0.50$, and the trick is worthless.
 
-**The features work like a name tag.** To use this trick, the model must find the matching row, and it has no customer number. But if nothing entered or left her 90 days between the two Mondays, `spend_90d` is the same number down to the penny, and so are `orders_90d` and `items_per_order`. A flexible model such as boosted trees can cut out a tiny region around that exact spend, and store its label there. (Our model puts at least 20 rows in every end leaf by default. That weakens the trick, but one customer often fills many of those rows alone.) Logistic regression has one weight per feature and cannot store single customers. So the leak favours the flexible model, and a random split can make you *choose the wrong model*.
+**The features work like a name tag.** To look up last week's answer, the model must find the matching row, and it has no customer number. But if nothing entered or left her 90 days between the two Mondays, `spend_90d` is the same number down to the penny, and so are `orders_90d` and `items_per_order`. A flexible model such as boosted trees can cut out a tiny region around that exact spend, and store its label there. (Our model puts at least 20 rows in every end leaf by default. That weakens the trick, but one customer often fills many of those rows alone.) Logistic regression has one weight per feature and cannot store single customers. So the leak favours the flexible model, and a random split can make you *choose the wrong model*.
 
 **Would it be enough to keep each customer on one side?** That is a **group split**. It removes the name tag, but not time: the model could still learn from autumn 2010 to predict spring 2010. It also tests on people the model has never seen, while on a real Monday we know many of them. The honest test copies real use: learn from the past, predict the next weeks.
 
@@ -135,7 +137,7 @@ These dates hold for the whole course.
 
 - The first snapshot is exactly 90 days after the data begins. On an earlier Monday, "0 orders" could simply mean "no data".
 - We *choose* on validation: features, settings, kind of model. We *report* on the test, once per finished candidate.
-- The live weeks play the part of the future. The model goes live on 5 September 2011. We open these weeks in Part 4, and nobody tunes on them.
+- The live weeks play the part of the future. The model goes live on 5 September 2011. We open these weeks in lesson 10.23, and nobody tunes on them. In Beginner you rehearse with May and June 2011.
 
 ## 6. A score, and something to beat
 
@@ -202,16 +204,15 @@ Before that, it compares the last order in the data with the end of the 30 days,
 
 ### The model
 
-`train_model` returns a scikit-learn pipeline: a scaled logistic regression, or `HistGradientBoostingClassifier`, a fast form of the boosted trees from lesson 4.10 (Gradient boosting).
+`train_model` returns a scikit-learn pipeline: a scaled logistic regression, or `HistGradientBoostingClassifier`, a fast form of the boosted trees from lesson 4.10 (Gradient boosting). If you have not met boosted trees, treat this one as a stronger model with the same two calls, `fit` and `predict`.
 
 The second one hides a trap. With its default `early_stopping="auto"`, it sets aside 10% of the rows, **at random**, as soon as there are more than 10,000 of them, and stops adding trees when the score on them no longer improves ([documentation](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html), read 23 December 2026). With our rows, that is the random split again, hidden inside the library. So we set `early_stopping=False`, and choose the number of trees on the validation weeks.
 
 ## 8. The experiment
 
-Put `online_retail_II.xlsx` from the UCI page into `10-mlops/code/data/`, and add `data/` to your `.gitignore`.
+Put `online_retail_II.xlsx` from the UCI page into the folder `data/` of this course (make it if it is not there). [Set up once](../README.md#setup) lists the packages.
 
 ```bash
-pip install numpy pandas scikit-learn pyarrow openpyxl
 python code/shop_lab.py --toy     # an invented shop, to see that everything works
 python code/shop_lab.py           # the real one
 ```
