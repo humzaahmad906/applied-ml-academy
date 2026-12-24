@@ -10,7 +10,7 @@ By the end you will be able to:
 - work out how many workers fit in the processor and in the memory
 - stop a container without losing a request, and explain every request that you do lose
 
-**You need:** lessons 9.2 (signals), 9.4 (ports) and 9.6 (images). Docker with Compose for the lab, and about four free CPU cores. **Time:** about 3 hours with the lab.
+**You need:** lessons 9.2 (signals), 9.4 (ports) and 9.6 (images). Docker with Compose for the lab, and about four free CPU cores. If you have never written a web service in Python, read lesson [1.30](../../01-python-software-engineering/intermediate/30-fastapi-and-validation.md) first. **Time:** about 3 hours with the lab.
 
 The code is in [`code/model_service/`](../code/model_service/). Later lessons use the same service. Only small parts were checked, on toy input. The image has not been built.
 
