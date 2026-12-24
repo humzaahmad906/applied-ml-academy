@@ -1,6 +1,6 @@
 """Not run yet. The steps of the final project, one command each, in this order.
 
-pip install numpy torch transformers sentence-transformers
+uv pip install numpy torch transformers sentence-transformers
 python code/final_project/project.py dev-v2.0.json search                             # step 2: choose a search
 python code/final_project/project.py dev-v2.0.json dev --search bm25 --name base      # step 3: the plain product, development questions
 python code/final_project/project.py dev-v2.0.json decide --name base --prompts 1 --examples 0        # step 4: tune or not

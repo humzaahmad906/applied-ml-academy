@@ -7,7 +7,7 @@ needs the package onnxscript.
 python code/export_check.py check       # hand sums, the toy recorder, torch.export and pruning (numpy, torch)
 python code/export_check.py time        # one layer: full, half zeros, half removed. Seconds on your own processor
 python code/export_check.py onnx sentence-transformers/all-MiniLM-L6-v2 texts.txt minilm_onnx
-                                   # needs: pip install onnx onnxscript onnxruntime transformers
+                                   # needs: uv pip install onnx onnxscript onnxruntime transformers
                                    # texts.txt has one text on each line, of very different lengths
 """
 import copy
@@ -233,7 +233,7 @@ def export_onnx(name, texts_file, folder):
         from onnxruntime.quantization import QuantType, quantize_dynamic
         from transformers import AutoModel, AutoTokenizer
     except ImportError as problem:
-        raise SystemExit(f"{problem}. Try: pip install onnx onnxscript onnxruntime transformers torch") from None
+        raise SystemExit(f"{problem}. Try: uv pip install onnx onnxscript onnxruntime transformers torch") from None
     texts = [t.strip() for t in Path(texts_file).read_text(encoding="utf-8").splitlines() if t.strip()]
     if len(texts) < 10:
         raise SystemExit("give at least 10 texts, from a few words to a few hundred")

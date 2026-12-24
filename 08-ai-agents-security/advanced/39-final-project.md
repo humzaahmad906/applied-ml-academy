@@ -324,4 +324,4 @@ One point for each line that you can **show**.
 - When every job says "done", look at what was done.
 - "Release the workflow" and "do not release" are good results when the report shows why.
 
-This is the end of the course. You can design an agent and defend the design, say how often it works and what a stranger could still make it do, and lead the day on which it goes wrong. Course 9 goes on with the machines that it runs on, with lesson [9.2](../../09-cloud-kubernetes/beginner/02-linux-on-a-server.md) (Linux on a Server).
+This is the end of the course. You can design an agent and defend the design, say how often it works and what a stranger could still make it do, and lead the day on which it goes wrong. [Course 9](../../09-cloud-kubernetes/README.md) goes on with the machines that it runs on.

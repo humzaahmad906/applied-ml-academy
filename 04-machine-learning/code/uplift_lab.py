@@ -2,9 +2,9 @@
 
 Only t_learner and x_learner were tried, on a small made-up table. The experiment itself has not been run.
 
-pip install numpy scipy statsmodels scikit-learn
+uv pip install numpy scipy statsmodels scikit-learn
 python code/uplift_lab.py            # both worlds: effects that differ, and one effect for everybody
-pip install econml
+uv pip install econml
 python code/uplift_lab.py --econml   # the same T-learner from the EconML library, compared with ours
 """
 import argparse

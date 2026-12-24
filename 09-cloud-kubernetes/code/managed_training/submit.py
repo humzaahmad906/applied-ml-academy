@@ -1,6 +1,6 @@
 """Send the job image to SageMaker AI. Not run yet: it needs an account and costs money.
 
-    pip install "sagemaker>=3,<4"
+    uv pip install "sagemaker>=3,<4"
     python submit.py job --image $IMAGE --role $ROLE --bucket $BUCKET --epochs 60
     python submit.py job ... --checkpoints run-7      save and resume under this name
     python submit.py job ... --spot                   use spot machines

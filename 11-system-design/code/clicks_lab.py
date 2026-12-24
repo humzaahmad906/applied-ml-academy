@@ -1,6 +1,6 @@
 """Not run yet at its full size. What clicks say about quality when position decides who is seen.
 
-pip install numpy
+uv pip install numpy
 python code/clicks_lab.py
 
 Tried only with a few topics and few page views to check that the code works.

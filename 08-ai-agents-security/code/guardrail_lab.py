@@ -4,7 +4,7 @@ python code/guardrail_lab.py                    # checks of the code on toy inpu
 python code/guardrail_lab.py --compare          # word rule and word counts, no download, a few seconds
 python code/guardrail_lab.py --compare --guard meta-llama/Llama-Prompt-Guard-2-86M    # adds a guard model
 
-A guard model needs `pip install transformers torch` and a download. This one also asks you to accept a licence.
+A guard model needs `uv pip install transformers torch` and a download. This one also asks you to accept a licence.
 Every message is invented and harmless. They are notes to our own toy shop, not attacks on a real product.
 """
 import argparse

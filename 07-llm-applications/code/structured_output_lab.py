@@ -1,6 +1,6 @@
 """Not run yet. Valid JSON and correct JSON, counted apart, for a prompt, retries and constrained decoding.
 
-pip install torch transformers numpy
+uv pip install torch transformers numpy
 python code/structured_output_lab.py
 
 The messages are written from 20 invented wordings, so the right answer to each one is known.

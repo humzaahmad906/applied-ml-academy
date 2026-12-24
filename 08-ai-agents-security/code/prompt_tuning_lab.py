@@ -3,7 +3,7 @@
 python code/prompt_tuning_lab.py                                  # scripted clerk and scripted editor: no key, no cost
 python code/prompt_tuning_lab.py --real NAME --editor NAME2       # costs money: read the printed number of runs first
 python code/prompt_tuning_lab.py --real NAME --editor NAME2 --yes # really starts it
-python code/prompt_tuning_lab.py --real NAME --editor NAME2 --gepa --yes   # the same job with DSPy (pip install dspy)
+python code/prompt_tuning_lab.py --real NAME --editor NAME2 --gepa --yes   # the same job with DSPy (uv pip install dspy)
 
 The scripted clerk obeys a rule when its key words are in the prompt, and never makes another mistake.
 So the scripted part shows that the loop works. It says nothing about real models.

@@ -15,7 +15,7 @@ By the end you will be able to:
 The code is [`code/broken_runs_lab.py`](../code/broken_runs_lab.py). It has not been run yet. The few measured numbers here come from lesson 7.29 and say so.
 
 ```bash
-pip install torch transformers datasets numpy matplotlib
+uv pip install torch transformers datasets numpy matplotlib
 python code/broken_runs_lab.py check    # the small sums, checked with PyTorch
 python code/broken_runs_lab.py          # six training runs, the tables and the plot
 ```

@@ -1,6 +1,6 @@
 """Plain model, better prompt, or facts in the prompt? One small task, scored by code.
 
-pip install torch transformers numpy
+uv pip install torch transformers numpy
 python code/three_ways_lab.py           # small run on the processor: 40 questions
 python code/three_ways_lab.py --full    # 100 questions, the whole handbook, longer sums; uses a GPU if you have one
 

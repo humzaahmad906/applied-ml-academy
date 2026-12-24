@@ -221,7 +221,7 @@ A pair only 1.4 times as far apart in the table is drawn 3.3 times as far apart.
 [UMAP](https://arxiv.org/abs/1802.03426) also starts from nearest neighbours, each row with its own ruler. It uses a cross-entropy over pairs instead of KL. A pair with no link in the table but a similarity of 0.9 on the map costs $-\ln(1 - 0.9) = 2.3$, so pushing apart is part of the loss. It can also place new rows on an existing map, which scikit-learn's t-SNE cannot. Two dials matter: [`n_neighbors`](https://umap-learn.readthedocs.io/en/latest/parameters.html) (default 15) works like perplexity, and `min_dist` (default 0.1) sets how tightly points may be packed.
 
 ```python
-import umap                                        # pip install umap-learn
+import umap                                        # uv pip install umap-learn
 
 mapper = umap.UMAP(n_neighbors=15, min_dist=0.1, random_state=0).fit(X_scaled)
 points, new_points = mapper.embedding_, mapper.transform(X_new_scaled)

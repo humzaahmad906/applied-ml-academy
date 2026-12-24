@@ -1,6 +1,6 @@
 """Other ways to build a vision model. Checked on toy input only: it has NOT BEEN RUN YET with a real model.
 
-pip install torch
+uv pip install torch
 python code/vlm_designs_lab.py pool     # learned queries: shapes, and the fixed number of tokens
 python code/vlm_designs_lab.py cross    # a gated cross-attention block, and the cost against tokens in the prompt
 python code/vlm_designs_lab.py sigmoid  # the sigmoid loss against the softmax loss on the table of lesson 7.22

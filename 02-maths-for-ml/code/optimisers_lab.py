@@ -3,7 +3,7 @@
 python code/optimisers_lab.py          # hand checks first, then the comparison
 python code/optimisers_lab.py check    # only the hand checks
 
-pip install numpy
+uv pip install numpy
 """
 import sys
 from itertools import combinations

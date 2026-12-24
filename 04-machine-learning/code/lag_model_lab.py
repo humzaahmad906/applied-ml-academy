@@ -3,7 +3,7 @@
 Usage, from the code/ folder:
   python code/lag_model_lab.py data/day.csv
   python code/lag_model_lab.py --electricity data/LD2011_2014.txt
-  python code/lag_model_lab.py data/day.csv --library      (also needs: pip install mlforecast)
+  python code/lag_model_lab.py data/day.csv --library      (also needs: uv pip install mlforecast)
 """
 import sys
 

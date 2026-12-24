@@ -8,7 +8,7 @@ python code/prompting_lab.py dev              # every variant on the development
 python code/prompting_lab.py order            # the same examples in five different orders
 python code/prompting_lab.py final rules      # one chosen variant against "plain", once, on the final messages
 
-pip install torch transformers numpy
+uv pip install torch transformers numpy
 
 All messages are invented. Each one was written separately, so each counts as one piece of evidence.
 """

@@ -15,7 +15,7 @@ By the end you will be able to:
 The code is [`code/quantization_lab.py`](../code/quantization_lab.py). It has not been run on a model yet, so this lesson has sums and no measured results. Section 7 marks their place.
 
 ```bash
-pip install torch transformers datasets numpy bitsandbytes accelerate
+uv pip install torch transformers datasets numpy bitsandbytes accelerate
 python code/quantization_lab.py check    # NF4 against hand sums and bitsandbytes
 python code/quantization_lab.py sums     # the memory sums below
 python code/quantization_lab.py          # everything

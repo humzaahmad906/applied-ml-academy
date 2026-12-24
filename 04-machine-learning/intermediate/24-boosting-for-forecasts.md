@@ -211,7 +211,7 @@ direct = model.fit(table, max_horizon=28).predict(28)
 
 `table` has the columns `unique_id`, `ds` and `y`. The default is recursive, and [`max_horizon`](https://nixtlaverse.nixtla.io/mlforecast/docs/how-to-guides/one_model_per_horizon.html) trains one model per step. Its lags count from the first forecast day, so its lag 1 is our lag 0.
 
-> Run it yourself: `python code/lag_model_lab.py data/day.csv --library` (needs `pip install mlforecast`)
+> Run it yourself: `python code/lag_model_lab.py data/day.csv --library` (needs `uv pip install mlforecast`)
 
 This builds the one-day table with both. The shapes should match and the largest gap should be rounding.
 

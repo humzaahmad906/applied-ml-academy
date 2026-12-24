@@ -4,7 +4,7 @@ What was tried: `check` ran without an error (hand sums, and our solver against 
 experiment was only started on a very small sample, to see that the code works. The full experiment has not
 been run, so lesson 4.16 states no results from it.
 
-pip install numpy pandas scipy scikit-learn
+uv pip install numpy pandas scipy scikit-learn
 python code/svm_lab.py check          # the hand sums, and our solver against scikit-learn
 python code/svm_lab.py                # the experiment; the digits come with scikit-learn, nothing is downloaded
 """

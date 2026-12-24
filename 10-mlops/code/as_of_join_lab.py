@@ -90,7 +90,7 @@ def sqlite_join(snapshots, history):
 
 
 def duckdb_join(snapshots, history):
-    """Needs `pip install duckdb`. Never run by the author."""
+    """Needs `uv pip install duckdb`. Never run by the author."""
     import duckdb
     db = duckdb.connect()
     db.register("snapshots", snapshots.reset_index(names="row_id"))

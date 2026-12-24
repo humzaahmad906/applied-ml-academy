@@ -152,7 +152,7 @@ Rounding to 8 bits comes *after* the parity check, or you cannot tell the two ki
 
 **Compared:** an embedding model in PyTorch, the same model in ONNX with 32 bits, and in ONNX with 8 bits. **Data:** your own texts, one on each line, from two words to a few hundred. The script makes batches of 1, 2, 3 and more, so shapes keep changing. **Scores:** the largest gap, the lowest cosine between old and new vector, and for how many texts the nearest other text changed. A user of the search box would notice the last one.
 
-> Run it yourself: `python code/export_check.py onnx sentence-transformers/all-MiniLM-L6-v2 texts.txt minilm_onnx` (it downloads the model; needs `pip install onnx onnxscript onnxruntime transformers`)
+> Run it yourself: `python code/export_check.py onnx sentence-transformers/all-MiniLM-L6-v2 texts.txt minilm_onnx` (it downloads the model; needs `uv pip install onnx onnxscript onnxruntime transformers`)
 
 How to read it:
 

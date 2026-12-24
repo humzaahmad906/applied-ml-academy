@@ -1,6 +1,6 @@
 """Draws images/three-ways.svg for lesson 7.1 from the committed output of three_ways_lab.py.
 
-pip install matplotlib
+uv pip install matplotlib
 python code/figure_01_three_ways.py [output.svg]     # default: ../images/three-ways.svg
 """
 import re

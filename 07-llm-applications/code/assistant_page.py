@@ -7,8 +7,8 @@ Streamlit and Gradio pages (written from their documentation of 23 December 2026
 python code/assistant_page.py check                              # hand sums and the web service, no model
 python code/assistant_page.py invite ana                         # one password for one person, and its hash
 ASSISTANT_USERS=ana:<hash> python code/assistant_page.py serve   # then open http://127.0.0.1:8000
-streamlit run code/assistant_page.py -- streamlit                # needs: pip install streamlit
-python code/assistant_page.py gradio                             # needs: pip install gradio
+streamlit run code/assistant_page.py -- streamlit                # needs: uv pip install streamlit
+python code/assistant_page.py gradio                             # needs: uv pip install gradio
 
 Add `model` at the end of a serve, streamlit or gradio line to use Qwen2.5-0.5B-Instruct and not the toy.
 """

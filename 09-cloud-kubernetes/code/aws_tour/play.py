@@ -181,7 +181,7 @@ def run(folder, refuse=0, twice=False):
     try:
         import app
     except ModuleNotFoundError as error:
-        raise SystemExit(f"{error}. Install it with: pip install boto3")
+        raise SystemExit(f"{error}. Install it with: uv pip install boto3")
     app.s3, app.bedrock = FolderBucket(folder), KeywordModel(refuse)
     names = {"ReadFunction": "read", "ScoreFunction": "score", "Table": "table", "ScorerVersion": "toy.p1"}
     text = re.sub(r"\$\{(\w+)\}", lambda m: names[m[1]], (HERE / "pipeline.asl.json").read_text())

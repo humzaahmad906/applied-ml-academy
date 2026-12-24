@@ -1,6 +1,6 @@
 """Not run yet at its full size. Two-stage ranking in a made-up world where the truth is known.
 
-pip install numpy
+uv pip install numpy
 python code/ranking_lab.py
 
 Tried only on a toy world (a few hundred users) to check that the code works.

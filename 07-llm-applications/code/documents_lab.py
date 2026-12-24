@@ -1,6 +1,6 @@
 """Reading receipts in three ways, and scoring them. NOT RUN YET: nobody has run its experiment.
 
-pip install torch torchvision transformers datasets pillow numpy pytesseract
+uv pip install torch torchvision transformers datasets pillow numpy pytesseract
 Install the Tesseract program too: https://tesseract-ocr.github.io/tessdoc/Installation.html
 
 python code/documents_lab.py toy                         # the invented receipt from the lesson, no downloads

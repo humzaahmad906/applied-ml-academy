@@ -7,7 +7,7 @@ python code/project_small_model/project.py tune              # train the small m
 python code/project_small_model/project.py test small-prompt # then large-prompt and small-tuned: each opens the test set once
 python code/project_small_model/project.py report            # the tables, from the saved runs
 
-pip install torch transformers peft datasets numpy
+uv pip install torch transformers peft datasets numpy
 """
 import json
 import sys

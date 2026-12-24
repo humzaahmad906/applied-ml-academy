@@ -5,7 +5,7 @@ The scripted checks were tried once with our own server. The official SDK server
 python code/mcp_lab.py                     # tests: our client starts our server; no key, no packages
 python code/mcp_lab.py --trace             # the same, and every raw message is shown
 python code/mcp_lab.py --serve             # be the server: type or pipe one JSON message per line
-python code/mcp_lab.py --sdk --trace       # our client against a server made with the official SDK: pip install "mcp>=2,<3"
+python code/mcp_lab.py --sdk --trace       # our client against a server made with the official SDK: uv pip install "mcp>=2,<3"
 python code/mcp_lab.py --real NAME         # one question to a real model that uses the tools through MCP: costs money
 
 This is a teaching subset of specification 2026-07-28: server/discover, tools/list and tools/call.

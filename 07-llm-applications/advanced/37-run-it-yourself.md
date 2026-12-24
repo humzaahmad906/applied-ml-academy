@@ -272,7 +272,7 @@ Ollama's [template page](https://docs.ollama.com/template) says that an imported
 MLX is Apple's library for its own chips. [`mlx-lm`](https://github.com/ml-explore/mlx-lm) reads the merged folder directly:
 
 ```bash
-pip install mlx-lm
+uv pip install mlx-lm
 mlx_lm.convert --model merged --mlx-path sql-mlx-4bit -q --q-bits 4
 mlx_lm.server --model sql-mlx-4bit --port 8080
 ```

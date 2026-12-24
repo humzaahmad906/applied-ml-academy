@@ -9,7 +9,7 @@ python code/compare_models_lab.py run base       # GPU: also base-prompt, tuned,
 python code/compare_models_lab.py parity         # GPU: largest gap in the logits between adapter and merged model
 python code/compare_models_lab.py report         # the tables, from the saved runs
 
-pip install torch transformers peft datasets numpy
+uv pip install torch transformers peft datasets numpy
 """
 import json
 import math

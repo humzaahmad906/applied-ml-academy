@@ -11,7 +11,7 @@ python code/dpo_lab.py report             # the tables, from the saved runs
 
 Set DPO_DEVICE=cpu to keep it off the GPU.
 
-pip install torch transformers peft trl datasets matplotlib numpy
+uv pip install torch transformers peft trl datasets matplotlib numpy
 """
 import gzip
 import json

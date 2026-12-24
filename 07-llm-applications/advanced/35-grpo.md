@@ -16,7 +16,7 @@ By the end you will be able to:
 The code is in [`code/grpo_lab.py`](../code/grpo_lab.py). The training experiment has not been run yet, so there are no scores for it. You can repeat the hand examples without a GPU:
 
 ```bash
-pip install torch transformers peft trl datasets numpy
+uv pip install torch transformers peft trl datasets numpy
 python code/grpo_lab.py maths
 ```
 

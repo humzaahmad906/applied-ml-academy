@@ -10,7 +10,7 @@ python code/grpo_lab.py run careful 0     # GPU: train on the careful check, the
 python code/grpo_lab.py run careless 0    # GPU: train on the careless check, then score
 python code/grpo_lab.py report            # the tables, from the saved runs
 
-pip install torch transformers peft trl datasets numpy
+uv pip install torch transformers peft trl datasets numpy
 """
 import ast
 import json

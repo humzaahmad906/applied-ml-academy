@@ -3,7 +3,7 @@
 An alarm table as code. Its limits come from ten quiet weeks, then it is replayed on the live weeks,
 once as they were and once with injected faults. It is compared with "ring when any feature has PSI above 0.1".
 
-pip install numpy pandas scikit-learn pyarrow openpyxl
+uv pip install numpy pandas scikit-learn pyarrow openpyxl
 python code/alarms_lab.py            # needs data/online_retail_II.xlsx, see lesson 10.1
 python code/alarms_lab.py --toy      # an invented shop, only to see that the code works
 """

@@ -2,7 +2,7 @@
 
 Usage, from the code/ folder:
   python code/backtest_lab.py data/day.csv
-  python code/backtest_lab.py data/day.csv --library     (also needs: pip install statsforecast)
+  python code/backtest_lab.py data/day.csv --library     (also needs: uv pip install statsforecast)
 """
 import sys
 

@@ -1,6 +1,6 @@
 """Not run yet. A similar-question cache tested on real question pairs, and a SIMULATION of a slow quality drop.
 
-pip install numpy sentence-transformers datasets
+uv pip install numpy sentence-transformers datasets
 python code/monitoring_lab.py cache     # downloads a small embedding model and 3,048 question pairs
 python code/monitoring_lab.py alarm     # a simulation: only numpy, no download
 """

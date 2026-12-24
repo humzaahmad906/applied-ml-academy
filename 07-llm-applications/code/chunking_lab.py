@@ -545,7 +545,7 @@ def main():
         import torch
         from sentence_transformers import SentenceTransformer
     except ImportError:
-        print("skipping section 9: pip install sentence-transformers")
+        print("skipping section 9: uv pip install sentence-transformers")
         return
     device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     model = SentenceTransformer(MODEL, device=device)

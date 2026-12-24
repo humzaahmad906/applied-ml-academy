@@ -4,7 +4,7 @@ Envelope encryption with AES-GCM from the `cryptography` package.
 KeyService is a stand-in for a cloud key service: it keeps the master keys, and
 nothing outside it ever sees one. It lives in memory, so it is for learning only.
 
-    pip install cryptography
+    uv pip install cryptography
     python code/envelope_lab.py
 
 The script checks each claim of the lesson and stops at the first one that fails.

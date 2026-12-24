@@ -15,7 +15,7 @@ By the end you will be able to:
 The code is [`code/train_lab.py`](../code/train_lab.py). The full lab has not been run yet, so this lesson gives no training results. Later lessons import `train` from this file.
 
 ```bash
-pip install torch numpy regex
+uv pip install torch numpy regex
 python code/train_lab.py check      # small tests, no data needed
 ```
 

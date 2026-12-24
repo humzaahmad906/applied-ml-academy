@@ -15,7 +15,7 @@ By the end you will be able to:
 The code is [`code/lora_lab.py`](../code/lora_lab.py). It has not been run yet, so this lesson has sums you can check by hand and no measured results. Section 7 marks their place.
 
 ```bash
-pip install torch transformers datasets numpy peft
+uv pip install torch transformers datasets numpy peft
 python code/lora_lab.py check    # the layer against hand sums and peft
 python code/lora_lab.py          # everything, with 16 training runs
 ```

@@ -1,7 +1,7 @@
 """Fast vector search from scratch: exact, IVF, PQ and HNSW.
 
 python code/vector_search_lab.py path/to/cranfield-trec-dataset
-pip install faiss-cpu     (only for the speed test at the end)
+uv pip install faiss-cpu     (only for the speed test at the end)
 """
 import heapq
 import math

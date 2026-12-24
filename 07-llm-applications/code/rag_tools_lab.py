@@ -7,9 +7,9 @@ python code/rag_tools_lab.py path/to/cranfield-trec-dataset --parts stores  # Nu
 python code/rag_tools_lab.py path/to/cranfield-trec-dataset --parts late    # one vector per paper against MaxSim
 python code/rag_tools_lab.py --parts prompts                                # print what LangChain and LlamaIndex send
 
-pip install numpy sentence-transformers qdrant-client                  # stores
-pip install pylate                                                     # late, best in its own environment
-pip install langchain-core langchain-text-splitters langchain-huggingface llama-index-core \
+uv pip install numpy sentence-transformers qdrant-client                  # stores
+uv pip install pylate                                                     # late, best in its own environment
+uv pip install langchain-core langchain-text-splitters langchain-huggingface llama-index-core \
     llama-index-embeddings-huggingface                                 # prompts, best in its own environment
 """
 import argparse

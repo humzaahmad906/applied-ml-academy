@@ -21,7 +21,7 @@ This lesson is about getting values out of documents, and about noticing when th
 The lab is [`code/documents_lab.py`](../code/documents_lab.py). Its main experiment has not been run yet, so this lesson contains no measured results. The receipt in the examples is invented.
 
 ```bash
-pip install torch torchvision transformers datasets pillow numpy pytesseract
+uv pip install torch torchvision transformers datasets pillow numpy pytesseract
 python code/documents_lab.py toy       # the invented receipt, no downloads
 ```
 

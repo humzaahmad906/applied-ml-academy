@@ -475,7 +475,7 @@ def main():
             import datasets  # noqa: F401
             import transformers  # noqa: F401
         except ImportError as err:
-            raise SystemExit("This lab needs: pip install transformers datasets scikit-learn") from err
+            raise SystemExit("This lab needs: uv pip install transformers datasets scikit-learn") from err
     {"check": check, "toy": toy}.get(args.what, lambda: (tags_lab if args.what == "tags" else labels_lab)(args))()
 
 

@@ -1,6 +1,6 @@
 """CLIP: the two-way loss, a tiny CLIP trained from zero, and a real one tested on what it can and cannot do.
 
-pip install torch transformers pillow numpy pyarrow matplotlib
+uv pip install torch transformers pillow numpy pyarrow matplotlib
 python code/clip_lab.py            # everything
 python code/clip_lab.py toy        # only parts 1 and 2, no downloads
 python code/clip_lab.py real       # only parts 3 and 4

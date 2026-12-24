@@ -200,7 +200,7 @@ Find the error at which wrong actions begin, and how far zooming moves that poin
 
 > Run it yourself: `python code/screen_lab.py --browser`
 
-It needs `pip install playwright` and `playwright install chromium`. Playwright recommends [finding elements by role and name](https://playwright.dev/python/docs/locators), and it is strict: an action on a locator with several matches raises an error. Before a click it also [waits until the element is visible, stands still and would really receive the click](https://playwright.dev/python/docs/actionability). A raw `mouse.click(x, y)` has none of this. The script moves the buttons and shows what each way did.
+It needs `uv pip install playwright` and `playwright install chromium`. Playwright recommends [finding elements by role and name](https://playwright.dev/python/docs/locators), and it is strict: an action on a locator with several matches raises an error. Before a click it also [waits until the element is visible, stands still and would really receive the click](https://playwright.dev/python/docs/actionability). A raw `mouse.click(x, y)` has none of this. The script moves the buttons and shows what each way did.
 
 **A real model.** It works the toy screen through the tree, five times for each change. Every click passes a stand-in for a person, who refuses the wrong button.
 

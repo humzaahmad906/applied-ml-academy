@@ -1,6 +1,6 @@
 """Lab for lesson 7.24 (speech). The toy parts were checked on the CPU. `real` has NOT BEEN RUN YET with a trained model or real speech.
 
-pip install numpy torch            # `real` also needs: transformers
+uv pip install numpy torch            # `real` also needs: transformers
 python code/speech_lab.py sound         # shifted tones, aliasing, a spectrum by hand
 python code/speech_lab.py mel           # the mel scale, filters and the shape of a spectrogram
 python code/speech_lab.py ctc           # all paths against the forward sum, and against PyTorch
@@ -194,7 +194,7 @@ def run_ctc():
     try:
         import torch
     except ImportError:
-        raise SystemExit("pip install torch to compare with PyTorch")
+        raise SystemExit("uv pip install torch to compare with PyTorch")
     for target in ([1, 2], [1, 1], [2, 1, 1]):                          # with double letters
         p = rng.dirichlet(np.ones(3), size=7)
         loss = torch.nn.functional.ctc_loss(torch.tensor(p).log()[:, None], torch.tensor([target]),
@@ -239,7 +239,7 @@ def run_real(folder, model_name):
         import torch
         from transformers import WhisperForConditionalGeneration, WhisperProcessor
     except ImportError:
-        raise SystemExit("pip install torch transformers")
+        raise SystemExit("uv pip install torch transformers")
     files = sorted(Path(folder).glob("*.wav"))
     if not files:
         raise SystemExit(f"no .wav files in {folder}")

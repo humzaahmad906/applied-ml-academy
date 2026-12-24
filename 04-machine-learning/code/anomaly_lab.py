@@ -4,7 +4,7 @@ What was tried: `check` ran without an error (hand sums, and our EM against scik
 experiments were only started at a very small size, to see that the code works. They have not been run in
 full, so lesson 4.19 states no results from them.
 
-pip install numpy scipy scikit-learn matplotlib
+uv pip install numpy scipy scikit-learn matplotlib
 python code/anomaly_lab.py check      # the hand sums, and EM against scikit-learn
 python code/anomaly_lab.py            # experiment 1: detectors on four kinds of odd rows
 python code/anomaly_lab.py maps       # experiment 2: t-SNE on data with and without groups; pictures go to runs/
@@ -205,7 +205,7 @@ def map_lab(rows=600, columns=10, perplexities=(5, 30, 100)):
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
     except ImportError:
-        sys.exit("The maps need matplotlib: pip install matplotlib")
+        sys.exit("The maps need matplotlib: uv pip install matplotlib")
     rng = np.random.default_rng(SEED)
     group = np.repeat([0, 1, 2], rows // 3)
     centres = np.zeros((3, columns))
