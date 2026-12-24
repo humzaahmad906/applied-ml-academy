@@ -1,0 +1,16 @@
+{
+  "note": "Fennick Home is an invented company. Every number here is an example. This is what is left after month three.",
+  "week_cost": 4600,
+  "engineers": 4,
+  "useful_weeks_each": 12,
+  "share_you_may_plan": 0.8,
+  "cash_limit": 123200,
+  "jobs": {
+    "hand_over": {"weeks": 3, "cash": 0},
+    "checks_by_group": {"weeks": 4, "cash": 0},
+    "finish_gpu_pool": {"weeks": 12, "cash": 14600},
+    "finish_search": {"weeks": 24, "cash": 0},
+    "assistant_trial": {"weeks": 14, "cash": 0},
+    "assistant_full": {"weeks": 52, "cash": 110000}
+  }
+}

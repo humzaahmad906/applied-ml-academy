@@ -2,9 +2,9 @@
 
 A company has 25 models, 8 teams and a long list of wishes. You get six engineers for six months. The list needs about twice the people you have, so you must say no, in writing, to people with good reasons.
 
-You will hand in seven short papers and one plan that fits the limits. There is no model to train.
+You will hand in seven short papers and one plan that fits the limits. Then month three comes, the plan breaks, and you write one letter. There is no model to train.
 
-**You need:** lessons [11.1](../beginner/01-from-request-to-design.md), [11.4](../beginner/04-sums-on-paper.md), [11.21](../intermediate/21-unit-cost.md), [11.26](26-build-or-buy.md), [11.22](../intermediate/22-migrations.md), [11.25](25-decisions.md), [11.30](30-strategy.md) and [11.31](31-influence.md). **Time:** about four days.
+**You need:** lessons [11.1](../beginner/01-from-request-to-design.md), [11.4](../beginner/04-sums-on-paper.md), [11.21](../intermediate/21-unit-cost.md), [11.26](26-build-or-buy.md), [11.22](../intermediate/22-migrations.md), [11.25](25-decisions.md), [11.29](29-one-design-many-teams.md), [11.30](30-strategy.md) and [11.31](31-influence.md). **Time:** about five days.
 
 **Files**, all in [`code/final_project/`](../code/final_project/):
 
@@ -12,7 +12,10 @@ You will hand in seven short papers and one plan that fits the limits. There is 
 - [`my_plan.json`](../code/final_project/my_plan.json): your plan. It starts with every wish accepted
 - [`project.py`](../code/final_project/project.py): checks the limits and does the payback sums
 - [`report.md`](../code/final_project/report.md): blank forms for the seven papers
-- [`one_answer.md`](../code/final_project/one_answer.md): one possible answer. Read it last
+- [`one_answer.md`](../code/final_project/one_answer.md): one possible answer. Read it at the end of section 6
+- [`month_three.json`](../code/final_project/month_three.json): the numbers of section 7
+- [`my_month.json`](../code/final_project/my_month.json): your plan for the rest. It starts with every job accepted
+- [`month_three_answer.md`](../code/final_project/month_three_answer.md): one possible answer to section 7. Read it last
 
 ## 1. The brief
 
@@ -102,7 +105,7 @@ Three other incidents with bad input cost \$44,000 together last year.
 
 First redo the sums of the brief.
 
-> Run it yourself: `python project.py brief`
+> Run it yourself: `python code/final_project/project.py brief`
 
 Then ask the question of [lesson 11.30](30-strategy.md): which *one* thing makes most of the others worse? Here is how to begin.
 
@@ -128,9 +131,9 @@ Also, a check that only sends an email does not save the two days of going back.
 
 The script does the same sum in three versions. In the "bad" one, the work takes half as long again and brings half the saving:
 
-> Run it yourself: `python project.py money my_plan.json`
+> Run it yourself: `python code/final_project/project.py money`
 
-The file starts with three examples. Add your own choices to the `money` list. Here `saves_a_month` is what the job saves after its own running costs, and `build_months` is the time before the saving starts. If a choice pays back even in the bad version, stop polishing its sum. If only in the good one, you are betting: say so, or make the job smaller. Before you drop a slow one, check whether another job would help it.
+It reads `my_plan.json`. The file starts with three examples. Add your own choices to the `money` list. Here `saves_a_month` is what the job saves after its own running costs, and `build_months` is the time before the saving starts. If a choice pays back even in the bad version, stop polishing its sum. If only in the good one, you are betting: say so, or make the job smaller. Before you drop a slow one, check whether another job would help it.
 
 ## 4. The seven papers
 
@@ -199,7 +202,7 @@ Edit `my_plan.json`. Every job must be under `do` or under `refuse`. You may mak
 {"id": "...", "why": "...", "who_tells_them": "...", "look_again_when": "..."}
 ```
 
-> Run it yourself: `python project.py plan my_plan.json`
+> Run it yourself: `python code/final_project/project.py plan`
 
 The file asks for 234 weeks, so it fails. Repair it. The script checks the limits, refuses the pool and the vendor together, and refuses a plan that says yes to everything. A plan can fit the limits and still miss the cause.
 
@@ -212,11 +215,68 @@ Two traps:
 
 1. **The stranger test.** Give the strategy to someone for five minutes. Can they then say what is wrong at Fennick and what you refuse to do? If not, rewrite it.
 2. **The hostile sum.** Ask someone to redo one number with only your paper. Every input needs a source: the brief, or "our guess".
-3. **The bad month.** Two engineers leave in month three. Which job stops first?
+3. **The bad month.** Two engineers leave in month three. Which job stops first? Write your answer down now. Section 7 tests it.
 
 Then read `one_answer.md`. Where you disagree, find the assumption that separates you.
 
-## 7. Mark your own work
+## 7. Month three
+
+From here, everybody takes over the plan of `one_answer.md`, also if you planned something else. So the numbers are the same for all. It is good practice too: you often inherit a plan that you would not have written.
+
+**What has been done.** It is the end of month three, and 57 weeks of work are spent: the release path (24), the checks for the ten riskiest models (10), the first Search service (8, planned were 3), a part of the GPU pool (9) and a part of the assistant's trial (6). The first Search launch on the new path was released in two weeks, as promised.
+
+**What happened this week**
+
+1. Two of the six engineers leave. One of them knows the pool best.
+2. The other three Search services now need 24 weeks, not 9. This is the stop point of section 4.
+3. A new Search model passed the side-by-side run, and it was bad. The run compared the average: customers clicked on 40% of the result pages with the old model, and on 40.2% with the new one. But 9 of 10 searches use common words, and there the new model had 42%. The others use rare words, and there it fell from 40% to 24%. Together: $0.9 \times 42 + 0.1 \times 24 = 40.2$. The way back took ten minutes, and it worked.
+4. A rival launches an assistant. The director wants the full product now, not the trial.
+
+**What is left.** Four engineers × 12 useful weeks × 80% = 38.4 weeks. Of the \$200,000, \$76,800 are promised, so \$123,200 are free.
+
+| Job | Weeks | New cash |
+|---|---|---|
+| `hand_over`: the two who leave show what they know, and the others write it down and try it | 3 | \$0 |
+| `checks_by_group`: the side-by-side run compares groups, with a limit for each | 4 | \$0 |
+| `finish_gpu_pool`: the cash is one more month of both sets of machines | 12 | \$14,600 |
+| `finish_search`: three services | 24 (8 each) | \$0 |
+| `assistant_trial`: finish it | 14 | \$0 |
+| `assistant_full`: the full product | 52 | \$110,000 |
+
+That is 109 weeks and \$124,600. While the pool is unfinished, the company pays for the old machines **and** the new ones: \$40,880 and \$14,600 a month.
+
+### What to do
+
+**Redo two sums first.** What does one month of delay of the pool cost? After how many months of saving does the rest of the pool pay back? The pool saves \$16,280 a month once it is finished, after the \$10,000 to look after it.
+
+<details>
+<summary>Both sums</summary>
+
+A month of delay costs \$14,600 for the second set of machines, and \$16,280 of saving that does not come: \$30,880. The rest costs $12 \times 4{,}600 + 14{,}600 = \$69{,}800$, and $69{,}800 / 16{,}280 = 4.3$ months.
+</details>
+
+**Then look at your rule.** Section 4 says "continue only if the rest pays back within 12 months". For Search the answer is 11.4, so continue. **And yet the weeks may not be there.** A stop rule says whether a job is worth its price. It does not say that you have the people. Which of the jobs that pass the rule comes first?
+
+**Make it fit.** Edit `my_month.json`, with the same rules as in section 5.
+
+> Run it yourself: `python code/final_project/project.py plan code/final_project/my_month.json --brief code/final_project/month_three.json`
+
+With `money` in place of `plan`, you get the payback of the pool and of Search. The script counts from today, so the time to build is included.
+
+**Write the letter.** One page, to the head of engineering:
+
+- what changed
+- which rule of yours decided, and with which number
+- what stops
+- who loses, and has already heard it from you
+- what you had guessed wrongly, for example 3 weeks for a service
+- when you look again
+
+**Answer the director in five sentences.** Use the two numbers that decide: 52 weeks against 38, and \$124,600 for the full product and the pool against \$123,200. Then say what they get instead, and when.
+
+Now read `month_three_answer.md`. It ends with the best case against itself. Which of the two plans is yours, and why?
+
+## 8. Mark your own work
 
 One point for each line that you can point to on paper.
 
@@ -251,11 +311,16 @@ One point for each line that you can point to on paper.
 15. The other side's objection is written so well that they would sign it.
 16. A person outside the project read a paper, and you changed something because of it.
 
-**13 to 16:** ready to show. **9 to 12:** good, now repair the gaps. **Below 9:** start again from the diagnosis. Lines 1, 4 and 13 are required.
+**When it breaks**
+
+17. The plan for month three fits, and the letter names the rule that decided, with its number.
+18. The letter says what you had guessed wrongly, and who loses now.
+
+**15 to 18:** ready to show. **11 to 14:** good, now repair the gaps. **Below 11:** start again from the diagnosis. Lines 1, 4, 13 and 17 are required.
 
 If you show this work to an employer, say that the company is invented and the choices are yours. [Lesson 11.32](32-interviews.md) explains how to tell a story from your own work.
 
-## 8. Go further
+## 9. Go further
 
 - **Use a real group,** if you are allowed to. Make the two tables of section 1 for it. Keep private numbers private.
 - **Change the brief.** Fraud now plans 8 launches a year. Which decisions change?
@@ -266,8 +331,9 @@ If you show this work to an employer, say that the company is invented and the c
 - An average hides who suffers. Split it by team before you spend.
 - Count people's time, upkeep and the cost of leaving. Set stop points before the start.
 - A plan that refuses nothing has not chosen anything. Tell the people who lose, yourself, before the meeting.
+- A plan is judged in the month in which it breaks. Decide by the rules you wrote before.
 
-This is the last lesson of the last course. Choose one real problem near you, write one page about it, and show it to the person who has the problem.
+This is the end of the course, and of the series. You can choose a problem, defend a plan with your own numbers, and change it in public when it breaks. Choose one real problem near you, write one page about it, and show it to the person who has the problem.
 
 ## Further reading
 

@@ -1,0 +1,15 @@
+{
+  "do": [
+    {"id": "hand_over", "weeks": 3, "cash": 0, "left_out": ""},
+    {"id": "checks_by_group", "weeks": 4, "cash": 0, "left_out": ""},
+    {"id": "finish_gpu_pool", "weeks": 12, "cash": 14600, "left_out": ""},
+    {"id": "finish_search", "weeks": 24, "cash": 0, "left_out": ""},
+    {"id": "assistant_trial", "weeks": 14, "cash": 0, "left_out": ""},
+    {"id": "assistant_full", "weeks": 52, "cash": 110000, "left_out": ""}
+  ],
+  "refuse": [],
+  "money": [
+    {"name": "Finish the GPU pool", "weeks": 12, "cash": 14600, "build_months": 1, "saves_a_month": 16280},
+    {"name": "Finish Search, three services", "weeks": 24, "cash": 0, "build_months": 3, "saves_a_month": 9675}
+  ]
+}

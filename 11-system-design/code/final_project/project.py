@@ -5,6 +5,7 @@ Fennick Home is an invented company. Every number in brief.json is an example.
     python code/final_project/project.py brief               redo the sums of the brief
     python code/final_project/project.py plan code/final_project/my_plan.json   check a plan against the limits
     python code/final_project/project.py money code/final_project/my_plan.json  payback of each choice, in three versions
+    python code/final_project/project.py plan code/final_project/my_month.json --brief code/final_project/month_three.json   the same with other limits
 """
 import argparse
 import json
@@ -136,8 +137,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("step", choices=["brief", "plan", "money"])
     parser.add_argument("file", nargs="?", default=str(HERE / "my_plan.json"))
+    parser.add_argument("--brief", default=str(HERE / "brief.json"), help="limits and jobs for plan and money")
     args = parser.parse_args()
-    brief = json.loads((HERE / "brief.json").read_text(encoding="utf-8"))
+    if args.step == "brief":
+        args.brief = HERE / "brief.json"       # only this file has the teams and the bill
+    brief = json.loads(Path(args.brief).read_text(encoding="utf-8"))
     if args.step == "brief":
         show_brief(brief)
         return
