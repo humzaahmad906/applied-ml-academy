@@ -277,7 +277,7 @@ A script is a text file with shell commands. This is the core of [`code/count_ca
 set -euo pipefail
 
 if [ "$#" -ne 1 ]; then
-    echo "usage: bash code/count_categories.sh FILE" >&2
+    echo "usage: bash count_categories.sh FILE" >&2
     exit 2
 fi
 
