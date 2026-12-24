@@ -171,6 +171,10 @@ connection.execute("COMMIT")
 
 `notify.py` runs every ten minutes. It reads the waiting rows, calls `deliver`, and stores the new state. If it stops after sending and before marking, it sends the same message again. For us that is harmless. Section 9 of lesson [3.22](../../03-data-engineering/intermediate/22-incremental-loading-and-cdc.md) shows what to do when it is not.
 
+![The route writes the purchase and the message together, and notify.py reads, sends and marks the message later](../images/outbox.svg)
+
+The dangerous place moved: a stop can now repeat a message, but it can no longer lose one.
+
 **What would change my mind:** if one more table were too much for the message, or if a lost one hurt nobody, I would take `BackgroundTasks`. If five services had to react to a purchase, I would look at a queue (lesson [9.16](../../09-cloud-kubernetes/intermediate/16-queues-and-functions.md)).
 
 ## 6. The rule, exactly

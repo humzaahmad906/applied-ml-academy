@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The route writes the purchase and its message in one transaction. A second program reads the waiting message, sends it and marks it. If it stops between sending and marking, the message goes out twice.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="860" height="330" fill="#ffffff"/>
+<rect x="14" y="118" width="86" height="50" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="57" y="147.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">purchase</text>
+<path d="M100 143 H132" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="134" y="113" width="124" height="60" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="196" y="139" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">route</text>
+<text x="196" y="156" font-size="13" fill="#475569" text-anchor="middle">POST /entries</text>
+<rect x="326" y="30" width="226" height="226" rx="8" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="439" y="49" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">one transaction: both or none</text>
+<rect x="342" y="66" width="194" height="60" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="439" y="92" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">entry</text>
+<text x="439" y="109" font-size="13" fill="#475569" text-anchor="middle">the purchase</text>
+<rect x="342" y="170" width="194" height="60" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="439" y="196" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">outbox</text>
+<text x="439" y="213" font-size="13" fill="#475569" text-anchor="middle">month, category, waiting</text>
+<path d="M258 143 H324" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="291" y="134" font-size="13" fill="#475569" text-anchor="middle">1 write</text>
+<rect x="692" y="160" width="154" height="76" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="769" y="194" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">notify.py</text>
+<text x="769" y="211" font-size="13" fill="#475569" text-anchor="middle">every 10 minutes</text>
+<rect x="692" y="30" width="154" height="50" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="769" y="59.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">mail server</text>
+<path d="M536 184 H690" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="622" y="175" font-size="13" fill="#475569" text-anchor="middle">2 read waiting</text>
+<path d="M769 160 V82" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="757" y="126" font-size="13" fill="#475569" text-anchor="end">3 send</text>
+<path d="M692 216 H538" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="622" y="234" font-size="13" fill="#475569" text-anchor="middle">4 mark as sent</text>
+<rect x="606" y="272" width="240" height="42" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="726" y="289" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">stops between 3 and 4:</text>
+<text x="726" y="306" font-size="13" fill="#475569" text-anchor="middle">sent again next time</text>
+<path d="M769 272 V238" fill="none" stroke="#be123c" stroke-width="1.6"/>
+</svg>
