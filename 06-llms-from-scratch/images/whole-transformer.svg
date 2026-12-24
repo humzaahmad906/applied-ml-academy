@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 736" width="860" height="736" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The whole model from bottom to top: token ids, embedding table, six blocks with norm, attention, norm and feed-forward beside a straight residual path, a final norm, and scores from the same embedding table. Marks show the places where the GPT-2 style and the modern style differ.">
+<rect width="860" height="736" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f172a"/></marker></defs>
+<rect x="40" y="222" width="400" height="344" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="40" y="672" width="400" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="240.0" y="696.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">token ids, B x T</text>
+<path d="M90 672 V638" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="40" y="598" width="400" height="40" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="240.0" y="623.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">embedding table, 4,096 x 256</text>
+<path d="M90 598 V195" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#b)"/>
+<text x="110" y="588" font-size="13" text-anchor="start" fill="#475569">B x T x 256</text>
+<path d="M90 548 H290 V530" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="170" y="496" width="240" height="34" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="290.0" y="518.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">norm</text>
+<path d="M290 496 V476" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="170" y="434" width="240" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="290.0" y="460.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">attention, 8 heads of 32</text>
+<path d="M290 434 V412 H103" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="90" cy="412" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="90" y="417.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<path d="M90 386 H290 V368" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="170" y="334" width="240" height="34" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="290.0" y="356.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">norm</text>
+<path d="M290 334 V314" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="170" y="272" width="240" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="290.0" y="298.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">feed-forward</text>
+<path d="M290 272 V250 H103" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="90" cy="250" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="90" y="255.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<rect x="396" y="209" width="56" height="26" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="424" y="227" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">x 6</text>
+<rect x="40" y="160" width="400" height="34" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="240.0" y="182.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">final norm</text>
+<path d="M90 160 V133" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="40" y="92" width="400" height="40" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="240.0" y="117.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">times the embedding table</text>
+<path d="M90 92 V63" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="40" y="24" width="400" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="240.0" y="48.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">scores, B x T x 4,096</text>
+<path d="M440 618 H480 V112 H440" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="498" y="365" font-size="13" text-anchor="middle" fill="#475569" transform="rotate(-90 498 365)">same table, used twice</text>
+<circle cx="90" cy="582" r="11" fill="#0f172a"/>
+<text x="90" y="587" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">1</text>
+<circle cx="190" cy="455" r="11" fill="#0f172a"/>
+<text x="190" y="460" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">1</text>
+<circle cx="190" cy="513" r="11" fill="#0f172a"/>
+<text x="190" y="518" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">2</text>
+<circle cx="190" cy="351" r="11" fill="#0f172a"/>
+<text x="190" y="356" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">2</text>
+<circle cx="66" cy="177" r="11" fill="#0f172a"/>
+<text x="66" y="182" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">2</text>
+<circle cx="190" cy="293" r="11" fill="#0f172a"/>
+<text x="190" y="298" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">3</text>
+<circle cx="66" cy="112" r="11" fill="#0f172a"/>
+<text x="66" y="117" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">4</text>
+<text x="540" y="150" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">The two styles at each mark</text>
+<circle cx="552" cy="188" r="11" fill="#0f172a"/>
+<text x="552" y="193" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">1</text>
+<text x="574" y="193" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">positions</text>
+<text x="574" y="215" font-size="13" text-anchor="start" fill="#475569">GPT-2 style: adds a learned vector</text>
+<text x="574" y="235" font-size="13" text-anchor="start" fill="#475569">modern: turns queries and keys (RoPE)</text>
+<circle cx="552" cy="280" r="11" fill="#0f172a"/>
+<text x="552" y="285" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">2</text>
+<text x="574" y="285" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">norm</text>
+<text x="574" y="307" font-size="13" text-anchor="start" fill="#475569">GPT-2 style: LayerNorm</text>
+<text x="574" y="327" font-size="13" text-anchor="start" fill="#475569">modern: RMSNorm</text>
+<circle cx="552" cy="372" r="11" fill="#0f172a"/>
+<text x="552" y="377" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">3</text>
+<text x="574" y="377" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">feed-forward</text>
+<text x="574" y="399" font-size="13" text-anchor="start" fill="#475569">GPT-2 style: GELU, 1,024 wide</text>
+<text x="574" y="419" font-size="13" text-anchor="start" fill="#475569">modern: SwiGLU, 704 wide</text>
+<circle cx="552" cy="464" r="11" fill="#0f172a"/>
+<text x="552" y="469" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">4</text>
+<text x="574" y="469" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">last step</text>
+<text x="574" y="491" font-size="13" text-anchor="start" fill="#475569">the same in both</text>
+</svg>

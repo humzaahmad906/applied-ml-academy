@@ -69,7 +69,9 @@ Each block also has a **normalisation layer**, which rescales each token's vecto
 
 **Pre-norm** normalises a copy on its way into the layer, and adds to the stream itself: $x \leftarrow x + F\big(\text{Norm}(x)\big)$.
 
-![A post-norm block and a pre-norm block side by side](../images/pre-post-norm.svg)
+![Two blocks side by side. In post-norm the residual path runs through a norm twice in every block. In pre-norm the path is an unbroken line, and the norms stand on the side branches.](../images/pre-post-norm.svg)
+
+Follow the thick line: on the left it is interrupted twice in each block, on the right never.
 
 In pre-norm the stream is a straight line. Over the whole stack,
 
@@ -142,6 +144,10 @@ If a hidden unit has gate input 1 and up input 2, its value is $\text{SiLU}(1) \
 
 Shazeer tested these gated units inside T5 in 2020 and found them better than ReLU and GELU at equal size. He offered no theory; the paper says "we attribute their success, as all else, to divine benevolence." Llama and most models since use SwiGLU.
 
+![Left, a feed-forward part with two matrices and GELU between them. Right, SwiGLU with three matrices: one branch is a gate that multiplies the other branch number by number.](../images/ffn-gelu-swiglu.svg)
+
+The new part is the gate: one branch decides how much of the other gets through. The next part shows where the width 704 comes from.
+
 ### Why $d_{ff} = \tfrac{8}{3}d$
 
 Keep the parameter count equal. GELU has two matrices of $d \times 4d$, so $8d^2$ weights. SwiGLU has three of $d \times d_{ff}$:
@@ -175,6 +181,12 @@ class Block(nn.Module):
 ```
 
 `TinyLM` looks up each token ($[B, T]$ ids become $[B, T, d]$), adds a learned position vector in the GPT-2 style or passes RoPE tables to attention in the modern style, runs 6 blocks, applies the final norm, and multiplies by the embedding table itself to get $[B, T, V]$ scores. No linear layer has a bias. GPT-2 had them; Llama dropped them, and so do we.
+
+![The whole model from bottom to top: token ids, embedding table, six blocks with norm, attention, norm and feed-forward beside a straight residual path, a final norm, and scores from the same embedding table. Marks show where the GPT-2 style and the modern style differ.](../images/whole-transformer.svg)
+
+This is every part of the model; the marks 1 to 3 are the only places where the two styles differ. Mark 1 stands twice, because the GPT-2 style adds the position above the embedding table, and RoPE works inside attention.
+
+Read it once from bottom to top and name each part with its lesson: tokens (6.3), embedding (6.4), attention (6.6), heads and RoPE (6.7), norm and feed-forward (this lesson). Released models are built on the same drawing. [Lesson NEW-1](../intermediate/NEW-1-what-changed-since-gpt-2.md) puts six of them on it.
 
 The forward pass also takes `cache` and `start_pos`, for [lesson 6.12](12-kv-cache.md). With `cache=[]` each layer returns its `(k, v)`, shaped `[B, n_kv_heads, T_total, d_head]`; with `None` nothing is kept. With `fused_attention=True`, attention calls PyTorch's `scaled_dot_product_attention` instead of the hand version.
 

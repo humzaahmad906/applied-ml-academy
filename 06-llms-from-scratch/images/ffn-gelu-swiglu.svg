@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Left, a feed-forward part with two matrices and GELU between them. Right, SwiGLU with three matrices: one branch is a gate that multiplies the other branch number by number.">
+<rect width="860" height="500" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f172a"/></marker></defs>
+<path d="M430 16 V484" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="215" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">GELU, two matrices</text>
+<text x="645" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">SwiGLU, three matrices</text>
+<rect x="155" y="404" width="120" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="215.0" y="426.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">256</text>
+<rect x="155" y="52" width="120" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="215.0" y="74.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">256</text>
+<rect x="585" y="404" width="120" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="645.0" y="426.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">256</text>
+<rect x="585" y="52" width="120" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="645.0" y="74.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">256</text>
+<text x="215" y="470" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">524,288 weights</text>
+<text x="645" y="470" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">540,672 weights</text>
+<path d="M215 404 V359" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="115" y="316" width="200" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="215.0" y="342.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">W_up, 256 x 1,024</text>
+<path d="M215 316 V283" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="225" y="304" font-size="13" text-anchor="start" fill="#475569">1,024</text>
+<rect x="115" y="240" width="200" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="215.0" y="266.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">GELU</text>
+<path d="M215 240 V157" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="225" y="204" font-size="13" text-anchor="start" fill="#475569">1,024</text>
+<rect x="115" y="114" width="200" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="215.0" y="140.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">W_down, 1,024 x 256</text>
+<path d="M215 114 V87" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M625 404 V382 H540 V359" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M665 404 V382 H750 V359" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="455" y="316" width="170" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="540.0" y="342.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">W_gate, 256 x 704</text>
+<rect x="665" y="316" width="170" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="750.0" y="342.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">W_up, 256 x 704</text>
+<path d="M540 316 V283" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="550" y="304" font-size="13" text-anchor="start" fill="#475569">704</text>
+<rect x="455" y="240" width="170" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="540.0" y="266.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">SiLU</text>
+<path d="M540 240 V186 H632" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M750 316 V186 H658" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="760" y="254" font-size="13" text-anchor="start" fill="#475569">704</text>
+<circle cx="645" cy="186" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="645" y="191.5" font-size="17" text-anchor="middle" fill="#0f172a">x</text>
+<path d="M645 174 V157" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="545" y="114" width="200" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="645.0" y="140.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">W_down, 704 x 256</text>
+<path d="M645 114 V87" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="645" y="216" font-size="13" text-anchor="middle" fill="#475569">multiply,</text>
+<text x="645" y="232" font-size="13" text-anchor="middle" fill="#475569">number by number</text>
+<rect x="446" y="300" width="40" height="20" rx="10" fill="#be123c"/>
+<text x="466" y="314.5" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="bold">new</text>
+<text x="500" y="377" font-size="13" text-anchor="middle" fill="#475569">the gate</text>
+</svg>

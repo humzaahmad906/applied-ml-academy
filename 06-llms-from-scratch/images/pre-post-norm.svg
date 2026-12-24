@@ -1,53 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 440" width="780" height="440" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A post-norm block and a pre-norm block side by side. In the pre-norm block the straight line from input to output passes no layer.">
-<rect width="780" height="440" fill="#ffffff"/>
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#666666"/></marker></defs>
-<text x="195" y="30" font-size="16" font-weight="bold" fill="#191919" text-anchor="middle">Post-norm (2017, GPT-1)</text>
-<text x="585" y="30" font-size="16" font-weight="bold" fill="#191919" text-anchor="middle">Pre-norm (GPT-2 and later)</text>
-<line x1="390" y1="15" x2="390" y2="425" stroke="#dddddd" stroke-width="1.5"/>
-<!-- post-norm -->
-<text x="130" y="418" font-size="13" fill="#666666" text-anchor="middle">x in</text>
-<line x1="130" y1="402" x2="130" y2="50" stroke="#666666" stroke-width="2" marker-end="url(#a)"/>
-<text x="130" y="44" font-size="13" fill="#666666" text-anchor="middle">x out</text>
-<path d="M130 380 H250 V355" stroke="#666666" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<rect x="200" y="315" width="100" height="38" rx="6" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
-<text x="250" y="339" font-size="14" fill="#191919" text-anchor="middle">Attention</text>
-<path d="M250 315 V292 H143" stroke="#666666" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<circle cx="130" cy="292" r="11" fill="#ffffff" stroke="#191919" stroke-width="1.5"/><text x="130" y="297" font-size="15" fill="#191919" text-anchor="middle">+</text>
-<rect x="85" y="245" width="90" height="30" rx="6" fill="#f47230" fill-opacity="0.15" stroke="#f47230" stroke-width="2"/>
-<text x="130" y="265" font-size="13" fill="#191919" text-anchor="middle">Norm</text>
-<path d="M130 225 H250 V200" stroke="#666666" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<rect x="200" y="160" width="100" height="38" rx="6" fill="#ffffff" stroke="#00b894" stroke-width="2"/>
-<text x="250" y="184" font-size="14" fill="#191919" text-anchor="middle">FFN</text>
-<path d="M250 160 V137 H143" stroke="#666666" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<circle cx="130" cy="137" r="11" fill="#ffffff" stroke="#191919" stroke-width="1.5"/><text x="130" y="142" font-size="15" fill="#191919" text-anchor="middle">+</text>
-<rect x="85" y="90" width="90" height="30" rx="6" fill="#f47230" fill-opacity="0.15" stroke="#f47230" stroke-width="2"/>
-<text x="130" y="110" font-size="13" fill="#191919" text-anchor="middle">Norm</text>
-<text x="40" y="200" font-size="12" fill="#666666" text-anchor="middle">every</text>
-<text x="40" y="216" font-size="12" fill="#666666" text-anchor="middle">path</text>
-<text x="40" y="232" font-size="12" fill="#666666" text-anchor="middle">crosses</text>
-<text x="40" y="248" font-size="12" fill="#666666" text-anchor="middle">a norm</text>
-<!-- pre-norm -->
-<text x="520" y="418" font-size="13" fill="#666666" text-anchor="middle">x in</text>
-<line x1="520" y1="402" x2="520" y2="50" stroke="#191919" stroke-width="3.5" marker-end="url(#a)"/>
-<text x="520" y="44" font-size="13" fill="#666666" text-anchor="middle">x out</text>
-<path d="M520 380 H660 V362" stroke="#666666" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<rect x="615" y="332" width="90" height="28" rx="6" fill="#f47230" fill-opacity="0.15" stroke="#f47230" stroke-width="2"/>
-<text x="660" y="351" font-size="13" fill="#191919" text-anchor="middle">Norm</text>
-<line x1="660" y1="332" x2="660" y2="317" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
-<rect x="610" y="278" width="100" height="36" rx="6" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
-<text x="660" y="301" font-size="14" fill="#191919" text-anchor="middle">Attention</text>
-<path d="M660 278 V258 H533" stroke="#666666" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<circle cx="520" cy="258" r="11" fill="#ffffff" stroke="#191919" stroke-width="1.5"/><text x="520" y="263" font-size="15" fill="#191919" text-anchor="middle">+</text>
-<path d="M520 225 H660 V207" stroke="#666666" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<rect x="615" y="177" width="90" height="28" rx="6" fill="#f47230" fill-opacity="0.15" stroke="#f47230" stroke-width="2"/>
-<text x="660" y="196" font-size="13" fill="#191919" text-anchor="middle">Norm</text>
-<line x1="660" y1="177" x2="660" y2="162" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
-<rect x="610" y="123" width="100" height="36" rx="6" fill="#ffffff" stroke="#00b894" stroke-width="2"/>
-<text x="660" y="146" font-size="14" fill="#191919" text-anchor="middle">FFN</text>
-<path d="M660 123 V103 H533" stroke="#666666" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<circle cx="520" cy="103" r="11" fill="#ffffff" stroke="#191919" stroke-width="1.5"/><text x="520" y="108" font-size="15" fill="#191919" text-anchor="middle">+</text>
-<text x="440" y="200" font-size="12" fill="#666666" text-anchor="middle">the residual</text>
-<text x="440" y="216" font-size="12" fill="#666666" text-anchor="middle">stream: a</text>
-<text x="440" y="232" font-size="12" fill="#666666" text-anchor="middle">straight line,</text>
-<text x="440" y="248" font-size="12" fill="#666666" text-anchor="middle">no layer on it</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 600" width="860" height="600" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Two blocks side by side. In post-norm the residual path runs through a norm twice in every block. In pre-norm the path is an unbroken line, and the norms stand on the side branches.">
+<rect width="860" height="600" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f172a"/></marker></defs>
+<path d="M430 16 V584" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="215" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Post-norm (2017)</text>
+<rect x="70" y="544" width="60" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="100.0" y="566.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">x</text>
+<rect x="30" y="48" width="140" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="100.0" y="70.0" font-size="14" text-anchor="middle" fill="#0f172a">to the next block</text>
+<path d="M100 544 V352" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#b)"/>
+<path d="M100 318 V132" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#b)"/>
+<path d="M100 98 V83" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#b)"/>
+<path d="M100 518 H290 V442" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="55" y="318" width="90" height="34" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="100.0" y="340.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">norm</text>
+<rect x="200" y="400" width="180" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="290.0" y="426.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">attention</text>
+<path d="M290 400 V378 H113" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="100" cy="378" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="100" y="383.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<text x="156" y="340" font-size="13" text-anchor="start" fill="#475569">the path runs through a norm</text>
+<path d="M100 298 H290 V222" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="55" y="98" width="90" height="34" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="100.0" y="120.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">norm</text>
+<rect x="200" y="180" width="180" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="290.0" y="206.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">feed-forward</text>
+<path d="M290 180 V158 H113" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="100" cy="158" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="100" y="163.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<text x="156" y="120" font-size="13" text-anchor="start" fill="#475569">the path runs through a norm</text>
+<text x="645" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Pre-norm (GPT-2 and later)</text>
+<rect x="500" y="544" width="60" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="530.0" y="566.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">x</text>
+<rect x="460" y="48" width="140" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="530.0" y="70.0" font-size="14" text-anchor="middle" fill="#0f172a">to the next block</text>
+<path d="M530 544 V83" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#b)"/>
+<path d="M530 518 H720 V500" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="630" y="466" width="180" height="34" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="720.0" y="488.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">norm</text>
+<path d="M720 466 V442" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="630" y="400" width="180" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="720.0" y="426.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">attention</text>
+<path d="M720 400 V378 H543" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="530" cy="378" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="530" y="383.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<text x="554" y="340" font-size="13" text-anchor="start" fill="#475569">nothing stands on the path</text>
+<path d="M530 298 H720 V280" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="630" y="246" width="180" height="34" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="720.0" y="268.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">norm</text>
+<path d="M720 246 V222" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="630" y="180" width="180" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="720.0" y="206.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">feed-forward</text>
+<path d="M720 180 V158 H543" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="530" cy="158" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="530" y="163.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
+<text x="554" y="120" font-size="13" text-anchor="start" fill="#475569">nothing stands on the path</text>
 </svg>
