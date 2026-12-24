@@ -235,7 +235,7 @@ And 13 blocks is few. A bootstrap over 13 blocks is itself a rough estimate. Tre
 
 ### The final test
 
-Every time you look at a backtest and change something, you fit to it a little. After fifty changes, the winner's score is too good, for the reason shown in lesson 4.8. So keep the newest part of the data out of all of this. Choose on the earlier origins, then score the chosen method once on the last ones. Project 4.26 locks its last three months.
+Every time you look at a backtest and change something, you fit to it a little. After fifty changes, the winner's score is too good, for the reason shown in lesson 4.8. So keep the newest part of the data out of all of this. Choose on the earlier origins, then score the chosen method once on the last ones. Project 2 ([lesson 4.26](26-project-load-forecast.md)) locks its last three months.
 
 ## 8. Where it breaks
 
