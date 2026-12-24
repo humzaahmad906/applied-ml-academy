@@ -134,7 +134,7 @@ Read each design from bottom to top. The colour in the small table shows what on
 
 **The order of the rows does not matter.** A language model needs a position for each token, because the order of words carries meaning. Rows can be shuffled without changing what they say, so they get no position. The order of the *columns* can still move the answer a little. The tool softens this: by default TabPFN-3.5 asks eight times, with the table arranged differently, and combines the answers.
 
-**New rows look at known rows, and never at each other.** In the figure, the pink arrows only arrive at the test row. None leave it. So the answer for one patient does not depend on who else is asked at the same time.
+**New rows look at known rows, and never at each other.** In the figure from Nature, the pink arrows only arrive at the test row. None leave it. So the answer for one patient does not depend on who else is asked at the same time.
 
 ## 6. What it costs, by hand
 
@@ -174,7 +174,7 @@ These are counts of pairs, not seconds. They leave out layers, width and the gro
 | [TabPFN-3.5](https://arxiv.org/abs/2609.17895) | September 2026 | three stages | width 1,024, 16 heads, 220M parameters (Fast: 84M) | 1,000,000 rows, 6,000 columns | non-commercial |
 | [TabPFN-4](https://docs.priorlabs.ai/models) | December 2026 | not described | not described | 10,000,000 rows (limit of the service) | no download yet |
 
-**TabPFN-4** came out on [1 December 2026](https://docs.priorlabs.ai/changelog). It runs only as a paid service of its makers. They write that its time now grows more slowly than the square of the rows, and they announce [open weights for 2027](https://priorlabs.ai/blog-posts/tabpfn-4). We found no description of its design, so we cannot say which column of our picture it belongs to.
+**TabPFN-4** came out on [1 December 2026](https://docs.priorlabs.ai/changelog). You use it through a service of its makers, not as a download. They write that its time now grows more slowly than the square of the rows, and they announce [open weights for 2027](https://priorlabs.ai/blog-posts/tabpfn-4). We found no description of its design, so we cannot say which column of our picture it belongs to.
 
 Each report calls its own model the best on a public ranking such as TabArena. That is the claim of the authors. It does not replace your own test.
 
