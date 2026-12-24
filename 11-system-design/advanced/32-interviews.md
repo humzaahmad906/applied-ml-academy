@@ -14,9 +14,9 @@ By the end you will be able to:
 - tell a story from your own work that survives twenty minutes of questions
 - say "I don't know", and repair a wrong number, without falling apart
 
-**You need:** lessons 11.1 and 11.4. **Time:** about 2 hours, then three practice sessions of an hour.
+**You need:** lessons [11.1](../beginner/01-from-request-to-design.md) and [11.4](../beginner/04-sums-on-paper.md). **Time:** about 2 hours, then three practice sessions of an hour.
 
-There is no script. Practise with the [question bank](33-question-bank.md). Companies run different rounds, so ask the recruiter which ones you will have.
+There is no script. Practise with the [question bank](33-question-bank.md). Companies run different rounds, so ask the recruiter which ones you will have. If you have an interview soon, you can take this lesson at any level, as soon as you know those two. Section 5 is for staff and principal roles.
 
 ## 1. What a question is really asking
 
