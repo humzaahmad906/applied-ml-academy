@@ -10,7 +10,7 @@ You will hand in two things: a design document that the owner can read, and a si
 
 The code is in [`code/project_recommender/`](../code/project_recommender/). [`reader_app.py`](../code/project_recommender/reader_app.py) is the product and [`evaluate.py`](../code/project_recommender/evaluate.py) is the test. **Neither has been run at full size**, only on toy settings to check that the code works. So this lesson shows no scores, and the report at the end is a blank form.
 
-It needs NumPy. If you have not installed it yet, see [Set up once](../README.md#setup).
+The code needs NumPy. If you have not installed it yet, see [Set up once](../README.md#setup).
 
 ## What is already written
 
