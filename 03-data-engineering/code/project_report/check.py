@@ -1,7 +1,7 @@
 """Plant faults, run report.py, and score it against the truth.
 
-python check.py            # seed 7, for building
-python check.py --seed 21  # a seed you have not used, for the final score
+python code/project_report/check.py            # seed 7, for building
+python code/project_report/check.py --seed 21  # a seed you have not used, for the final score
 """
 import argparse
 import sqlite3

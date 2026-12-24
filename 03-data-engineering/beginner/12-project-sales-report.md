@@ -71,14 +71,13 @@ The marks need each other. A program that rejects everything passes "money" and 
 
 ### Step 1: make the export
 
-`check.py` builds the shop, plants the faults and writes the files:
+`check.py` builds the shop, plants the faults and writes the files. Run it from the folder `03-data-engineering/`:
 
 ```bash
-cd 03-data-engineering/code
-python project_report/check.py
+python code/project_report/check.py
 ```
 
-The files are in `project_report/out/7/exports/`, where 7 is the random seed. The script also knows the true answers, but it never gives them to `report.py`. That separation is what makes the test honest.
+The files are in `code/project_report/out/7/exports/`, where 7 is the random seed. The script also knows the true answers, but it never gives them to `report.py`. That separation is what makes the test honest.
 
 Look at the CSV files before you read on, and write down each fault you find.
 
@@ -119,7 +118,7 @@ By hand, for the rose with a catalogue price of 1500, so the allowed range is 75
 
 **Can both readings fit?** The two readings differ by a factor of 100. The range from half to twice has a width of $2/0.5 = 4$. Two numbers that are 100 times apart cannot both be inside a range that is 4 wide. With a factor of 10 in each direction they could, because $10 \times 10 = 100$.
 
-`number` is a `Decimal`, not a float. As a float, `19.99 * 100` is slightly less than 1999, and `int()` cuts it to 1998. That loses one penny per item, and "to the penny" fails.
+`number` is a `Decimal`, Python's type for exact decimal numbers, not a float. As a float, `19.99 * 100` is slightly less than 1999, and `int()` cuts it to 1998. That loses one penny per item, and "to the penny" fails.
 
 ### Step 5: set rows aside, and take the whole order
 
@@ -207,11 +206,11 @@ $$
 
 We count orders and not units, because three pots in one basket are one decision.
 
-Two warnings belong next to this list. First, we test 30 products. With a limit of two standard deviations, a product that has not changed is listed about 2.3% of the time (the upper tail of a normal curve), so we expect $30 \times 0.023 \approx 0.7$ false names. Second, a plant shop has seasons. One year of data cannot separate a season from a decline. Say so.
+Two warnings belong next to this list. First, we test 30 products. With this limit, a product that has not changed is still listed about 2.3% of the time, just by chance, so we expect $30 \times 0.023 \approx 0.7$ false names. Second, a plant shop has seasons. One year of data cannot separate a season from a decline. Say so.
 
 ## 7. Score it and write the report
 
-> Run it yourself: `python project_report/check.py` (from `03-data-engineering/code/`)
+> Run it yourself: `python code/project_report/check.py` (from the folder `03-data-engineering/`)
 
 The script runs `report.py` twice on the dirty files and compares the database with the true shop. Read its output in this order:
 
@@ -224,7 +223,7 @@ The script runs `report.py` twice on the dirty files and compares the database w
 **How the test stays honest.** You will change your code while you look at seed 7. Your rules may then fit seed 7 only. When you are finished, run a seed that you have never used, once:
 
 ```bash
-python project_report/check.py --seed 21
+python code/project_report/check.py --seed 21
 ```
 
 If this one fails and seed 7 passes, a rule was too narrow. Report the failure, repair the rule, and use another new seed for the next score. A new seed gives new rows but the same kinds of fault, so it says nothing about a kind that nobody planted.

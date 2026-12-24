@@ -1,6 +1,6 @@
 """Messy CSV export in, strict database and one-page report out.
 
-python report.py exports/ shop.db report.md
+python code/project_report/report.py exports/ shop.db report.md
 """
 import json
 import os
