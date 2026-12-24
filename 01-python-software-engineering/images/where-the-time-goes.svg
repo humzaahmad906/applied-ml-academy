@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+  <title id="t">Where the time of one request goes, with example numbers</title>
+  <desc id="d">Three bars. Now: 300 to read rows, 420 to make objects, 60 to add, 20 for the rest, together 800 milliseconds. With reading made free: 500. With the database adding up, so that no objects are made: 320.</desc>
+  <rect width="760" height="330" fill="#ffffff"/>
+  <g fill="#0f172a" font-weight="bold">
+    <text x="20" y="44">Now: 800 ms</text>
+    <text x="20" y="134">A perfect index, reading costs nothing: 500 ms</text>
+    <text x="20" y="224">No objects, the database adds up: 320 ms</text>
+  </g>
+  <g stroke="#334155" stroke-width="1.5">
+    <rect x="20" y="56" width="270" height="40" fill="#e0f2fe"/><rect x="290" y="56" width="378" height="40" fill="#fed7aa"/>
+    <rect x="668" y="56" width="54" height="40" fill="#dcfce7"/><rect x="722" y="56" width="18" height="40" fill="#f1f5f9"/>
+    <rect x="20" y="146" width="378" height="40" fill="#fed7aa"/><rect x="398" y="146" width="54" height="40" fill="#dcfce7"/>
+    <rect x="452" y="146" width="18" height="40" fill="#f1f5f9"/>
+    <rect x="20" y="236" width="270" height="40" fill="#e0f2fe"/><rect x="290" y="236" width="18" height="40" fill="#f1f5f9"/>
+  </g>
+  <g fill="#0f172a" text-anchor="middle">
+    <text x="155" y="81">read the rows 300</text><text x="479" y="81">make the objects 420</text><text x="695" y="81">add 60</text>
+    <text x="209" y="171">make the objects 420</text><text x="425" y="171">add 60</text>
+    <text x="155" y="261">read the rows 300</text>
+  </g>
+  <text x="20" y="310" fill="#334155">Example numbers. The small grey piece is the rest, 20 ms.</text>
+</svg>
