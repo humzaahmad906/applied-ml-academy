@@ -21,7 +21,7 @@ By the end you will be able to:
 
 **You need:** lessons [7.5](../../07-llm-applications/beginner/05-build-the-test-first.md) and [8.19](19-prompt-injection.md). **Time:** about 2 hours.
 
-The code is in [`code/guardrail_lab.py`](../code/guardrail_lab.py). Its comparison has not been run, so this lesson reports no scores of our filters.
+The code is in [`code/guardrail_lab.py`](../code/guardrail_lab.py). Its two small filters were tried once on the invented messages, and no guard model has been run. So this lesson reports no scores.
 
 ## 1. Rare attacks make alarms cheap
 

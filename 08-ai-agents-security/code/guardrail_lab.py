@@ -1,4 +1,4 @@
-"""Two small filters, a tuned limit, and safe output handling, lesson 8.20. The filter comparison has not been run yet.
+"""Two small filters, a tuned limit, and safe output handling, lesson 8.20. The two small filters were compared once; no guard model has been run yet.
 
 python code/guardrail_lab.py                    # checks of the code on toy input
 python code/guardrail_lab.py --compare          # word rule and word counts, no download, a few seconds
