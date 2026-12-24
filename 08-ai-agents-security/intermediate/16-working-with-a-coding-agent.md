@@ -16,7 +16,7 @@ By the end you will be able to:
 - review code that nobody on your team has written
 - run several agents side by side, and know when it stops helping
 
-**You need:** lessons [8.28](../advanced/28-many-agents.md) and [8.15](15-coding-agents.md), and from course 1 pull requests ([1.17](../../01-python-software-engineering/beginner/17-github-and-pull-requests.md)), tests ([1.19](../../01-python-software-engineering/beginner/19-tests.md)) and automatic checks ([1.22](../../01-python-software-engineering/intermediate/22-automatic-checks.md)). **Time:** about 2 hours.
+**You need:** lesson [8.15](15-coding-agents.md), and from course 1 pull requests ([1.17](../../01-python-software-engineering/beginner/17-github-and-pull-requests.md)), tests ([1.19](../../01-python-software-engineering/beginner/19-tests.md)) and automatic checks ([1.22](../../01-python-software-engineering/intermediate/22-automatic-checks.md)). **Time:** about 2 hours.
 
 The code is [`code/spec_check.py`](../code/spec_check.py). It needs no key. All product pages were read on 23 December 2026.
 
@@ -191,13 +191,13 @@ Read in this order, and stop at the first serious problem:
 5. **One example by hand**, through the real code. Take 25 hours.
 6. **Explain it.** Say aloud what the change does and why. If you cannot, do not merge.
 
-A second agent with an empty context can read the diff against the spec as well. Tell it to report only what breaks a rule, since a reviewer that is asked for problems will always find some. Its "looks good" is not your approval: copies of one model share their blind spots (8.28).
+A second agent with an empty context can read the diff against the spec as well. Tell it to report only what breaks a rule, since a reviewer that is asked for problems will always find some. Its "looks good" is not your approval: copies of one model share their blind spots ([8.5](../beginner/05-workflow-or-agent.md)).
 
 **A diff of 1,500 lines** will not be read, whatever you promise yourself. Send it back to be cut into parts.
 
 ## 7. Several agents at once
 
-While one agent works, you wait. Why not start three? In 8.28 the rule was *many may read, one writes*. If several write, each needs its own area.
+While one agent works, you wait. Why not start three? One rule keeps you out of trouble: *many may read, one writes* (lesson [8.28](../advanced/28-many-agents.md) gives the reasons). If several write, each needs its own area.
 
 **A folder for each.** Two agents in one folder overwrite each other's files, and each sees the other's broken code in its tests. A **worktree** gives one repository a second folder with its own branch:
 
@@ -222,11 +222,11 @@ What a worktree does **not** separate:
 
 **By hand.** Each agent delivers a change every 20 minutes, and you need 15 minutes to review one (example values). Three agents deliver 9 changes an hour. You can review 4. After four hours, $4 \times (9 - 4) = 20$ changes wait for you, which is five hours of reading.
 
-How many agents can you feed? $20 / 15 = 1.3$. More agents do not help until the review gets faster: smaller changes, better specs, more checks by a program. If the pile grows, people start to approve without reading, as in 8.21.
+How many agents can you feed? $20 / 15 = 1.3$. More agents do not help until the review gets faster: smaller changes, better specs, more checks by a program. If the pile grows, people start to approve without reading. Lesson [8.21](21-permissions-and-approval.md) works out what that costs.
 
 ## 8. What it costs
 
-**Tokens.** The model reads the whole session again at every step. With the example sizes of 8.28, a session of $n$ steps reads $T(n) = 2{,}000\,n + 250\,n(n-1)$ tokens. Four jobs of 10 steps in one long session read $T(40) = 80{,}000 + 390{,}000 = 470{,}000$. The same four in fresh sessions read $4 \times T(10) = 4 \times 42{,}500 = 170{,}000$. **A new job gets a new session.** A cache lowers both prices, but the old jobs also distract.
+**Tokens.** The model reads the whole session again at every step. With the example sizes of lesson 8.2, a session of $n$ steps reads $T(n) = 2{,}000\,n + 250\,n(n-1)$ tokens. Four jobs of 10 steps in one long session read $T(40) = 80{,}000 + 390{,}000 = 470{,}000$. The same four in fresh sessions read $4 \times T(10) = 4 \times 42{,}500 = 170{,}000$. **A new job gets a new session.** A cache lowers both prices, but the old jobs also distract.
 
 Set a limit on steps or money for anything that runs while you are away.
 
