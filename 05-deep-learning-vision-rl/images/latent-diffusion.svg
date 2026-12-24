@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222">
+<svg role="img" aria-label="Latent diffusion in three stages: train the autoencoder, train the denoiser on latents, then draw with the denoiser and the decoder." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222">
 <defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#445"/></marker></defs>
 <rect width="860" height="400" fill="#fff"/>
 <text x="25" y="28" font-weight="bold">1. Train the autoencoder, then freeze it</text>

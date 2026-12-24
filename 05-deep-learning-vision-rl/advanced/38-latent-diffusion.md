@@ -308,7 +308,7 @@ A second pass through the denoiser at each step, and variety. In training it cos
 - Guidance is $\epsilon_{\text{without}} + s(\epsilon_{\text{with}}-\epsilon_{\text{without}})$. It raises the match and lowers the variety, for the same reason.
 - Compare with equal time, count the VAE, and report match and spread apart.
 
-**Next: [5.39 Image and Video Generation Today](39-image-and-video-generation.md).** The method works, and it is slow. We see how current models need only a few steps, follow instructions, and make video.
+**Next: [5-NEW-2 Inside an Image Generator](NEW-2-diffusion-transformers.md).** The method works. But the network inside is being replaced. We open the one that present generators use.
 
 ## Further reading
 
