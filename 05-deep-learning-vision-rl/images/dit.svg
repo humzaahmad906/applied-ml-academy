@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0f172a" role="img" aria-label="A diffusion transformer: a noisy latent is cut into 256 tokens, goes through 28 blocks and is put together to a guess of the noise. Time and class reach every block as one vector.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="860" height="330" fill="#ffffff"/>
+<rect x="14" y="60" width="117" height="80" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="72.5" y="96.0" text-anchor="middle">noisy latent</text>
+<text x="72.5" y="114.0" text-anchor="middle">32 x 32 x 4</text>
+<rect x="157" y="60" width="117" height="80" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="215.5" y="96.0" text-anchor="middle">patches 2 x 2,</text>
+<text x="215.5" y="114.0" text-anchor="middle">then a matrix</text>
+<rect x="300" y="60" width="117" height="80" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="358.5" y="96.0" text-anchor="middle">256 tokens</text>
+<text x="358.5" y="114.0" text-anchor="middle">x 1,152</text>
+<rect x="451" y="52" width="117" height="80" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<rect x="443" y="60" width="115" height="80" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="500.5" y="105.0" text-anchor="middle">DiT block</text>
+<text x="505.5" y="42" text-anchor="middle" font-size="16" font-weight="bold">x 28</text>
+<rect x="586" y="60" width="117" height="80" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="644.5" y="96.0" text-anchor="middle">linear layer,</text>
+<text x="644.5" y="114.0" text-anchor="middle">back in place</text>
+<rect x="729" y="60" width="117" height="80" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="787.5" y="96.0" text-anchor="middle">noise guess</text>
+<text x="787.5" y="114.0" text-anchor="middle">32 x 32 x 4</text>
+<path d="M131 100H155" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M274 100H298" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M417 100H441" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M568 100H584" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M703 100H727" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M501.5 210V143" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="426.5" y="210" width="150" height="44" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="501.5" y="237.0" text-anchor="middle">vector c</text>
+<rect x="157" y="195" width="117" height="34" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="215.5" y="217.0" text-anchor="middle">time t</text>
+<rect x="157" y="240" width="117" height="34" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="215.5" y="262.0" text-anchor="middle">class</text>
+<path d="M274 212H396.5V225H424.5" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M274 257H396.5V239H424.5" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="513.5" y="182" text-anchor="start" font-size="13" fill="#475569">to every block</text>
+<text x="501.5" y="278" text-anchor="middle" font-size="13" fill="#475569">both embeddings, added</text>
+<text x="430" y="314" text-anchor="middle" font-size="13" fill="#475569">On the way through the blocks the tokens keep their shape: 256 x 1,152.</text>
+</svg>
