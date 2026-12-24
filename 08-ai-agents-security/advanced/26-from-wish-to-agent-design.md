@@ -167,8 +167,8 @@ You may argue with 20 and 200, and that is their purpose. Nobody can discuss "fa
 
 An act starts at "first month" and climbs only on evidence. Write the rule down before you see results, for example:
 
-- **One step up:** 300 answers in a row that the clerk sent without changing the decision. With none wrong in 300, the true share can still be about $3/300 = 1\%$ (lesson [8.24](../intermediate/24-red-teaming.md)). The owner also reads 20 of them, because "unchanged" can mean "not read".
-- **One step down:** two wrong answers in a week, a new model, or a new kind of claim. This needs no meeting.
+- **One step up:** 300 answers in a row that the clerk sent without changing the decision. With none wrong in 300, the true share can still be about $3/300 = 1\%$ (lesson [8.24](../intermediate/24-red-teaming.md)). The owner also reads 20 of them, because "unchanged" can mean "not read". A flow that is wrong on 3% will hardly ever get there, and it should not.
+- **One step down:** more than 6 wrong among the last 100 answers that were checked, a new model, or a new kind of claim. This needs no meeting.
 
 From "draft" to "act after a yes" the clerk has less work, and pays less attention. That is where tired people start to click. Climb only as far as it pays.
 
@@ -193,7 +193,7 @@ Here is the form, filled in for a second Oddwell with **1,000 claims a month**.
 
 *Chosen: B, with the form first.* The form is live this week, since the flow needs its photos too. C would leave 45 hours a month more, but its share of wrong answers is a guess. B collects the evidence: each draft lies next to what the clerk really sent. *The guess on which B hangs:* 3% wrong answers. At 6.4% the form alone is as good.
 
-**3. Tools and freedom.** Read the claim, the booking and the price list: show. Ask for a missing photo, by a fixed text in code: act and report. Answer the claim: draft, at most "after a yes". Keep a deposit: a person does it in the till, and the flow has no tool for it. *Up:* 300 unchanged in a row. *Down:* two wrong in a week.
+**3. Tools and freedom.** Read the claim, the booking and the price list: show. Ask for a missing photo, by a fixed text in code: act and report. Answer the claim: draft, at most "after a yes". Keep a deposit: a person does it in the till, and the flow has no tool for it. *Up:* 300 unchanged in a row. *Down:* more than 6 wrong in the last 100 checked.
 
 **4. Text and rights.** A model reads the claim and the photo, both from a customer who wants a result. It sees no other customer's data. The flow reads bookings with its own identity and a ticket for one claim ([8.22](../intermediate/22-whose-key-is-it.md)). Private data goes only to the clerk's screen.
 
