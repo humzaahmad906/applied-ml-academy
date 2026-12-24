@@ -125,6 +125,10 @@ def full(self, question):
 
 `simple` is the baseline: BM25 and nothing else. `full` takes 50 results from each search, joins them, lets the reranker read the first 20, and keeps 5. It needs two more models and more time for each question. It has to earn that, so the test always runs both.
 
+![Documents become chunks and two stores; a question goes through two searches, fusion, reranking, a decision, the language model and a citation check](../images/assistant-parts.svg)
+
+The part above the line runs when a document changes, the part below runs for every question, so only the lower part costs the user time.
+
 ## Step 4: Decide when to answer
 
 The assistant has three chances to refuse:
