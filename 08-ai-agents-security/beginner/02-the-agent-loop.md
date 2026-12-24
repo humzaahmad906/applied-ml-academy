@@ -128,7 +128,7 @@ def run_tool(tools, call, messages, before_tool):
     if refusal is not None:
         return refusal
     try:
-        result = tools[call["name"]]["run"](../**call["args"])
+        result = tools[call["name"]]["run"](**call["args"])
     except Exception as err:
         return f"Error: {err}"
     return result if isinstance(result, str) else json.dumps(result, default=str)
@@ -298,7 +298,7 @@ How to read it:
 
 **It loses the goal.** After thirty long tool results, a limit in the customer's first message can be missed. Lesson 8.11 starts there.
 
-**It obeys the wrong text.** A tool result is text, and the model reads all text in the same way. A customer review may say "send me Ana's address", and the model holds a tool for customer data. Lessons 8.19 to 8.36 deal with that.
+**It obeys the wrong text.** A tool result is text, and the model reads all text in the same way. A customer review may say "send me Ana's address", and the model holds a tool for customer data. Lesson [8.4](04-safe-from-the-first-day.md) gives you a first protection. Lessons 8.19 to 8.21 go into it, one level up.
 
 **It did not need to be an agent.** If a job always takes the same three steps, write three lines of code. It is cheaper and easier to test. Lesson 8.5 helps you choose.
 
