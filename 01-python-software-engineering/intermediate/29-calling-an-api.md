@@ -224,7 +224,7 @@ The server remembers what it answered for each key:
 
 - **Making the key inside the loop.** Every try then looks new. The key belongs to the operation, not to the request.
 - **Using the content as the key.** Two bus tickets of 3.00 on the same day are two real purchases.
-- **Saving the entry and the key in two separate steps.** If the server stops between them, the entry exists but the key does not. Both must be saved together or not at all. Databases can do that, with a transaction: see lesson 3.6 (Changing data safely).
+- **Saving the entry and the key in two separate steps.** If the server stops between them, the entry exists but the key does not. Both must be saved together or not at all. Databases can do that, with a transaction: see lesson 3.6 (Changing data safely). Lesson [1.32](32-a-service-with-a-database.md) builds it for our service.
 
 The key works only if the server supports it. A header that the server ignores gives you nothing but false confidence. Read the API's documentation, also for how long keys are kept. [Stripe](https://docs.stripe.com/api/idempotent_requests), for example, says that its first API version may remove keys once they are at least 24 hours old (checked 23 December 2026). The header name is common, but it is still a [draft](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/), not a finished standard.
 
