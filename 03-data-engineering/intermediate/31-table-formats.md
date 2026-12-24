@@ -234,7 +234,7 @@ No data file is rewritten. Whether a change is fair to the people who use the ta
 
 [Iceberg's specification](https://iceberg.apache.org/spec/) uses the same ideas with more levels. In versions 1 to 3, a metadata file lists the snapshots, each snapshot has a **manifest list**, and that names **manifests**, which list data files with their statistics. A small commit writes a new manifest and reuses the others, where our toy copies the full list each time. A query can skip a whole manifest without opening it.
 
-Versions 1, 2 and 3 were complete and version 4 still in development when we checked on 23 December 2026. Version 2 brought deletes of single rows. In version 3, new notes about deleted positions are **deletion vectors**, compact bitmaps with at most one for each data file.
+Versions 1, 2 and 3 are complete. Version 4 is still a draft (checked 25 December 2026). In that draft, one **root manifest** for each snapshot takes the place of the manifest list. It may name data files directly, so a small commit can do without a separate manifest. Version 2 brought deletes of single rows. In version 3, new notes about deleted positions are **deletion vectors**, compact bitmaps with at most one for each data file.
 
 The pointer usually lives in a **catalog**, a service that swaps it with exactly our check. A renamed file, as in our toy, is not enough in shared storage: the specification calls that scheme unsafe in object stores and has deprecated it. So choosing Iceberg also means choosing a catalog.
 
@@ -282,6 +282,10 @@ Look at the option in the middle. By default the rewrite picks files by their si
 **Apache Hudi** starts from a different question: *where is order 150?* In section 3, a change to 200 orders first has to find the 200 files that hold them. The smallest and largest values help only if the files are sorted by order. If they are not, every file is a suspect. Hudi keeps an [index](https://hudi.apache.org/docs/indexes) from each record key to its group of files, so it goes straight there. The price is that the index must be stored and kept up to date with every write. It is worth a look when changes to single rows arrive all day long, as from change capture.
 
 **DuckLake** questions the small metadata files. A catalog already needs a database to move the pointer safely, so why not keep the whole list of files there? In DuckLake the data stays in Parquet, and [all metadata is in SQL tables](https://ducklake.select/manifesto/). A commit is an ordinary database transaction. That also covers several tables at once, which our design cannot do (section 11). For one person the database can be a DuckDB file, and for a team [PostgreSQL is advised](https://ducklake.select/docs/stable/duckdb/usage/choosing_a_catalog_database). You must back up that database: without it, the Parquet files are a pile with no list. The stable version was [1.1](https://ducklake.select/docs/stable/) on 23 December 2026, which needs DuckDB 2.0 or later. It is young, so check that every engine you use can read it.
+
+![Iceberg 1 to 3 with a chain of small files, the draft of version 4 with a root manifest, and DuckLake with tables in a SQL database](../images/where-the-list-lives.svg)
+
+The bottom row never changes: the formats differ only in where they keep the list.
 
 **Do you need one at all?** Often not. If one job writes and the data fits on one machine, DuckDB or Postgres gives you transactions with less to maintain. If you only ever add daily files, a plain partitioned folder may do. Take a table format when several tools must read and write the same large table, or when you must change rows in it.
 

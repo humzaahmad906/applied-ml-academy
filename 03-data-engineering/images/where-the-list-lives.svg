@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Where three table formats keep the list of files. Iceberg 1 to 3 uses a chain of small files, the draft of version 4 one root manifest for each snapshot, and DuckLake tables in a SQL database. The data files are the same.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="860" height="460" fill="#ffffff"/>
+<text x="145" y="26" font-size="15" fill="#0f172a" text-anchor="middle" font-weight="bold">Iceberg, versions 1 to 3</text>
+<rect x="50" y="56" width="190" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="145" y="77.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">catalog</text>
+<path d="M145 90 V116" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="50" y="118" width="190" height="46" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="145" y="137" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">metadata file</text>
+<text x="145" y="154" font-size="13" fill="#475569" text-anchor="middle">snapshots 1, 2, 3</text>
+<path d="M145 164 V194" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="50" y="196" width="190" height="46" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="145" y="215" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">manifest list</text>
+<text x="145" y="232" font-size="13" fill="#475569" text-anchor="middle">of snapshot 3</text>
+<rect x="24" y="276" width="112" height="40" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="80" y="300.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">manifest: A</text>
+<rect x="154" y="276" width="112" height="40" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="210" y="300.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">manifest: B&#x27;</text>
+<path d="M95 242 V274" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M195 242 V274" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M70 316 V364" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M165 316 V364" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="32" y="366" width="76" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="70" y="389.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">A</text>
+<rect x="127" y="366" width="76" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="165" y="389.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">B&#x27;</text>
+<rect x="222" y="366" width="46" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="245" y="389.5" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="bold">B</text>
+<text x="117" y="426" font-size="13" fill="#475569" text-anchor="middle">Parquet files</text>
+<text x="270" y="444" font-size="13" fill="#64748b" text-anchor="end">B: only in snapshot 2</text>
+<text x="430" y="26" font-size="15" fill="#0f172a" text-anchor="middle" font-weight="bold">Iceberg, version 4 (draft)</text>
+<rect x="335" y="56" width="190" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="430" y="77.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">catalog</text>
+<path d="M430 90 V116" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="335" y="118" width="190" height="46" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="430" y="137" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">metadata file</text>
+<text x="430" y="154" font-size="13" fill="#475569" text-anchor="middle">snapshots 1, 2, 3</text>
+<path d="M430 164 V194" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="335" y="196" width="190" height="46" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="3"/>
+<text x="430" y="215" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">root manifest</text>
+<text x="430" y="232" font-size="13" fill="#475569" text-anchor="middle">of snapshot 3</text>
+<rect x="487" y="185" width="34" height="18" rx="9" fill="#be123c"/>
+<text x="504" y="198.5" font-size="13" fill="#ffffff" text-anchor="middle">new</text>
+<rect x="309" y="276" width="112" height="40" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="365" y="292" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="bold">manifests,</text>
+<text x="365" y="309" font-size="13" fill="#94a3b8" text-anchor="middle">only if needed</text>
+<path d="M355 242 V274" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M355 316 V364" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M450 242 V364" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="317" y="366" width="76" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="355" y="389.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">A</text>
+<rect x="412" y="366" width="76" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="450" y="389.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">B&#x27;</text>
+<rect x="507" y="366" width="46" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="530" y="389.5" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="bold">B</text>
+<text x="402" y="426" font-size="13" fill="#475569" text-anchor="middle">Parquet files</text>
+<text x="555" y="444" font-size="13" fill="#64748b" text-anchor="end">B: only in snapshot 2</text>
+<text x="715" y="26" font-size="15" fill="#0f172a" text-anchor="middle" font-weight="bold">DuckLake</text>
+<rect x="594" y="42" width="242" height="282" rx="8" fill="none" stroke="#4338ca" stroke-width="1.5"/>
+<text x="715" y="61" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">SQL database</text>
+<rect x="620" y="70" width="190" height="30" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="715" y="89.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">catalog</text>
+<path d="M715 100 V116" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="620" y="118" width="190" height="46" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="715" y="145.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">table of snapshots</text>
+<path d="M715 164 V270" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="620" y="272" width="190" height="40" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="715" y="296.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">table of data files</text>
+<path d="M640 312 V364" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M735 312 V364" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="602" y="366" width="76" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="640" y="389.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">A</text>
+<rect x="697" y="366" width="76" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="735" y="389.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">B&#x27;</text>
+<rect x="792" y="366" width="46" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="815" y="389.5" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="bold">B</text>
+<text x="687" y="426" font-size="13" fill="#475569" text-anchor="middle">Parquet files</text>
+<text x="840" y="444" font-size="13" fill="#64748b" text-anchor="end">B: only in snapshot 2</text>
+</svg>
