@@ -11,7 +11,7 @@ By the end you will be able to:
 - trace static and continuous batching step by step
 - work out the cost of a request, and compare an API with your own GPU
 
-**You need:** lessons 7.1 and 7.3. Lesson 7.31 helps with number formats. **Time:** about 2 hours.
+**You need:** lessons 7.1 and 7.3. A model is a long list of numbers, and here each number takes 2 bytes (the format is called bfloat16). **Time:** about 2 hours.
 
 The code is in [`code/serving_lab.py`](../code/serving_lab.py). It needs only plain Python. It has not been run for this lesson, and we give no measured speeds. The speeds below are limits on paper, for one model in one number format that writes one token per step. Real servers are slower.
 
@@ -165,6 +165,8 @@ If all answers have the same length, this is 1, and static batching wastes nothi
 There is a cost. When a new request joins, its prompt must be read, and the others wait while that happens. By the sum in section 3, a prompt of 20,000 tokens holds everyone up for at least a third of a second. Servers reduce this by cutting long prompts into pieces and mixing them with writing steps. Servers such as vLLM do all this for you.
 
 ### With pictures there is a third job
+
+> Read this part after lesson 7.23, which shows how a picture becomes tokens. Nothing else in this lesson needs it.
 
 A vision model (lesson 7.23) first runs an **image encoder**, before it can read the prompt. So the first token now waits for three things: encoding, reading and one writing step. On a shared GPU, a user who sends ten pages also holds up users who only typed a line.
 
