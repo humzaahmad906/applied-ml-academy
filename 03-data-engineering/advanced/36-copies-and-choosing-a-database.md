@@ -14,7 +14,7 @@ By the end you will be able to:
 - choose a kind of database from the questions you will ask it
 - say when one query over several databases makes sense
 
-**You need:** lessons [3.6](../beginner/06-writing-and-transactions.md) to [3.7](../beginner/07-schema-design.md). **Time:** about 2.5 hours with the lab.
+**You need:** transactions ([3.6](../beginner/06-writing-and-transactions.md)), table design ([3.7](../beginner/07-schema-design.md)) and the write-ahead log ([3.21](../intermediate/21-write-ahead-log-and-isolation.md)). **Time:** about 2.5 hours with the lab.
 
 The code is in [`code/quorum_lab.py`](../code/quorum_lab.py). It needs only Python.
 
