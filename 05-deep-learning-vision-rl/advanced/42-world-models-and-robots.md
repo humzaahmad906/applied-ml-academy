@@ -63,6 +63,10 @@ What can you do with a world model? Lesson 5.41 planned with it at every step. *
 
 When it acts, there is no search: one pass through the actor.
 
+![Dreamer: learning the world from pictures above, practising without pictures below](../images/dreamer-two-halves.svg)
+
+Pictures appear only in the upper half, so practising is cheap. The authors' own drawing is [Figure 3 of DreamerV3](https://arxiv.org/abs/2301.04104).
+
 *By hand.* An imagined walk of three steps earns nothing. In the last state, the critic says 0.8. With $\gamma = 0.9$, the first state is worth
 
 $$
@@ -108,6 +112,20 @@ Could one layer return all 7 numbers at once, trained with squared error? That i
 We need a model that *picks one* of several good movements. You have one: a generator. Start with noise in the shape of a movement and walk it to a clean movement, on the condition of the picture and the instruction. [Diffusion Policy](https://arxiv.org/abs/2303.04137) does it with diffusion. [π0](https://arxiv.org/abs/2410.24164) uses the flow matching of lesson 5.39, on top of a vision-language model, and takes 10 steps to draw a whole piece of movement.
 
 If people in your recordings always do the task the same way, there is nothing to average. [A study on OpenVLA](https://arxiv.org/abs/2502.19645) did well with a simple absolute error.
+
+### Where the hand is attached
+
+![Three ways to get movements from a vision-language model](../images/vla-three-designs.svg)
+
+From top to bottom the part that moves the hand becomes more independent of the part that reads the words. OpenVLA is one 7B model. π0 adds an expert of 300 million weights to a 3-billion model. Both share the attention, each with its own weights. In GR00T N1 a separate transformer reads the language model's tokens through cross-attention.
+
+*By hand.* GR00T N1 draws 16 actions in 63.9 ms on one L40 card. At 120 actions a second they last $16/120 = 133$ ms. So the robot can move while the next chunk is made.
+
+![GR00T N1: a vision-language model feeds diffusion transformer blocks that turn noise and robot state into actions](../images/groot-n1-figure-3.png)
+
+<sub>Picture: [Figure 3](https://arxiv.org/abs/2503.14734) by NVIDIA et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).</sub>
+
+The green boxes are made anew for each robot body, everything else is shared. $q_t$ is the state of the joints, $a_t$ to $a_{t+H-1}$ is the chunk, and K is the number of steps from noise to movement.
 
 ### Video models that act
 

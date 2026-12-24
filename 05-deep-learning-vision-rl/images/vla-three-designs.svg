@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 445" width="860" height="445" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three ways to get movements from a vision-language model: action tokens from its own head, an action expert that shares its attention, or a separate diffusion transformer that reads its tokens.">
+<defs><marker id="g" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#475569"/></marker><marker id="r" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#be123c"/></marker><marker id="b" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#1d4ed8"/></marker></defs>
+<rect width="860" height="445" fill="#ffffff"/>
+<text x="20" y="22" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">1. The same head writes words and movements (OpenVLA)</text>
+<rect x="20" y="38" width="95" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="67.5" y="60" font-size="14" text-anchor="middle" fill="#0f172a">camera</text>
+<path d="M115,55 L131,55" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="135" y="38" width="115" height="34" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="192.5" y="60" font-size="14" text-anchor="middle" fill="#0f172a">vision encoder</text>
+<path d="M250,55 L271,55" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="20" y="84" width="95" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="67.5" y="106" font-size="14" text-anchor="middle" fill="#0f172a">instruction</text>
+<path d="M115,101 L271,101" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="275" y="38" width="100" height="80" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="325" y="74.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">language</text>
+<text x="325" y="91.5" font-size="13" text-anchor="middle" fill="#0f172a">model</text>
+<text x="20" y="152" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">2. An expert beside the language model (π0)</text>
+<rect x="20" y="168" width="95" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="67.5" y="190" font-size="14" text-anchor="middle" fill="#0f172a">camera</text>
+<path d="M115,185 L131,185" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="135" y="168" width="115" height="34" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="192.5" y="190" font-size="14" text-anchor="middle" fill="#0f172a">vision encoder</text>
+<path d="M250,185 L271,185" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="20" y="214" width="95" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="67.5" y="236" font-size="14" text-anchor="middle" fill="#0f172a">instruction</text>
+<path d="M115,231 L271,231" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="275" y="168" width="100" height="80" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="325" y="204.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">language</text>
+<text x="325" y="221.5" font-size="13" text-anchor="middle" fill="#0f172a">model</text>
+<text x="20" y="307" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">3. Two systems (GR00T N1)</text>
+<rect x="20" y="323" width="95" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="67.5" y="345" font-size="14" text-anchor="middle" fill="#0f172a">camera</text>
+<path d="M115,340 L131,340" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="135" y="323" width="115" height="34" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="192.5" y="345" font-size="14" text-anchor="middle" fill="#0f172a">vision encoder</text>
+<path d="M250,340 L271,340" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="20" y="369" width="95" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="67.5" y="391" font-size="14" text-anchor="middle" fill="#0f172a">instruction</text>
+<path d="M115,386 L271,386" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="275" y="323" width="100" height="80" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="325" y="359.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">language</text>
+<text x="325" y="376.5" font-size="13" text-anchor="middle" fill="#0f172a">model</text>
+<path d="M375,78 L496,78" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="500" y="48" width="140" height="60" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="570" y="74.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">same head</text>
+<text x="570" y="91.5" font-size="13" text-anchor="middle" fill="#0f172a">as for words</text>
+<path d="M640,78 L696,78" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="700" y="48" width="145" height="60" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="772.5" y="74.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">7 action tokens</text>
+<text x="772.5" y="91.5" font-size="13" text-anchor="middle" fill="#0f172a">one after the other</text>
+<rect x="500" y="168" width="140" height="64" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+<text x="570" y="196.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">action expert</text>
+<text x="570" y="213.5" font-size="13" text-anchor="middle" fill="#0f172a">300M weights</text>
+<rect x="616" y="157" width="38" height="19" rx="9" fill="#be123c"/>
+<text x="635" y="171" font-size="13" text-anchor="middle" fill="#fff">new</text>
+<rect x="375" y="186" width="125" height="28" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="437" y="205" font-size="14" text-anchor="middle" fill="#0f172a">one attention</text>
+<path d="M640,200 L696,200" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="700" y="175" width="145" height="50" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="772.5" y="205" font-size="14" text-anchor="middle" fill="#0f172a">50 actions</text>
+<rect x="485" y="250" width="170" height="28" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="570" y="269" font-size="13" text-anchor="middle" fill="#0f172a">noise, joint positions</text>
+<path d="M570,250 L570,236" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="500" y="323" width="140" height="64" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+<text x="570" y="351.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">diffusion</text>
+<text x="570" y="368.5" font-size="13" text-anchor="middle" fill="#0f172a">transformer</text>
+<rect x="616" y="312" width="38" height="19" rx="9" fill="#be123c"/>
+<text x="635" y="326" font-size="13" text-anchor="middle" fill="#fff">new</text>
+<path d="M375,355 L496,355" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="436" y="347" font-size="13" text-anchor="middle" fill="#475569">cross-attention</text>
+<text x="436" y="373" font-size="13" text-anchor="middle" fill="#475569">10 times a second</text>
+<path d="M640,355 L696,355" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="700" y="330" width="145" height="50" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="772.5" y="360" font-size="14" text-anchor="middle" fill="#0f172a">16 actions</text>
+<rect x="485" y="405" width="170" height="28" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="570" y="424" font-size="13" text-anchor="middle" fill="#0f172a">noise, joint positions</text>
+<path d="M570,405 L570,391" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+</svg>
