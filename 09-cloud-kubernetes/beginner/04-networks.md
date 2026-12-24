@@ -104,7 +104,9 @@ ip route get 10.0.1.77    # the route it would really use
 
 **The way back is a second decision.** The answer is a new packet, and the server looks into **its own** table. If the server has no route to you, the request arrives, the answer is thrown away, and you see only silence. To you it looks like a firewall.
 
-## 4. Build it
+## 4. Build it (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Routing in Python is a mask, a comparison and a maximum:
 
@@ -259,7 +261,7 @@ S() { sudo ip netns exec server "$@"; }
 S python3 -m http.server 8000 --bind 0.0.0.0 </dev/null >/dev/null 2>&1 &
 ```
 
-> Run it yourself: `C python3 code/network_lab.py probe model.internal 8000`
+> Run it yourself: `C python3 network_lab.py probe model.internal 8000`
 
 `probe` tries name, connection and TLS in order, and says which one failed. It should report `OPEN`. If not, repair the network first, with `C ip route get 10.0.1.77` and `S ss -tln`.
 
@@ -330,7 +332,7 @@ The last command must print nothing. Then leave the machine, run `multipass dele
 
 **5. Diagnose.** Name the layer and your first test. (a) Works with the address, not with the name. (b) Refused from outside, fine with localhost. (c) Timeout from the office, fine from home. (d) `curl` says that the certificate has expired.
 
-**6. Code.** Write `block_range(block)`, which returns the first and last address of a block as numbers, with `to_int` and `mask`.
+**6. Code (optional, section 4).** Write `block_range(block)`, which returns the first and last address of a block as numbers, with `to_int` and `mask`.
 
 <details>
 <summary>Answers</summary>
