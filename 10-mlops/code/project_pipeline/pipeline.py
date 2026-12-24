@@ -25,7 +25,7 @@ from pipeline_lab import Step, file_hash, load, run
 from registry_lab import Registry, make_record
 from shop_lab import FEATURES
 
-ORDERS = CODE / "data" / "online_retail_II.xlsx"
+ORDERS = CODE.parent / "data" / "online_retail_II.xlsx"
 FIRST_MONDAY = pd.Timestamp("2010-03-01")       # the first one with 90 full days behind it (lesson 10.1)
 HORIZON = pd.Timedelta(days=30)
 GATE_WEEKS = 5

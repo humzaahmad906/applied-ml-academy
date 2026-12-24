@@ -29,7 +29,7 @@ from data_store_lab import get, put
 from shop_lab import baseline, break_orders, load_orders, log_loss, make_rows, predict, train_model
 from tracker_lab import load_runs, log_run
 
-RAW = CODE / "data" / "online_retail_II.xlsx"
+RAW = CODE.parent / "data" / "online_retail_II.xlsx"
 CONFIG, LOCK, WORK = HERE / "config.json", HERE / "uv.lock", HERE / "work"
 END = pd.Timestamp("2011-08-01")            # the last snapshot in the test rows: no later line reaches a feature
 BATCH = pd.Timedelta(weeks=4)               # the newest lines, which are checked

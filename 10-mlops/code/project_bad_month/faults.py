@@ -1,4 +1,4 @@
-"""Not run on the real shop data yet. Hides the faults of project 3 and applies them to the shop's data.
+"""Not run on the real shop data yet. Hides the faults of project 4 and applies them to the shop's data.
 
 Tried only on a small invented table. Do not read plan.sealed before you have scored the project:
 the text in it is only scrambled, not protected.

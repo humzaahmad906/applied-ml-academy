@@ -205,7 +205,7 @@ def baseline(train_rows, rows):
     return rates.reindex(range(len(BUCKET_EDGES) + 1)).fillna(overall).to_numpy()[bucket(rows)]
 
 
-# ---------- injected faults, used from Part 4 on ----------
+# ---------- injected faults ----------
 
 def break_orders(orders, fault, start):
     """A changed copy of the orders. Only lines from `start` on are touched."""

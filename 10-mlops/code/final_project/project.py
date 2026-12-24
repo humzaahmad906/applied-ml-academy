@@ -42,7 +42,7 @@ from shop_lab import FEATURES, SPLITS, load_orders, snapshot
 from tracker_lab import load_runs, log_run
 
 WORK = HERE / "work"
-RAW = CODE / "data" / "online_retail_II.xlsx"
+RAW = CODE.parent / "data" / "online_retail_II.xlsx"
 STORE, RUNS, LOG, HIDDEN = WORK / "store", WORK / "runs", WORK / "predictions.jsonl", WORK / "surprise.sealed"
 SETTINGS, STATEMENT = HERE / "settings.json", HERE / "statement.json"
 WEEK = pd.Timedelta(days=7)

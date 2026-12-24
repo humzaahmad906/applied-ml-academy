@@ -1,4 +1,4 @@
-"""Not run on the real shop data yet. Project 3: ten live Mondays, one at a time, with hidden faults.
+"""Not run on the real shop data yet. Project 4: ten live Mondays, one at a time, with hidden faults.
 
 Tried only on a small invented shop. Order of the commands, from this folder:
 
@@ -32,7 +32,7 @@ from shop_lab import FEATURES, SPLITS, baseline, load_orders, log_loss, make_row
 
 RUN = HERE / "run"
 STATE, SEALED, LOG = RUN / "state.json", RUN / "plan.sealed", RUN / "predictions.jsonl"
-WORKBOOK = HERE.parent / "data" / "online_retail_II.xlsx"
+WORKBOOK = HERE.parents[1] / "data" / "online_retail_II.xlsx"
 LIMITS = HERE / "limits.json"
 NOTES = HERE / "incidents"
 DECISIONS = ("send", "hold", "last_week", "baseline")
@@ -364,7 +364,7 @@ def same(a, b):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Project 3: replay the bad month")
+    parser = argparse.ArgumentParser(description="Project 4: replay the bad month")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("quiet")
     commands.add_parser("start").add_argument("--seed", type=int, help="leave it out, so that you cannot know the faults")
