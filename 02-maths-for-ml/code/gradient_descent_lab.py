@@ -1,9 +1,9 @@
-"""Not run yet as a whole: gradient descent, the 2 / curvature limit, and feature scaling.
+"""Run on 24 December 2026: all checks passed. Gradient descent, the 2 / curvature limit, and feature scaling.
 
 python code/gradient_descent_lab.py          # hand checks first, then the lab
 python code/gradient_descent_lab.py check    # only the hand checks
 
-pip install numpy
+uv pip install numpy
 """
 import sys
 

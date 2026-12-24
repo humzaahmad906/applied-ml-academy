@@ -218,9 +218,9 @@ $$
 H = \begin{bmatrix} 1 & 10 \\ 10 & 101 \end{bmatrix}
 $$
 
-The eigenvalues add up to the trace, 102, and multiply to the determinant, $101 - 100 = 1$. So they are about 101.99 and 0.0098, and $\kappa$ is about 10,400. The *offset* did the damage: raising the weight and lowering the intercept nearly cancel, and that makes a long flat valley. Subtract the 10, and $H$ is the identity again.
+The eigenvalues are about 101.99 and 0.0098 (lesson 2.19: they add up to $1 + 101$ and multiply to $101 - 100$), and $\kappa$ is about 10,400. The *offset* did the damage: raising the weight and lowering the intercept nearly cancel, and that makes a long flat valley. Subtract the 10, and $H$ is the identity again.
 
-**What scaling cannot fix.** Take two scaled features with correlation 0.9. Now $H$ has ones on the diagonal and 0.9 beside them. Its eigenvalues are 1.9 and 0.1, so $\kappa = 19$. The two features say nearly the same thing, so the data hardly tells you how to share the weight between them. PCA ([lesson 2.26](../advanced/26-pca.md)) can rotate such features apart, or you can drop one.
+**What scaling cannot fix.** Take two scaled features with correlation 0.9: they rise and fall together, almost in step (lesson 2.11). Now $H$ has ones on the diagonal and 0.9 beside them. Its eigenvalues are 1.9 and 0.1, so $\kappa = 19$. The data hardly tells you how to share the weight between them. PCA ([lesson 2.26](../advanced/26-pca.md)) can rotate such features apart, or you can drop one.
 
 In real projects, compute the mean and spread on the training rows only. Lesson 4.3 (Splits and leakage) explains why.
 
