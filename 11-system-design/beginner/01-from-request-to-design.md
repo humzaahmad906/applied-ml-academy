@@ -118,7 +118,9 @@ $$
 
 One warning: real sorters make mistakes too. If they send 5% to the wrong team, each ticket sorted by hand really costs $2 + 0.05 \times 10 = 2.5$ minutes, and the limit for the model moves up to 25%. Measure the people too.
 
-### What "not sure" is worth
+### What "not sure" is worth (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 The same idea works for one ticket. If the model thinks a ticket has a chance $p$ of being sent to the wrong place, letting it go costs $p \times 10$ minutes on average, and asking a person costs 2. So the model should decide only when $p$ is below 20%, and otherwise say "not sure".
 
@@ -212,6 +214,8 @@ Every design case in this course has them.
 | 8. What would change the decision | When are we wrong? |
 
 People usually skip parts 5 and 8.
+
+If the system stores data, part 3 also holds the list of questions that it must answer, and part 6 the tables and calls. Lesson [11.3](03-data-and-calls.md) shows how to write them.
 
 **Two options.** "Our plan, or do nothing and fail" is not a comparison. The second option is real if you can say when *it* wins.
 
