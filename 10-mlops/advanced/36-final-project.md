@@ -6,7 +6,7 @@ The stock planner wants to know how much money the known customers will spend in
 
 The model itself is an afternoon of work. This project is about everything around it. You are done when **somebody who has never spoken to you** can rebuild the model, get through a Monday on which something is broken, and find out who approved it.
 
-**You need:** the whole course, above all projects [10.7](../beginner/07-project-rebuild.md), [10.19](../intermediate/19-project-pipeline.md) and [10.29](../intermediate/29-project-bad-month.md). **Time:** about three days, plus half a day of a stranger's time.
+**You need:** the Advanced lessons before this one, and projects [10.7](../beginner/07-project-rebuild.md), [10.19](../intermediate/19-project-pipeline.md) and [10.29](../intermediate/29-project-bad-month.md). If you started the course at Advanced, read those three first and run the first command of each: this project uses their code. **Time:** about three days, plus half a day of a stranger's time.
 
 The code in [`code/final_project/`](../code/final_project/) was tried on a small invented shop only, never on the real data, so this lesson reports no results.
 
@@ -29,9 +29,9 @@ The code in [`code/final_project/`](../code/final_project/) was tried on a small
 - You can name one person who would use the answer, and the day on which they need it.
 - A wrong answer does little harm while you learn.
 
-Then rewrite `task.py` and keep its names. You will also need your own version of three things that know the shop: `snapshot`, `check_orders` and the hidden faults.
+Then rewrite `task.py` and keep its names. Lesson [10.34](34-one-way-in.md) explains these names. `python code/way_in_lab.py check code/final_project/task.py` tries your file with ten tests before you train anything real. You will also need your own version of three things that know the shop: `snapshot`, `check_orders` and the hidden faults. The ten tests know it too: give `way_in_lab.py` your own orders and your own `TODAY`.
 
-Fill in `brief.md` and commit it before the first run.
+Fill in `brief.md` and commit it before the first run. Two lines come from lessons [10.30](30-from-request-to-model-design.md) and [10.33](33-cost-and-switching-off.md): the day on which you will know whether the model helps, and what a year of it costs.
 
 ## 2. Pick a score that wants the right thing
 
@@ -96,7 +96,7 @@ The first three numbers are choices. Ask what a total that is 25% too high would
 
 ## 4. The stations
 
-Put the workbook in `data/`, as in lesson 10.1. Create your own `pyproject.toml` and `uv.lock` here, as in [project 1](../beginner/07-project-rebuild.md), and add `scipy`, which the canary lab needs.
+Put the workbook in the folder `data/` of the course, as in lesson 10.1. Create your own `pyproject.toml` and `uv.lock` in `code/final_project/`, as in [project 1](../beginner/07-project-rebuild.md), and add `scipy`, which the canary lab needs. The stranger will install from them. You can work in the environment of the course.
 
 ### Build
 
@@ -189,7 +189,7 @@ Write a README of one page: what this is, how to install it, how to rebuild the 
 python code/final_project/project.py surprise
 ```
 
-This picks one data fault from project 3 and one start date. It also moves the old lists aside, so that the ten Mondays can be played from the start. You do not know the answer either.
+This picks one data fault from project 4 and one start date. It also moves the old lists aside, so that the ten Mondays can be played from the start. You do not know the answer either.
 
 Give a person the repository, your `work/` folder and `stranger.md`. They need Python, not machine learning. Then comes the hard part: **sit on your hands.** Do not answer questions. Write each one down. A question is a hole in the README.
 
@@ -215,7 +215,7 @@ At the end, look at the fault with `surprise --open`.
 One point for each line that you can **show**.
 
 **Plan**
-1. The brief and the bar were committed before the first run.
+1. The brief and the bar were committed before the first run, with a yearly cost and a day on which you will know.
 2. You can say in one sentence why the score fits the decision.
 3. The ten largest labels were looked at, and the choice is written down.
 
@@ -250,7 +250,7 @@ One point for each line that you can **show**.
 
 - **Join the two models.** A customer with a low chance to return and a high past spend is worth a call first. How would you order the list, and how would you test the order?
 - **Give the planner a range.** One total is not enough to order stock. Use the forecast ranges of lesson 4.25 (How sure is the forecast?).
-- **Ask what changes with ten models.** Which of these commands should every team share, and which should stay in `task.py`?
+- **Let somebody else bring the third model.** They write only `task.py`. Which of your commands did they need to change? Each one is a hole in the shared way of lesson [10.34](34-one-way-in.md).
 
 ## Summary
 
@@ -260,4 +260,6 @@ One point for each line that you can **show**.
 - Leave something out, and write down what would change your mind.
 - "It works" means that it works for a person who cannot ask you.
 
-This is the end of the course. The first lesson began with a notebook that only one person could run. Now give your model to somebody else, and take a Monday off.
+The first lesson began with a notebook that only one person could run. Now give your model to somebody else, and take a Monday off.
+
+This is the end of the course. You can say what a model needs before it is built, put it to work, keep it honest, and hand it to somebody who has never met you. Course 11 starts from here, with lesson 11.1 (From a Vague Request to a Design).

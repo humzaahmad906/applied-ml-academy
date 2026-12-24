@@ -15,6 +15,8 @@ One page. Commit it before the first `build`.
 | The score, and why it fits the decision | fill in |
 | The honest baseline | fill in |
 | The bar (`TOTAL_BAND`, `MARGIN`), fixed on this date | fill in |
+| The first day on which we can say whether it helps | fill in |
+| What it costs in a year, people included, and what would make us switch it off | fill in |
 | What this model will NOT be used for | fill in |
 | The part I leave out, why, and what would change my mind | fill in |
 | Owner, who can say stop | fill in |
