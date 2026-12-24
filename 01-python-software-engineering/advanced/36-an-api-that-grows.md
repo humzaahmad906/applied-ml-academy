@@ -133,7 +133,7 @@ class OldVersionNotice:
         await self.app(scope, receive, send_with_notice)
 ```
 
-The inner application gets our `send` instead of the real one. When it starts its answer, the message passes through our hands, and we add two headers. The body passes untouched. (`async` and `await` come in the [next lesson](../intermediate/33-async-and-streaming.md). Read `await` as "this may have to wait".)
+The inner application gets our `send` instead of the real one. When it starts its answer, the message passes through our hands, and we add two headers. The body passes untouched. (`async` and `await` are the subject of lesson [1.33](../intermediate/33-async-and-streaming.md).)
 
 You add it with `app.add_middleware(OldVersionNotice)`. FastAPI also has a shorter form, where `call_next` runs everything inside:
 
@@ -307,7 +307,7 @@ So choose by one question: **what happens if this work never runs?**
 | a small loss, such as a missing log line or a cache that is not filled | `BackgroundTasks` |
 | somebody misses it | a stored job and a separate worker |
 
-For the last row, save the file and a row "waiting" in a database *before* you send 202. Another process works on waiting rows. After a crash the row is still there. The job may then run twice, so it must be harmless to repeat. Lesson [9.16](../../09-cloud-kubernetes/intermediate/16-queues-and-functions.md) shows queues for this. Our import belongs there too. The lab keeps it in memory to stay short.
+For the last row, save the file and a row "waiting" in a database *before* you send 202. This is the outbox of lesson [1.35](35-design-before-code.md), with a file in place of a mail. Another process works on waiting rows. After a crash the row is still there. The job may then run twice, so it must be harmless to repeat. Lesson [9.16](../../09-cloud-kubernetes/intermediate/16-queues-and-functions.md) shows queues for this. Our import belongs there too. The lab keeps it in memory to stay short.
 
 ## 9. When is gRPC or GraphQL worth it?
 
@@ -341,7 +341,7 @@ A phone wants three fields of an entry, and the website wants twenty from four k
 { entries(first: 50) { day amount category { name limit } } }
 ```
 
-The client's freedom becomes the server's work. For this query, a simple server fetches the 50 entries with one query, then the category of each entry with one more: $1 + 50 = 51$ queries. This is the **N+1 problem**. Collecting the 50 names and asking once makes it 2, but [you must build that in](https://graphql.org/learn/performance/). Limits are harder too, because one request may ask for eight items or for eight million. You need [limits on depth and page size](https://graphql.org/learn/security/). And an answer can contain data *and* errors.
+The client's freedom becomes the server's work. For this query, a simple server fetches the 50 entries with one query, then the category of each entry with one more: $1 + 50 = 51$ queries. This is the **N+1 problem** of lesson [1.32](../intermediate/32-a-service-with-a-database.md). Collecting the 50 names and asking once makes it 2, but [you must build that in](https://graphql.org/learn/performance/). Limits are harder too, because one request may ask for eight items or for eight million. You need [limits on depth and page size](https://graphql.org/learn/security/). And an answer can contain data *and* errors.
 
 | Your situation | Choose |
 |---|---|
