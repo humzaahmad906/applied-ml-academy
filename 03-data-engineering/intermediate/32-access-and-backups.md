@@ -64,7 +64,7 @@ Rights only add up. No membership takes something away. So look at the sum, not 
 
 **The owner.** The role that creates a table owns it, and an owner can always give the rights back to itself. So the web shop should not log in as the owner. Use one role that changes tables, only in releases, and another for the running program.
 
-One rule covers most of this: **give each program and person the smallest set of rights that lets them do their job, and an end date if the job has one.** For the freelancer that is `SELECT` on a few columns until Friday, on a follower (lesson [3.36](../advanced/36-copies-and-choosing-a-database.md)).
+One rule covers most of this: **give each program and person the smallest set of rights that lets them do their job, and an end date if the job has one.** For the freelancer that is `SELECT` on a few columns until Friday, on a follower, a second copy of the database that repeats every change and only answers reads (lesson [3.36](../advanced/36-copies-and-choosing-a-database.md)).
 
 ## 2. Rows: one table, many shops
 
