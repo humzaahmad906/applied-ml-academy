@@ -11,7 +11,7 @@ By the end you will be able to:
 - write power iteration, and say how many steps it needs
 - recognise the matrices for which this story fails
 
-**You need:** matrices as maps and the determinant ([lesson 2.3](../beginner/03-matrices-as-maps.md)), independent vectors ([lesson 2.17](17-rank.md)), and the dot product ([lesson 2.2](../beginner/02-dot-products.md)). **Time:** about 2 hours.
+**You need:** matrices as maps and the determinant ([lesson 2.3](../beginner/03-matrices-as-maps.md), with its optional section 7), independent vectors ([lesson 2.17](17-rank.md)), and the dot product ([lesson 2.2](../beginner/02-dot-products.md)). **Time:** about 2 hours.
 
 The code is in [`code/eigen_lab.py`](../code/eigen_lab.py). It needs only NumPy.
 
@@ -340,7 +340,7 @@ $$
 \begin{bmatrix}0.5&10\\0&0.4\end{bmatrix}\begin{bmatrix}0\\1\end{bmatrix} = \begin{bmatrix}10\\0.4\end{bmatrix}
 $$
 
-But the first step makes the vector 10 times longer. Its eigenvectors are nearly parallel, so large pieces that cancelled at the start stop cancelling. For the largest stretch in a *single* step you need singular values, which are the next lesson. Symmetric matrices do not have this surprise.
+But the first step makes the vector 10 times longer. Its eigenvectors are nearly parallel, so large pieces that cancelled at the start stop cancelling. For the largest stretch in a *single* step you need singular values, which are the subject of lesson [2.25](../advanced/25-svd.md). Symmetric matrices do not have this surprise.
 
 **6. Different maps cannot be read one by one.** Let $M_1 = \begin{bmatrix}0&2\\0&0\end{bmatrix}$ and $M_2 = \begin{bmatrix}0&0\\2&0\end{bmatrix}$. All eigenvalues of both are zero. Yet $M_1M_2 = \begin{bmatrix}4&0\\0&0\end{bmatrix}$, which multiplies $[1,0]$ by 4. A deep network uses a different matrix in every layer, with a nonlinear step in between, so the eigenvalues of single layers do not predict its behaviour. The clean story belongs to maps that really repeat, such as the recurrent networks of course 6.
 
@@ -361,6 +361,8 @@ All three return eigenvectors as **columns**. The first one is `V[:, 0]`, not `V
 The triangle is a silent trap. By default `eigh` uses the lower half and ignores the rest. Give it $\begin{bmatrix}0.9&0.5\\0.1&0.5\end{bmatrix}$, and it solves $\begin{bmatrix}0.9&0.1\\0.1&0.5\end{bmatrix}$ instead. The true eigenvalues are 1 and 0.4. It answers 0.476 and 0.924, with no warning. Check with `np.allclose(A, A.T)` first.
 
 **When is repetition still the right tool?** When the matrix is too large to store. Power iteration only needs a function that returns $Av$. If $A = X^TX$ for a table with a million columns, $A$ would have $10^{12}$ entries, but $X^T(Xv)$ needs only two cheap products.
+
+**Now go back once.** Sections 3 and 4 of lesson [2.8](../beginner/08-gradient-descent.md) use eigenvalues to say how large a learning rate may be and how many steps a problem needs. They were optional there. Read them now, and do exercises 2, 3 and 5. Lesson 2.21 builds on them.
 
 ## Exercises
 
