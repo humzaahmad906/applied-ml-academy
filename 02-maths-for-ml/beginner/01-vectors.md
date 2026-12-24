@@ -160,7 +160,9 @@ L2 prefers the first place, and L1 the second. The reason is the squaring. L2 pu
 
 So use **L2** when one large difference should count heavily, or when the space is physical. It is also the easiest to do algebra with, as the next lesson shows. Use **L1** when you do not want a single strange column to decide everything.
 
-### Going via somewhere else never helps
+### Going via somewhere else never helps (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 A direct trip is never longer than a trip with a stop on the way:
 
@@ -333,7 +335,7 @@ The size of the improvement depends on a rule we made up. What carries over is t
 
 **2. Find the mix.** Which weights turn $[1, 1]$ and $[1, -1]$ into $[5, 1]$? (Answer: 3 and 2.)
 
-**3. Skip or measure?** A query is 12 from a group's centre, and every member of the group is within 4 of the centre. Your best match so far is at distance 7. Must you look inside the group? What if the best so far is at 9? (Answer: every member is at least $12 - 4 = 8$ away. With 7, skip the group. With 9 you must look.)
+**3. Skip or measure? (optional, uses the part "Going via somewhere else never helps")** A query is 12 from a group's centre, and every member of the group is within 4 of the centre. Your best match so far is at distance 7. Must you look inside the group? What if the best so far is at 9? (Answer: every member is at least $12 - 4 = 8$ away. With 7, skip the group. With 9 you must look.)
 
 **4. In code.** Add an L1 option to `nearest`. Test it on the two places in section 4, where L1 and L2 must give different answers.
 
