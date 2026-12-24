@@ -1,6 +1,6 @@
 """The web page of lesson 7.10, with the assistant of Project 1 behind it.
 
-What was tried: login, one question and the log, through FastAPI's test client. Not tried: a real browser.
+What was tried: login, one question and the log, with the `copy` writer and requests from curl. Not tried: a real browser.
 
 python code/assistant_page.py invite ana                                          # a password, and its hash
 ASSISTANT_USERS=ana:<hash> python code/project_first_assistant/page.py serve --name best

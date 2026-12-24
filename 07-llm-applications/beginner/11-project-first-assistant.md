@@ -131,7 +131,7 @@ You see every failure, then a table. Each question landed in one of five boxes:
 
 Each share comes with its count and its range, and the same again for each tag. A tag with two questions tells you where to read, not how good you are.
 
-The run is saved in the folder `runs/`. You cannot overwrite it, so every try stays on record.
+The run is saved in the folder `code/project_first_assistant/runs/`. You cannot overwrite it, so every try stays on record.
 
 ## Step 5: One change at a time
 
