@@ -178,11 +178,11 @@ CREATE TABLE orders (
 | `NOT NULL` | there is a value | an empty text `''` |
 | `UNIQUE` | no value twice | many NULLs |
 | `CHECK` | a test on this row does not fail | a test that gives NULL |
-| `REFERENCES` | the parent row exists | a NULL, so guests are allowed |
+| `REFERENCES` | the row it points at, the **parent**, exists | a NULL, so guests are allowed |
 
 There are three traps here.
 
-**Foreign keys are off in SQLite.** You can write `REFERENCES`, and by default nothing is checked. You must run `PRAGMA foreign_keys = ON` for [each connection](https://sqlite.org/foreignkeys.html), and not in the middle of a transaction, where it has no effect and gives no error. Postgres and DuckDB always check.
+**Foreign keys are off in SQLite.** You can write `REFERENCES`, and by default nothing is checked. You must run `PRAGMA foreign_keys = ON`, a setting of SQLite, for [each connection](https://sqlite.org/foreignkeys.html), and not in the middle of a transaction, where it has no effect and gives no error. Postgres and DuckDB always check.
 
 **`CHECK` lets NULL pass.** A row is refused only when the test is false, not when it is unknown. SQLite's `date('05/01/2026')` returns NULL, because it cannot read that format. So:
 
@@ -209,9 +209,9 @@ SQLite does not make an index on the child column for you. An **index** is a sor
 
 Say order 100 has a stored total of 2900. Then the customer sends one of the two ferns back, and a program changes the quantity from 2 to 1. The items now add up to $1200 + 500 = 1700$, and the order still says 2900. This is the update anomaly again. So go through the options in this order:
 
-1. **Compute it in a query or a view.** Always right. Start here.
+1. **Compute it in a query or a view.** A **view** is a query saved in the database under a name. Always right. Start here.
 2. **Make it faster** with an index, if you have measured that it is slow.
-3. **Store it, with a plan.** Change the items and the total in one transaction (lesson [3.6](06-writing-and-transactions.md)), or let a trigger do it. And run a check every night that lists each order where the two differ.
+3. **Store it, with a plan.** Change the items and the total in one transaction (lesson [3.6](06-writing-and-transactions.md)), or let a **trigger** do it, a statement that the database runs by itself after each change. And run a check every night that lists each order where the two differ.
 
 One case looks the same but is different. The amount printed on an invoice is a fact in its own right: it is what we asked the customer to pay on that day. If the items change later, the invoice does not, so it is not a copy.
 
@@ -219,7 +219,7 @@ Reporting tables repeat facts on purpose, because they are read all day and writ
 
 ## 8. The lab: what can the database see?
 
-> Run it yourself: `python schema_lab.py` from the `code` folder
+> Run it yourself: `python code/schema_lab.py` (from the folder `03-data-engineering/`)
 
 **Part 1, dependencies.** The script tests six rules on the tiny sheet and then on the full shop with 5,000 orders. Look for a rule with no clashes on the tiny sheet and many on the full one. Before you run it, look at the sheet and guess which. (One is about prices. For the other, can two customers share a name?) For each rule that fails, the script prints the first clash. Decide if it shows a false rule or a bad row.
 

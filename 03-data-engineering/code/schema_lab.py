@@ -1,6 +1,6 @@
 """Lesson 3.7: dependencies, splitting a wide sheet, and strict tables against planted faults.
 
-Checked for errors; no results are quoted. Run from the code folder: python schema_lab.py
+Checked for errors; no results are quoted. Run: python code/schema_lab.py
 """
 import sqlite3
 from collections import Counter
