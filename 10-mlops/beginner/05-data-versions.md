@@ -218,8 +218,11 @@ git commit -m "Orders as of 28 March"
 dvc push
 ```
 
+Try it in a small Git repository of your own. The repository of this course ignores `data/`, and DVC refuses to write a pointer file that Git ignores.
+
 Line by line:
 
+- `dvc init` belongs in the top folder of the repository. In a folder below it, type [`dvc init --subdir`](https://doc.dvc.org/command-reference/init).
 - `dvc remote add -d` names a second storage place and makes it the default. A plain folder is enough.
 - `dvc add` copies the files into a cache inside the project, writes the pointer `data/orders.dvc`, and tells Git to ignore the data itself.
 - `dvc push` copies the cached files to the remote. **If you forget it, your colleague gets a pointer to a file that exists only on your laptop.** Git will not warn you.
