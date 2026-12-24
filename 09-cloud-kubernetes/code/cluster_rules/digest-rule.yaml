@@ -1,4 +1,5 @@
-# Lesson 9.36: a rule of your own. Parsed as YAML only; not applied to a cluster yet.
+# Lesson 9.36: a rule of your own. The expression was tried on four toy objects with a CEL library;
+# the file was not applied to a cluster yet.
 # Covers the four kinds that keep their pod under spec.template. A CronJob or a bare pod is not checked.
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
