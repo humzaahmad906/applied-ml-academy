@@ -139,6 +139,8 @@ So report the plain rate, and next to it the one of the two that fits the use. W
 
 ## 4. The range: 500 runs are not 500 facts
 
+> Optional, go deeper: the formula with ρ, from "How much less?" to the end of "More runs or more tasks?". Read the start of this section, and "Let the computer do it" at the end, in any case.
+
 You run 100 tasks 5 times each, and 70% of the runs pass (example numbers). How sure is the 70%?
 
 The quick way treats it as 500 independent results. The standard formula gives $1.96\sqrt{0.7 \times 0.3 / 500} = 0.040$, so plus or minus 4.0 points.
@@ -169,7 +171,7 @@ Now spend the same 500 runs on 500 *different* tasks, once each. All are indepen
 
 ### Let the computer do it: resample tasks
 
-You do not need to know $\rho$. The bootstrap from lesson 7.5 handles it, if you resample the right thing. Draw whole tasks, with all their runs, and never single runs:
+There is a way without any formula. The **bootstrap** draws as many tasks as you have, at random and with repeats, works out the score, and does this 10,000 times. The middle 95% of the scores is the range. It works if you resample the right thing. Draw whole tasks, with all their runs, and never single runs:
 
 ```python
 def suite_range(results, score, rounds=10_000, seed=0):
@@ -240,7 +242,7 @@ Now think about the top of such a leaderboard. If a test demands a detail that t
 
 ### Part 1: does the method find a known truth?
 
-With a real agent you never know the true rate, so we **simulate**. Each fake task gets a hidden pass rate from a fixed distribution with mean 0.7, spread so that runs of one task have a correlation of 0.5, as in section 4. Then each task is "run" five times by drawing random numbers. These are not agents. They test our arithmetic.
+With a real agent you never know the true rate, so we **simulate**. Each fake task gets a hidden pass rate from a fixed distribution with mean 0.7, spread so that runs of one task tend to agree (a correlation of 0.5). Then each task is "run" five times by drawing random numbers. These are not agents. They test our arithmetic.
 
 One evaluation has 40 tasks. The lab makes 400 such evaluations with a fixed seed, and asks two things.
 
@@ -280,11 +282,11 @@ Then run a second model, or a changed prompt, and compare them per task. If the 
 
 **2. The shortcut.** Two tasks, 4 runs each, with 4 and 0 passes. Work out pass^2 the right way, and with the pooled rate. (Answer: 1 and 0, so 0.5. The pooled rate is 0.5, and squared it gives 0.25.)
 
-**3. The design effect.** 50 tasks, 10 runs each, 80% pass, correlation 0.4. What is the range, and what would the quick way say? (Answer: the design effect is $1 + 9 \times 0.4 = 4.6$, so 500 runs are worth 109. The range is $1.96\sqrt{0.16/109} = 0.075$, or 7.5 points. The quick way says 3.5.)
+**3. The design effect (optional, section 4).** 50 tasks, 10 runs each, 80% pass, correlation 0.4. What is the range, and what would the quick way say? (Answer: the design effect is $1 + 9 \times 0.4 = 4.6$, so 500 runs are worth 109. The range is $1.96\sqrt{0.16/109} = 0.075$, or 7.5 points. The quick way says 3.5.)
 
 **4. Read a claim.** "Our agent solves 71% of the suite, up from 68%. 100 tasks, best of 3 runs." Name three problems. (Answer: best of 3 is pass@3, and it is not said whether the 68% was measured the same way. No range is given, and on 100 tasks a gap of 3 points is well inside the noise. Cost and limits are missing.)
 
-**5. Harder.** You can pay for 300 runs. Use `fake_suite` to compare 300 tasks x 1 run, 100 x 3 and 30 x 10. For each, repeat the evaluation 400 times and record how much the estimated rate varies. Which of the three can estimate pass^3 at all? (Answer: the rate varies least with 300 x 1 and most with 30 x 10. With correlation 0.5 the standard errors are about 2.6, 3.7 and 6.2 points. But one run per task says nothing about pass^3, so 100 x 3 is the smallest honest choice.)
+**5. Harder (optional, section 4).** You can pay for 300 runs. Use `fake_suite` to compare 300 tasks x 1 run, 100 x 3 and 30 x 10. For each, repeat the evaluation 400 times and record how much the estimated rate varies. Which of the three can estimate pass^3 at all? (Answer: the rate varies least with 300 x 1 and most with 30 x 10. With correlation 0.5 the standard errors are about 2.6, 3.7 and 6.2 points. But one run per task says nothing about pass^3, so 100 x 3 is the smallest honest choice.)
 
 ## Check yourself
 
