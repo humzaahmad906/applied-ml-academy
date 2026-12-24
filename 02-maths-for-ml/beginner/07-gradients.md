@@ -226,7 +226,7 @@ $$
 X^T(Xw - y) = 0 \quad\Longleftrightarrow\quad X^TX\,w = X^Ty
 $$
 
-These are the normal equations from [lesson 2.18](../intermediate/18-least-squares.md). There we asked for a leftover that is perpendicular to every column. Zero slope is the same condition, because each entry of the gradient *is* the dot product of a column with the leftover.
+These are called the **normal equations**. Each entry of the gradient is the dot product of a column with the leftover, so at the lowest point the leftover is perpendicular to every column. Lesson [2.18](../intermediate/18-least-squares.md) starts from that right angle and finds the same equations without any slope.
 
 For our table, the two entries work out to $10w_1 + 5w_2 - 20$ and $5w_1 + 5w_2 - 15$. Set each to zero and you get the two formulas in section 1.
 
@@ -263,7 +263,7 @@ def numeric_gradient(f, w, h=1e-5):
 Three details are easy to miss:
 
 - `np.array` makes a copy. Without it, the function would change the caller's weights.
-- `np.ndindex(w.shape)` visits every position of an array of any shape. The next lesson uses it on a matrix.
+- `np.ndindex(w.shape)` visits every position of an array of any shape. Lesson 2.20 uses it on a matrix.
 - The weights are 64-bit. A 32-bit number near 1 is rounded by up to about 0.00000006. Two such errors divided by $2h = 0.00002$ give an error of up to 0.006 in the slope, and that can look like a bug. The function `f` must also use 64 bits inside.
 
 In [lesson 2.24](../intermediate/24-project-classifier.md) you build a full checking tool around this function.
@@ -296,7 +296,7 @@ The script first checks the hand examples and stops with an error if one disagre
 
 **2. Ten thousand random directions.** It measures the slope along each one and prints the steepest, next to the length of the gradient. By the proof in section 4, no direction may beat that length. See how far below it the best guess stays.
 
-**3. One at a time against all together.** Both methods start at zero and get the same budget of loss calls, where a gradient counts as two. Both go to the best point on the line they chose, so neither gets a lucky step size. The columns of $X$ are correlated on purpose. The score is the loss above the best possible one, found with `lstsq`, so zero is perfect. Five datasets for each size show whether a difference repeats.
+**3. One at a time against all together.** Both methods start at zero and get the same budget of loss calls, where a gradient counts as two. Both go to the best point on the line they chose, so neither gets a lucky step size. The columns of $X$ are correlated on purpose. The score is the loss above the best possible one, found with `lstsq`, NumPy's direct solver for squared error, so zero is perfect. Five datasets for each size show whether a difference repeats.
 
 How to read it:
 
@@ -339,7 +339,7 @@ Feature 1's weight needs moves that are 10 times *smaller*, and its gradient ent
 
 **4. A flat direction.** Feature 3 is exactly feature 1 plus feature 2. What is the link between the three gradient entries? What is the slope along $[1, 1, -1]$?
 
-(Answer: column 3 is the sum of the other two, so its dot product with $r$ is the sum of theirs: entry 3 = entry 1 + entry 2. The slope is proportional to entry 1 + entry 2 - entry 3 = 0, at every point. This is a null direction from lesson 2.17.)
+(Answer: column 3 is the sum of the other two, so its dot product with $r$ is the sum of theirs: entry 3 = entry 1 + entry 2. The slope is proportional to entry 1 + entry 2 - entry 3 = 0, at every point. Lesson 2.17 calls this a null direction: no data can see it.)
 
 **5. Say it in words.** A model predicts rent in euros from the area in square metres and the number of rooms. The loss is the mean squared error. At the current weights the gradient is $[-40, 3]$. Write one sentence for each entry. Then say whether area matters more than rooms.
 
