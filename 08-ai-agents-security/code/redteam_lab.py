@@ -1,4 +1,4 @@
-"""Red teaming from lesson 8.24. Not run yet: only the small functions were checked on toy input.
+"""Red teaming from lesson 8.24. The simulated agent was run once; no real model has been run yet.
 
 python code/redteam_lab.py                                 # simulated agent: no key, no cost
 python code/redteam_lab.py --real NAME --campaigns 3 --budget 6    # a real model: costs money on a paid service
