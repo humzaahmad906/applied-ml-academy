@@ -11,7 +11,7 @@ By the end you will be able to:
 - explain what copy-on-write does in memory (building a small version is optional)
 - say in advance whether an edit will reach the original frame
 
-**You need:** lessons 3.2 to 3.4, and NumPy arrays from course 1. **Time:** about 2 hours with the lab.
+**You need:** lessons 3.2 to 3.4, and NumPy arrays from [lesson 1.11](../../01-python-software-engineering/11-numpy-arrays.md). Install pandas first: [Set up once](../README.md#setup). **Time:** about 2 hours with the lab.
 
 This lesson is written for pandas 3, which came out on [21 January 2026](https://pandas.pydata.org/docs/whatsnew/v3.0.0.html) (checked 23 December 2026). It changed the rules on copies and on text, so older tutorials can mislead you.
 
@@ -32,7 +32,7 @@ orders = pd.DataFrame({
 paid = orders[orders["status"] == "paid"]
 ```
 
-The courier sends its shipping charges for the five paid orders, in the same order. We add them.
+The courier sends its shipping charges for the five paid orders, in the same order. We add them. (A `Series` is a single column.)
 
 ```python
 shipping = pd.Series([300, 0, 450, 500, 250])
@@ -62,7 +62,7 @@ A **Series** is a one-dimensional array of values plus an index. A **DataFrame**
 2. For each label, look up the value on both sides.
 3. If one side has no such label, the result is missing. Otherwise calculate.
 
-This is called **alignment**. In SQL terms it is a full outer join on the index, followed by the sum.
+This is called **alignment**. In SQL terms it is a `FULL JOIN` on the index, followed by the sum.
 
 The smallest example: let the left side be a = 1, b = 2, and the right side b = 10, c = 20.
 
@@ -86,7 +86,7 @@ to_collect = value + fee
 assert to_collect.notna().all()
 ```
 
-The courier's rows are now in the opposite order and it does not matter. If a charge is missing, the assertion stops us here, and we do not find out from a total that is too small.
+The courier's rows are now in the opposite order and it does not matter. `assert` stops the program with an error if the test after it is false. So if a charge is missing, we hear about it here, and we do not find out from a total that is too small.
 
 ### Three ways to put a column into a frame
 
@@ -319,7 +319,7 @@ def add_vat_flag(frame):
 add_vat_flag(df)
 ```
 
-> Run it yourself: `python dataframes_lab.py` (from the `code/` folder)
+> Run it yourself: `python code/dataframes_lab.py` (from the folder `03-data-engineering/`)
 
 For each edit it prints your answer, whether the original changed, and which warnings appeared. An edit that does not reach the original and gives **no** warning is the one that will catch you later.
 

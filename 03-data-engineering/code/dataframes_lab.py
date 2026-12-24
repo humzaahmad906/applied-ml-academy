@@ -4,8 +4,8 @@ Part 1 checks two small models of pandas (label matching and copy-on-write).
 Part 2 performs six edits and reports which ones reach the original frame.
 Part 3 adds two columns by position label and by order_id on a larger shop.
 
-Needs pandas 3 and shop_data.py. Run from the code/ folder:
-    python dataframes_lab.py
+Needs pandas 3 and shop_data.py. Run:
+    python code/dataframes_lab.py
 """
 
 import warnings
