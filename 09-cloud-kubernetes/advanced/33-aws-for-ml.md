@@ -14,6 +14,8 @@ By the end you will be able to:
 
 **You need:** [9.10](../beginner/10-identity.md) for roles, [9.16](../intermediate/16-queues-and-functions.md) for events and functions, [9.28](28-cloud-bills.md) for sums and [9.32](32-choosing.md). For another cloud, read [9.34 (Azure)](34-azure-for-ml.md) or [9.35 (Google Cloud)](35-google-cloud-for-ml.md) instead. **Time:** about 4 hours with the lab.
 
+> Read this lesson only if AWS is your cloud. The next two build the same system on Azure and on Google Cloud.
+
 **What was tested and what was not.** The code in [`code/aws_tour/`](../code/aws_tour/) was tried on a laptop, with stand-ins for the bucket, the model and the table. The template was **never deployed**. Read the plan before you run it. Facts and prices were read on the linked pages and in AWS's [public price files](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/price-changes.html) on 23 December 2026, for Virginia (`us-east-1`).
 
 ## 1. Money, accounts and the command line
@@ -110,7 +112,7 @@ answer = bedrock.converse(
 print(answer["output"]["message"]["content"][0]["text"], answer["usage"])
 ```
 
-There is no key in this code. Your login or role signs the request, as with a bucket. Install the package with `pip install "boto3[crt]"`: without the part in brackets, Python [cannot use](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/credentials.html) the credentials from `aws login`.
+There is no key in this code. Your login or role signs the request, as with a bucket. Install the package with `uv pip install "boto3[crt]"`: without the part in brackets, Python [cannot use](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/credentials.html) the credentials from `aws login`.
 
 Look at the name of the model. `amazon.nova-2-lite-v1:0` is the model. With `us.` in front, it is an **inference profile**: a door that sends your request to one of several regions. The [model's page](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html) says that from Virginia it cannot be called without such a door. There are [two kinds](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html):
 
@@ -226,6 +228,8 @@ Step Functions has [two types](https://docs.aws.amazon.com/step-functions/latest
 
 ## 6. The build: from a file to a table
 
+> **No cloud account?** The part "Rehearse for free" runs the real functions on your computer. Read the rest.
+
 ![A file makes an event, the event starts a workflow that reads, scores and saves each ticket](../images/aws-flow.svg)
 
 The folder has four files:
@@ -321,7 +325,7 @@ We use **CloudFormation**, AWS's own tool for what lesson 9.11 did with Terrafor
 ```bash
 export CODE=aws-tour-code-${ACCOUNT}
 aws s3 mb s3://${CODE}
-aws cloudformation package --template-file template.yaml --s3-bucket ${CODE} \
+aws cloudformation package --template-file code/aws_tour/template.yaml --s3-bucket ${CODE} \
   --output-template-file packed.yaml
 
 # The plan. The command prints a second command that shows it
