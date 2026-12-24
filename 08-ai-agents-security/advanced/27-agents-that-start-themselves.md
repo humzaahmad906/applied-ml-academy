@@ -16,7 +16,7 @@ By the end you will be able to:
 - set limits that hold when nobody is watching, and hand the work back cleanly
 - test five days of behaviour in a second, with a fake clock
 
-**You need:** lessons [8.2](../beginner/02-the-agent-loop.md), [8.12](../intermediate/12-memory.md) and [8.14](../intermediate/14-surviving-a-crash.md). We use one idea from [8.21](../intermediate/21-permissions-and-approval.md), and explain it here. **Time:** about 2 hours with the lab.
+**You need:** lessons [8.2](../beginner/02-the-agent-loop.md), [8.12](../intermediate/12-memory.md), [8.14](../intermediate/14-surviving-a-crash.md) and [8.21](../intermediate/21-permissions-and-approval.md). **Time:** about 2 hours with the lab.
 
 The code is [`code/proactive_agent.py`](../code/proactive_agent.py). By default, a small script plays the model.
 
@@ -156,9 +156,9 @@ In a chat, a person sees every answer. Here nobody does. So the limits go into c
 - **Once per subject and kind.** The table's primary key does this. "B13 is late" is said once. If its kind changes, that is news.
 - **Model calls.** Each goal has its own budget.
 
-**What may it do besides talking?** Start with nothing. Our agent changes only its own tables. The next level is to *prepare*: write the message to the customer, and let the owner press send. Acting alone comes last, and only for actions that can be undone cheaply. Lesson 8.21 has the sum for that.
+**What may it do besides talking?** Start with nothing. Our agent changes only its own tables. The next step is to *prepare*: write the message to the customer, and let the owner press send. Acting alone comes last, and only for actions that can be undone cheaply. Lesson 8.21 has the sum for that.
 
-**Whose rights does it use?** In 8.21, an agent acts with the rights of the person who asks. Here nobody asks. Do not solve this with an administrator's key. Give the goal its own identity, with the few rights that this job needs: here, reading bookings and notes.
+**Whose rights does it use?** In 8.21, an agent acts with the rights of the person who asks. Here nobody asks. Do not solve this with an administrator's key. Give the goal its own identity (lesson [8.22](../intermediate/22-whose-key-is-it.md)), with the few rights that this job needs: here, reading bookings and notes.
 
 **What does it get to see?** A helper that watches a mailbox or a screen sees other people too, who agreed to nothing. Collect only what the goal needs, and let the owner read and delete what was stored, as in 8.12.
 
