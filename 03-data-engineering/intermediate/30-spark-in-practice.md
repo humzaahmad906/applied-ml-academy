@@ -133,7 +133,7 @@ def in_week(day):
 orders.where(in_week("ordered_on"))
 ```
 
-The answer is the same. But Spark cannot look inside `in_week`. So it reads all 365 folders, sends the values to a Python process, and gets back true or false.
+The answer is the same. But Spark cannot look inside `in_week`. So it reads all 365 folders, sends the values to a Python process, and gets back true or false. (The documentation does not say this about folders. We took it from [Spark's source code](https://github.com/apache/spark/blob/master/sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/PruneFileSourcePartitions.scala), which leaves Python UDFs out when it chooses the folders.)
 
 Since version 4.2, Spark uses Arrow (lesson 3.28) by default to carry values to a UDF and back ([documentation of `udf`](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.udf.html)). That makes the trip cheaper, but it does not open the box.
 
@@ -177,7 +177,7 @@ Dynamic mode has its own gap. Suppose every order of 9 January was cancelled aft
 
 While a program runs, Spark serves a page at `http://<driver>:4040`. After the program ends it is gone, unless your team runs a history server. Four questions are enough to start. The [web UI guide](https://spark.apache.org/docs/latest/web-ui.html) describes every tab.
 
-**1. Which stage took longest?** Open **Jobs**, click the longest job, and look at the duration in its list of stages. Work on that stage only.
+**1. Which stage took longest?** Open **Jobs**, click the longest job, and look at the duration in its list of stages. Work on that stage only. One action can show up as several jobs, for example with an extra one for a broadcast table. The **SQL** tab lists which jobs belong to one query.
 
 **2. Is the slowest task far from the median?** Click the stage. The table of summary metrics has a row for duration, with columns from the smallest value over the median to the largest. If the largest is close to the median, the work is spread evenly: read less, or use more cores. If it is many times the median, you have skew, and more cores will not help.
 
@@ -185,7 +185,7 @@ While a program runs, Spark serves a page at `http://<driver>:4040`. After the p
 
 **4. Is there spill?** When a task has too little memory for its part, it writes some of it to disk and reads it back. This is **spill**. The stage page shows it as "Shuffle spill (disk)". A lot of spill means that the parts are too large for the memory: make more and smaller parts, or drop columns earlier.
 
-Two more tabs are useful. **SQL** shows the plan as a picture, with the output rows of many steps, which can replace a `count()`. If the **same** read shows up under many queries, you have found the problem of section 2. **Storage** lists what is in the cache.
+Two tabs help further. **SQL** also shows the plan as a picture, with the output rows of many steps, which can replace a `count()`. If the **same** read shows up under many queries, you have found the problem of section 2. **Storage** lists what is in the cache.
 
 ## 8. Build it
 
