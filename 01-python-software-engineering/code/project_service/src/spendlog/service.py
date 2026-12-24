@@ -10,7 +10,7 @@ import re
 import secrets
 import time
 import uuid
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from datetime import date
 from typing import Annotated
@@ -104,7 +104,7 @@ def create_app(settings: ServiceSettings) -> FastAPI:
     store = (DbStore if settings.store == "sqlite" else Store)(settings.data_file)
 
     @asynccontextmanager
-    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
         logger.info("started with %d entries", store.open())  # a broken file stops the start
         yield
 
