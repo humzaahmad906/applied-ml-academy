@@ -1,6 +1,6 @@
 # 4.20 Trend, Season and the Naive Forecast
 
-Part 3 is about predicting over time: how many bikes will be rented next week, how much stock a shop needs next month. The rows now have an order, and the order carries information. That changes how we test, what we look for, and what counts as a baseline.
+The next seven lessons are about predicting over time: how many bikes will be rented next week, how much stock a shop needs next month. The rows now have an order, and the order carries information. That changes how we test, what we look for, and what counts as a baseline.
 
 By the end you will be able to:
 
@@ -332,7 +332,7 @@ Was STL run on the whole series, or again at each forecast date with only the da
 - Order carries information. Train on the past and test on later days. A random split measures how well you fill gaps.
 - If the swings grow with the level, take logs.
 - Autocorrelation says how alike days are that lie $k$ steps apart. Copying from $k$ steps back beats the mean only when it is above 0.5.
-- Naive, seasonal naive and drift each fit one kind of world. They are the numbers to beat in the rest of part 3.
+- Naive, seasonal naive and drift each fit one kind of world. They are the numbers to beat in the next lessons.
 - A centred average contains the future. Use it to look, never as a feature.
 
 **Next: [4.21 Testing a Forecast](21-testing-a-forecast.md).** We tried 13 start days and took a mean. How many do we need, how far ahead should each one look, and what does "better than naive" really mean?
