@@ -1,6 +1,6 @@
 # 7.3 Reliable Output from an LLM
 
-In the last lesson a person read the replies. Now a program reads them. You ask the model for JSON, your code loads it, and the booking goes into the database. It works all morning. Then one reply starts with "Here is the JSON you asked for:" and the program stops.
+In lesson 7.1 a person read the replies. Now a program reads them. You ask the model for JSON, your code loads it, and the booking goes into the database. It works all morning. Then one reply starts with "Here is the JSON you asked for:" and the program stops.
 
 Say this happens **one time in fifty**. (An example, not a measured rate.) This lesson shows why that is a lot, and builds a decoder that *cannot* write the wrong format. Then it asks the harder question: is the reply right, or only tidy?
 
@@ -9,10 +9,10 @@ By the end you will be able to:
 - work out by hand what temperature and top-p do to the next token
 - write a schema, and check a reply against it
 - say when a retry helps and when it wastes money
-- build constrained decoding from scratch
+- explain how constrained decoding works (building it from scratch is optional)
 - count valid replies and correct replies apart, and explain why they differ
 
-**You need:** lesson 7.1 and basic Python. **Time:** about 2 hours, plus the lab.
+**You need:** lessons 7.1 and 7.2, and basic Python. **Time:** about 2 hours, plus the lab.
 
 The code is in [`code/structured_output_lab.py`](../code/structured_output_lab.py). The experiment has not been run yet, so this lesson gives no scores. Every number below is worked by hand, is a setting we chose, or is a labelled example.
 
@@ -177,7 +177,9 @@ After the block, only scores 2 and 1 are left: $e^2 / (e^2 + e^1) = 7.389 / 10.1
 
 The model was about to write `"4"`, a string, which our schema rejects. Now it writes `4`. Notice also what did *not* change. `4` was 2.7 times as likely as `null` before, and it still is. **The block removes options. It adds no knowledge.**
 
-### A small grammar
+### A small grammar (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 A **grammar** is a set of rules that says which texts are allowed. Ours is a row of slots. Each slot lists the strings that may go there:
 
@@ -212,7 +214,9 @@ A place is written as (slot, string, letters used). If the next letter matches, 
 - Read `40` instead. After `4` we need a comma and find `0`. No places are left, so the token `40` is blocked.
 - Read `1`. Now there are 11 places: the start of the next slot (the number was 1), and one letter into each of 10 to 19.
 
-### Letters are not tokens
+### Letters are not tokens (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 The model does not write letters. It writes tokens, and a token can be `4`, or `null`, or `1,` with a comma attached. One token can finish a slot and begin the next one.
 
@@ -241,7 +245,7 @@ There is one gap. If the token limit is too low, the reply is cut off, and half 
 
 ### The real tools
 
-Real JSON has lists inside objects inside lists, so real tools use a fuller kind of grammar. [Willard and Louf (2023)](https://arxiv.org/abs/2307.09702) describe the version behind the Outlines library, and [XGrammar](https://arxiv.org/abs/2411.15100) makes it fast for nested formats.
+Real JSON has lists inside objects inside lists, so real tools use a fuller **grammar**, a set of rules that says which texts are allowed. [Willard and Louf (2023)](https://arxiv.org/abs/2307.09702) describe the version behind the Outlines library, and [XGrammar](https://arxiv.org/abs/2411.15100) makes it fast for nested formats.
 
 On your own server, [vLLM accepts a schema with the request](https://docs.vllm.ai/en/latest/features/structured_outputs.html):
 
@@ -338,7 +342,7 @@ If a range includes zero, you cannot tell the two methods apart.
 
 **2. Top-p by hand.** The chances are 0.5, 0.3, 0.15 and 0.05, and $p = 0.75$. Which tokens stay, and with what chances? (Answer: the first two, because $0.5 + 0.3 = 0.8$. They become 0.625 and 0.375.)
 
-**3. Follow the letters.** You are at the start of the days slot. Is the token `30,` allowed? And `31`? And `nul`? (Answer: yes, it finishes the slot and starts the next. No, after `3` only `0` or a comma fits. Yes, because `null` can still be completed.)
+**3. Follow the letters (optional, section 5).** You are at the start of the days slot. Is the token `30,` allowed? And `31`? And `nul`? (Answer: yes, it finishes the slot and starts the next. No, after `3` only `0` or a comma fits. Yes, because `null` can still be completed.)
 
 **4. The block cannot see ahead.** The model picks between two first tokens, A (0.6) and B (0.4). After A, it would finish in a legal way 1% of the time. After B, 90%. Both are legal so far. If you sampled freely and kept only the legal replies, how often would they start with B? How often does constrained decoding start with B? (Answer: legal replies come from A with chance $0.6 \times 0.01 = 0.006$ and from B with $0.4 \times 0.9 = 0.36$, so B starts $0.36 / 0.366 = 98\%$ of them. Constrained decoding starts with B only 40% of the time, because the block checks what is legal now, not what is likely later.)
 
