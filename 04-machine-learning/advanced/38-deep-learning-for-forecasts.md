@@ -9,6 +9,7 @@ By the end you will be able to:
 - cut many series into training windows without a leak, and say how much evidence they hold
 - explain N-BEATS, N-HiTS, PatchTST and the Temporal Fusion Transformer by the problem each one solves
 - feed a network the things you know about the future, and only those
+- say how a pretrained forecaster cuts a series into tokens
 - test a pretrained forecaster on data that it cannot have seen
 - say when boosting or a naive forecast is the better choice
 
@@ -113,6 +114,10 @@ return self.head(torch.cat([self.encoder(tokens).flatten(1), plan], dim=1))
 
 `embed` turns 7 numbers into a vector. `position` is needed because attention itself does not know the order of its tokens.
 
+![A series of 56 days is cut into 8 patches of 7 days, each patch becomes one token, attention compares the 8 tokens, and a head writes 28 days at once](../images/patches-to-tokens.svg)
+
+The cut happens before the network: attention compares 8 weeks and never sees a single day.
+
 The second idea of the paper is called **channel independence**. If you have 20 series, do not put all 20 values of a day into one token. Pass each series through the same network alone. That is the shared model again. It cannot use the fact that shop A leads shop B by a day. In return, it has fewer ways to find links that are only chance.
 
 The authors also compared their model with the linear one of section 3, and report that it wins in general.
@@ -143,6 +148,10 @@ PatchTST and plain N-BEATS have no place for such columns. The **Temporal Fusion
 4. **Quantiles as outputs**, for example 0.1, 0.5 and 0.9, trained with the quantile loss of lesson 4.25.
 
 **The weights by hand.** Three columns get the scores 2, 0 and 0. Then $e^2 = 7.389$ and $e^0 = 1$, the sum is 9.389, and the weights are $7.389/9.389 = 0.787$, 0.107 and 0.107. The first column does most of the work for this day.
+
+![The Temporal Fusion Transformer: three kinds of columns enter separately, are weighted, pass a recurrent layer and attention, and leave as three quantiles](../images/tft.svg)
+
+The column that is seen only afterwards has no arrow into the future: that is the leak which the design prevents.
 
 These weights are handy for finding mistakes. If "visitors" gets a huge weight, look for a leak. But they are not causes. If two columns carry the same information, the weight can land on either of them. To ask what an offer *does*, you need [lesson 4.27](../intermediate/27-predicting-is-not-changing.md) and those after it.
 
@@ -226,11 +235,36 @@ forecast = pipeline.predict_df(table, future_df=next_offers, prediction_length=2
 
 This follows the project's own example and has not been run. Try such a model early on a new problem, because it needs no training. It can also forecast a shop that opened last month.
 
+### How a pretrained forecaster is built
+
+A language model predicts the next word. A series has no words. What is the token?
+
+**First answer: a value is a word.** [Chronos](https://arxiv.org/abs/2403.07815) (2024) divides the series by its mean and sorts each value into one of a fixed list of bins. The number of the bin is the token. A language model then writes bin after bin. *By hand:* the mean is 50 and the value 60, so the scaled value is $60/50 = 1.2$. With example bins that are 0.2 wide and start at 0, that is bin 6, counted from 0. It holds 1.2 to 1.4. The cost: 28 days are 28 steps, and every step builds on the last one, so errors can add up.
+
+**Second answer: a patch is a word.** [TimesFM](https://arxiv.org/abs/2310.10688) (2023) turns 32 values into one token, as in section 5, and each output token becomes 128 values. *By hand:* 512 days are $512/32 = 16$ tokens, and a horizon of 28 needs one step, not 28.
+
+In the picture, a residual block is a small network with a shortcut around it, and here it turns 32 numbers into one vector. *Causal* means that a patch sees only itself and the patches before it. "PE" is the position, "SA" is attention ([lesson 6.6](../../06-llms-from-scratch/beginner/06-attention-by-hand.md)) and "FFN" is a small fully connected network.
+
+![TimesFM: patches of 32 values pass through a residual block, get a position, go through a stack of causal attention layers, and each output token is turned into the next 128 values](../images/timesfm-figure-1.png)
+<sub>Picture: [Figure 1 of "A decoder-only foundation model for time-series forecasting"](https://arxiv.org/abs/2310.10688) by Das et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Unchanged.</sub>
+
+Read it from the bottom: patches go in, and at every place the model writes the next 128 values.
+
+**All at once.** [Chronos-Bolt](https://github.com/amazon-science/chronos-forecasting) (2024) reads patches too, and writes many days directly. In [Chronos-2](https://arxiv.org/abs/2510.15821) (2025) and Chronos-3, the future patches stand behind the past as empty places, and one pass fills them all.
+
+**Other series and plans.** Each layer of Chronos-2 looks along the time, and then across the series of one group at the same moment. A plan is one more row in the group, and its future is known. [TimesFM-3](https://research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting/) (August 2026) also has this second attention and fills the future in one pass. This is the opposite of the channel independence of section 5. It can use the fact that shop A leads shop B, but more series cost more attention. The [weights of TimesFM-3](https://huggingface.co/google/timesfm-3.0-pytorch) are for non-commercial use only (checked 2026-12-25).
+
+![Four pretrained forecasters in the same drawing: Chronos writes one value at a time, TimesFM one patch at a time, and Chronos-2, Chronos-3 and TimesFM-3 look across series and fill the whole future at once](../images/four-forecasters.svg)
+
+Go down the columns: tokens became patches, attention across series was added, and the loop at the end disappeared.
+
+Read a new model with four questions: what is a token, how does it look along time, how does it look across series, and does it write step by step or at once?
+
 **Where did the training data end?** The [model page](https://huggingface.co/amazon/chronos-3-small) answers clearly. It stops on 15 January 2025, and it includes parts of the Electricity dataset. That is the UCI file which this course uses. So **our electricity data cannot test Chronos-3 honestly.**
 
 [A study of leakage in these models](https://arxiv.org/html/2510.13654v3) adds a second kind. Suppose the training data contains other series from the same months as your test. If a shock such as COVID-19 moved them all, the model has met your test period without seeing your series. The authors' advice is simple: test only on days *after* the training cut-off of every model you compare.
 
-**Low error is not the same as useful.** A [benchmark from December 2026](https://arxiv.org/abs/2612.07139) tested eight pretrained models on 54 tasks from 2026, after their release. Their quantile loss was roughly half that of seasonal naive, a clear win. The authors then asked whether a forecast could be *used*: does it respect known rules (no negative counts, parts that add up to the total), and does it get the decision right, such as "will we cross this limit?" By that measure, five of the models passed in 15 to 21% of cases as delivered, and seasonal naive in 21%. Rounding, clipping and making the parts add up raised the five to 33 to 41%. This is one new paper with its own definition of "usable", but the advice is cheap: clean up the forecast, and score the decision.
+**Low error is not the same as useful.** A [benchmark from December 2026](https://arxiv.org/abs/2612.07139) tested eight pretrained models on 54 tasks from 2026, after their release. Their quantile loss was roughly half that of seasonal naive, a clear win. Could a forecast also be *used*: does it respect known rules (no negative counts, parts that add up to the total), and does it get the decision right, such as "will we cross this limit?" By that measure, five of the models passed in 15 to 21% of cases as delivered, and seasonal naive in 21%. Rounding, clipping and making the parts add up raised the five to 33 to 41%. This is one paper with its own definition, but the advice is cheap: clean up the forecast, and score the decision.
 
 ## 10. Which one?
 
@@ -284,8 +318,9 @@ When its training data ended, whether the dataset was in it, and whether other s
 - N-BEATS explains a part and passes on the rest. N-HiTS forecasts slow parts coarsely. PatchTST uses pieces of the series as tokens. TFT is built around plans and fixed columns.
 - Known future inputs can matter more than the design. Only give the model what you knew at the origin.
 - Always include seasonal naive, a linear layer and boosting. For a pretrained model, test on days after its training data ended.
+- Pretrained forecasters differ in four things: the token, attention along time, attention across series, and one step or many.
 
-**Next: [4.39 Reviewing the Work of Others](39-reviewing-the-work-of-others.md).** You can choose and test a method of your own. A senior spends as much time on the work of others: their tables, their numbers and their decisions.
+**Next: [4.NEW-1 Tables Without Training](NEW-1-tables-without-training.md).** The forecasters of section 9 were trained once and then used on any series. The same idea now works for ordinary tables.
 
 ## Further reading
 
