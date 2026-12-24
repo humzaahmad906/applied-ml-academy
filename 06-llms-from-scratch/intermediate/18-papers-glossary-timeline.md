@@ -82,16 +82,21 @@ So pass 2 supports a narrow claim: a large trained T5 can be converted cheaply, 
 | Chinchilla rule | For fixed compute, grow model and data together | [6.21](21-scaling-laws.md) |
 | Contamination | Test text inside the training data | [6.20](20-evaluating-base-models.md) |
 | Continuous batching | New requests join a running batch | [7.18](../../07-llm-applications/intermediate/18-serving-and-cost.md) |
+| Cross-attention | Queries from one text, keys and values from another | [6.23](23-encoders.md) |
 | DDP | Every GPU has the whole model and a part of the batch | [6.24](24-many-gpus.md) |
+| Diffusion language model | Repairs a block of blanks in a few passes | [NEW-2](../advanced/NEW-2-diffusion-language-models.md) |
 | Distillation | A small model learns from the outputs of a larger one | [6.26](26-distillation.md) |
 | FlashAttention | Exact attention without storing the full score matrix | [6.15](15-fast-attention.md) |
 | FLOP | One addition or multiplication of decimal numbers | [6.9](../beginner/09-flops-and-memory.md) |
 | FSDP, ZeRO | Each GPU stores only a part of the training state | [6.24](24-many-gpus.md) |
 | GQA, MQA | Several query heads share key and value heads | [6.17](17-smaller-attention.md) |
 | GRPO | Reinforcement learning with the group average as baseline | [7.35](../../07-llm-applications/advanced/35-grpo.md) |
+| Hybrid | A few attention layers among many layers with a fixed-size state | [6.35](../advanced/35-hybrids.md) |
 | KL divergence | How far one distribution is from another | lesson 2.22 |
 | KV cache | Stored keys and values of earlier tokens | [6.12](../beginner/12-kv-cache.md) |
+| LatentMoE | Experts work on a smaller copy of the token | [6.33](../advanced/33-mixture-of-experts.md) |
 | Logits | Raw scores before the softmax | [6.4](../beginner/04-neural-next-token.md) |
+| Loop transformer | Runs the same middle layers more than once | [NEW-3](../advanced/NEW-3-open-models-side-by-side.md) |
 | LoRA | Trains a small low-rank change to frozen weights | [7.30](../../07-llm-applications/advanced/30-lora.md) |
 | LSTM | Recurrent network with gates that protect its memory | [6.34](../advanced/34-recurrent-networks.md) |
 | MFU | Share of the peak speed that training really uses | [6.9](../beginner/09-flops-and-memory.md) |
@@ -100,15 +105,18 @@ So pass 2 supports a narrow claim: a large trained T5 can be converted cheaply, 
 | MLA | Stores a small compressed vector in place of keys and values | [6.17](17-smaller-attention.md) |
 | Mixture of experts | Each token uses only a few of many feed-forward parts | [6.33](../advanced/33-mixture-of-experts.md) |
 | Multi-token prediction | Also trains the model on tokens further ahead | [6.30](30-speculative-decoding.md) |
+| N-gram memory | A table looked up by the last two or three tokens | [NEW-3](../advanced/NEW-3-open-models-side-by-side.md) |
 | ORM, PRM | Reward for the final answer, or for every step | [6.38](../advanced/38-reasoning-models.md) |
 | Paged attention | Keeps the KV cache in small blocks, like computer memory | [6.29](29-serving-internals.md) |
 | Perplexity | $e$ to the power of the loss per token | [6.2](../beginner/02-bigram-model.md) |
 | Prefill, decode | Reading the prompt, then writing token by token | [6.29](29-serving-internals.md) |
+| QK-norm | Normalises queries and keys before they are compared | [NEW-1](NEW-1-what-changed-since-gpt-2.md) |
 | Residual stream | The vector that every layer reads and adds to | [6.8](../beginner/08-transformer-block.md) |
 | Reward model | Predicts which answer people prefer | [6.25](25-post-training-theory.md) |
 | RLVR | Reinforcement learning with rewards that code can check | [6.38](../advanced/38-reasoning-models.md) |
 | RMSNorm | Divides a vector by its root mean square | [6.8](../beginner/08-transformer-block.md) |
 | RoPE | Encodes positions by rotating queries and keys | [6.7](../beginner/07-heads-and-rope.md) |
+| Sandwich norm | A norm before and after each part of the block | [NEW-1](NEW-1-what-changed-since-gpt-2.md) |
 | Self-consistency | Many chains, then a vote | [6.38](../advanced/38-reasoning-models.md) |
 | Speculative decoding | A small model proposes tokens, the large one checks them | [6.30](30-speculative-decoding.md) |
 | State space model | Carries a fixed-size state along the text | [6.35](../advanced/35-hybrids.md) |
@@ -117,7 +125,7 @@ So pass 2 supports a narrow claim: a large trained T5 can be converted cheaply, 
 
 ## 4. Timeline
 
-Read it as a chain: each entry answers a problem that the earlier ones left open. Dates are the first arXiv version, or the month the model page was created. All links were checked on 23 December 2026.
+Read it as a chain: each entry answers a problem that the earlier ones left open. Dates are the first arXiv version, or the month the model page was created. All links were checked on 23 or 25 December 2026.
 
 | Date | Work | Problem it answered | Lesson |
 |---|---|---|---|
@@ -133,6 +141,7 @@ Read it as a chain: each entry answers a problem that the earlier ones left open
 | Jan 2020 | [Scaling laws](https://arxiv.org/abs/2001.08361) (Kaplan) | How large should the next model be? | 6.21 |
 | May 2020 | [GPT-3](https://arxiv.org/abs/2005.14165) (Brown) | Every task needed its own training | 6.20 |
 | Jun 2020 | [Linear attention](https://arxiv.org/abs/2006.16236) (Katharopoulos) | The cost of attention grows with length squared | 6.35 |
+| Oct 2020 | [QK-norm](https://arxiv.org/abs/2010.04245) (Henry) | Attention scores grow without limit | NEW-1 |
 | Apr 2021 | [RoPE](https://arxiv.org/abs/2104.09864) (Su) | Scores should depend on distance | 6.7 |
 | Jan 2022 | [Chain of thought](https://arxiv.org/abs/2201.11903) (Wei) | One pass is not enough for several steps | 6.38 |
 | Mar 2022 | [InstructGPT](https://arxiv.org/abs/2203.02155) (Ouyang) | A base model does not follow instructions | 6.25 |
@@ -149,8 +158,14 @@ Read it as a chain: each entry answers a problem that the earlier ones left open
 | Sep 2024 | [o1](https://openai.com/index/learning-to-reason-with-llms/) (OpenAI post) | Written steps were prompted, not trained at scale | 6.38 |
 | Dec 2024 | [DeepSeek-V3](https://arxiv.org/abs/2412.19437) | Training a very large model at a lower cost | 6.33, 6.30 |
 | Jan 2025 | [DeepSeek-R1](https://arxiv.org/abs/2501.12948) | An open recipe for reasoning | 6.38 |
+| Feb 2025 | [LLaDA](https://arxiv.org/abs/2502.09992) (Nie) | Writing takes one pass per token | NEW-2 |
+| Mar 2025 | [RWKV-7](https://arxiv.org/abs/2503.14456) (Peng) | A state of fixed size with better writing | 6.35 |
+| Aug 2025 | [gpt-oss](https://arxiv.org/abs/2508.10925) (OpenAI) | A strong open model that runs on one GPU | NEW-1 |
 | Sep 2025 | [Qwen3-Next](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct) (model page) | Linear attention alone recalls poorly, so mix both | 6.35 |
+| Jan 2026 | [Engram](https://arxiv.org/abs/2601.07372) (Cheng) | Facts and phrases are computed again each time | NEW-3 |
 | Apr 2026 | [DeepSeek-V4](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro) (model page) | The cache at a context of a million tokens | 6.17, 6.35, 6.36 |
+| Sep 2026 | [DeepSeek-V4.1-Flash](https://arxiv.org/abs/2609.19969) | Reading long prompts again and again | 6.17, 6.36 |
+| Dec 2026 | [GLM-5.4](https://huggingface.co/zai-org/GLM-5.4) (model page) | More depth without more weights | NEW-3 |
 
 ### Four moves that come back
 
