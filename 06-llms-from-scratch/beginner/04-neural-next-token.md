@@ -177,6 +177,10 @@ $$
 
 GELU is a smooth version of ReLU (course 5). This is close to the model of Bengio and others (they used tanh), with tying added.
 
+![Four tokens are looked up in the embedding table, joined into one vector of 1,024 numbers, passed through two matrices, and compared with the same table to give one score for each of 4,096 tokens.](../images/first-network.svg)
+
+Follow the sizes: 4 times 256 numbers go in, 256 come out, and the table that read the tokens also scores the next one. This is the first whole language model of the course. The transformer of lesson 6.8 keeps the bottom and the top of this picture. It replaces only the two matrices in the middle.
+
 The parameters grow with $c$ slowly, not as $V^c$:
 
 | Model | Parameters, $V = 4{,}096$, $d = 256$, hidden 1,024 |
