@@ -199,7 +199,38 @@ Now a second key that is close to the first. Start again with 10 under $[1, 0]$,
 - Read the new key: $0.6 \times 36.4 + 0.8 \times 35.2 = 50$. Exact.
 - Read the first key: 36.4. It was 10.
 
-The last write is always exact, and it damages its neighbours. Better writing uses the room well, but it does not make more room. [Gated DeltaNet](https://arxiv.org/abs/2412.06464) combines this rule with fading.
+The last write is always exact, and it damages its neighbours. Better writing uses the room well, but it does not make more room.
+
+### One update, five names
+
+Reports of 2025 and 2026 name Gated DeltaNet, Kimi Delta Attention and RWKV-7. Are these new ideas?
+
+Mostly they are new mixtures. Each one changes the table in up to three steps: **fade** the old content, **erase** what stands under the new key, **write** the new value.
+
+**By hand.** The table holds 10 under key A and 20 under key B. Now 50 arrives under key A. Where a layer fades, it keeps 0.9. Where it erases, it erases and writes with strength 0.5.
+
+| Layer | Under A | Under B | What it can do |
+|---|---|---|---|
+| Linear attention | $10 + 50 = 60$ | 20 | only write |
+| Mamba-2 | $9 + 50 = 59$ | 18 | fade everything by one factor, write |
+| Delta rule | $5 + 25 = 30$ | 20 | erase and write |
+| [Gated DeltaNet](https://arxiv.org/abs/2412.06464) | $0.9 \times 5 + 25 = 29.5$ | 18 | fade everything by one factor, erase, write |
+| [Kimi Delta Attention](https://arxiv.org/abs/2510.26692) (KDA) | $9 - 4.5 + 25 = 29.5$ | 20 | fade each channel by its own factor (here A by 0.9, B by 1), erase, write |
+
+The picture shows the last row.
+
+![A memory with two entries is changed in three steps: one entry fades from 10 to 9, half of it is erased to 4.5, and half of the new value 50 is added to give 29.5. The other entry stays 20](../images/fade-erase-write.svg)
+
+The models differ in which of the three steps they have, and in how finely they can set them.
+
+[RWKV-7](https://arxiv.org/abs/2503.14456) belongs to the same family. It has a decay for each channel, and an erase step with a strength for each channel. RWKV [began](https://arxiv.org/abs/2305.13048) as an RNN that trains in parallel like a transformer, and [a version of August 2026](https://huggingface.co/RWKV/RWKV7-13.3B-20260805) has 13.3 billion parameters. It has no attention layers at all, so it meets the wall of section 5.
+
+If you want the formulas, with fading $\alpha$ and strength $\beta$:
+
+- Gated DeltaNet: $S \leftarrow \alpha\,(I - \beta\, k k^\top)\, S + \beta\, k v^\top$, where $\alpha$ is one number
+- KDA: $S \leftarrow (I - \beta\, k k^\top)\,\mathrm{Diag}(\alpha)\, S + \beta\, k v^\top$, where $\alpha$ has one number per channel of the key
+
+Finer control does not add room. The table still has $d$ rows, one per feature of the key.
 
 ## 8. The recall wall, and hybrids
 
@@ -207,13 +238,26 @@ Does the wall matter for real models? [Waleffe and others](https://arxiv.org/abs
 
 On many other tests the Mamba models matched or beat the transformer. So the state is fine for most of what language needs, and bad at one thing: looking up an exact detail.
 
-The answer is almost obvious. Keep the cheap layers, and add a few attention layers for the lookups. In the same paper, a model with 7% attention layers beat the transformer on all 12 standard tests. This is a **hybrid**. Three published recipes, each checked on 23 December 2026:
+The answer is almost obvious. Keep the cheap layers, and add a few attention layers for the lookups. In the same paper, a model with 7% attention layers beat the transformer on all 12 standard tests. This is a **hybrid**. Six published recipes:
 
 | Model | Layers that mix tokens |
 |---|---|
 | [Jamba](https://arxiv.org/abs/2403.19887) | 1 attention for every 7 Mamba |
 | [Nemotron-H 8B](https://arxiv.org/abs/2504.03624) | 4 attention, 24 Mamba-2 |
 | [Qwen3-Next 80B](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct) | 12 attention, 36 Gated DeltaNet |
+| [Nemotron 3 Ultra](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16/blob/main/config.json) (2026) | 12 attention, 48 Mamba-2 |
+| [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json) (August 2026) | 16 attention, 48 Gated DeltaNet |
+| [Kimi K3](https://huggingface.co/moonshotai/Kimi-K3/blob/main/config.json) (June 2026) | 24 attention, 69 Kimi Delta Attention |
+
+The first three were checked on 23 December 2026, the last three on 25 December 2026.
+
+![Five models as strips of layers. Most layers keep a state of fixed size. Between one in eight and about one in four is an attention layer with a growing cache](../images/hybrid-stacks.svg)
+
+The recipes differ in the fixed-size layer they use, but the share of attention stays between one in eight and about one in four.
+
+Every strip counts only the layers that mix tokens, so the shares can be compared. Kimi K3 ends with two attention layers in a row, and the others spread theirs almost evenly. The pattern to remember is the same everywhere: a cheap stack, with an exact lookup every few layers. The last strip, [olmicro](https://huggingface.co/allenai/olmicro-2.7b-base), shows that a small open model of 2.7B uses the same recipe, with 1 in 5.
+
+In several models of 2026 the few attention layers are sparse as well ([lesson 6.36](36-sparse-attention-and-new-residuals.md)).
 
 **A trap when you compare them.** Nemotron-H says that 8% of its layers are attention. It counts feed-forward layers as layers: 4 of 52. Qwen counts one mixer plus one feed-forward part as a layer: 12 of 48, or 25%. Count only the layers that mix tokens, and Nemotron-H has 4 of 28, or 14%. Always ask what is being counted.
 

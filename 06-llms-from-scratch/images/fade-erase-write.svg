@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="A memory with two entries is changed in three steps: one entry fades from 10 to 9, half of it is erased to 4.5, and half of the new value 50 is added to give 29.5. The other entry stays 20.">
+<rect width="860" height="300" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<text x="53" y="72" text-anchor="middle" font-size="14" fill="#0f172a" font-weight="bold">before</text>
+<rect x="12" y="84" width="82" height="40" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="28" y="109" text-anchor="middle" font-size="13" fill="#475569">A</text>
+<text x="64" y="110" text-anchor="middle" font-size="16" fill="#0f172a">10</text>
+<rect x="12" y="124" width="82" height="40" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="28" y="149" text-anchor="middle" font-size="13" fill="#475569">B</text>
+<text x="64" y="150" text-anchor="middle" font-size="16" fill="#0f172a">20</text>
+<text x="305" y="72" text-anchor="middle" font-size="14" fill="#0f172a" font-weight="bold"></text>
+<rect x="264" y="84" width="82" height="40" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="280" y="109" text-anchor="middle" font-size="13" fill="#475569">A</text>
+<text x="316" y="110" text-anchor="middle" font-size="16" fill="#0f172a" font-weight="bold">9</text>
+<rect x="264" y="124" width="82" height="40" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="280" y="149" text-anchor="middle" font-size="13" fill="#475569">B</text>
+<text x="316" y="150" text-anchor="middle" font-size="16" fill="#0f172a">20</text>
+<text x="557" y="72" text-anchor="middle" font-size="14" fill="#0f172a" font-weight="bold"></text>
+<rect x="516" y="84" width="82" height="40" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="532" y="109" text-anchor="middle" font-size="13" fill="#475569">A</text>
+<text x="568" y="110" text-anchor="middle" font-size="16" fill="#0f172a" font-weight="bold">4.5</text>
+<rect x="516" y="124" width="82" height="40" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="532" y="149" text-anchor="middle" font-size="13" fill="#475569">B</text>
+<text x="568" y="150" text-anchor="middle" font-size="16" fill="#0f172a">20</text>
+<text x="807" y="72" text-anchor="middle" font-size="14" fill="#0f172a" font-weight="bold">after</text>
+<rect x="766" y="84" width="82" height="40" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="782" y="109" text-anchor="middle" font-size="13" fill="#475569">A</text>
+<text x="818" y="110" text-anchor="middle" font-size="16" fill="#0f172a" font-weight="bold">29.5</text>
+<rect x="766" y="124" width="82" height="40" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="782" y="149" text-anchor="middle" font-size="13" fill="#475569">B</text>
+<text x="818" y="150" text-anchor="middle" font-size="16" fill="#0f172a">20</text>
+<rect x="121.0" y="86" width="116" height="76" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="179.0" y="111.0" text-anchor="middle" font-size="14" fill="#0f172a">1 fade</text>
+<text x="179.0" y="129.0" text-anchor="middle" font-size="13" fill="#475569">A times 0.9</text>
+<text x="179.0" y="147.0" text-anchor="middle" font-size="13" fill="#475569">B times 1</text>
+<path d="M94 124H119.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M237.0 124H262" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="179.0" y="192" text-anchor="middle" font-size="13" fill="#475569">who has it:</text>
+<text x="179.0" y="212" text-anchor="middle" font-size="13" fill="#0f172a">Mamba-2</text>
+<text x="179.0" y="230" text-anchor="middle" font-size="13" fill="#0f172a">Gated DeltaNet</text>
+<text x="179.0" y="248" text-anchor="middle" font-size="13" fill="#0f172a">KDA</text>
+<text x="179.0" y="266" text-anchor="middle" font-size="13" fill="#0f172a">RWKV-7</text>
+<rect x="373.0" y="86" width="116" height="76" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="431.0" y="111.0" text-anchor="middle" font-size="14" fill="#0f172a">2 erase</text>
+<text x="431.0" y="129.0" text-anchor="middle" font-size="13" fill="#475569">half of what</text>
+<text x="431.0" y="147.0" text-anchor="middle" font-size="13" fill="#475569">is under A</text>
+<path d="M346 124H371.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M489.0 124H514" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="431.0" y="192" text-anchor="middle" font-size="13" fill="#475569">who has it:</text>
+<text x="431.0" y="212" text-anchor="middle" font-size="13" fill="#0f172a">delta rule</text>
+<text x="431.0" y="230" text-anchor="middle" font-size="13" fill="#0f172a">Gated DeltaNet</text>
+<text x="431.0" y="248" text-anchor="middle" font-size="13" fill="#0f172a">KDA</text>
+<text x="431.0" y="266" text-anchor="middle" font-size="13" fill="#0f172a">RWKV-7</text>
+<rect x="624.0" y="86" width="116" height="76" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="682.0" y="111.0" text-anchor="middle" font-size="14" fill="#0f172a">3 write</text>
+<text x="682.0" y="129.0" text-anchor="middle" font-size="13" fill="#475569">half of the</text>
+<text x="682.0" y="147.0" text-anchor="middle" font-size="13" fill="#475569">new 50 under A</text>
+<path d="M598 124H622.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M740.0 124H764" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="682.0" y="192" text-anchor="middle" font-size="13" fill="#475569">who has it:</text>
+<text x="682.0" y="212" text-anchor="middle" font-size="13" fill="#0f172a">all of them</text>
+<text x="12" y="28" text-anchor="start" font-size="16" fill="#0f172a" font-weight="bold">The new value 50 arrives under key A</text>
+</svg>
