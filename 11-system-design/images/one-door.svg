@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Programs call one gateway by the name of their task. The gateway checks the key and the budget, picks the model, falls back to a second provider and writes a record.">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="860" height="400" fill="#ffffff"/>
+  <text x="115" y="28" font-size="14" fill="#475569" text-anchor="middle" font-weight="bold">Programs, by task name</text>
+  <text x="745" y="28" font-size="14" fill="#475569" text-anchor="middle" font-weight="bold">Models</text>
+  <rect x="290" y="44" width="270" height="222" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+  <text x="425" y="72" font-size="15" fill="#0f172a" text-anchor="middle" font-weight="bold">LLM gateway, several copies</text>
+  <text x="355" y="106" font-size="14" fill="#be123c" text-anchor="middle" font-weight="bold">1</text>
+  <text x="378" y="106" font-size="14" fill="#0f172a" text-anchor="start">team key</text>
+  <text x="355" y="139" font-size="14" fill="#be123c" text-anchor="middle" font-weight="bold">2</text>
+  <text x="378" y="139" font-size="14" fill="#0f172a" text-anchor="start">budget</text>
+  <text x="355" y="172" font-size="14" fill="#be123c" text-anchor="middle" font-weight="bold">3</text>
+  <text x="378" y="172" font-size="14" fill="#0f172a" text-anchor="start">task to model</text>
+  <text x="355" y="205" font-size="14" fill="#be123c" text-anchor="middle" font-weight="bold">4</text>
+  <text x="378" y="205" font-size="14" fill="#0f172a" text-anchor="start">fallback</text>
+  <text x="355" y="238" font-size="14" fill="#be123c" text-anchor="middle" font-weight="bold">5</text>
+  <text x="378" y="238" font-size="14" fill="#0f172a" text-anchor="start">record</text>
+  <rect x="30" y="52" width="170" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="115.0" y="82.0" font-size="14" fill="#0f172a" text-anchor="middle">support-answer</text>
+  <polyline points="200,77 288,77" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="30" y="130" width="170" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="115.0" y="160.0" font-size="14" fill="#0f172a" text-anchor="middle">search-summary</text>
+  <polyline points="200,155 288,155" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="30" y="208" width="170" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="115.0" y="238.0" font-size="14" fill="#0f172a" text-anchor="middle">code-review</text>
+  <polyline points="200,233 288,233" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="660" y="52" width="170" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="745.0" y="82.0" font-size="14" fill="#0f172a" text-anchor="middle">provider A</text>
+  <polyline points="560,77 658,77" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="660" y="130" width="170" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="745.0" y="151.0" font-size="14" fill="#0f172a" text-anchor="middle">provider B</text>
+  <text x="745.0" y="169.0" font-size="14" fill="#0f172a" text-anchor="middle">(fallback)</text>
+  <polyline points="560,155 658,155" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <text x="609" y="145" font-size="13" fill="#475569" text-anchor="middle">if A fails</text>
+  <rect x="660" y="208" width="170" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="745.0" y="238.0" font-size="14" fill="#0f172a" text-anchor="middle">our own GPUs</text>
+  <polyline points="560,233 658,233" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <polyline points="425,266 425,318" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="437" y="297" font-size="13" fill="#475569" text-anchor="start">for each call</text>
+  <rect x="265" y="320" width="320" height="56" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="425.0" y="344.0" font-size="14" fill="#0f172a" text-anchor="middle">records: team, task, model,</text>
+  <text x="425.0" y="362.0" font-size="14" fill="#0f172a" text-anchor="middle">tokens, dollars, time</text>
+</svg>

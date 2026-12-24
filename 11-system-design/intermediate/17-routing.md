@@ -253,6 +253,10 @@ An **LLM gateway** is one internal service between your programs and all model p
 | Fallback | another model when a provider fails |
 | Records | team, task, model, tokens, dollars and time for each call. Decide with care whether to keep the texts (lesson [8.33](../../08-ai-agents-security/advanced/33-privacy.md)) |
 
+![Three programs call one gateway by task name. The gateway sends each call to a provider or to our own GPUs, and writes a record](../images/one-door.svg)
+
+No program on the left knows a provider's key or the name of a model.
+
 **What a budget saves.** A loop makes 3 calls a second at \$0.02 each. That is \$216 an hour, and \$12,960 over a weekend of 60 hours. With a limit of \$100 a day, the first day ends after 28 minutes. Give each team a warning at half of it.
 
 **What a fallback buys.** Say a provider fails 0.5% of the time: $0.005 \times 730 = 3.65$ hours a month. With a second one just as good, and independent, both fail together $0.005^2 = 0.0025\%$ of the time. But now every call passes the gateway. If that is down 0.1% of the time, the total is about $0.1025\%$, or 45 minutes a month. **The gateway is now the weakest part.** Run several copies, and keep it simple.
