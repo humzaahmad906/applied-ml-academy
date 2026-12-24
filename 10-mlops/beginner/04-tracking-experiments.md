@@ -10,11 +10,11 @@ By the end you will be able to:
 
 - build an experiment tracker with one file per run
 - decide what belongs in a run, so that it can be found, compared and repeated
-- work out how good the best of many useless ideas will look
+- work out how often the best of many useless ideas looks like a winner
 - choose a winner on validation and report it honestly
 - log the same runs in MLflow
 
-**You need:** [lesson 10.3](03-the-same-result-twice.md), and lesson 4.8 (Cross-validation and tuning) for how a search works. **Time:** about 2 hours with the lab.
+**You need:** [lesson 10.3](03-the-same-result-twice.md). Lesson 4.8 (Cross-validation and tuning) helps: it shows how a search for settings works. **Time:** about 2 hours with the lab.
 
 ## 1. What belongs in a run
 
@@ -108,7 +108,9 @@ You ran a careful test each time, and still you would announce an improvement in
 
 Two remarks on this sum. First, a 95% range has 2.5% on each side. If you count only ranges that lie *above* zero, a useless setting passes 2.5% of the time, and the sum gives $1 - 0.975^{20} = 40\%$. Still far too much. Second, our settings are not independent. They are scored on the same customers, so they tend to be lucky together. The chance is then usually smaller than this sum says, but it does not go away.
 
-### How big does the luck look?
+### How big does the luck look? (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 We can also ask how *large* the winning gain will be, if all true gains are zero. Say each measured gain is the true gain (zero) plus noise from a normal distribution with standard deviation $\sigma$. Let $M$ be the largest of $n$ measured gains.
 
@@ -140,7 +142,9 @@ Three things to take from the formula:
 
 Where do you get $\sigma$? From the range you already have. A 95% range is about $2 \times 1.96 = 3.92$ standard deviations wide. A gain with the range [-0.006, +0.010] has $\sigma \approx 0.016/3.92 = 0.004$.
 
-### And if some settings are really better?
+### And if some settings are really better? (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Then the winner is a mixture: partly good, partly lucky. How much of its gain should you believe?
 
@@ -210,7 +214,7 @@ MLflow will also sort your runs by score. It will not tell you how many of them 
 The script draws 20 settings, logs each one, picks the winner on validation, and scores it once on the test weeks.
 
 ```bash
-python code/tracker_lab.py luck             # pure simulation, no data needed
+python code/tracker_lab.py luck             # optional: pure simulation, no data needed
 python code/tracker_lab.py search --toy --folder runs_toy
 python code/tracker_lab.py search
 python code/tracker_lab.py show             # all runs, best validation score first
@@ -224,7 +228,7 @@ python code/tracker_lab.py diff <id> <id>
 
 > Run it yourself: `python code/tracker_lab.py search`
 
-Before you look at the test line, take the range of the winner on validation, compute $\sigma$, and multiply it by 2.45. Write down whether the gain is above that. Then read on.
+Before you look at the test line, write down what you expect: will the gain on the test weeks be as large as on validation? (If you read the optional parts of section 4, also take the range of the winner, compute $\sigma$, multiply it by 2.45, and note whether the gain is above that.) Then read on.
 
 | What you see | What it means |
 |---|---|
@@ -252,9 +256,9 @@ One caution. The two gains come from different months. A smaller gain on test ca
 
 **1. By hand.** You test 10 useless settings, each at the 5% level and independent. How likely is at least one false winner? At which level must you test each one to keep the total near 5%? (Answer: $1 - 0.95^{10} = 0.401$, so 40%. With Bonferroni, $5\%/10 = 0.5\%$ each, and $1 - 0.995^{10} = 4.9\%$.)
 
-**2. Is it more than luck?** A colleague tried 50 settings. The winner gained 0.009, with a 95% range from 0.001 to 0.017. Is that convincing? (Answer: $\sigma \approx 0.016/3.92 = 0.0041$, and $\sqrt{2 \ln 50} = 2.80$. Luck alone can reach about 0.0114 on average at most. So the gain is within reach of luck, although its own range lies above zero. Score it once on the test weeks.)
+**2. Is it more than luck? (optional)** A colleague tried 50 settings. The winner gained 0.009, with a 95% range from 0.001 to 0.017. Is that convincing? (Answer: $\sigma \approx 0.016/3.92 = 0.0041$, and $\sqrt{2 \ln 50} = 2.80$. Luck alone can reach about 0.0114 on average at most. So the gain is within reach of luck, although its own range lies above zero. Score it once on the test weeks.)
 
-**3. Shrink it.** The true gains are spread with $\tau = 0.003$ and the noise is $\sigma = 0.003$. The winner shows 0.008. What is your best guess? What happens to it when you collect four times as many customers? (Answer: the share is $9/(9 + 9) = 0.5$, so 0.004. Four times the customers cut $\sigma$ in half, to 0.0015. The share becomes $9/(9 + 2.25) = 0.8$, so you may believe most of what you see.)
+**3. Shrink it (optional).** The true gains are spread with $\tau = 0.003$ and the noise is $\sigma = 0.003$. The winner shows 0.008. What is your best guess? What happens to it when you collect four times as many customers? (Answer: the share is $9/(9 + 9) = 0.5$, so 0.004. Four times the customers cut $\sigma$ in half, to 0.0015. The share becomes $9/(9 + 2.25) = 0.8$, so you may believe most of what you see.)
 
 **4. Watch it happen.** Change `search` so that all 20 "settings" are the default ones, and each gets random early stopping with its own seed. Let the old model use early stopping too, with yet another seed, or you also measure what early stopping does. Now you know that no setting is better by design. How large is the winning gain on validation, and what is left of it on test?
 
@@ -290,7 +294,7 @@ Nothing about the setting. Score both models on the same rows first.
 
 - A run holds what is needed to repeat it, the settings, the scores with the split in their name, and the reason, written before the result.
 - One file per run, written once and never edited. That is a complete tracker for a small team.
-- The best of 20 useless settings looks better 64% of the time at the 5% level, and its gain can reach about $\sigma\sqrt{2\ln n}$.
+- The best of 20 useless settings looks better 64% of the time at the 5% level.
 - Choose on validation, report on test, once. Expect the gain to shrink.
 - MLflow gives you a server and plots. Counting your tries stays your job.
 
