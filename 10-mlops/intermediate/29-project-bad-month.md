@@ -45,7 +45,7 @@ There is one trick. The night job may also promote a **healthy** model. So "ther
 | `psi`, `make_edges` | [10.24](24-drift.md) | how far each feature moved |
 | `closed`, `add_labels` | [10.25](25-late-labels.md) | the score of old lists |
 
-Put the workbook at `data/online_retail_II.xlsx`, as in lesson 10.1. All commands run from one folder:
+Put the workbook at `data/online_retail_II.xlsx` in the course folder, as in lesson 10.1. The files that this project names, such as `limits.json`, `run/` and `incidents/`, are in `code/project_bad_month/`.
 
 ## Step 1: Fix the pass mark
 
