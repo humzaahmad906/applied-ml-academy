@@ -7,7 +7,7 @@ By the end you will be able to:
 - explain why always taking the best token leads to loops
 - show with a coin why the most likely text is not a typical text
 - work out beam search, min-p and the repetition penalty by hand
-- say in which order the rules are applied, and why two programs with the same settings can differ
+- say in which order the rules are applied (and, optional, why two programs with the same settings can differ)
 - measure repetition, and compare decoders fairly
 
 **You need:** [lesson 6.10](10-training-loop.md). [Lesson 7.3](../../07-llm-applications/beginner/03-reliable-output.md) works out temperature and top-p by hand, and we only recall them here. **Time:** about 2 hours with the lab.
@@ -142,7 +142,9 @@ Compare them at a place where the model is sure and at one where it is not.
 
 Top-k uses a fixed *count*, and the right count changes at every step. After "Once upon a" there is one good token. After "Her name was" there are hundreds. Top-p and min-p both adapt.
 
-### What min-p really does
+### What min-p really does (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Write the rule with scores. Token $i$ stays if $p_i \ge m\,p_{\max}$. Both chances have the same sum below the line, so it cancels:
 
@@ -305,7 +307,7 @@ Where to start:
 
 ## Exercises
 
-**1. By hand.** The scores are 3, 1.5, 0.5 and 0, and $T = 1$. Which tokens does min-p keep for $m = 0.1$? And for $m = 0.05$? Use the distance rule. (Answer: the distances are 0, 1.5, 2.5 and 3. For 0.1 the limit is 2.30, so two stay. For 0.05 it is $\ln 20 = 2.996$, so three stay, and the last one is just outside.)
+**1. By hand (optional, section 4).** The scores are 3, 1.5, 0.5 and 0, and $T = 1$. Which tokens does min-p keep for $m = 0.1$? And for $m = 0.05$? Use the distance rule. (Answer: the distances are 0, 1.5, 2.5 and 3. For 0.1 the limit is 2.30, so two stay. For 0.05 it is $\ln 20 = 2.996$, so three stay, and the last one is just outside.)
 
 **2. By hand.** After A (0.6), the best next token has 0.5. After B (0.3), it has 0.9. After C (0.1), it has 1.0. Which pair does greedy find, and which does a beam of 2? (Answer: both find A, with $0.30$. B reaches 0.27. A beam does not always change the result.)
 
@@ -330,7 +332,7 @@ Top-k keeps 39 poor tokens as well. Min-p keeps only those with at least a tenth
 </details>
 
 <details>
-<summary>Two programs use temperature 1.5 and min-p 0.1, with the same model. Why can the texts differ in style?</summary>
+<summary>Two programs use temperature 1.5 and min-p 0.1, with the same model. Why can the texts differ in style? (optional)</summary>
 
 One may apply the temperature before the cut and the other after it. With the temperature first, more tokens pass the cut.
 </details>
@@ -340,7 +342,7 @@ One may apply the temperature before the cut and the other after it. With the te
 - A model gives chances. The decoder turns them into text, and it can ruin a good model.
 - Greedy decoding and wide beams look for the most likely text, which is less surprising than real text and tends to repeat.
 - Sampling needs a cut in the tail. Top-k uses a fixed count. Top-p and min-p follow how sure the model is.
-- Min-p keeps the scores within a fixed distance of the best one. The order of temperature and cut changes that distance.
+- Min-p keeps the scores within a fixed distance of the best one. The order of temperature and cut changes that distance. (Optional, section 4.)
 - A repetition penalty is a blunt tool. Its strength depends on the model's zero point.
 - Compare decoders with real text, at equal length, on many prompts, and write down every setting.
 
