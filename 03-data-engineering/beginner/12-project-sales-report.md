@@ -11,7 +11,7 @@ By the end you will be able to:
 - say which mistakes a control total cannot see
 - write a report where every number has a definition
 
-**You need:** lessons 3.2 to 3.27, above all [3.7 on designing tables](07-schema-design.md) and [3.9 on cleaning](09-look-then-clean.md). **Time:** about a day.
+**You need:** lessons 3.2 to 3.11, above all [3.7 on designing tables](07-schema-design.md) and [3.9 on cleaning](09-look-then-clean.md). **Time:** about a day.
 
 The code is in [`code/project_report/`](../code/project_report/). `report.py` is the product. `check.py` is the test. This lesson gives no scores: you fill in the form in section 7.
 
@@ -189,6 +189,8 @@ In the small shop, Ada has three paid orders and Ben has one. Chloe's only order
 The guest is left out, but must be mentioned. If Ada orders once without logging in, that order looks like a stranger. This data cannot tell us how often that happens.
 
 ### Falling products
+
+> Optional, go deeper: why the limit has a square root in it. The rule, the table and the two warnings are not optional.
 
 Suppose a product was in 40 orders one quarter and in 30 the next. Is it falling? Counts move by themselves, even if nothing changes. For a count of separate, independent orders, the variance is about as large as the count itself (this is the Poisson distribution). The variances of two independent counts add up, so the difference has a standard deviation of about $\sqrt{40 + 30} = 8.4$. A fall of 10 is close to one standard deviation, so it proves nothing.
 
