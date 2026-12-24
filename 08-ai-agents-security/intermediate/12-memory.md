@@ -186,6 +186,12 @@ You need search only when there are too many facts to show, and then lessons 7.6
 
 The most dangerous question is one that memory cannot answer. Somebody asks for Ana's phone number, and there is none. An empty search result and a helpful model are a bad pair. So say it clearly in the text. Our store writes `(nothing stored)` when it is empty, and the instructions name the exact reply for a missing fact: `NOT TOLD`. Code can check for these words, and the agent can turn them into a question to the customer.
 
+![Two paths around three stores: code checks each change before a fact is replaced, and facts, events and procedures are put into the prompt before an answer](../images/memory-paths.svg)
+
+No change reaches the facts without passing the code checks, and the agent itself has no arrow into the stores.
+
+The upper path runs once per message and may be slow. The lower path runs before each answer and must be fast. Our lab builds the facts. Events and procedures are the other two rows of the table in section 2.
+
 ## 7. The way out
 
 A customer may ask you to delete what you know about them. In the European Union, [Article 17 of the GDPR](https://gdpr-info.eu/art-17-gdpr/) gives people this right in many situations, with exceptions, for example when a law requires you to keep a record. What applies to you is a question for a lawyer. That it must be *possible* is a question for you.
