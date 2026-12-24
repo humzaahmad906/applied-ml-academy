@@ -8,7 +8,6 @@ By the end you will be able to:
 - turn boxes into a target grid and back again, by hand and in code
 - show how empty background drowns the loss, and derive two cures
 - find the best score your design allows, before you train it
-- choose between a one-stage, a two-stage and a set-based detector
 
 **You need:** lessons 5.9 and 5.22, binary cross-entropy, and the training loop from [lesson 5.6](../beginner/06-training-loop.md). **Time:** about 3 hours, plus training time.
 
@@ -220,26 +219,9 @@ This trains and tests on shapes of 6 to 12 pixels. Two effects push the score do
 
 To tell them apart, compare AP50 with AP50-95. If AP50 holds and the average falls, the ruler is the main reason. If AP50 falls as well, the shapes are not found or not told apart. The usual cure is a finer grid: remove one pooling and you get 16 by 16 cells with a stride of 4. You pay with four times as many cells, nearly all empty.
 
-## 8. Three families of detectors
+## 8. Other families
 
-| | How an object gets its output | Good | Bad |
-|---|---|---|---|
-| **One-stage** (YOLO, SSD, RetinaNet, FCOS) | by place, on a dense grid | simple, one pass | many empty places, needs NMS |
-| **Two-stage** ([Faster R-CNN](https://arxiv.org/abs/1506.01497)) | a first network proposes regions, a second looks at each again | few empty regions reach stage two, boxes are refined | more parts, more work for each photo |
-| **Set-based** ([DETR](https://arxiv.org/abs/2005.12872)) | by the cheapest one-to-one matching | no grid rule, no NMS | the paper reports weaker results on small objects and very long training |
-
-**Two-stage** solves the imbalance by filtering. The first stage throws away most of the background. The Faster R-CNN paper keeps 300 proposals for each photo.
-
-**DETR** changes the assignment. It outputs a fixed number of boxes with no order. During training, it matches boxes to real objects one to one, so that the total cost is as low as possible. Say two outputs and two dogs have these costs:
-
-| | Dog 1 | Dog 2 |
-|---|---|---|
-| Output 1 | 1 | 2 |
-| Output 2 | 2 | 5 |
-
-A greedy rule gives dog 1 to output 1, the cheapest pair, and is left with 5: total 6. Swapping costs 2 + 2 = 4, so the matching swaps. Every output without a dog must say "no object". So a second box on the same dog is punished in training, and the network learns not to draw it. The outputs can settle who takes which dog, because they exchange information through attention (course 6).
-
-"One-stage is fast, two-stage is accurate" is an old rule that the RetinaNet paper set out to break. Compare models by measured score and cost, not by family.
+Your detector gives every object to a *place*. Two other families give it to a *proposal* or to a *slot*. Lesson [5-NEW-1](NEW-1-detector-families.md) builds on this one and compares them.
 
 ## 9. A detector you did not train
 
@@ -350,9 +332,8 @@ That decode undoes encode, on a box that is off the diagonal and not square. The
 - Score the perfect network first. It shows the ceiling of the design, shared cells included.
 - Nearly all cells are empty, and their small losses add up. Focal loss makes easy cells cheap, and a starting bias of -4.595 removes the first flood.
 - An open-vocabulary detector gets its class vectors from a text encoder. Test it with words that are not in the photo.
-- One-stage, two-stage and set-based detectors answer the same two questions: who owns the object, and what do we do with the background?
 
-**Next: [5.24 Segmentation with a U-Net](24-segmentation.md).** A box around a cat holds a lot of carpet. We go from boxes to a label for every pixel.
+**Next: [5-NEW-1 Detectors Today](NEW-1-detector-families.md).** Two boots stand close together, and NMS deletes one. We look at the families that solve this in another way.
 
 ## Further reading
 
