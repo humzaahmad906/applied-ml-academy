@@ -4,8 +4,8 @@ Writes a dirty export to CSV, reads it back as text, profiles it, cleans it,
 and scores the result against the faults that make_dirty planted.
 The project in lesson 3.12 imports clean_orders from here.
 
-Needs pandas 3, matplotlib and shop_data.py. Run from the code/ folder:
-    python cleaning_lab.py
+Needs pandas 3, matplotlib and shop_data.py. Run:
+    python code/cleaning_lab.py
 """
 
 import re

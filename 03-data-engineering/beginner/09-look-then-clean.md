@@ -67,7 +67,7 @@ A **profile** is a short description of every column, made before any change. Fo
 3. What are the smallest and largest values?
 4. What do the values **look like**?
 
-pandas answers the first three with `value_counts()`, `nunique()` and `describe()`. The fourth is easy to build, and it finds the most. Replace every digit by 9, every run of capitals by `A` and every run of small letters by `a`:
+pandas answers the first three with `value_counts()`, `nunique()` and `describe()`. The fourth is easy to build, and it finds the most. Replace every digit by 9, every run of capitals by `A` and every run of small letters by `a`. `re.sub(pattern, new, text)` does this. In a pattern, `[A-Z]` is any capital letter, `+` means "one or more", and `\d` is any digit:
 
 ```python
 def shape_of(text):
@@ -86,7 +86,7 @@ Read the shapes from the rare end. The common shape is how the column is suppose
 
 A profile looks at one column at a time and forgets the order of rows. Pictures show the rest. Each plot is a question.
 
-**1. Histogram of prices, on a log scale: are there two units?** If some prices are in pounds, they are 100 times too small. On a normal axis they form a thin bar near zero that is easy to miss. On a log10 axis, dividing by 100 always moves a value by exactly 2:
+**1. Histogram of prices, on a log scale: are there two units?** A histogram has bars that show how many values fall into each range. If some prices are in pounds, they are 100 times too small. On a normal axis they form a thin bar near zero that is easy to miss. On a log10 axis, each step to the right means "10 times as much". So dividing by 100 always moves a value by exactly 2:
 
 $$
 \log_{10}(1200) = 3.08 \qquad \log_{10}(12) = 1.08
@@ -100,7 +100,7 @@ So a unit mistake appears as a small second hump, 2 steps to the left, with the 
 
 **4. Line of orders per day: is a day missing, or loaded twice?** A missing file is a drop to zero. A file loaded twice is a day about twice as high as its neighbours. Fill in days without rows before drawing. Otherwise the line runs straight across the gap and hides it.
 
-**5. Scatter of one source against another: do they agree?** Put the item total of each order on one axis and the payments on the other. Correct orders lie on the diagonal. A point above or below it is a price, a quantity or a payment that needs an explanation.
+**5. Scatter of one source against another: do they agree?** Draw one dot per order. Put the item total of each order on one axis and the payments on the other. Correct orders lie on the diagonal. A point above or below it is a price, a quantity or a payment that needs an explanation.
 
 The fifth is the strongest, because it uses independent evidence.
 
@@ -193,7 +193,7 @@ For cities, compare in lower case with the ends trimmed, and map to **one offici
 
 Only the last line fills in a value, and it needs a promise from the source.
 
-**Why not fill with the average?** Because it invents certainty. Take three known values, 10, 20 and 30, and two missing ones. The mean is 20, so we write 20 twice. The mean stays 20. But the variance was
+**Why not fill with the average?** Because it invents certainty. Take three known values, 10, 20 and 30, and two missing ones. The mean is 20, so we write 20 twice. The mean stays 20. But the variance, the average squared distance from the mean, was
 
 $$
 \frac{(10-20)^2 + 0 + (30-20)^2}{3} = 66.7
@@ -249,11 +249,11 @@ The index of both results is the row number in the export. Anyone can go from a 
 
 In real life you never learn how many faults you missed. Here we can. `make_shop` builds a correct shop, and `make_dirty` damages a copy and keeps `answers`, a record of every planted fault. The cleaning functions never see `answers`. It is used only for scoring.
 
-> Run it yourself: `python cleaning_lab.py` (from the `code/` folder)
+> Run it yourself: `python code/cleaning_lab.py` (from the folder `03-data-engineering/`)
 
 The script writes the dirty shop to CSV files and loads them as text. It prints a profile, saves the five plots, cleans orders and items, and prints both logs. **Stop at the profile and the plots first.** Write down what you think is wrong before you read the logs.
 
-Then it scores two methods against the correct tables: our functions, and the baseline of `dropna().drop_duplicates()`. For each it counts:
+Then it scores two methods against the correct tables: our functions, and the **baseline**, the simple method we want to beat: `dropna().drop_duplicates()`. For each it counts:
 
 - **lost:** correct rows that are not in the result
 - **extra rows:** repeats, or rows that should not exist
@@ -273,7 +273,7 @@ How to read it:
 
 **Rejecting is also a choice.** If one item of an order is set aside, the order total is wrong, and it looks right. Money must be reconciled at the end: rejected rows, with their value, belong in the report.
 
-**Outliers are not errors.** An order for 400 pots may be a typing mistake or a garden centre. A rule such as "remove everything beyond three standard deviations" deletes your best customer. An unusual value is a reason to look, not a reason to delete.
+**Outliers are not errors.** An order for 400 pots may be a typing mistake or a garden centre. A rule such as "remove everything far from the average" deletes your best customer. An unusual value is a reason to look, not a reason to delete.
 
 **The rules get old.** A new date format next month becomes a pile of rejected rows. That is good, because you notice. Watch the *share* of rejected rows on every run. [Lesson 3.24](../intermediate/24-data-quality-and-contracts.md) turns this into automatic checks.
 
