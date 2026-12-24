@@ -241,6 +241,8 @@ I recommend `NOT EXISTS`. It says what you mean, and it cannot be broken by a NU
 
 ## 8. Build it: a join, and a prediction of its size
 
+> Optional, go deeper: the two pieces of Python. The SQL query with HAVING at the end of this section is not optional. Read on from "You can ask the same thing in SQL before a large join".
+
 The plainest join compares every left row with every right row:
 
 ```python
