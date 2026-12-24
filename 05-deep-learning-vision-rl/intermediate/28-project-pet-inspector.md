@@ -4,7 +4,7 @@ An animal shelter wants to sort its photos. Somebody uploads a picture, and the 
 
 In this project you build a better version. It names the breed, draws the outline of the animal, and says "not sure" when it should. On the way you answer a question that many people settle by feeling: **does it help to remove the background first?**
 
-**You need:** lessons [5.10](../beginner/10-transfer-learning.md) (transfer learning) and [5.24](24-segmentation.md) (U-Net). **Time:** about two days, most of it waiting and reading errors.
+**You need:** lessons [5.10](../beginner/10-transfer-learning.md) (transfer learning) and [5.24](24-segmentation.md) (U-Net). Lesson [5.27](27-vision-in-use.md) helps you to think about its use. **Time:** about two days, most of it waiting and reading errors.
 
 The code is in [`code/project_pets/inspector.py`](../code/project_pets/inspector.py). It has not been run on the photos yet, so this lesson shows no scores. The report in step 7 is a blank form.
 
