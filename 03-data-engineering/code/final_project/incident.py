@@ -1,9 +1,10 @@
 """Final project, section 11: an incident to find and repair.
 
 STUDENTS: close this file and use the commands. The lower half holds the answers.
+A text search over code/ shows them too, so search only in incident/shop/.
 
     python final_project/incident.py calm
-    python final_project/incident.py plant --seed 5
+    python final_project/incident.py plant --seed 1
     python final_project/incident.py resend --first DAY --last DAY
     python final_project/incident.py score --help
 
@@ -95,11 +96,14 @@ def plant(folder, seed):
     """A new shop with one fault of three days. Every task ends green."""
     if not (folder / "calm.json").exists():
         raise SystemExit("run `calm` first")
-    shop = folder / "shop"
+    shop, game, tries = folder / "shop", folder / "game.json", []
+    if game.exists():                  # the same seed again, for the review: keep the tries
+        old = json.loads(game.read_text(encoding="utf-8"))
+        tries = old["tries"] if old["seed"] == seed else []
     project.make(shop)
     change_source(shop, seed)
     alarms = run_nights(shop)
-    write_json(folder / "game.json", {"seed": seed, "tries": []})
+    write_json(game, {"seed": seed, "tries": tries})
     print(f"All {len(list(project.days(project.FIRST, project.LAST)))} nights are green.")
     show(alarms)
     print(f"The shop is in {shop}")

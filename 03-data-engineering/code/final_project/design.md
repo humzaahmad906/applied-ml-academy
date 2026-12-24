@@ -1,6 +1,6 @@
 # Design: one business, two speeds
 
-Fill in parts 1 to 11 before the first run. One or two pages are enough. Write numbers, and mark a guess as a guess. The form is the one of lesson 3.35.
+Fill in parts 1 to 11, and the "before" lines of part 12, before the first run. One or two pages are enough. Write numbers, and mark a guess as a guess. The form is the one of lesson 3.35.
 
 Written on (date), before the first run:
 

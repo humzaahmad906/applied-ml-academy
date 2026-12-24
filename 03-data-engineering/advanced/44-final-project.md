@@ -26,7 +26,7 @@ The two numbers cannot be equal at every moment, because the board had to answer
 | [`prices.json`](../code/final_project/prices.json) | inputs of the cost sheet |
 | [`design.md`](../code/final_project/design.md) | the design form |
 | [`checks.py`](../code/final_project/checks.py) | your own alarms, with one example |
-| [`incident.py`](../code/final_project/incident.py) | plants a fault; do not open it, the answers are inside |
+| [`incident.py`](../code/final_project/incident.py) | plants a fault. **The answers are inside:** do not open it, and do not search the text of `code/` during the incident |
 | [`report.md`](../code/final_project/report.md) | the report. Hand it in with `design.md` and `checks.py` |
 
 The rest is imported from the labs. You write the design and your own checks first. Then you run our code, break it, and repair a fault that you have not seen. For a harder project, write the four tasks yourself and use the commands in `project.py` as your tests.
@@ -49,7 +49,7 @@ Now take a plain query that counts the rows of the current hour every 10 minutes
 
 ### Write the design before you run anything
 
-All you have is the request in section 1. Fill in [`design.md`](../code/final_project/design.md), the form of lesson 3.35. Where only those two people know the answer, write the question and what you assume. Sections 3 to 9 show our choices. Write yours first.
+All you have is the request in section 1. Fill in [`design.md`](../code/final_project/design.md), the form of lesson 3.35. Where only those two people know the answer, write the question and what you assume. Sections 3 to 9 show our choices. Write yours first, and commit the file or send it to somebody, so that the date can be checked.
 
 Compare four options: nightly only, with a count every ten minutes, with a stream, and one bought tool. When does each win? Promise in numbers how fresh and how right each result is. Say when you would switch the board off.
 
@@ -244,11 +244,11 @@ The project's own checks will not see this fault. Its two paths read the same so
 
 > Run it yourself: `python final_project/incident.py calm`
 
-With more than two alarms, change the rules now. Then leave `checks.py` alone until the review.
+With more than two alarms, change the rules now. Then leave `checks.py` alone until the review. Leave `shop_pipeline.py` alone too: `calm` also stores the fingerprint that your repair must reach. If you change the pipeline, run `calm` again.
 
-**3. Plant a fault.** Let somebody else choose the seed.
+**3. Plant a fault.** Let somebody else choose the seed, any whole number. If you are alone, take 1.
 
-> Run it yourself: `python final_project/incident.py plant --seed 5`
+> Run it yourself: `python final_project/incident.py plant --seed 1`
 
 You get a new shop in `final_project/incident/shop/`. One fault lasts three days, and every night is green. The command prints your alarms. If none, you only have a call from the owner: "Something looks odd."
 
@@ -268,20 +268,20 @@ python final_project/incident.py resend --first DAY --last DAY
 python final_project/project.py run --work final_project/incident/shop --first DAY --last DAY --again
 ```
 
-Go **one day at a time, oldest first**. If you ask for all days at once, `compare` may stop the run. Say why. (The way out: run each day alone, also after a failure, then all once more.)
+Go **one day at a time, oldest first**: both commands for one day, then both for the next. If you ask for all days at once, `compare` may stop the run. Say why. (The way out: run each day alone, also after a failure, then all once more.)
 
 **6. Score it.**
 
 > Run it yourself: `python final_project/incident.py score --help`
 
-You name the source, what happened to its rows, the first and last day (for scans, the day of arrival), and the cause in one sentence. `score` says which parts are right, compares the fingerprint with the calm run, and counts your tries.
+You name the source, what happened to its rows, the first and last day (for scans, the day of arrival), and the cause in one sentence. `score` says which parts are right, compares the fingerprint with the calm run, and counts your tries. Hand in `incident/game.json` with the report: it holds them.
 
 **7. Write the review,** one page, as in 3.40. Name **one** change that would have shown the fault earlier. If it is a rule, add it, run `calm` and the same `plant` again, and see when the alarm comes.
 
 <details>
 <summary><b>For the person who marks. Do not open this while you are still searching.</b></summary>
 
-`python final_project/incident.py answer --seed 5` prints the cause, the days, the evidence and the wrong results. The student's tries are in `incident/game.json`. `score` cannot read the sentence with the cause, so judge it yourself.
+`python final_project/incident.py answer --seed 1` prints the cause, the days, the evidence and the wrong results. The tries are in `game.json`. `score` cannot read the sentence with the cause, so judge it yourself.
 </details>
 
 ## 12. Mark your own work
