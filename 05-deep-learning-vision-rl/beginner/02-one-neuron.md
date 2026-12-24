@@ -14,11 +14,7 @@ By the end you will be able to:
 
 **You need:** lesson 2.8 (Gradient descent and the learning rate) and lesson 4.5 (Logistic regression). **Time:** about 2 hours with the lab.
 
-The code is in [`code/neuron_lab.py`](../code/neuron_lab.py). It uses NumPy, and PyTorch only to check our sums.
-
-```bash
-uv pip install numpy torch
-```
+The code is in [`code/neuron_lab.py`](../code/neuron_lab.py). It uses NumPy, and PyTorch only to check our sums. The packages are in the [set-up of the course](../README.md#setup).
 
 ## 1. The problem
 
