@@ -36,7 +36,9 @@ The list is built when Python starts, in this order:
 
 So if you name your own file `random.py`, it sits in the first folder and hides the standard `random`. And one `site-packages` folder can hold only one folder called `rich`. **One environment, one version of each package.** Section 5 depends on that sentence.
 
-### Build the search
+### Build the search (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 The rule is small enough to write ourselves:
 
@@ -88,7 +90,7 @@ Two rules follow:
 
 `pyproject.toml` is the file that describes a project. It is plain text: a heading in square brackets starts a table, and `key = value` lines follow.
 
-We will build a small practice package that turns whole cents into text. (Spendlog gets the same treatment in [Project 2](../intermediate/24-project-spendlog-package.md).) In an empty place outside this repository:
+We will build a small practice package that turns whole cents into text. (Spendlog gets the same treatment in [Project 3](../intermediate/24-project-spendlog-package.md).) In an empty place outside this repository:
 
 ```bash
 uv init --python 3.12 money-text
@@ -224,7 +226,11 @@ A dependency line gives a range:
 
 `~=` drops the last number you wrote and keeps the rest fixed. In the last row, plain 1.4 is refused because it counts as 1.4.0, which is older than 1.4.2.
 
-### Solve one by hand
+An installer searches for one version of each package, so that every range is met. Sometimes no choice of versions fits, and the tool stops with an error. When you see such an error, look for the package that two others disagree about. Then loosen your own limit, or replace the package that is behind.
+
+### Solve one by hand (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Your app needs two packages, A and B, in any version. Both of them use a third package, C.
 
@@ -241,7 +247,7 @@ C exists as 1.0, 1.5 and 2.0. An installer prefers new versions, so it goes like
 3. There is only one B, so B cannot give way. Go back and take A 1.
 4. A 1 needs C < 2 and B 1 needs C < 2. The newest that fits is C 1.5.
 
-The answer is **A 1, B 1, C 1.5**. This search is called **resolution**. If your app had also asked for `A>=2`, there would be no answer. The tool must then stop and say so. When you see such an error, look for the package that two others disagree about. Then loosen your own limit, or replace the package that is behind.
+The answer is **A 1, B 1, C 1.5**. This search is called **resolution**. If your app had also asked for `A>=2`, there would be no answer. The tool must then stop and say so.
 
 ## 6. The lockfile
 
@@ -295,7 +301,7 @@ Work in your `money-text` project and copy `where_is_it.py` into it. We compare 
 
 **Step 1. Ask where things are.**
 
-> Run it yourself: `uv run python code/where_is_it.py json money_text rich`
+> Run it yourself: `uv run python where_is_it.py json money_text rich`
 
 Check that the interpreter is inside `.venv` and that the two prefixes differ. Then compare the folders of `json` and `money_text`. One comes from the base Python, the other from your `src`.
 
@@ -349,9 +355,9 @@ And not everything needs a package. For a short script that only you run, `uv ru
 
 **3. Read the ranges.** Versions 2.2, 2.2.5, 2.3, 2.10 and 3.0 exist. Which does each of these allow, and which is the newest allowed: `~=2.2`, `~=2.2.0`, `>=2.3,<3`?
 
-**4. Solve.** The app needs P and Q. P 3 needs R >= 5. P 2 needs R >= 4. Q 2 needs R < 5. Q 1 needs R < 4. R exists as 3, 4 and 5. Find the answer, preferring new versions. Then the app adds `Q==1`. What now?
+**4. Solve (optional).** The app needs P and Q. P 3 needs R >= 5. P 2 needs R >= 4. Q 2 needs R < 5. Q 1 needs R < 4. R exists as 3, 4 and 5. Find the answer, preferring new versions. Then the app adds `Q==1`. What now?
 
-**5. Build a small solver.** Write `solve(packages)` that tries every combination, newest first, and returns the first one with no conflict. Test it on the example from section 5. Why does no real tool work this way?
+**5. Build a small solver (optional).** Write `solve(packages)` that tries every combination, newest first, and returns the first one with no conflict. Test it on the example from section 5. Why does no real tool work this way?
 
 **6. Decide.** You write a library that others will install. A colleague wants every dependency pinned with `==` "so that it is safe". Explain what goes wrong and what you would do.
 
