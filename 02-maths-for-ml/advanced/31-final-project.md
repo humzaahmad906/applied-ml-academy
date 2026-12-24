@@ -9,7 +9,7 @@ At the end you have a one-page report that another person could check.
 
 **You need:** lessons 2.26, [2.24](../intermediate/24-project-classifier.md), [2.14](../beginner/14-confidence-intervals.md) and [2.15](../beginner/15-permutation-tests.md). **Time:** about a day, most of it thinking and writing.
 
-The code is in [`code/final_project.py`](../code/final_project.py). It has not been run on the digits yet, so this lesson shows no scores. The report form is blank on purpose. You need `numpy`, `scipy` and `scikit-learn`.
+The code is in [`code/final_project.py`](../code/final_project.py). This lesson shows no scores, and the report form is blank on purpose. You need `numpy`, `scipy` and `scikit-learn`.
 
 ## 1. Is B really the smaller model?
 
