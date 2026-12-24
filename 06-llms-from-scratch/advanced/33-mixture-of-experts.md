@@ -175,6 +175,30 @@ More combinations let the router build a closer match for each token. The price 
 
 Two other ideas, briefly. In **expert choice** routing, each expert picks its top tokens instead, so the load is even by construction, but a token may get zero experts or many. In **sparse upcycling**, an MoE starts as copies of a trained dense model's feed-forward part, plus a new router.
 
+### Experts in a smaller space
+
+More and smaller experts cost traffic: each chosen expert must receive the whole token. With 22 chosen experts that is 22 copies. Must they all see the full width?
+
+[LatentMoE](https://arxiv.org/abs/2601.18089) (January 2026) says no. Shrink the token once with a matrix, "down". The chosen experts work in the small space, and their results are added there. Then enlarge the sum once with a second matrix, "up". The router and the shared expert still read the full token.
+
+![Left, 22 of 512 experts each receive the full token of 4,096 numbers. Right, the token is shrunk once to 1,024 numbers, the experts work on the small version, and their sum is enlarged once](../images/latent-experts.svg)
+
+The two yellow boxes run once per token, however many experts are chosen.
+
+**By hand, tiny.** Take $x = [1, 2, 3, 4]$. "Down" adds places 1 and 3, and places 2 and 4: $[4, 6]$. Two experts read this and return $[1, 0]$ and $[0, 2]$. With the weights 0.7311 and 0.2689 of section 2, the sum is $[0.7311,\ 0.5379]$ (from unrounded weights). "Up" copies it back to four places: $[0.7311,\ 0.5379,\ 0.7311,\ 0.5379]$. In a real model both matrices are learned.
+
+**By hand, real.** [Nemotron 3 Super](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/main/config.json) (checked on 25 December 2026) has the sizes of the picture. Its experts have a hidden size of 2,688 and two matrices, because they have no gate.
+
+| Part | Sum | Weights |
+|---|---|---|
+| One expert, full width | $2 \times 4{,}096 \times 2{,}688$ | 22,020,096 |
+| One expert, small space | $2 \times 1{,}024 \times 2{,}688$ | 5,505,024 |
+| "Down" and "up", once per layer | $2 \times 4{,}096 \times 1{,}024$ | 8,388,608 |
+
+Each expert is a quarter of the size, and the two extra matrices together cost less than two small experts. The traffic falls by the same factor. At 2 bytes per number, 22 copies are $22 \times 4{,}096 \times 2 = 180{,}224$ bytes at full width, and 45,056 in the small space. This is one way only. Section 8 looks at that bill.
+
+**What it costs, and what it buys.** The experts see a compressed token, so something may be lost. In return there can be more experts, and more of them chosen, for equal work and equal weights. That is how the authors compare it with a normal MoE. [Kimi K3](https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf) uses the same idea with 896 experts and 16 chosen, at half the width (3,584 of 7,168). It adds a norm before "up".
+
 ## 8. Many GPUs, and small devices
 
 A large MoE does not fit on one GPU, so the experts are spread out: some on each GPU. This is **expert parallelism**. Before each MoE layer, every GPU sends each of its tokens to the GPUs that hold the chosen experts, and the results come back. This exchange, in which everyone sends to everyone, is called an **all-to-all**.
@@ -263,7 +287,7 @@ Usually not. The phone must store every expert. For the same memory, a dense mod
 
 - An MoE copies the feed-forward part into experts, and a router picks $k$ of them for each token. Total parameters set the memory, active ones set the work.
 - The router tends to collapse onto a few experts. A balancing loss $\alpha E \sum f_i P_i$ or a selection bias keeps the load even.
-- Capacity limits drop tokens. Shared experts hold common knowledge. Smaller experts give the router more combinations.
+- Capacity limits drop tokens. Shared experts hold common knowledge. Smaller experts give the router more combinations. Experts can also work on a smaller copy of the token (LatentMoE).
 - Spreading experts over GPUs needs an all-to-all exchange, and a busy expert makes everyone wait.
 - MoE trades memory for compute. It suits large batches on large machines, not small devices.
 
