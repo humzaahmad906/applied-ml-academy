@@ -6,16 +6,16 @@ By the end you will be able to:
 
 - prove by hand that averaging cannot compute a simple rule, and show how a feed-forward layer fixes it
 - explain the residual stream, and why pre-norm trains where post-norm needs care
-- compute LayerNorm and RMSNorm by hand, and say why the squares are summed in 32 bits
+- compute LayerNorm and RMSNorm by hand (and, optional, say why the squares are summed in 32 bits)
 - derive why SwiGLU uses $d_{ff} = \tfrac{8}{3}d$
 - count every parameter of both course models, term by term
 
-**You need:** [lesson 6.6](06-attention-by-hand.md), [lesson 6.7](07-heads-and-rope.md), weight tying from [lesson 6.4](04-neural-next-token.md), and lesson 5.19 (Residual connections). **Time:** about 2 hours with the lab.
+**You need:** [lesson 6.6](06-attention-by-hand.md), [lesson 6.7](07-heads-and-rope.md) and weight tying from [lesson 6.4](04-neural-next-token.md). Section 2 explains the residual connection that we need; lesson 5.19 (Residual Connections) shows the same idea in image networks. **Time:** about 2 hours with the lab.
 
 The code is [`code/block_lab.py`](../code/block_lab.py). Later lessons import `Config`, `TinyLM` and `count_params` from it. Its experiment has not been run yet, so this lesson shows no results.
 
 ```bash
-pip install torch transformers
+uv pip install torch transformers
 python code/block_lab.py check    # hand sums, counts, causality, the cache, and a match with Llama
 python code/block_lab.py signal   # gradient size at every depth, before training
 python code/block_lab.py          # the experiment: five ways to wire a stack
@@ -53,7 +53,7 @@ The proof has a gap, and the lab tests it. We fixed the weights at one half. Rea
 
 In the backward pass the gradient is multiplied by each layer's slope on its way down. Take one number per layer. If every layer multiplies the gradient by 0.05, after 12 layers we have $0.05^{12} = 2.4 \times 10^{-16}$. The first layers get no signal and never learn.
 
-Lesson 5.19 gave the fix: each layer *adds* to its input, $x \leftarrow x + F(x)$. One step now has slope $1 + F'$, and 12 of them give $(1 + 0.05)^{12} = 1.796$. Multiply out $(1 + a)(1 + b)\cdots$ and the first term is a plain 1: there is always one path from the loss to the first layer that passes through no layer.
+The fix is a **residual connection**: each layer *adds* to its input, $x \leftarrow x + F(x)$. One step now has slope $1 + F'$, and 12 of them give $(1 + 0.05)^{12} = 1.796$. Multiply out $(1 + a)(1 + b)\cdots$ and the first term is a plain 1: there is always one path from the loss to the first layer that passes through no layer.
 
 ### The residual stream
 
@@ -111,7 +111,9 @@ LayerNorm forgets the mean: $[3, 4]$ and $[103, 104]$ both become $[-1, 1]$. RMS
 
 Zhang and Sennrich proposed RMSNorm in 2019, guessing that re-centring is not needed. In their tests it matched LayerNorm and ran faster. Llama, Qwen and Mistral use it. Why the mean is not needed is not settled.
 
-### Why the squares are summed in 32 bits
+### Why the squares are summed in 32 bits (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 When we train in 16-bit numbers ([lesson 6.10](10-training-loop.md)), the norm is one of the places that can break, because it squares and adds up $d$ numbers:
 
@@ -221,7 +223,7 @@ Two settings are traps (transformers 5.27 docs, checked 23 December 2026):
 
 > Run it yourself: `python code/block_lab.py check`. Each test prints one "ok" line, and the script stops at the first failure and names it. A failing cache test with a passing causality test usually means `start_pos` was not used for the positions.
 
-In your own projects, use `nn.RMSNorm` and `nn.LayerNorm(d, bias=False)`. Ours exist to show the 32-bit step.
+In your own projects, use `nn.RMSNorm` and `nn.LayerNorm(d, bias=False)`. Ours exist to show the 32-bit step (the optional part of section 4).
 
 ## 9. The experiment: five ways to wire a stack
 
@@ -305,7 +307,7 @@ Three matrices instead of two, so $\tfrac{8}{3}d$ keeps the weights equal to a $
 - Attention moves information between tokens; the FFN computes on each token.
 - The residual stream is a straight line from embedding to output. Every layer reads it and adds to it.
 - Pre-norm keeps that line clean and trains at depth. It needs a final norm.
-- RMSNorm drops LayerNorm's mean and bias. Sum the squares in float32.
+- RMSNorm drops LayerNorm's mean and bias. Sum the squares in float32 (optional, section 4).
 - SwiGLU uses three matrices, so $d_{ff} = \tfrac{8}{3}d$, here 704.
 - The GPT-2 style model has 5,836,032 parameters, the modern one 5,868,800.
 
