@@ -300,7 +300,7 @@ It also removes the trap of this section, since saving the state and saving the 
 
 ## 10. The tools people use
 
-**[Debezium](https://debezium.io/documentation/reference/stable/connectors/postgresql.html)** reads the logs of databases such as Postgres and usually writes the changes to Kafka (lesson 3.37). Each event has an `op` field (`c` create, `u` update, `d` delete, `r` read during the snapshot), the row `before` and `after`, and the position in `source`, called `lsn` for Postgres. Three things to know, from its documentation and from Postgres (read on 23 December 2026):
+**[Debezium](https://debezium.io/documentation/reference/stable/connectors/postgresql.html)** reads the logs of databases such as Postgres and usually writes the changes to Kafka, a server that keeps lists of messages for many readers (lesson [3.37](../advanced/37-the-log.md)). Each event has an `op` field (`c` create, `u` update, `d` delete, `r` read during the snapshot), the row `before` and `after`, and the position in `source`, called `lsn` for Postgres. Three things to know, from its documentation and from Postgres (read on 23 December 2026):
 
 - **`before` may hold only the key.** With the default Postgres setting (`REPLICA IDENTITY DEFAULT`), updates and deletes carry the old values of the primary key columns only. `FULL` gives the whole row.
 - **Expect repeats.** After a crash it can send recent events again. It also sends a tombstone after each delete, a message with a key and no value.
