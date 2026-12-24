@@ -233,7 +233,7 @@ This trains on lines only. Then it draws 200 new tables from each world and comp
 
 - **What is possible?** Somebody who knew the true rule would still meet 10% wrong labels. They would say 0.9 or 0.1 and score $-(0.9 \ln 0.9 + 0.1 \ln 0.1) = 0.325$ on average. Nobody can do much better than that, so measure the distance to it.
 - **New tables with lines.** Logistic regression has exactly the right form here, and it is fitted on each table. If the network comes close *without fitting*, that is the success. It has learned how to find a line.
-- **New tables with rings, after training on lines.** Expect trouble. The network has only practised worlds where one straight cut explains everything. Logistic regression fails here too, for the same reason. The nearest neighbours assume no shape, so watch them.
+- **New tables with rings, after training on lines.** Expect trouble. The network has only practised worlds where one straight cut explains everything. Logistic regression fails here too, for the same reason. The nearest neighbours assume no shape, so watch them. Look at their column *right* too, the share of correct answers. When all five neighbours agree, this method says 0 or 1. The script changes that to 0.01 or 0.99, but one such answer that is wrong still costs $-\ln 0.01 = 4.6$. So their log loss can be poor although most of their answers are right.
 - **Rings after `--train both`.** If the loss on rings falls, the gap was in the prior and not in the design. Then look at lines again: did the wider prior cost anything there?
 - **Near the base rate everywhere** means that the training was too short. Raise it with `--steps 4000`.
 
