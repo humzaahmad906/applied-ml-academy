@@ -68,7 +68,7 @@ Which jobs pass each pattern? Use the wildcard rule from 9.10: `*` matches any r
 
 Look at the last row. `my-org-2` is a different owner, and anyone can register such a name. The first pattern lets them in.
 
-You can test a trust policy before you create it, with `can_assume` from lesson 9.10:
+You can test a trust policy before you create it, with `can_assume` from lesson 9.10. Save this file in `code/`, next to `iam_lab.py`:
 
 ```python
 from iam_lab import can_assume
@@ -245,6 +245,8 @@ After a leak you ask who used the secret, and when. Know in advance what your cl
 **What `latest` means.** AWS and Azure return the current version if you name none. On Google Cloud you ask for `latest` or a number. With a number, your program will not notice a rotation.
 
 ## 7. Lab: a CI job with no stored key (AWS)
+
+> **No cloud account?** Step 1 needs only GitHub. Read the other steps, and say for each lock which job gets in. `python code/envelope_lab.py` shows the part on keys. Nothing later needs this role.
 
 ### What this can cost
 
