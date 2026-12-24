@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 512" width="860" height="512" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three voice agents. A chain turns sound into text, lets the agent answer and checks the words before they are spoken. One speech model does it all without text in between. A front model talks while a second agent does the work.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="860" height="512" fill="#ffffff"/>
+<text x="12" y="26" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">1. Chain</text>
+<rect x="12" y="40" width="82" height="52" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="53" y="62" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">caller&#x27;s</text>
+<text x="53" y="79" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">sound</text>
+<rect x="766" y="40" width="82" height="52" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="807" y="62" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">sound to</text>
+<text x="807" y="79" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">the caller</text>
+<text x="12" y="186" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">2. One speech model</text>
+<rect x="12" y="200" width="82" height="52" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="53" y="222" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">caller&#x27;s</text>
+<text x="53" y="239" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">sound</text>
+<rect x="766" y="200" width="82" height="52" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="807" y="222" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">sound to</text>
+<text x="807" y="239" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">the caller</text>
+<text x="12" y="346" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">3. Front and back</text>
+<rect x="12" y="360" width="82" height="52" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="53" y="382" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">caller&#x27;s</text>
+<text x="53" y="399" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">sound</text>
+<rect x="766" y="360" width="82" height="52" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="807" y="382" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">sound to</text>
+<text x="807" y="399" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">the caller</text>
+<path d="M12 164 L848 164" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<path d="M12 324 L848 324" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="122" y="40" width="104" height="52" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="174" y="62" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">speech</text>
+<text x="174" y="79" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">to text</text>
+<rect x="250" y="40" width="44" height="52" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="272" y="70.5" font-size="13" text-anchor="middle" fill="#0f172a">text</text>
+<rect x="318" y="40" width="120" height="52" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="378" y="70.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">your agent</text>
+<rect x="466" y="40" width="130" height="52" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="531" y="62" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">check</text>
+<text x="531" y="79" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">the words</text>
+<rect x="624" y="40" width="114" height="52" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="681" y="62" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">text</text>
+<text x="681" y="79" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">to speech</text>
+<path d="M94 66 L120 66" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M226 66 L248 66" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M294 66 L316 66" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M438 66 L464 66" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M596 66 L622 66" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M738 66 L764 66" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="318" y="120" width="120" height="32" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="378" y="140.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">tools</text>
+<path d="M378 94 L378 118" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="122" y="200" width="616" height="52" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="430" y="230.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">speech model</text>
+<path d="M94 226 L120 226" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M738 226 L764 226" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="318" y="280" width="120" height="32" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="378" y="300.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">tools</text>
+<path d="M378 254 L378 278" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="466" y="280" width="190" height="32" rx="6" fill="#ffffff" stroke="#be123c" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="561" y="300.5" font-size="13" text-anchor="middle" fill="#0f172a">no text to check first</text>
+<rect x="122" y="360" width="616" height="52" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="430" y="390.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">front model: talks and listens at once</text>
+<path d="M94 386 L120 386" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M738 386 L764 386" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="318" y="452" width="120" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="378" y="471" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">your agent,</text>
+<text x="378" y="488" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">behind</text>
+<path d="M378 414 L378 450" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="370" y="437" font-size="13" text-anchor="end" fill="#475569">work</text>
+<text x="386" y="437" font-size="13" text-anchor="start" fill="#475569">result</text>
+<rect x="150" y="459" width="120" height="32" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="210" y="479.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">tools</text>
+<path d="M272 475 L316 475" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="466" y="459" width="226" height="32" rx="6" fill="#ffffff" stroke="#be123c" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="579" y="479.5" font-size="13" text-anchor="middle" fill="#0f172a">the front may promise too much</text>
+</svg>

@@ -32,6 +32,10 @@ The code is in [`code/voice_turns.py`](../code/voice_turns.py). It never records
 | Listens while it speaks | your code decides | the service decides | yes |
 | Typical risk | slow and stiff | talks well, does the wrong thing | front promises what the back has not done |
 
+![Three voice agents. A chain turns sound into text, lets the agent answer and checks the words before they are spoken. One speech model does it all without text in between. A front model talks while a second agent does the work](../images/three-voice-designs.svg)
+
+Look for the filled red box: only the chain has a place where words can be checked before they are spoken.
+
 **What do tests say?** [τ-voice](https://arxiv.org/abs/2603.13686) (March 2026) gave voice agents 278 customer service tasks and checked the database afterwards. A strong text model solved 85%. The voice services solved 31 to 51% with clean sound, and 26 to 38% with noise, accents and natural interruptions. A pleasant voice is no proof of a good agent.
 
 So for a shop with records and money, **start with the chain**. Change if your own tests show that delay or tone costs you more than control.
