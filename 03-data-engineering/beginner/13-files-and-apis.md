@@ -221,7 +221,7 @@ You can also look at the API in a browser. This command prints an address, and C
 
 > Run it yourself: `python code/shop_api.py`
 
-Try `page=3`, then `page=4`, then `page=0`. An empty page and an error are different answers.
+Try `page=3`, `page=4` and `page=0`. An empty page and an error are different answers. Add `--port 8103` for a fixed address.
 
 ## 11. Where it breaks
 

@@ -9,7 +9,9 @@ empty page and total 0. Lessons 3.15 to 3.17 import order_documents and serve.
 Needs only Python and shop_data.py.
 
     python code/shop_api.py             serve the six small orders until Ctrl+C
+    python code/shop_api.py --port 8103   the same, at an address that stays the same
 """
+import argparse
 import json
 import threading
 from collections import defaultdict
@@ -84,13 +86,13 @@ def _handler(documents, page_size):
 
 
 @contextmanager
-def serve(documents, page_size=2):
+def serve(documents, page_size=2, port=0):
     """Serve the documents inside a with block, and give the base URL.
 
-    Only this computer can reach it. The system picks a free port, and the server
-    stops when the block ends, also after an error.
+    Only this computer can reach it. With port 0 the system picks a free port. The
+    server stops when the block ends, also after an error.
     """
-    server = ThreadingHTTPServer(("127.0.0.1", 0), _handler(documents, page_size))
+    server = ThreadingHTTPServer(("127.0.0.1", port), _handler(documents, page_size))
     thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.05})
     thread.start()
     try:
@@ -113,8 +115,11 @@ def check_by_hand():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Serve the small shop on this computer.")
+    parser.add_argument("--port", type=int, default=0, help="for example 8103; default: a free one")
+    port = parser.parse_args().port
     check_by_hand()
-    with serve(order_documents(TINY)) as base_url:
+    with serve(order_documents(TINY), port=port) as base_url:
         print(f"Open {base_url}/orders?page=1 in a browser. Ctrl+C stops the server.", flush=True)
         try:
             threading.Event().wait()
