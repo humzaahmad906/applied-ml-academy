@@ -12,7 +12,7 @@ By the end you will be able to:
 
 The code is in [`code/project_reader/`](../code/project_reader/). It has not been run on the receipts yet, so this lesson contains no results.
 
-**Without a GPU.** Start with `python code/project_reader/evaluate.py toy`: no model, no download. For the real run, a smaller model works on a CPU, the one you took apart in lesson 7.23:
+**Without a GPU.** Start with `python code/project_reader/evaluate.py toy`: no model, no download. For the real run, try a smaller model on the CPU, the one you took apart in lesson 7.23. We have not run it with this code, so we do not know how long it takes:
 
 ```bash
 python code/project_reader/evaluate.py choose --model HuggingFaceTB/SmolVLM-256M-Instruct
@@ -105,7 +105,7 @@ The default model is `Qwen/Qwen3-VL-2B-Instruct`, untuned, as in lesson 7.25. If
 python code/project_reader/evaluate.py choose --model HuggingFaceTB/SmolVLM-500M-Instruct --adapter path/to/adapter
 ```
 
-Which is better? Run `choose` for both and compare them on validation, never on the test receipts. The script writes the settings of the last run to `rule.json`, so finish with the one you want to keep.
+Which is better? Run `choose` for both and compare them on validation, never on the test receipts. The script writes the settings of the last run to `code/project_reader/rule.json`, so finish with the one you want to keep.
 
 ### Step 2: check the shape
 
@@ -226,7 +226,7 @@ When `rule.json` is final, and only then:
 
 > Run it yourself: `python code/project_reader/evaluate.py choose && python code/project_reader/evaluate.py test`
 
-The script reads the 100 test receipts, applies the chosen rule and the baseline, and writes `test_report.txt`. If that file already exists, it refuses to run.
+The script reads the 100 test receipts, applies the chosen rule and the baseline, and writes `code/project_reader/test_report.txt`. If that file already exists, it refuses to run.
 
 ### The report
 
