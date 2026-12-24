@@ -50,7 +50,7 @@ Take the check below. If you miss one or two questions, do the lessons that are 
 
 Each lesson takes about 2 hours with its lab.
 
-If you begin course 5 now, read 2.19 to 2.23 before lesson 5.15. Lessons 2.17 and 2.18 can wait a little.
+If you begin course 5 now, read 2.19, the step back and 2.21 before lesson 5.7, and 2.20, 2.22 and 2.23 before lesson 5.15. Lessons 2.17 and 2.18 can wait a little.
 
 <a id="examples"></a>
 ## Symbols and examples in one page
@@ -164,7 +164,7 @@ That this test cannot tell. B may be better, and it may also be a little worse. 
 - write a softmax loss that survives scores of any size
 - prove that your gradient code is right before you train
 
-You will have one project to show: a gradient checker, and a digit classifier that has passed it. This is the maths that course [5](../../05-deep-learning-vision-rl/README.md) uses from lesson 5.15 on, and that course [6](../../06-llms-from-scratch/README.md) expects.
+You will have one project to show: a gradient checker, and a digit classifier that has passed it. This is the maths that course [5](../../05-deep-learning-vision-rl/README.md) uses from lesson 5.7 on, and that course [6](../../06-llms-from-scratch/README.md) expects.
 
 ## What this level does not make you ready for
 
