@@ -63,7 +63,7 @@ Read the last column from top to bottom. The services take over machines, storag
 
 **Approval is only half built.** With `require_approval="always"`, a Foundry agent does not call the MCP tool. It returns a request, and *your* application must show it to a person and send back the answer. Microsoft's page also says that a Toolbox [does not enforce this setting](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/model-context-protocol). There, your own agent code must do it. If you switch on the setting and never test it, you may have no gate at all.
 
-**A policy guards one door.** AgentCore [Policy](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html) is close to our `make_guard`: it sits outside the model, denies by default, and can keep a running total within a session. That is a strong design. But it checks the calls that pass through the Gateway. A tool that your code calls directly never meets it.
+**A policy guards one door.** AgentCore [Policy](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html) is close to our `make_guard`: it sits outside the model, [denies by default](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html#concept-policy-engine), and can keep a running total within a session. That is a strong design. But it checks the calls that pass through the Gateway. A tool that your code calls directly never meets it.
 
 ## 3. Which one, if any?
 
