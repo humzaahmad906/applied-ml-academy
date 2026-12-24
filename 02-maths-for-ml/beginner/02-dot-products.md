@@ -188,6 +188,8 @@ $$
 
 This is the **Cauchy-Schwarz inequality**. We used only the entries, no drawing, so it holds in any dimension.
 
+> Optional: the next paragraph finishes the optional part of lesson 2.1.
+
 **The triangle inequality for L2**, left open in lesson 2.1. Open the brackets, then use Cauchy-Schwarz on the middle term:
 
 $$
