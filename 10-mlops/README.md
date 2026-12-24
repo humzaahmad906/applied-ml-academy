@@ -70,7 +70,7 @@ The last line uses an invented shop, so it needs no download. Type the `activate
 uv pip install fastapi uvicorn httpx
 ```
 
-MLflow, DVC, Pandera and the other tools are shown in a part of a lesson, and each of those parts says what to install. Nothing in the course needs a GPU or a paid account. What an environment is: lesson [1.18](../01-python-software-engineering/beginner/18-packages-and-environments.md).
+MLflow, DVC and Pandera are shown in a part of a Beginner lesson, which says what to install. The tools of the later levels, such as Prefect, Feast and Evidently, are only shown. Their own pages say how to install them, and no lab needs them. Nothing in the course needs a GPU or a paid account. What an environment is: lesson [1.18](../01-python-software-engineering/beginner/18-packages-and-environments.md).
 
 <a id="lessons"></a>
 ## Lessons
