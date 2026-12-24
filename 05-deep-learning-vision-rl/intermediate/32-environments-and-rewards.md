@@ -329,5 +329,5 @@ Whether the best plan changes within that 10%. If not, leave it. If it does, mea
 ## Further reading
 
 - [Gymnasium: Create a Custom Environment](https://gymnasium.farama.org/introduction/create_custom_env/).
-- Amodei and others, [*Concrete Problems in AI Safety*](https://arxiv.org/abs/1606.06565) (2016). Reward hacking and four related problems.
+- Amodei and others, [*Concrete Problems in AI Safety*](https://arxiv.org/abs/1606.06565) (2016).
 - Peng and others, [*Sim-to-Real Transfer of Robotic Control with Dynamics Randomization*](https://arxiv.org/abs/1710.06537) (2017).
