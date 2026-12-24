@@ -167,6 +167,14 @@ h_t &= o_t \odot \tanh(c_t)
 \end{aligned}
 $$
 
+![An LSTM cell. The input x and the last state h feed four small networks. Three of them are gates. The cell c runs straight through the middle: it is multiplied by the forget gate, and the new content is added](../images/lstm-cell.png)
+
+<sub>Picture: ["lstm_cell"](https://github.com/dvgodoy/dl-visuals/blob/main/RNNs/lstm_cell.png) from dl-visuals by Daniel Voigt Godoy, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). White background added.</sub>
+
+Follow the grey line in the middle: the cell is only multiplied once and added to once.
+
+The colours are those of the author. Blue is the output gate, red the forget gate, green the input gate, and black makes the new content $g$. `Sig` is the sigmoid, and `*` multiplies number by number. A mark such as c' means the value after this step, which our formulas write as $c_t$.
+
 **One step for one number.** The cell holds 2. The gates are $f = 0.9$, $i = 0.1$, $o = 0.5$, and the new content is $g = 0.5$. Then $c = 0.9 \times 2 + 0.1 \times 0.5 = 1.85$, and the network shows $h = 0.5 \times \tanh(1.85) = 0.476$.
 
 ### Why this helps the gradient
@@ -241,6 +249,10 @@ $$
 $$
 
 The vector is made mostly from word 1, for this output word only. At the next word the decoder chooses again.
+
+![Left, the decoder receives only the last encoder state. Right, the decoder looks at all three encoder states with the weights 0.56, 0.18 and 0.26 and receives their mix](../images/bottle-or-look-back.svg)
+
+On the left everything must fit through one arrow; on the right the number of arrows grows with the sentence.
 
 Two things changed at once. The memory now **grows** with the input, so there is no bottle. And the gradient has a **short path**, from the output straight to $h_1$, with no product over time.
 

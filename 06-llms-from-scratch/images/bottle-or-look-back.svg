@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Left, the decoder receives only the last encoder state. Right, the decoder looks at all three encoder states with the weights 0.56, 0.18 and 0.26 and receives their mix.">
+<rect width="860" height="420" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<path d="M431 20V400" stroke="#cbd5e1"/>
+<text x="6" y="28" text-anchor="start" font-size="16" fill="#0f172a" font-weight="bold">one last state (Sutskever, 2014)</text>
+<rect x="10" y="362" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="46.0" y="383.0" text-anchor="middle" font-size="14" fill="#0f172a">word 1</text>
+<path d="M46 362V336" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="10" y="296" width="72" height="38" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="46.0" y="320.0" text-anchor="middle" font-size="14" fill="#0f172a">encoder</text>
+<path d="M46 296V270" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="10" y="230" width="72" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="46.0" y="254.0" text-anchor="middle" font-size="14" fill="#94a3b8">state 1</text>
+<path d="M82 315H104" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="106" y="362" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="142.0" y="383.0" text-anchor="middle" font-size="14" fill="#0f172a">word 2</text>
+<path d="M142 362V336" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="106" y="296" width="72" height="38" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="142.0" y="320.0" text-anchor="middle" font-size="14" fill="#0f172a">encoder</text>
+<path d="M142 296V270" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="106" y="230" width="72" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="142.0" y="254.0" text-anchor="middle" font-size="14" fill="#94a3b8">state 2</text>
+<path d="M178 315H200" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="202" y="362" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="238.0" y="383.0" text-anchor="middle" font-size="14" fill="#0f172a">word 3</text>
+<path d="M238 362V336" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="202" y="296" width="72" height="38" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="238.0" y="320.0" text-anchor="middle" font-size="14" fill="#0f172a">encoder</text>
+<path d="M238 296V270" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="202" y="230" width="72" height="38" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="238.0" y="254.0" text-anchor="middle" font-size="14" fill="#0f172a">state 3</text>
+<rect x="326" y="122" width="84" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="368.0" y="151.0" text-anchor="middle" font-size="14" fill="#0f172a">decoder</text>
+<rect x="322" y="48" width="92" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="368.0" y="70.0" text-anchor="middle" font-size="14" fill="#0f172a">next word</text>
+<path d="M368 122V84" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M238 230V146H324" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="230" y="190" text-anchor="end" font-size="14" fill="#0f172a">one vector</text>
+<text x="94.0" y="218" text-anchor="middle" font-size="13" fill="#94a3b8">not passed on</text>
+<text x="446" y="28" text-anchor="start" font-size="16" fill="#0f172a" font-weight="bold">look back (Bahdanau, 2014)</text>
+<rect x="450" y="362" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="486.0" y="383.0" text-anchor="middle" font-size="14" fill="#0f172a">word 1</text>
+<path d="M486 362V336" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="450" y="296" width="72" height="38" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="486.0" y="320.0" text-anchor="middle" font-size="14" fill="#0f172a">encoder</text>
+<path d="M486 296V270" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="450" y="230" width="72" height="38" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="486.0" y="254.0" text-anchor="middle" font-size="14" fill="#0f172a">state 1</text>
+<path d="M522 315H544" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="546" y="362" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="582.0" y="383.0" text-anchor="middle" font-size="14" fill="#0f172a">word 2</text>
+<path d="M582 362V336" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="546" y="296" width="72" height="38" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="582.0" y="320.0" text-anchor="middle" font-size="14" fill="#0f172a">encoder</text>
+<path d="M582 296V270" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="546" y="230" width="72" height="38" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="582.0" y="254.0" text-anchor="middle" font-size="14" fill="#0f172a">state 2</text>
+<path d="M618 315H640" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="642" y="362" width="72" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="678.0" y="383.0" text-anchor="middle" font-size="14" fill="#0f172a">word 3</text>
+<path d="M678 362V336" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="642" y="296" width="72" height="38" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="678.0" y="320.0" text-anchor="middle" font-size="14" fill="#0f172a">encoder</text>
+<path d="M678 296V270" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="642" y="230" width="72" height="38" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="678.0" y="254.0" text-anchor="middle" font-size="14" fill="#0f172a">state 3</text>
+<rect x="766" y="122" width="84" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="808.0" y="151.0" text-anchor="middle" font-size="14" fill="#0f172a">decoder</text>
+<rect x="762" y="48" width="92" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="808.0" y="70.0" text-anchor="middle" font-size="14" fill="#0f172a">next word</text>
+<path d="M808 122V84" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="582" cy="146" r="26" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="582" y="151" text-anchor="middle" font-size="14" fill="#0f172a">mix</text>
+<path d="M486 230L551.12 173.68" fill="none" stroke="#475569" stroke-width="5.6"/>
+<path d="M486 230L560 166" fill="none" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+<path d="M582 230L582 180.72" fill="none" stroke="#475569" stroke-width="1.8"/>
+<path d="M582 230L582 174" fill="none" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+<path d="M678 230L612.88 173.68" fill="none" stroke="#475569" stroke-width="2.6"/>
+<path d="M678 230L604 166" fill="none" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+<text x="504" y="196" text-anchor="end" font-size="14" fill="#0f172a">0.56</text>
+<text x="589" y="212" text-anchor="start" font-size="14" fill="#0f172a">0.18</text>
+<text x="664" y="196" text-anchor="start" font-size="14" fill="#0f172a">0.26</text>
+<path d="M608 146H764" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="687.0" y="120" text-anchor="middle" font-size="13" fill="#475569">context</text>
+<text x="687.0" y="136" text-anchor="middle" font-size="13" fill="#475569">[0.82, 0.44]</text>
+<path d="M786 122V96H582V118" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="674.0" y="88" text-anchor="middle" font-size="13" fill="#475569">s asks</text>
+</svg>
