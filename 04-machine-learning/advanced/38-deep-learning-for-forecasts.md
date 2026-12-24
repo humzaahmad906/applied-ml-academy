@@ -246,7 +246,7 @@ A language model predicts the next word. A series has no words. What is the toke
 In the picture, a residual block is a small network with a shortcut around it, and here it turns 32 numbers into one vector. *Causal* means that a patch sees only itself and the patches before it. "PE" is the position, "SA" is attention ([lesson 6.6](../../06-llms-from-scratch/beginner/06-attention-by-hand.md)) and "FFN" is a small fully connected network.
 
 ![TimesFM: patches of 32 values pass through a residual block, get a position, go through a stack of causal attention layers, and each output token is turned into the next 128 values](../images/timesfm-figure-1.png)
-<sub>Picture: [Figure 1 of "A decoder-only foundation model for time-series forecasting"](https://arxiv.org/abs/2310.10688) by Das et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Unchanged.</sub>
+<sub>Picture: [Figure 1 of "A decoder-only foundation model for time-series forecasting"](https://arxiv.org/abs/2310.10688) by Das et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). White background added.</sub>
 
 Read it from the bottom: patches go in, and at every place the model writes the next 128 values.
 
