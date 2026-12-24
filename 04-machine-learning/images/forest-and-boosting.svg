@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="In a random forest, trees grow side by side on different samples and their predictions are averaged. In boosting, small trees grow one after the other, each on what the earlier ones left over, and are added up.">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9z" fill="#475569"/></marker></defs>
+<rect width="860" height="420" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#0f172a" text-anchor="start" font-weight="bold">Random forest: side by side</text>
+<text x="840" y="28" font-size="13" fill="#475569" text-anchor="end">the trees do not know each other</text>
+<rect x="20" y="48" width="95" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="67.5" y="71" font-size="14" fill="#0f172a" text-anchor="middle">all rows</text>
+<path d="M115 66H565V90" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M225 66V90" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="225" cy="66" r="3" fill="#475569"/>
+<rect x="165" y="92" width="120" height="30" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="225" y="112" font-size="14" fill="#0f172a" text-anchor="middle">sample 1</text>
+<path d="M225 122V140" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="165" y="142" width="120" height="68" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="225" y="162" font-size="14" fill="#0f172a" text-anchor="middle">deep tree</text>
+<path d="M225 170L201 181M225 170L249 181M201 181L189 192M201 181L213 192M249 181L237 192M249 181L261 192M189 192L183 203M189 192L195 203M213 192L207 203M213 192L219 203M237 192L231 203M237 192L243 203M261 192L255 203M261 192L267 203" fill="none" stroke="#15803d" stroke-width="1.5"/>
+<path d="M225 210V228" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M395 66V90" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="395" cy="66" r="3" fill="#475569"/>
+<rect x="335" y="92" width="120" height="30" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="395" y="112" font-size="14" fill="#0f172a" text-anchor="middle">sample 2</text>
+<path d="M395 122V140" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="335" y="142" width="120" height="68" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="395" y="162" font-size="14" fill="#0f172a" text-anchor="middle">deep tree</text>
+<path d="M395 170L371 181M395 170L419 181M371 181L359 192M371 181L383 192M419 181L407 192M419 181L431 192M359 192L353 203M359 192L365 203M383 192L377 203M383 192L389 203M407 192L401 203M407 192L413 203M431 192L425 203M431 192L437 203" fill="none" stroke="#15803d" stroke-width="1.5"/>
+<path d="M395 210V228" fill="none" stroke="#475569" stroke-width="1.6"/>
+<circle cx="395" cy="228" r="3" fill="#475569"/>
+<rect x="505" y="92" width="120" height="30" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="565" y="112" font-size="14" fill="#0f172a" text-anchor="middle">sample 3</text>
+<path d="M565 122V140" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="505" y="142" width="120" height="68" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="565" y="162" font-size="14" fill="#0f172a" text-anchor="middle">deep tree</text>
+<path d="M565 170L541 181M565 170L589 181M541 181L529 192M541 181L553 192M589 181L577 192M589 181L601 192M529 192L523 203M529 192L535 203M553 192L547 203M553 192L559 203M577 192L571 203M577 192L583 203M601 192L595 203M601 192L607 203" fill="none" stroke="#15803d" stroke-width="1.5"/>
+<path d="M565 210V228" fill="none" stroke="#475569" stroke-width="1.6"/>
+<circle cx="565" cy="228" r="3" fill="#475569"/>
+<path d="M225 228H701V203" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="650" y="151" width="102" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="701" y="181" font-size="14" fill="#0f172a" text-anchor="middle">average</text>
+<path d="M752 176H770" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="772" y="155" width="76" height="42" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="810" y="181" font-size="13" fill="#0f172a" text-anchor="middle">prediction</text>
+<path d="M20 246H840" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="20" y="274" font-size="16" fill="#0f172a" text-anchor="start" font-weight="bold">Boosting: one after the other</text>
+<rect x="20" y="310" width="95" height="68" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="67.5" y="340" font-size="14" fill="#0f172a" text-anchor="middle">start:</text>
+<text x="67.5" y="358" font-size="14" fill="#0f172a" text-anchor="middle">the mean, 6</text>
+<rect x="165" y="310" width="120" height="68" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="225" y="329" font-size="14" fill="#0f172a" text-anchor="middle">small tree 1</text>
+<path d="M225 335L201 346M225 335L249 346" fill="none" stroke="#15803d" stroke-width="1.5"/>
+<text x="225" y="369" font-size="13" fill="#475569" text-anchor="middle">on what is left</text>
+<rect x="335" y="310" width="120" height="68" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="395" y="329" font-size="14" fill="#0f172a" text-anchor="middle">small tree 2</text>
+<path d="M395 335L371 346M395 335L419 346" fill="none" stroke="#15803d" stroke-width="1.5"/>
+<text x="395" y="369" font-size="13" fill="#475569" text-anchor="middle">on what is left</text>
+<rect x="505" y="310" width="120" height="68" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="565" y="329" font-size="14" fill="#0f172a" text-anchor="middle">small tree 3</text>
+<path d="M565 335L541 346M565 335L589 346" fill="none" stroke="#15803d" stroke-width="1.5"/>
+<text x="565" y="369" font-size="13" fill="#475569" text-anchor="middle">on what is left</text>
+<path d="M115 344H163" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="140" y="300" font-size="13" fill="#475569" text-anchor="middle">SSE 40</text>
+<path d="M285 344H333" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="310" y="300" font-size="13" fill="#475569" text-anchor="middle">SSE 13</text>
+<path d="M455 344H503" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="480" y="300" font-size="13" fill="#475569" text-anchor="middle">SSE 6.25</text>
+<path d="M67 378V398H701V380" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M225 378V398" fill="none" stroke="#475569" stroke-width="1.6"/>
+<circle cx="225" cy="398" r="3" fill="#475569"/>
+<path d="M395 378V398" fill="none" stroke="#475569" stroke-width="1.6"/>
+<circle cx="395" cy="398" r="3" fill="#475569"/>
+<path d="M565 378V398" fill="none" stroke="#475569" stroke-width="1.6"/>
+<circle cx="565" cy="398" r="3" fill="#475569"/>
+<rect x="650" y="310" width="102" height="68" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="701" y="331" font-size="13" fill="#0f172a" text-anchor="middle">add up:</text>
+<text x="701" y="349" font-size="13" fill="#0f172a" text-anchor="middle">start +</text>
+<text x="701" y="367" font-size="13" fill="#0f172a" text-anchor="middle">0.5 x each tree</text>
+<path d="M752 344H770" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="772" y="323" width="76" height="42" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="810" y="349" font-size="13" fill="#0f172a" text-anchor="middle">prediction</text>
+</svg>

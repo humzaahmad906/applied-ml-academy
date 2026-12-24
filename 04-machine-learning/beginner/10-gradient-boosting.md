@@ -66,6 +66,10 @@ $$
 
 Each $h_m$ is a small tree. No tree is ever changed after it was added.
 
+![In a random forest, trees grow side by side on different samples and are averaged. In boosting, small trees grow one after the other on what is left, and are added up](../images/forest-and-boosting.svg)
+
+The upper trees could grow at the same time, and the lower ones cannot, because each one needs the errors of the one before.
+
 ## 3. Why it is called *gradient* boosting (optional)
 
 > Optional, go deeper. You can skip this now and come back in Intermediate. The result: what is left, label minus prediction, tells each row which way to move. For another loss, only this number changes.
@@ -210,9 +214,13 @@ Sorting every column at every split is slow. Modern libraries first put each col
 | LightGBM (MIT licence) | You need more control: row sampling, ranking losses, very large tables |
 | XGBoost (Apache 2.0 licence) | The same needs, or your team already runs it. It uses the second derivative and $\lambda$ from the optional part of section 4 |
 
-All of them do the same job, and the choice rarely matters as much as the columns do. Watch how they grow a tree. LightGBM always splits the leaf with the largest gain, wherever it is, and XGBoost by default grows level by level. So limit LightGBM by the number of leaves, `num_leaves`. Its [tuning guide](https://lightgbm.readthedocs.io/en/stable/Parameters-Tuning.html) explains how.
+All of them do the same job, and the choice rarely matters as much as the columns do. Watch how they grow a tree. LightGBM always splits the leaf with the largest gain, wherever it is, and XGBoost by default grows level by level. So limit LightGBM by the number of leaves, `num_leaves`. Its [tuning guide](https://lightgbm.readthedocs.io/en/stable/Parameters-Tuning.html) explains how. CatBoost by default asks [the same question in a whole level](https://catboost.ai/docs/en/references/training-parameters/common), which gives a symmetric tree.
 
-**What about neural networks?** A [2022 benchmark on 45 tables](https://arxiv.org/abs/2207.08815) found tree-based models still ahead at around 10,000 rows. Newer models such as TabPFN work differently: a transformer is trained once on millions of artificial tables and then predicts for your table without fitting. Its authors report better results than earlier methods on [tables of up to 10,000 rows](https://www.nature.com/articles/s41586-024-08328-6). Before you use it, read the [licence and hardware notes](https://github.com/PriorLabs/TabPFN). On 2026-12-23, the weights of its newest versions were for non-commercial use and a GPU was recommended. Test it like any other model.
+![Three trees with four leaves each: grown level by level, grown at the best leaf first, and grown with one question per level](../images/level-leaf-symmetric.svg)
+
+All three trees have four leaves, but the one in the middle is deeper, so limit it by its leaves and not by its depth.
+
+**What about neural networks?** A [2022 benchmark on 45 tables](https://arxiv.org/abs/2207.08815) found tree-based models still ahead at around 10,000 rows. Newer models such as TabPFN work differently: a transformer is trained once on millions of artificial tables and then predicts for your table without fitting. Its authors report better results than earlier methods on [tables of up to 10,000 rows](https://www.nature.com/articles/s41586-024-08328-6). Before you use it, read the [licence and hardware notes](https://github.com/PriorLabs/TabPFN). On 2026-12-25, the weights of its newest versions were for non-commercial use and a GPU was recommended. Test it like any other model. Lesson [4.NEW-1](../advanced/NEW-1-tables-without-training.md) shows how it is built.
 
 ## 9. The lab: does boosting beat ridge?
 
