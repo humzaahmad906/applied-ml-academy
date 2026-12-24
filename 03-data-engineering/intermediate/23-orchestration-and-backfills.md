@@ -187,7 +187,7 @@ To imitate a kill, the lab raises an exception that `run_dag` does not catch.
 
 All of it is done twice: with an empty table, and with every day already loaded correctly, as in a repair. The score is the number of days whose total differs from the source, counted between the kill and the new run (`while down`) and after the new run (`at end`).
 
-> Run it yourself: `python dag_lab.py`
+> Run it yourself: `python code/dag_lab.py`
 
 How to read it:
 
@@ -318,7 +318,7 @@ airflow backfill create --dag-id daily_sales \
 
 `completed` also repeats days that worked before. With `failed`, only missing and failed days run. Runs can also be [started by data](https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html): one pipeline says that it updated a table, and the next one starts. Such runs have no `ds`, so the data day must be passed another way.
 
-Airflow does **not** make your tasks idempotent. Its own [best practices](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html) tell you to avoid a plain INSERT on a rerun, to read and write a specific partition, and never to use the current time for important work. Those are sections 2 and 3 of this lesson.
+Airflow does **not** make your tasks idempotent. Its own [best practices](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html) tell you to avoid a plain INSERT on a rerun, to read and write a specific partition (for us, one day), and never to use the current time for important work. Those are sections 2 and 3 of this lesson.
 
 **Which one?** Take cron plus a small runner for a few jobs with one owner. Take Airflow when several teams share pipelines, when backfills are common, or when people need to see each task and day on a screen. Somebody has to look after it.
 

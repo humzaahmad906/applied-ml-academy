@@ -1,6 +1,6 @@
 """Lesson 3.23: a small task runner, and writes that survive a second run. Run at full size on 23 December 2026; the lesson quotes no results.
 
-Run from the code/ folder:  python dag_lab.py
+Run from 03-data-engineering/:  python code/dag_lab.py
 """
 import logging
 import sqlite3
