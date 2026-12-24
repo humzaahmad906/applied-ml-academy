@@ -11,7 +11,7 @@ By the end you will be able to:
 - explain what PPO adds for a language model, and why it needs four models
 - show on paper how more reward can mean worse answers
 
-**You need:** cross-entropy as the training loss ([6.4](../beginner/04-neural-next-token.md)), and from other courses lesson 2.22 (Entropy, cross-entropy and KL) and lesson 5.29 (Policy gradients derived). **Time:** about 2 hours.
+**You need:** cross-entropy as the training loss ([6.4](../beginner/04-neural-next-token.md)), and from other courses lesson 2.22 (Entropy, cross-entropy and KL) and lesson 5.29 (Policy gradients derived). If you have not done lesson 5.29, section 3 of [lesson 7.35](../../07-llm-applications/advanced/35-grpo.md) derives the same gradient in one page. **Time:** about 2 hours.
 
 The code is in [`code/kl_objective_lab.py`](../code/kl_objective_lab.py). No GPU is needed.
 
