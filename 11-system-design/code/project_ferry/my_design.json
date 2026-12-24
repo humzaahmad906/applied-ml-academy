@@ -1,0 +1,10 @@
+{
+  "machines": 2,
+  "status": "database",
+  "status_seconds": null,
+  "own_copy": false,
+  "max_line": null,
+  "payment_timeout_seconds": null,
+  "payment_workers": null,
+  "silent_after_minutes": null
+}
