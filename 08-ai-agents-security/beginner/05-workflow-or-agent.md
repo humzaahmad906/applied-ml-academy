@@ -54,6 +54,10 @@ Four shapes cover most of them. The names follow the guide [Building effective a
 
 In a fifth shape, a lead model gives parts to workers (lesson 8.28).
 
+![Four workflow shapes: a chain with a gate, a route to one of three paths, parallel parts that are joined, and a writer whose work goes back until a checker accepts it](../images/workflow-shapes.svg)
+
+All arrows are drawn by your code; in an agent the model would draw them.
+
 ## 3. What is a check worth?
 
 A chain has three steps. Each one is right 90% of the time (an example), and one bad step ruins the job. If the steps fail independently:

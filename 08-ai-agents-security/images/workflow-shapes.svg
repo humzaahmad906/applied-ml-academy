@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 484" width="860" height="484" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Four workflow shapes. A chain with a gate between two steps. A route that sorts requests to one of three paths. Parallel parts that are joined. A writer whose work goes back until a checker accepts it.">
+<rect width="860" height="484" fill="#ffffff"/>
+<text x="16" y="47" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="start">Chain</text>
+<rect x="150" y="20" width="110" height="44" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/><text x="205.0" y="46.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">request</text>
+<rect x="296" y="20" width="110" height="44" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/><text x="351.0" y="46.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">step 1</text>
+<rect x="442" y="20" width="110" height="44" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/><text x="497.0" y="46.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">gate</text>
+<rect x="588" y="20" width="110" height="44" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/><text x="643.0" y="46.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">step 2</text>
+<rect x="734" y="20" width="110" height="44" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/><text x="789.0" y="46.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">result</text>
+<path d="M260 42 L286 42" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M296 42 L286 37 L286 47 Z" fill="#475569"/>
+<path d="M406 42 L432 42" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M442 42 L432 37 L432 47 Z" fill="#475569"/>
+<path d="M552 42 L578 42" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M588 42 L578 37 L578 47 Z" fill="#475569"/>
+<path d="M698 42 L724 42" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M734 42 L724 37 L724 47 Z" fill="#475569"/>
+<path d="M497 64 L497 84" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M497 94 L502 84 L492 84 Z" fill="#475569"/>
+<text x="507" y="90" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">stop</text>
+<path d="M16 108 H844" stroke="#cbd5e1" stroke-width="1"/>
+<text x="16" y="181" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="start">Route</text>
+<rect x="150" y="154" width="110" height="44" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/><text x="205.0" y="180.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">request</text>
+<rect x="369" y="154" width="110" height="44" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/><text x="424.0" y="180.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">sort</text>
+<rect x="588" y="122" width="256" height="32" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/><text x="716.0" y="142.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">refund</text>
+<rect x="588" y="160" width="256" height="32" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/><text x="716.0" y="180.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">price</text>
+<rect x="588" y="198" width="256" height="32" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/><text x="716.0" y="218.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">other</text>
+<path d="M260 176 L359 176" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M369 176 L359 171 L359 181 Z" fill="#475569"/>
+<path d="M479 176 L578.557 141.292" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M588 138 L576.911 136.571 L580.203 146.013 Z" fill="#475569"/>
+<path d="M479 176 L578 176" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M588 176 L578 171 L578 181 Z" fill="#475569"/>
+<path d="M479 176 L578.557 210.708" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M588 214 L580.203 205.987 L576.911 215.429 Z" fill="#475569"/>
+<path d="M16 244 H844" stroke="#cbd5e1" stroke-width="1"/>
+<text x="16" y="317" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="start">Parallel</text>
+<rect x="150" y="290" width="110" height="44" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/><text x="205.0" y="316.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">request</text>
+<rect x="340" y="258" width="130" height="32" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/><text x="405.0" y="278.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">part A</text>
+<rect x="340" y="296" width="130" height="32" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/><text x="405.0" y="316.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">part B</text>
+<rect x="340" y="334" width="130" height="32" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/><text x="405.0" y="354.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">part C</text>
+<rect x="550" y="290" width="110" height="44" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><text x="605.0" y="316.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">join or vote</text>
+<rect x="734" y="290" width="110" height="44" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/><text x="789.0" y="316.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">result</text>
+<path d="M260 312 L330.967 278.291" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M340 274 L328.822 273.774 L333.113 282.807 Z" fill="#475569"/><path d="M470 274 L540.967 307.709" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M550 312 L543.113 303.193 L538.822 312.226 Z" fill="#475569"/>
+<path d="M260 312 L330 312" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M340 312 L330 307 L330 317 Z" fill="#475569"/><path d="M470 312 L540 312" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M550 312 L540 307 L540 317 Z" fill="#475569"/>
+<path d="M260 312 L330.967 345.709" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M340 350 L333.113 341.193 L328.822 350.226 Z" fill="#475569"/><path d="M470 350 L540.967 316.291" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M550 312 L538.822 311.774 L543.113 320.807 Z" fill="#475569"/>
+<path d="M660 312 L724 312" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M734 312 L724 307 L724 317 Z" fill="#475569"/>
+<path d="M16 380 H844" stroke="#cbd5e1" stroke-width="1"/>
+<text x="16" y="413" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="start">Writer with</text>
+<text x="16" y="432" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="start">checker</text>
+<rect x="150" y="396" width="130" height="44" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/><text x="215.0" y="422.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">writer</text>
+<rect x="442" y="396" width="130" height="44" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/><text x="507.0" y="422.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">checker</text>
+<rect x="734" y="396" width="110" height="44" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/><text x="789.0" y="422.5" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle">result</text>
+<path d="M280 418 L432 418" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M442 418 L432 413 L432 423 Z" fill="#475569"/>
+<path d="M572 418 L724 418" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M734 418 L724 413 L724 423 Z" fill="#475569"/>
+<text x="653" y="410" font-size="13" font-weight="normal" fill="#475569" text-anchor="middle">good</text>
+<path d="M507 440 L507 462 L215 462 L215 450" fill="none" stroke="#475569" stroke-width="1.6"/><path d="M215 440 L210 450 L220 450 Z" fill="#475569"/>
+<text x="361" y="455" font-size="13" font-weight="normal" fill="#475569" text-anchor="middle">not good: repair</text>
+</svg>
