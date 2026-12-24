@@ -179,6 +179,14 @@ Read published gains with their conditions. The [DistServe](https://arxiv.org/ab
 
 We also write down what we do not do: no separate pools, no thinking, and no prompts above 8,000 tokens until the article feature is really planned.
 
+The door, the router and the chat store in this drawing are ordinary parts that we assume. The short line comes from section 7.
+
+![The chosen chat service: a door, a router, a short line, one pool of 22 GPUs with 2 spares, and words that stream back to the app](../images/chat-service-parts.svg)
+
+There is one kind of GPU in this drawing, and that is the decision: fewer parts that can fail.
+
+On a cluster, the router can also know which GPU has read a prompt before: lesson [9.23](../../09-cloud-kubernetes/intermediate/23-serving-on-kubernetes.md) shows that door, and the version with separate pools.
+
 ## 7. The failure plan
 
 ### Too many people
