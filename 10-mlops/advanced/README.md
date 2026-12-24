@@ -25,7 +25,7 @@ You release and watch models at work, or you finished Intermediate. Now people a
 
 **Start here if you can** say why a new model passed or failed its gate, go back to the old one while people wait, tell drift from broken data, and explain why a score from last week is not a score.
 
-You do not have to read all lessons in a row. 10.32 to 10.34 belong together. 10.35 matters if you work with language models: do lesson [7.5](../../07-llm-applications/beginner/05-build-the-test-first.md) first. The final project needs 10.30, 10.32 and 10.34, and it uses the code of projects [10.7](../beginner/07-project-rebuild.md), [10.19](../intermediate/19-project-pipeline.md) and [10.29](../intermediate/29-project-bad-month.md). If you skipped those, read them before you begin, and run the first command of each.
+You do not have to read all lessons in a row. 10.32 to 10.34 belong together. 10.35 matters if you work with language models: do lesson [7.5](../../07-llm-applications/beginner/05-build-the-test-first.md) first. The final project needs 10.30 and 10.32 to 10.34, and it uses the code of projects [10.7](../beginner/07-project-rebuild.md), [10.19](../intermediate/19-project-pipeline.md) and [10.29](../intermediate/29-project-bad-month.md). If you skipped those, read them before you begin, and run the first command of each.
 
 <a id="lessons"></a>
 ## Lessons
