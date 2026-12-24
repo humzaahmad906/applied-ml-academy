@@ -172,7 +172,7 @@ One detail matters when the row goes on after a drawing. Later tokens must not l
 
 Lesson [7.42](42-comparing-vlms.md) showed models that read without an encoder. The same step exists for drawing. [Tuna-2](https://arxiv.org/abs/2604.24763) (April 2026) drops both the reading encoder and the autoencoder. Simple patch layers feed the pixels to one transformer, which reads and draws.
 
-Its authors compared it with a version that keeps the reading encoder. The one *with* the encoder learned faster early on. After enough training, the one *without* was better at reading, above all where fine detail counts, and about as good at drawing. This is one team's result on its own models: the encoder was a head start, not a necessity.
+Its authors compared it with a version that keeps the reading encoder. The one *with* the encoder learned faster early on. After enough training, the one *without* was better at reading, above all where fine detail counts. At drawing, the one *with* the encoder stayed ahead during pretraining, and the two were almost equal only after the last fine-tuning. This is one team's result on its own models: the encoder was a head start, not a necessity.
 
 ## 5. A voice while it thinks
 
