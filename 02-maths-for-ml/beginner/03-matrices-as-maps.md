@@ -7,7 +7,7 @@ By the end you will be able to:
 - write down a matrix from where two arrows land
 - derive the row-times-column rule instead of remembering it
 - show on paper that two linear layers in a row are one layer
-- use the determinant to say whether a 2×2 map can be undone
+- use the determinant to say whether a 2×2 map can be undone (optional)
 
 **You need:** linear combinations ([lesson 2.1](01-vectors.md)) and the dot product ([lesson 2.2](02-dot-products.md)). **Time:** about 2 hours with the lab.
 
@@ -178,6 +178,8 @@ $$
 (AB)_{ij} = \sum_k A_{ik} B_{kj}
 $$
 
+(The sign $\sum_k$ means: put $k = 1$, then $k = 2$, and so on to the last one, and add up the results.)
+
 That is the row-times-column rule. It is the only rule for which "multiply the matrices" means "do one map, then the other".
 
 The shapes follow too. If $B$ gives $n$ numbers, $A$ must take $n$ numbers:
@@ -244,7 +246,9 @@ $$
 
 No single layer $wx + b$ can do this. An affine map keeps midpoints: the output at the middle of two inputs is the middle of the two outputs. Check $x = -1$ and $x = 1$. The outputs are 1 and 1, so the middle should be 1. But $|0| = 0$. The line has been bent. Keep this midpoint check: you can run it on any function without looking inside. What many such bends can build belongs to course 5.
 
-## 7. How much does it stretch? The determinant
+## 7. How much does it stretch? The determinant (optional)
+
+> Optional, go deeper. You can skip this now. You need it before lesson 2.19 (Eigenvalues).
 
 Take the square with corners $[0,0]$, $[1,0]$, $[1,1]$, $[0,1]$. Its area is 1. After a map with columns $[a, c]$ and $[b, d]$, it becomes a parallelogram with those two arrows as sides. What is its area?
 
@@ -345,7 +349,7 @@ You will write `A @ x` and `A @ B`, which run in fast compiled code. Three habit
 
 - **`*` is not `@`.** `A * B` multiplies matching entries. For two square matrices both run and give different answers.
 - **Do not use `np.linalg.inv` just to solve $Ax = y$.** Use `np.linalg.solve(A, y)`, which works on the equations directly.
-- **Do not test a computed determinant with `== 0`.** NumPy finds it by a [factorisation](https://numpy.org/doc/stable/reference/generated/numpy.linalg.det.html) with rounded numbers, so a value that should be zero can come out as a tiny one. Lesson 2.17 has a better test.
+- **Do not test a computed determinant with `== 0`.** (optional, section 7) NumPy finds it by a [factorisation](https://numpy.org/doc/stable/reference/generated/numpy.linalg.det.html) with rounded numbers, so a value that should be zero can come out as a tiny one. Lesson 2.17 has a better test.
 
 ## 9. The lab: does depth add anything?
 
@@ -368,12 +372,12 @@ You will write `A @ x` and `A @ B`, which run in fast compiled code. Three habit
 
 - **Most of the world is not linear.** Twice the study hours does not give twice the marks.
 - **A map to fewer numbers always loses something.** A matrix with more columns than rows sends some nonzero input to zero.
-- **A small determinant is not a warning of trouble by itself.** Shrinking everything by 0.1 in ten dimensions has determinant $0.1^{10}$, one in ten billion, yet it is undone perfectly by multiplying by 10. What matters is whether some directions are squashed much more than others (lesson 2.17).
+- **A small determinant is not a warning of trouble by itself.** (optional, section 7) Shrinking everything by 0.1 in ten dimensions has determinant $0.1^{10}$, one in ten billion, yet it is undone perfectly by multiplying by 10. What matters is whether some directions are squashed much more than others (lesson 2.17).
 - **Some books and libraries use rows for examples.** Then the product is written $xW^T$, which is the subject of the next lesson.
 
 ## Exercises
 
-**1. From arrows to matrix.** A linear map sends $[1,0]$ to $[3,1]$ and $[0,1]$ to $[-1,2]$. Write its matrix, find where $[2,3]$ lands, and find the determinant.
+**1. From arrows to matrix.** A linear map sends $[1,0]$ to $[3,1]$ and $[0,1]$ to $[-1,2]$. Write its matrix and find where $[2,3]$ lands. (Optional: find the determinant.)
 
 <details>
 <summary>Answer</summary>
@@ -381,7 +385,7 @@ You will write `A @ x` and `A @ B`, which run in fast compiled code. Three habit
 The matrix has rows $[3,-1]$ and $[1,2]$. $[2,3]$ lands on $2[3,1] + 3[-1,2] = [3, 8]$. The determinant is $3 \times 2 - (-1) \times 1 = 7$.
 </details>
 
-**2. Can it be undone?** For which value of $k$ can $\begin{bmatrix}2&3\\ 4&k\end{bmatrix}$ not be undone? For that $k$, find a nonzero input that lands on zero.
+**2. Can it be undone? (optional, section 7)** For which value of $k$ can $\begin{bmatrix}2&3\\ 4&k\end{bmatrix}$ not be undone? For that $k$, find a nonzero input that lands on zero.
 
 <details>
 <summary>Answer</summary>
@@ -419,7 +423,7 @@ $B$ first, as it is next to $x$. Its outputs are $A$'s inputs, so $A$ must have 
 - $Ax$ is a mix of the columns, and also a list of dot products with the rows.
 - $AB$ means "$B$, then $A$". The row-times-column rule follows from that, and so does the fact that order matters.
 - Affine layers in a row merge into one: $W = W_2 W_1$, $b = W_2 b_1 + b_2$. A bend between them stops it.
-- The 2×2 determinant $ad - bc$ is the signed change in area. Zero means the map cannot be undone.
+- The 2×2 determinant $ad - bc$ is the signed change in area. Zero means the map cannot be undone. (optional, section 7)
 
 **Next: [2.4 Batches, Shapes and Einsum](04-batches-and-einsum.md).** Real code pushes thousands of examples through a layer at once, stored as rows. One forgotten transpose there gives wrong answers with no error at all.
 
