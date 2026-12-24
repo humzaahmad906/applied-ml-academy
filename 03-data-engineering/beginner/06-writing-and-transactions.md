@@ -115,7 +115,7 @@ The promises have a short name, **ACID**:
 
 Read the second line with care. The database only knows the rules that you gave it. We declared `CHECK (on_hand >= 0)`, so it will refuse a negative stock. We did not declare "opening = on hand + sold", so a transaction with a mistake in it will happily commit a wrong count. A transaction makes your change complete. It does not make it correct.
 
-How a database can keep the last two promises is the subject of the next lesson.
+How a database keeps the last two promises is the subject of lesson [3.21](../intermediate/21-write-ahead-log-and-isolation.md), at the next level. Until then, you may rely on them.
 
 ### An error does not always undo everything
 
