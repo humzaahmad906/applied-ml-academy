@@ -12,7 +12,7 @@ By the end you will be able to:
 - say what a saddle point is and why it looks like the end of training
 - compare optimisers without cheating by accident
 
-**You need:** lesson 2.8. **Time:** about 2 hours, plus the lab.
+**You need:** lesson [2.8](../beginner/08-gradient-descent.md) with its sections 3 and 4, and the variance of an average (lesson [2.12](../beginner/12-sampling-and-clt.md)). **Time:** about 2 hours, plus the lab.
 
 The code is [`code/optimisers_lab.py`](../code/optimisers_lab.py). It needs only NumPy.
 
@@ -34,7 +34,7 @@ Pick $B$ rows at random, a **mini-batch**, and average those. This is **stochast
 
 They add up to 12, and $12/6 = 2$. No single batch gave 2, but **the average over all batches is exactly the full gradient**. This always holds if every row is equally likely to be picked, because then every $g_i$ counts equally often.
 
-**How wrong is one batch?** Measure the spread of the row gradients by their average squared distance from 2, the **variance**: $(16 + 0 + 9 + 1)/4 = 6.5$. For $B$ independent picks, the variance of the batch average is the row variance divided by $B$. Lesson 2.12 derives this. The typical error is the square root:
+**How wrong is one batch?** Measure the spread of the row gradients by their average squared distance from 2, the **variance**: $(16 + 0 + 9 + 1)/4 = 6.5$. For $B$ independent picks, the variance of the batch average is the row variance divided by $B$. Lesson 2.12 derived this. The typical error is the square root:
 
 $$
 \text{noise} = \frac{\text{spread of the row gradients}}{\sqrt{B}}
