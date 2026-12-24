@@ -78,7 +78,7 @@ Leave out the WHERE and the statement applies to the whole table. The database d
 2. Change SELECT to UPDATE or DELETE, inside a transaction (section 3).
 3. Compare the number of changed rows with the number you counted. Save only if they are equal.
 
-In Python the number of changed rows is `cursor.rowcount`. An UPDATE that matches nothing also succeeds, so programs should check it too.
+In Python, `db.execute` returns an object called a **cursor**, and the number of changed rows is `cursor.rowcount`. An UPDATE that matches nothing also succeeds, so programs should check it too.
 
 **TRUNCATE** empties a whole table in one step. SQLite does not have it. In Postgres it is quicker than a DELETE without WHERE, because it does not go through the rows. You may read that it cannot be undone. That is wrong for Postgres: inside a transaction it [is rolled back like any other change](https://www.postgresql.org/docs/current/sql-truncate.html) (checked 23 December 2026). Other databases differ, so look it up before you depend on it.
 
@@ -178,6 +178,7 @@ def place_order(db, order, after=keep_going):
 ```
 
 - `BEGIN IMMEDIATE` is SQLite's way to say "I am going to write, so reserve my turn now". Lesson 3.21 shows what goes wrong with a plain BEGIN.
+- `db.in_transaction` is true while a transaction is open.
 - We catch `BaseException`, because Ctrl-C is not an ordinary `Exception` in Python. We raise it again at once, so nothing is hidden.
 - A stock failure on line 3 of an order also undoes lines 1 and 2.
 
@@ -296,7 +297,7 @@ It works only if some things are true, so check them:
 
 One lucky test proves little. Stop `place_order` at *every* place it can stop.
 
-> Run it yourself: `python code/transactions_lab.py`
+> Run it yourself: `python code/transactions_lab.py` (from the folder `03-data-engineering/`)
 
 **What is compared.** `place_order_unsafe`, where each statement is saved on its own, against `place_order`. Both call the same `write_order`, so the transaction is the only important difference.
 
@@ -333,7 +334,7 @@ The last lines of the script repeat one order and replay the late price. Compare
 
 **One huge transaction.** Loading a year of orders in one transaction is safe but clumsy. An error at the end throws away hours of work, and in SQLite nobody else can write in the meantime. One transaction per row is the other extreme: each commit has to wait for the disk. The usual answer is batches, such as one day per transaction, where each batch can be repeated without harm. Lesson 3.23 builds on this.
 
-**Waiting inside a transaction.** Never call a web API between BEGIN and COMMIT. Your locks stay in place while you wait.
+**Waiting inside a transaction.** Never call a web API between BEGIN and COMMIT. After BEGIN IMMEDIATE the database holds a **lock**: other programs cannot write until you finish. So everybody waits for the web API.
 
 **Two databases.** An ordinary transaction covers one database. If stock and orders live in different systems, you need an event key, retries and a regular comparison of the two.
 
