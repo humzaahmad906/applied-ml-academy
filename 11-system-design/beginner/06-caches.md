@@ -214,7 +214,9 @@ def cache_key(kind, *, who, version, **inputs):
 
 If access depends on a group, put the group in the key. If access can be taken away at any moment, check the permission **before** you look into the cache, every time.
 
-### Caches in front of a model
+### Caches in front of a model (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Predictions, features and embeddings can be cached like anything else. The key then needs the **model version** and the version of the code that prepares the input. Otherwise users keep getting last week's model, and any comparison of the two versions is spoiled.
 
@@ -286,9 +288,9 @@ if not items:
 
 **3.** $rT / (1 + rT) = 0.9$ gives $rT = 9$, so $T = 1.5$ minutes. Two minutes gives $12 / 13 = 92\%$, so it works.
 
-**4.** There is no model version in the key, so a new model does not show. There is no expiry, so the list is never renewed. An empty list counts as a miss, so for users without recommendations the model runs every time: test for `None` instead. Nothing stops several requests from one user from starting the same work.
+**4.** There is no model version in the key, so a new model does not show (this one is from the optional part). There is no expiry, so the list is never renewed. An empty list counts as a miss, so for users without recommendations the model runs every time: test for `None` instead. Nothing stops several requests from one user from starting the same work.
 
-**5.** $4 \times 700 - 200 = 2{,}600$ is right on a normal day. But with one server left, an empty cache brings five times the load, and so does each new model version. Either you keep some spare servers, or you accept refusals while it fills. The saving shrinks by the servers you keep.
+**5.** $4 \times 700 - 200 = 2{,}600$ is right on a normal day. But with one server left, an empty cache brings five times the load. (So does each new model version, as the optional part shows.) Either you keep some spare servers, or you accept refusals while it fills. The saving shrinks by the servers you keep.
 </details>
 
 ## Check yourself
@@ -311,7 +313,7 @@ A reader can fetch the old value just before the change and store it just after 
 - Choose the expiry from the damage an old answer does. Show from the cache, decide from the source.
 - Let only one request refill a key, and spread the expiry times.
 - Losing a cache multiplies the load by $1 / (1 - h)$. Put a limit in front of the source, and practise the restart.
-- The key holds everything that changes the answer: who is asking, and which model.
+- The key holds everything that changes the answer: who is asking, and for a model, which version.
 
 **Next: [11.7 When Parts Fail](07-when-parts-fail.md).** An empty cache was one failure. Now we plan for all of them, including the ones that our own repairs make worse.
 
