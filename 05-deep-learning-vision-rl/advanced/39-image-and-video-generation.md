@@ -9,12 +9,12 @@ Newer systems keep the ideas you know: an autoencoder, a network that removes no
 By the end you will be able to:
 
 - derive flow matching, and say why its straight lines do not give straight walks
-- explain how a transformer replaces the U-Net, and count its cost for pictures and video
+- count what a diffusion transformer costs for pictures and video
 - teach a model to draw in one or a few steps, and say what that costs
 - choose a way to control or edit a picture
 - score a generator without trusting one number
 
-**You need:** lessons [5.37](37-diffusion.md) and [5.38](38-latent-diffusion.md) in full, and attention from [5.25](../intermediate/25-vision-transformers.md). **Time:** about 3 hours with the lab.
+**You need:** lessons [5.37](37-diffusion.md) and [5.38](38-latent-diffusion.md) in full, the network of [5-NEW-2](NEW-2-diffusion-transformers.md), and attention from [5.25](../intermediate/25-vision-transformers.md). **Time:** about 3 hours with the lab.
 
 The code is [`code/few_step_lab.py`](../code/few_step_lab.py).
 
@@ -83,22 +83,9 @@ $$
 
 *By hand:* $t = 0.5$ becomes $1/1.5 = 0.667$. The rule is only a starting point. The authors asked people which pictures they liked and took $s = 3$ for 1024 x 1024, so 0.5 becomes 0.75. In `diffusers` this setting is called `shift`.
 
-## 2. The network: a diffusion transformer
+## 2. The network
 
-The U-Net of lesson 5.38 mixes convolution, attention and skips. The **diffusion transformer**, or **DiT** ([Peebles and Xie](https://arxiv.org/abs/2212.09748)), is the ViT of lesson 5.25 with a noisy latent as its input and the noise as its output. Flow models use the same network and let it answer with the speed. The paper found that more computing gave steadily better scores, by making the model larger or the patches smaller.
-
-**Count the tokens.** A picture of 1024 x 1024 gives a latent of 128 x 128. Patches of 2 x 2 give $64\times64 = 4{,}096$ tokens. Attention compares $4{,}096^2 \approx 16.8$ million pairs in each block.
-
-**How does it know the time?** The time vector goes through one linear layer that outputs a shift, a stretch and a gate for each half of the block:
-
-```python
-y = self.norm1(x) * (1 + stretch1) + move1
-x = x + gate1 * self.attn(y, y, y, need_weights=False)[0]
-```
-
-At the noisy end the block can work on layout, at the clean end on texture, with the same weights. The linear layer starts at zero, so each gate starts at 0 and each block starts by changing nothing. You know this safe start from lesson [5.19](../intermediate/19-residual-networks.md). The paper compared several ways, and this one gave the best scores.
-
-**How does it read the prompt?** Stable Diffusion 3 puts text tokens and picture tokens into one row and lets all look at all. Text and picture have their own weights but share the attention. So words can also react to the picture, which one-way cross-attention does not allow.
+It is the **diffusion transformer** of lesson [5-NEW-2](NEW-2-diffusion-transformers.md). Remember one number: a picture of 1024 x 1024 is 4,096 latent tokens, so attention compares about 16.8 million pairs in each block. A flow model lets the same network answer with the speed.
 
 ## 3. Fewer steps
 

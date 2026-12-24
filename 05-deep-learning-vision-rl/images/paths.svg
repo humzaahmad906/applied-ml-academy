@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222">
+<svg role="img" aria-label="Straight lines cross in training, the walks of the finished model bend, and after pairing each start with its own end the lines are straight again." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222">
 <rect width="860" height="320" fill="#fff"/>
 <text x="20" y="28" font-size="15" font-weight="bold">Training: straight lines</text>
 <line x1="40" y1="50" x2="40" y2="230" stroke="#99a"/><text x="40" y="250" text-anchor="middle">noise</text>
