@@ -215,6 +215,8 @@ Each is trained at $3 \times 10^{14}$ and $1.2 \times 10^{15}$ FLOPs with $D = C
 
 **Cost.** $3 \times (3 \times 10^{14} + 1.2 \times 10^{15}) = 4.5 \times 10^{15}$ FLOPs per seed. As an example only, at a sustained $10^{11}$ FLOP/s that is 45,000 seconds, 12.5 hours. Measure your own rate with lesson 6.9 first.
 
+**No GPU?** Run one seed at a tenth of the cost: `python code/scaling_lab.py run --budgets 3e13 1.2e14 --seeds 0`. That is $3 \times (3 \times 10^{13} + 1.2 \times 10^{14}) = 4.5 \times 10^{14}$ FLOPs, about 75 minutes at the example speed. The bowls are shallower at these budgets, so compare their depth with the seed spread of Project 1.
+
 > Run it yourself: `python code/scaling_lab.py run --seeds 0 1 2` (after lesson 6.3 has saved `data/tokenizer.json`)
 
 Runs are saved to `data/scaling_runs.json`, so you can resume; `python code/scaling_lab.py fit data/scaling_runs.json` refits without training. It logs, per budget, the mean loss of each size, the bowl's depth, the largest seed spread and the parabola's bottom, then the exponent through the bottoms and Approach 3.
@@ -252,7 +254,7 @@ With the published constants we want the optimum's loss of 2.3289 from half the 
 
 Each served token saves $2 \times (1.824 - 0.912) \times 10^9 = 1.824 \times 10^9$ FLOPs, so the extra $2.08 \times 10^{20}$ is repaid after $2.08 \times 10^{20} / 1.824 \times 10^9 = 1.14 \times 10^{11}$ served tokens. Past that, the half-size model is cheaper, and needs half the memory. Each further halving costs much more (exercise 4).
 
-**6. Loss is not ability.** A smooth loss curve does not promise smooth benchmark curves. [Lesson 6.20](20-evaluating-base-models.md) measures base models more carefully.
+**6. Loss is not ability.** A smooth loss curve does not promise smooth benchmark curves. [Lesson 6.20](20-evaluating-base-models.md) showed how to measure base models more carefully.
 
 ## Exercises
 
