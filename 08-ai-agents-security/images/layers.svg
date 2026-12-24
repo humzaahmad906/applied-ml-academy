@@ -6,15 +6,15 @@
 <text x="84.0" y="129" font-size="12" fill="#191919" text-anchor="middle">tool answers</text>
 <rect x="178" y="70" width="128" height="70" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
 <text x="242.0" y="94" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Filter</text>
-<text x="242.0" y="113" font-size="12" fill="#191919" text-anchor="middle">8.21</text>
+<text x="242.0" y="113" font-size="12" fill="#191919" text-anchor="middle">8.20</text>
 <rect x="336" y="70" width="128" height="70" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
 <text x="400.0" y="94" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Model</text>
 <text x="400.0" y="113" font-size="12" fill="#191919" text-anchor="middle">marks, refusal</text>
-<text x="400.0" y="129" font-size="12" fill="#191919" text-anchor="middle">8.19, 8.20</text>
+<text x="400.0" y="129" font-size="12" fill="#191919" text-anchor="middle">8.19, 8.35</text>
 <rect x="494" y="70" width="128" height="70" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/>
 <text x="558.0" y="94" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">Guard, person</text>
 <text x="558.0" y="113" font-size="12" fill="#191919" text-anchor="middle">rights, approval</text>
-<text x="558.0" y="129" font-size="12" fill="#191919" text-anchor="middle">8.22</text>
+<text x="558.0" y="129" font-size="12" fill="#191919" text-anchor="middle">8.21</text>
 <rect x="652" y="70" width="128" height="70" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
 <text x="716.0" y="94" font-size="14" font-weight="bold" fill="#191919" text-anchor="middle">The world</text>
 <text x="716.0" y="113" font-size="12" fill="#191919" text-anchor="middle">money, messages,</text>
@@ -28,6 +28,6 @@
 <text x="558.0" y="164" font-size="12" fill="#666666" text-anchor="middle">misses:</text><text x="558.0" y="180" font-size="12" fill="#666666" text-anchor="middle">allowed calls, tired eyes</text>
 <path d="M178 40 H464" stroke="#666666" stroke-width="1.5"/><text x="321" y="30" font-size="12" fill="#666666" text-anchor="middle">makes harm less likely</text>
 <path d="M494 40 H780" stroke="#00b894" stroke-width="3"/><text x="637" y="30" font-size="12" font-weight="bold" fill="#191919" text-anchor="middle">must hold when the model is fooled</text>
-<rect x="178" y="206" width="444" height="44" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/><text x="400" y="233" font-size="13" fill="#191919" text-anchor="middle">Design (8.23): decides which text may reach which step at all</text>
-<rect x="20" y="266" width="760" height="40" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/><text x="400" y="291" font-size="13" fill="#191919" text-anchor="middle">Under all of it: less private data stored (8.24), parts with a source and a hash (8.25), logs and a stop switch</text>
+<rect x="178" y="206" width="444" height="44" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/><text x="400" y="233" font-size="13" fill="#191919" text-anchor="middle">Design (8.36): decides which text may reach which step at all</text>
+<rect x="20" y="266" width="760" height="40" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/><text x="400" y="291" font-size="13" fill="#191919" text-anchor="middle">Under all of it: less private data stored (8.33), parts with a source and a hash (8.34), logs and a stop switch</text>
 </svg>
