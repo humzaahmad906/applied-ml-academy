@@ -127,6 +127,8 @@ The worker has no heartbeat, so the hidden time must cover the slowest file. We 
 
 ## Part 3: The lab
 
+> **No cloud account?** Do parts 1 and 4, and read parts 2 and 3. Part 1 proves pass marks 1 to 3 with toy models and a fake clock, and checks the policy of mark 4 on paper. In your report write "not tested in a cloud" next to marks 4 to 7.
+
 ### What this can cost
 
 - **While idle:** \$0.04 per hour for the four endpoints. Three alarms and a small image cost cents at most.
@@ -137,7 +139,7 @@ Set the budget alert from [9.10](../beginner/10-identity.md) first. It warns, an
 
 ### Step 1: The image
 
-`IMAGE` is the image from 9.8, with its digest. The registry from that project must still run.
+`IMAGE` is the image from 9.8, with its digest. The registry from that project must still run. If you did not do [Project 1](../beginner/08-project-model-image.md), run its steps 1 and 2 now.
 
 ```bash
 export AWS_REGION=us-east-1
@@ -314,6 +316,7 @@ You replace two small classes, `Bucket` and `CloudQueue`. The rest of the worker
 
 ## Where it breaks
 
+- **You applied from your own computer.** For a system that others use, the pipeline of lesson [9.17](17-from-commit-to-production.md) does it.
 - **A corrected file under the old name.** Somebody repairs `in/a.jsonl` and uploads it again. It is scored, and then the result is refused, because `out/v1/a.jsonl` exists. The log says `"new": false`, and nobody reads it. Rule: a corrected file gets a new name.
 - **A new model needs a new start.** A worker loads the model once. Change the version *inside* the file each time, or the new results are refused as repeats of the old ones.
 - **A dead-letter queue nobody reads.** The third alarm changes its state and tells no one. Connect it to a mail address before real use.
