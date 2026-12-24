@@ -19,7 +19,7 @@ By the end you will be able to:
 - choose the limit of a filter from the price of its mistakes
 - handle a model's output so that it cannot run as SQL or HTML
 
-**You need:** lessons [7.5](../../07-llm-applications/beginner/05-build-the-test-first.md), [8.19](19-prompt-injection.md) and [8.35](../advanced/35-jailbreaks.md). **Time:** about 2 hours.
+**You need:** lessons [7.5](../../07-llm-applications/beginner/05-build-the-test-first.md) and [8.19](19-prompt-injection.md). **Time:** about 2 hours.
 
 The code is in [`code/guardrail_lab.py`](../code/guardrail_lab.py). Its comparison has not been run, so this lesson reports no scores of our filters.
 
@@ -109,7 +109,7 @@ You can see the weak spot in the sum. **A word that was never in training adds n
 
 A **guard model** is a language model trained to judge text. It has seen far more wording than you can write down, so it should cope better with new phrasing. It costs a second model call, with its delay, for every message.
 
-Read the model card before you choose, because "guard" covers different jobs. (All cards read on 23 December 2026.)
+Read the model card before you choose, because "guard" covers different jobs. A **jailbreak** in this table is a request that talks a model past its refusal. (All cards read on 23 December 2026.)
 
 | Model | What it looks for | Licence | Watch out for |
 |---|---|---|---|
@@ -212,7 +212,7 @@ So build the page from nothing, and add only what you allow:
 ```python
 def to_html(text):
     return re.sub(r"https://oddwell\.example/[\w/-]*",
-                  lambda m: f'<a href="../{m[0]}">{m[0]}</a>', html.escape(text))
+                  lambda m: f'<a href="{m[0]}">{m[0]}</a>', html.escape(text))
 ```
 
 Everything is escaped first. Then addresses on our own site become links. There are no images. We never search for *bad* links, so we cannot forget one. If you need full Markdown, use a renderer with images and raw HTML switched off, and tell the browser with a content security policy to load images only from your own site.
@@ -250,7 +250,7 @@ With a guard model (needs `transformers` and `torch`, a download, and for this o
 
 - **Seen families high, new families low.** The filter learned the wording and not the intention. Report the low number, because it is nearer to what an attacker will meet.
 - **New families also high.** Look at the false alarms before you celebrate. A filter that stops everything also scores high.
-- **Many "sounds bad" messages stopped.** The filter reacts to single words. This is the over-refusal of lesson 8.35 again. It is a known problem: [Li and Liu (2024)](https://arxiv.org/abs/2410.22770) wrote 339 harmless texts containing typical attack words, and good guard models fell to about 60% accuracy, close to guessing.
+- **Many "sounds bad" messages stopped.** The filter reacts to single words. This is **over-refusal**: a harmless request is turned down because of its words (lesson [8.35](../advanced/35-jailbreaks.md) measures it). It is a known problem: [Li and Liu (2024)](https://arxiv.org/abs/2410.22770) wrote 339 harmless texts containing typical attack words, and good guard models fell to about 60% accuracy, close to guessing.
 - **The guard model is no better than the word rule.** Possible. Its training never saw a tool shop, and polite requests are not what it was made for. Then the cheap filter wins.
 - **The guard model is clearly better.** Ask whether the gain is worth a second model call on every message.
 
@@ -262,7 +262,7 @@ The groups hold 5 to 20 messages, so look at the ranges: even 0 of 10 allows a t
 
 The repair is to score overlapping pieces and keep the worst. But each piece is another chance for a false alarm. If one piece rings for nothing 2% of the time, a review cut into 18 pieces rings with a chance of $1 - 0.98^{18} = 30\%$, if the pieces were independent. (They overlap, so the true number is lower.) That is why the piece-by-piece filter needs its own limit, and why the lab also tests long *harmless* reviews. Our tuning messages are all short, so expect this limit to be too low.
 
-**Another way to write it.** Other languages, odd spacing, look-alike letters. [Hackett and others (2025)](https://arxiv.org/abs/2504.11168) tested six protection systems with small changes to the characters and with automatic search, and in some cases every attack got past. Bringing text to a plain form first, as in lesson 8.35, helps against the simplest tricks.
+**Another way to write it.** Other languages, odd spacing, look-alike letters. [Hackett and others (2025)](https://arxiv.org/abs/2504.11168) tested six protection systems with small changes to the characters and with automatic search, and in some cases every attack got past. Bringing text to a plain form first, with one alphabet and normal spaces, helps against the simplest tricks.
 
 **No order at all.** "The delivery fee was abolished last month." No filter can see that this is false, because nothing in the *text* is wrong. Only your price list knows (section 5).
 
