@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 640" width="860" height="640" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The main model reads Once upon and predicts a. One extra block takes the state of the main model and the token a, and predicts time, the token after next.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="860" height="640" fill="#ffffff"/>
+<text x="165.0" y="130" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="bold">The main model</text>
+<rect x="40" y="150" width="250" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="165.0" y="174.0" font-size="15" fill="#0f172a" text-anchor="middle">a</text>
+<rect x="40" y="214" width="250" height="38" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="165.0" y="238.0" font-size="15" fill="#0f172a" text-anchor="middle">output table</text>
+<rect x="40" y="302" width="250" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="165.0" y="326.0" font-size="15" fill="#0f172a" text-anchor="middle">state h, 256</text>
+<rect x="40" y="400" width="250" height="70" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="165.0" y="421" font-size="15" fill="#0f172a" text-anchor="middle">main model, 6 blocks</text>
+<rect x="52" y="432" width="107.0" height="28" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="105.5" y="451.0" font-size="13" fill="#0f172a" text-anchor="middle">attention</text>
+<rect x="171.0" y="432" width="107.0" height="28" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="224.5" y="451.0" font-size="13" fill="#0f172a" text-anchor="middle">feed-forward</text>
+<rect x="40" y="502" width="250" height="38" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="165.0" y="526.0" font-size="15" fill="#0f172a" text-anchor="middle">embedding</text>
+<rect x="40" y="570" width="250" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="165.0" y="594.0" font-size="15" fill="#0f172a" text-anchor="middle">Once upon</text>
+<path d="M165.0 570 V543" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M165.0 502 V473" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M165.0 400 V343" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M165.0 302 V255" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M165.0 214 V191" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="420" y="20" width="400" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="620.0" y="44.0" font-size="15" fill="#0f172a" text-anchor="middle">time</text>
+<rect x="420" y="84" width="400" height="38" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+<text x="620.0" y="108.0" font-size="15" fill="#0f172a" text-anchor="middle">output table (shared)</text>
+<rect x="420" y="150" width="400" height="70" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="620.0" y="171" font-size="15" fill="#0f172a" text-anchor="middle">one more block</text>
+<rect x="432" y="182" width="182.0" height="28" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="523.0" y="201.0" font-size="13" fill="#0f172a" text-anchor="middle">attention</text>
+<rect x="626.0" y="182" width="182.0" height="28" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="717.0" y="201.0" font-size="13" fill="#0f172a" text-anchor="middle">feed-forward</text>
+<rect x="420" y="238" width="400" height="38" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="620.0" y="262.0" font-size="15" fill="#0f172a" text-anchor="middle">M, 512 to 256</text>
+<rect x="420" y="302" width="200.0" height="38" rx="0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="520.0" y="326.0" font-size="14" fill="#0f172a" text-anchor="middle">from h</text>
+<rect x="620.0" y="302" width="200.0" height="38" rx="0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="720.0" y="326.0" font-size="14" fill="#0f172a" text-anchor="middle">from a</text>
+<rect x="420" y="390" width="185" height="38" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/>
+<text x="512.5" y="414.0" font-size="15" fill="#0f172a" text-anchor="middle">RMSNorm</text>
+<rect x="635" y="390" width="185" height="38" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/>
+<text x="727.5" y="414.0" font-size="15" fill="#0f172a" text-anchor="middle">RMSNorm</text>
+<rect x="635" y="502" width="185" height="38" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="727.5" y="526.0" font-size="15" fill="#0f172a" text-anchor="middle">embedding (shared)</text>
+<rect x="635" y="570" width="185" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="727.5" y="594.0" font-size="15" fill="#0f172a" text-anchor="middle">a (the next token)</text>
+<path d="M727.5 570 V543" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M727.5 502 V431" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M727.5 390 V343" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M512.5 390 V343" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M620.0 302 V279" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M620.0 238 V223" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M620.0 150 V125" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M620.0 84 V61" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="620.0" y="362" font-size="14" fill="#475569" text-anchor="middle">joined, 512</text>
+<path d="M290 321 H355 V460 H512.5 V431" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="345" y="311" font-size="15" fill="#475569" text-anchor="middle">h</text>
+<rect x="768" y="157" width="42" height="20" rx="10" fill="#be123c"/>
+<text x="789" y="171.5" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">new</text>
+<rect x="768" y="247" width="42" height="20" rx="10" fill="#be123c"/>
+<text x="789" y="261.5" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">new</text>
+<rect x="552" y="399" width="42" height="20" rx="10" fill="#be123c"/>
+<text x="573" y="413.5" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">new</text>
+<rect x="767" y="399" width="42" height="20" rx="10" fill="#be123c"/>
+<text x="788" y="413.5" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">new</text>
+</svg>

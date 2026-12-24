@@ -202,6 +202,12 @@ class MTPModule(nn.Module):
         return self.block(self.merge(x), rope)[0]
 ```
 
+![The main model reads Once upon and predicts a. One extra block takes the state of the main model and the token a, and predicts time, the token after next](../images/mtp-block.svg)
+
+The extra block gets two things: what the main model thought, and the token that came next.
+
+The two yellow boxes are one table, and so are the two red ones. New weights are only $M$, the two norms and the extra block. The sizes are those of our own model, with a width of 256.
+
 The easy mistake is the shift, which `mtp_loss` in the script handles. Take the text "Once upon a time there":
 
 | Position | State has read | Extra input | Main model learns | MTP learns |
@@ -242,19 +248,7 @@ One warning. Some tools offer a looser accept rule, such as Medusa's "typical ac
 
 ## 8. Another road: fill in the blanks
 
-Everything so far writes from left to right. A **diffusion language model** does not. It is trained to repair a text in which some tokens were covered.
-
-**Training.** Pick a share between 0 and 1 at random, cover that share of the tokens with `[MASK]`, and predict the covered ones. Attention may look both ways. **Writing** starts with blanks only. The model guesses all of them at once, keeps the surest guesses, covers the rest again, and repeats. [LLaDA](https://arxiv.org/abs/2502.09992) trained a model of 8 billion parameters like this from scratch.
-
-Why not keep all guesses in the first pass? Say two blanks follow "I live in", and the truth is "New York" with chance 0.6 and "San Francisco" with 0.4. Each blank gets its own list: New 0.6, San 0.4, and York 0.6, Francisco 0.4. Fill both at once, and the halves do not match in $0.6 \times 0.4 + 0.4 \times 0.6 = 48\%$ of cases. Fill one, look again, then fill the other, and they always match. It is the "New Francisco" problem of section 6. **More tokens per pass means more clashes. More passes means less speed.**
-
-**Blocks.** Newer models write one block of blanks at a time, from left to right ([block diffusion](https://arxiv.org/abs/2503.09573)). Finished blocks go into a KV cache, and the text can have any length.
-
-[DiffusionGemma](https://arxiv.org/abs/2608.00146) (July 2026) was made from a finished left-to-right model, Gemma 4 26B A4B. It works on blocks of 256 tokens. It starts from *random* tokens in place of masks, so a word can still change until its block is done. Its report gives about 20 tokens per pass, and a pass that takes 3.2 times as long on the GPU as a pass for one token. So expect a gain of about $20 / 3.2 \approx 6$ over plain decoding. For one user on one H100 it reports 1,479 tokens per second, against 303 for the starting model with MTP.
-
-The same report shows the price. On the maths test AIME 2026 it scores 69.1, the starting model 88.3. On LiveCodeBench it is 69.1 against 77.1. And from around 32 users at once, the left-to-right model has the higher total throughput, for the reason in section 11.
-
-So keep the difference in mind. Speculative decoding gives you the *same* model, faster. A diffusion model is *another* model, and needs its own quality test. Try one when a single user is waiting and speed matters more than the last points of quality.
+Everything so far writes from left to right. A **diffusion language model** does not. It starts from a block of blanks and repairs all of them together over a few passes, so one pass can settle many tokens. That is *another* model, not a faster way to run the same one, and it needs its own quality test. [Lesson NEW-2](../advanced/NEW-2-diffusion-language-models.md) shows how it works, what it gains and what it costs.
 
 ## 9. The tools at work
 
@@ -357,7 +351,7 @@ The cost ratio is too high, k is too large, or the batch is so big that arithmet
 - Accept with chance $\min(1, p/q)$, and replace from $\max(0, p - q)$. The output then follows the target exactly, whatever the draft.
 - A round gives $(1 - \alpha^{k+1})/(1 - \alpha)$ tokens for a cost of $1 + kc$. It can only pay if $\alpha > c$.
 - Multi-token prediction trains one more block to guess the token after next. It adds a training signal and gives the model its own draft.
-- Diffusion models fill many blanks per pass and repair them over several passes. They can be faster, but there is no promise of equal text.
+- Diffusion models fill many blanks per pass. They are other models, not the same text faster.
 - Test greedy text for equality *and* sampled text by counting.
 
 **Next: [6.31 Project 3: A Small Inference Engine](31-project-inference-engine.md).** You know how a server loads a model, packs its cache, shrinks its weights and guesses ahead. Now build one that serves many requests at once and writes exactly the text that one-at-a-time decoding writes.
