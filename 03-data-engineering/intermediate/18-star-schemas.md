@@ -116,7 +116,7 @@ A query starts at the fact and takes one step to each dimension it needs. Every 
 - **`list_price_pence`** is on the product. It is the price in the catalogue now. The two names must differ, or someone will multiply quantity by the wrong one.
 - **`status`** stays on the fact, because one small word does not need a table.
 
-Should `category` get its own table, linked from the product? Lesson 3.7 would say yes, because "indoor" is repeated. A star says no. The dimension is small, a warehouse stores a repeated word almost for free (lesson [3.28](28-column-files.md) shows how), and each extra table is another join for every reader. A star with split dimensions is called a **snowflake**. Use it when a dimension is really large.
+Should `category` get its own table, linked from the product? Lesson 3.7 would say yes, because "indoor" is repeated. A star says no. The dimension is small, a **warehouse** (a database built for reports over many rows) stores a repeated word almost for free (lesson [3.28](28-column-files.md) shows how), and each extra table is another join for every reader. A star with split dimensions is called a **snowflake**. Use it when a dimension is really large.
 
 ### Its own key
 
@@ -276,7 +276,7 @@ Then the lab builds the star again with one planted mistake at a time:
 - **List price used:** quantity x today's catalogue price.
 - **Customer lookup broken:** the ids are compared in two formats, so none match.
 
-> Run it yourself: `python star_schema_lab.py`
+> Run it yourself: `python code/star_schema_lab.py`
 
 Predict first which check notices which mistake. Then read the output like this:
 

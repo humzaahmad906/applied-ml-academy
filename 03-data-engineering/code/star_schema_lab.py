@@ -2,7 +2,7 @@
 
 Run at full size on 23 December 2026; the lesson quotes no results.
 
-Run from the code/ folder:  python star_schema_lab.py
+Run from 03-data-engineering/:  python code/star_schema_lab.py
 """
 from datetime import date, timedelta
 
