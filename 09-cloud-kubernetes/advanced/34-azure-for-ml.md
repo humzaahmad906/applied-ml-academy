@@ -14,7 +14,9 @@ By the end you will be able to:
 
 **You need:** [9.10](../beginner/10-identity.md), [9.16](../intermediate/16-queues-and-functions.md), [9.18](../intermediate/18-project-batch-scoring.md) and [9.31](31-managed-endpoints.md). [9.33](33-aws-for-ml.md) (AWS) and [9.35](35-google-cloud-for-ml.md) (Google Cloud) have the same order: follow only the cloud you need. **Time:** about one day.
 
-The code is in [`code/azure_tour/`](../code/azure_tour/). The Python logic was tested on toy files. **No Azure command here was ever run, and the image was never built.** It all comes from Microsoft's pages, so expect repairs. Names, prices and quotas are from 23 December 2026 and will change. Prices are for East US 2, from the [public price list](https://prices.azure.com/api/retail/prices).
+> Read this lesson only if Azure is your cloud. Lessons 9.33 and 9.35 build the same system on AWS and on Google Cloud.
+
+The code is in [`code/azure_tour/`](../code/azure_tour/), and all commands run from there: type `cd code/azure_tour` first. The Python logic was tested on toy files. **No Azure command here was ever run, and the image was never built.** It all comes from Microsoft's pages, so expect repairs. Names, prices and quotas are from 23 December 2026 and will change. Prices are for East US 2, from the [public price list](https://prices.azure.com/api/retail/prices).
 
 ## 1. Money first, then the account
 
@@ -150,10 +152,10 @@ response = self.client.responses.create(
 - `store=False`, because by default the service [keeps responses for 30 days](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses).
 - If a content filter refuses a message, the code writes the category `blocked`, for a person to read.
 
-> Run it yourself, in `code/azure_tour`:
+> Run it yourself:
 
 ```bash
-pip install -r requirements.txt
+uv pip install -r requirements.txt
 export MODEL_URL=https://${FOUNDRY}.openai.azure.com/openai/v1/ DEPLOYMENT=labeller
 python worker.py --ask "I was charged two times"
 ```
@@ -244,6 +246,8 @@ az ml job create --file pipeline/pipeline.yml --resource-group $GROUP --workspac
 A [schedule](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-schedule-pipeline-job) starts it each month. To move tables between databases, use [Data Factory](https://learn.microsoft.com/en-us/azure/data-factory/introduction) instead.
 
 ## 6. The build
+
+> **No cloud account?** The part "At home first" runs the whole path on your computer. Read the rest.
 
 ![A file lands in storage, Event Grid sends a message to a queue, a job reads the file, asks a hosted model and writes rows. Bad files go to the dead letters](../images/azure-build.svg)
 
