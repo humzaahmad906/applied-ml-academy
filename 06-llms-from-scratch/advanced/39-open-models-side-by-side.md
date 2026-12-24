@@ -98,6 +98,8 @@ This is a new answer to question 7.
 4. Compare the key with the present state. The result is a **gate** between 0 and 1.
 5. Add gate times value to the residual path, before attention.
 
+The paper also runs a short convolution over the gated values. DeepSeek-V4.1-Flash leaves it out, and so do we.
+
 ![The last two tokens are turned into a row number. The row is read from a large table, a gate compares it with the present state, and the gated value is added to the residual path before attention](../images/ngram-memory.svg)
 
 No layer computes the row number, so the table can be read ahead of time.
@@ -253,12 +255,13 @@ The config calls ten layers `full_attention`. But `indexer_budget` in the same f
 
 ### Your reader can be wrong too
 
-The script answers from rules, and the rules were written for the plain models of lesson 6.28. When we first tried it on the models of this lesson, two answers were wrong, and nothing warned us:
+The script answers from rules, and the rules were written for the plain models of lesson 6.28. When we first tried it on the models of this lesson, three answers were wrong, and nothing warned us:
 
 - For Nemotron 3 Ultra it said LayerNorm, because the key is called `layer_norm_epsilon`. The [published code](https://github.com/huggingface/transformers/blob/main/src/transformers/models/nemotron_h/modeling_nemotron_h.py) uses RMSNorm.
 - For GLM-5.4 it found no `head_dim` and divided the width by the heads, which gives 96. The right size of a key is in `qk_head_dim`: 256.
+- For Nemotron 3 Ultra it said RoPE with base 10,000, because the config has a `rope_theta`. The published code never turns a query or a key.
 
-Now it says "not stated" in the first case and reads the right key in the second. The next new model may break another rule. So check two or three answers by hand before you believe the rest.
+Now it says "not stated" in the first case and reads the right key in the second. The third answer is still wrong today: the key is there, and only the code shows that nothing uses it. The next new model may break another rule. So check two or three answers by hand before you believe the rest.
 
 The last line of the card lists the keys that no rule knows. For Qwen4 there are 20. **That list is your reading list.** Go through it, and ask of each key which question it belongs to. For example, `ple_layer_ids` holds a 2, the layer that reads the n-gram memory: question 7. If you find a key that fits none of the seven questions, you have found something really new, and it is worth opening the report.
 

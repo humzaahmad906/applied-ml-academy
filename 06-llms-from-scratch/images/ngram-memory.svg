@@ -49,7 +49,7 @@
 <text x="681" y="149" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">gate</text>
 <text x="681" y="167" font-size="13" text-anchor="middle" fill="#0f172a">does the key fit</text>
 <text x="681" y="185" font-size="13" text-anchor="middle" fill="#0f172a">the present state?</text>
-<text x="681" y="203" font-size="13" text-anchor="middle" fill="#0f172a">0.76</text>
+<text x="681" y="203" font-size="13" text-anchor="middle" fill="#0f172a">0.756</text>
 <path d="M20 350 H846" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#b)"/>
 <text x="22" y="338" font-size="13" text-anchor="start" fill="#475569">residual path, state [1, 2]</text>
 <path d="M560 350 V280 H640 V239" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
@@ -57,7 +57,7 @@
 <path d="M715 238 V337" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
 <circle cx="715" cy="350" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
 <text x="715" y="355.5" font-size="17" text-anchor="middle" fill="#0f172a">+</text>
-<text x="725" y="272" font-size="13" text-anchor="start" fill="#0f172a">0.76 x value</text>
+<text x="725" y="272" font-size="13" text-anchor="start" fill="#0f172a">0.756 x value</text>
 <text x="725" y="291" font-size="13" text-anchor="start" fill="#0f172a">= [3.02, 0]</text>
 <rect x="744" y="314" width="88" height="72" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
 <text x="788" y="336" font-size="13" text-anchor="middle" fill="#0f172a">attention,</text>
