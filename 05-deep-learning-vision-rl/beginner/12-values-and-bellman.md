@@ -13,7 +13,7 @@ By the end you will be able to:
 
 **You need:** averages and probability from the maths course, and NumPy arrays. No neural networks here. **Time:** about 2 hours with the lab.
 
-The code is in [`code/grid_lab.py`](../code/grid_lab.py). Lessons 5.13 and 5.33 use the same grid.
+The code is in [`code/grid_lab.py`](../code/grid_lab.py). Lesson 5.13, Project 2 and many later lessons use the same grid.
 
 ## 1. The problem
 
