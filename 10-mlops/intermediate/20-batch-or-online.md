@@ -13,7 +13,7 @@ By the end you will be able to:
 - build a service that says which model answered
 - decide what the caller gets when the model is slow, broken or out of date
 
-**You need:** lessons [10.31](../advanced/31-feature-stores.md) and [10.17](17-the-registry.md). Lesson 1.30 (A web API with FastAPI) helps. **Time:** about 2.5 hours with the lab.
+**You need:** lessons [10.14](14-training-serving-skew.md) (Same Name, Different Number) and [10.17](17-the-registry.md) (The Registry). Lesson 1.30 (A web API with FastAPI) helps. **Time:** about 2.5 hours with the lab.
 
 The code is in [`code/service_lab.py`](../code/service_lab.py). It was tried on a small invented shop only, so this lesson gives no results. The numbers are worked by hand, and marked as examples where we chose them.
 
@@ -68,7 +68,7 @@ It does not have to be. Score all customers every night and put the answers in a
 
 It misses new customers and anything that happened since last night. If both are rare or harmless, stop here.
 
-**A live model on old features is a lookup table that can crash.** This is the trap to remember. Say the service runs the model on each request but reads the features from a table filled last night (lesson 10.31). The model has not changed. The features have not changed. So the answer is exactly the one that you could have stored last night. You pay for a live model and get yesterday's answer.
+**A live model on old features is a lookup table that can crash.** This is the trap to remember. Say the service runs the model on each request but reads the features from a table filled last night (lesson [10.31](../advanced/31-feature-stores.md) builds such a table). The model has not changed. The features have not changed. So the answer is exactly the one that you could have stored last night. You pay for a live model and get yesterday's answer.
 
 A live model earns its place only if at least one input is newer than the last batch: the contents of a basket, the text of a question, an order from ten minutes ago.
 
@@ -250,7 +250,7 @@ Our service has no login, and `serve` listens only on `127.0.0.1`, so only your 
 You need the workbook of lesson 10.1. Without it, `prepare --toy` makes an invented shop, so you can see that everything works. Numbers from the invented shop mean nothing.
 
 ```bash
-pip install fastapi uvicorn httpx pandas scikit-learn pyarrow openpyxl
+uv pip install fastapi uvicorn httpx     # once
 python code/service_lab.py prepare
 python code/service_lab.py list
 ```
