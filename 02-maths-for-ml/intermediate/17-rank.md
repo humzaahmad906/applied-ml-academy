@@ -11,7 +11,7 @@ By the end you will be able to:
 
 **You need:** matrix products from [lesson 2.3](../beginner/03-matrices-as-maps.md) and [lesson 2.4](../beginner/04-batches-and-einsum.md). **Time:** about 2 hours with the lab.
 
-The code is [`code/rank_lab.py`](../code/rank_lab.py). It has not been run yet, so this lesson has sums you can check by hand and no measured results.
+The code is [`code/rank_lab.py`](../code/rank_lab.py). This lesson has sums you can check by hand. It shows no measured results, so that you read your own.
 
 ## 1. Two models that cannot be told apart
 
