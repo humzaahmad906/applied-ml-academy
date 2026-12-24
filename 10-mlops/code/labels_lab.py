@@ -270,5 +270,5 @@ def correct(rounds=1000):
 if __name__ == "__main__":
     commands = {"hand": hand, "agree": agree, "rules": rules, "active": active, "correct": correct}
     if len(sys.argv) != 2 or sys.argv[1] not in commands:
-        sys.exit("usage: python labels_lab.py " + " | ".join(commands))
+        sys.exit("usage: python code/labels_lab.py " + " | ".join(commands))
     commands[sys.argv[1]]()

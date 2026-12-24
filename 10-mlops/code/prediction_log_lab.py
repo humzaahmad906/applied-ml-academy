@@ -146,5 +146,5 @@ def times_experiment():
 if __name__ == "__main__":
     parts = {"log": log_experiment, "times": times_experiment}
     if len(sys.argv) != 2 or sys.argv[1] not in parts:
-        sys.exit("usage: python prediction_log_lab.py log | times")
+        sys.exit("usage: python code/prediction_log_lab.py log | times")
     parts[sys.argv[1]]()

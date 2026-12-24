@@ -2,7 +2,7 @@
 
 Tried on a CPU: `check`, and the generated lab. The electricity run has not been tried.
 
-Usage, from the code/ folder (needs numpy, scikit-learn and torch):
+Usage, from the course folder (needs numpy, scikit-learn and torch):
   python code/neural_forecast_lab.py check
   python code/neural_forecast_lab.py                                   generated shops, about a minute or two
   python code/neural_forecast_lab.py --electricity data/LD2011_2014.txt

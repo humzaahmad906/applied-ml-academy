@@ -212,7 +212,7 @@ def compare_early_stopping(days, columns):
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        sys.exit("usage: python boosting_lab.py data/day.csv")
+        sys.exit("usage: python code/boosting_lab.py data/day.csv")
     check_against_library()
     bike_days = load_days(sys.argv[1])
     compare_models(bike_days, CALENDAR, "calendar only")

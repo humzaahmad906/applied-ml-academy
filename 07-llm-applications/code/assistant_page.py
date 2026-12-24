@@ -303,7 +303,7 @@ def create_app(store, assistant, users):
     from pydantic import BaseModel, Field
 
     if not users:
-        raise SystemExit("no users: set ASSISTANT_USERS, see `python assistant_page.py invite NAME`")
+        raise SystemExit("no users: set ASSISTANT_USERS, see `python code/assistant_page.py invite NAME`")
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
     class Question(BaseModel):

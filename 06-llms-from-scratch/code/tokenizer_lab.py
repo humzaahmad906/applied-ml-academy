@@ -1,6 +1,6 @@
 """Lesson 6.3: a byte-level BPE tokenizer. The full lab has not been run yet.
 
-Usage, from the code/ folder (uv pip install regex):
+Usage, from the course folder (uv pip install regex):
     python code/tokenizer_lab.py data/TinyStories-train.txt data/TinyStories-valid.txt
 
 Other lessons import train_bpe, encode, decode, save and load.

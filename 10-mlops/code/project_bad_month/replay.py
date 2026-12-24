@@ -96,7 +96,7 @@ def ringing(numbers, limits):
 
 def load_state():
     if not STATE.exists():
-        raise SystemExit("run `python replay.py start` first")
+        raise SystemExit("run `python code/project_bad_month/replay.py start` first")
     return json.loads(STATE.read_text())
 
 
@@ -156,7 +156,7 @@ def start(seed):
         log_predictions(rows, predict(first, rows), version, str(LOG))
     save_state({"seal": seal(MONDAYS, SEALED, seed), "limits": limits, "next": 0, "repaired": [],
                 "moves": [], "rolled_back": False, "decisions": []})
-    print("Ready. The faults are sealed and the limits are frozen. Next: python replay.py monday")
+    print("Ready. The faults are sealed and the limits are frozen. Next: python code/project_bad_month/replay.py monday")
 
 
 def current(state, orders):
@@ -280,7 +280,7 @@ def training(leave_out, rebuild):
         if day not in leave_out:
             rows = snapshot(seen, pd.Timestamp(day)) if day in rebuild else pd.read_parquet(RUN / "rows" / f"{day}.parquet")
             with_labels(rows, seen).to_parquet(RUN / "training" / f"{day}.parquet")
-    print("Rows for a retrain are in run/training/. Next: python replay.py score")
+    print("Rows for a retrain are in run/training/. Next: python code/project_bad_month/replay.py score")
 
 
 def judge_decisions(decisions, plan):

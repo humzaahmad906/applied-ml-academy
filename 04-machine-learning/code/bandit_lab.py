@@ -2,7 +2,7 @@
 
 Tried on a CPU: every part below. There is no real data in this lab. Needs only numpy.
 
-Usage, from the code/ folder:
+Usage, from the course folder:
   python code/bandit_lab.py check
   python code/bandit_lab.py            less than a minute
 """

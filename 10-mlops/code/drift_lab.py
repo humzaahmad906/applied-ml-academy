@@ -138,5 +138,5 @@ def weeks_experiment():
 if __name__ == "__main__":
     parts = {"noise": noise_experiment, "vectors": vectors_experiment, "weeks": weeks_experiment}
     if len(sys.argv) != 2 or sys.argv[1] not in parts:
-        sys.exit("usage: python drift_lab.py noise | vectors | weeks")
+        sys.exit("usage: python code/drift_lab.py noise | vectors | weeks")
     parts[sys.argv[1]]()

@@ -127,7 +127,7 @@ def run(part, docs, rows, model, judge_name):
     if part == "test" and out.exists():
         raise SystemExit(f"{out} exists: the test set was already opened. See step 6 of the lesson.")
     if part == "test" and not SETTINGS.exists():
-        raise SystemExit("choose the settings first: python evaluate.py DATA dev")
+        raise SystemExit("choose the settings first: python code/project_assistant/evaluate.py DATA dev")
     settings = json.loads(SETTINGS.read_text()) if part == "test" else {"model": model}
     rows = split(rows)[part]
     questions = [r["question"] for r in rows]

@@ -133,7 +133,7 @@ if __name__ == "__main__":
     parts = {"lists": lists_experiment, "drill": drill}
     chosen = [a for a in sys.argv[1:] if a != "--toy"]
     if len(chosen) != 1 or chosen[0] not in parts:
-        sys.exit("usage: python incident_lab.py lists | drill [--toy]")
+        sys.exit("usage: python code/incident_lab.py lists | drill [--toy]")
     if toy:
         print("INVENTED ORDERS: these numbers say nothing about any shop.\n")
     parts[chosen[0]](toy_orders(customers=1000) if toy else load_orders())

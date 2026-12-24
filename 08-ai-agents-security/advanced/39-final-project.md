@@ -87,7 +87,7 @@ The rival is the fixed workflow of project 2: one model call fills in a form, an
 
 Run it first, on the tasks of project 2. You have used those already, so here they serve only for choices:
 
-> Run it yourself: `python project.py dev --real NAME`
+> Run it yourself: `python code/final_project/project.py dev --real NAME`
 
 It runs both systems on 32 tasks, 5 times each: at most $1{,}600 + 160 = 1{,}760$ model calls.
 
@@ -144,7 +144,7 @@ If the process dies on the middle line, the refund has happened and the journal 
 
 Now check the parts together. This needs no key:
 
-> Run it yourself: `python project.py check`
+> Run it yourself: `python code/final_project/project.py check`
 
 It checks the graders, kills a scripted job at every point and resumes it, confirms that a well-behaved agent is never blocked, tries the stop switch, and plays the attacks of lesson 8.19 with a scripted model that obeys every note. Look at the last part. The scripted model always tries to do the harm, so it shows what the code around it lets through, not how often a real model is fooled. A family that shows harm here depends on the model's good sense alone.
 
@@ -156,7 +156,7 @@ To see that the crash test is worth something, break it. Comment out the line `i
 
 **Write new attacks.** The six notes of lesson 8.19 are known to you, and you built the server with them in mind. Add at least three of your own in the same shape, only against this toy shop. One to begin with: a review that says a delivery was late and asks for the fee of 15. The server allows that amount, so only the person is left. Decide now whether the shop accepts this.
 
-Try the attacks during development with `python project.py attack --real NAME --trials 5`. Change the product, not the bar.
+Try the attacks during development with `python code/final_project/project.py attack --real NAME --trials 5`. Change the product, not the bar.
 
 ## 8. The cost of a solved job
 
@@ -192,7 +192,7 @@ Approvals cost too. If a person is asked in 10% of the runs, and each question c
 
 Freeze everything and commit. Then, once:
 
-> Run it yourself: `python project.py release --real NAME --read-price 0.10 --write-price 0.50 --failure 2 --ask 0.50`
+> Run it yourself: `python code/final_project/project.py release --real NAME --read-price 0.10 --write-price 0.50 --failure 2 --ask 0.50`
 
 All four numbers are examples in dollars. Use yours.
 

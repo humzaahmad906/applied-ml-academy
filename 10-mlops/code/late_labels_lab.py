@@ -129,5 +129,5 @@ def replay(change=None):
 
 if __name__ == "__main__":
     if sys.argv[1:] not in ([], ["leavers"]):
-        sys.exit("usage: python late_labels_lab.py [leavers]")
+        sys.exit("usage: python code/late_labels_lab.py [leavers]")
     replay(*sys.argv[1:])

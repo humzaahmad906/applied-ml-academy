@@ -1,7 +1,7 @@
 """Lab for lesson 10.1, and the shop that the rest of the course imports.
 
 Not run on the real workbook yet. The functions were checked on a small invented shop only
-(`python shop_lab.py --toy`), and the Excel reader on two hand-made tables.
+(`python code/shop_lab.py --toy`), and the Excel reader on two hand-made tables.
 
     python code/shop_lab.py            the experiment of lesson 10.1, needs data/online_retail_II.xlsx
     python code/shop_lab.py --toy      the same steps on an invented shop, to see that the code works

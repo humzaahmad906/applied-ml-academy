@@ -159,5 +159,5 @@ def alarm_experiment():
 if __name__ == "__main__":
     parts = {"cache": cache_experiment, "alarm": alarm_experiment}
     if len(sys.argv) != 2 or sys.argv[1] not in parts:
-        sys.exit("usage: python monitoring_lab.py cache | alarm")
+        sys.exit("usage: python code/monitoring_lab.py cache | alarm")
     parts[sys.argv[1]]()

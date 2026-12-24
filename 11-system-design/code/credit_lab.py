@@ -1,8 +1,8 @@
 """Lesson 11.14, a credit decision and an alert in a clinic: all three parts were run with the default settings on a CPU, to check that they work.
 
-`python credit_lab.py reasons`   the reasons for one refusal, and what would have changed it
-`python credit_lab.py refused`   learning from accepted people only, and four ways to deal with it
-`python credit_lab.py alerts`    one alert model on wards where the illness is common or rare
+`python code/credit_lab.py reasons`   the reasons for one refusal, and what would have changed it
+`python code/credit_lab.py refused`   learning from accepted people only, and four ways to deal with it
+`python code/credit_lab.py alerts`    one alert model on wards where the illness is common or rare
 
 All people, points, rates and prices are made up. Needs NumPy.
 """

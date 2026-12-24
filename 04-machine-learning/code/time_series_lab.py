@@ -1,6 +1,6 @@
 """Lesson 4.20: trend, season and three naive forecasts. This script has not been run yet.
 
-Usage, from the code/ folder:  python code/time_series_lab.py data/day.csv
+Usage, from the course folder:  python code/time_series_lab.py data/day.csv
 """
 import sys
 
