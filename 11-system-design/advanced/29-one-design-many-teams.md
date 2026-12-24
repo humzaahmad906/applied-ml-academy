@@ -288,6 +288,12 @@ The state of each border: is it agreed, does it give a fixed answer, does it giv
 The meaning in one sentence with an example, how old a value may be, what comes when it is not known, how fast the answer is, who is called at night, and how a change is announced.
 </details>
 
+<details>
+<summary>A team offers to finish two weeks early. When does that help the project?</summary>
+
+Only if its work is on the longest path, and only until another path becomes the longest.
+</details>
+
 ## Summary
 
 - You decide the cut, the contracts, the order and a few shared rules. The teams decide the rest.
