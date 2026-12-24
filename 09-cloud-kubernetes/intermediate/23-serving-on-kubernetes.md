@@ -173,7 +173,7 @@ Mind the size of the small side. If v2 gets 10% of 50 requests per second, that 
 
 Somebody must turn 10 into 50. With `kubectl edit` from a laptop, it works, and no file says so. The next person who applies the old file turns it back.
 
-The first repair is a rule: every change goes through git, and a CI job (lesson [10.18](../../10-mlops/intermediate/18-ci-cd-for-models.md)) runs `kubectl apply`. Two gaps remain. The CI system now holds a key that can change your production cluster. And it acts only when someone commits, so a change by hand at noon stays unseen.
+The first repair is a rule: every change goes through git, and a CI job (lesson [9.17](17-from-commit-to-production.md)) runs `kubectl apply`. Two gaps remain. The CI system now holds a key that can change your production cluster. And it acts only when someone commits, so a change by hand at noon stays unseen.
 
 **GitOps** turns the arrow around. A program *inside* the cluster reads the git repository, compares it with the cluster, and closes the gap. It is the control loop of lesson 9.19 once more, with git as the place that says what is wanted. No outside system needs a key to the cluster. **Argo CD** and [**Flux**](https://fluxcd.io/flux/concepts/) are the two common tools. For Argo CD you describe one application:
 
@@ -382,7 +382,7 @@ kubectl rollout undo deployment/shop
 
 Keep the traffic running while you do it. The new pod should never become ready, so no old pod is stopped, and nobody outside should notice. `rollout undo` goes back to the version before. It brings back the Deployment's settings only. If a shared volume now holds another model, that stays.
 
-**Optional, with a GPU.** Put the vLLM container from section 7 into a Deployment, on a cluster that already has a GPU. A cloud GPU bills by the hour, also while the model loads and while nobody asks. Set a budget alert first (lesson [9.28](../advanced/28-cloud-bills.md)). Watch how long the first start takes, and the second. At the end, delete the Deployment **and** the GPU machines, and check in the cloud's list that none is left.
+**Optional, with a GPU.** Put the vLLM container from section 7 into a Deployment, on a cluster that already has a GPU. A cloud GPU bills by the hour, also while the model loads and while nobody asks. Set a budget alert first (lesson [9.10](../beginner/10-identity.md)). Watch how long the first start takes, and the second. At the end, delete the Deployment **and** the GPU machines, and check in the cloud's list that none is left.
 
 ### Delete everything
 
