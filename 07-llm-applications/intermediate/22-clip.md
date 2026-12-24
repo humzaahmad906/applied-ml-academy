@@ -36,6 +36,10 @@ CLIP has two parts:
 
 Both vectors are scaled to length 1, so a dot product is a cosine. OpenAI trained on [400 million captioned pictures from the internet](https://arxiv.org/abs/2103.00020).
 
+![Two pictures and two captions go through their own encoders and meet in a table of cosines](../images/two-encoders.svg)
+
+The two encoders never see each other's input; they only meet in the table of cosines.
+
 The loss is the contrastive loss from [lesson 7.7](../beginner/07-embeddings.md#the-loss), with pictures on one side. In a batch of $n$ pairs, picture $i$ should match caption $i$, and the other $n-1$ captions are wrong answers. Two things are new.
 
 ### New thing 1: the loss runs in both directions
