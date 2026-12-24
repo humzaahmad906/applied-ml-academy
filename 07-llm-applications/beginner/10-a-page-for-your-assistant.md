@@ -14,11 +14,11 @@ By the end you will be able to:
 - read thumbs without fooling yourself
 - put a login and a spending limit in front, before anyone gets the address
 
-**You need:** lessons [7.9](09-answers-you-can-check.md), [7.15](../intermediate/15-testing-rag.md), [1.30](../../01-python-software-engineering/intermediate/30-fastapi-and-validation.md) (routes), [1.31](../../01-python-software-engineering/intermediate/31-protecting-a-service.md) (keys) and [1.33](../../01-python-software-engineering/intermediate/33-async-and-streaming.md) (streams). **Time:** about 3 hours.
+**You need:** lessons [7.2](02-calling-a-model.md) and [7.9](09-answers-you-can-check.md). For your own page (the third way in section 3, and section 4) also [1.30](../../01-python-software-engineering/intermediate/30-fastapi-and-validation.md) (routes), [1.31](../../01-python-software-engineering/intermediate/31-protecting-a-service.md) (keys) and [1.33](../../01-python-software-engineering/intermediate/33-async-and-streaming.md) (streams). **Time:** about 3 hours.
 
 The code is [`code/assistant_page.py`](../code/assistant_page.py). By default it uses a toy assistant that searches three short help pages and copies the best sentence. So you can test the page without a model and without cost. The Streamlit and Gradio versions follow the documentation of 23 December 2026 and have not been run.
 
-> Run it yourself: `pip install "fastapi[standard]>=0.135" numpy`, then `python code/assistant_page.py check`
+> Run it yourself: `uv pip install "fastapi[standard]>=0.135" numpy`, then `python code/assistant_page.py check`
 
 It checks the sums of this lesson and the web service, and stops at the first check that fails.
 
@@ -41,7 +41,7 @@ A person who does not know your documents does other things too:
 
 **What it cannot prove.** Ten friendly colleagues are not your users. So never turn a demo into a score. Use it to find *kinds* of failure. Then write test questions of that kind, and let the test set count them, as in lesson 7.5.
 
-The follow-up needs a repair of its own. Rewrite the new question with the help of the earlier ones, so that "And how much is it?" becomes "How much is express delivery?" Then search with that. Lesson [7.14](../intermediate/14-hard-questions.md) shows rewriting, and how it can harm.
+The follow-up needs a repair of its own. Rewrite the new question with the help of the earlier ones, so that "And how much is it?" becomes "How much is express delivery?" Then search with that. Lesson [7.14](../intermediate/14-hard-questions.md) shows rewriting, and how it can harm. Sending the history to the model, as in lesson 7.2, does not repair this. The *search* still sees only the new question.
 
 ## 2. Keep the page thin
 
@@ -145,7 +145,9 @@ def ask(body: Question, key: Annotated[str, Depends(ticket)]) -> Iterable[Server
 
 `ticket` checks the login and the budget. It is a dependency for a good reason. A stream sends its status first. If the check stood inside the function, the browser would already have "200 OK" when we find out that the money is gone. A dependency runs before the stream begins, so it can still answer 401 or 429.
 
-### In the browser
+### In the browser (optional)
+
+> Optional, go deeper: only if you write your own page. Streamlit and Gradio do this for you.
 
 The browser's ready-made `EventSource` can only send a GET. So we use `fetch` and read the pieces ourselves. There is one trap. The network cuts the stream wherever it likes, not between events. Two pieces may arrive like this:
 
@@ -199,7 +201,7 @@ Take 200 answers with 18 thumbs up and 12 down (example values). Is the assistan
 
 We know nothing about the 170 who did not click. If all of them were happy, the bad share is $12 / 200 = 6\%$. If all of them were unhappy, it is $(200 - 18) / 200 = 91\%$. The truth can be anywhere between 6% and 91%. **Votes do not measure quality.**
 
-They are still worth having, as a list of answers to read first. Read every thumb down, and about as many answers without a vote. For each bad one, name the first step that broke, as in lesson 7.15. Then write a clean question of that kind, with the right answer from a person, and add it to your *development* questions. Do not fill the final test set with complaints, or it no longer looks like normal traffic.
+They are still worth having, as a list of answers to read first. Read every thumb down, and about as many answers without a vote. For each bad one, look at the pages that the search found. If the right one is missing, the search broke. If it is there, the prompt or the model did. (Lesson 7.15 does this with numbers.) Then write a clean question of that kind, with the right answer from a person, and add it to your *development* questions. Do not fill the final test set with complaints, or it no longer looks like normal traffic.
 
 ## 7. Before you share the address
 
@@ -282,7 +284,7 @@ How to read the 30 rows:
 
 **2. Two people, one model.** A local model on one GPU answers one question at a time in our code (`one_at_a_time`). The tenth person waits for nine others. For real use, put a server from lesson 7.18 behind the page.
 
-**3. The demo becomes the product.** Decide the last day at the start and write it on the page. If it should live, it goes through the pass mark in lesson 7.17 first.
+**3. The demo becomes the product.** Decide the last day at the start and write it on the page. If it should live, it goes through a pass mark first, like the one in Project 1.
 
 ## Exercises
 
@@ -292,7 +294,7 @@ How to read the 30 rows:
 
 **3. By hand.** Out of 500 answers, 40 got a thumb up and 10 a thumb down. Between which shares can the bad answers lie? (Answer: $10/500 = 2\%$ and $(500 - 40)/500 = 92\%$.)
 
-**4. Break it on purpose.** In `create_app`, call `store.reserve` inside `ask` and not in the dependency. Which check fails, and what does the reader see? (Answer: the check for status 429, which now stops with the error `LimitReached` itself. In a browser the stream has already begun with status 200, so the limit looks like a broken answer.)
+**4. Break it on purpose (optional, section 4).** In `create_app`, call `store.reserve` inside `ask` and not in the dependency. Which check fails, and what does the reader see? (Answer: the check for status 429, which now stops with the error `LimitReached` itself. In a browser the stream has already begun with status 200, so the limit looks like a broken answer.)
 
 **5. Harder.** Repair the follow-up question. Let the model rewrite it with the help of the last two, and show the rewritten question above the answer. Why show it? (Answer: if the rewrite is wrong, the reader sees at once why the answer is about something else.)
 
