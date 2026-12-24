@@ -2,7 +2,7 @@
 
 The service from the last lesson writes lines to a file. Suppose it also remembers idempotency keys in a dict, as the practice server of [lesson 1.29](29-calling-an-api.md) does. A phone sends "food, 3.00, tea" with a key. The service stores the line, and is restarted before it has answered.
 
-The phone does what we taught it: it sends the same request again, with the same key. But the new process has an empty dict and has never seen that key. The tea is now bought twice.
+The phone sends the same request again, with the same key, as we taught it. But the new process has an empty dict and has never seen that key. The tea is now bought twice.
 
 In this lesson the entries and the keys move into a database, and they get there together or not at all.
 
@@ -111,7 +111,7 @@ def add_entry(connection, entry, key=None):
 
 **Why `BEGIN IMMEDIATE`?** A plain `BEGIN` takes the right to write only at the first `INSERT`. Two requests with the same key could then both look and both find nothing, and one of them fails when it wants to write. `BEGIN IMMEDIATE` takes the right to write **before** the check. Whoever comes second waits at that line, and looks only when the first has finished. "Is this key new?" and "store it" have become one step, for all processes that open this file.
 
-The primary key on `request_key` is the second line of defence. If someone later writes a route that forgets the check, the database refuses the second row, and the whole transaction is rolled back.
+The primary key on `request_key` is the second defence. If someone later writes a route that forgets the check, the database refuses the second row, and the whole transaction is rolled back.
 
 **Why `BaseException`?** Ctrl-C is not an ordinary `Exception`. We want the rollback in that case too, and we raise the error again at once. `roll_back` first asks whether a transaction is still open, because SQLite ends it by itself after some errors.
 
@@ -164,7 +164,7 @@ Is 10 seconds enough? Take 20 writers who arrive together, and see what one tran
 
 (The real wait is a little longer: SQLite has no queue, and those who wait try again after short pauses.)
 
-Only the time *inside* the transaction changed. So **nothing slow belongs between `BEGIN` and `COMMIT`**: no call to another service, no mail, no large calculation. Prepare first, then open the transaction, write, commit. Lesson [1.35](../advanced/35-design-before-code.md) returns to this with a mail server.
+Only the time *inside* the transaction changed. So **nothing slow belongs between `BEGIN` and `COMMIT`**: no call to another service, no mail, no large calculation. Prepare first, then open the transaction. Lesson [1.35](../advanced/35-design-before-code.md) returns to this with a mail server.
 
 ## 7. The table changes
 
@@ -234,7 +234,7 @@ With four categories, a clock will not show you the problem. Count the statement
 
 ## 9. A month without surprises
 
-Which entries belong to March? With `day <= '2026-03-31'` you need to know how long each month is. Ask instead for everything from the first day of the month up to, but not including, the first day of the next:
+With `day <= '2026-03-31'` you need to know how long March is. To avoid that, ask for everything from the first day of the month up to, but not including, the first day of the next:
 
 ```sql
 WHERE day >= '2026-03-01' AND day < '2026-04-01'
@@ -250,7 +250,7 @@ The two days go into the query as `?`, and the database gets them separately fro
 
 For many teams that is **Postgres**. What changes?
 
-- **It is a program of its own.** It needs an address, a password (lesson 1.23), updates and somebody who looks after it.
+- **It is a program of its own.** It needs an address, a password (lesson 1.23) and somebody who looks after it.
 - **Many can write at once.** There is no `BEGIN IMMEDIATE`. Now the primary key on `request_key` does the main work: the second insert of the same key waits for the first, and is then refused. Your code must treat that refusal as "somebody else has stored it".
 - **Connections are expensive to open.** Each needs a network connection, a login and memory on the server. So a service keeps some open and lends them out. This is a **pool**.
 
