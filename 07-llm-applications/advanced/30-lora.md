@@ -284,7 +284,7 @@ There are two questions. How much rank does this task need? And is the change of
 
 Then comes the test that matters most. We cut the full update down to its best $r$ pieces, put it back in the model, and score that model. Squared size is not usefulness. A small piece may carry the thing you care about, such as writing the end token.
 
-> Run it yourself: `python code/lora_lab.py | tee results/lora_lab.txt`
+> Run it yourself: `python code/lora_lab.py | tee code/results/lora_lab.txt`
 
 ### How to read what you get
 
