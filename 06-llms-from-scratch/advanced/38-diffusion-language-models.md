@@ -172,7 +172,7 @@ $$
 
 So expect a gain of about 6 over plain decoding. Below 3.2 tokens per pass, the method would lose.
 
-For one user on one H100 the report states 1,479 tokens per second, against 303 for the starting model with multi-token prediction. That is a factor of 4.9. Against plain decoding the report gets 7.1, on the full clock instead of GPU time alone. **Always ask what the fast model was compared with.**
+For one user on one H100 the report states 1,479 tokens per second, against 303 for the starting model with multi-token prediction. That is a factor of 4.9. Against plain decoding the report gets 7.1. That sum uses the full clock instead of GPU time alone, and a slightly lower speed of 1,456. **Always ask what the fast model was compared with.**
 
 ## 6. One model, three ways to write
 
@@ -194,7 +194,7 @@ DiffusionGemma can also still write from left to right.
 
 **A forgotten word.** Say the block holds "Lily found key by the red door" and "the" is missing. In a block of fixed places, the only way to make room is to rewrite everything after it, one place further.
 
-LLaDA2.2 ([model page](https://huggingface.co/inclusionAI/LLaDA2.2-mini), September 2026) adds two special tokens for that. If the model puts `DELETE` at a place, the token there disappears and the rest moves left. `INSERT` opens a new blank, which a later pass fills. They are instructions and never appear in the final text. The block itself keeps its length: it is filled up with blanks, or cut at the end.
+LLaDA2.2 ([model page](https://huggingface.co/inclusionAI/LLaDA2.2-mini), September 2026) adds two special tokens for that. If the model puts `DELETE` at a place, the token there disappears and the rest moves left. `INSERT` opens a new blank, which a later pass fills (the code on that page calls it `split`). They are instructions and never appear in the final text. The block itself keeps its length: it is filled up with blanks, or cut at the end.
 
 ## 7. When is it worth it?
 
