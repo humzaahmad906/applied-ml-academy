@@ -235,9 +235,9 @@ Not every service uses this format. Look up three things:
 |---|---|---|
 | Where do the standing rules go? | a message with the role `system` | a field `system`, next to `messages` |
 | What is the reason for stopping called? | `finish_reason`: `stop` or `length` | `stop_reason`: [`end_turn` or `max_tokens`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) |
-| Which settings are accepted? | read the page of your service | `temperature`, `top_p` and `top_k` [return a 400 error](https://platform.claude.com/docs/en/about-claude/model-deprecations) from API version `2026-10-21` on |
+| Which settings are accepted? | read the page of your service | `temperature`, `top_p` and `top_k` [return a 400 error](https://platform.claude.com/docs/en/about-claude/model-deprecations) from API version `2026-10-21` on. With older versions, newer models refuse values other than the default |
 
-Lesson 7.3 explains what the settings in the last row do. Even the common format moves. OpenAI, who invented it, now calls `max_tokens` [deprecated](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) (outdated) and wants `max_completion_tokens`, while the two local servers above still accept the old name. So keep the call in one function like `ask`. When a name changes, you repair one place.
+Lesson 7.3 explains what the settings in the last row do. Even the common format moves. OpenAI, who invented it, now calls `max_tokens` [deprecated](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) (outdated) and wants `max_completion_tokens`. Its reasoning models refuse the old name. If you get a status 400 that names `max_tokens`, change that one word in `ask`. So keep the call in one function: when a name changes, you repair one place.
 
 At work you will often use the service's own Python package. Read what it does about timeouts and retries first.
 
