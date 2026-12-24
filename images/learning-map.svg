@@ -11,7 +11,7 @@
 <text x="140" y="333" font-size="16" fill="#64748b">27 lessons</text>
 <rect x="60" y="380" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="76" y="410" width="48" height="48" rx="12" fill="#2563eb"/><text x="100" y="442" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">3</text>
 <text x="140" y="432" font-size="20" font-weight="700" fill="#0f172a">Data Engineering</text>
-<text x="140" y="457" font-size="16" fill="#64748b">30 lessons</text>
+<text x="140" y="457" font-size="16" fill="#64748b">44 lessons</text>
 <rect x="430" y="40" width="350" height="480" rx="24" fill="#fff" stroke="#d97706" stroke-width="2"/><rect x="430" y="40" width="350" height="64" rx="24" fill="#d97706"/><rect x="430" y="80" width="350" height="24" fill="#d97706"/><text x="454" y="81" font-size="24" font-weight="800" fill="#fff">2. Core ML</text>
 <path d="M784 280 l28 0 m-10 -10 l10 10 l-10 10" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="450" y="132" width="310" height="108" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/><rect x="466" y="162" width="48" height="48" rx="12" fill="#d97706"/><text x="490" y="194" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">4</text>

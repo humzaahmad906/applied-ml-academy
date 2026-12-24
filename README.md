@@ -4,11 +4,11 @@
 
 <h1 align="center">Applied ML Academy: A Free Series of Courses on ML Engineering</h1>
 
-<p align="center">11 self-paced courses and 346 lessons that take you from Python and maths to LLMs, AI agents, the cloud, MLOps and principal-level system design. Free, open source and hands-on.</p>
+<p align="center">11 self-paced courses and 360 lessons that take you from Python and maths to LLMs, AI agents, the cloud, MLOps and principal-level system design. Free, open source and hands-on.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Courses-11-7c3aed?style=for-the-badge" alt="">
-  <img src="https://img.shields.io/badge/Lessons-346-0f172a?style=for-the-badge" alt="">
+  <img src="https://img.shields.io/badge/Lessons-360-0f172a?style=for-the-badge" alt="">
   <img src="https://img.shields.io/badge/Price-Free-brightgreen?style=for-the-badge" alt="">
   <a href="https://github.com/humzaahmad906/applied-ml-academy/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge" alt="PRs welcome"></a>
 </p>
@@ -43,7 +43,7 @@ Move left to right. You do not need every box.
 <tr>
 <td width="33%" valign="top"><a href="01-python-software-engineering/"><img src="01-python-software-engineering/images/banner.svg" alt="Python and Software Engineering"></a><br><b><a href="01-python-software-engineering/">1. Python and Software Engineering</a></b><br><sub>32 lessons</sub><br><sub>From your first program to a small web service: Python, algorithms, the shell, git, tests, packaging and APIs.</sub></td>
 <td width="33%" valign="top"><a href="02-maths-for-ml/"><img src="02-maths-for-ml/images/banner.svg" alt="Maths for ML"></a><br><b><a href="02-maths-for-ml/">2. Maths for ML</a></b><br><sub>27 lessons</sub><br><sub>Vectors, gradients and probability, worked by hand and then built in NumPy.</sub></td>
-<td width="33%" valign="top"><a href="03-data-engineering/"><img src="03-data-engineering/images/banner.svg" alt="Data Engineering"></a><br><b><a href="03-data-engineering/">3. Data Engineering</a></b><br><sub>30 lessons</sub><br><sub>SQL, database internals, pandas, column files, pipelines, streams, access and backups: the data layer under every model.</sub></td>
+<td width="33%" valign="top"><a href="03-data-engineering/"><img src="03-data-engineering/images/banner.svg" alt="Data Engineering"></a><br><b><a href="03-data-engineering/">3. Data Engineering</a></b><br><sub>44 lessons</sub><br><sub><a href="03-data-engineering/beginner/">Beginner</a> · <a href="03-data-engineering/intermediate/">Intermediate</a> · <a href="03-data-engineering/advanced/">Advanced</a></sub><br><sub>Three levels, from your first SQL query to the design of a whole data system. Start at the one that fits you.</sub></td>
 </tr>
 </table>
 
@@ -82,6 +82,7 @@ Move left to right. You do not need every box.
 | Goal | Courses |
 | --- | --- |
 | Beginner to ML engineer | 1 → 2 → 3 → 4 → 5 |
+| Data engineer | 1 → 3 [Beginner](03-data-engineering/beginner/) → 3 [Intermediate](03-data-engineering/intermediate/) → 9 → 3 [Advanced](03-data-engineering/advanced/) |
 | LLM engineer | 1 → 2 → 5 → 6 → 7 |
 | AI agent engineer | 1 → 7 → 8 |
 | MLOps and platform | 1 → 3 → 4 → 9 → 10 |
@@ -96,7 +97,7 @@ Each course has projects that put its lessons together. The last one in each row
 | --- | --- |
 | 1. Python and Software Engineering | [Spendlog, the Script](01-python-software-engineering/09-project-spendlog-script.md) · [Spendlog, the Package](01-python-software-engineering/22-project-spendlog-package.md) · [Spendlog, the Service](01-python-software-engineering/28-final-project-spendlog-service.md) |
 | 2. Maths for ML | [An Image Compressor](02-maths-for-ml/10-project-image-compression.md) · [A Classifier and Its Gradient Checker](02-maths-for-ml/24-project-classifier.md) · [Which Model Do We Ship?](02-maths-for-ml/27-final-project.md) |
-| 3. Data Engineering | [From Messy Export to a Report You Can Defend](03-data-engineering/beginner/12-project-sales-report.md) · [A Daily Pipeline That Survives Failure](03-data-engineering/intermediate/34-project-daily-pipeline.md) · [One Business, Two Speeds](03-data-engineering/advanced/44-final-project.md) |
+| 3. Data Engineering | [From Messy Export to a Report You Can Defend](03-data-engineering/beginner/12-project-sales-report.md) · [A Small Daily Pipeline](03-data-engineering/beginner/17-project-small-daily-pipeline.md) · [A Daily Pipeline That Survives Failure](03-data-engineering/intermediate/34-project-daily-pipeline.md) · [One Business, Two Speeds](03-data-engineering/advanced/44-final-project.md) |
 | 4. Machine Learning | [Who Should We Call?](04-machine-learning/13-project-who-to-call.md) · [Plan Next Month's Load](04-machine-learning/20-project-load-forecast.md) · [Predict, Forecast, Decide](04-machine-learning/28-final-project.md) |
 | 5. Deep Learning, Vision and RL | [A Trainer You Can Trust](05-deep-learning-vision-rl/12-project-trainer.md) · [A Pet Photo Inspector](05-deep-learning-vision-rl/21-project-pet-inspector.md) · [An Agent That Sees](05-deep-learning-vision-rl/28-final-project.md) |
 | 6. LLMs from Scratch | [A Story Model from Scratch](06-llms-from-scratch/11-project-story-model.md) · [Faster and Better](06-llms-from-scratch/17-project-modern-model.md) · [The Best Model for a Fixed Budget](06-llms-from-scratch/28-final-project.md) |

@@ -4,7 +4,7 @@
 Yes. All the material is in this repo.
 
 **Do I have to take the courses in order?**
-No. The numbers show a sensible order from beginner to advanced. The page of each course says what you need before you start.
+No. The numbers show a sensible order. The page of each course says what you need before you start. Course 3 has three levels, Beginner, Intermediate and Advanced, and a short check that tells you where to start.
 
 **Where are the results of the experiments?**
 Most lessons do not print them. They give you the command, say what to look at, and explain how to read each possible result. You learn more when you see your own numbers first.
