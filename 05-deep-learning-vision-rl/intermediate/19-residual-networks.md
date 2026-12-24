@@ -195,7 +195,7 @@ layers with weights: the first convolution, two in each block, and the linear la
 
 That gives 18. The 1x1 convolutions on the shortcuts are left out of the count by custom. ResNet-34 has the same blocks in numbers 3, 4, 6, 3: $1 + 2 \times 16 + 1 = 34$.
 
-The model has 11,689,512 parameters ([model page](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html), checked 2026-12-23). Its head has $512 \times 1{,}000 + 1{,}000 = 513{,}000$ of them. Compare this with VGG-16 in the last lesson, where one layer of the head held 74%.
+The model has 11,689,512 parameters ([model page](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html), checked 2026-12-23). Its head has $512 \times 1{,}000 + 1{,}000 = 513{,}000$ of them. Compare this with VGG-16 in [lesson 5.9](../beginner/09-small-cnn.md), where one layer of the head held 74%.
 
 **ResNet-50 and deeper** use a different block, the **bottleneck**. A 1x1 convolution goes from 256 channels to 64, a 3x3 works there, and another 1x1 goes back to 256:
 
@@ -205,7 +205,7 @@ $$
 
 weights. Two 3x3 convolutions at 256 channels would need $2 \times 256 \times 256 \times 9 = 1{,}179{,}648$, about 17 times more. The expensive layer works on few channels, and the shortcut carries many.
 
-**Which to use?** In your own work you will rarely train one from scratch. You will load weights that were trained on many photos, which is [lesson 5.10](../beginner/10-transfer-learning.md). ResNet-18 is a good first choice when you want something quick that everyone understands. [ConvNeXt (2022)](https://arxiv.org/abs/2201.03545) starts from a ResNet and modernises it step by step until it competes with vision transformers. The shortcuts are still there.
+**Which to use?** In your own work you will rarely train one from scratch. You will load weights that were trained on many photos, as in [lesson 5.10](../beginner/10-transfer-learning.md). ResNet-18 is a good first choice when you want something quick that everyone understands. [ConvNeXt (2022)](https://arxiv.org/abs/2201.03545) starts from a ResNet and modernises it step by step until it competes with vision transformers. The shortcuts are still there.
 
 ## 8. Lab: depth with and without the addition
 
