@@ -139,7 +139,7 @@ $$
 
 For the courier that is $38/3 = 12.67$. It divides by $n$, not $n-1$. See section 9.
 
-**Nothing changes when $m$ is a model.** Replace $m$ by a prediction $\hat y_i$ that depends on weights and inputs. The same algebra says: to maximise the likelihood, minimise $\sum_i(y_i-\hat y_i)^2$. So the least squares line of lesson [2.18](../intermediate/18-least-squares.md) is the maximum likelihood line under this story. You may still use least squares when the noise is not normal, but it is then no longer the *most likely* fit.
+**Nothing changes when $m$ is a model.** Replace $m$ by a prediction $\hat y_i$ that depends on weights and inputs. The same algebra says: to maximise the likelihood, minimise $\sum_i(y_i-\hat y_i)^2$. So the line with the smallest squared misses, which gradient descent found in lesson [2.8](08-gradient-descent.md), is the maximum likelihood line under this story. You may still use squared error when the noise is not normal, but the line is then no longer the *most likely* fit.
 
 ## 5. Pointed noise gives absolute error
 
@@ -213,7 +213,7 @@ A minus log-likelihood is called a **negative log-likelihood**, or NLL. The whol
 | One of $K$ classes with chances $p_1,\dots,p_K$ | $-\ln p_{\text{right class}}$ |
 | A count with Poisson rate $\lambda$ | $\lambda - y\ln\lambda$ |
 
-You will derive the last row in exercise 3. The fourth row trains classifiers and language models (next lesson).
+You will derive the last row in exercise 3. The fourth row trains classifiers and language models (lesson [2.22](../intermediate/22-entropy-and-cross-entropy.md)).
 
 When someone proposes a loss, ask which story it tells. Squared error on spam labels says that a label is a number with bell-shaped noise around it, which is a strange belief.
 
@@ -242,6 +242,8 @@ $$
 **The prior acts like $a$ extra passes and $b$ extra fails that you imagined before you started.** With one of each, 3 of 3 becomes $4/5 = 0.8$. Picking the top of prior times likelihood is called the **MAP** estimate, for "maximum a posteriori".
 
 The prior fades as data arrives. With 300 of 300, it gives $301/302 = 0.997$.
+
+> Optional, go deeper: the rest of this section. It explains the penalties of lesson [4.7](../../04-machine-learning/beginner/07-overfitting-and-regularization.md) and the priors of lesson [4.36](../../04-machine-learning/advanced/36-bayesian-models.md).
 
 **The same trick gives weight penalties.** Suppose the courier's $m$ is itself drawn from a normal distribution around 0 with spread $\tau$. The prior adds $-m^2/(2\tau^2)$ to the log-likelihood. Turn it into a loss and multiply by $2\sigma^2$:
 
