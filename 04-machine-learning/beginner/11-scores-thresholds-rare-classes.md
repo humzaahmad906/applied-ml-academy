@@ -301,7 +301,9 @@ In scikit-learn, use `roc_auc_score(y, p)`, `average_precision_score(y, p)` and 
 
 The table has many rows, so one could look good by luck. Our main comparison, chosen in advance, is weighted against plain, both with thresholds from validation.
 
-## 9. Not whether, but when: customers who are still here
+## 9. Not whether, but when: customers who are still here (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 "Leaves next month" needs a yes or no for every row. Often you want to know *how long* people stay, and many have not left yet. Here are six customers (made up):
 
@@ -383,7 +385,7 @@ You cannot tell. Weights raise all the probabilities, so more people pass the sa
 - ROC AUC is the share of pairs in the right order, and it does not see class sizes. Average precision does, and its baseline is the share of positives.
 - Flag when $p > c_{FP}/(c_{FP} + c_{FN})$. This needs real probabilities. Otherwise, search the threshold on validation data.
 - Class weights multiply the odds. Undersampling does the same with fewer rows. Often they only move the threshold, and they spoil the probabilities.
-- When some people have not left *yet*, do not count them as staying and do not drop them. Use each for as long as you saw them.
+- When some people have not left *yet*, do not count them as staying and do not drop them. Use each for as long as you saw them. (Section 9, optional.)
 - Always show the cost of flagging nobody and of flagging everybody.
 
 **Next: [4.12 Can You Trust the Probability?](12-calibration.md)** Our formula needs a 0.09 that means 9 in 100. Now we check it, and repair it.
