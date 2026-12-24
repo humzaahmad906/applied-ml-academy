@@ -90,7 +90,7 @@ The last rule matters most on the fast path. A phone whose clock is a year ahead
 
 `make` builds the source system and plants four bad scans, one for each row rule. The files in `work/derived/rejected/` must hold those four and nothing else.
 
-> Run it yourself, from the `code/` folder: `python final_project/project.py make`, then `python final_project/project.py run`
+> Run it yourself: `python code/final_project/project.py make`, then `python code/final_project/project.py run`
 
 The run covers 1 January to 28 February 2026, one day at a time.
 
@@ -143,7 +143,7 @@ If any hour is unexplained, the task fails, and so does the day. Explained diffe
 
 A longer wait gives fewer late scans and an older board. Choose on January and check on February, so that you do not judge the choice on the data that made it.
 
-> Run it yourself: `python final_project/project.py waits --month 2026-01`, then the same with `2026-02`
+> Run it yourself: `python code/final_project/project.py waits --month 2026-01`, then the same with `2026-02`
 
 If 120 minutes barely beats 30, the extra delay buys nothing. If even 120 leaves many scans late, waiting is the wrong tool: show the early number, and let the nightly build correct it. If February looks much worse, say so, and do not choose again.
 
@@ -151,7 +151,7 @@ If you want another wait, change `WAIT_MINUTES` in `shop_pipeline.py` and use `r
 
 ## 7. Kill it
 
-> Run it yourself: `python final_project/project.py crash`
+> Run it yourself: `python code/final_project/project.py crash`
 
 The test makes a calm run of five days. Then, for each of eight points, it starts from a fresh copy, kills the program on the third day with `os._exit` (no clean-up), and runs it again. At the end it compares one hash over the lake, the warehouse, the board and the order rows.
 
@@ -164,9 +164,9 @@ This does not cover a lost disk, or two programs writing at once.
 **Backfill.** Run three old days again and compare the hash:
 
 ```bash
-python final_project/project.py fingerprint
-python final_project/project.py run --first 2026-01-10 --last 2026-01-12 --again
-python final_project/project.py fingerprint
+python code/final_project/project.py fingerprint
+python code/final_project/project.py run --first 2026-01-10 --last 2026-01-12 --again
+python code/final_project/project.py fingerprint
 ```
 
 The two hashes must be equal. The easy mistake is to build the warehouse "up to the day of this run": a backfill of 12 January would then throw away everything after it. The function `landed` avoids that.
@@ -177,7 +177,7 @@ A customer writes: delete my data. In the EU, [Article 17 of the GDPR](https://g
 
 The first defence is to copy less. Our lake and warehouse never receive names or e-mail addresses, because no report needs them.
 
-> Run it yourself: `python final_project/project.py remove --customer 17`
+> Run it yourself: `python code/final_project/project.py remove --customer 17`
 
 The steps:
 
@@ -205,7 +205,7 @@ Take a machine at \$0.20 an hour, a person at \$40 an hour, 30 days in a month, 
 
 Here the stream costs $466.50 - 136.90 = \$329.60$ a month more than the 10-minute count, and most of that, \$200, is people. The hours are the weakest guess in the sheet. Ask at how many hours your decision would change.
 
-> Run it yourself: `python final_project/project.py cost`
+> Run it yourself: `python code/final_project/project.py cost`
 
 ### Argue it
 
@@ -224,7 +224,7 @@ Four traps:
 - **Earlier deliveries.** Use `arrival_time`, not `event_time`. A parcel delivered at 14:00 whose scan arrived at 18:00 was not known at 15:00.
 - **City.** `as_of` gives the city on the day of the order, not the present one.
 
-> Run it yourself: `python final_project/project.py future`
+> Run it yourself: `python code/final_project/project.py future`
 
 The test takes each order, throws away everything that came after it, and builds its row again. A row that differs used the future.
 
@@ -242,15 +242,15 @@ The project's own checks will not see this fault. Its two paths read the same so
 
 **2. Count the false alarms** of 59 nights without a fault.
 
-> Run it yourself: `python final_project/incident.py calm`
+> Run it yourself: `python code/final_project/incident.py calm`
 
 With more than two alarms, change the rules now. Then leave `checks.py` alone until the review. Leave `shop_pipeline.py` alone too: `calm` also stores the fingerprint that your repair must reach. If you change the pipeline, run `calm` again.
 
 **3. Plant a fault.** Let somebody else choose the seed, any whole number. If you are alone, take 1.
 
-> Run it yourself: `python final_project/incident.py plant --seed 1`
+> Run it yourself: `python code/final_project/incident.py plant --seed 1`
 
-You get a new shop in `final_project/incident/shop/`. One fault lasts three days, and every night is green. The command prints your alarms. If none, you only have a call from the owner: "Something looks odd."
+You get a new shop in `code/final_project/incident/shop/`. One fault lasts three days, and every night is green. The command prints your alarms. If none, you only have a call from the owner: "Something looks odd."
 
 **4. Lead the incident,** in the order of 3.40.
 
@@ -264,15 +264,15 @@ Do not compare with the healthy shop in `work/`: real life has none. And `plant`
 **5. Repair it.** The sender delivers a `DAY` again, and you run it again:
 
 ```bash
-python final_project/incident.py resend --first DAY --last DAY
-python final_project/project.py run --work final_project/incident/shop --first DAY --last DAY --again
+python code/final_project/incident.py resend --first DAY --last DAY
+python code/final_project/project.py run --work code/final_project/incident/shop --first DAY --last DAY --again
 ```
 
 Go **one day at a time, oldest first**: both commands for one day, then both for the next. If you ask for all days at once, `compare` may stop the run. Say why. (The way out: run each day alone, also after a failure, then all once more.)
 
 **6. Score it.**
 
-> Run it yourself: `python final_project/incident.py score --help`
+> Run it yourself: `python code/final_project/incident.py score --help`
 
 You name the source, what happened to its rows, the first and last day (for scans, the day of arrival), and the cause in one sentence. `score` says which parts are right, compares the fingerprint with the calm run, and counts your tries. Hand in `incident/game.json` with the report: it holds them.
 
@@ -281,7 +281,7 @@ You name the source, what happened to its rows, the first and last day (for scan
 <details>
 <summary><b>For the person who marks. Do not open this while you are still searching.</b></summary>
 
-`python final_project/incident.py answer --seed 1` prints the cause, the days, the evidence and the wrong results. The tries are in `game.json`. `score` cannot read the sentence with the cause, so judge it yourself.
+`python code/final_project/incident.py answer --seed 1` prints the cause, the days, the evidence and the wrong results. The tries are in `game.json`. `score` cannot read the sentence with the cause, so judge it yourself.
 </details>
 
 ## 12. Mark your own work

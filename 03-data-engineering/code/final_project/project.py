@@ -1,9 +1,9 @@
 """Final project: one step at a time. Run from start to end on 23 December 2026.
 
-    python final_project/project.py make
-    python final_project/project.py run
-    python final_project/project.py waits | crash | future | cost | fingerprint
-    python final_project/project.py remove --customer 17
+    python code/final_project/project.py make
+    python code/final_project/project.py run
+    python code/final_project/project.py waits | crash | future | cost | fingerprint
+    python code/final_project/project.py remove --customer 17
 """
 import argparse
 import hashlib

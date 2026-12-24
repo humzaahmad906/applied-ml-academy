@@ -3,10 +3,10 @@
 STUDENTS: close this file and use the commands. The lower half holds the answers.
 A text search over code/ shows them too, so search only in incident/shop/.
 
-    python final_project/incident.py calm
-    python final_project/incident.py plant --seed 1
-    python final_project/incident.py resend --first DAY --last DAY
-    python final_project/incident.py score --help
+    python code/final_project/incident.py calm
+    python code/final_project/incident.py plant --seed 1
+    python code/final_project/incident.py resend --first DAY --last DAY
+    python code/final_project/incident.py score --help
 
 Tried on 24 December 2026: each fault with five start days and three seeds. Each
 was seen on its first day by a rule that reads only the pipeline's results, and
