@@ -281,7 +281,7 @@ Each goes through three tests. Does the shape match? Does the loss fall after on
 How to read it:
 
 - **Shape.** Compare the transposed row in the two tables. A shape test can catch it only when $W$ is not square. The other two mistakes always keep the shape.
-- **Loss fell.** Look for wrong gradients that still say `True`. Each one is a bug that this test would let through. Section 4 of the last lesson explains why: any direction less than 90° from straight down lowers the loss, if the step is small. A missing $1/n$ keeps the direction exactly. A missing sigmoid slope multiplies each signal by a positive number, which often keeps the direction roughly right. If a wrong gradient says `False`, look at the other seeds before you trust this test.
+- **Loss fell.** Look for wrong gradients that still say `True`. Each one is a bug that this test would let through. Section 4 of lesson [2.7](../beginner/07-gradients.md) explains why: any direction less than 90° from straight down lowers the loss, if the step is small. A missing $1/n$ keeps the direction exactly. A missing sigmoid slope multiplies each signal by a positive number, which often keeps the direction roughly right. If a wrong gradient says `False`, look at the other seeds before you trust this test.
 - **Largest gap.** Compare each wrong row with the "right" row of the same dataset. If a wrong gradient has a gap as small as the right one, the numeric test failed too. If the *right* row has a large gap, our derivation or code is wrong.
 
 The data is random. That is fine, because the lab asks whether the calculus is right, not whether the model is good.
@@ -304,7 +304,7 @@ The data is random. That is fine, because the lab asks whether the calculus is r
 
 (Answer: $y = [4, 1, 1]$ and $\delta = [1, -1, 0]$. The gradient for $W$ has rows $[2, 1]$, $[-2, -1]$ and $[0, 0]$. For $x$ it is $[1, 1]$. Output 3 is already right, so its weights get no push.)
 
-**2. Get back the last lesson.** Lesson 2.7 derived $\frac{2}{n}X^T(Xw - y)$. Get it from $G_W = \Delta^T X$.
+**2. Get back an old result.** Lesson 2.7 derived $\frac{2}{n}X^T(Xw - y)$. Get it from $G_W = \Delta^T X$.
 
 (Answer: there is one output, so $W$ is the single row $w^T$. For the mean squared error, $\Delta = \frac{2}{n}(Xw - y)$, with shape $(n, 1)$. Then $\Delta^T X$ is a row of length $d$. Turned into a column, it is $\frac{2}{n}X^T(Xw - y)$.)
 
