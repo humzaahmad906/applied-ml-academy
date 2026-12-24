@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="860" height="390" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="In a classic database one server holds the data and does the work. In a modern warehouse two groups of machines read the same shared files over a network.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="860" height="390" fill="#ffffff"/>
+<text x="165" y="28" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="bold">Classic database</text>
+<text x="610" y="28" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="bold">Modern warehouse</text>
+<path d="M345 20 V375" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="30" y="48" width="120" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="90" y="71.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">report</text>
+<rect x="180" y="48" width="120" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="240" y="71.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">nightly job</text>
+<rect x="30" y="130" width="270" height="240" rx="8" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="165" y="149" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">one server</text>
+<rect x="50" y="164" width="230" height="56" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="165" y="196.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">does the work</text>
+<rect x="50" y="300" width="230" height="50" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="165" y="329.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">disk with the data</text>
+<path d="M90 86 V162" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M240 86 V162" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M165 298 V222" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="390" y="48" width="200" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="490" y="71.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">report</text>
+<rect x="630" y="48" width="200" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="730" y="71.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">nightly job</text>
+<rect x="390" y="130" width="200" height="70" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="490" y="161" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">machines A</text>
+<text x="490" y="178" font-size="13" fill="#475569" text-anchor="middle">for reports</text>
+<rect x="630" y="130" width="200" height="70" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="730" y="161" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">machines B</text>
+<text x="730" y="178" font-size="13" fill="#475569" text-anchor="middle">for the job</text>
+<path d="M490 86 V128" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M730 86 V128" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="375" y="236" width="470" height="30" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="610" y="255.5" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">network</text>
+<rect x="390" y="304" width="270" height="60" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="525" y="330" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">column files</text>
+<text x="525" y="347" font-size="13" fill="#475569" text-anchor="middle">in shared storage</text>
+<rect x="690" y="304" width="140" height="60" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="760" y="330" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">list of</text>
+<text x="760" y="347" font-size="13" fill="#475569" text-anchor="middle">tables and files</text>
+<path d="M490 304 V268" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M490 236 V202" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M760 304 V268" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M730 236 V202" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M630 304 V268" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>

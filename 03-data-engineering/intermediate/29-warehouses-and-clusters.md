@@ -52,6 +52,10 @@ In a classic database, one server holds the data and does the work. Modern wareh
 
 Teams can then share files without sharing machines. The price is that **every read crosses a network**.
 
+![Left, one server holds the data and does the work. Right, two groups of machines read the same files over a network](../images/storage-and-compute.svg)
+
+On the right the nightly job cannot slow down the report, but every byte crosses the yellow line.
+
 A **cluster** is a group of machines, here called **workers**, that share one job. Spark is the best-known tool for one. A warehouse hides its workers, but underneath it does the same things.
 
 ## 3. Partitions: skip whole folders
