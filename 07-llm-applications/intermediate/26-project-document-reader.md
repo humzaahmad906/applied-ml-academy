@@ -8,9 +8,19 @@ By the end you will be able to:
 - write a rule that decides which documents a person must see
 - measure how many errors get past that rule
 
-**You need:** [lesson 7.3](../beginner/03-reliable-output.md) on reliable output, [lesson 7.5](../beginner/05-build-the-test-first.md) on ranges, and lessons [7.22](22-clip.md), [7.23](23-inside-a-vlm.md), [7.25](25-reading-documents.md) and [7.41](../advanced/41-fine-tuning-a-vlm.md) on vision models and receipts. **Time:** about a day, some of it waiting for the model.
+**You need:** [lesson 7.3](../beginner/03-reliable-output.md) on reliable output, [lesson 7.5](../beginner/05-build-the-test-first.md) on ranges, and lessons [7.23](23-inside-a-vlm.md) and [7.25](25-reading-documents.md) on vision models and receipts. **Time:** about a day, some of it waiting for the model.
 
 The code is in [`code/project_reader/`](../code/project_reader/). It has not been run on the receipts yet, so this lesson contains no results.
+
+**Without a GPU.** Start with `python code/project_reader/evaluate.py toy`: no model, no download. For the real run, a smaller model works on a CPU, the one you took apart in lesson 7.23:
+
+```bash
+python code/project_reader/evaluate.py choose --model HuggingFaceTB/SmolVLM-256M-Instruct
+```
+
+`test` then uses the same model, because `choose` saves its name. This model reads worse, and its [page](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct) names only English, while the receipts are Indonesian (read on 24 December 2026). So expect more receipts to go to a person, and perhaps a failed pass mark. It can also happen that no rule fits, and then there is nothing to test. Each of these is a real result: it tells you what the rules are worth when the reader is weak.
+
+The answers are saved after the last receipt, so you wait only once for each split. If you stop earlier, nothing is saved. No paid account is needed.
 
 ## 1. The task
 
@@ -56,7 +66,7 @@ The script gives one of three answers:
 
 ## 3. The starting point
 
-**The data** is [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2), the same receipts as in lessons 7.25 and 7.41: 1,000 photos from Indonesia, split into 800, 100 and 100, with a CC BY 4.0 licence.
+**The data** is [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2), the same receipts as in lesson 7.25: 1,000 photos from Indonesia, split into 800, 100 and 100, with a CC BY 4.0 licence.
 
 **The first program** is the simplest one that works end to end: ask the model for JSON, and accept everything that can be read. In the script this rule is called `accept if readable`. It is our baseline.
 
@@ -66,13 +76,13 @@ The script gives one of three answers:
 |---|---|
 | `load_model`, `ask`, `read_json` | `documents_lab.py`, lesson 7.25 |
 | `checks`, `field_scores`, `on_page` | `documents_lab.py`, lesson 7.25 |
-| `load_base`, `drop_shared` | `vlm_tune_lab.py`, lesson 7.41 |
+| `load_base` (loads a model for a tuned adapter), `drop_shared` (section 5) | `vlm_tune_lab.py`. You do not need its lesson (7.41) |
 | `wilson` | `testing_lab.py`, lesson 7.5 |
 
 There are only two new files. `reader.py` is the product. `evaluate.py` is the test. Keep them apart: the product must never be able to see a correct answer.
 
 ```bash
-pip install torch torchvision transformers datasets peft pillow numpy pytesseract
+uv pip install torch torchvision transformers datasets peft pillow numpy pytesseract
 python code/project_reader/evaluate.py toy
 ```
 
@@ -89,7 +99,7 @@ def read_image(processor, model, image):
 
 Two readers look at the same photo. The vision model gives us the fields. Tesseract gives us a plain list of words, which we use later as a second opinion.
 
-The default model is `Qwen/Qwen3-VL-2B-Instruct`, untuned, as in lesson 7.25. If you saved an adapter in lesson 7.41, you can use it instead:
+The default model is `Qwen/Qwen3-VL-2B-Instruct`, untuned, as in lesson 7.25. If you come back after lesson 7.41 with a tuned model, you can use its adapter instead:
 
 ```bash
 python code/project_reader/evaluate.py choose --model HuggingFaceTB/SmolVLM-500M-Instruct --adapter path/to/adapter
@@ -205,10 +215,10 @@ If no rule fits the budget, the script says so and writes nothing. Then the read
 
 ### Keeping the split honest
 
-- **Similar receipts.** Receipts from one shop look alike, and CORD does not say which shop a receipt is from. We use `drop_shared` from lesson 7.41 to remove validation receipts that share an item name with a test receipt. This lowers the overlap but may not remove it.
+- **Similar receipts.** Receipts from one shop look alike, and CORD does not say which shop a receipt is from. `drop_shared` removes validation receipts that share an item name with a test receipt. This lowers the overlap but may not remove it.
 - **The test photos stay closed.** `choose` loads the test split only to compare item names. The model reads none of it.
 - **The best of nine looks too good.** We pick the lowest of nine error rates, and part of that is luck (lesson 7.5 shows how this works). So the validation score of the winner is not the result. The test score is.
-- **The test set is not brand new.** Lessons 7.25 and 7.41 score models on the same 100 test receipts. Do not let those results change what you do here. Choose your model by its validation score only.
+- **The test set is not brand new.** Lesson 7.25 scores models on the same 100 test receipts, and so does lesson 7.41. Do not let those results change what you do here. Choose your model by its validation score only.
 
 ## 6. Open the test once
 
@@ -279,7 +289,7 @@ No. The top of the range is $3.84/23.84 = 16.1\%$, which is over 10%. The verdic
 
 ### Ideas to go further
 
-- **Two models.** Read each receipt with the untuned and the tuned model, and send it to a person when they disagree on a field. This might catch swaps, which sums never can.
+- **Two models.** Read each receipt with two different models, and send it to a person when they disagree on a field. This might catch swaps, which sums never can.
 - **Only the total.** Count a receipt as bad only if its total is wrong. Set a new pass mark first.
 
 ## Summary
