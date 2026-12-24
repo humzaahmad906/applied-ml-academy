@@ -1,6 +1,6 @@
 # 3.37 The Log: Kafka from the Inside
 
-Until now our data arrived once a day, in files. This part of the course is about data that never stops arriving. At its centre is one simple structure: a file that you only add to, and that many programs read at their own speed. That is a **log**, and Apache Kafka is a well-known server built around one.
+Until now our data arrived once a day, in files. This lesson and the next are about data that never stops arriving. At its centre is one simple structure: a file that you only add to, and that many programs read at their own speed. That is a **log**, and Apache Kafka is a well-known server built around one.
 
 By the end you will be able to:
 
