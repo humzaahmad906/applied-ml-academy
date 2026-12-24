@@ -18,7 +18,7 @@ By the end you will be able to:
 - write a layer, and explain how PyTorch finds its weights
 - predict how many batches a loader gives
 - write the training and validation loop from memory, and say what breaks if a line goes missing
-- save a model, load it safely, and continue a stopped run
+- save a model and load it safely (continuing a stopped run exactly is optional)
 
 **You need:** gradients and the backward pass ([5.3](03-gradient-engine.md)), logits and cross-entropy ([5.4](04-many-classes.md)), and tensor shapes ([5.5](05-tensors-and-shapes.md)). **Time:** about 3 hours with the lab.
 
@@ -39,7 +39,7 @@ PyTorch **adds** each new gradient to what is already stored in `.grad`. It has 
 
 The broken version looks *faster* at first. After three steps it is almost at the best value. Then it flies straight past, because the stored sum still says "go right".
 
-You have seen this rule before. Momentum (5.15) keeps a running sum too: $v \leftarrow \beta v + g$, usually with $\beta = 0.9$. Forgetting to clear is the same rule with $\beta = 1$. Old gradients never fade.
+You have seen this rule before. Momentum (lesson [2.21](../../02-maths-for-ml/intermediate/21-momentum-and-adam.md)) keeps a running sum too: $v \leftarrow \beta v + g$, usually with $\beta = 0.9$. Forgetting to clear is the same rule with $\beta = 1$. Old gradients never fade.
 
 Does it settle in the end? For our loss, no. Let $e = w - 3$ be the error. Two steps of the rule combine into
 
@@ -101,7 +101,7 @@ The repair is `nn.ModuleList([...])`, which is a list that registers its content
 
 ### Buffers: numbers that travel but do not train
 
-Some numbers belong to the model but are not trained, such as the running averages in BatchNorm ([5.17](../intermediate/17-normalisation.md)), or the mean and spread used to scale the input:
+Some numbers belong to the model but are not trained, such as the running averages in BatchNorm, a layer that rescales its input ([5.17](../intermediate/17-normalisation.md)), or the mean and spread used to scale the input:
 
 ```python
 class Scale(nn.Module):
@@ -204,7 +204,7 @@ Details:
 - **`inputs = inputs.to(device)`** needs the assignment, because `.to` on a tensor returns a new one. On a module, `model.to(device)` changes the module itself.
 - **`scheduler.step()` once per batch** is a choice. The schedule must be built with the same unit. A cosine schedule planned for 10 epochs but stepped per batch reaches its end after 10 of the 4,300 steps.
 
-**The training loss is not measured like the validation loss.** It is an average over an epoch in which the weights kept changing, with dropout on. So a validation loss slightly *below* the training loss is not proof of a bug.
+**The training loss is not measured like the validation loss.** It is an average over an epoch in which the weights kept changing, with dropout on. (Dropout switches off random units during training, see [5.7](07-overfitting.md).) So a validation loss slightly *below* the training loss is not proof of a bug.
 
 ## 5. Validation: change nothing
 
@@ -258,7 +258,9 @@ So `extra` may hold only plain numbers, strings, lists and dictionaries. A NumPy
 
 **Save to a second file, then rename.** `save_checkpoint` writes a `.partial` file and swaps it in with `os.replace`. If the machine stops halfway, the old checkpoint is still whole.
 
-### Continuing a run exactly
+### Continuing a run exactly (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 To *use* a model you need its weights. To *continue* a run as if nothing had happened, you need everything that affects the next step:
 
@@ -357,7 +359,7 @@ About the third row: the optimiser holds references to the tensors it was given.
 
 **3. Use accumulation on purpose.** Your memory only fits batches of 32, but you want the gradient of a batch of 128. Write the loop. (Answer: run four small batches, call `(loss / 4).backward()` for each, then step and clear once. The mean over 128 is the mean of the four means, so we divide. With BatchNorm it is still not identical, because each small batch is normalised by itself.)
 
-**4. Harder: a clean restart.** Write the CPU test from section 6. For a model without dropout, one of the saved items does not matter. Which one? (Answer: `torch_rng`, because the shuffle uses its own generator, and no other random number changes the weights.)
+**4. Harder: a clean restart (optional, end of section 6).** Write the CPU test from section 6. For a model without dropout, one of the saved items does not matter. Which one? (Answer: `torch_rng`, because the shuffle uses its own generator, and no other random number changes the weights.)
 
 ## Check yourself
 
@@ -379,7 +381,7 @@ Either the code averages batch means without weights, or the model is still in t
 - The loop is: clear, forward, backward, clip if needed, update. Not clearing is momentum that never fades.
 - Weigh every batch by its size. Validation needs `eval()` and `no_grad()`, and must change nothing.
 - Copy the best weights, and remember that the best validation number flatters you.
-- Save names and tensors, load them strictly and with `weights_only=True`. To continue a run, save the optimiser, the schedule, the position and the random state as well.
+- Save names and tensors, load them strictly and with `weights_only=True`. To continue a run exactly, you need more than the weights (optional part of section 6).
 
 **Next: [5.7 Overfitting and What to Do](07-overfitting.md).** The network now learns its training images. Perhaps too well: it can learn them by heart and still know nothing about new ones.
 
