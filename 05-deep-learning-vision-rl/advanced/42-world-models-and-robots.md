@@ -12,9 +12,11 @@ By the end you will be able to:
 - choose the length of an action chunk
 - plan a robot test that can tell a real gain from luck
 
-**You need:** actor and critic ([5.30](../intermediate/30-ppo.md)), cloning, planning and MuZero ([5.41](41-recorded-data-and-planning.md)), and flow matching ([5.39](39-image-and-video-generation.md)). **Time:** about 2.5 hours.
+**You need:** actor and critic ([5.30](../intermediate/30-ppo.md)), cloning, planning and MuZero ([5.41](41-recorded-data-and-planning.md)), and the idea of flow matching (below, or in full in section 1 of lesson [5.39](39-image-and-video-generation.md)). **Time:** about 2.5 hours.
 
 The code is in [`code/world_model_lab.py`](../code/world_model_lab.py). `python code/world_model_lab.py sums` repeats the sums below.
+
+**Two ideas from the vision path, in short.** **Flow matching:** a network learns a speed. You start at random noise and follow that speed in a few steps to a finished picture, or here to a finished movement. **Collapse:** a network that is judged only by its own features can return the same numbers for every picture and get a perfect loss.
 
 ## 1. What should the model predict?
 
@@ -36,7 +38,7 @@ And the state has limited room. If it must also help to redraw the *current* pic
 
 So compare states instead. Encode the real next picture too, and ask the imagined state to match. The encoder may now leave out the leaves, because nobody asks for them.
 
-There is a catch, and you know it from lesson [5.35](35-learning-without-labels.md). Let the encoder return $(0, 0, 0)$ for every picture, and let the imagined state be $(0, 0, 0)$ too. The loss is perfect: 0. The model has **collapsed**. The same cures apply: no gradient into the target, a slow copy of the encoder as the judge, or a penalty when the numbers stop varying.
+There is a catch, the same one as in lesson [5.35](35-learning-without-labels.md). Let the encoder return $(0, 0, 0)$ for every picture, and let the imagined state be $(0, 0, 0)$ too. The loss is perfect: 0. The model has **collapsed**. The same cures apply: no gradient into the target, a slow copy of the encoder as the judge, or a penalty when the numbers stop varying.
 
 This family is called **JEPA**, a joint-embedding predictive architecture ([Assran and others](https://arxiv.org/abs/2301.08243)). [V-JEPA 2](https://arxiv.org/abs/2506.09985) (June 2025) learned from over a million hours of video, without actions. Then it saw less than 62 hours of robot video *with* actions. With that, arms in two labs that were new to it picked and placed objects by planning toward a goal picture. The authors also planned with a video generator on the same graphics card. It needed 4 minutes for each action. Their model needed 16 seconds, with ten times as many candidates, and did better in reaching, grasping and placing. That is still far too slow to catch a falling cup.
 
