@@ -210,7 +210,7 @@ Suppose a wrong rule ran for three nights. Then:
 3. Run these days again with the good version.
 4. Compare with the source, and tell the readers which numbers have changed.
 
-If one day takes 20 minutes, step 3 takes $3 \times 20 = 60$ minutes. For a fault that was found after 90 days it is 1800 minutes, 30 hours. Know this number for your own pipeline, and practise the repair once on a quiet day.
+If one day takes 20 minutes, step 3 takes $3 \times 20 = 60$ minutes. For a fault that was found after 90 days it is 1800 minutes, 30 hours. Practise the repair once on a quiet day.
 
 Step 2 is one query. It has a trap:
 
@@ -283,9 +283,9 @@ The lab has three parts. "Real days" are 14 days of the larger generated shop, i
 
 **1. Remove a column.** The table has a column `note` that the job fills and two reports read. In which order do you change job, table and reports? Why? (Answer: first the reports stop reading it, then the job stops filling it, then the column is dropped. In any other order something uses a column that is empty or gone.)
 
-**2. Three rows.** The shadow run shows 3 changed rows of 40,000. Do you ship? (Answer: explain the three first. If they are the rows for which the change was made, ship, and write it into the pull request. If nobody can say why they changed, do not. The same cause may change 3,000 rows next month.)
+**2. Three rows.** The shadow run shows 3 changed rows of 40,000. Do you ship? (Answer: explain the three first. If they are the rows for which the change was made, ship, and write it into the pull request. If nobody can say why they changed, do not.)
 
-**3. Repair.** A bad version ran for 3, 4 and 5 March. On 6 March somebody ran 4 March again with the good version. Which days does `days_of` return? What are all the steps? (Answer: 3 and 5 March, because the newest run of the 4th is good. Go back to the good code, list the days, run them again, compare with the source, and tell the readers which numbers changed. The 4th belongs in that message too.)
+**3. Repair.** A bad version ran for 3, 4 and 5 March. On 6 March somebody ran 4 March again with the good version. Which days does `days_of` return? What are all the steps? (Answer: 3 and 5 March, because the newest run of the 4th is good. Go back to the good code, list the days, run them again, compare with the source, and tell the readers which numbers changed.)
 
 **4. The full copy.** A colleague tests with a complete copy of production on a laptop, "because it is the most realistic". Name two problems. (Answer: private data is now on a machine without the rights and policies of the database, and the copy is out of date tomorrow. Use invented or masked rows, with every odd case planted.)
 
