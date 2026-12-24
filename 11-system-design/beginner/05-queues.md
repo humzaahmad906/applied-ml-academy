@@ -72,6 +72,8 @@ Now a service with random traffic. We assume four things:
 3. Work times are random too, with average $S$. They follow a shape called **exponential**: many short, a few long. Its special property: however long a job has been running, what is left still averages $S$.
 4. The average load stays the same for a long time, and $\rho$ is below 1.
 
+> Optional, go deeper: where the formula comes from. The result is $W_q = \frac{\rho}{1 - \rho} \, S$. $W_q$ is the wait before the work starts, $\rho$ is how busy the server is, and $S$ is the average work. You can go straight to the table.
+
 A new request arrives. How many are already inside, waiting or in service? With Poisson arrivals it sees the same as an observer at a random moment: $L$ requests, on average. Each of them needs $S$ more on average. That is true for the one in service too, by the special property. So our request waits
 
 $$
@@ -105,6 +107,8 @@ At $\rho = 1$ the formula divides by zero. That is honest: with random arrivals,
 
 ### The slowest users
 
+> Optional, go deeper: the two formulas. Read the paragraph after them in any case. It says why you give limits as "99 of 100".
+
 Under the same four assumptions, there is a known result for the chance to wait longer than $t$:
 
 $$
@@ -124,6 +128,8 @@ So the average is 900 ms, and one in a hundred waits 4.5 seconds or more, for 10
 ### Work is not always random in that way
 
 Suppose every request needs exactly 100 ms. Or suppose 90% need 50 ms and 10% need 550 ms, which gives the same average: $0.9 \times 50 + 0.1 \times 550 = 45 + 55 = 100$ ms. Is the wait the same?
+
+> Optional, go deeper: how to work out the three waits. Read on at the table.
 
 Repeat the argument, but treat the job in service separately from the line. Let $R$ be what is left, on average, of the job that is running when you arrive. The server is busy with chance $\rho$, so that costs $\rho R$. The line holds $\lambda W_q$ requests by Little's law, and each needs $S$. That costs $\lambda W_q S = \rho W_q$. So $W_q = \rho W_q + \rho R$, and
 
@@ -161,7 +167,7 @@ With more servers the effect grows, because they seldom all happen to be busy at
 
 A load balancer in front of machines often has one line **per machine**. Sending each request to the machine with the fewest in progress gets you closer to a shared line than sending them around in a circle.
 
-**A model server is a special case.** It handles many requests in one batch, and the time for each grows with the batch ([lesson 7.18](../../07-llm-applications/intermediate/18-serving-and-cost.md)). So $S$ is not fixed, and our formulas do not hold. The shape does. Find the rate where waiting takes over with a load test.
+**A model server is a special case (optional).** It handles many requests in one batch, and the time for each grows with the batch ([lesson 7.18](../../07-llm-applications/intermediate/18-serving-and-cost.md)). So $S$ is not fixed, and our formulas do not hold. The shape does. Find the rate where waiting takes over with a load test.
 
 ### Arrivals are not always independent
 
@@ -171,7 +177,7 @@ People arrive on their own, so Poisson is often a fair start. Machines do not. A
 
 Lesson 11.4 used 60% and gave no reason. Now we have two.
 
-**Waiting.** Say your limit is 500 ms in total, for 100 ms of work with one server. If it is a limit for the average, the wait may be 400 ms, so you may be 80% busy. If it is for 99 of 100 requests, even 50% is too much: the slowest 1% then wait $200 \times \ln 50 = 782$ ms or more.
+**Waiting.** Say your limit is 500 ms in total, for 100 ms of work with one server. If it is a limit for the average, the wait may be 400 ms, so you may be 80% busy. If it is for 99 of 100 requests, even 50% is too much. By the formula of the optional part, the slowest 1% then wait $200 \times \ln 50 = 782$ ms or more.
 
 **Losing a machine.** Three machines at 60% carry $3 \times 0.6 = 1.8$ machines of work. If one dies, two must carry it: $1.8 / 2 = 90\%$. That is slow but alive. Start at 70%, and it is $2.1 / 2 = 105\%$. Now the line grows until something breaks. Ten machines at 80% can lose one: $8 / 9 = 89\%$.
 
@@ -297,7 +303,7 @@ A VU is a virtual user. By Little's law you need about rate times answer time: 5
 
 **3. Use the formula.** Work takes 20 ms, and 40 requests a second arrive at one server. How busy is it, and what is the average wait? Traffic grows by 20%. What happens?
 
-**4. Choose.** One server handles 50 requests a second that take 5 ms, and one a second that takes 400 ms. Work out how busy it is and how long the average wait is. Then propose a change.
+**4. Choose (optional, section 4).** One server handles 50 requests a second that take 5 ms, and one a second that takes 400 ms. Work out how busy it is and how long the average wait is. Then propose a change.
 
 <details>
 <summary>Answers</summary>
