@@ -1,7 +1,7 @@
 """Not run yet: no tokenizer, baseline or model has been trained with this script.
 
 Project 1 of course 6: a GPT-2-style story model trained from scratch on TinyStories.
-Run the steps in this order, from 06-llms-from-scratch/code/project_story_model/:
+Run the steps in this order, from the course folder 06-llms-from-scratch/:
 
 python code/project_story_model/story_model.py data PATH/TO/TinyStories   # tokenizer, then token ids for train, held-out and validation
 python code/project_story_model/story_model.py bigram                     # the baseline, with alpha chosen on held-out training ids
