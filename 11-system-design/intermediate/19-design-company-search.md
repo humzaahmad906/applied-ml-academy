@@ -233,13 +233,46 @@ The price is memory. Meanwhile you hold two indexes with two copies each: 4 mach
 
 **Model down: show the documents.** For many questions the right link is all the user wanted. Build this page early. It is your first useful version.
 
-## 9. What would change the decision
+## 9. When one search is not enough
+
+Somebody asks: "Which of our supplier contracts end before June, and who signed them?" No single passage holds the answer.
+
+**What is missing.** One search gives the model 8 pieces. This question needs a list of contracts, then a look into each one. So the model must search, read, and decide what to search next. That is an agent with one tool, our search (lesson [8.2](../../08-ai-agents-security/beginner/02-the-agent-loop.md)).
+
+**What stays.** Both permission checks, in every round. The tool never gets more rights than the person who asks (lesson [8.22](../../08-ai-agents-security/intermediate/22-whose-key-is-it.md)), and the model never sees a login.
+
+**What is new.** Four parts:
+
+1. **A loop.** After reading, the model may search again.
+2. **A limit** on steps and dollars, counted in code.
+3. **A store of steps**, so that the work goes on after a crash (lesson [8.14](../../08-ai-agents-security/intermediate/14-surviving-a-crash.md)).
+4. **A gate for tools.** It lets through only reading, with this user's rights. If the agent ever writes, a person approves first (lesson [8.21](../../08-ai-agents-security/intermediate/21-permissions-and-approval.md)).
+
+![The company search with a loop from the model back to the search, a limit on the loop, a store of steps and a gate around the search tool](../images/company-agent.svg)
+
+Compare it with the drawing in section 6: no box was removed, and the four parts with a badge are what makes it an agent.
+
+**The time, by hand.** One round of embedding, search, reranking and checking takes $50 + 150 + 200 + 100 = 500$ ms. The model needs 1,500 ms, so a round is 2,000 ms. With one look-up of the groups, four rounds take
+
+$$
+50 + 4 \times 2{,}000 = 8{,}050 \text{ ms}
+$$
+
+We promised 3 seconds. So this becomes a second button, "look deeper", that shows its steps. It is not the new default.
+
+**The load.** If one question in ten takes four rounds, the average is $0.9 \times 1 + 0.1 \times 4 = 1.3$ rounds. The source must then answer $104 \times 1.3 \approx 135$ checks a second.
+
+**How it breaks.** Text in a document can give the agent orders (lesson [8.19](../../08-ai-agents-security/intermediate/19-prompt-injection.md)). It can only read what this user may read, which keeps the damage small, but the answer page must not load images or links that such a text put there. And the tokens grow with the square of the steps ([lesson 11.17](17-routing.md), section 6).
+
+**When not.** If the logs show few questions of this kind, make a report or a table of contracts. That is cheaper and exact. Lesson [8.26](../../08-ai-agents-security/advanced/26-from-wish-to-agent-design.md) shows how to decide.
+
+## 10. What would change the decision
 
 - **Departments share almost nothing, by law.** The overlap falls towards 1.0 and exceptions disappear. Option B then costs no extra memory, and a filter bug can show less. Choose B.
 - **The source systems cannot answer 104 checks a second.** Keep a fresh copy of the permissions beside the search, fed by its own fast queue. "At the next question" becomes "within a minute", and the client must agree in writing.
 - **Staff mostly type exact names and numbers.** Start with keyword search and permissions alone.
 
-## 10. The experiment
+## 11. The experiment
 
 > Run it yourself: `python code/company_search_case.py`
 
@@ -258,7 +291,7 @@ The last part delivers changes late and twice, and counts wrong records under tw
 
 **What it cannot tell you.** Real subjects are messier, and speed is not measured. Before launch, repeat the test on your own index with the real groups of 50 employees, chosen from those with the *least* access.
 
-## 11. Where it breaks
+## 12. Where it breaks
 
 - **Saved answers.** A cache that knows only the question will show one person's answer to another. Put the user's groups and the index version in the key (lesson [7.20](../../07-llm-applications/intermediate/20-keeping-it-healthy.md)). Check the cited documents at the source before you show a saved answer.
 - **Old chats.** An answer from March quotes a contract the user lost in April. Check again when a chat is opened, or delete chats after a fixed time.
@@ -296,6 +329,7 @@ An older message can arrive after it. Without the marker there is no version to 
 - Filter inside the search to find things. Check at the source to be safe. The second check comes before the model.
 - Label pieces with groups, and look up people at question time.
 - Permission check down: show nothing. Model down: show the documents.
+- An agent adds a loop around the search. The two checks stay, and limits on steps and money are new.
 
 **Next: [11.20 Design Case: Ten Million Pages a Day](20-design-document-pipeline.md).** There, the largest bill is not for machines.
 
