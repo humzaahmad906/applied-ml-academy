@@ -171,7 +171,7 @@ def load_system(name, door):
     except ModuleNotFoundError as error:
         if error.name != name:
             raise
-        raise SystemExit(f"There is no {name}.py in {HERE}. The lesson, section 4, shows a first one.") from None
+        raise SystemExit(f"There is no {name}.py in {HERE}. The lesson, section 3, shows a first one.") from None
     wanted = "answer" if door == "vision" else "act"
     if not hasattr(module, wanted):
         raise SystemExit(f"{name}.py has no function {wanted}.")
