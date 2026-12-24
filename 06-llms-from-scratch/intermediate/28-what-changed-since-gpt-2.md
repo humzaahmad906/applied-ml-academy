@@ -49,14 +49,14 @@ Now the same questions for six models. A **KV head** is a pair of one key head a
 | 5 Feed-forward | GELU, 3,072 | SwiGLU, 14,336 | SwiGLU, 12,288 | SwiGLU, 27,648 | gated GELU, 21,504 | 32 experts, 4 work, SwiGLU, 2,880, values cut at 7 |
 | 6 Residual path | one stream | one stream | one stream | one stream | one stream | one stream |
 | 7 Extras | none | none | none | none | soft limit on the last scores | none |
-| Weights | 124,439,808 | 8,030,261,248 | 8,190,735,360 | 32,233,522,176 | | 20,914,757,184 |
+| Weights | 124,439,808 | 8,030,261,248 | 8,190,735,360 | 32,233,522,176 | about 30.7 billion | 20,914,757,184 |
 
 Question 6 has the same answer in all six models, and question 7 is nearly empty. Those two moved in 2026, and [lesson 6.39](../advanced/39-open-models-side-by-side.md) is about them.
 
 Some notes on the table:
 
 - **Llama 3.1** is behind a login at Meta, so its config was read in a copy, which the link shows.
-- **The empty cell.** The file of Gemma 4 31B also holds a vision encoder. The size of the file is therefore not the count of the text model, and we do not guess.
+- **The rounded number.** The file of Gemma 4 31B also holds a vision encoder, so its size is not the count of the text model. The [report](https://arxiv.org/abs/2607.02770) gives rounded numbers in its Table 1: 1.41 billion for the embedding and 29.29 billion for the layers.
 - **Gated GELU** is SwiGLU with GELU in the place of SiLU: three matrices, one half opens and closes the other.
 - **Values cut at 7.** The config of gpt-oss has a key `swiglu_limit: 7.0`. It works *inside* each expert: before the two halves of SwiGLU are multiplied, the gate is held below 7 and the other half between -7 and 7 ([code](https://github.com/huggingface/transformers/blob/main/src/transformers/models/gpt_oss/modeling_gpt_oss.py)). So it is an answer to question 5, and question 7 stays "none".
 - **The soft limit** of Gemma works *after* the last table, on the scores $z$: $30 \tanh(z / 30)$. No score can pass 30 in either direction. That is outside the block, so it is an answer to question 7.
@@ -217,13 +217,14 @@ So the model has to *store* like a model of 21 billion weights, and it *computes
 
 ### What the config did not tell
 
-Three things in this model are not in its config:
+Four things in this model are not in its config:
 
 - **The biases inside the experts.** The config has `attention_bias: true` and says nothing about the experts. The names `gate_up_proj_bias` and `down_proj_bias` in the file do.
 - **64 numbers per layer called `sinks`**, one for each query head. The card calls it "a learned bias in the denominator of the softmax". It works like one more key that has no value, so a head can give its weight to nothing.
 - **A one that is added.** In the code linked in section 1, the second half of SwiGLU gets $+1$ after the cut at 7. A footnote of the card mentions both: its SwiGLU is "unconventional, including clamping and a residual connection". No key and no weight shows the $+1$. A loader without it would fit every shape and compute something else.
+- **A factor of 1.702.** The config says `hidden_act: silu`, so you expect the gate to be $x\,\sigma(x)$. The code computes $x\,\sigma(1.702\,x)$, which is very close to GELU. The factor is only a default value in the code.
 
-The first two are 6.6 million numbers in 21 billion, and only an exact count finds them. The third is found by reading, or by the parity ladder of lesson 6.27.
+The first two are 6.6 million numbers in 21 billion, and only an exact count finds them. The last two are found by reading, or by the parity ladder of lesson 6.27.
 
 ## 6. A reader for configs
 
