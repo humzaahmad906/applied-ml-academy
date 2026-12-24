@@ -62,7 +62,7 @@ Look at the two totals once more. They are wrong by different amounts, and order
 
 ## 2. The rule behind every join
 
-For one value of the key, let $m$ be the number of rows on the left and $n$ the number on the right. An inner join returns $m \times n$ rows for that value. For the whole join, add up over all values $k$:
+For one value of the key, let $m$ be the number of rows on the left and $n$ the number on the right. An inner join returns $m \times n$ rows for that value. For the whole join, add up over all values $k$ (the sign $\sum$ means "add up"):
 
 $$
 \text{rows} = \sum_k m_k \, n_k
@@ -201,7 +201,7 @@ FROM customers AS c
 WHERE EXISTS (SELECT 1 FROM orders AS o WHERE o.customer_id = c.customer_id);
 ```
 
-For each customer, the inner query looks for at least one order. The result can never have more rows than `customers`, however many orders there are, so it cannot fan out. This is called a **semi join**. DuckDB also lets you write it as [`SEMI JOIN`](https://duckdb.org/docs/current/sql/query_syntax/from) (checked December 2026). Use one whenever you need nothing from the second table but its existence.
+For each customer, the inner query looks for at least one order. The `1` only fills a place, because we need no column. The result can never have more rows than `customers`, however many orders there are, so it cannot fan out. This is called a **semi join**. DuckDB also lets you write it as [`SEMI JOIN`](https://duckdb.org/docs/current/sql/query_syntax/from) (checked December 2026). Use one whenever you need nothing from the second table but its existence.
 
 ## 7. Who never ordered? The query that returns nobody
 
@@ -272,7 +272,7 @@ in_right = Counter(k for k in right_keys if k is not None)
 inner = sum(n * in_right[k] for k, n in in_left.items())
 ```
 
-You can ask the same thing in SQL before a large join. Which keys are repeated on the side that should be unique?
+You can ask the same thing in SQL before a large join. Which keys are repeated on the side that should be unique? (`HAVING` keeps the groups that pass a test, see lesson 3.4.)
 
 ```sql
 SELECT order_id, COUNT(*) AS n
@@ -291,7 +291,7 @@ A row count alone is a weak check. Suppose 8 item lines are joined to a damaged 
 2. **Rows minus different keys.** More than before means rows were repeated.
 3. **The total** of a column from the starting table. A left join that only adds columns must not change it at all.
 
-> Run it yourself: `python joins_lab.py` (from the `code/` folder)
+> Run it yourself: `python code/joins_lab.py` (from the folder `03-data-engineering/`)
 
 The script first compares the prediction, our own join and SQLite for inner, left and full joins, and stops if they differ. It then starts from `order_items`, checking five joins on three shops: the tiny one, a correct one with 5,000 orders, and the same one with planted faults (orders stored twice, and items whose order is missing).
 
@@ -310,7 +310,7 @@ When a check fails, do not reach for a different join type until it passes. Find
 - **A join on too few columns.** Joining `order_items` to a returns table on `order_id` alone, when the key is `(order_id, line_no)`, matches every line with every return in that order.
 - **A join on a value that is not a key.** Names repeat and are spelled in different ways. You get fan-out and losses at the same time.
 - **Keys of different types.** The text `'0100'` and the number 100 may match in one database, fail in another and raise an error in a third. Convert them on purpose.
-- **A changing dimension.** Joining last year's orders to today's `customers` gives today's city, not the city at the time. Lesson 3.19 keeps the history.
+- **A table that changes.** Joining last year's orders to today's `customers` gives today's city, not the city at the time. Lesson 3.19 keeps the history.
 - **Totals that agree by accident.** The check proves that this join kept this total. It cannot prove that the source was right.
 
 ## Exercises
