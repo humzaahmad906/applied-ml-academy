@@ -1,4 +1,4 @@
-"""Not run yet at its full size. The recommender of project 1: a log, two stages, sources, rules, a fallback.
+"""Not run yet at its full size. The recommender of project 2: a log, two stages, sources, rules, a fallback.
 
 Tried only on a toy world to check that the code works. Needs numpy. Used by evaluate.py.
 """

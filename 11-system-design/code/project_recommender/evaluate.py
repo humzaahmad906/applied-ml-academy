@@ -1,4 +1,4 @@
-"""Not run yet at its full size. The tests of project 1. Tried only on toy settings.
+"""Not run yet at its full size. The tests of project 2. Tried only on toy settings.
 
 uv pip install numpy
 python code/project_recommender/evaluate.py sums     # sizes on paper, no simulation
