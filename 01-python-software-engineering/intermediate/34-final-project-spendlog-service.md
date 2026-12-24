@@ -32,6 +32,12 @@ The command `spendlog spending.csv` must still work as before. The service gets 
 
 In the last pull request a fourth one, `db_store.py`, takes the place of `store.py`.
 
+In the picture, an arrow means that the upper module uses the lower one. No arrow points upwards: the rules in `core.py` do not know that a web service exists. (Two arrows are left out: `client.py` and `db_store.py` also use `core.py`.)
+
+![The modules of spendlog: the service uses the rules, the settings and a store, and only a store leads to the data](../images/spendlog-modules.svg)
+
+Follow the arrows from `service.py`: it reaches the data only through a store, so no route changes when the file becomes a database.
+
 Reading needs no key because the service listens only on `127.0.0.1`, your own machine. What people spend is private, so before anyone else can reach it, extension 1 is not optional.
 
 ## 2. The pass mark, fixed now
