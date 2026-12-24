@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect width="760" height="270" fill="#ffffff"/>
+  <text x="20" y="28" font-size="16" font-weight="bold" fill="#1f2937">Two programs that meet in one folder</text>
+
+  <rect x="20" y="60" width="200" height="130" rx="6" fill="#bfdbfe" stroke="#1d4ed8"/>
+  <text x="120" y="90" text-anchor="middle" font-weight="bold" fill="#1e3a8a">Train</text>
+  <text x="120" y="110" text-anchor="middle" font-size="12" fill="#1e3a8a">now and then, a person looks</text>
+  <text x="120" y="145" text-anchor="middle" fill="#1f2937">57 old Mondays</text>
+  <text x="120" y="165" text-anchor="middle" fill="#1f2937">with known answers</text>
+
+  <rect x="290" y="60" width="180" height="130" rx="6" fill="#f3f4f6" stroke="#6b7280"/>
+  <text x="380" y="90" text-anchor="middle" font-weight="bold" fill="#1f2937">models/first/</text>
+  <rect x="306" y="104" width="148" height="30" fill="#ffffff" stroke="#6b7280"/>
+  <text x="380" y="124" text-anchor="middle" fill="#1f2937">model.joblib</text>
+  <rect x="306" y="144" width="148" height="30" fill="#ffffff" stroke="#6b7280"/>
+  <text x="380" y="164" text-anchor="middle" fill="#1f2937">model.json</text>
+
+  <rect x="540" y="60" width="200" height="130" rx="6" fill="#fed7aa" stroke="#c2410c"/>
+  <text x="640" y="90" text-anchor="middle" font-weight="bold" fill="#7c2d12">List</text>
+  <text x="640" y="110" text-anchor="middle" font-size="12" fill="#7c2d12">every Monday</text>
+  <text x="640" y="145" text-anchor="middle" fill="#1f2937">orders before 00:00,</text>
+  <text x="640" y="165" text-anchor="middle" fill="#1f2937">no answers yet</text>
+
+  <g stroke="#374151" stroke-width="2" marker-end="url(#tip)">
+    <line x1="220" y1="125" x2="288" y2="125"/>
+    <line x1="470" y1="125" x2="538" y2="125"/>
+  </g>
+  <text x="20" y="226" fill="#1f2937">The list never starts a training. If training fails, the folder still holds the old model,</text>
+  <text x="20" y="246" fill="#1f2937">and Monday's list is made as usual.</text>
+</svg>
