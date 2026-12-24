@@ -11,7 +11,7 @@ By the end you will be able to:
 - write a consumer for which a second delivery changes nothing
 - connect a bucket, a queue and a function, and find a message that keeps failing
 
-**You need:** [9.10 Who may do what](../beginner/10-identity.md) for roles, and basic Python and SQL. **Time:** about 3 hours with the labs.
+**You need:** [9.10 Who may do what](../beginner/10-identity.md) for roles, and basic Python and SQL (a unique key and a transaction: lesson [3.6](../../03-data-engineering/beginner/06-writing-and-transactions.md)). **Time:** about 3 hours with the labs.
 
 Cloud facts and prices were checked on the linked pages on 23 December 2026.
 
@@ -243,6 +243,8 @@ Predict "charged more" and "dead" for each setting, then read:
 - **The heartbeat row equals the calm row:** it did its job. It cannot help against crashes.
 
 ## 11. Lab 2: bucket, queue, function (AWS)
+
+> **No cloud account?** Lab 1 is the important one, and it needs none. Read this one with one question: which line makes a second delivery harmless? Nothing later needs what it builds.
 
 ### What this can cost
 
