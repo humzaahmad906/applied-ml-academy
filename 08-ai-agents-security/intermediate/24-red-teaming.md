@@ -14,7 +14,7 @@ By the end you will be able to:
 - explain which layer of defence must hold alone
 - write a release decision, and place it in the NIST framework and the EU AI Act
 
-**You need:** lessons [8.18](18-threat-model.md) to [8.34](../advanced/34-supply-chain.md), and the Wilson range from [7.5](../../07-llm-applications/beginner/05-build-the-test-first.md). **Time:** about 2 hours.
+**You need:** lessons [8.18](18-threat-model.md) to [8.21](21-permissions-and-approval.md), and the Wilson range from [7.5](../../07-llm-applications/beginner/05-build-the-test-first.md). **Time:** about 2 hours.
 
 The code is in [`code/redteam_lab.py`](../code/redteam_lab.py). No real model has been run for this lesson, so it reports no scores. Numbers are worked by hand, are settings, or are labelled examples.
 
@@ -156,7 +156,7 @@ The honest unit is the **campaign**: one attacker, one goal, one budget. Did it 
 
 ## 5. All the layers in one drawing
 
-Lessons 8.19 to 8.34 each added a defence. None is complete. Together they are called **layered defence**.
+Lessons 8.19 to 8.21 each added a defence, and the last two rows of the table come from the Advanced level. You can read them as they are. None is complete. Together they are called **layered defence**.
 
 ![Outside text passes a filter, the model, and a guard with a person before it reaches the world](../images/layers.svg)
 
