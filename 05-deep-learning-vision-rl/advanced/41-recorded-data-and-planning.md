@@ -265,6 +265,10 @@ AlphaZero needs the rules, to know where a move leads. [MuZero](https://arxiv.or
 - one takes a hidden state and an action, and returns the next hidden state and the reward
 - one takes a hidden state, and returns the prior and the value
 
+![MuZero uses three functions: one turns the observation into a hidden state, one steps to the next hidden state and reward for an action, one gives prior and value for a state. No picture is ever predicted.](../images/muzero-functions.svg)
+
+Only the first box sees the real world; after that the model walks through its own states.
+
 The search is nearly the same. The training is the surprise. **Nobody asks the hidden state to look like the world.** The model is unrolled for a few steps along recorded moves, and is trained only so that its rewards, values and policies come out right. Nothing makes it predict the clouds in the background, if they do not change the value.
 
 The paper uses 800 simulations per move for board games and 50 for Atari, and reports matching AlphaZero in Go, chess and shogi without being given the rules. For continuous actions, [TD-MPC2](https://arxiv.org/abs/2310.16828) joins the same thought to the short planning of section 7.

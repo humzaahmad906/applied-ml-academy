@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 350" width="860" height="350" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="MuZero uses three functions: one turns the observation into a hidden state, one steps to the next hidden state and reward for an action, one gives prior and value for a state. No picture is ever predicted.">
+<defs><marker id="g" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#475569"/></marker><marker id="r" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#be123c"/></marker><marker id="b" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#1d4ed8"/></marker></defs>
+<rect width="860" height="350" fill="#ffffff"/>
+<rect x="255" y="18" width="575" height="34" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="542.5" y="40" font-size="14" text-anchor="middle" fill="#0f172a">compared with the recording</text>
+<rect x="15" y="190" width="110" height="56" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="70" y="223" font-size="14" text-anchor="middle" fill="#0f172a">observation</text>
+<path d="M125,218 L156,218" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="160" y="190" width="75" height="56" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="197.5" y="223" font-size="14" text-anchor="middle" fill="#0f172a">1 look</text>
+<path d="M235,218 L266,218" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="270" y="190" width="80" height="56" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.6"/>
+<text x="310" y="223" font-size="14" text-anchor="middle" fill="#0f172a">state 0</text>
+<path d="M310,190 L310,166" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="270" y="130" width="80" height="32" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="310" y="151" font-size="14" text-anchor="middle" fill="#0f172a">3 judge</text>
+<path d="M310,130 L310,108" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="260" y="76" width="100" height="28" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="310" y="95" font-size="13" text-anchor="middle" fill="#0f172a">prior, value</text>
+<path d="M310,76 L310,56" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<path d="M310,246 L310,286" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 5"/>
+<rect x="255" y="286" width="110" height="46" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="310" y="305.5" font-size="13" text-anchor="middle" fill="#94a3b8">a picture?</text>
+<text x="310" y="322.5" font-size="13" text-anchor="middle" fill="#94a3b8">never asked</text>
+<rect x="500" y="190" width="80" height="56" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.6"/>
+<text x="540" y="223" font-size="14" text-anchor="middle" fill="#0f172a">state 1</text>
+<path d="M540,190 L540,166" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="500" y="130" width="80" height="32" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="540" y="151" font-size="14" text-anchor="middle" fill="#0f172a">3 judge</text>
+<path d="M540,130 L540,108" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="490" y="76" width="100" height="28" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="540" y="95" font-size="13" text-anchor="middle" fill="#0f172a">prior, value</text>
+<path d="M540,76 L540,56" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<path d="M540,246 L540,286" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 5"/>
+<rect x="485" y="286" width="110" height="46" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="540" y="305.5" font-size="13" text-anchor="middle" fill="#94a3b8">a picture?</text>
+<text x="540" y="322.5" font-size="13" text-anchor="middle" fill="#94a3b8">never asked</text>
+<rect x="730" y="190" width="80" height="56" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.6"/>
+<text x="770" y="223" font-size="14" text-anchor="middle" fill="#0f172a">state 2</text>
+<path d="M770,190 L770,166" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="730" y="130" width="80" height="32" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="770" y="151" font-size="14" text-anchor="middle" fill="#0f172a">3 judge</text>
+<path d="M770,130 L770,108" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="720" y="76" width="100" height="28" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="770" y="95" font-size="13" text-anchor="middle" fill="#0f172a">prior, value</text>
+<path d="M770,76 L770,56" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<path d="M770,246 L770,286" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 5"/>
+<rect x="715" y="286" width="110" height="46" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="770" y="305.5" font-size="13" text-anchor="middle" fill="#94a3b8">a picture?</text>
+<text x="770" y="322.5" font-size="13" text-anchor="middle" fill="#94a3b8">never asked</text>
+<path d="M350,218 L381,218" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="385" y="190" width="80" height="56" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="425" y="223" font-size="14" text-anchor="middle" fill="#0f172a">2 step</text>
+<path d="M465,218 L496,218" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<path d="M425,190 L425,108" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="390" y="76" width="70" height="28" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="425" y="95" font-size="13" text-anchor="middle" fill="#0f172a">reward</text>
+<path d="M425,76 L425,56" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="385" y="292" width="80" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="425" y="314" font-size="14" text-anchor="middle" fill="#0f172a">action a</text>
+<path d="M425,292 L425,250" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<path d="M580,218 L611,218" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="615" y="190" width="80" height="56" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="655" y="223" font-size="14" text-anchor="middle" fill="#0f172a">2 step</text>
+<path d="M695,218 L726,218" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<path d="M655,190 L655,108" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="620" y="76" width="70" height="28" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="655" y="95" font-size="13" text-anchor="middle" fill="#0f172a">reward</text>
+<path d="M655,76 L655,56" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="615" y="292" width="80" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="655" y="314" font-size="14" text-anchor="middle" fill="#0f172a">action b</text>
+<path d="M655,292 L655,250" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#g)"/>
+</svg>
