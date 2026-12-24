@@ -249,7 +249,7 @@ Fill in `design.md`. Then put your numbers into `my_design.json`:
 
 Then do the same with `calm`, `restart`, `payment` and `harbour`. All but `harbour` run five times, with other random arrivals. Read the lines like this:
 
-- **lost** is the share of visitors who were refused, or who waited longer than 2 seconds and gave up. Above 1 in 100 the day fails.
+- **lost** is the share of requests that were refused, or that waited longer than 2 seconds, so that the visitor gave up. Above 1 in 100 the day fails.
 - **slowest 1% wait** is about those who were not refused. Far above 2 seconds, your line is too long.
 - **busy** should be near your sum of step 4. If not, find out which of the two is wrong.
 

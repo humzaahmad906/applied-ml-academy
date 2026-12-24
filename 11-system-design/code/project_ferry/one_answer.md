@@ -53,7 +53,7 @@ After a time limit we do not know if the money was taken. Before we ask the buye
 
 ## What would change it
 
-The share of status pages. If less than half of the storm asks for the status, B loses most of its gain: $500 \times 0.0005 + 500 \times 0.010 = 5.25$ machines of work, so 10 machines. We count it in the first storm.
+The share of status pages. If less than half of the storm asks for the status, B loses almost half of its gain: $500 \times 0.0005 + 500 \times 0.010 = 5.25$ machines of work, so 10 machines and not 4. A still needs 18. We count it in the first storm.
 
 ## The sentence for the company
 
