@@ -10,7 +10,7 @@ By the end you will be able to:
 
 **You need:** lessons [1.3](03-text.md) to [1.8](08-files-and-iterators.md). **Time:** about four hours if you write it yourself first, which you should.
 
-The finished code is in [`code/project_script/`](../code/project_script/). It has not been run yet. Try each step yourself before you open it.
+The finished code is in [`code/project_script/`](../code/project_script/). Try each step yourself before you open it.
 
 ## 1. The task
 

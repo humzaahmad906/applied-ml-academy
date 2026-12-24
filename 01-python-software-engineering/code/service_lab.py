@@ -1,4 +1,4 @@
-"""Spendlog behind a web API, for lesson 1.30. The service has not been run yet; only its small functions were tried.
+"""Spendlog behind a web API, for lesson 1.30. The server and the tests were run on Python 3.12, on macOS.
 
 Start the server:   uv run --with "fastapi[standard]" --with pytest code/service_lab.py
 Run the tests:      uv run --with "fastapi[standard]" --with pytest pytest code/service_lab.py

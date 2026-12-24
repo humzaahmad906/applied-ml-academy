@@ -1,4 +1,4 @@
-"""Settings come from the environment and are checked before any work starts. Not run yet."""
+"""Settings come from the environment and are checked before any work starts."""
 
 import pytest
 

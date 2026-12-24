@@ -1,4 +1,4 @@
-"""Spendlog with keys, limits and safe errors, for lesson 1.31. The service has not been run yet; only its small functions were tried.
+"""Spendlog with keys, limits and safe errors, for lesson 1.31. The server and the tests were run on Python 3.12, on macOS.
 
 Make a key:         uv run --with "fastapi[standard]" --with pytest code/protected_service.py key ana write
 Start the server:   SPENDLOG_KEYS="ana:write:<hash>" uv run --with "fastapi[standard]" --with pytest code/protected_service.py

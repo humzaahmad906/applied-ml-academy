@@ -1,4 +1,4 @@
-"""A local server that fails on a fixed plan (lesson 1.29). This script has not been run yet.
+"""A local server that fails on a fixed plan (lesson 1.29). Run on Python 3.12, on macOS.
 
 Start it in one terminal and leave it running. Stop it with Ctrl+C.
 

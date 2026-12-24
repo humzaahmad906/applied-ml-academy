@@ -1,7 +1,7 @@
 """Two versions of Spendlog's API at once, for lesson 1.36.
 
-What was tried: the tests in this file, once, with FastAPI 0.135 and pytest 9.0, through the test
-client. What was not tried: a real server, the newest FastAPI, and max_body_size, which needs 0.164.
+What was tried: the tests in this file, with FastAPI 0.135 and 0.168, and one import against a real
+server. What was not tried: max_body_size, which needs 0.164.
 
 Start the server:   uv run --with "fastapi[standard]" --with pytest code/growing_api.py
 Run the tests:      uv run --with "fastapi[standard]" --with pytest pytest -v code/growing_api.py

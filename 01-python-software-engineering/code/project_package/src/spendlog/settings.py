@@ -1,4 +1,4 @@
-"""Settings of Spendlog, read from the environment and checked at the start. Not run yet."""
+"""Settings of Spendlog, read from the environment and checked at the start."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field

@@ -1,4 +1,4 @@
-"""Spendlog core: read spending lines and add them up. Not run yet on a real file, only on toy lines.
+"""Spendlog core: read spending lines and add them up. Run on Python 3.12, on macOS.
 
 One entry per line: date, category, amount and, if you like, a note.
 

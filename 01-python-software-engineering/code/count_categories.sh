@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lesson 1.13. This script has not been run yet as a whole; each command in it was tried alone.
+# Lesson 1.13. Run on macOS.
 # Count the entries per category in a spending file, largest count first.
 # Usage: bash count_categories.sh spending.csv
 set -euo pipefail

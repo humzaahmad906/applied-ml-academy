@@ -1,4 +1,4 @@
-"""The spendlog command. Not run yet.
+"""The spendlog command.
 
 spendlog spending.csv
 spendlog spending.csv --month 2026-03

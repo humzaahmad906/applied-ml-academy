@@ -1,4 +1,4 @@
-"""Tests for spendlog_core.py. Not run yet with pytest 9.2, the version the lesson names.
+"""Tests for spendlog_core.py. Run on Python 3.12, on macOS.
 
     uv run --with pytest pytest code/test_spendlog_core.py
 

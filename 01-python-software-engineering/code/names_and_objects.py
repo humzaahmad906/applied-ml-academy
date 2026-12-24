@@ -1,4 +1,4 @@
-"""Lesson 1.2: names, objects and numbers. This script has not been run yet.
+"""Lesson 1.2: names, objects and numbers. Run on Python 3.12, on macOS.
 
 Run it from the course folder:  uv run code/names_and_objects.py
 Work out each line by hand first, then compare.

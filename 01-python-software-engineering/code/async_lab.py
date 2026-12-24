@@ -1,4 +1,4 @@
-"""Waiting, computing and streaming, for lesson 1.33. The server lab has not been run yet; only the small functions were tried.
+"""Waiting, computing and streaming, for lesson 1.33. All four parts were run on Python 3.12, on macOS.
 
     uv run --with "fastapi[standard]" code/async_lab.py loop     the toy event loop, on a pretend clock
     uv run --with "fastapi[standard]" code/async_lab.py waits    real waits, one after the other and together

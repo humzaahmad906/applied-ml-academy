@@ -1,7 +1,7 @@
 """Change old code safely (lesson 1.37). Standard library only, no network.
 
 What was tried: every part and the tests, with plain Python 3.13 and on the made-up files of this
-script, and "spots" on one real repository. What was not tried: the uv commands below.
+script, and "spots" on one real repository. The uv commands below were run too, on macOS.
 
 Run from the course folder:
 

@@ -1,4 +1,4 @@
-"""Spendlog, the script (project 1.9). It has not been run yet.
+"""Spendlog, the script (project 1.9). Run on Python 3.12, on macOS.
 
     uv run code/project_script/spendlog.py spending.csv
     uv run code/project_script/spendlog.py spending.csv --month 2026-03

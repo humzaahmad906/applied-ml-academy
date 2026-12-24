@@ -1,4 +1,4 @@
-"""Say which Python, which environment and which file an import uses. Not run yet in the lesson's lab project.
+"""Say which Python, which environment and which file an import uses. Run on Python 3.12, on macOS, but not in the lesson's lab project.
 
     uv run python code/where_is_it.py json rich money_text
 

@@ -1,4 +1,4 @@
-"""Lesson 1.3: text, code points, bytes. This script has not been run yet.
+"""Lesson 1.3: text, code points, bytes. Run on Python 3.12, on macOS.
 
 Run it from the course folder:  uv run code/text_lab.py
 """

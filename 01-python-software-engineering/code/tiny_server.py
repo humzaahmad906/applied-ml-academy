@@ -1,4 +1,4 @@
-"""One-request HTTP server on a plain socket (lesson 1.28). This script has not been run yet.
+"""One-request HTTP server on a plain socket (lesson 1.28). Run on Python 3.12, on macOS.
 
 For learning only. It answers one connection at a time, on your own machine, and then stops.
 
