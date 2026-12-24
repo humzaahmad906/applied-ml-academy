@@ -100,7 +100,7 @@ How many pixels do you need? Shrink a few sharp photos step by step, until *you*
 | A second camera, only for details | a second thing that gets dirty, moves and fails |
 | Cut the picture into **tiles** | one run for each tile, and boxes to join |
 
-For tiles, count first. A picture of 1920 x 1080 in squares of 640 needs 3 across and, since $1080/640 = 1.7$, 2 down. That is six runs in place of one. The tiles should overlap by at least the size of the thing you look for, or a button on a cut is two half buttons. NMS (5.22) removes the copies in the overlap.
+For tiles, count first. A picture of 1920 x 1080 in squares of 640 needs 3 across and, since $1080/640 = 1.7$, 2 down. That is six runs in place of one. But the 3 across only touch, and a button on a cut is two half buttons. So let the tiles overlap by at least the size of the thing you look for. Then you need 4 across, which makes eight runs. NMS (5.22) removes the copies in the overlap.
 
 ## 4. The time budget
 
