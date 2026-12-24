@@ -166,7 +166,9 @@ def decode(ids, vocab):
 
 The chunks cover the text with no gaps, so `decode(encode(text)) == text` for any text. That is the **round trip**, and the lab checks it on the whole validation file.
 
-## 7. Training fast
+## 7. Training fast (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 The simple loop counts every pair again after each merge. For 3,839 merges over 100 MB, that is far too slow. Two ideas fix it.
 
@@ -257,7 +259,7 @@ This shows the bytes of each token. `get_encoding` downloads the vocabulary on f
 ## 10. The lab
 
 ```bash
-pip install regex
+uv pip install regex
 ```
 
 > Run it yourself: `python code/tokenizer_lab.py data/TinyStories-train.txt data/TinyStories-valid.txt`
@@ -286,7 +288,9 @@ It trains on the first 100 MB of the training file (change it with `--train-mb`)
 
 **The tokenizer is frozen.** Once a model is trained, its embedding rows and output scores are tied to these exact ids. You cannot add a better tokenizer later without training at least those layers again, and usually much more. Two models with different tokenizers cannot share a draft model for speculative decoding (lesson 6.30) without extra work. So choose the tokenizer as carefully as the model.
 
-## 12. Other ways to cut, and models that do not cut
+## 12. Other ways to cut, and models that do not cut (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Byte-level BPE is the common choice for large models. You will meet two others.
 
@@ -330,7 +334,7 @@ Consider such a model for noisy text, or for languages your tokenizer cuts badly
 
 **5. The trap of special tokens.** Write a test that encodes a user message containing `<|endoftext|>` and shows that it becomes the real marker. Then add an `allowed_special` argument, like `tiktoken`'s, that raises an error unless the caller allows it.
 
-**6. Harder: check the fast trainer.** Write a slow trainer that recounts every pair after each merge. Train both on 1 MB of stories with 300 merges and assert the merge lists are equal. Then delete the `continue` line. Does the test fail? (Answer: no. For an unchanged chunk the subtraction and addition cancel, so that line only saves work.)
+**6. Harder: check the fast trainer (optional, section 7).** Write a slow trainer that recounts every pair after each merge. Train both on 1 MB of stories with 300 merges and assert the merge lists are equal. Then delete the `continue` line. Does the test fail? (Answer: no. For an unchanged chunk the subtraction and addition cancel, so that line only saves work.)
 
 ## Check yourself
 
@@ -359,7 +363,7 @@ So that merges never cross word or punctuation edges. Otherwise the vocabulary f
 - Text is cut into chunks by a pattern first, and special tokens are cut out before that, so merges never cross words or stories.
 - Compression and fertility measure a tokenizer. A bigger vocabulary means shorter sequences but a bigger embedding: 1,048,576 parameters, 18% of our model.
 - Glitch tokens, uneven numbers and expensive languages all come from the tokenizer, and the tokenizer is frozen once the model is trained.
-- WordPiece merges letters that belong together, Unigram deletes pieces it can miss, and byte models group bytes into patches inside the network.
+- (Optional, section 12.) WordPiece merges letters that belong together, Unigram deletes pieces it can miss, and byte models group bytes into patches inside the network.
 
 **Next: [6.4 From Counts to a Trained Model](04-neural-next-token.md).** We replace the count table with numbers that are learned by gradient descent, and see that it lands on the same answer before it can do better.
 
