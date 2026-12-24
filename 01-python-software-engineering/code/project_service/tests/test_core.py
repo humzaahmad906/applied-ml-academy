@@ -1,4 +1,4 @@
-"""The rules, tested one function at a time. Not run yet inside this package."""
+"""The rules, tested one function at a time."""
 
 from datetime import date
 from pathlib import Path

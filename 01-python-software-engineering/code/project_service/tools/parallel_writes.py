@@ -1,4 +1,4 @@
-"""Acceptance test 14: 20 writes at the same moment against a running service. Not run yet.
+"""Acceptance test 14: 20 writes at the same moment against a running service.
 
 Start the service on a COPY of your data file, because this adds 20 entries. Then:
 

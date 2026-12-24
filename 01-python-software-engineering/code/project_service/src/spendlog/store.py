@@ -1,4 +1,4 @@
-"""The data file, shared by many requests in one process. Not run yet."""
+"""The data file, shared by many requests in one process."""
 
 import threading
 from collections.abc import Iterator

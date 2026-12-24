@@ -1,4 +1,4 @@
-"""Call the Spendlog service and survive its bad moments. Not run yet."""
+"""Call the Spendlog service and survive its bad moments."""
 
 import random
 import time

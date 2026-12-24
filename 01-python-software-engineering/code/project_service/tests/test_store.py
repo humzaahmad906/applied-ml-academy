@@ -1,4 +1,4 @@
-"""The lock and the idempotency keys, without any web code. Not run yet."""
+"""The lock and the idempotency keys, without any web code."""
 
 import threading
 from collections.abc import Callable

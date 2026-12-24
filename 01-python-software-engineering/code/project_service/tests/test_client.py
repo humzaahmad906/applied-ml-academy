@@ -1,4 +1,4 @@
-"""The client against the real app, over a pretend network that loses replies. Not run yet."""
+"""The client against the real app, over a pretend network that loses replies."""
 
 import hashlib
 from collections.abc import Iterator

@@ -1,13 +1,15 @@
-"""The service, tested through its routes. Not run yet."""
+"""The service, tested through its routes, with both stores. No test asks which store it has."""
 
 import hashlib
 import logging
+import sqlite3
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
+from spendlog.db_store import move
 from spendlog.service import create_app
 from spendlog.settings import ServiceSettings, Settings
 
@@ -31,10 +33,16 @@ def data_file(tmp_path: Path) -> Path:
     return path
 
 
-@pytest.fixture
-def settings(data_file: Path) -> ServiceSettings:
+@pytest.fixture(params=["file", "sqlite"])
+def settings(request: pytest.FixtureRequest, data_file: Path) -> ServiceSettings:
+    """Every test that uses this runs twice, once for each store."""
+    if request.param == "sqlite":
+        database = data_file.with_name("spendlog.db")
+        move(data_file, database)
+        data_file = database
     key_hash = hashlib.sha256(KEY.encode("utf-8")).hexdigest()
-    return ServiceSettings(data_file, key_hash, Settings(limits={"food": 4000, "fun": 1500}))
+    common = Settings(limits={"food": 4000, "fun": 1500})
+    return ServiceSettings(data_file, key_hash, common, request.param)
 
 
 @pytest.fixture
@@ -45,6 +53,11 @@ def client(settings: ServiceSettings) -> Iterator[TestClient]:
 
 def with_key(**more: str) -> dict[str, str]:
     return {"X-API-Key": KEY, **more}
+
+
+def stored(client: TestClient) -> str:
+    """Everything that the service holds, as CSV."""
+    return client.get("/export").text
 
 
 def test_health(client: TestClient) -> None:
@@ -75,19 +88,19 @@ def test_bad_queries(client: TestClient, query: dict) -> None:
     assert client.get("/entries", params=query).status_code == 422
 
 
-def test_a_write_needs_the_key(client: TestClient, data_file: Path) -> None:
+def test_a_write_needs_the_key(client: TestClient) -> None:
     missing = client.post("/entries", json=GOOD)
     wrong = client.post("/entries", json=GOOD, headers={"X-API-Key": "wrong"})
     assert missing.status_code == wrong.status_code == 401
     assert missing.json() == wrong.json()
-    assert data_file.read_text(encoding="utf-8") == EIGHT_LINES
+    assert stored(client) == EIGHT_LINES
 
 
-def test_a_write_adds_one_line(client: TestClient, data_file: Path) -> None:
+def test_a_write_adds_one_line(client: TestClient) -> None:
     response = client.post("/entries", json=GOOD, headers=with_key())
     assert response.status_code == 201
     assert response.json() == GOOD | {"category": "food", "amount": "3.00"}
-    assert data_file.read_text(encoding="utf-8") == EIGHT_LINES + "2026-03-21,food,3.00,tea\n"
+    assert stored(client) == EIGHT_LINES + "2026-03-21,food,3.00,tea\n"
 
 
 @pytest.mark.parametrize(
@@ -104,31 +117,32 @@ def test_a_write_adds_one_line(client: TestClient, data_file: Path) -> None:
         {"ammount": "3"},
     ],
 )
-def test_a_bad_entry_is_not_stored(client: TestClient, data_file: Path, change: dict) -> None:
+def test_a_bad_entry_is_not_stored(client: TestClient, change: dict) -> None:
     response = client.post("/entries", json=GOOD | change, headers=with_key())
     assert response.status_code == 422
-    assert data_file.read_text(encoding="utf-8") == EIGHT_LINES
+    assert stored(client) == EIGHT_LINES
 
 
-def test_the_same_request_twice_stores_one_entry(client: TestClient, data_file: Path) -> None:
+def test_the_same_request_twice_stores_one_entry(client: TestClient) -> None:
     headers = with_key(**{"Idempotency-Key": "k1"})
     first = client.post("/entries", json=GOOD, headers=headers)
     second = client.post("/entries", json=GOOD, headers=headers)
     assert (first.status_code, first.json()) == (second.status_code, second.json())
     other = client.post("/entries", json=GOOD | {"amount": "4"}, headers=headers)
     assert other.status_code == 422
-    assert data_file.read_text(encoding="utf-8").count("tea") == 1
+    assert stored(client).count("tea") == 1
 
 
-def test_export_is_the_file(client: TestClient) -> None:
+def test_export_is_the_file(client: TestClient, data_file: Path) -> None:
     response = client.get("/export")
     assert response.headers["content-type"].startswith("text/csv")
-    assert response.text == EIGHT_LINES
+    assert response.content == data_file.read_bytes()
 
 
 def test_a_broken_file_stops_the_start(settings: ServiceSettings) -> None:
     settings.data_file.write_text("not an entry\n", encoding="utf-8")
-    with pytest.raises(ValueError, match="line 1"), TestClient(create_app(settings)):
+    refused = (ValueError, sqlite3.DatabaseError)
+    with pytest.raises(refused, match="line 1|not a database"), TestClient(create_app(settings)):
         pass
 
 
@@ -137,7 +151,7 @@ def test_an_unexpected_error_tells_nothing(settings: ServiceSettings) -> None:
         settings.data_file.write_text("not an entry\n", encoding="utf-8")
         response = client.get("/totals")
     assert response.status_code == 500
-    assert "spending.csv" not in response.text
+    assert settings.data_file.name not in response.text
 
 
 def test_logs_hold_no_key_and_no_note(

@@ -1,4 +1,4 @@
-"""What the command does, seen from outside. Written before the script was split up. Not run yet."""
+"""What the command does, seen from outside. Written before the script was split up."""
 
 from pathlib import Path
 

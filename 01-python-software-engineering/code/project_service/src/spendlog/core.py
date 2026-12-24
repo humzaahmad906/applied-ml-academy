@@ -1,4 +1,4 @@
-"""The rules of Spendlog: entries, amounts and sums. Not run yet as part of this package.
+"""The rules of Spendlog: entries, amounts and sums.
 
 One entry per line: date, category, amount and, if you like, a note.
 

@@ -1,4 +1,4 @@
-"""Settings of Spendlog, read from the environment and checked at the start. Not run yet."""
+"""Settings of Spendlog, read from the environment and checked at the start."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
@@ -6,6 +6,7 @@ from pathlib import Path
 
 from spendlog.core import parse_amount
 
+STORES = ("file", "sqlite")
 LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")
 
 
@@ -56,6 +57,7 @@ class ServiceSettings:
     data_file: Path
     key_hash: str = field(repr=False)
     common: Settings = field(default_factory=Settings)
+    store: str = "file"
 
     @classmethod
     def from_env(
@@ -68,4 +70,7 @@ class ServiceSettings:
         key_hash = raw.get("SPENDLOG_KEY_HASH", "").lower()
         if len(key_hash) != 64 or not set(key_hash) <= set("0123456789abcdef"):
             raise ValueError("SPENDLOG_KEY_HASH must be the SHA-256 of the key, 64 hex digits")
-        return cls(Path(data_file), key_hash, Settings.from_env(raw))
+        store = raw.get("SPENDLOG_STORE", "file").lower()
+        if store not in STORES:
+            raise ValueError(f"SPENDLOG_STORE must be one of {', '.join(STORES)}")
+        return cls(Path(data_file), key_hash, Settings.from_env(raw), store)

@@ -1,17 +1,18 @@
 # 1.34 Project 4: Spendlog, the Service
 
-Spendlog runs on your laptop, and so does its file. Now two people want to add purchases, one of them from a phone script with a bad connection. In this project you put the package from [lesson 1.24](24-project-spendlog-package.md) behind a web API. You make three promises: no write is lost, no write is stored twice while the service runs, and strangers cannot write.
+Spendlog runs on your laptop, and so does its file. Now two people want to add purchases, one of them from a phone script with a bad connection. In this project you put the package from [lesson 1.24](24-project-spendlog-package.md) behind a web API. You make three promises: no write is lost, no write is stored twice, not even after a restart, and strangers cannot write.
 
 By the end you will be able to:
 
 - put a web service around a package without touching its rules
 - share one file between many requests, and say where that stops working
 - make a write safe to repeat
+- swap the file for a database without touching a route
 - hand over a service with tests, checks, and an honest list of its limits
 
-**You need:** lesson 1.24 and lessons [1.28](28-how-a-request-travels.md) to [1.33](33-async-and-streaming.md). **Time:** two to three days.
+**You need:** lesson [1.24](24-project-spendlog-package.md) and lessons [1.28](28-how-a-request-travels.md) to [1.33](33-async-and-streaming.md). **Time:** three to four days.
 
-The finished service is in [`code/project_service/`](../code/project_service/). It has not been run yet.
+The finished service is in [`code/project_service/`](../code/project_service/).
 
 ## 1. The task
 
@@ -29,11 +30,13 @@ The command `spendlog spending.csv` must still work as before. The service gets 
 - `service.py` holds the routes. It never opens the file itself.
 - `client.py` calls the service from another program.
 
+In the last pull request a fourth one, `db_store.py`, takes the place of `store.py`.
+
 Reading needs no key because the service listens only on `127.0.0.1`, your own machine. What people spend is private, so before anyone else can reach it, extension 1 is not optional.
 
 ## 2. The pass mark, fixed now
 
-Fifteen acceptance tests, in words. Start each one from the eight lines in `spending.csv`.
+Seventeen acceptance tests, in words. Start each one from the eight lines in `spending.csv`.
 
 | # | Do this | Right behaviour |
 |---|---|---|
@@ -52,8 +55,10 @@ Fifteen acceptance tests, in words. Start each one from the eight lines in `spen
 | 13 | A client whose first two replies get lost | One entry stored |
 | 14 | 20 writes at the same moment | 20 entries, none lost, none twice |
 | 15 | Search the history and the logs | No key and no note anywhere |
+| 16 | With the database: `POST` with a key, stop the service, start it, the same `POST` again | One entry stored |
+| 17 | With the database and `--workers 2`: 20 writes at the same moment | 20 entries, none lost, none twice |
 
-## 3. Five pull requests
+## 3. Six pull requests
 
 Each one has its own tests and leaves `main` working.
 
@@ -113,9 +118,9 @@ If the key comes back with a *different* entry, the client has a bug. We answer 
 
 `append_entry` also checks before it writes: if you typed the last line by hand without pressing Enter, it adds a line end first. Reading takes the lock too, so nobody sees half a line.
 
-**One process only.** The lock and the dict `_done` live in the memory of one process. Start two, and each has its own. The table above then happens again, between processes. So we start with `--workers 1`. Write it out, because uvicorn otherwise reads the number from the variable `WEB_CONCURRENCY` if it is set.
+**One process only.** The lock and the dict `_done` live in the memory of one process. Start two, and each has its own. The table above then happens again, between processes. So we start with `--workers 1`. Write it out, because uvicorn otherwise reads the number from the variable `WEB_CONCURRENCY` if it is set. Pull request 6 removes this limit.
 
-The memory is also gone after a restart. If the service stores an entry and restarts before the client has its answer, the repeated request is stored again. The README should say so. A database can store the entry and the key in one step that happens completely or not at all: lesson 3.6 (Changing data safely).
+The memory is also gone after a restart. If the service stores an entry and restarts before the client has its answer, the repeated request is stored again. The README should say so. A database can store the entry and the key in one step that happens completely or not at all. That is pull request 6.
 
 **The body.** `EntryIn` is the model from [lesson 1.30](30-fastapi-and-validation.md) with exercise 3 solved. Without that, Pydantic would read the day `0` as 1 January 1970 and we would store it.
 
@@ -152,6 +157,34 @@ Then try your gate, as in 1.24: remove the line `with self._lock:` from `add` on
 Maybe not every time. Threads collide only if they are switched at the wrong moment. A green test with 20 threads is weak evidence that a lock is right. A red one is strong evidence that it is wrong. So the lock needs an argument, such as the table above, and not only a test.
 </details>
 
+### Pull request 6: the store moves into a database
+
+Why only now? The package already had a file, and the command reads it. So we first made the service work with what there was. Now we change one thing, and the tests tell us whether a route noticed. At work it often goes the same way.
+
+**The same four methods.** `db_store.py` has a class `DbStore` with `open`, `snapshot`, `add` and `export`, and it raises the same `KeyReused`. Inside is what [lesson 1.32](32-a-service-with-a-database.md) taught: a connection for each call, `BEGIN IMMEDIATE` before the check, the entry and its key in one transaction, and `user_version` for the tables. There is no lock and no dict.
+
+**One setting chooses.** `SPENDLOG_STORE` is `file`, the default, or `sqlite`. `SPENDLOG_DATA_FILE` then names the database. In `service.py`, only the import and the line that makes the store change.
+
+**The same tests, twice.** Give the fixture `settings` two parameters, and every test of a route runs once for each store. Until now some of these tests read the CSV file. Let them ask `GET /export` instead, which works for both. If a test of a route must know which store it has, the border between the modules is in the wrong place.
+
+**Move the data.** Stop the service first, so that nobody writes during the move:
+
+> Run it yourself: `uv run python -m spendlog.db_store data/spending.csv data/spendlog.db`
+
+It shows the rows and cents of both sides, and ends with 1 if they differ in any day or category. For our file, both sides must say 8 and 13000. Keep the CSV file. It is your way back.
+
+**The export must give the same bytes.** Write it with the `csv` module and `lineterminator="\n"`, because the module otherwise ends each line with two characters. Lines that you typed by hand may change their form: `3` becomes `3.00`. `DbStore` notes the highest id at the start, where the file store notes the length. It then opens a new connection for each piece, because the server may ask for the next piece from another thread.
+
+Now start with `--workers 2` and do tests 16 and 17.
+
+**A question to end with.** Which of your tests would still be green if `add` wrote the entry and the key in two transactions?
+
+<details>
+<summary>Think first, then read</summary>
+
+All of them, except one that stops between the two writes. So write that one. In the finished service, the test puts a trigger on the table `request_key`, a rule in the database that refuses every new row. Then it checks that the entry is not there either.
+</details>
+
 ## 4. Run it and hand it in
 
 > Run it yourself: `uv run pytest`, then start the service as the README says, and in a second terminal `SPENDLOG_KEY=<your key> uv run python tools/parallel_writes.py`
@@ -174,17 +207,18 @@ Fill it in from a fresh clone.
 | 13. Lost replies | | |
 | 14. Parallel writes | | |
 | 15. No secrets | | |
+| 16 and 17. Restart and two processes | | |
 | Known limits, in your own words | | |
 
 ### Grading guide
 
 | Part | Points | Full points when |
 |---|---|---|
-| Acceptance tests | 45 | 3 points for each of the 15, with evidence |
+| Acceptance tests | 51 | 3 points for each of the 17, with evidence |
 | Boundaries | 15 | `core.py` imports nothing from the web, and `service.py` never opens the file |
 | Tests | 15 | Each refusal has a test that also checks that the file is unchanged |
-| History | 10 | Five pull requests, each with a reason in the description |
-| Honesty | 15 | The README names what is lost at a restart, why there is one process, and who can read |
+| History | 10 | Six pull requests, each with a reason in the description |
+| Honesty | 9 | The README names what each store loses at a restart, which one needs a single process, and who can read |
 
 A loss in test 14 or a key in the history fails the project, whatever the sum says.
 
@@ -212,7 +246,7 @@ Ten times more people make **a hundred times** more work, because there are ten 
 4. **One process.** A second one would help with the queue, but our lock and our keys do not work across two.
 5. **One disk.** If it dies, everything is gone. This is true today as well.
 
-Numbers 2, 3 and 4 all point to the same tool. A database reads only the rows it needs and lets several processes share data safely. Swap `store.py` for one that uses a database, and the routes stay as they are.
+Pull request 6 repairs numbers 3 and 4. Number 2 is still open: `snapshot` loads every row, from a file or from a table. Lesson [1.38](../advanced/38-making-a-slow-service-fast.md) measures that and repairs it.
 
 ## 6. Extensions
 
@@ -261,9 +295,9 @@ Then 12 clients give up. The limit did its job and the clients did theirs, but t
 
 **3. An id for the 500.** When a route fails with an unexpected error, the answer has no `X-Request-ID`, just when a user needs it most. Add it. *Hint:* the middleware sees the exception pass by. Return a plain 500 that contains the id and nothing about the error, and log the error with `logger.exception`.
 
-**4. Survive a restart.** Make a repeated request safe even if the service restarted in between. *Hint:* the key must be on disk, in the same append as the entry. Two files cannot be written in one step. What does that do to the file format, and to the command?
+**4. Keys do not live for ever.** The table of keys grows by one row for each write that carries a key. Decide how long a key must be remembered, and delete the older ones. *Hint:* the client gives up after four tries, so minutes are enough for it. And a phone that was switched off for a night? You need a new column, so you need a new migration.
 
-**5. Totals in memory.** Keep the totals up to date, so that `GET /totals` does not read the file. *Hint:* update them inside the same lock as the append. What happens when someone edits the file by hand while the service runs?
+**5. Totals in memory.** With the file store, keep the totals up to date, so that `GET /totals` does not read the file. *Hint:* update them inside the same lock as the append. What happens when someone edits the file by hand while the service runs?
 
 ## Check yourself
 
@@ -276,11 +310,11 @@ No. It promises only that the process answers. The file may hold a bad line. Res
 ## Summary
 
 - The rules did not change. The service, the command and the client all use the same `core.py`.
-- A check followed by a write must be one step. A lock does that inside one process, and nowhere else.
+- A check followed by a write must be one step. A lock does that inside one process. A transaction does it for every process that uses the database.
 - A lost reply looks like a failure and is not one. One key for all tries makes the repeat harmless.
 - Look for work that grows with users *and* with data.
 
-This is the end of course 1. **Next:** course 2, Maths for ML, starts from vectors. When the single file begins to hurt, go to lesson 3.2 (Tables, keys and first queries).
+**Next: [1.35 Design Before Code: Where the Lines Go](../advanced/35-design-before-code.md).** You can now build, test, protect and run a small service, and say where it stops working. This is the end of Intermediate. You may stop here, or go on to Advanced, where the request is vague, the code is old, and other people depend on what you change.
 
 ## Further reading
 

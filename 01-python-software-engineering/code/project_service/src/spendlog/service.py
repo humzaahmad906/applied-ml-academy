@@ -1,4 +1,4 @@
-"""Spendlog behind a web API. Not run yet.
+"""Spendlog behind a web API.
 
 uv run --env-file .env uvicorn --factory spendlog.service:app_from_env --workers 1 --no-access-log
 """
@@ -30,6 +30,7 @@ from spendlog.core import (
     parse_amount,
     totals,
 )
+from spendlog.db_store import DbStore
 from spendlog.settings import ServiceSettings
 from spendlog.store import KeyReused, Store
 
@@ -100,7 +101,7 @@ key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
 
 def create_app(settings: ServiceSettings) -> FastAPI:
     """Build the service. Nothing touches the disk before the lifespan starts."""
-    store = Store(settings.data_file)
+    store = (DbStore if settings.store == "sqlite" else Store)(settings.data_file)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
