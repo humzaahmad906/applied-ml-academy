@@ -12,12 +12,12 @@ A **VLM** (vision language model) is a model that takes pictures and text, and w
 - explain why small print gets lost, and which setting to change
 - describe the stages in which these models are trained
 
-**You need:** lesson 7.22, and a rough idea of how a transformer works. **Time:** about 2.5 hours with the lab.
+**You need:** lesson 7.22, and a rough idea of how a transformer works: lessons [6.3](../../06-llms-from-scratch/beginner/03-bpe-tokenizer.md) (tokens) and [6.6](../../06-llms-from-scratch/beginner/06-attention-by-hand.md) (attention) are enough. **Time:** about 2.5 hours with the lab.
 
 The lab is [`code/vlm_parts_lab.py`](../code/vlm_parts_lab.py). It has not been run yet, so this lesson contains no measured results. Every shape and count below is computed from the model's published files, not printed from a run.
 
 ```bash
-pip install torch torchvision transformers pillow numpy
+uv pip install torch torchvision transformers pillow numpy
 python code/vlm_parts_lab.py plan      # token counts, no model needed
 python code/vlm_parts_lab.py shapes    # the shape at every step, downloads about 0.5 GB
 ```
@@ -217,7 +217,7 @@ In this design the vision encoder and the language model already exist. Only the
 
 **Stage 2: learn to follow instructions.** Unfreeze more parts and train on questions and answers about pictures: documents, charts, photos. LLaVA trained the projector and the language model here, and kept the encoder frozen all the way.
 
-Some models add stages. The [Idefics3 paper](https://arxiv.org/abs/2408.12637) (table 3) used three before the instruction stage. The original parts were frozen in the first, and later stages trained them through DoRA, a variant of LoRA (lesson 7.30). The largest picture size grew from 364 to 1,820 pixels on a side, because small pictures are cheaper to start with.
+Some models add stages. The [Idefics3 paper](https://arxiv.org/abs/2408.12637) (table 3) used three before the instruction stage. The original parts were frozen in the first, and later stages trained them through DoRA, a cheaper way to train a large model (a variant of LoRA, lesson 7.30). The largest picture size grew from 364 to 1,820 pixels on a side, because small pictures are cheaper to start with.
 
 **What is the loss?** The same as for any language model: guess the next token, scored with cross-entropy. Only the text answer is scored. The gradient passes back through the language model into the projector, and into the encoder if it is not frozen. So if a caption can be guessed without looking, there is little reason for the picture side to improve. It is the rule from lesson 7.7: a model learns only what its task forces it to learn.
 
