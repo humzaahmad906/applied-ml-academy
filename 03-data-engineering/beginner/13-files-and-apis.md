@@ -83,6 +83,8 @@ while page <= pages:
     page += 1
 ```
 
+Two small things: `|` joins two dicts, and `{page:04d}` writes 1 as `0001`.
+
 After the loop comes the comparison from section 2. Only if it holds does the program write the manifest. That makes the manifest a promise: **if it is there, everything else is there too.** `is_complete(folder)` checks this promise. The manifest must exist, and the pages in the folder must be exactly the ones it names, with the same checksums.
 
 Nobody edits raw files. If a price in one is wrong, correct it in the code that reads the file. The raw file is your proof of what the sender said. If you fetch the same day again, `fetch_orders` replaces the whole folder. If you want to keep both answers, give the second one a folder of its own.
