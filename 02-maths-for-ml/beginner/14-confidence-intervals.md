@@ -162,7 +162,7 @@ By 100 values the difference hardly matters. And with five values, the promise l
 
 ## 5. The bootstrap
 
-Now you need a range for the median, or for a search score such as nDCG. There may be no simple formula.
+Now you need a range for the median, or for a score that rates a list of search results, such as nDCG. There may be no simple formula.
 
 In 1979 Bradley Efron described a way around this. We would like to draw new test sets from the world and watch the score change. We cannot. But our sample is the best picture of the world that we have. So **draw new samples from the sample**:
 

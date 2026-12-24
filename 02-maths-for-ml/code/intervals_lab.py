@@ -1,4 +1,4 @@
-"""Not run yet. Ranges around a score: Wilson, t and bootstrap, with their coverage (lesson 2.14).
+"""Run on 24 December 2026: all checks passed. Ranges around a score: Wilson, t and bootstrap, with their coverage (lesson 2.14).
 
 python code/intervals_lab.py
 """
