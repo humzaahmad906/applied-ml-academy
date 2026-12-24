@@ -9,7 +9,7 @@ By the end you will be able to:
 - read a refusal and say which of the three walls you hit
 - read a machine's name, and check its GPU memory and network before you pay
 - choose between on-demand, spot, a reservation and scheduled capacity
-- work out how often a job on a spot machine should save its state
+- work out how often a job on a spot machine should save its state (optional)
 - rent one small machine safely, delete it, and find what still bills
 
 **You need:** lessons 9.2 to 9.4. The lab uses the AWS command line. **Time:** about 2 hours with the lab.
@@ -59,7 +59,9 @@ Ask in this order:
 
 **Price per hour is not price per job.** Suppose a job takes 40 hours on the L4 and 5 hours on the single H100 (invented times). The costs are $40 \times 0.8048 = 32.19$ and $5 \times 6.88 = 34.40$ dollars. The machine that is 8.5 times dearer per hour costs 7% more per job. Measure a few hundred steps on both before you choose.
 
-### Chips that are not GPUs
+### Chips that are not GPUs (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Two clouds also rent their own chips for models: **TPUs** on Google Cloud, **Trainium** and **Inferentia** on AWS. The memory and price questions stay the same, but one comes first: **does my code run there?** A program written for NVIDIA's CUDA does not start on them.
 
@@ -143,7 +145,9 @@ The same sum for other intervals:
 
 Now the money. At an example price of \$4.00 per hour on demand and \$1.20 on spot, the on-demand job costs $10 \times 4 = 40$ dollars. The spot job with 30-minute saves costs $745 / 60 \times 1.20 = 14.90$ dollars. That is 2.4 hours more and 63% less.
 
-### The best interval
+### The best interval (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Let $C$ be the time for one save, $T$ the time between saves, and $M$ the average time between interruptions. For every minute of work:
 
@@ -164,7 +168,9 @@ The bottom is flat: at 22 minutes our sum gives 739.5 minutes, against 745 at 30
 
 The restart time is missing because it does not change the best $T$. It still costs you. If a huge image makes each restart slow, fix the image (lesson 9.6).
 
-### And without any checkpoints?
+### And without any checkpoints? (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Now a stop throws away everything. The job ends only if one stretch of 10 hours passes without a stop. If stops arrive at random, on average every 2 hours, the chance of that is
 
@@ -208,7 +214,9 @@ Know three limits:
 - **It replaces, it does not resume.** The new worker must find its checkpoint or the next message in the queue ([9.16](../intermediate/16-queues-and-functions.md)). For one training run over many machines, see [9.22](../intermediate/22-batch-and-training.md).
 - **It also "repairs" your clean-up.** Terminate one machine by hand, and the group starts a new one that bills. Delete the group itself: `aws autoscaling delete-auto-scaling-group --auto-scaling-group-name NAME --force-delete` removes its machines too.
 
-## 6. The code
+## 6. The code (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 The hand sum assumes exactly 5 stops. Real stops are random, and a longer run meets more of them. This is the core of the simulation:
 
@@ -277,6 +285,8 @@ The weak point is `--mean-gap`. Nobody can promise it. Azure shows [eviction rat
 **What "stopped" means.** On AWS, a stopped machine costs nothing for computing. On Azure, a machine that was shut down from inside is [*Stopped* and still billed](https://learn.microsoft.com/en-us/azure/virtual-machines/states-billing). Only *Deallocated* ends the charge.
 
 ## 8. Lab: one small machine, with nothing left behind
+
+> **No cloud account?** Read steps 1 to 4. After each step, write down what still bills, and compare with the table below. In Project 2 you run a server on your own computer, for free. Nothing later needs this machine.
 
 ### What this can cost
 
@@ -428,9 +438,9 @@ The trap: the default network of a project may already have a rule that opens SS
 
 **1. Quota.** Your G quota is 64 vCPUs. A `g6.xlarge` has 4 vCPUs and one GPU. A `g6.48xlarge` has 192 and eight. How many GPUs can you get? (Answer: 16, from sixteen `g6.xlarge`. The large type does not fit at all.)
 
-**2. A slower save.** A save takes 8 minutes, and a stop comes every 4 hours on average. What does Young's rule say? (Answer: $\sqrt{2 \times 8 \times 240} = 62$ minutes.)
+**2. A slower save (optional, section 5).** A save takes 8 minutes, and a stop comes every 4 hours on average. What does Young's rule say? (Answer: $\sqrt{2 \times 8 \times 240} = 62$ minutes.)
 
-**3. Harder.** Add a two-minute warning to `simulate`: if the save fits into the warning, only the restart is lost. Compare it with saving on a clock alone. (Answer: put this first in the `else` branch. `begun = clock + starting; warned = next_stop - 2`, then `if save <= 2 and warned > begun: done += min(piece, warned - begun)`. With a 2-minute save, long intervals no longer hurt. With an 8-minute save, nothing changes.)
+**3. Harder (optional, section 6).** Add a two-minute warning to `simulate`: if the save fits into the warning, only the restart is lost. Compare it with saving on a clock alone. (Answer: put this first in the `else` branch. `begun = clock + starting; warned = next_stop - 2`, then `if save <= 2 and warned > begun: done += min(piece, warned - begun)`. With a 2-minute save, long intervals no longer hurt. With an 8-minute save, nothing changes.)
 
 ## Check yourself
 
@@ -445,7 +455,7 @@ It lowers the price and holds no machine. For certainty, reserve capacity.
 - A refusal has a cause: quota (you may not), capacity (there is none), or price (you will not pay it). 
 - Check GPU memory, normal memory and network on the specification page. Compare cost per job, not per hour.
 - On-demand buys freedom, spot buys a discount, reservations buy certainty. A commitment is a discount, not a machine.
-- On spot, save every $\sqrt{2CM}$ minutes, to storage that outlives the machine. Without checkpoints a long job may never finish.
+- On spot, save from time to time, to storage that outlives the machine. (Optional part: the best interval is $\sqrt{2CM}$ minutes, and without checkpoints a long job may never finish.)
 - A group of equal machines starts the replacement for you. To end it, delete the group and not its machines.
 - Stopping is not deleting. Disks, snapshots, reserved addresses and reservations can outlive the machine. List them in every region you used.
 
