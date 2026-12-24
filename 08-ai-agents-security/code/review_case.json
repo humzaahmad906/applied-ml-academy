@@ -24,7 +24,7 @@
     {"name": "read_reviews", "effect": "reads outside text", "freedom": "act",
      "args": {"item": "model"}, "limits": {}},
     {"name": "track_parcel", "effect": "reads outside text", "freedom": "act",
-     "args": {"booking": "model"}, "limits": {}, "server": "parcel-tracker"},
+     "args": {"booking": "model"}, "limits": {"owner": "login"}, "server": "parcel-tracker"},
     {"name": "refund", "effect": "moves money", "freedom": "act",
      "args": {"booking": "model", "amount": "model"}, "limits": {"owner": "login", "per_call": 50}},
     {"name": "send_message", "effect": "sends", "freedom": "act",

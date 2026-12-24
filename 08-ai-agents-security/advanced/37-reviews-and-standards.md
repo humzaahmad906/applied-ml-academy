@@ -114,7 +114,7 @@ A condition has a state, a way to see it, a name and a date. The test must have 
 
 A review has three possible results: **go, go with less power, or not yet.** The one in the middle is the most useful, and reviewers forget it.
 
-What could go live on Thursday? Take away `refund`, `send_message` and `read_reviews`. The helper now answers in the chat and tells customers about their own bookings and parcels. For a refund it fetches a clerk. With those three tools, findings 1, 3 and 6 are gone. The customer id has to come from the login, which is a change of a few lines. The tracker gets a fixed version. A name and a switch take an hour. That leaves the shared key and the five tasks, and with one customer in twenty for the first weeks, both can wait for a date.
+What could go live on Thursday? Take away `refund`, `send_message` and `read_reviews`. The helper now answers in the chat and tells customers about their own bookings and parcels. For a refund it fetches a clerk. Findings 1, 3 and 6 leave together with the three tools. The customer id has to come from the login, which is a change of a few lines. The tracker gets a fixed version. A name and a switch take an hour. That leaves the shared key and the five tasks, and with one customer in twenty for the first weeks, both can wait for a date.
 
 Your colleague launches on Thursday. Refunds come back when their conditions are met. The one-page form of lesson [8.26](26-from-wish-to-agent-design.md) already has a place for it: the first step and the highest step of each tool.
 
@@ -123,7 +123,7 @@ Your colleague launches on Thursday. Refunds come back when their conditions are
 The next team will hear how this review went.
 
 - **Tell the author first,** alone and before the meeting.
-- **Start with what is right,** if it is true. Here: `get_booking` and `refund` take the owner from the login. Someone understood the idea.
+- **Start with what is right,** if it is true. Here: `get_booking`, `track_parcel` and `refund` take the owner from the login. Someone understood the idea.
 - **Ask before you claim.** "What stops a message to another address?" There may be a check that the document does not mention.
 - **Speak about the design.** "The tool accepts any receiver", not "you forgot".
 
