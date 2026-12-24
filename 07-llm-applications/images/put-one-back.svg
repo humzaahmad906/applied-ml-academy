@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 350" width="780" height="350" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Made-up example. Four bars: all parts new 71 right, old cuts back 90, old prompt back 72, old model back 71. A dashed line at 92 marks Friday. Only the old cuts bring the score back near the line."><rect width="780" height="350" fill="#ffffff"/>
+<text x="20" y="28" font-size="14" font-weight="bold" fill="#191919">Made-up example: right answers out of 100, with one old part put back at a time</text>
+<line x1="60" y1="290" x2="640" y2="290" stroke="#191919" stroke-width="1.5"/>
+<rect x="85" y="126.7" width="100" height="163.3" rx="4" fill="#767676" fill-opacity="0.18" stroke="#767676" stroke-width="1.5"/>
+<text x="135" y="152.7" font-size="17" font-weight="bold" fill="#191919" text-anchor="middle">71</text>
+<text x="135" y="312" font-size="13" fill="#191919" text-anchor="middle">All new</text>
+<rect x="225" y="83.0" width="100" height="207.0" rx="4" fill="#00b894" fill-opacity="0.18" stroke="#00b894" stroke-width="1.5"/>
+<text x="275" y="109.0" font-size="17" font-weight="bold" fill="#191919" text-anchor="middle">90</text>
+<text x="275" y="312" font-size="13" fill="#191919" text-anchor="middle">Old cuts back</text>
+<rect x="365" y="124.4" width="100" height="165.6" rx="4" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="415" y="150.4" font-size="17" font-weight="bold" fill="#191919" text-anchor="middle">72</text>
+<text x="415" y="312" font-size="13" fill="#191919" text-anchor="middle">Old prompt back</text>
+<rect x="505" y="126.7" width="100" height="163.3" rx="4" fill="#257de0" fill-opacity="0.18" stroke="#257de0" stroke-width="1.5"/>
+<text x="555" y="152.7" font-size="17" font-weight="bold" fill="#191919" text-anchor="middle">71</text>
+<text x="555" y="312" font-size="13" fill="#191919" text-anchor="middle">Old model back</text>
+<line x1="60" y1="78.4" x2="640" y2="78.4" stroke="#f47230" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="650" y="83.4" font-size="13" font-weight="bold" fill="#191919">Friday: 92</text>
+<text x="20" y="338" font-size="12.5" fill="#666666">Only one repair brings the score back near the line. That part did nearly all the damage.</text>
+</svg>
