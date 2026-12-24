@@ -155,6 +155,10 @@ def connect(path):
 
 Lesson 1.31 warned about a second process: each has its own memory, so its own lock and its own dict. The database file is shared, and its lock works between processes. When two writers come together, the second waits.
 
+![Two processes with their own memory share one database file. Process 1 holds the write lock and process 2 waits](../images/service-on-a-database.svg)
+
+What must be shared lies in the file, because nothing in the memory of one process is seen by the other.
+
 `timeout=10` says for how long: 10 seconds, where Python's default is 5. After that, you get an `OperationalError` with the words "database is locked".
 
 Is 10 seconds enough? Take 20 writers who arrive together, and see what one transaction costs:
