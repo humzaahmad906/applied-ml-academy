@@ -2,7 +2,7 @@
 
 The new page for the swimming pools survives Monday. At 19:00 two people stand in front of one free place in the lane. Both have a mail that says "see you at seven".
 
-Every machine was up, and every line of code did what it says. The mistake is in the design of one table and one call.
+Every machine was up. The mistake is in the design of one table and one call.
 
 By the end you will be able to:
 
