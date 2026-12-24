@@ -166,7 +166,7 @@ And how far does each voter see? 10x10 pixels, from section 3. So `SmallCNN` nev
 
 For ten kinds of clothes, patches may be enough. If the parts are the same and only their arrangement differs, they are not. The cure is a larger field before the average, which means more layers. That is the plan of [lesson 5.19](../intermediate/19-residual-networks.md).
 
-**What it destroys.** Take a map that is 1 in the top left cell and 0 elsewhere, and another that is 1 in the bottom right cell. Both have the mean $1/49$. After averaging they are the same number, and no later layer can tell them apart. For "is there a boot?" that is what we want. For "where is the boot?" it is fatal. The final project of this course ([5.33](../intermediate/33-project-agent-that-sees.md)) has an agent that must know where it stands, and it has to flatten for this reason.
+**What it destroys.** Take a map that is 1 in the top left cell and 0 elsewhere, and another that is 1 in the bottom right cell. Both have the mean $1/49$. After averaging they are the same number, and no later layer can tell them apart. For "is there a boot?" that is what we want. For "where is the boot?" it is fatal. Project 5 (lesson [5.33](../intermediate/33-project-agent-that-sees.md)) has an agent that must know where it stands, and it has to flatten for this reason.
 
 ## 6. From LeNet to VGG
 
