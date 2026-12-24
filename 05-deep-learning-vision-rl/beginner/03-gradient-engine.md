@@ -14,11 +14,7 @@ By the end you will be able to:
 
 **You need:** lesson 5.2, and the chain rule from lesson 2.6 (The chain rule, exp, log and sigmoid). **Time:** about 3 hours with the lab.
 
-The code is in [`code/autograd_lab.py`](../code/autograd_lab.py).
-
-```bash
-uv pip install numpy torch
-```
+The code is in [`code/autograd_lab.py`](../code/autograd_lab.py). The packages are in the [set-up of the course](../README.md#setup).
 
 ## 1. The problem
 
