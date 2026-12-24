@@ -9,10 +9,11 @@ Our answers are short, so that you can check yourself quickly. They are not text
 - "In lesson 7.29 ..." marks a result or a sum from that lesson. In an interview, quote numbers from your *own* work, or say that they are assumed.
 - "More" shows where the idea is taught. Lessons of courses 7 and 11 are linked.
 - For the last section, and for all large questions, mark yourself with the guide in lesson 11.32.
+- Take one section at a time. The "More" lines name the lessons behind each answer. Section 8 is the one for this course.
 
 ## Section 1. How language models work
 
-Taught in course 6. "Lesson 6.6" means lesson 4 of that course.
+Taught in course 6. The first number of a lesson is its course.
 
 <details>
 <summary><b>1.1</b> You remove the division by the square root of d from attention, and training becomes very slow. Why?</summary>
@@ -1002,4 +1003,4 @@ One sentence each. Cover the right side.
 | Recall or precision for a shortlist? | Recall. The next stage can remove, but it cannot find |
 | "Not significant": no effect? | No. Look at the range. It may just be too little data |
 
-Next: the project of this course, [11.34 Turn a struggling group around](34-final-project.md).
+**Next: [11.34 Final Project: Turn a Struggling Group Around](34-final-project.md).** The last design is a whole group of teams: 25 models, a list of wishes twice as long as your time, and a third month in which the plan breaks.
