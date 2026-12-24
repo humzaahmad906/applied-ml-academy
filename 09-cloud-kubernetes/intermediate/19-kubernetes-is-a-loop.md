@@ -52,6 +52,14 @@ Arrows between the parts are missing from the picture. The scheduler never calls
 
 This looks like a detour, but it buys a lot. If the scheduler is down for a minute, new pods wait in the store without a node, and it finds them there when it returns.
 
+The drawing in the official documentation shows the same parts by place. Three names are new. The *cloud controller manager* talks to your cloud, for example to order a load balancer. *kube-proxy* runs on each node and leads traffic for a Service to its pods; some network add-ons replace it. *CRI* is the interface through which the kubelet asks a container runtime to start containers. The light blue boxes are parts that not every cluster has.
+
+![A cluster: the control plane with API server, etcd, scheduler, controller manager and cloud controller manager, and nodes with kubelet, kube-proxy and pods.](../images/kubernetes-cluster-architecture.svg)
+
+<sub>Picture: ["Kubernetes cluster components"](https://kubernetes.io/docs/concepts/architecture/) by The Kubernetes Authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Unchanged.</sub>
+
+You will meet this official drawing often. Follow the arrows between the parts: all of them lead to the API server, and only the API server talks to etcd.
+
 ### Wanted and actual, in one object
 
 Everything in the store is an **object**: a record with a kind, a name and some fields. Most have two halves:
