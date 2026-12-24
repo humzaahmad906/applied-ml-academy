@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+  <title id="t">Two designs for the message about a limit</title>
+  <desc id="d">Left, design A: the module service holds the routes, the rule and the mail, and points to the store and to the mail server. Right, design B: service, cli and notify stand at the top, store below them, core at the bottom. All arrows point down towards core. Only notify points to the mail server.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="760" height="360" fill="#ffffff"/>
+  <path d="M300 16 V320" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g stroke="#334155" stroke-width="1.5">
+    <rect x="40" y="56" width="200" height="116" rx="6" fill="#fee2e2"/>
+    <rect x="40" y="250" width="90" height="48" rx="6" fill="#f1f5f9"/>
+    <rect x="150" y="250" width="110" height="48" rx="6" fill="#ffffff" stroke-dasharray="5 4"/>
+    <rect x="330" y="56" width="110" height="52" rx="6" fill="#e0f2fe"/>
+    <rect x="460" y="56" width="110" height="52" rx="6" fill="#e0f2fe"/>
+    <rect x="354" y="154" width="216" height="52" rx="6" fill="#f1f5f9"/>
+    <rect x="590" y="56" width="140" height="52" rx="6" fill="#e0f2fe"/>
+    <rect x="620" y="154" width="110" height="48" rx="6" fill="#ffffff" stroke-dasharray="5 4"/>
+    <rect x="330" y="250" width="400" height="56" rx="6" fill="#dcfce7"/>
+  </g>
+  <g fill="#0f172a" text-anchor="middle">
+    <g font-weight="bold">
+      <text x="140" y="34">Design A</text><text x="530" y="34">Design B</text>
+      <text x="140" y="80">service</text><text x="85" y="279">store</text>
+      <text x="385" y="78">cli</text><text x="515" y="78">service</text><text x="660" y="78">notify</text>
+      <text x="462" y="176">store</text><text x="530" y="274">core</text>
+    </g>
+    <text x="140" y="106">the routes</text><text x="140" y="128">the rule: when to tell</text><text x="140" y="150">the mail: how to tell</text>
+    <text x="205" y="279">mail server</text>
+    <text x="385" y="98">the command</text><text x="515" y="98">the routes</text><text x="660" y="98">how to tell</text>
+    <text x="462" y="196">entries and messages</text><text x="675" y="183">mail server</text>
+    <text x="530" y="295">the rule: when to tell</text>
+  </g>
+  <g stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M85 172 V248"/><path d="M205 172 V248"/>
+    <path d="M515 108 V152"/><path d="M608 108 L560 152"/><path d="M675 108 V152"/>
+    <path d="M462 206 V248"/>
+    <path d="M345 108 C318 150 318 205 346 248"/><path d="M600 108 V248"/>
+  </g>
+  <text x="24" y="344" fill="#334155">An arrow means "uses". A dashed box is a machine that is not ours.</text>
+</svg>
