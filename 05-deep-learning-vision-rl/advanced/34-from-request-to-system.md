@@ -6,7 +6,7 @@ A message from the head of the returns desk:
 
 You could train a classifier tonight. On Friday it would name shirts, and nobody at the desk would be faster.
 
-Here we turn the message into one page that somebody can approve or reject. On the way the camera loses to a cheaper tool, and then finds a better job.
+Here we turn the message into one page that somebody can approve or reject.
 
 By the end you will be able to:
 
@@ -128,11 +128,11 @@ Now the damage idea. Two cheap tests come before any data collection.
 - One camera over a table of 1.6 m would need $1600 / 0.42 \approx 3{,}800$ pixels across.
 - A camera close above one item, 0.5 m wide, needs $500 / 0.42 \approx 1{,}200$.
 
-So the first decision is about a bracket and a lamp. And shrinking the 1,200 pixels to the usual 224 would leave about 2 pixels for the hole. The picture has to be cut into tiles.
+Shrinking the 1,200 pixels to the usual 224 would leave about 2 pixels for the hole. The picture has to be cut into tiles.
 
 The hole may also be on the back. **No network finds what the camera is not shown.** Somebody has to turn the item over, and those seconds belong in the sums.
 
-For an agent the same test reads: does the observation hold what a good choice needs? A cart that cannot measure its battery cannot plan for it.
+For an agent, ask whether the observation holds what a good choice needs. A cart that cannot measure its battery cannot plan for it.
 
 **Test 2: ten pictures, two people.** Take ten real pictures from the desk, not from the catalogue. Ask two people from the desk, separately: "Would you sell this again?" If they disagree on three, a model that always agrees with one of them is wrong three times for the other.
 
@@ -241,8 +241,6 @@ You do not say that the idea is bad. You say which number would make it good. Th
 ## 10. Where it breaks
 
 **The demo uses clean items.** Ten pressed shirts from the shelf, front up, in daylight. Take the next ten from real parcels.
-
-**The camera is there before the talk.** People who find a lens above their hands one morning may cover it, or work around it.
 
 **The page is never opened again.** The 2% was true in one week. Put a date on the page, and name the number that you will look at again.
 
