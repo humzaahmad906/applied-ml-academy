@@ -17,9 +17,11 @@ By the end you will be able to:
 The lab is [`code/vlm_tune_lab.py`](../code/vlm_tune_lab.py). It has not been run yet, so this lesson contains no measured results.
 
 ```bash
-pip install torch torchvision transformers datasets peft pillow numpy
+uv pip install torch torchvision transformers datasets peft pillow numpy
 python code/vlm_tune_lab.py show       # one training example, and the parameter counts
 ```
+
+The training needs a GPU, your own or a free one in a notebook service. Without one, do `show`, the sums and the exercises. They hold the decisions of this lesson.
 
 ## 1. Is it a reading problem or a habit problem?
 
@@ -247,7 +249,7 @@ One receipt is processed at a time and the gradients of 8 are added up, so there
 !python vlm_tune_lab.py run --save adapters
 ```
 
-We have not measured the time or the memory. Start with `--train 16 --epochs 1` to see whether everything works and how long one update takes. If memory runs out while a vision version is training, add `--save-memory`. It throws away inner results and calculates them again when needed, so it is slower.
+We have not measured the time or the memory. Start with `--train 16 --epochs 1` to see whether everything works and how long one update takes. If memory runs out while a vision version is training, add `--save-memory`. It throws away inner results and calculates them again when needed, so it is slower. If you built Project 3 (lesson 7.26), its `--adapter` option takes one of the folders that `--save` writes here. Name the same base model with `--model`.
 
 ### How to read the result
 
