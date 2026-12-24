@@ -52,6 +52,7 @@ Date: fill in. Commit of the settings: fill in. Commit of the results: fill in.
 |---|---|
 | Share of validation 13-grams found in training text, and how much training text was searched | |
 | Blind reading: prompts, which model was preferred how often, by whom | |
+| Incidents during training, and what was done | |
 
 ## Limits
 

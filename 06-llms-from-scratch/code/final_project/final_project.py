@@ -43,7 +43,9 @@ DATA, RESULTS = HERE / "data", HERE / "results"
 # ---------- settings, fixed before the first run ----------
 STEPS_1 = TRAIN_TOKENS // (BATCH * CTX)            # project 1: 2,000 steps
 WIDTHS = (128, 192, 256)                          # the size grid: 6 layers, d_head 32
-SEARCH_SHARES = (1 / 16, 1 / 4)                   # IsoFLOP budgets as shares of C
+# IsoFLOP budgets as shares of C. On the small route of project 1 (500 steps), C is a quarter as large,
+# so the search takes larger shares and no search run is shorter than about 70 steps (lesson 6.41, section 5).
+SEARCH_SHARES = (1 / 16, 1 / 4) if STEPS_1 >= 2000 else (1 / 8, 1 / 2)
 FALLBACK_WIDTH = 256                              # the project 2 size, used if the search cannot decide
 QUANT_TOLERANCE = 0.01                            # int8 copy: bits per byte at most 1% above the full model
 QUANTS = ((8, 64), (4, 64), (4, 128))             # (bits, group size); the first one is the pass mark
