@@ -32,7 +32,7 @@ The amounts used are invented for this example. The prices are from the official
 | Traffic to the internet | 250 GB, the first 100 free | \$0.09 | \$13.50 |
 | **Total** | | | **\$444.64** |
 
-(A **NAT gateway** lets private machines reach the internet. Lesson 9.13 explains it.)
+(A **NAT gateway** lets private machines reach the internet. Lesson 9.13 explains it.) Do you start the course here? Then keep the [page](README.md) of this level open. It has the running example and the words that we use without explaining them.
 
 There is only one kind of sum in this table:
 
