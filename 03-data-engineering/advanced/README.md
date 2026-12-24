@@ -15,7 +15,7 @@
 | Start here | [3.35 From a Vague Request to a Data Design](35-from-request-to-data-design.md) |
 | Size | 10 lessons, 1 of them a project. About 20 hours for the lessons and 4 to 6 days for the project |
 | Before you start | The [Intermediate](../intermediate/README.md) level, or a job in which you run pipelines |
-| Tools used | Python and SQLite for the labs. The ideas of Kafka, Flink, catalogs and service levels |
+| Tools used | Python 3.11 or newer and SQLite for the labs, and macOS or Linux for the project. The ideas of Kafka, Flink, catalogs and service levels |
 | After this | Course [11, System Design to Principal](../../11-system-design/README.md) |
 
 ## Who this is for
@@ -24,7 +24,7 @@ You build and run pipelines at work, or you finished Intermediate. Now people as
 
 **Start here if you can** build a star schema with history, explain why a load by `updated_at` loses rows, repair three old days without breaking today, and rename a column that others read.
 
-You do not have to read all ten lessons in a row. 3.36 to 3.38 belong together, and so do 3.39 to 3.41. The final project needs 3.35, 3.38 and 3.40.
+You do not have to read all ten lessons in a row. 3.36 to 3.38 belong together, and so do 3.40 to 3.42. The final project needs 3.35, 3.38 and 3.40.
 
 <a id="lessons"></a>
 ## Lessons
