@@ -12,9 +12,9 @@ By the end you will be able to:
 - test that a skipped result is the same as a rebuilt one
 - write the same pipeline for DVC
 
-**You need:** file hashes from [lesson 10.5](../beginner/05-data-versions.md), and the idea of a task graph from lesson 3.20 (SQL models you can test). **Time:** about 2 hours with the lab.
+**You need:** file hashes from [lesson 10.5](../beginner/05-data-versions.md) (the same bytes always give the same hash, and one changed byte gives another), and the idea of a task graph: each step names the steps it needs, so the order follows by itself. Lesson 3.20 (SQL models you can test) shows it in full. If you start the course here, read [the shop in one page](README.md#the-shop) first. **Time:** about 2 hours with the lab.
 
-The code is [`code/pipeline_lab.py`](../code/pipeline_lab.py). [Project 2](19-project-pipeline.md) builds on it.
+The code is [`code/pipeline_lab.py`](../code/pipeline_lab.py). [Project 3](19-project-pipeline.md) builds on it.
 
 ## 1. The problem: one script does everything
 
@@ -260,27 +260,27 @@ If two layers remember, the inner one can lie to the outer one. Downloads that a
 
 ## 8. The tool: DVC
 
-You met DVC in [lesson 10.5](../beginner/05-data-versions.md) for data versions. It also runs pipelines. The four steps go in a file called `dvc.yaml`, where they are called **stages**:
+[Lesson 10.5](../beginner/05-data-versions.md) uses DVC for data versions (`uv pip install dvc`). It also runs pipelines. The four steps go in a file called `dvc.yaml`, where they are called **stages**:
 
 ```yaml
 stages:
   load:
-    cmd: python pipeline_lab.py step load data/online_retail_II.xlsx shop_lab.py work/orders.parquet
-    deps: [data/online_retail_II.xlsx, shop_lab.py, pipeline_lab.py]
+    cmd: python code/pipeline_lab.py step load data/online_retail_II.xlsx code/shop_lab.py work/orders.parquet
+    deps: [data/online_retail_II.xlsx, code/shop_lab.py, code/pipeline_lab.py]
     outs: [work/orders.parquet]
   features:
-    cmd: python pipeline_lab.py step features work/orders.parquet shop_lab.py work/rows.parquet
-    deps: [work/orders.parquet, shop_lab.py, pipeline_lab.py]
+    cmd: python code/pipeline_lab.py step features work/orders.parquet code/shop_lab.py work/rows.parquet
+    deps: [work/orders.parquet, code/shop_lab.py, code/pipeline_lab.py]
     outs: [work/rows.parquet]
   train:
-    cmd: python pipeline_lab.py step train work/rows.parquet shop_lab.py work/model.joblib
-    deps: [work/rows.parquet, shop_lab.py, pipeline_lab.py]
+    cmd: python code/pipeline_lab.py step train work/rows.parquet code/shop_lab.py work/model.joblib
+    deps: [work/rows.parquet, code/shop_lab.py, code/pipeline_lab.py]
     params:
       - params.json: [train.kind, train.seed, train.max_iter]
     outs: [work/model.joblib]
   report:
-    cmd: python pipeline_lab.py step report work/rows.parquet work/model.joblib shop_lab.py work/report.json
-    deps: [work/rows.parquet, work/model.joblib, shop_lab.py, pipeline_lab.py]
+    cmd: python code/pipeline_lab.py step report work/rows.parquet work/model.joblib code/shop_lab.py work/report.json
+    deps: [work/rows.parquet, work/model.joblib, code/shop_lab.py, code/pipeline_lab.py]
     outs: [work/report.json]
 ```
 
@@ -289,6 +289,8 @@ The settings are in `params.json`:
 ```json
 {"train": {"kind": "boosting", "seed": 0, "max_iter": 100}}
 ```
+
+Both files go into the course folder.
 
 > Run it yourself: `mkdir -p work && dvc repro`, inside a Git repository where you have run `dvc init`
 
