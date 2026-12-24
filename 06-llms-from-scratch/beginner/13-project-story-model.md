@@ -4,13 +4,13 @@ You have written every part of a language model by hand: a tokenizer, a baseline
 
 In this project you join the parts into one pipeline and train a GPT-2-style model on TinyStories. Then you test it against a pass mark that you fix before the first run: **every one of three seeds must beat the bigram model on the same validation tokens.**
 
-**You need:** lessons [6.2](02-bigram-model.md) to [6.12](12-kv-cache.md). **Time:** about a day. Most of it is waiting for training and reading samples.
+**You need:** lessons [6.2](02-bigram-model.md) to [6.12](12-kv-cache.md). **Time:** about a day, or two on a laptop without a GPU. Most of it is waiting for training and reading samples.
 
 The code is in [`code/project_story_model/story_model.py`](../code/project_story_model/story_model.py). **It has not been run yet**, so this lesson shows no scores. You will fill them in.
 
 ## 1. The task
 
-**In:** the two TinyStories text files, `TinyStories-train.txt` and `TinyStories-valid.txt`, from `roneneldan/TinyStories` on Hugging Face. The licence is CDLA-Sharing-1.0. The training file is about 1.9 GB, so download it once and keep it outside the repository.
+**In:** the two TinyStories text files, `TinyStories-train.txt` and `TinyStories-valid.txt`, from `roneneldan/TinyStories` on Hugging Face. The licence is CDLA-Sharing-1.0. The training file is about 1.9 GB. Lesson 6.2 downloaded it into `data/`, which git ignores.
 
 **Out:** a model that continues a story, and a test of whether it learned more than token pairs.
 
@@ -35,14 +35,14 @@ Every number below is a choice made before any result. They sit at the top of th
 | Vocabulary | 4,096, one special token `<|endoftext|>` | the course tokenizer |
 | Text for learning merges | first 5,000,000 characters of the training file | enough for 4,096 merges, quick in plain Python |
 | Steps, batch, context | 2,000, 32, 256 | the token budget below |
-| Learning rate | 1e-3 peak, warm-up 100, cosine | the schedule worked by hand in 6.8 |
+| Learning rate | 1e-3 peak, warm-up 100, cosine | the schedule worked by hand in 6.10 |
 | Held-out training tokens | 500,000 | only to choose the bigram's smoothing |
 | Validation tokens | 1,000,000 from the validation file | the same for every model |
 | Seeds | 0, 1, 2 | three runs of the same recipe |
 
 **The pass mark.** Validation loss is measured in nats per token. The model passes if **all three seeds** have a lower validation loss than the bigram on the same tokens. The mean is not enough. If two seeds pass and one fails, the recipe is not reliable, and that is worth knowing.
 
-Commit these settings before you run anything, so the bar cannot move later.
+Commit these settings before you run anything, so the bar cannot move later. This is the experiment card of [lesson 6.1](01-the-job.md): the question, the change, what stays equal, the score, the pass mark and the cost.
 
 ### Give the baseline a fair chance
 
@@ -53,12 +53,14 @@ So the script tries five values of `alpha` on the 500,000 held-out training toke
 ## 3. Step 1: tokens
 
 ```bash
-python code/project_story_model/story_model.py data ~/data/TinyStories
+python code/project_story_model/story_model.py data data
 ```
+
+The first `data` is the step, the second the folder with the two TinyStories files. The script writes to its own folders, `code/project_story_model/data/` and `code/project_story_model/results/`. Below, `results/` is the latter.
 
 This does three things:
 
-1. Learns 4,096 tokens from the first 5,000,000 characters of the **training** file, or loads `data/tokenizer.json` if it exists (for example the one from lesson 6.3).
+1. Learns 4,096 tokens from the first 5,000,000 characters of the **training** file, or loads `tokenizer.json` from its own `data` folder if it exists (you can copy the one from lesson 6.3 there).
 2. Encodes the training file until it has 16,384,000 + 500,000 tokens, and splits them into `train.npy` and `held_out.npy`.
 3. Encodes the validation file until it has 1,000,000 tokens and saves `val.npy`.
 
@@ -117,7 +119,11 @@ The step also does two checks that catch most broken models before training star
 - **The count.** `count_params` from the formula must equal `sum(p.numel())` from the module. If they differ, either the formula or the module is wrong, and the FLOP sum is wrong with it.
 - **The starting loss.** A fresh model should be close to uniform over the vocabulary, so its loss should be near $\ln 4{,}096 = 8.318$. Far above that, the initial weights are too large and the model is confidently wrong. See [lesson 6.4](04-neural-next-token.md).
 
-> Run it yourself: `python code/project_story_model/story_model.py budget`. Compare the printed FLOPs and memory with your hand sums. If the time per seed is more than you can afford, halve `STEPS` now, before the first run, and write the new budget in your report.
+> Run it yourself: `python code/project_story_model/story_model.py budget`. Compare the printed FLOPs and memory with your hand sums.
+
+**No GPU?** Run `budget` first. If it predicts more than two hours per seed, set `STEPS = 500` before the first run and commit it. That is 4,096,000 tokens, 0.7 tokens per parameter, and $6 \times 5{,}767{,}168 \times 4{,}096{,}000 = 1.42 \times 10^{14}$ FLOPs: about 24 minutes per seed at an example speed of $10^{11}$ FLOP/s. The warm-up stays 100 steps, a fifth of the run. Later projects read `STEPS` from this file, so they follow. The model will be weaker, the pass mark stays the same, and the report names your route.
+
+**After any change of `STEPS`, run `data` and `bigram` again.** Otherwise the bigram learns from more text than the model reads, and the comparison is not fair.
 
 ## 6. Step 4: train three seeds
 
@@ -183,6 +189,7 @@ Copy this form into `results/report.md` and fill it in.
 | Device | |
 | Tokenizer: characters used, tokens per validation character | |
 | Steps, batch, context, tokens | |
+| Route: 2,000 steps or 500 steps, and why | |
 | Bigram alpha chosen, and the values tried | |
 
 **Budget**
@@ -190,8 +197,8 @@ Copy this form into `results/report.md` and fill it in.
 | | By hand | From the script |
 |---|---|---|
 | Parameters | 5,836,032 | |
-| Training FLOPs, 6ND | 5.67e14 | |
-| Training FLOPs, with attention | 6.44e14 | |
+| Training FLOPs, 6ND | 5.67e14 (500 steps: 1.42e14) | |
+| Training FLOPs, with attention | 6.44e14 (500 steps: 1.61e14) | |
 | Optimizer state, MB | 93.4 | |
 | Tokens per second | | |
 | Minutes per seed, predicted and actual | | |
