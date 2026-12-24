@@ -4,7 +4,7 @@
 
 In this project you ship the service from lesson 9.7 so that this cannot happen. You build it from a clean copy of the code, test the finished image and not the source, and start it by a name that can never point to anything else.
 
-**You need:** lessons 9.5 to 9.7, Docker with Compose, and Python with `numpy` and `pytest` on your own machine. **Time:** about half a day. **Cost:** none. Everything runs on your computer, without a cloud account.
+**You need:** lessons 9.5 to 9.7, Docker with Compose, and Python with `numpy` and `pytest` on your own machine (tests: lesson [1.19](../../01-python-software-engineering/beginner/19-tests.md)). **Time:** about half a day. **Cost:** none. Everything runs on your computer, without a cloud account.
 
 The code is in [`code/project_image/`](../code/project_image/). `ship.py` trains and measures, `test_image.py` holds the tests, and `compose.yaml` runs the result. **None of it has been run on a real image yet.** The logic of some tests was checked with a toy process in place of Docker. So the report at the end is a blank form.
 
@@ -215,6 +215,8 @@ For the last point, here are two to start with. The tests ran on one machine, so
 </details>
 
 ## Clean up
+
+**Going on to Project 2 or Project 3?** Then run only the first line now. Keep the container `registry`, the image and the folder `~/clean-copy`, which holds `model/model.json`. Run the other lines after the last project that needs them. If your computer was restarted, `docker start registry` brings the registry back.
 
 ```bash
 docker compose down
