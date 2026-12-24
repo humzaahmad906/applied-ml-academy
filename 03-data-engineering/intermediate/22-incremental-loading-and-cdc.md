@@ -45,7 +45,7 @@ The mistake is an assumption: that rows **become visible in the order of their t
 
 ## 2. Three more ways to miss a change
 
-**Somebody forgets the column.** The web shop sets `updated_at`. A repair script, typed by hand on a Friday, does not. The row changed and its stamp did not, so the copy stays stale. A trigger that sets the column inside the database closes this hole.
+**Somebody forgets the column.** The web shop sets `updated_at`. A repair script, typed by hand on a Friday, does not. The row changed and its stamp did not, so the copy stays stale. A **trigger**, a piece of SQL that the database runs by itself on each changed row, can set the column and closes this hole.
 
 **Rows that are deleted.** The query cannot return a row that is not there, so the copy keeps the order for ever. Some teams set a `deleted_at` column instead of deleting. This **soft delete** works as long as every program follows it.
 
@@ -160,7 +160,7 @@ Reports read the copy through a view with `WHERE deleted = 0`. Remove old tombst
 
 ## 6. Build it
 
-We cannot read SQLite's log in a simple way, so we use a stand-in. A **trigger** is a piece of SQL that the database runs by itself on each changed row. Ours write into a table called `changes`:
+We cannot read SQLite's log in a simple way, so we use a stand-in: triggers (section 2). Ours write into a table called `changes`:
 
 ```sql
 CREATE TRIGGER orders_update AFTER UPDATE ON orders BEGIN
