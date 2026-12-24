@@ -1,6 +1,6 @@
 # 9.13 Private Networks
 
-A training job starts on a machine in a private subnet. The identity is right: lesson [9.10](../beginner/10-identity.md) proved that the job may read the bucket. The first line of the log says "downloading data", and then nothing happens. No `AccessDenied`, no error, just silence, until a timeout minutes later.
+A training job starts on a machine in a private subnet. The identity is right: a test showed that the role of the job may read the bucket (roles: lesson [9.10](../beginner/10-identity.md)). The first line of the log says "downloading data", and then nothing happens. No `AccessDenied`, no error, just silence, until a timeout minutes later.
 
 The request never arrived, so nobody could refuse it. This lesson builds the way, without opening the machine to the internet and without paying for every gigabyte.
 
@@ -224,6 +224,8 @@ The model knows no IPv6, no endpoint policies and no connections between network
 **The default way out.** On Azure, a machine without any public address used to get a hidden way to the internet. For [API versions after 31 March 2026](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access), new networks get private subnets by default. Old networks keep the old behaviour, so the same machine may reach the internet in one network and not in another.
 
 ## 8. Lab: a private subnet that reaches one thing (AWS)
+
+> **No cloud account?** Read the steps, and say before each test what will answer, refuse or stay silent. `python code/vpc_lab.py` asks the same questions without a cloud. Nothing later needs this network.
 
 ### What this can cost
 
