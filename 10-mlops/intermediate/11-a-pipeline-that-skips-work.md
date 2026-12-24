@@ -292,7 +292,7 @@ The settings are in `params.json`:
 
 Both files go into the course folder.
 
-> Run it yourself: `mkdir -p work && dvc repro`, inside a Git repository where you have run `dvc init`
+> Run it yourself: `mkdir -p work && dvc repro`, in the course folder, after `dvc init --subdir` (the course folder is not the top of its Git repository)
 
 These facts come from the DVC pages on [`dvc repro`](https://doc.dvc.org/command-reference/repro) and [`dvc.yaml`](https://doc.dvc.org/user-guide/project-structure/dvcyaml-files), read on 23 December 2026:
 
