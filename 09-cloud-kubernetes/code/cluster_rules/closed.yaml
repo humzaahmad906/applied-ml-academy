@@ -1,0 +1,21 @@
+# Lesson 9.36, border 4: who may call whom. Parsed as YAML only; not applied to a cluster yet.
+# It names no namespace. Apply it once for each: kubectl apply -n team-a -f closed.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: closed}
+spec:
+  podSelector: {}                       # every pod of the namespace
+  policyTypes: [Ingress, Egress]        # both directions, and nothing on the list
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: open-inside-and-dns}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{podSelector: {}}]         # pods of the same namespace
+  egress:
+    - to: [{podSelector: {}}]
+    - to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}}]
+      ports: [{port: 53, protocol: UDP}, {port: 53, protocol: TCP}]

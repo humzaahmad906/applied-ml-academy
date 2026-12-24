@@ -1,0 +1,55 @@
+# Lesson 9.36, border 1: who may change what. Parsed as YAML only; not applied to a cluster yet.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-a
+  labels: {course-rules: "on"}          # digest-rule.yaml looks for this label
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-b
+  labels: {course-rules: "on"}
+---
+# One list of rights, used in two namespaces.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: developer}
+rules:
+  - apiGroups: [apps]
+    resources: [deployments]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list, watch]
+  - apiGroups: [""]
+    resources: [pods/log]
+    verbs: [get]
+---
+# A RoleBinding gives the rights only in its own namespace, also when it names a ClusterRole.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: team-a-developers, namespace: team-a}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: developer}
+subjects: [{apiGroup: rbac.authorization.k8s.io, kind: Group, name: team-a}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: team-b-developers, namespace: team-b}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: developer}
+subjects: [{apiGroup: rbac.authorization.k8s.io, kind: Group, name: team-b}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: see-pods}
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list, watch]
+---
+# A ClusterRoleBinding gives them everywhere, also in namespaces that do not exist yet.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: staff-see-pods}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: see-pods}
+subjects: [{apiGroup: rbac.authorization.k8s.io, kind: Group, name: staff}]

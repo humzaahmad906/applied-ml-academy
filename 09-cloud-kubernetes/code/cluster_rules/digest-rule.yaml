@@ -1,0 +1,32 @@
+# Lesson 9.36: a rule of your own. Parsed as YAML only; not applied to a cluster yet.
+# Covers the four kinds that keep their pod under spec.template. A CronJob or a bare pod is not checked.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: image-by-digest}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [apps]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [deployments, statefulsets, daemonsets]
+      - apiGroups: [batch]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [jobs]
+  validations:
+    - expression: >-
+        object.spec.template.spec.containers.all(c, c.image.matches('@sha256:[0-9a-f]{64}$'))
+        && (!has(object.spec.template.spec.initContainers)
+        || object.spec.template.spec.initContainers.all(c, c.image.matches('@sha256:[0-9a-f]{64}$')))
+      message: Name every image by its digest, name@sha256:... A tag can move.
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: image-by-digest}
+spec:
+  policyName: image-by-digest
+  validationActions: [Warn]             # later: [Deny]
+  matchResources:
+    namespaceSelector: {matchLabels: {course-rules: "on"}}

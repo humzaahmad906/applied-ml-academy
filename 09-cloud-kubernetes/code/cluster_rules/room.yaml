@@ -1,0 +1,23 @@
+# Lesson 9.36, border 2: how much room. Parsed as YAML only; not applied to a cluster yet.
+# team-a has a quota and defaults. team-b has only the quota, on purpose:
+# there, a pod that states no CPU is refused.
+apiVersion: v1
+kind: ResourceQuota
+metadata: {name: room, namespace: team-a}
+spec:
+  hard: {requests.cpu: "2", limits.memory: 4Gi, pods: "20"}
+---
+apiVersion: v1
+kind: LimitRange
+metadata: {name: defaults, namespace: team-a}
+spec:
+  limits:
+    - type: Container
+      defaultRequest: {cpu: 100m, memory: 128Mi}
+      default: {memory: 512Mi}          # the limit. No CPU limit: idle cores may be used
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata: {name: room, namespace: team-b}
+spec:
+  hard: {requests.cpu: "1", pods: "20"}
