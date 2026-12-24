@@ -12,7 +12,7 @@ By the end you will be able to:
 
 **You need:** projection from [lesson 2.2](../beginner/02-dot-products.md), and span, rank and the condition number from [lesson 2.17](17-rank.md). **Time:** about 2 hours with the lab.
 
-The code is [`code/least_squares_lab.py`](../code/least_squares_lab.py). It has not been run yet, so this lesson has sums you can check by hand and no measured results.
+The code is [`code/least_squares_lab.py`](../code/least_squares_lab.py). This lesson has sums you can check by hand. It shows no measured results, so that you read your own.
 
 ## 1. Three points and no line
 
