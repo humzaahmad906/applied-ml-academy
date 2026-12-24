@@ -89,7 +89,7 @@ Then test:
 python $P/check.py
 ```
 
-`check.py` plays six Mondays of the invented shop in a folder of its own. It breaks one delivery, offers a model, goes there and back, repeats Mondays, and compares every list with the right one. It names each test that failed. It takes about a minute, and it does not look at your own six weeks.
+`check.py` plays six Mondays of the invented shop in a folder of its own. It breaks one delivery, offers a model, goes there and back, releases a held list, repeats Mondays, and compares every list with the right one. It names each test that failed. It takes about a minute, and it does not look at your own six weeks.
 
 Go on when all tests pass. If you are stuck for more than an hour, read one function of the solution, close it, and write your own.
 
@@ -150,7 +150,7 @@ After each Monday, before you go on:
 
 The next delivery is whole again, and it also holds the repaired lines of the old week. So the Monday that you held can be made later.
 
-**With the real orders, a healthy week may ring too.** The week before 2 May had Easter Monday and another bank holiday in it (lesson 10.8). Read the sentence and look at the lines. Then either release the list with a reason, or keep it held. Both are fine if the report says why. So your six weeks may have more than one held Monday.
+**With the real orders, a healthy week may ring too.** The week before 2 May had two bank holidays in it, and 2 May and 30 May were bank holidays too (lesson 10.8). Read the sentence and look at the lines. Then either release the list with a reason, or keep it held. Both are fine if the report says why. So your six weeks may have more than one held Monday.
 
 **It can also happen that a broken week does not ring.** Nobody has tried the checks on these weeks of the real orders. If a list looks strange although the check was silent, trust your eyes and write it down.
 
@@ -209,7 +209,7 @@ This delivery holds all orders before 4 July. **First make the Monday that you h
 python $P/job.py run --date 2011-05-09 --orders $P/inbox/$D/orders.parquet --home $P/out
 ```
 
-(9 May is an example. Put in yours.) Nobody can be called from this list any more. We make it so that the sheet is complete: what would the model have said if the data had been right? Mark it in the report as "made too late to be called".
+(9 May is an example. Put in yours. If you held a healthy week because of a holiday, the check rings again: add `--release` with the reason.) Nobody can be called from this list any more. We make it so that the sheet is complete: what would the model have said if the data had been right? Mark it in the report as "made too late to be called".
 
 Then the sheet:
 
@@ -219,7 +219,7 @@ python $P/job.py sheet --today $D --orders $P/inbox/$D/orders.parquet --home $P/
 
 Five rows must be closed: the list of 30 May closed on 29 June. The list of 6 June closes on 6 July, so its row must be empty. Read the closed rows as in lesson 10.9, and compare them with your pass mark from step 1. Do not change the mark now.
 
-4 July is also our first test Monday (lesson 10.1). We only use orders from before it, so the test stays closed.
+4 July is also our first test Monday (lesson 10.1). We only use orders from before it, so this project does not look at the test weeks.
 
 ## Step 8: Half a page to the team lead
 

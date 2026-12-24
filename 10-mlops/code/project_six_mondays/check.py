@@ -1,6 +1,6 @@
 """Project 2: tests your job.py. It plays the six Mondays in an empty folder, always with the invented shop.
 
-Tried on the invented shop on 24 December 2026, with the solution and with broken copies of it.
+Tried on the invented shop on 25 December 2026, with the solution and with broken copies of it.
 From the course folder:
 
     python code/project_six_mondays/check.py
@@ -12,6 +12,7 @@ It takes about a minute. It does not look at your own six weeks in out/.
 import argparse
 import json
 import secrets
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -111,6 +112,20 @@ def play(t, seed):
     t.test("a second run changes no byte", t.files() == before)
     t.test("no unfinished file is left", not list(t.home.rglob("*.tmp")))
     the_sheet(t, orders)
+    released(t, broken)
+
+
+def released(t, broken):
+    """In a second home: the broken delivery again, released with an empty reason and with a real one."""
+    models, t.home = t.home / "models", t.folder / "out_release"
+    shutil.copytree(models, t.home / "models")
+    t.start("use", "first", "--why", "a test of --release")
+    t.run(broken, broken, "--release", "")
+    still_held = t.status(broken).get("state") == "held"
+    t.run(broken, broken, "--release", "only a test")
+    status = t.status(broken)
+    t.test("`--release` needs a reason, and keeps it in the status",
+           still_held and status.get("state") == "sent" and status.get("released_because") == "only a test", True)
 
 
 def in_use_is(t, name):
