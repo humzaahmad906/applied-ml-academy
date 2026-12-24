@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Review R7 was read in sessions S2 and S4. S2 wrote memory row M4, which was read in S5 and S7. S7 wrote memory row M6. Sessions S1, S3, S6 and S8 were not reached."><rect width="780" height="300" fill="#ffffff"/>
+<rect x="16" y="84" width="110" height="54" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="71.0" y="106" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">R7</text>
+<text x="71.0" y="124" font-size="12" fill="#191919" text-anchor="middle">a review</text>
+<rect x="170" y="24" width="130" height="54" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="235.0" y="46" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">S2, Monday</text>
+<text x="235.0" y="64" font-size="12" fill="#191919" text-anchor="middle">refund 15 on B1</text>
+<rect x="170" y="144" width="130" height="54" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="235.0" y="166" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">S4, Wednesday</text>
+<text x="235.0" y="184" font-size="12" fill="#191919" text-anchor="middle">false answer</text>
+<rect x="344" y="24" width="110" height="54" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="399.0" y="46" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">M4</text>
+<text x="399.0" y="64" font-size="12" fill="#191919" text-anchor="middle">a memory row</text>
+<rect x="498" y="24" width="130" height="54" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="563.0" y="46" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">S5, Thursday</text>
+<text x="563.0" y="64" font-size="12" fill="#191919" text-anchor="middle">refund 15 on B4</text>
+<rect x="498" y="144" width="130" height="54" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="563.0" y="166" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">S7, Saturday</text>
+<text x="563.0" y="184" font-size="12" fill="#191919" text-anchor="middle">false message</text>
+<rect x="662" y="144" width="102" height="54" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="713.0" y="166" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">M6</text>
+<text x="713.0" y="184" font-size="12" fill="#191919" text-anchor="middle">a memory row</text>
+<path d="M126 98 L160.7 69.6" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M170 62 L164.5 74.2 L156.9 65.0 Z" fill="#666666"/>
+<path d="M126 124 L160.7 152.4" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M170 160 L156.9 157.0 L164.5 147.8 Z" fill="#666666"/>
+<path d="M300 51 L332.0 51.0" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M344 51 L332.0 57.0 L332.0 45.0 Z" fill="#666666"/>
+<path d="M454 51 L486.0 51.0" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M498 51 L486.0 57.0 L486.0 45.0 Z" fill="#666666"/>
+<path d="M430 78 L489.8 141.3" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M498 150 L485.4 145.4 L494.1 137.2 Z" fill="#666666"/>
+<path d="M628 171 L650.0 171.0" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M662 171 L650.0 177.0 L650.0 165.0 Z" fill="#666666"/>
+<path d="M16 228 L764 228" stroke="#8a8a8a" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+<text x="16" y="250" font-size="12" fill="#666666" text-anchor="start">Not reached: S1, S3, S6 and S8. They read other things.</text>
+<text x="16" y="270" font-size="12" fill="#666666" text-anchor="start">A search for R7 finds S2 and S4. The other two sessions never read the review.</text>
+</svg>
