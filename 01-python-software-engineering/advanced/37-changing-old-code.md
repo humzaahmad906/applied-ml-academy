@@ -254,7 +254,7 @@ If somebody proposes a rewrite, ask:
 | Is there a way back? | "One setting, until we delete the old one" |
 | What is finished after two weeks? | "One report, for all users". Not: "the foundation" |
 
-If the answer to one of them is no, cut the piece smaller until all three are yes.
+If one answer is no, cut the piece smaller until all three are yes.
 
 What would change my mind: a person can list all its behaviour in a day, or its base is going away and no part can be moved alone.
 
