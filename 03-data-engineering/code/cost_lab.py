@@ -203,6 +203,7 @@ def check_hand_sums():
     assert critical_path("DCBA", waits, four) == (65, ["A", "B", "D"])
     assert critical_path("ABCD", waits, {**four, "B": 30})[0] == 60
     assert critical_path("ABCD", waits, {**four, "B": 10})[0] == 60
+    assert critical_path("ABCD", waits, {**four, "D": 5})[0] == 60       # D is on every chain
     # Shapes and tables
     assert query_shape("SELECT * FROM t1 WHERE id = 7 -- mine") == query_shape("select *  from t1 where id = 12")
     assert query_shape("x IN ('it''s', 'b')") == query_shape("x IN (1, 2, 3)") == "x in (?)"

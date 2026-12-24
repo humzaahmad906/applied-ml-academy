@@ -34,7 +34,7 @@ $$
 
 The dashboard is 51% of this. The rebuild, the slowest query, is 21%. The check, which nobody mentioned, is 26%.
 
-Each line is a product: **times a day × size of one run × price.** Compare the three factors with those of last quarter. Data that grew by a tenth explains a tenth. If the bill doubled, somebody changed a number in the "times" column. Look for the day of the jump, and for what was released on it.
+Each line is a product: **times a day × size of one run × price.** Compare the three factors with those of last quarter. Data that grew by a tenth explains a tenth. If the bill doubled at the same price, look for three things: a query that runs more often, a query that is new, or a query that suddenly reads far more, for example because a filter on the day was lost. Find the day of the jump, and what was released on it.
 
 ### In a real log
 
@@ -50,19 +50,19 @@ SELECT
 FROM `region-us`.INFORMATION_SCHEMA.JOBS
 WHERE creation_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY)
   AND job_type = 'QUERY'
-  AND statement_type != 'SCRIPT'
+  AND (statement_type != 'SCRIPT' OR statement_type IS NULL)
 GROUP BY shape
 ORDER BY dollars DESC
 LIMIT 20;
 ```
 
-We checked the columns against the page on 24 December 2026 and did not run the query. Three things matter in it:
+We checked the columns against the page on 24 December 2026 and did not run the query. It covers one project in one region, so run it for each. Three things matter in it:
 
 - **Group by shape.** The dashboard asks for a new date every day, so each text is different, and a list of single queries shows 96 small lines. The hash ignores the literals, so they become one large line.
 - **Leave out `SCRIPT`.** Such a row repeats the sums of its child jobs, and you would count them twice.
 - **Use bytes *billed*.** The page warns that they are empty for tables with row-level access rules. So this list can be too short.
 
-In Snowflake you pay for time. There, [`QUERY_ATTRIBUTION_HISTORY`](https://docs.snowflake.com/en/sql-reference/account-usage/query_attribution_history) gives the credits of each query, with a hash for the shape. It leaves out the hours in which the warehouse was idle (checked 24 December 2026). If the sum of the queries is far below the bill, the difference is your first finding (section 7).
+In Snowflake you pay for time. There, [`QUERY_ATTRIBUTION_HISTORY`](https://docs.snowflake.com/en/sql-reference/account-usage/query_attribution_history) gives the credits (the unit you pay in) of each query, with a hash for the shape. It leaves out very short queries and the hours in which the warehouse was idle (checked 24 December 2026). If the sum of the queries is far below the bill, the difference is your first finding (section 7).
 
 ## 2. Times, not size
 
@@ -105,7 +105,9 @@ Three loads start together and take 10, 40 and 15 minutes. A report waits for al
 - Make the 40-minute load faster. Each minute counts, until it reaches 15. The whole takes 20.
 - Go below 15, and nothing happens again. Now the other load decides.
 
-So before you tune a task, ask: *is it on the chain, and how far away is the second-longest chain?* That distance is the most that you can win. Then ask whether anybody waits. A report that is ready at 04:45 and is read at 08:00 does not get better at 04:20.
+The report itself is on *every* chain. Each minute saved there counts, but it has only 5.
+
+So before you tune a task, ask: *is it on the critical path, and how long is the longest chain without it?* The distance between the two is the most that you can win with this task. Then ask whether anybody waits. A report that is ready at 04:45 and is read at 08:00 does not get better at 04:20.
 
 The function needs the finish time of each task and the slowest one before it:
 
@@ -176,7 +178,7 @@ With a cluster or a Snowflake warehouse, the bill counts hours and not bytes. Th
 Two things follow:
 
 - **One rare query can keep a machine awake.** A refresh every 5 minutes on a warehouse that sleeps after 10 idle minutes means that it never sleeps. The cheap query is the dear one.
-- **A stream job has no nights.** The board of lesson [3.38](38-windows-and-late-events.md) runs 24 hours, although parcels are delivered in only 10 of them.
+- **A stream job has no nights.** The board of lesson [3.38](38-windows-and-late-events.md) runs 24 hours, although our shop delivers parcels in only 10 of them.
 
 ### One big cluster, or one for each job?
 
@@ -245,7 +247,7 @@ In a real log, the first hour goes into finding out who is behind a service acco
 
 **1. By hand.** The hourly check reads only the newest day, 2 GiB in place of 100. What does that save a day? What is left of the bill of 57.37 dollars after this and the dashboard? (Answer: $24 \times 98 = 2{,}352$ GiB, or 14.36 dollars. With 28.99 for the dashboard, 14.03 is left. Two changes took away three quarters of the bill.)
 
-**2. By hand.** Tasks: A takes 20 minutes. B takes 35 and waits for A. C takes 50. D takes 10 and waits for B and C. How long does it all take, and which task do you speed up? (Answer: A and B together take 55, more than C, so the whole takes 65. Speed up A or B, and only by 5 minutes. After that C decides too.)
+**2. By hand.** Tasks: A takes 20 minutes. B takes 35 and waits for A. C takes 50. D takes 10 and waits for B and C. How long does it all take, and which task do you speed up? (Answer: A and B together take 55, more than C, so the whole takes 65. Speed up A or B, and only by 5 minutes. After that C decides too. D is on every chain, so each minute saved there counts, but it has only 10.)
 
 **3. Decide.** The dashboard is refreshed 96 times a day, and three people open it, in the morning. What do you propose? (Answer: compute it once after the load, let the page read the stored result when it is opened, and show "complete up to". Ask the three whether they would miss anything.)
 
@@ -284,7 +286,7 @@ Not yet. Ask the owner, stop the job that builds it, wait past the yearly report
 - Split the bill by the shape of the query. Times a day usually matters more than the size of one run.
 - Go from "do not run it" down to "rewrite it", and stop at the first lever that works.
 - Put people in the sum: days to build, upkeep each year, and the day on which it is paid back.
-- Time follows the longest chain, and you can win only the distance to the second longest.
+- Time follows the longest chain. With one task you can win only the distance to the longest chain without it.
 - Growth eats savings. Leave owners, visible costs and limits behind, and stop when an hour of work costs more than it saves.
 
 **Next: [3.40 When Data Breaks: Promises, Alarms and Incidents](40-when-data-breaks.md).** A cheap pipeline is no use if its numbers are wrong. Next we promise in numbers how fresh and how right the data is, and deal with the morning when the promise breaks.
