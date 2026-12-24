@@ -215,7 +215,7 @@ Read it in three steps:
 
 1. **`facts`** gives every record its moment and its label. SQLite has no type for dates, so times are text such as `2026-03-06 19:00`. [`date()`](https://sqlite.org/lang_datefunc.html) cuts off the time (page read on 24 December 2026), and `||` joins two texts. Texts of this form sort in the order of time, so `<` works. Every time must be written this way.
 2. **The `LEFT JOIN`** brings in the guest's earlier evenings, `p`. The time condition stands in `ON`. In `WHERE` it would throw out all guests without a past.
-3. **`COUNT(p.booking_id)`** counts matches and gives 0 for none. `COUNT(*)` would give 1, because the row itself is still there. `SUM` over nothing is empty, and `COALESCE` turns that into 0.
+3. **`COUNT(p.booking_id)`** counts matches and gives 0 for none. `COUNT(*)` would give 1, because the row itself is still there. `SUM` over nothing is empty, and `COALESCE` turns that into 0. Many other databases also want `f.empty` in the `GROUP BY`.
 
 Now compare the two tables. Versions written in different ways rarely contain the same slip, so agreement is a strong test. It does not test your *choices*: if you misunderstood the 15:00, both are wrong in the same way.
 
