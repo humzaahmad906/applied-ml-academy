@@ -266,8 +266,8 @@ The script first checks the hand examples and stops with an error if one disagre
 **How to read it.**
 
 - Start with the second collection. If the range for cosine minus distance lies fully above zero, cosine was better at finding the topic, and the reason is the one from section 1.
-- Compare that with the first collection. All documents there have the same number of words, so cosine has less to correct. A smaller gain there supports our explanation. An equally large gain would mean that something other than length is at work.
-- Equal word counts do not mean equal vector lengths. A text that repeats a few words has a longer vector than one that spreads the same 100 words widely. $[10, 0]$ has length 10, while $[5, 5]$ has length 7.071. So the rules may differ even in the first collection.
+- Compare that with the first collection. Do not expect the gain to vanish there, because equal word counts do not mean equal vector lengths. A text that repeats a few words has a longer vector than one that spreads the same 100 words widely. $[10, 0]$ has length 10, while $[5, 5]$ has length 7.071.
+- The gain over distance can even be *larger* in the first collection. Every document there has ten times as many words as the query, so all of them are far away, and distance prefers the shortest vectors, whatever their topic. The second collection also has documents of about 10 words. Distance can choose among those, and there it compares like with like.
 - If a range includes zero, the lab does not show a difference. Pick the simpler rule.
 - If all rules are near one in five, they are only guessing between 5 topics. Then the queries say too little, and no way of comparing can repair that.
 

@@ -1,4 +1,4 @@
-"""Lesson 2.2 lab. This script has not been run yet.
+"""Lesson 2.2 lab. Run on 24 December 2026: all checks passed.
 
 It checks the hand examples, then compares distance, dot product and cosine
 as ways to find texts on the same topic. The word counts are generated.
