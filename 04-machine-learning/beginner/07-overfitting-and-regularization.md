@@ -43,6 +43,8 @@ With $k$ equal to the number of rows, every prediction is the overall mean, what
 
 Say the labels come from a true curve $f$ plus noise: $y = f(x) + \varepsilon$. The noise has mean 0 and variance $\sigma^2$, and no model can predict it.
 
+> Optional, go deeper: the next lines show why the error splits into three parts. The result is enough for now: expected squared error = noise + bias squared + variance. Read on from the three points below the formula.
+
 Imagine that you could collect the training data again and again, and fit the model each time. At one fixed point $x$ you would get a different prediction $\hat f$ each time. Call the average of all those predictions $m$. Now take the error on a new label and add and subtract $m$:
 
 $$
@@ -119,7 +121,9 @@ Two rules follow from the formula:
 - **Scale the columns first.** The price depends on the size of $w$, and that depends on the unit of the column.
 - **Do not penalise the intercept.** It only sets the general level.
 
-### When is shrinking a good deal?
+### When is shrinking a good deal? (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Now use section 2. Suppose the true weight is $w^*$ and the noise variance is $\sigma^2$. The unpenalised weight is right on average and has variance $\sigma^2/S_{xx}$. Ridge multiplies it by $c = S_{xx}/(S_{xx} + \lambda)$. So the expected squared error of the ridge weight is
 
@@ -186,6 +190,8 @@ def ridge_fit(X, y, lam):
 ```
 
 Centring keeps the intercept out of the penalty. It is worked out at the end from the means.
+
+> Optional, go deeper: how a program solves the lasso. Read on from "The library uses other units".
 
 Lasso has no such formula for many columns, because of the corner at zero. But for *one* weight, with the others held still, we have just solved it. So go round the columns, again and again, and solve one at a time. This is **coordinate descent**:
 
@@ -267,7 +273,7 @@ Every flexible method has a dial of this kind: the depth of a tree and the numbe
 
 **2. By hand.** A model predicts 11, 13 and 12 at a point where the truth is 10. The noise variance is 2. Find bias², variance and the expected error on a new label. (Answer: the mean is 12, bias² = 4, variance = 2/3 = 0.67, total 6.67.)
 
-**3. By hand.** For $S_{xx} = 2$, $\sigma^2 = 4$ and a true weight of 1, work out the expected squared error of the ridge weight for $\lambda = 4$. Is it better than for $\lambda = 2$? (Answer: $c = 1/3$, so $4/9 + (1/9) \times 2 = 0.667$. Yes, it beats 0.75. It is the best value.)
+**3. By hand (optional).** For $S_{xx} = 2$, $\sigma^2 = 4$ and a true weight of 1, work out the expected squared error of the ridge weight for $\lambda = 4$. Is it better than for $\lambda = 2$? (Answer: $c = 1/3$, so $4/9 + (1/9) \times 2 = 0.667$. Yes, it beats 0.75. It is the best value.)
 
 **4. In code.** Change the noise in the lab from 0.3 to 0.05, and then to 1. Before you run it, say which way the best polynomial degree should move. (Answer: less noise means less variance, so more flexibility pays. With more noise, a simpler model should win.)
 
