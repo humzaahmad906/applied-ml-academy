@@ -1,6 +1,6 @@
 # 5.10 Transfer Learning and Augmentation
 
-You have 37 breeds of cats and dogs and about 200 photos of each. Half of them must be kept for testing. You build the residual network from the last lesson, start from random weights and train. The training loss falls nicely. On new photos the network is poor.
+You have 37 breeds of cats and dogs and about 200 photos of each. Half of them must be kept for testing. You take a well-known network with 18 layers, start from random weights and train. The training loss falls nicely. On new photos the network is poor.
 
 It had to learn everything from a few thousand pictures: what an edge is, what fur is, what an ear is, and only then what makes a Birman different from a Ragdoll. A network trained on a far larger set of everyday photos already knows edges, fur and ears. We can start there.
 
@@ -11,9 +11,11 @@ By the end you will be able to:
 - explain two silent bugs: wrong normalisation, and BatchNorm that moves inside a "frozen" network
 - pick augmentations that keep the label true
 
-**You need:** [residual networks](../intermediate/19-residual-networks.md), [normalisation layers](../intermediate/17-normalisation.md), [the training loop](06-training-loop.md) and [optimisers](../intermediate/15-optimisers.md). **Time:** about 3 hours, plus waiting for the lab.
+**You need:** [a small CNN](09-small-cnn.md), [the training loop](06-training-loop.md), [overfitting](07-overfitting.md), and Adam from lesson [2.21](../../02-maths-for-ml/intermediate/21-momentum-and-adam.md). **Time:** about 3 hours, plus waiting for the lab.
 
 The code is in [`code/transfer_lab.py`](../code/transfer_lab.py). It has not been run yet, so this lesson shows no scores. You will produce them.
+
+**Two words before you start.** ResNet-18 is a CNN like `SmallCNN`, with more layers and two extra parts. A **shortcut** adds the input of a few layers to their output, which keeps a deep network easy to train (lesson [5.19](../intermediate/19-residual-networks.md) shows why). **BatchNorm** is a layer that rescales each channel with the mean and the spread of the batch, and keeps running averages of both for later use (lesson [5.17](../intermediate/17-normalisation.md)). You need no more than that here.
 
 ## 1. The problem
 
@@ -62,9 +64,9 @@ If only the head is trained, we fit about 6 weights per photo, not 3,800.
 
 ### Why "slowly"?
 
-[Lesson 5.15](../intermediate/15-optimisers.md) showed that Adam moves each weight by about the learning rate per step, whatever the size of the gradient. With a rate of 0.001, a weight that is pushed the same way for 100 steps moves by about $100 \times 0.001 = 0.1$.
+Lesson [2.21](../../02-maths-for-ml/intermediate/21-momentum-and-adam.md) showed that Adam moves each weight by about the learning rate per step, whatever the size of the gradient. With a rate of 0.001, a weight that is pushed the same way for 100 steps moves by about $100 \times 0.001 = 0.1$.
 
-Is 0.1 a lot? In `torchvision`, the 3x3 convolutions with 512 output channels start with He initialisation based on the outputs, so their spread is
+Is 0.1 a lot? In `torchvision`, the 3x3 convolutions with 512 output channels start with He initialisation based on the outputs. This is a rule that sets the spread of the random starting weights from the size of the layer (lesson [5.16](../intermediate/16-signals-and-initialisation.md)). Here the spread is
 
 $$
 \sqrt{\frac{2}{512 \times 3 \times 3}} = \sqrt{\frac{2}{4608}} = 0.021
@@ -238,7 +240,9 @@ A trick makes frozen models even cheaper. Without augmentation, each photo alway
 
 The same choice returns with language models. LoRA ([lesson 7.30](../../07-llm-applications/advanced/30-lora.md)) sits between the two: the old weights stay frozen, and small new matrices learn.
 
-## 9. What does the backbone look for?
+## 9. What does the backbone look for? (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Section 2 said that early layers react to edges and later ones to larger things. How can anyone know? Training keeps the pictures fixed and changes the weights. Now turn this around: **keep the weights fixed and change the picture.** The backward pass gives slopes for pixels as easily as for weights.
 
@@ -315,7 +319,7 @@ It also gave a warning about our backbones. [Geirhos and others](https://arxiv.o
 
 **4. Judge the augmentation.** Which of these keep the label? (a) Mirror flip for reading house numbers. (b) A 90 degree turn for finding ships in satellite images. (c) Strong colour shifts for telling a green from a red apple. (d) A crop with 10% of the area for "is there a dog in this photo?"
 
-**5. Derive an attack.** A trained network can be fooled by a small change of the input. Let $g$ be the gradient of the loss with respect to the pixels. You may change each pixel by at most $\varepsilon$. (a) For a very small change $\delta$, the loss grows by about $g \cdot \delta$. Which $\delta$ makes this largest? (b) Compute it for $g = (0.5, -2, 0.1)$ and $\varepsilon = 0.1$. (c) An image has $3 \times 224 \times 224$ numbers. If the average size of $g$ is 0.001 and $\varepsilon = 0.01$, how much does the loss grow? (d) Write it in PyTorch for `BreedNet`.
+**5. Derive an attack (optional).** A trained network can be fooled by a small change of the input. Let $g$ be the gradient of the loss with respect to the pixels. You may change each pixel by at most $\varepsilon$. (a) For a very small change $\delta$, the loss grows by about $g \cdot \delta$. Which $\delta$ makes this largest? (b) Compute it for $g = (0.5, -2, 0.1)$ and $\varepsilon = 0.1$. (c) An image has $3 \times 224 \times 224$ numbers. If the average size of $g$ is 0.001 and $\varepsilon = 0.01$, how much does the loss grow? (d) Write it in PyTorch for `BreedNet`.
 
 **6. Harder.** Remove the augmentation and run the tuned model at 5 per breed and with all photos. Before you run it, write down at which size you expect the larger loss, and why.
 
@@ -372,7 +376,7 @@ BatchNorm updates its running mean and variance on each forward pass in training
 - Freeze first, because it is cheap and hard to break. Tune with a small backbone rate if a paired test on your data shows a clear gain.
 - Two bugs raise no error: the wrong normalisation, and BatchNorm statistics that move in a frozen backbone. Check both with code.
 - An augmentation is a claim about your task. Use only claims that are true, on the training part only.
-- The slope of a score for the pixels shows what a channel answers to, and it can also fool the network (exercise 5).
+- Optional: the slope of a score for the pixels shows what a channel answers to (section 9), and it can also fool the network (exercise 5).
 - Pets are an easy case, because some of these breeds are ImageNet classes.
 
 **Next: [5.11 Project 1: A Classifier for Your Own Pictures](11-project-own-pictures.md).** So far somebody else took the photos and wrote the labels. In the project you do both, and the hardest mistakes happen before any training.
