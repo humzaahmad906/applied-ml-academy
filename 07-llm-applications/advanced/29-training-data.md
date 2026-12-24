@@ -10,12 +10,12 @@ By the end you will be able to:
 - find broken rows, copies and leaks before you train
 - say what a wrong template, a missing mask and a lost end token each do, with numbers
 
-**You need:** lesson 7.5 for test ranges, lesson 7.7 for data leakage, and softmax with cross-entropy. **Time:** about 3 hours with the lab.
+**You need:** lesson 7.5 for test ranges, section 5 of lesson 7.7 for data leakage, and softmax with cross-entropy (lessons [2.22](../../02-maths-for-ml/intermediate/22-entropy-and-cross-entropy.md) and [2.23](../../02-maths-for-ml/intermediate/23-softmax.md)). **Time:** about 3 hours with the lab.
 
 Every number here comes from running [`code/sft_data_lab.py`](../code/sft_data_lab.py). The raw output is in [`code/results/sft_data_lab.txt`](../code/results/sft_data_lab.txt).
 
 ```bash
-pip install torch transformers trl datasets numpy
+uv pip install torch transformers trl datasets numpy
 python code/sft_data_lab.py tokens    # the token tables, no training
 python code/sft_data_lab.py data      # the checks on the dataset
 python code/sft_data_lab.py           # everything, including the training runs
@@ -126,7 +126,7 @@ Take a tiny example with 6 graded tokens. Three belong to the prompt, two to the
 
 The broken version, without its end token, has the *best* loss. The model gives the end token only 0.4, and we have stopped telling it so. **You cannot compare losses that count different tokens.**
 
-What does the prompt cost us? From [lesson 7.7](../beginner/07-embeddings.md), the push on the score of the right token is $1 - p_t$ (before dividing by the count). For our six tokens the pushes are 0.9, 0.8, 0.5, 0.2, 0.1 and 0.6. 2.2 of the total 3.1, or 71%, goes into predicting the user's words.
+What does the prompt cost us? From section 3 of [lesson 7.7](../beginner/07-embeddings.md), the push on the score of the right token is $1 - p_t$ (before dividing by the count). For our six tokens the pushes are 0.9, 0.8, 0.5, 0.2, 0.1 and 0.6. 2.2 of the total 3.1, or 71%, goes into predicting the user's words.
 
 ## 4. Build it
 
