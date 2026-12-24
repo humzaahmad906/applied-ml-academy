@@ -278,11 +278,11 @@ Most of the work is the sort, and windows with the same `PARTITION BY` and `ORDE
 
 ## 10. The lab
 
-> Run it yourself: `python window_functions_lab.py` from the `code` folder
+> Run it yourself: `python code/window_functions_lab.py` (from the folder `03-data-engineering/`)
 
 The data is the generated shop from `shop_data.py`, with 500 customers and 5,000 orders.
 
-**Part 1, frames and LAG.** The script runs the SQL and our Python functions on the same orders and stops with an error if a single row differs. Agreement is good evidence, not proof: both could share one wrong idea. So the tiny tables are printed first, for you to compare with the sums above.
+**Part 1, frames and LAG.** The script runs the SQL and our Python functions (from the optional section 9) on the same orders and stops with an error if a single row differs. Agreement is good evidence, not proof: both could share one wrong idea. So the tiny tables are printed first, for you to compare with the sums above.
 
 **Part 2, one row for each order.** We take the dirty copy of the shop, where some orders are repeated. The truth is the shop from before the faults were planted, so nothing is guessed. Three methods run: `DISTINCT`, the newest date joined back, and `ROW_NUMBER`. For each one, look at three counts:
 
@@ -310,7 +310,7 @@ The result for the three rows is 100, 101, 104, not 104 three times. The default
 
 **NULLs in the order column.** With `ORDER BY updated_at DESC`, SQLite and DuckDB put NULLs last, but Postgres puts them first ([DuckDB explains the difference](https://duckdb.org/docs/current/sql/query_syntax/orderby)). There, an order with no `updated_at` wins the "latest row" contest. Write `NULLS LAST` yourself.
 
-**One giant partition.** A window without `PARTITION BY` must bring all rows into one order. On a cluster, that can send every row to a single worker. Lesson [3.29](../intermediate/29-warehouses-and-clusters.md) comes back to this.
+**One giant partition.** A window without `PARTITION BY` must bring all rows into one order. On a cluster, a group of machines that share the work, that can send every row to a single machine. Lesson [3.29](../intermediate/29-warehouses-and-clusters.md) comes back to this.
 
 ## Exercises
 
