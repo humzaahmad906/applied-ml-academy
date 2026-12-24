@@ -1,4 +1,4 @@
-"""Project 1: compress a photo with the SVD and compare it with JPEG. Not run on the photos yet.
+"""Project 3: compress a photo with the SVD and compare it with JPEG. Not run on the photos yet.
 
 Lesson 2.27. Needs numpy, scikit-learn and Pillow.
 Usage:

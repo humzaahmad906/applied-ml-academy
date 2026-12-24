@@ -20,8 +20,9 @@ We use the two sample photos that come with [scikit-learn](https://scikit-learn.
 
 **Build and tune on `china.jpg` only.** Leave `flower.jpg` closed until step 6. Every choice you make while looking at a photo suits that photo a little.
 
+The packages are those of [Set up once](../README.md#setup).
+
 ```bash
-pip install numpy scikit-learn pillow
 python code/image_compression_project.py check
 ```
 
