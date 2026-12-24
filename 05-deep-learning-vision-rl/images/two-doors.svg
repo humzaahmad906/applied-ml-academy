@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+<title id="t">One request, two doors, six stations</title>
+<desc id="d">One mail leads to two doors. Behind the vision door: 55,000 catalogue pictures are cheap, 900 labels from the desk are dear. Behind the agent door: a dry simulator is cheap, 60 real trips are dear. Both doors lead through the same six stations: design, floor, build, evidence, week, incident.</desc>
+<rect width="920" height="400" fill="#fff"/>
+<rect x="310" y="14" width="300" height="48" rx="6" fill="#f4f4f4" stroke="#444" stroke-width="1.6"/>
+<text x="460" y="34" text-anchor="middle" font-weight="bold" fill="#111">One mail from the returns desk</text>
+<text x="460" y="52" text-anchor="middle" fill="#444">a week, a budget, a Monday</text>
+<g stroke="#444" stroke-width="1.6" fill="none"><path d="M390 62L240 96"/><path d="M530 62L680 96"/></g>
+<g fill="#444"><path d="M234 98l12 -8l3 10z"/><path d="M686 98l-12 -8l-3 10z"/></g>
+<rect x="40" y="100" width="400" height="104" rx="6" fill="#e8eef8" stroke="#2f5da8" stroke-width="1.8"/>
+<text x="240" y="125" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">Vision door: name the item</text>
+<text x="60" y="150" fill="#111">cheap: 55,000 catalogue pictures with names</text>
+<text x="60" y="170" fill="#111">dear: 900 labels for pictures from the desk</text>
+<text x="60" y="190" fill="#111">critical: shirts and T-shirts, and the evening</text>
+<rect x="480" y="100" width="400" height="104" rx="6" fill="#e8f1ec" stroke="#2f7d5b" stroke-width="1.8"/>
+<text x="680" y="125" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">Agent door: bring it to the shelf</text>
+<text x="500" y="150" fill="#111">cheap: a simulator with a dry floor, and an old log</text>
+<text x="500" y="170" fill="#111">dear: 60 real trips</text>
+<text x="500" y="190" fill="#111">critical: the trips past the ramp</text>
+<g stroke="#444" stroke-width="1.6" fill="none"><path d="M240 204V232H680V204"/><path d="M460 232V254"/></g>
+<path d="M455 252h10l-5 10z" fill="#444"/>
+<g fill="#fff7e6" stroke="#a87b1f" stroke-width="1.8">
+<rect x="20" y="266" width="135" height="80" rx="6"/><rect x="169" y="266" width="135" height="80" rx="6"/><rect x="318" y="266" width="135" height="80" rx="6"/><rect x="467" y="266" width="135" height="80" rx="6"/></g>
+<g fill="#f6e9e4" stroke="#b4533c" stroke-width="1.8"><rect x="616" y="266" width="135" height="80" rx="6"/><rect x="765" y="266" width="135" height="80" rx="6"/></g>
+<g text-anchor="middle" font-size="15" font-weight="bold" fill="#111">
+<text x="87" y="292">1. Design</text><text x="236" y="292">2. Floor</text><text x="385" y="292">3. Build</text><text x="534" y="292">4. Evidence</text><text x="683" y="292">5. Week</text><text x="832" y="292">6. Incident</text></g>
+<g text-anchor="middle" fill="#111">
+<text x="87" y="314">ten headings,</text><text x="87" y="331">limits in numbers</text>
+<text x="236" y="314">two baselines,</text><text x="236" y="331">one without learning</text>
+<text x="385" y="314">inside the budget,</text><text x="385" y="331">a reason each time</text>
+<text x="534" y="314">the gate, and</text><text x="534" y="331">your decision</text>
+<text x="683" y="314">five days,</text><text x="683" y="331">something changes</text>
+<text x="832" y="314">name the cause,</text><text x="832" y="331">write it up</text></g>
+<g stroke="#444" stroke-width="1.5" fill="none"><path d="M20 358V368H602V358"/><path d="M616 358V368H900V358"/></g>
+<g text-anchor="middle" font-size="14" fill="#444"><text x="311" y="388">before the release</text><text x="758" y="388">after the release</text></g>
+</svg>
