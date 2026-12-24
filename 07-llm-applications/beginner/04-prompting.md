@@ -185,7 +185,9 @@ Two choices make a split safer:
 
 With a temperature above zero, the same prompt can give different answers. **Self-consistency** ([Wang and others, 2022](https://arxiv.org/abs/2203.11171)) asks several times, lets each reply reason in its own way, and keeps the most common final answer.
 
-### The majority vote by hand
+### The majority vote by hand (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Say each answer is right with chance 0.7, a made-up value, and the answers are independent. We count the vote as right when more than half of the answers are. With 3 answers, that means 3 right or exactly 2:
 
@@ -201,7 +203,9 @@ $$
 
 From 70% to 84%, for five times the price.
 
-### Why the sum is too good
+### Why the sum is too good (optional)
+
+> Optional, go deeper. Take one result with you: voting removes random slips, not a misunderstanding that all answers share.
 
 **It assumes that every message is equally hard.** Suppose half are easy, and always right. On the other half each answer is right 40% of the time. The average is still 70%. Now vote with 3 on a hard one:
 
@@ -313,7 +317,7 @@ Before fine-tuning, give prompting one serious day: clear rules, 5 to 10 border 
 
 ## Exercises
 
-**1. Vote on a mixed set.** Of your messages, 80% are easy (always right) and 20% are hard (each answer right 30% of the time). What are the scores of one answer and of a vote of 3? (Answer: one answer gives $0.8 + 0.2 \times 0.3 = 0.86$. On a hard message the vote gives $0.027 + 3 \times 0.09 \times 0.7 = 0.216$, so the total is $0.8 + 0.2 \times 0.216 = 0.843$. The vote is worse.)
+**1. Vote on a mixed set (optional, section 7).** Of your messages, 80% are easy (always right) and 20% are hard (each answer right 30% of the time). What are the scores of one answer and of a vote of 3? (Answer: one answer gives $0.8 + 0.2 \times 0.3 = 0.86$. On a hard message the vote gives $0.027 + 3 \times 0.09 \times 0.7 = 0.216$, so the total is $0.8 + 0.2 \times 0.216 = 0.843$. The vote is worse.)
 
 **2. Repair the rules.** Label the 40 development messages by hand with the five rules, and find where the rules and our labels disagree. Change the rules *or* the label, and say why. (Answer: the early return from section 3 is one. If only a refund for a hire that is over goes to `bill`, both kinds have a clear home.)
 
