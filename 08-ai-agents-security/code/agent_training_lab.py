@@ -1,4 +1,4 @@
-"""Training data and credit from lesson 8.32. It has not been run yet as an experiment; its parts were tried on toy input only.
+"""Training data and credit from lesson 8.32. The parts funnel, groups and credit were run once; no real model has been run yet.
 
 python code/agent_training_lab.py funnel               # planted shortcuts: which filter finds which trick?
 python code/agent_training_lab.py groups               # which tasks can teach GRPO something?

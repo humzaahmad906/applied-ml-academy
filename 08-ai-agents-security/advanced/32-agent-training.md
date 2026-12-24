@@ -15,7 +15,7 @@ By the end you will be able to:
 
 **You need:** training data and masks from [7.29](../../07-llm-applications/advanced/29-training-data.md), GRPO from [7.35](../../07-llm-applications/advanced/35-grpo.md), and tasks and graders from [8.6](../beginner/06-tasks-and-graders.md). **Time:** about 2 hours.
 
-The code is in [`code/agent_training_lab.py`](../code/agent_training_lab.py). The experiments have not been run for this lesson, so it reports no scores. No part of it needs a GPU.
+The code is in [`code/agent_training_lab.py`](../code/agent_training_lab.py). Its toy parts were tried once. No real model has been run for this lesson, so it reports no scores. No part of it needs a GPU.
 
 ## 1. Before you train at all
 
