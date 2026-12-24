@@ -338,7 +338,7 @@ gcloud eventarc triggers create new-tickets --location=${REGION} \
   --event-filters="bucket=${INBOX}" --service-account=$(sa trigger)
 ```
 
-There is no Dockerfile: `--source .` sends the folder to Google, which builds the image. `--max-instances 3` is the brake: at most three files at once. The 1 GiB of memory is a guess: look at the memory graph of the service, and lower it if there is room.
+There is no Dockerfile: `--source code/gcp_tour` sends that folder to Google, which builds the image. `--max-instances 3` is the brake: at most three files at once. The 1 GiB of memory is a guess: look at the memory graph of the service, and lower it if there is room.
 
 If the trigger fails with "permission denied", wait some minutes and repeat it.
 
