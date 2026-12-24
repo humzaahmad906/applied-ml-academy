@@ -12,7 +12,7 @@ By the end you will have:
 
 **You need:** [2.7](../beginner/07-gradients.md), [2.20](20-matrix-chain-rule.md), [2.8](../beginner/08-gradient-descent.md) and [2.23](23-softmax.md). **Time:** half a day.
 
-The code is in [`code/classifier_project.py`](../code/classifier_project.py). It has not been run for this lesson, so there are no scores here. You fill them in. It needs NumPy, SciPy and scikit-learn.
+The code is in [`code/classifier_project.py`](../code/classifier_project.py). There are no scores here on purpose. You fill them in. It needs NumPy, SciPy and scikit-learn.
 
 ## 1. The task
 
