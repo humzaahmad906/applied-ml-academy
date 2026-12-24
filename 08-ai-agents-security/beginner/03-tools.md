@@ -96,7 +96,7 @@ The second cost is choice. With `search`, `find`, `lookup` and `query` in one bo
 
 Ways to get fewer:
 
-- **Leave out what this agent does not need.** An agent that answers questions about prices needs no `refund`. This is also the cheapest safety measure there is (lesson 8.21).
+- **Leave out what this agent does not need.** An agent that answers questions about prices needs no `refund`. This is also the cheapest safety measure there is (lesson [8.4](04-safe-from-the-first-day.md)).
 - **Join calls that always come together.** If `check_stock` is always followed by `get_price`, one tool can return both.
 - **Load tools when they are needed.** Some systems give the model one search tool that finds other tools. It saves tokens, but adds a step that can fail.
 
@@ -181,7 +181,9 @@ def check_first(tools):
 
 The loop itself did not change, and no tool had to learn about schemas.
 
-### Let the schema write itself
+### Let the schema write itself (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Writing schemas by hand has a weakness. Someone changes the function, forgets the schema, and now the model is told something false. So build the schema *from* the function:
 
@@ -246,6 +248,8 @@ This runs only the tests, with a scripted model. It shows that the checking and 
 > Run it yourself: `python code/tools_lab.py --real NAME`
 
 That is 200 agent runs, and each run makes several model calls. Start with `--runs 1`, look at the price, and set a spending limit.
+
+> Optional, go deeper: the next paragraph, and "Which part did the work?" further down. They use two ideas from lesson 7.6. For a first reading it is enough to know that the range says how much of the gain could be luck.
 
 **How the range is made.** Five runs of one request are not five separate pieces of evidence. If a request is confusing, all five suffer. So we first average the five, then compare the two toolboxes request by request, and draw whole requests in the bootstrap (lesson [7.6](../../07-llm-applications/beginner/06-keyword-search-bm25.md)).
 
