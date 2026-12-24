@@ -216,9 +216,9 @@ With `--toy` the lists have only 20 names, and luck moves a rate of 40% by 21 po
 
 **Orders arrive late.** If Sunday's orders reach you on Tuesday, a list that closes on Monday misses some buyers. Wait two more days before you judge it. The 30 days stay 30 days; only the day on which you look moves.
 
-**A customer gets a new number.** Two accounts are joined into one. The old number never buys again, and the sheet counts a customer who stayed away. If your shop does this, ask for the list of changes.
+**A customer gets a new number.** Two accounts are joined into one. The old number never buys again, and the sheet counts a customer who stayed away.
 
-**The orders end too early.** You ask for the sheet of 4 July, but your file of orders stops on 6 June. A careless script would find no purchases and report wonderful lists. Ours stops with an error if the orders end more than a day before a list closes.
+**The orders end too early.** You ask for the sheet of 4 July, but your file of orders stops on 6 June. A careless script would report wonderful lists. Ours stops with an error if the orders end more than a day before a list closes.
 
 **You judge yourself.** The person who built the model also makes the sheet, and nobody else reads it. Send the sheet to somebody who makes calls.
 
