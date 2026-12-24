@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+  <title id="t">Seven limits, and the shortest one stops you</title>
+  <desc id="d">Concept drawing with example numbers. Seven bars show how many requests a second each part can carry when one zone is gone: database connections 120, processor 168, addresses 168, most nodes of the autoscaler 210, quota 210, memory 240, GPUs 300. A dashed line marks today's peak of 120. The bar of the database ends exactly there.</desc>
+  <rect width="760" height="360" fill="#ffffff"/>
+  <text x="20" y="28" font-weight="bold" fill="#22303c">What each part can carry with one zone gone (example numbers)</text>
+  <text x="20" y="85" fill="#22303c">Database connections</text>
+  <rect x="200" y="66" width="192" height="28" rx="4" fill="#f9d9d4" stroke="#b23c2a"/>
+  <text x="402" y="85" fill="#22303c">120</text>
+  <text x="20" y="121" fill="#22303c">Processor</text>
+  <rect x="200" y="102" width="268.8" height="28" rx="4" fill="#cfe0f0" stroke="#2f6fa8"/>
+  <text x="478.8" y="121" fill="#22303c">168</text>
+  <text x="20" y="157" fill="#22303c">Addresses</text>
+  <rect x="200" y="138" width="268.8" height="28" rx="4" fill="#cfe0f0" stroke="#2f6fa8"/>
+  <text x="478.8" y="157" fill="#22303c">168</text>
+  <text x="20" y="193" fill="#22303c">Autoscaler, most nodes</text>
+  <rect x="200" y="174" width="336" height="28" rx="4" fill="#cfe0f0" stroke="#2f6fa8"/>
+  <text x="546" y="193" fill="#22303c">210</text>
+  <text x="20" y="229" fill="#22303c">Quota of the account</text>
+  <rect x="200" y="210" width="336" height="28" rx="4" fill="#cfe0f0" stroke="#2f6fa8"/>
+  <text x="546" y="229" fill="#22303c">210</text>
+  <text x="20" y="265" fill="#22303c">Memory</text>
+  <rect x="200" y="246" width="384" height="28" rx="4" fill="#cfe0f0" stroke="#2f6fa8"/>
+  <text x="594" y="265" fill="#22303c">240</text>
+  <text x="20" y="301" fill="#22303c">GPUs</text>
+  <rect x="200" y="282" width="480" height="28" rx="4" fill="#cfe0f0" stroke="#2f6fa8"/>
+  <text x="690" y="301" fill="#22303c">300</text>
+  <line x1="392" y1="56" x2="392" y2="320" stroke="#22303c" stroke-dasharray="5 4"/>
+  <text x="392" y="50" text-anchor="middle" font-size="12" fill="#22303c">peak today: 120 requests a second</text>
+  <text x="20" y="342" font-size="12" fill="#55626e">The shortest bar stops you. Making any other bar longer changes nothing for your users.</text>
+</svg>
