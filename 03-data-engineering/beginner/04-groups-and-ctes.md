@@ -280,7 +280,9 @@ PostgreSQL has [the same two operators](https://www.postgresql.org/docs/current/
 
 **When to keep JSON.** Store the raw event as it came, since its shape may change without notice. But whatever you filter, join or add up often belongs in a real column, with a type and a `NOT NULL`. Pull it out once, in one place.
 
-## 8. Build GROUP BY with a dictionary
+## 8. Build GROUP BY with a dictionary (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 ```python
 def group_sum(rows, key, value):
