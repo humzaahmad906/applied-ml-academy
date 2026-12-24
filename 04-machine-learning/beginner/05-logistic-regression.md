@@ -7,7 +7,7 @@ Logistic regression is linear regression with one change: the straight line no l
 By the end you will be able to:
 
 - say why a straight line is the wrong shape for a probability
-- derive the sigmoid, the log loss and its gradient without notes
+- derive the sigmoid and the log loss without notes (the gradient is optional)
 - take a training step by hand
 - translate a weight into words, without confusing odds and probability
 - recognise the case where the weights grow without end
@@ -121,6 +121,8 @@ $$
 A model with a log loss of 0.40 on such rows is worse than one that ignores every feature. Always compute this number for your own share of positives.
 
 ## 5. The gradient, step by step
+
+> Optional, go deeper: the derivation. Take two results with you. The slope for a weight is prediction minus truth, times the feature, averaged over the rows (for the intercept, the feature is 1). And the loss of one row can be written as $\ln(1+e^z) - yz$, which the code in section 6 uses. Then read on from "Two results come for free".
 
 To train, we need the slope of the loss for each weight. Take one row, and first write the loss with $z$. From section 2, $p = e^z/(1+e^z)$ and $1 - p = 1/(1+e^z)$. So
 
@@ -259,7 +261,9 @@ A sick patient may have a temperature that is too high or too low. One weight ca
 
 To check, sort the rows by the feature, cut them into ten groups, and compare the mean prediction with the share of positives in each group.
 
-### Odds ratios change when you add a column
+### Odds ratios change when you add a column (optional)
+
+> Optional, go deeper. You can skip this now and come back in Intermediate.
 
 Take two groups of equal size, and a treatment given by a coin flip, so nothing is mixed up:
 
@@ -309,7 +313,7 @@ The slope of $b$ is zero when $p$ equals the share of ones, so $p = 0.2$ and $b 
 The penalty pulls every weight towards 0. At 50 rows this should be visible: a smaller mean and a smaller spread. Whether the loss improves is what the run tells you. It often helps when the weights are noisy. At 12,800 rows the total loss is much larger than the penalty, so both versions should nearly agree.
 </details>
 
-**5. Harder.** Leave out the second column, whose true weight is $-0.5$, and fit the first alone. The columns are independent, so in linear regression the first weight would not change on average. What happens here, and which table in section 8 explains it?
+**5. Harder (optional).** Leave out the second column, whose true weight is $-0.5$, and fit the first alone. The columns are independent, so in linear regression the first weight would not change on average. What happens here, and which table in section 8 explains it?
 
 <details>
 <summary>Answer</summary>
