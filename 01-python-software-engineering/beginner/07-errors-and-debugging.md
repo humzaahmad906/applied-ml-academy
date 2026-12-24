@@ -361,7 +361,7 @@ By hand, the days are 1, 2, 2, 5, 8, 9, 14, 20 and the gaps are 1, 0, 3, 3, 1, 5
 <details>
 <summary>Answer 4</summary>
 
-A `ValueError` from `int`, and the message shows an empty text. It does not name the line. Use the lesson's function, in a Python prompt opened in the `code` folder:
+A `ValueError` from `int`, and the message shows an empty text. It does not name the line. Use the lesson's function. Type `cd code`, open a Python prompt with `uv run python`, and go back with `cd ..` when you are done:
 
 ```python
 from broken_shop import first_failing, adds_up, make_long_list
