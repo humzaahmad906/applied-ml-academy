@@ -79,7 +79,7 @@ So "stock" is four sources, and each has a delay of its own:
 
 Now go back to the screen. A stream of sales alone says $40 - 25 = 15$. The truth is 22. That is 7 off, more than the buyer can accept, however often it is updated. **Fresh and wrong is worse than old and right, because people trust it.**
 
-One limit remains for every tool: today's broken plants are typed tonight.
+One limit remains for every tool: today's broken plants are typed tonight. Until then the number is too high by that many, and **they use up part of the 5** before any load has missed a sale.
 
 ## 3. Requirements as numbers
 
@@ -95,7 +95,9 @@ Stock looks 26 too high, so the order is 26 too small. The limit was 5.
 
 Add one more load at 14:00. It misses half an hour: $0.5 \times 4 = 2$ sales. That passes. A stream misses about 0, and for one order a day in trays of 6, the difference between 2 and 0 changes next to nothing.
 
-The load at 14:00 misses 5 sales when the plant sells $5 / 0.5 = 10$ an hour. This is the **switch point**. In the same way, the nightly load is good enough for each plant that sells fewer than $5 / 6.5 = 0.77$ an hour.
+But 2 of the 5 are now used, so at most 3 plants may break on the same day.
+
+The load at 14:00 misses 5 sales when the plant sells $5 / 0.5 = 10$ an hour. This is the **switch point**, if nothing breaks. In the same way, the nightly load is good enough for each plant that sells up to $5 / 6.5 = 0.77$ an hour.
 
 **Age counts from the moment the load *read* the source**, not from its end. And a load that is still running helps nobody: if the 14:00 load takes 45 minutes, the newest number at 14:30 is the one from 02:00, and the age is 12.5 hours again. So a promise needs a time and a share: "ready by 14:15 on 95 of 100 working days". Lesson [3.40](40-when-data-breaks.md) says how to choose the share.
 
@@ -128,13 +130,13 @@ $$
 
 Building B takes 10 days at £400, so £4,000. Keeping it alive takes half a day a month, £2,400 a year. On time alone, £933 a year is left, and the project pays back after 4.3 years. **For the time alone, do not build it.**
 
-So the case rests on lost sales. To pay back in one year, the design must save $4{,}000 + 2{,}400 - 3{,}333 = 3{,}067$ pounds of lost sales. At £5 each that is 613 plants a year, or about 2.5 on each buying day. Does the buyer's guess cost us 2.5 sales a day? Nobody knows. Section 7 measures it. If the answer is 1 a day, the reply is one line: "Your count is good enough. Keep it."
+So the case rests on lost sales. To pay back in one year, the design must save $4{,}000 + 2{,}400 - 3{,}333 = 3{,}067$ pounds of lost sales. At £5 each that is 613 plants a year, or about 2.5 on each buying day. Does the buyer's guess cost us 2.5 sales a day? Nobody knows. Section 7 measures it. If the answer is 1 a day, that is £1,250 a year, and the project pays back after $4{,}000 / (933 + 1{,}250) = 1.8$ years. With a rule of one year, the reply is one line: "Your count is good enough. Keep it." So agree on the rule before you measure.
 
 ### What would change my mind
 
 - The buyer orders several times a day: C.
 - A plant sells more than 10 an hour, on more than a few days a year: load later, then C.
-- More than 5 plants break before 14:00: no load helps. Put a tablet next to the bin.
+- More than 3 plants often break before 14:30: together with the 2 missed sales that is over the limit, and no load helps. Put a tablet next to the bin.
 - A program acts on the number within a minute, with nobody looking: D. But the web shop's "is the last fern still there?" is not such a case. That belongs in the transaction that sells it (lesson [3.36](36-copies-and-choosing-a-database.md)).
 
 ## 5. The one-page design
@@ -166,7 +168,7 @@ The final project uses this form. Here it is for our request.
 
 | Column | From | Rule |
 |---|---|---|
-| `counted`, `counted_at` | greenhouse sheet | newest count |
+| `counted`, `counted_at` | greenhouse sheet | newest count, without plants that are sold but not yet sent |
 | `sold` | `order_items`, `orders` | sum of `qty` since `counted_at`, without cancelled orders |
 | `delivered` | greenhouse sheet | accepted plants since the count, not ordered ones |
 | `broken` | evening list | sum since the count, up to yesterday |
@@ -190,7 +192,7 @@ The final project uses this form. Here it is for our request.
 
 Note two things. **The four parts are stored, not only the result.** When the buyer says "22 cannot be right", you can see which part is wrong.
 
-**"As known at 14:00" is a choice.** Tomorrow we learn that 4 plants broke today. We do not repair today's row, because it shows what the buyer had in front of them. That is the "known then" of lesson 3.19. The true stock at the end of a month, for finance, is another table.
+**"As known at 14:00" is a choice.** Tomorrow we learn that 3 plants broke today. We do not repair today's row, because it shows what the buyer had in front of them. That is the "known then" of lesson 3.19. The true stock at the end of a month, for finance, is another table.
 
 ## 6. Doors that do not open again
 

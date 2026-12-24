@@ -175,6 +175,7 @@ def check_hand_sums():
     assert round(40 / 60 * 20 * 250) == 3333
     assert round(plants_to_pay(4000, 2400, 40 / 60 * 20 * 250, 5)) == 613
     assert plants_to_pay(0, 100, 200, 5) == 0
+    assert round(4000 / (40 / 60 * 20 * 250 - 2400 + 250 * 5), 1) == 1.8    # one lost sale a day
     # Facts about the six orders
     db = load_sqlite(TINY)
     facts = source_facts(db, "orders", "order_id")
