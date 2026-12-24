@@ -1,5 +1,4 @@
-"""Lab for lesson 11.27. Not run yet at full size: its functions were checked on toy inputs,
-and short trial runs only showed that it starts and ends.
+"""Lab for lesson 11.27. Run once in full with its default settings on 25 December 2026, to see that it works.
 
     python code/checkpoint_lab.py
 

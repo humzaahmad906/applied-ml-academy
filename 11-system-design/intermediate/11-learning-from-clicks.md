@@ -16,7 +16,7 @@ By the end you will be able to:
 
 **You need:** [lesson 11.10](10-two-stage-ranking.md), and lesson 2.11 (Expectation, variance and covariance). **Time:** about 2 hours with the lab.
 
-The code is [`code/clicks_lab.py`](../code/clicks_lab.py). It has not been run at full size, so this lesson reports no results from it.
+The code is [`code/clicks_lab.py`](../code/clicks_lab.py). This lesson reports no results from it: run it and read your own.
 
 ## 1. Two articles, by hand
 

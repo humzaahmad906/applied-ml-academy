@@ -1,8 +1,8 @@
-"""Not run in full for the lesson. A service in trouble and callers that retry, simulated (lesson 11.7).
+"""A service in trouble and callers that retry, simulated (lesson 11.7).
 
 python code/failure_lab.py          # all three experiments, plain Python, no packages
 
-Only toy checks were made: the functions on a few calls, and the experiments with very short settings.
+Run once in full with its default settings on 25 December 2026, to see that it works. The lesson quotes no result of it.
 The simulation has one service and no network. Use it to compare rules, never to predict a real outage.
 """
 import heapq

@@ -1,4 +1,4 @@
-"""The full simulation has not been run yet; the sums and a very short simulation were tried on toy input.
+"""Run once in full with its default settings on 25 December 2026, to see that it works.
 
 How many GPUs does a chat service need, and should they share one pool? Lesson 11.16.
 

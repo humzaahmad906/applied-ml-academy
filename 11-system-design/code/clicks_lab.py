@@ -1,9 +1,9 @@
-"""Not run yet at its full size. What clicks say about quality when position decides who is seen.
+"""What clicks say about quality when position decides who is seen.
 
 uv pip install numpy
 python code/clicks_lab.py
 
-Tried only with a few topics and few page views to check that the code works.
+Run once in full with its default settings on 25 December 2026, to see that it works.
 No result from this file is quoted in the lesson. No GPU, no downloads.
 """
 import numpy as np

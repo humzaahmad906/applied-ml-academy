@@ -13,7 +13,7 @@ By the end you will be able to:
 
 **You need:** lessons [7.5](../../07-llm-applications/beginner/05-build-the-test-first.md), [7.18](../../07-llm-applications/intermediate/18-serving-and-cost.md) and [11.4](../beginner/04-sums-on-paper.md). **Time:** about 2 hours.
 
-The code is in [`code/routing_lab.py`](../code/routing_lab.py), in plain Python. Its experiments use made-up questions and have not been run in full, so we report no results. The prices and success rates below are examples, unless we name a source.
+The code is in [`code/routing_lab.py`](../code/routing_lab.py), in plain Python. Its experiments use made-up questions, and we report no results from them. The prices and success rates below are examples, unless we name a source.
 
 ## 1. Two ways to choose
 

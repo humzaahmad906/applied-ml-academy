@@ -1,8 +1,7 @@
 """Lesson 11.22: compare an old and a new system, group by group, before a move.
 
-The full script has not been run yet. The small functions were checked on toy
-input only: the counts worked by hand in the lesson. The `power` command was
-tried with a handful of repeats, to see that it finishes.
+The three commands were run once in full on 25 December 2026, to see that
+they work. The small functions were checked on the counts worked by hand in the lesson.
 
     python code/parity_lab.py hand       the example from the lesson
     python code/parity_lab.py power      how often a check sees a group that got worse

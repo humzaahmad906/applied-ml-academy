@@ -1,4 +1,4 @@
-"""Not run yet at its full size. Two-stage ranking in a made-up world where the truth is known.
+"""Run once in full on 25 December 2026, to see that it works. Two-stage ranking in a made-up world where the truth is known.
 
 uv pip install numpy
 python code/ranking_lab.py

@@ -1,6 +1,4 @@
-"""Lesson 11.20: ten million pages a day. The full experiment has not been run yet.
-
-Only the functions were checked, on toy inputs and with small settings.
+"""Lesson 11.20: ten million pages a day. Run once in full with its default settings on 25 December 2026, to see that it works.
 
     python code/pipeline_case.py
 

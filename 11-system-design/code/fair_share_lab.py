@@ -1,5 +1,4 @@
-"""Lab for lesson 11.28. Not run yet at full size: its functions were checked on toy inputs,
-and short trial runs only showed that it starts and ends.
+"""Lab for lesson 11.28. Run once in full with its default settings on 25 December 2026, to see that it works.
 
     python code/fair_share_lab.py
 

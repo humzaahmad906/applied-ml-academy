@@ -12,7 +12,7 @@ By the end you will be able to:
 
 **You need:** lessons [11.4](../beginner/04-sums-on-paper.md), [11.5](../beginner/05-queues.md) and [7.18](../../07-llm-applications/intermediate/18-serving-and-cost.md). All model and GPU numbers come from 7.18. **Time:** about 2 hours.
 
-The code is in [`code/llm_capacity_lab.py`](../code/llm_capacity_lab.py). It needs only plain Python and [the files of 11.4 and 11.5](../code/). The simulation has not been run in full, so we report no results from it.
+The code is in [`code/llm_capacity_lab.py`](../code/llm_capacity_lab.py). It needs only plain Python and [the files of 11.4 and 11.5](../code/). We report no results from the simulation: run it and read your own.
 
 We follow the eight parts of a design from [lesson 11.1](../beginner/01-from-request-to-design.md).
 

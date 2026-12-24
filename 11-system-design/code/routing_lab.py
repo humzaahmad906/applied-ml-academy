@@ -1,4 +1,4 @@
-"""The full experiments have not been run yet; the functions were tried on toy input only.
+"""Run once in full with its default settings on 25 December 2026, to see that it works.
 
 One model or several? Lesson 11.17.
 

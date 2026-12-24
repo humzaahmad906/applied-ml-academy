@@ -21,7 +21,7 @@ By the end you will be able to:
 
 **You need:** [lesson 11.4](../beginner/04-sums-on-paper.md) for sums on paper and [lesson 7.12](../../07-llm-applications/intermediate/12-vector-search.md) for vector search. **Time:** about 3 hours with the lab.
 
-The code is [`code/ranking_lab.py`](../code/ranking_lab.py). It has not been run at full size, so this lesson reports no results from it.
+The code is [`code/ranking_lab.py`](../code/ranking_lab.py). This lesson reports no results from it: run it and read your own.
 
 ## 1. Two easy answers that fail
 

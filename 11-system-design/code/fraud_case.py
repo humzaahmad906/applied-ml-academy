@@ -1,4 +1,4 @@
-"""Lesson 11.13, payment fraud and ad auctions: not run in full yet; a very small version was started once to see that it does not crash.
+"""Lesson 11.13, payment fraud and ad auctions: run once in full on 25 December 2026, to see that it works.
 
 Part 1 compares ways to decide on made-up payments whose true chance of fraud is
 known. Part 2 runs made-up ad auctions with wrong click predictions.

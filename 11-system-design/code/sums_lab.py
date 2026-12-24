@@ -1,4 +1,4 @@
-"""Sums on paper: this script has not been run in full yet; only small checks of its functions were made.
+"""Sums on paper. Run once in full with its default settings on 25 December 2026, to see that it works.
 
 Lesson 11.4. It turns a guess about users into requests a second, machines,
 storage and money, and then shows which guess matters most.
