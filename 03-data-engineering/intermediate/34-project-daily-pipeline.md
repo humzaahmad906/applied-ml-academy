@@ -6,12 +6,13 @@ A script that assumes good nights gives wrong numbers in the morning, and nobody
 
 By the end you will be able to:
 
-- join the parts of lessons 3.19 to 3.31 into one pipeline
+- join history, incremental loads, task graphs, checks and a table format into one pipeline
 - find every day that a late row can change
 - test a pipeline by stopping it at every step
 - decide when a full rebuild every night is the better design
+- ship a change to a pipeline that others read
 
-**You need:** lessons [3.19](19-history-and-as-of.md), [3.22](22-incremental-loading-and-cdc.md), [3.23](23-orchestration-and-backfills.md), [3.24](24-data-quality-and-contracts.md) and [3.31](31-table-formats.md). **Time:** one to two days.
+**You need:** lessons [3.19](19-history-and-as-of.md), [3.22](22-incremental-loading-and-cdc.md), [3.23](23-orchestration-and-backfills.md), [3.24](24-data-quality-and-contracts.md), [3.31](31-table-formats.md) and [3.33](33-shipping-a-pipeline.md). **Time:** about two days.
 
 The code is in [`code/project_pipeline/`](../code/project_pipeline/). `feeds.py` plays the sender, `pipeline.py` is the product, and `check.py` is the test. This lesson gives no results: you fill in the form in section 8. The code needs macOS or Linux, because of a file lock in lesson 3.31.
 
@@ -167,6 +168,27 @@ The crash is an exception of type `BaseException`, so that no `except Exception`
 
 **How the test stays honest.** Build with the standard seed. When all lines pass, use a seed that you have not seen, once: add `--seed 21` to both commands. And check the test itself: put the bug from step 5 into the code on purpose. If the crash test still passes, it is the test that needs work.
 
+### Ship one change
+
+Finance wants the value of **cancelled** orders per day and city, next to revenue. Others already read this report, so its old columns must keep their meaning, their values and their rows.
+
+1. Make a branch. Write down what the change may not alter. Run `check.py` and copy `out/daily` to `out/before`, because the test deletes `out/daily`.
+2. Add `cancelled_pence` to the query `REPORT` in `pipeline.py`. The filter on `paid` must move into the sums and the count ([lesson 3.4](../beginner/04-groups-and-ctes.md)).
+3. Run both commands again, **without changing `check.py`**.
+4. Compare the old columns of the reports in `out/before` and `out/daily`, row by row.
+5. The old rows have no value in the new column. Open `out/before` with the new code and `check.AGREED`, and backfill all 14 days. Compare again.
+6. Write the pull request: what, why, how you tested it, how to go back.
+
+If `check.py` fails although each number looks right, compare the rows. You have to make a choice.
+
+<details>
+<summary>The choice (try it first)</summary>
+
+Without the filter, a day and city with only cancelled orders becomes a new row with 0 orders. Readers did not agree to that. `HAVING orders > 0` keeps the old rows, but then some cancelled pence are missing from the report. Say so in the report. Finance finds them in `fct_order_items`, with status `cancelled`.
+</details>
+
+**Pass mark:** `check.py` passes unchanged, and your form says how many cancelled pence are not in the report and where they are.
+
 ## 7. Would a full rebuild be simpler?
 
 There is a much simpler design. Each night, delete everything and run all days from the raw files. There are no affected days and no backfill. **It is the baseline, and you have to beat it.**
@@ -193,6 +215,7 @@ So measure one unit (the script prints both times), multiply by the number of da
 | Right to the penny after repair | | | |
 | Rebuild gives the same tables | | | |
 | Seconds for a rebuild, seconds for one day | | | |
+| The shipped change: `check.py` unchanged, old columns equal, cancelled pence that are not in the report | | | |
 
 **In words**
 
