@@ -47,7 +47,7 @@ $$
 
 No roll ever shows 3.5. The expectation is a balance point, not a prediction of the next value.
 
-If $X$ has a density, the sum becomes an integral, and every rule below stays the same.
+If $X$ has a density, an area (an **integral**) replaces the sum, and every rule below stays the same.
 
 ### Expectations add up, always
 
@@ -212,7 +212,7 @@ It is a good first look at a new table. Look for three things:
 
 **What it misses.** In our table no pair is above 0.71, yet total is *exactly* indoor plus outdoor. In statistics this is called **multicollinearity**, and pairs do not show it. Lesson [2.17](../intermediate/17-rank.md) shows how to find it. The idea: predict each feature from all the others. If almost nothing is left over, that feature is repeated.
 
-So do not delete columns by a fixed limit such as 0.9. Two features with correlation 0.95 can still differ in the part that matters, and a low correlation with the target does not make a feature useless (section 9, trap 3). Use the matrix to choose what to look at. Decide by the score on held-out data.
+So do not delete columns by a fixed limit such as 0.9. Two features with correlation 0.95 can differ in the part that matters, and a low correlation with the target does not make a feature useless (section 9, trap 3). The matrix shows where to look. Decide by the score on **held-out data**: rows new to the model.
 
 ## 6. The variance of a sum
 
@@ -308,7 +308,7 @@ When we estimate a variance from $n$ values, there is a small trap. Take a popul
 
 Dividing by $n$ gives half the truth on average. Dividing by $n - 1$ is right on average.
 
-**Where does the loss come from?** We measured distances from the *sample* mean, not from the true mean. The sample mean sits in the middle of its own sample, so the distances look too short.
+**Where does the loss come from?** The distances are from the *sample* mean, not the true mean. The sample mean sits in the middle of its sample, so the distances look too short.
 
 > Optional, go deeper: the exact amount. You can go on with section 9.
 
