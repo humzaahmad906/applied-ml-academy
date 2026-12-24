@@ -92,7 +92,9 @@ The documentation gives the same number as the length of the output.
 - The default is the one-to-many head with NMS. The documentation says that it is usually slightly more accurate.
 - With `nms=False` you get the one-to-one head. Its answers need no NMS.
 
-The [paper](https://arxiv.org/abs/2606.03748) credits this pair of heads to the earlier YOLOv10. One answer for each object is also the idea of the third family.
+The [paper](https://arxiv.org/abs/2606.03748) still calls the one-to-one head the default. So check which head your version runs, and do not rely on memory.
+
+The paper credits this pair of heads to the earlier YOLOv10. One answer for each object is also the idea of the third family.
 
 ## 4. A set: DETR
 
