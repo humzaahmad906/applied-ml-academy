@@ -24,7 +24,7 @@ The code is in [`code/access_lab.py`](../code/access_lab.py). It needs only Pyth
 
 A **role** is a name that can own things and hold rights. A person logs in as a role. A role can also be a group that others belong to.
 
-Give rights to groups that describe a job. When Eva changes teams, you change one membership, not forty grants. (To keep this short, `orders` stores its value in a column here.)
+Give rights to groups that describe a job. When Eva changes teams, you change one membership, not forty grants. (To keep this short, `orders` stores its value in a column here. `public` is a **schema**: in Postgres, a named group of tables inside one database.)
 
 ```sql
 CREATE ROLE reader;
