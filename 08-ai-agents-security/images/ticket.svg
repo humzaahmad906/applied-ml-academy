@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Ana logs in at the login server. The server that runs the agent shows Ana's login and the agent's own identity to the exchange and gets a small ticket. The ticket goes to the payment service, which checks it and writes a log line. The model never holds the ticket."><rect width="780" height="330" fill="#ffffff"/>
+<rect x="16" y="200" width="130" height="80" rx="6" fill="#8a8a8a" fill-opacity="0.12" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="81.0" y="223" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Ana, C1</text>
+<text x="81.0" y="242" font-size="12" fill="#191919" text-anchor="middle">holds: her login</text>
+<text x="81.0" y="259" font-size="12" fill="#191919" text-anchor="middle">at the shop</text>
+<rect x="270" y="190" width="220" height="100" rx="6" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="1.5"/>
+<text x="380.0" y="213" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Agent's server</text>
+<text x="380.0" y="232" font-size="12" fill="#191919" text-anchor="middle">holds: Ana's token for the shop,</text>
+<text x="380.0" y="249" font-size="12" fill="#191919" text-anchor="middle">its own identity, one ticket</text>
+<text x="380.0" y="266" font-size="12" fill="#191919" text-anchor="middle">The model sees none of them</text>
+<rect x="270" y="24" width="220" height="84" rx="6" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="1.5"/>
+<text x="380.0" y="47" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Exchange (login server)</text>
+<text x="380.0" y="66" font-size="12" fill="#191919" text-anchor="middle">holds: the signing secret</text>
+<text x="380.0" y="83" font-size="12" fill="#191919" text-anchor="middle">checks person, agent and job</text>
+<rect x="624" y="190" width="140" height="100" rx="6" fill="#00b894" fill-opacity="0.12" stroke="#00b894" stroke-width="1.5"/>
+<text x="694.0" y="213" font-size="13" font-weight="bold" fill="#191919" text-anchor="middle">Payment service</text>
+<text x="694.0" y="232" font-size="12" fill="#191919" text-anchor="middle">holds: the log and</text>
+<text x="694.0" y="249" font-size="12" fill="#191919" text-anchor="middle">what was taken back</text>
+<text x="694.0" y="266" font-size="12" fill="#191919" text-anchor="middle">checks every ticket</text>
+<path d="M146 240 L258.0 240.0" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M270 240 L258.0 246.0 L258.0 234.0 Z" fill="#666666"/>
+<text x="208" y="228" font-size="12" fill="#666666" text-anchor="middle">1 logs in</text>
+<path d="M340 190 L340.0 120.0" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M340 108 L346.0 120.0 L334.0 120.0 Z" fill="#666666"/>
+<text x="330" y="144" font-size="12" fill="#666666" text-anchor="end">2 Ana's token,</text>
+<text x="330" y="160" font-size="12" fill="#666666" text-anchor="end">agent, job</text>
+<path d="M420 108 L420.0 178.0" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M420 190 L414.0 178.0 L426.0 178.0 Z" fill="#666666"/>
+<text x="430" y="144" font-size="12" fill="#666666" text-anchor="start">3 a ticket: 15 on B1,</text>
+<text x="430" y="160" font-size="12" fill="#666666" text-anchor="start">for payments, 5 minutes</text>
+<path d="M490 240 L612.0 240.0" stroke="#666666" stroke-width="1.5" fill="none"/><path d="M624 240 L612.0 246.0 L612.0 234.0 Z" fill="#666666"/>
+<text x="557" y="228" font-size="12" fill="#666666" text-anchor="middle">4 the ticket</text>
+<text x="390" y="316" font-size="12" fill="#666666" text-anchor="middle">Ana's own token stops at the agent's server. Only the small ticket goes on.</text>
+</svg>
